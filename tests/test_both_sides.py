@@ -118,6 +118,14 @@ class ByGameTest(unittest.TestCase):
                 B.main(["x", "grade"])
         bg.assert_called_once_with(totals=True)
 
+    def test_scoring_reads_or_declines(self):
+        sm = {"header": {"competitions": [{"competitors": [{"score": "3"}, {"score": "2"}]}]},
+              "pickcenter": [{"provider": "a"}, {"overUnder": "6.5"}]}
+        self.assertEqual(B.scoring("nhl", "1", lambda u: sm), (5, 6.5))
+        self.assertIsNone(B.scoring("nhl", "1", lambda u: {"header": sm["header"]}))         # no total posted
+        self.assertIsNone(B.scoring("nba", "1", lambda u: {"header": {"competitions": [{}]}}))  # no score yet
+        self.assertEqual(B.totals_line({}, "nba", "2026-11-28", lambda u: sm), "")           # nothing graded
+
     def test_totals_line(self):
         def get(u):
             eid = u.rsplit("=", 1)[1]
