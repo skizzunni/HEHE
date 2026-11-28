@@ -601,7 +601,8 @@ class NbaNotesTest(unittest.TestCase):
                  line=15.0, price="-4000", chance=0.82)
         pts = dict(L, label="Jayson Tatum: 15+ Points -5000 (87%)", market="Points")
         t = B.nba_notes(B.nba_notes({"games": {"G": [L, pts]}}))
-        self.assertEqual(t["games"]["G"][0]["label"].count("Pts + Reb at -1000"), 1)
+        self.assertEqual(t["games"]["G"][0]["label"].count(B.PTS_REB_TAG), 1)
+        self.assertEqual(B.text(dict(games=t["games"], left_off=[])).count("Pts + Reb at -1000 or shorter won 39/52"), 1)
         self.assertNotIn("note:", t["games"]["G"][1]["label"])
         self.assertEqual(len(B.safest(t)["games"]["G"]), 2)
 

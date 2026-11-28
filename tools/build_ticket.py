@@ -327,6 +327,8 @@ def text(t):
         except (TypeError, ValueError):
             out.append(f"All {len(legs)} win: {chance_text(allwin)}.")
     # 2026-11-28: the full note once, not on every leg (29 of 38 legs carried it in a dry run)
+    if any(PTS_REB_TAG in x.get("label", "") for x in legs):
+        out.append(PTS_REB_NOTE)
     if any(NHL_SOG_TAG in x.get("label", "") for x in legs):
         out.append(NHL_SOG_NOTE)
         rest = without_heavy_nhl(legs)
@@ -881,8 +883,10 @@ def _early_et(start):
     return t.hour < 15
 
 
-PTS_REB_NOTE = (" -- note: NBA Pts + Reb at -1000 or shorter won 39/52 (75%) against 94% priced, 19.4 points short"
-                " (z -4.18) -- all from Oct 21 to Nov 5; none graded since, so one half only (README 2026-11-27, caution)")
+PTS_REB_TAG = " -- note: NBA Pts + Reb (see below)"
+PTS_REB_NOTE = ("Note on the legs marked 'NBA Pts + Reb': NBA Pts + Reb at -1000 or shorter won 39/52 (75%) against"
+                " 94% priced, 19.4 points short (z -4.18) -- all from Oct 21 to Nov 5; none graded since, so one half"
+                " only (README 2026-11-27, caution, not a cut).")
 
 
 NHL_SOG_TAG = " -- note: heavy NHL shots (see below)"
@@ -932,8 +936,8 @@ def nba_notes(t):
     """Information-only notes on NBA legs (README 2026-11-27): a note, never a cut."""
     for legs in (t.get("games") or {}).values():
         for L in legs:
-            if L.get("lg") == "nba" and L.get("market") == "Pts + Reb" and "Pts + Reb at -1000" not in L.get("label", ""):
-                L["label"] = L["label"] + PTS_REB_NOTE
+            if L.get("lg") == "nba" and L.get("market") == "Pts + Reb" and PTS_REB_TAG not in L.get("label", ""):
+                L["label"] = L["label"] + PTS_REB_TAG
     return t
 
 
