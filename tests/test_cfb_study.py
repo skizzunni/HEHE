@@ -31,6 +31,24 @@ class CfbStudyTest(unittest.TestCase):
                  odds=dict(home=-200, away=170, total=44.5, under=-110))
         self.assertEqual(len(C.merge([{"9": g}, [dict(g)]])), 1)
 
+    def test_main_prints_the_verdict(self):
+        import io
+        import json
+        import os
+        import tempfile
+        from contextlib import redirect_stdout
+        g = lambda i, day, h, a, tot: dict(id=str(i), day=day, home=dict(score=h), away=dict(score=a),
+                                           odds=dict(home=-200, away=170, total=tot, under=-110))
+        games = {"1": g(1, "2024-10-05", 10, 14, 40.5), "2": g(2, "2025-10-04", 30, 24, 44.5)}
+        path = os.path.join(tempfile.mkdtemp(), "h.json")
+        json.dump(games, open(path, "w"))
+        out = io.StringIO()
+        with redirect_stdout(out):
+            C.main([path])
+        text = out.getvalue()
+        self.assertIn("2 games, seasons 2024, 2025", text)
+        self.assertIn("-- not ahead in every season", text)      # 2024 under won, 2025 under lost
+
 
 if __name__ == "__main__":
     unittest.main()
