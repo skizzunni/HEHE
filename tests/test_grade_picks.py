@@ -399,6 +399,14 @@ class BoxNoteTest(unittest.TestCase):
             dict(athlete={"displayName": "Jalen Green"}, stats=[], reason="INJURY")]}]}]}}
         self.assertEqual(G._box_note(dnp, "Jalen Green"), "")
 
+
+class RecordLineTest(unittest.TestCase):
+    def test_points_to_live_only_while_open(self):
+        self.assertEqual(G.record_line(dict(won=3, lost=1, push=0, open=0, units=0.4)),
+                         "Record 3-1, 0 open, +0.40 units at $1 a pick")
+        self.assertTrue(G.record_line(dict(won=0, lost=0, push=1, open=35, units=0.0))
+                        .endswith("(add --live for each open leg's count so far)"))
+
 if __name__ == "__main__":
     unittest.main()
 

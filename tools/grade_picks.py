@@ -340,6 +340,15 @@ def main(path, get=None):
     return picks, results, summary(picks, results)
 
 
+def record_line(s):
+    """'Record 3-1, 2 open, +0.40 units at $1 a pick' -- with a pointer to --live
+    while legs are open (2026-11-28: a plain run showed 35 OPEN legs and no
+    progress, though --live shows each leg's count so far)."""
+    return (f"Record {s['won']}-{s['lost']}" + (f"-{s['push']}" if s["push"] else "")
+            + f", {s['open']} open, {s['units']:+.2f} units at $1 a pick"
+            + (" (add --live for each open leg's count so far)" if s["open"] else ""))
+
+
 def _once(get):
     """A fetch that reads each URL once per round: legs on the same game share
     one ESPN call (13 legs on 4 games were 13 calls every 2 minutes)."""
@@ -806,5 +815,4 @@ if __name__ == "__main__":
     picks, results, s = main(sys.argv[1])
     for p, r in zip(picks, results):
         print(f"{r.upper():5} {p.get('label') or p}")
-    print(f"Record {s['won']}-{s['lost']}" + (f"-{s['push']}" if s["push"] else "")
-          + f", {s['open']} open, {s['units']:+.2f} units at $1 a pick")
+    print(record_line(s))
