@@ -19,6 +19,7 @@ class OtherSide(unittest.TestCase):
         import grade_picks as G
         L = O.legs(O.dogs(ROWS))[0]
         self.assertEqual((L["kind"], L["team"], L["line"]), ("spread", "PHI", 8.5))
+        self.assertIn("road dog;", L["label"])                 # the saved leg says which kind, as the card does
         self.assertEqual(G.grade(L, {"PHI": 20, "DAL": 27}, True, {}), "won")      # lost by 7, +8.5 covers
         self.assertEqual(G.grade(L, {"PHI": 10, "DAL": 27}, True, {}), "lost")
 

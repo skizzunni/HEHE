@@ -83,7 +83,8 @@ def dogs(rows):
 
 
 def legs(found):
-    return [dict(label=f"{dog} +{pts:g} ({r['game']}; spread price assumed -110 -- check your book)",
+    return [dict(label=f"{dog} +{pts:g} ({r['game']}; {'home' if dog == r.get('home') else 'road'} dog;"
+                       f" spread price assumed -110 -- check your book)",
                  id=str(r.get("id")), lg="nfl", kind="spread", team=dog, line=pts, price=-110)
             for r, dog, pts in found]
 
