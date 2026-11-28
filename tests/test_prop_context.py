@@ -119,6 +119,15 @@ class PropContextTest(unittest.TestCase):
         self.assertEqual(rows[("-1000 to -1499", "second")], (1, 1))
         self.assertNotIn(("-500 to -999", "first"), rows)
 
+    def test_mins_and_short_icetime(self):
+        self.assertEqual(C._mins("17:27"), 17.45)
+        self.assertIsNone(C._mins("--"))
+        self.assertIsNone(C._mins(None))
+        # two earlier box scores are not enough (min_games 3): the prop is left out, not guessed
+        boxes = {"1": {"a b": ("C", 15.0)}, "2": {"a b": ("C", 16.0)}, "3": {"a b": ("C", 22.0)}}
+        props = [dict(gid=f"nhl:{i}", name="A B", date=f"2026-11-0{i}") for i in "123"]
+        self.assertEqual(C.icetime_tag(props, boxes), [])
+
 
 if __name__ == "__main__":
     unittest.main()
