@@ -15,7 +15,10 @@ Bands follow the safest ticket's cuts: NBA props -2500 or shorter, NHL props
 under or over its ESPN pickcenter total (README row 2026-11-28: the NBA legs'
 shortfall came from games that went under their total -- known only after).
 
-  python3 tools/forward_check.py [--since 2026-11-24] [--root work] [--scoring]
+`--days` adds each day's count by league and band, so a band that ran short
+one night can be told from one that runs short every night.
+
+  python3 tools/forward_check.py [--since 2026-11-24] [--root work] [--scoring] [--days]
 """
 import glob
 import math
@@ -69,6 +72,18 @@ def _z(t):
     imp = [implied(pr) for pr, _ in t]
     ex, v = sum(imp), sum(i * (1 - i) for i in imp)
     return won, len(t), ex, (won - ex) / math.sqrt(v) if v else 0.0
+
+
+def by_day(found):
+    """[(day, league, band, won, n)] -- each day's settled legs by league and band."""
+    rows = []
+    for day in sorted({d for d, _, _ in found}):
+        for lg, cut in CUTS.items():
+            for heavy in (True, False):
+                t = [w for (d, l, _), (pr, w, *_) in found.items() if d == day and l == lg and (pr <= cut) == heavy]
+                if t:
+                    rows.append((day, lg, f"{cut} or shorter" if heavy else f"longer than {cut}", sum(t), len(t)))
+    return rows
 
 
 def by_scoring(found, scoring):
@@ -139,6 +154,10 @@ def main(argv):
           + (f" (could not grade: {', '.join(skipped)})" if skipped else ""))
     for lg, band, won, n, ex, z in table(found):
         print(f"  {lg} {band}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})")
+    if "--days" in argv:
+        print("by day:")
+        for day, lg, band, won, n in by_day(found):
+            print(f"  {day} {lg} {band}: {won}/{n}")
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")

@@ -20,6 +20,14 @@ class ForwardCheckTest(unittest.TestCase):
         self.assertEqual(rows[("nhl", "-1500 or shorter")], (0, 1))
         self.assertEqual(rows[("nhl", "longer than -1500")], (1, 1))
 
+    def test_by_day(self):
+        found = {("11-27", "nhl", "A"): (-2000, False, "1"), ("11-27", "nhl", "B"): (-2000, True, "1"),
+                 ("11-28", "nhl", "A"): (-2200, False, "2"), ("11-28", "nba", "C"): (-3000, True, "3")}
+        rows = F.by_day(found)
+        self.assertIn(("11-27", "nhl", "-1500 or shorter", 1, 2), rows)
+        self.assertIn(("11-28", "nhl", "-1500 or shorter", 0, 1), rows)
+        self.assertIn(("11-28", "nba", "-2500 or shorter", 1, 1), rows)
+
     def test_by_scoring(self):
         found = {("11-27", "nba", "A"): (-2500, False, "1"), ("11-27", "nba", "B"): (-2500, True, "1"),
                  ("11-27", "nba", "C"): (-2500, True, "2"), ("11-27", "nba", "D"): (-2500, True, None)}
