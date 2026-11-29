@@ -73,6 +73,10 @@ class ForwardCheckTest(unittest.TestCase):
         self.assertIn("1 settled prop legs, each once per day, from 1 saved tickets", text)   # nov23 left out
         self.assertIn("could not grade:", text)
         self.assertIn("nba -2500 or shorter: 1/1", text)
+        out = io.StringIO()
+        with patch.object(grade_picks, "main", fake), redirect_stdout(out):
+            F.main(["x", "--root", root, "--since", "2026-11-24", "--days"])
+        self.assertIn("11-27 all legs: 1/1 against 1.0 priced", out.getvalue())   # the night's legs together
 
     def test_only_league(self):
         found = {("11-27", "nhl", "A"): (-2000, False, "1"), ("11-27", "nba", "B"): (-3000, True, "2")}
