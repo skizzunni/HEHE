@@ -154,6 +154,10 @@ if __name__ == "__main__":
         folder = args[i + 1] if i + 1 < len(args) else "."
         del args[i:i + 2]
     out = brief(__import__("build_ticket").resolve_day(args[0] if args else None))
+    # 2026-11-29: on tickets saved before the NFL notes became short tags, a
+    # DROP's reason (Gesicki: line pulled at FanDuel) sat past 300 characters
+    # of note text; the long notes are cut to their name
+    out = "\n".join(__import__("grade_picks").short_notes(x) for x in out.split("\n"))
     print(out)
     if folder:
         print(f"\nsaved: {save(out, folder)}")
