@@ -99,5 +99,18 @@ class SharedTextTest(unittest.TestCase):
         self.assertTrue(PB.shared_text(["A", "B"]).endswith(": A, B"))
 
 
+
+class ShortenTest(unittest.TestCase):
+    def test_drop_reason_follows_a_short_note(self):
+        import pregame_brief as PB
+        line = ("    DROP    Mike Gesicki: 5+ Receiving Yards -900 (87%) -- note: early kickoff (before 3 PM ET) -- NFL"
+                " props there ran 7.9 / 4.6 points under their price by date half vs about even later in the day"
+                " (README 2026-11-27, on watch) -- this line is no longer posted at FanDuel")
+        out = PB.shorten("header\n" + line)
+        self.assertEqual(out.split("\n")[1], "    DROP    Mike Gesicki: 5+ Receiving Yards -900 (87%) -- note: early"
+                                             " kickoff -- this line is no longer posted at FanDuel")
+        self.assertEqual(out.split("\n")[0], "header")
+
+
 if __name__ == "__main__":
     unittest.main()
