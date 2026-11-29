@@ -117,6 +117,9 @@ class ByGameTest(unittest.TestCase):
         self.assertEqual(B.nights(book), "night by night:\n  nba: overs short of the price on 2 of 2 nights, "
                                          "unders short of the price on 1 of 2 nights, overs short in 1 of 1 games")
         self.assertEqual(B.nights({}), "")
+        # a night with only overs graded is not counted as an unders night short of its price
+        one = dict([mk("a", "2026-11-27", "over", "lost"), mk("b", "2026-11-28", "over", "won")])
+        self.assertIn("unders short of the price on 0 of 2 nights", B.nights(one))
 
     def test_grade_prints_totals(self):
         import io
