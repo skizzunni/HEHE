@@ -8,7 +8,10 @@ season verdict. This reproduces them from two kinds of history file:
   * tools/nba_history.py output (LEAGUE=football/college-football; odds keys
     home / away / home_spread / total / under).
 
-  python3 tools/cfb_study.py FILE [FILE ...]
+`--below N` moves the low-total cut (default 45), so another cutoff can be
+checked season by season without editing the script.
+
+  python3 tools/cfb_study.py [--below 45] FILE [FILE ...]
 """
 import datetime as dt
 import json
@@ -100,10 +103,15 @@ def merge(files):
 
 
 def main(paths):
+    below = 45
+    if "--below" in paths:
+        i = paths.index("--below")
+        below = float(paths[i + 1])
+        paths = paths[:i] + paths[i + 2:]
     rows = merge([json.load(open(p)) for p in paths])
     print(f"{len(rows)} games, seasons {', '.join(sorted({r['season'] for r in rows}))}")
-    lt = low_total_unders(rows)
-    print("unders at totals under 45: " + "; ".join(f"{s} {u:.1f}% on {n} ({r:+.1f}%)" for s, (n, u, r) in lt.items())
+    lt = low_total_unders(rows, below)
+    print(f"unders at totals under {below:g}: " + "; ".join(f"{s} {u:.1f}% on {n} ({r:+.1f}%)" for s, (n, u, r) in lt.items())
           + (" -- ahead in every season" if lt and all(r > 0 for _, _, r in lt.values()) else " -- not ahead in every season"))
     for name, pick in (("rivalry week (Nov 22-30)", lambda r: rivalry(r["day"])),
                        ("other weeks", lambda r: not rivalry(r["day"]))):

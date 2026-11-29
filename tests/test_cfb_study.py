@@ -48,6 +48,11 @@ class CfbStudyTest(unittest.TestCase):
         text = out.getvalue()
         self.assertIn("2 games, seasons 2024, 2025", text)
         self.assertIn("-- not ahead in every season", text)      # 2024 under won, 2025 under lost
+        out = io.StringIO()
+        with redirect_stdout(out):
+            C.main(["--below", "42", path])
+        self.assertIn("unders at totals under 42: 2024 100.0% on 1", out.getvalue())   # 44.5 now left out
+        self.assertNotIn("2025", out.getvalue().split("\n")[1])
 
 
 if __name__ == "__main__":
