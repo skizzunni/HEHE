@@ -475,10 +475,16 @@ def slate(folder, get=None):
                                   if os.path.basename(f) in NAMES else 0, f))
     for f in files:
         picks = load(f)
-        head = brief(f, get)[0]
+        rows = brief(f, get)
+        head = rows[0]
         all_won = head.startswith(f"{len(picks)} won")
         out.append(f"{NAMES.get(os.path.basename(f), os.path.basename(f))}, {len(picks)} legs: {head}"
                    + (" -- every leg won" if all_won and picks else ""))
+        # 2026-11-29: every lost leg has to be explained at the end of the
+        # night; the counts alone sent that back to a second, per-file lookup
+        lost = [r[5:].strip() for r in rows[1:] if r.startswith("LOST")]
+        if lost:
+            out.append("  lost: " + "; ".join(lost))
         if os.path.basename(f) == "ticket.json":
             b = band_split(f, get)
             if b:
