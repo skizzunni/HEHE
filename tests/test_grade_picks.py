@@ -314,6 +314,31 @@ class PropTest(unittest.TestCase):
                                "WON Murray 5+ -- had 5 in 20 min (final: SAC 36, SA 35) -- ESPN took back a counted stat once mid-game",
                                "all picks settled: 1-0; all won: YES"])
 
+    def test_correction_count_survives_a_rearm(self):
+        """The live watch is re-armed every 30 minutes: a correction seen by one
+        run must still be named on the settle line printed by the next."""
+        import copy
+        import json
+        import tempfile
+        path = os.path.join(tempfile.mkdtemp(), "t.json")
+        json.dump([dict(label="Murray 5+", id="1", lg="nba", kind="prop", player="Keegan Murray", stat="PTS", line=5, price=-500)],
+                  open(path, "w"))
+        lower = copy.deepcopy(BOX)
+        lower["boxscore"]["players"][0]["statistics"][0]["athletes"][0]["stats"][1] = "4"
+        frames, state = [BOX, lower], {"i": 0}
+
+        def stop(s):
+            state["i"] += 1
+            if state["i"] >= len(frames):
+                raise KeyboardInterrupt                      # the first run ends (Monitor expiry)
+        out = []
+        with self.assertRaises(KeyboardInterrupt):
+            G.watch(path, get=lambda u: frames[state["i"]], sleep=stop, emit=out.append)
+        out2 = []
+        G.watch(path, get=lambda u: BOX_DONE, sleep=lambda s: None, emit=out2.append)   # the re-armed run
+        self.assertEqual(out2[0], "WON Murray 5+ -- had 5 in 20 min (final: SAC 36, SA 35)"
+                                  " -- ESPN took back a counted stat once mid-game")
+
     def test_corrections_wording(self):
         self.assertEqual(G._corrections(0), "")
         self.assertEqual(G._corrections(2), " -- ESPN took back a counted stat twice mid-game")
