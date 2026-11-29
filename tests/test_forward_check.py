@@ -75,6 +75,13 @@ class ForwardCheckTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             F.only_league(found, "mlb")
 
+    def test_matching_keeps_tagged_legs(self):
+        a = dict(label="A: 2+ Assists -1800 -- caution: big favourite in this game (blowout minutes)")
+        b = dict(label="B: 5+ Points -3000")
+        got = F.matching([("11-28", [a, b], ["won", "lost"])], "Big Favourite")
+        self.assertEqual(got, [("11-28", [a], ["won"])])
+        self.assertEqual(F.matching([("11-28", [a], ["won"])], None), [("11-28", [a], ["won"])])
+
     def test_implied_and_day(self):
         self.assertAlmostEqual(F.implied("-1500"), 0.9375)
         self.assertAlmostEqual(F.implied("+150"), 0.4)

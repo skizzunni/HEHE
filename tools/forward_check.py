@@ -21,7 +21,11 @@ one night can be told from one that runs short every night.
 `--league nhl` (or nba, nfl) keeps one league's legs only, so a night's
 check of one band does not need the whole table.
 
-  python3 tools/forward_check.py [--since 2026-11-24] [--root work] [--scoring] [--days] [--league nhl]
+`--match TEXT` keeps only legs whose saved label carries TEXT (a caution or
+note tag, e.g. "big favourite"), so a tag the ticket prints can be checked
+against the record it claims.
+
+  python3 tools/forward_check.py [--since 2026-11-24] [--root work] [--scoring] [--days] [--league nhl] [--match TEXT]
 """
 import glob
 import math
@@ -125,6 +129,18 @@ def only_league(found, lg):
     return {k: v for k, v in found.items() if k[1] == lg}
 
 
+def matching(graded, text):
+    """graded [(day, picks, results)] with only the legs whose full label
+    (tags included) contains text; None keeps all."""
+    if not text:
+        return graded
+    out = []
+    for day, picks, results in graded:
+        kept = [(p, r) for p, r in zip(picks, results) if text.lower() in p.get("label", "").lower()]
+        out.append((day, [p for p, _ in kept], [r for _, r in kept]))
+    return out
+
+
 def grade_one(path, grade_fn):
     """(picks, results) for one saved ticket, or None when it cannot be read
     or graded -- one bad file (a half-written save, a feed down) must not
@@ -162,6 +178,7 @@ def main(argv):
                     graded.append((day,) + g)
                 else:
                     skipped.append(os.path.relpath(path))
+    graded = matching(graded, argv[argv.index("--match") + 1] if "--match" in argv else None)
     found = only_league(legs(graded), argv[argv.index("--league") + 1] if "--league" in argv else None)
     print(f"{len(found)} settled prop legs, each once per day, from {len(graded)} saved tickets"
           + (f" (could not grade: {', '.join(skipped)})" if skipped else ""))
