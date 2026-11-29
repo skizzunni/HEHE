@@ -583,6 +583,8 @@ class NflNotesTest(unittest.TestCase):
         self.assertEqual(t["games"]["A @ B"][0]["label"].count("early kickoff"), 1)
         self.assertNotIn("early kickoff", t["games"]["C @ D"][0]["label"])
         self.assertEqual(len(B.safest(t)["games"]["A @ B"]), 1)          # a note, never a cut
+        out = B.text(dict(games=t["games"], left_off=[]))
+        self.assertEqual(out.count("ran 7.9 / 4.6 points under"), 1)       # the full note once, below the legs
 
     def test_three_plus_catches_noted(self):
         """README 2026-11-27: NFL Receptions 3+ won 68% since Nov 5 against 85%

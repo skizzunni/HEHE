@@ -329,6 +329,8 @@ def text(t):
     # 2026-11-28: the full note once, not on every leg (29 of 38 legs carried it in a dry run)
     if any(PTS_REB_TAG in x.get("label", "") for x in legs):
         out.append(PTS_REB_NOTE)
+    if any(EARLY_NOTE in x.get("label", "") for x in legs):
+        out.append(EARLY_FULL)
     if any(NHL_SOG_TAG in x.get("label", "") for x in legs):
         out.append(NHL_SOG_NOTE)
         rest = without_heavy_nhl(legs)
@@ -870,8 +872,11 @@ CATCH3_NOTE = (" -- note: 3+ catches -- 25/37 (68%) since Nov 5 against 85% pric
                " (README 2026-11-27, on watch)")
 
 
-EARLY_NOTE = (" -- note: early kickoff (before 3 PM ET) -- NFL props there ran 7.9 / 4.6 points under their"
-              " price by date half vs about even later in the day (README 2026-11-27, on watch)")
+EARLY_NOTE = " -- note: early kickoff (see below)"
+EARLY_FULL = ("Note on the legs marked 'early kickoff': NFL props in games before 3 PM ET ran 7.9 / 4.6 points under"
+              " their price by date half vs about even later in the day (README 2026-11-27, on watch; a note,"
+              " not a cut). 2026-11-29: printed once here instead of on every early leg (12 of 53 on the Nov 29"
+              " safest ticket carried it).")
 
 
 def _early_et(start):
