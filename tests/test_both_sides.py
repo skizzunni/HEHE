@@ -109,6 +109,15 @@ class ByGameTest(unittest.TestCase):
         self.assertIn("overs short in 1 of 2 games", out)
         self.assertEqual(B.by_game({}), "both sides by day: nothing graded yet")
 
+    def test_nights(self):
+        mk = lambda k, day, side, st: (k, dict(league="nba", date=day, gid="nba:1", side=side,
+                                                status=st, imp=0.5, price="-110"))
+        book = dict([mk("a", "2026-11-27", "over", "lost"), mk("b", "2026-11-27", "under", "won"),
+                     mk("c", "2026-11-28", "over", "lost"), mk("d", "2026-11-28", "under", "lost")])
+        self.assertEqual(B.nights(book), "night by night:\n  nba: overs short of the price on 2 of 2 nights, "
+                                         "unders short of the price on 1 of 2 nights")
+        self.assertEqual(B.nights({}), "")
+
     def test_grade_prints_totals(self):
         import io
         from contextlib import redirect_stdout

@@ -236,6 +236,28 @@ def by_game(book=None, totals=False, get=None):
     return "\n".join(["both sides by league and day:"] + out) if out else "both sides by day: nothing graded yet"
 
 
+def nights(book=None):
+    """Per league, across graded days: on how many nights each side won fewer
+    than its price implied. 2026-11-29: NBA overs were short on both graded
+    nights (z -5.90, -2.50) while unders beat the price on one and matched it
+    on the other -- a one-line tally says whether a lean repeats night after
+    night or rests on one big night."""
+    book = load() if book is None else book
+    done = [e for e in book.values() if e.get("status") in ("won", "lost") and e.get("imp")]
+    out = []
+    for lg in sorted({e.get("league") for e in done}, key=str):
+        days = sorted({e["date"] for e in done if e.get("league") == lg})
+        cells = []
+        for side in ("over", "under"):
+            short = 0
+            for day in days:
+                t = [e for e in done if e.get("league") == lg and e["date"] == day and e["side"] == side]
+                short += bool(t) and sum(e["status"] == "won" for e in t) < sum(e["imp"] for e in t)
+            cells.append(f"{side}s short of the price on {short} of {len(days)} nights")
+        out.append(f"  {lg}: " + ", ".join(cells))
+    return "\n".join(["night by night:"] + out) if out else ""
+
+
 def main(argv):
     cmd = argv[1] if len(argv) > 1 else "report"
     if cmd == "record":
@@ -250,6 +272,7 @@ def main(argv):
         # 2026-11-28: the nightly grade sets each night beside how its games scored
         # (Nov 27 NBA: overs short in 9 of 10, and 8 of 10 games went under their total)
         print(by_game(totals=True))
+        print(nights())
     elif cmd == "markets":
         print(by_market())
     elif cmd == "games":
