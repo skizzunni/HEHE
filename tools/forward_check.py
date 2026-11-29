@@ -93,6 +93,17 @@ def by_day(found):
     return rows
 
 
+def day_totals(found):
+    """[(day, won, n, priced, z)] -- every settled prop leg of the day, all
+    leagues and bands together, against its price. 2026-11-29: the by-day
+    rows split each night six ways; whether a night as a whole ran under the
+    prices was left to adding them up."""
+    rows = []
+    for day in sorted({d for d, _, _ in found}):
+        rows.append((day,) + _z([(pr, w) for (d, _, _), (pr, w, *_) in found.items() if d == day]))
+    return rows
+
+
 def by_scoring(found, scoring):
     """[(league, 'under' | 'over', games, won, n, priced, z)] -- legs split by
     whether their game finished under its total. scoring(lg, event id) ->
@@ -199,6 +210,8 @@ def main(argv):
         print("by day:")
         for day, lg, band, won, n in by_day(found):
             print(f"  {day} {lg} {band}: {won}/{n}")
+        for day, won, n, ex, z in day_totals(found):
+            print(f"  {day} all legs: {won}/{n} against {ex:.1f} priced (z {z:+.2f})")
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")

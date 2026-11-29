@@ -28,6 +28,12 @@ class ForwardCheckTest(unittest.TestCase):
         self.assertIn(("11-28", "nhl", "-1500 or shorter", 0, 1), rows)
         self.assertIn(("11-28", "nba", "-2500 or shorter", 1, 1), rows)
 
+    def test_day_totals(self):
+        found = {("11-27", "nhl", "A"): (-400, False, "1"), ("11-27", "nba", "B"): (-400, True, "2"),
+                 ("11-28", "nhl", "A"): (-400, True, "3")}
+        rows = {d: (w, n, round(ex, 2)) for d, w, n, ex, z in F.day_totals(found)}
+        self.assertEqual(rows, {"11-27": (1, 2, 1.6), "11-28": (1, 1, 0.8)})
+
     def test_by_scoring(self):
         found = {("11-27", "nba", "A"): (-2500, False, "1"), ("11-27", "nba", "B"): (-2500, True, "1"),
                  ("11-27", "nba", "C"): (-2500, True, "2"), ("11-27", "nba", "D"): (-2500, True, None)}
