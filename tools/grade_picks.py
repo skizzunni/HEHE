@@ -18,6 +18,7 @@ graded won / lost / push / open from ESPN's final score, and the file's
 record and flat $1 return are printed.
 """
 import json
+import re
 import os
 import sys
 import urllib.request
@@ -797,6 +798,16 @@ def merged_emit(emit, lock, wait=20.0, timer=None):
     return put
 
 
+_OLD_NOTE = re.compile(r" -- note: (early kickoff|low rushing line|3\+ catches)(?: \([^)]*\))? -- [^\[]*?\(README [^)]*\)")
+
+
+def short_notes(line):
+    """Live-watch lines with the long NFL note cut to its name. 2026-11-29:
+    tickets saved before the notes became short tags print ~150 characters of
+    'early kickoff ... (README 2026-11-27, on watch)' on every settle."""
+    return _OLD_NOTE.sub(lambda m: f" -- note: {m.group(1)}", line)
+
+
 def watch_many(paths, emit=print, watch_fn=None):
     """One watch per ticket file, in parallel, each line tagged with the
     ticket's name -- 2026-11-26: the safest ticket, the backup, the TD list and
@@ -822,7 +833,7 @@ def watch_many(paths, emit=print, watch_fn=None):
 
 if __name__ == "__main__":
     if "--watch" in sys.argv:
-        watch_many([a for a in sys.argv[1:] if a != "--watch"], emit=lambda m: print(m, flush=True))
+        watch_many([a for a in sys.argv[1:] if a != "--watch"], emit=lambda m: print(short_notes(m), flush=True))
         sys.exit(0)
     if "--slate" in sys.argv:
         print("\n".join(slate([a for a in sys.argv[1:] if a != "--slate"][0])))

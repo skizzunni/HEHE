@@ -353,6 +353,21 @@ class PropTest(unittest.TestCase):
         G.main(path, get)
         self.assertEqual(len(calls), len(set(calls)))          # three legs, one game: no URL read twice
 
+    def test_short_notes(self):
+        early = ("REACHED A: 1+ Receptions -1450 (87%) -- note: early kickoff (before 3 PM ET) -- NFL props there ran"
+                 " 7.9 / 4.6 points under their price by date half vs about even later in the day (README 2026-11-27,"
+                 " on watch) -- had 1 (settles when the game ends)")
+        self.assertEqual(G.short_notes(early), "REACHED A: 1+ Receptions -1450 (87%) -- note: early kickoff -- had 1"
+                                               " (settles when the game ends)")
+        rush = ("WON B: 5+ Rushing Yards -1450 (87%) -- note: low rushing line (under 15 yards) -- 24/30 (80%) at -700"
+                " or shorter vs 90% for 15-39 (README 2026-11-26, on watch) -- had 9")
+        self.assertEqual(G.short_notes(rush), "WON B: 5+ Rushing Yards -1450 (87%) -- note: low rushing line -- had 9")
+        catch = ("WON C: 3+ Receptions -1400 (87%) -- note: 3+ catches -- 25/37 (68%) since Nov 5 against 85% priced,"
+                 " 39/44 before (README 2026-11-27, on watch) [props like it 85% on 345] -- had 4")
+        self.assertEqual(G.short_notes(catch), "WON C: 3+ Receptions -1400 (87%) -- note: 3+ catches [props like it 85% on 345] -- had 4")
+        plain = "WON D: 5+ Points -3000 (87%) [props like it 94% on 316] -- note: heavy NHL shots (see below) -- had 9"
+        self.assertEqual(G.short_notes(plain), plain)
+
     def test_corrections_wording(self):
         self.assertEqual(G._corrections(0), "")
         self.assertEqual(G._corrections(2), " -- ESPN took back a counted stat twice mid-game")
