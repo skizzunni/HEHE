@@ -339,6 +339,20 @@ class PropTest(unittest.TestCase):
         self.assertEqual(out2[0], "WON Murray 5+ -- had 5 in 20 min (final: SAC 36, SA 35)"
                                   " -- ESPN took back a counted stat once mid-game")
 
+    def test_main_reads_each_game_once(self):
+        import json
+        import tempfile
+        path = os.path.join(tempfile.mkdtemp(), "t.json")
+        leg = dict(label="a", id="1", lg="nba", kind="prop", player="Keegan Murray", stat="PTS", line=5, price=-500)
+        json.dump([leg, dict(leg, label="b", line=3), dict(leg, label="c", line=1)], open(path, "w"))
+        calls = []
+
+        def get(u):
+            calls.append(u)
+            return BOX_DONE
+        G.main(path, get)
+        self.assertEqual(len(calls), len(set(calls)))          # three legs, one game: no URL read twice
+
     def test_corrections_wording(self):
         self.assertEqual(G._corrections(0), "")
         self.assertEqual(G._corrections(2), " -- ESPN took back a counted stat twice mid-game")

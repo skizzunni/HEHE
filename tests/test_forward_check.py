@@ -62,7 +62,7 @@ class ForwardCheckTest(unittest.TestCase):
         open(os.path.join(root, "slate_nov27", "ticket_safe.json"), "w").write("[]")
         leg = dict(kind="prop", lg="nba", label="A: 5+ Points -3000 (87%)", price="-3000", id="1")
 
-        def fake(path):
+        def fake(path, get=None):
             if path.endswith("ticket_safe.json"):
                 raise ValueError("bad file")
             return [leg], ["won"], {}

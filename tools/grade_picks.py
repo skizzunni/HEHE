@@ -329,6 +329,9 @@ def summary(picks, results):
 
 
 def main(path, get=None):
+    # 2026-11-29: each leg used to fetch its game's summary again (53 legs on
+    # 16 games = 53 ESPN calls per ticket); one read per game per call now
+    get = _once(get)
     picks = load(path)
     results = []
     for p in picks:

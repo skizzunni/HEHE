@@ -185,6 +185,10 @@ def main(argv):
     root = argv[argv.index("--root") + 1] if "--root" in argv else os.path.join(os.path.dirname(HERE), "work")
     since = (argv[argv.index("--since") + 1] if "--since" in argv else "2026-11-24")[5:]
     graded, skipped = [], []
+    # one ESPN read per finished game across every saved ticket (the safest
+    # and backup tickets share most games; 2026-11-29 a full run took over 2 min)
+    shared = grade_picks._once(None)
+    grade_fn = lambda p: grade_picks.main(p, shared)
     for folder in sorted(glob.glob(os.path.join(root, "slate_*"))):
         day = day_of(folder)
         if not day or day < since:
@@ -192,7 +196,7 @@ def main(argv):
         for name in ("ticket_safe.json", "ticket.json"):
             path = os.path.join(folder, name)
             if os.path.exists(path):
-                g = grade_one(path, grade_picks.main)
+                g = grade_one(path, grade_fn)
                 if g:
                     graded.append((day,) + g)
                 else:
