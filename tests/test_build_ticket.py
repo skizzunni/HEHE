@@ -630,6 +630,23 @@ class NhlNotesTest(unittest.TestCase):
         self.assertEqual(B.without_heavy_nhl([cheap]), "")
 
 
+class AllNotesOnceTest(unittest.TestCase):
+    def test_every_note_once_in_order(self):
+        """2026-11-29: five notes are now short tags on the legs with the full
+        text printed below; a ticket carrying all five prints each once."""
+        mk = lambda label, **k: dict(dict(label=label, chance=0.87, price="-1500", kind="prop"), **k)
+        legs = [mk("A: 15+ Pts + Reb -4000" + B.PTS_REB_TAG, lg="nba"),
+                mk("B: 5+ Receiving Yards -1450" + B.EARLY_NOTE, lg="nfl"),
+                mk("C: 5+ Rushing Yards -1450" + B.LOW_RUSH_NOTE, lg="nfl"),
+                mk("D: 3+ Receptions -1400" + B.CATCH3_NOTE, lg="nfl"),
+                mk("E: 1+ Shots on Goal -2000" + B.NHL_SOG_TAG, lg="nhl")]
+        out = B.text(dict(games={"G": legs}, left_off=[]))
+        fulls = [B.PTS_REB_NOTE, B.EARLY_FULL, B.LOW_RUSH_FULL, B.CATCH3_FULL, B.NHL_SOG_NOTE]
+        for f in fulls:
+            self.assertEqual(out.count(f), 1, f[:40])
+        self.assertEqual([out.index(f) for f in fulls], sorted(out.index(f) for f in fulls))
+
+
 class WithoutHeavyNhlTest(unittest.TestCase):
     def test_unpriced_leg_drops_the_payout_not_the_line(self):
         tag = B.NHL_SOG_TAG
