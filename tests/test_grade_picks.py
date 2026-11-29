@@ -309,7 +309,13 @@ class PropTest(unittest.TestCase):
         G.watch(path, get=lambda u: frames[state["i"]], sleep=sleep, emit=out.append)
         self.assertEqual(out, ["REACHED Murray 5+ -- had 5 in 20 min (settles when the game ends)",
                                "BACK BELOW Murray 5+ -- had 4 in 20 min -- the box score was corrected; not won yet",
-                               "WON Murray 5+ -- had 5 in 20 min (final: SAC 36, SA 35)", "all picks settled: 1-0; all won: YES"])
+                               "WON Murray 5+ -- had 5 in 20 min (final: SAC 36, SA 35) -- ESPN took back a counted stat once mid-game",
+                               "all picks settled: 1-0; all won: YES"])
+
+    def test_corrections_wording(self):
+        self.assertEqual(G._corrections(0), "")
+        self.assertEqual(G._corrections(2), " -- ESPN took back a counted stat twice mid-game")
+        self.assertEqual(G._corrections(3), " -- ESPN took back a counted stat 3 times mid-game")
 
 
 NHL_BOX = {"boxscore": {"players": [{"team": {"abbreviation": "MIN"}, "statistics": [

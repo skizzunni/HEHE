@@ -668,6 +668,7 @@ def watch(path, every=120, get=None, sleep=None, emit=print, remember=True):
                     emit(f"REACHED {key}{detail(p, scores, d)} (settles when the game ends)")
                 elif r != "won" and was in ("won", "reached"):
                     seen[key] = "open"
+                    seen[key + "|corr"] = seen.get(key + "|corr", 0) + 1
                     emit(f"BACK BELOW {key}{detail(p, scores, d)} -- the box score was corrected; not won yet")
                 else:
                     continue
@@ -679,7 +680,8 @@ def watch(path, every=120, get=None, sleep=None, emit=print, remember=True):
             elif was != r or not seen.get(key + "|final"):
                 seen[key] = r
                 seen[key + "|final"] = True
-                emit(f"{r.upper()} {key}{detail(p, scores, d)}" + (_standing(picks, seen) if r == "lost" else ""))
+                emit(f"{r.upper()} {key}{detail(p, scores, d)}" + _corrections(seen.get(key + "|corr", 0))
+                     + (_standing(picks, seen) if r == "lost" else ""))
                 if remember:
                     _save_seen(path, seen)
         if not open_n:
@@ -696,6 +698,16 @@ def watch(path, every=120, get=None, sleep=None, emit=print, remember=True):
                     _save_seen(path, seen)
             return seen
         (sleep or time.sleep)(every)
+
+
+def _corrections(n):
+    """' -- ESPN took back a counted stat twice mid-game' on the settle line.
+    2026-11-28: Tkachuk's shot was counted and then removed twice before he
+    lost at 0, and Byfield, Stankoven and Rollins flip-flopped too; the final
+    line alone hid that the leg had looked won."""
+    if not n:
+        return ""
+    return " -- ESPN took back a counted stat " + ("once" if n == 1 else "twice" if n == 2 else f"{n} times") + " mid-game"
 
 
 def _standing(picks, seen):
