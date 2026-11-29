@@ -141,6 +141,14 @@ def matching(graded, text):
     return out
 
 
+def filters_note(lg, text):
+    """' (nhl only; labels with "big favourite")' -- 2026-11-29: a filtered
+    count printed under the same header as the full one reads as the whole
+    record; say which filter is on."""
+    parts = ([f"{lg} only"] if lg else []) + ([f'labels with "{text}"'] if text else [])
+    return f" ({'; '.join(parts)})" if parts else ""
+
+
 def grade_one(path, grade_fn):
     """(picks, results) for one saved ticket, or None when it cannot be read
     or graded -- one bad file (a half-written save, a feed down) must not
@@ -178,9 +186,12 @@ def main(argv):
                     graded.append((day,) + g)
                 else:
                     skipped.append(os.path.relpath(path))
-    graded = matching(graded, argv[argv.index("--match") + 1] if "--match" in argv else None)
-    found = only_league(legs(graded), argv[argv.index("--league") + 1] if "--league" in argv else None)
+    text = argv[argv.index("--match") + 1] if "--match" in argv else None
+    lg = argv[argv.index("--league") + 1] if "--league" in argv else None
+    graded = matching(graded, text)
+    found = only_league(legs(graded), lg)
     print(f"{len(found)} settled prop legs, each once per day, from {len(graded)} saved tickets"
+          + filters_note(lg, text)
           + (f" (could not grade: {', '.join(skipped)})" if skipped else ""))
     for lg, band, won, n, ex, z in table(found):
         print(f"  {lg} {band}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})")

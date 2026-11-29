@@ -82,6 +82,10 @@ class ForwardCheckTest(unittest.TestCase):
         self.assertEqual(got, [("11-28", [a], ["won"])])
         self.assertEqual(F.matching([("11-28", [a], ["won"])], None), [("11-28", [a], ["won"])])
 
+    def test_filters_note(self):
+        self.assertEqual(F.filters_note(None, None), "")
+        self.assertEqual(F.filters_note("nhl", "big favourite"), ' (nhl only; labels with "big favourite")')
+
     def test_implied_and_day(self):
         self.assertAlmostEqual(F.implied("-1500"), 0.9375)
         self.assertAlmostEqual(F.implied("+150"), 0.4)
