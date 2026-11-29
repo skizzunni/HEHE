@@ -329,8 +329,10 @@ def text(t):
     # 2026-11-28: the full note once, not on every leg (29 of 38 legs carried it in a dry run)
     if any(PTS_REB_TAG in x.get("label", "") for x in legs):
         out.append(PTS_REB_NOTE)
-    if any(EARLY_NOTE in x.get("label", "") for x in legs):
-        out.append(EARLY_FULL)
+    # 2026-11-29: each NFL note once below the legs, like the NHL and NBA ones
+    for tag, full in ((EARLY_NOTE, EARLY_FULL), (LOW_RUSH_NOTE, LOW_RUSH_FULL), (CATCH3_NOTE, CATCH3_FULL)):
+        if any(tag in x.get("label", "") for x in legs):
+            out.append(full)
     if any(NHL_SOG_TAG in x.get("label", "") for x in legs):
         out.append(NHL_SOG_NOTE)
         rest = without_heavy_nhl(legs)
@@ -866,10 +868,12 @@ def two_x_legs(t):
 
 
 
-LOW_RUSH_NOTE = (" -- note: low rushing line (under 15 yards) -- 24/30 (80%) at -700 or shorter vs 90% for 15-39"
-                 " (README 2026-11-26, on watch)")
-CATCH3_NOTE = (" -- note: 3+ catches -- 25/37 (68%) since Nov 5 against 85% priced, 39/44 before"
-               " (README 2026-11-27, on watch)")
+LOW_RUSH_NOTE = " -- note: low rushing line (see below)"
+LOW_RUSH_FULL = ("Note on the legs marked 'low rushing line': NFL rushing lines under 15 yards won 24/30 (80%) at -700"
+                 " or shorter vs 90% for 15-39 yards (README 2026-11-26, on watch; a note, not a cut).")
+CATCH3_NOTE = " -- note: 3+ catches (see below)"
+CATCH3_FULL = ("Note on the legs marked '3+ catches': NFL 3+ receptions won 25/37 (68%) since Nov 5 against 85%"
+               " priced, 39/44 before (README 2026-11-27, on watch; a note, not a cut).")
 
 
 EARLY_NOTE = " -- note: early kickoff (see below)"

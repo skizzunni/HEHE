@@ -573,6 +573,8 @@ class NflNotesTest(unittest.TestCase):
         self.assertNotIn("caution:", t["games"]["G"][0]["label"])            # --safest keeps it
         self.assertNotIn("note:", t["games"]["G"][1]["label"])
         self.assertEqual(B.safest(t)["games"]["G"][0]["label"].count("note:"), 1)
+        out = B.text(dict(games=t["games"], left_off=[]))
+        self.assertEqual(out.count("won 24/30 (80%) at -700"), 1)         # the full note once, below the legs
 
     def test_early_kickoff_noted(self):
         L = dict(label="DK Metcalf: 5+ Receiving Yards -1450 (87%)", lg="nfl", kind="prop",
@@ -596,6 +598,7 @@ class NflNotesTest(unittest.TestCase):
         self.assertEqual(t["games"]["G"][0]["label"].count("note: 3+ catches"), 1)
         self.assertNotIn("note:", t["games"]["G"][1]["label"])
         self.assertEqual(len(B.safest(t)["games"]["G"]), 2)
+        self.assertEqual(B.text(dict(games=t["games"], left_off=[])).count("won 25/37 (68%) since Nov 5"), 1)
 
 class NbaNotesTest(unittest.TestCase):
     def test_pts_reb_noted_once(self):
