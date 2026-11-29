@@ -843,15 +843,15 @@ if __name__ == "__main__":
         watch_many([a for a in sys.argv[1:] if a != "--watch"], emit=lambda m: print(short_notes(m), flush=True))
         sys.exit(0)
     if "--slate" in sys.argv:
-        print("\n".join(slate([a for a in sys.argv[1:] if a != "--slate"][0])))
+        print("\n".join(short_notes(x) for x in slate([a for a in sys.argv[1:] if a != "--slate"][0])))
         sys.exit(0)
     if "--brief" in sys.argv:
-        print("\n".join(brief([a for a in sys.argv[1:] if a != "--brief"][0])))
+        print("\n".join(short_notes(x) for x in brief([a for a in sys.argv[1:] if a != "--brief"][0])))
         sys.exit(0)
     if "--live" in sys.argv:
-        print("\n".join(live([a for a in sys.argv[1:] if a != "--live"][0])))
+        print("\n".join(short_notes(x) for x in live([a for a in sys.argv[1:] if a != "--live"][0])))
         sys.exit(0)
     picks, results, s = main(sys.argv[1])
     for p, r in zip(picks, results):
-        print(f"{r.upper():5} {p.get('label') or p}")
+        print(short_notes(f"{r.upper():5} {p.get('label') or p}"))
     print(record_line(s))

@@ -379,6 +379,14 @@ class PropTest(unittest.TestCase):
         plain = "WON D: 5+ Points -3000 (87%) [props like it 94% on 316] -- note: heavy NHL shots (see below) -- had 9"
         self.assertEqual(G.short_notes(plain), plain)
 
+    def test_cli_outputs_use_short_notes(self):
+        """--slate, --brief, --live and the plain grade all print through
+        short_notes (2026-11-29: the plain grade printed Breece Hall's LOST
+        with 150 characters of early-kickoff text)."""
+        src = open(os.path.join(os.path.dirname(__file__), "..", "tools", "grade_picks.py")).read()
+        main_block = src[src.index("if __name__ == " + chr(34) + "__main" + "__" + chr(34)):]
+        self.assertEqual(main_block.count("short_notes("), 5)
+
     def test_corrections_wording(self):
         self.assertEqual(G._corrections(0), "")
         self.assertEqual(G._corrections(2), " -- ESPN took back a counted stat twice mid-game")
