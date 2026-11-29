@@ -482,8 +482,15 @@ def slate(folder, get=None):
         rows = brief(f, get)
         head = rows[0]
         all_won = head.startswith(f"{len(picks)} won")
+        # 2026-11-29: the watch's closing line carried the short-ticket result
+        # ("short 6: 5-1") but the end-of-night --slate did not
+        try:
+            _, res, _ = main(f, get)
+            short_part = _short_clause(picks, res)
+        except Exception:
+            short_part = ""
         out.append(f"{NAMES.get(os.path.basename(f), os.path.basename(f))}, {len(picks)} legs: {head}"
-                   + (" -- every leg won" if all_won and picks else ""))
+                   + (" -- every leg won" if all_won and picks else "") + short_part)
         # 2026-11-29: every lost leg has to be explained at the end of the
         # night; the counts alone sent that back to a second, per-file lookup
         lost = [r[5:].strip() for r in rows[1:] if r.startswith("LOST")]

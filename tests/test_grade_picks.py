@@ -132,6 +132,17 @@ class PropTest(unittest.TestCase):
         self.assertEqual(out[3], "ladder stand-in, 1 legs: 1 won, 0 lost, 0 still open -- every leg won")
         self.assertEqual(len(out), 4)                                            # no lost line when all won
 
+    def test_slate_adds_the_short_ticket_result(self):
+        import json
+        import tempfile
+        from unittest.mock import patch
+        d = tempfile.mkdtemp()
+        leg = dict(label="k", id="1", lg="nba", kind="prop", player="Keegan Murray", stat="PTS", line=5, price=-500)
+        json.dump([leg], open(os.path.join(d, "ticket.json"), "w"))
+        with patch.object(G, "_short_clause", lambda picks, res: "; short 6: 6-0 (all won)"):
+            out = G.slate(d, get=lambda u: BOX_DONE)
+        self.assertTrue(out[0].endswith("-- every leg won; short 6: 6-0 (all won)"), out[0])
+
     def test_watch_picks_up_a_drop_made_while_it_runs(self):
         """A recheck at 6:30 PM may drop a leg after the watch started; the
         next round must leave it out of the record (2026-11-25)."""
