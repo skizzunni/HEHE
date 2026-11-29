@@ -68,6 +68,13 @@ class ForwardCheckTest(unittest.TestCase):
         self.assertIn("could not grade:", text)
         self.assertIn("nba -2500 or shorter: 1/1", text)
 
+    def test_only_league(self):
+        found = {("11-27", "nhl", "A"): (-2000, False, "1"), ("11-27", "nba", "B"): (-3000, True, "2")}
+        self.assertEqual(list(F.only_league(found, "nhl")), [("11-27", "nhl", "A")])
+        self.assertEqual(F.only_league(found, None), found)
+        with self.assertRaises(SystemExit):
+            F.only_league(found, "mlb")
+
     def test_implied_and_day(self):
         self.assertAlmostEqual(F.implied("-1500"), 0.9375)
         self.assertAlmostEqual(F.implied("+150"), 0.4)

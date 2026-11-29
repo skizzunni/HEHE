@@ -18,7 +18,10 @@ shortfall came from games that went under their total -- known only after).
 `--days` adds each day's count by league and band, so a band that ran short
 one night can be told from one that runs short every night.
 
-  python3 tools/forward_check.py [--since 2026-11-24] [--root work] [--scoring] [--days]
+`--league nhl` (or nba, nfl) keeps one league's legs only, so a night's
+check of one band does not need the whole table.
+
+  python3 tools/forward_check.py [--since 2026-11-24] [--root work] [--scoring] [--days] [--league nhl]
 """
 import glob
 import math
@@ -112,6 +115,16 @@ def by_scoring(found, scoring):
     return rows
 
 
+def only_league(found, lg):
+    """found with one league's legs kept; lg None keeps all. An unknown
+    league is an error, not an empty table that reads as 'no losses'."""
+    if lg is None:
+        return found
+    if lg not in CUTS:
+        raise SystemExit(f"--league must be one of {', '.join(CUTS)}, not {lg!r}")
+    return {k: v for k, v in found.items() if k[1] == lg}
+
+
 def grade_one(path, grade_fn):
     """(picks, results) for one saved ticket, or None when it cannot be read
     or graded -- one bad file (a half-written save, a feed down) must not
@@ -149,7 +162,7 @@ def main(argv):
                     graded.append((day,) + g)
                 else:
                     skipped.append(os.path.relpath(path))
-    found = legs(graded)
+    found = only_league(legs(graded), argv[argv.index("--league") + 1] if "--league" in argv else None)
     print(f"{len(found)} settled prop legs, each once per day, from {len(graded)} saved tickets"
           + (f" (could not grade: {', '.join(skipped)})" if skipped else ""))
     for lg, band, won, n, ex, z in table(found):
