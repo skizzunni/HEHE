@@ -115,7 +115,7 @@ class ByGameTest(unittest.TestCase):
         book = dict([mk("a", "2026-11-27", "over", "lost"), mk("b", "2026-11-27", "under", "won"),
                      mk("c", "2026-11-28", "over", "lost"), mk("d", "2026-11-28", "under", "lost")])
         self.assertEqual(B.nights(book), "night by night:\n  nba: overs short of the price on 2 of 2 nights, "
-                                         "unders short of the price on 1 of 2 nights")
+                                         "unders short of the price on 1 of 2 nights, overs short in 1 of 1 games")
         self.assertEqual(B.nights({}), "")
 
     def test_grade_prints_totals(self):

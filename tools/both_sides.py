@@ -254,6 +254,15 @@ def nights(book=None):
                 t = [e for e in done if e.get("league") == lg and e["date"] == day and e["side"] == side]
                 short += bool(t) and sum(e["status"] == "won" for e in t) < sum(e["imp"] for e in t)
             cells.append(f"{side}s short of the price on {short} of {len(days)} nights")
+        # 2026-11-29: the README's "overs short in 13 of 15 games" was summed by
+        # hand from each night's line; a game is the honest unit (see by_game)
+        games = {}
+        for e in done:
+            if e.get("league") == lg and e["side"] == "over":
+                g = games.setdefault(e["gid"], [0, 0.0])
+                g[0] += e["status"] == "won"
+                g[1] += e["imp"]
+        cells.append(f"overs short in {sum(w < ex for w, ex in games.values())} of {len(games)} games")
         out.append(f"  {lg}: " + ", ".join(cells))
     return "\n".join(["night by night:"] + out) if out else ""
 
@@ -277,6 +286,7 @@ def main(argv):
         print(by_market())
     elif cmd == "games":
         print(by_game(totals="--totals" in argv))
+        print(nights())
     else:
         print(report())
 
