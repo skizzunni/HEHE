@@ -699,6 +699,14 @@ class ShortTicketTest(unittest.TestCase):
         small = {"games": {f"G{g}": [mk(g, 0, -1500)] for g in range(7)}}
         self.assertEqual(B.short_text(small), "")            # a 7-leg ticket is short already
         self.assertIn("Short ticket:", B.text(dict(t, left_off=[])))
+        self.assertNotIn("Caution:", out)
+
+    def test_short_ticket_names_its_notes(self):
+        legs = [dict(label="A: 5+ Points -9000 (87%) -- note: heavy NBA (see below)"),
+                dict(label="B: 10+ Pts + Reb -4000 (82%) -- note: NBA Pts + Reb (see below) -- note: heavy NBA (see below)"),
+                dict(label="C: 1+ Shots on Goal -1200 (87%)")]
+        self.assertEqual(B.short_notes(legs), " Caution: 2 of these 3 carry a note (heavy NBA 2, NBA Pts + Reb 1).")
+        self.assertEqual(B.short_notes(legs[2:]), "")
 
 
 if __name__ == "__main__":

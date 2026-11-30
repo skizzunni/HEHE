@@ -283,7 +283,23 @@ def short_text(t, n=SHORT_LEGS):
     allwin = math.prod(L["chance"] for L in pick)
     pays = math.prod(_dec(L["price"]) for L in pick)
     return (f"Short ticket: the {n} safest legs, one per game -- about {100 * allwin:.0f}% all win, pays about "
-            f"{pays:.2f}x -- " + "; ".join(L["label"].split(" (")[0] for L in pick) + "." + SHORT_RECORD)
+            f"{pays:.2f}x -- " + "; ".join(L["label"].split(" (")[0] for L in pick) + "." + SHORT_RECORD
+            + short_notes(pick))
+
+
+def short_notes(pick):
+    """' Caution: 6 of these 6 carry a note (heavy NBA 6).' -- 2026-11-30: the
+    Nov 30 safest ticket's short 6 was six NBA props at -4500 to -9000, every
+    one in the heavy NBA band that ran 60/69 against 67.3 priced; the short
+    line named the legs but not that. '' when none carries a note."""
+    from collections import Counter
+    from forward_check import NOTE
+    c = Counter(m.group(1) for L in pick for m in NOTE.finditer(L.get("label", "")))
+    flagged = sum(1 for L in pick if NOTE.search(L.get("label", "")))
+    if not flagged:
+        return ""
+    return (f" Caution: {flagged} of these {len(pick)} carry a note ("
+            + ", ".join(f"{k} {v}" for k, v in sorted(c.items(), key=lambda x: (-x[1], x[0]))) + ").")
 
 
 def ticket_legs(t):
