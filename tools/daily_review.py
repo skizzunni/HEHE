@@ -615,7 +615,9 @@ def user_tickets_line(root=None, grade_fn=None, last=3):
                          "ticket_safe_ladder.json": "safest ladder stand-in",
                          "ticket_other.json": "other-side card"}.get(os.path.basename(f), "ticket")
                 tag = f"{os.path.basename(d).replace('slate_', '')} {len(picks)}-leg {kind}"
-                state = ("all won" if not sm["lost"] and not sm["open"] else
+                # 2026-11-30: a cashed ticket says what it paid (Nov 29's 5-leg 2x combo, about 2.01x)
+                state = ("all won" + grade_picks._pays(picks).replace(" (pays", ", pays").replace(")", "")
+                         if not sm["lost"] and not sm["open"] else
                          f"{sm['open']} open" if not sm["lost"] else "lost")
                 bits.append(f"{tag} {sm['won']}-{sm['lost']}" + (f"-{sm['push']}" if sm["push"] else "") + f" ({state})")
                 if kind in ("ticket", "safest ticket"):
