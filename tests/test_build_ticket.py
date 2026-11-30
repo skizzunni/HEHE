@@ -608,8 +608,21 @@ class NbaNotesTest(unittest.TestCase):
         t = B.nba_notes(B.nba_notes({"games": {"G": [L, pts]}}))
         self.assertEqual(t["games"]["G"][0]["label"].count(B.PTS_REB_TAG), 1)
         self.assertEqual(B.text(dict(games=t["games"], left_off=[])).count("Pts + Reb at -1000 or shorter won 39/52"), 1)
-        self.assertNotIn("note:", t["games"]["G"][1]["label"])
+        self.assertNotIn(B.PTS_REB_TAG, t["games"]["G"][1]["label"])           # a Points leg: heavy-NBA tag only
         self.assertEqual(len(B.safest(t)["games"]["G"]), 2)
+
+
+class NbaHeavyNoteTest(unittest.TestCase):
+    def test_heavy_nba_tagged_once_and_note_printed_once(self):
+        heavy = dict(label="Keegan Murray: 5+ Points -5000 (87%)", lg="nba", kind="prop", market="Points",
+                     line=5.0, price="-5000", chance=0.87)
+        light = dict(heavy, label="Jalen Brunson: 4+ Assists -1600 (87%)", market="Assists", price="-1600")
+        t = B.nba_notes(B.nba_notes({"games": {"G": [heavy, light]}}))
+        self.assertEqual(t["games"]["G"][0]["label"].count(B.NBA_HEAVY_TAG), 1)
+        self.assertNotIn("note:", t["games"]["G"][1]["label"])
+        self.assertEqual(len(B.safest(t)["games"]["G"]), len(B.safest({"games": {"G": [dict(heavy), light]}})["games"]["G"]))
+        out = B.text(dict(games=t["games"], left_off=[]))
+        self.assertEqual(out.count("NBA props at -2500 or shorter went 60/69"), 1)
 
 
 class NhlNotesTest(unittest.TestCase):

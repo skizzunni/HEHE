@@ -329,6 +329,8 @@ def text(t):
     # 2026-11-28: the full note once, not on every leg (29 of 38 legs carried it in a dry run)
     if any(PTS_REB_TAG in x.get("label", "") for x in legs):
         out.append(PTS_REB_NOTE)
+    if any(NBA_HEAVY_TAG in x.get("label", "") for x in legs):
+        out.append(NBA_HEAVY_NOTE)
     # 2026-11-29: each NFL note once below the legs, like the NHL and NBA ones
     for tag, full in ((EARLY_NOTE, EARLY_FULL), (LOW_RUSH_NOTE, LOW_RUSH_FULL), (CATCH3_NOTE, CATCH3_FULL)):
         if any(tag in x.get("label", "") for x in legs):
@@ -941,12 +943,27 @@ def nhl_notes(t):
     return t
 
 
+NBA_HEAVY_TAG = " -- note: heavy NBA (see below)"
+NBA_HEAVY_NOTE = ("Note on the legs marked 'heavy NBA': NBA props at -2500 or shorter went 60/69 (87%) on the saved"
+                  " tickets Nov 24-29 against 67.3 priced (z -5.62; Nov 24-27 z -2.36, Nov 28-29 z -5.57) -- past the"
+                  " bar in one half only, so a caution, not a cut (README 2026-11-30). The record before Nov 24 had"
+                  " them at 94% on 316: they run below their ~97% price, and forward the gap is wider.")
+
+
 def nba_notes(t):
-    """Information-only notes on NBA legs (README 2026-11-27): a note, never a cut."""
+    """Information-only notes on NBA legs (README 2026-11-27, 2026-11-30): a note, never a cut."""
     for legs in (t.get("games") or {}).values():
         for L in legs:
-            if L.get("lg") == "nba" and L.get("market") == "Pts + Reb" and PTS_REB_TAG not in L.get("label", ""):
+            if L.get("lg") != "nba":
+                continue
+            if L.get("market") == "Pts + Reb" and PTS_REB_TAG not in L.get("label", ""):
                 L["label"] = L["label"] + PTS_REB_TAG
+            try:
+                heavy = L.get("kind", "prop") == "prop" and int(str(L.get("price"))) <= -2500
+            except ValueError:
+                heavy = False
+            if heavy and NBA_HEAVY_TAG not in L.get("label", ""):
+                L["label"] = L["label"] + NBA_HEAVY_TAG
     return t
 
 
