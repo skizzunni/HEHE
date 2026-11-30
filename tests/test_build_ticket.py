@@ -609,6 +609,8 @@ class NbaNotesTest(unittest.TestCase):
         self.assertEqual(t["games"]["G"][0]["label"].count(B.PTS_REB_TAG), 1)
         self.assertEqual(B.text(dict(games=t["games"], left_off=[])).count("Pts + Reb at -1000 or shorter won 39/52"), 1)
         self.assertNotIn(B.PTS_REB_TAG, t["games"]["G"][1]["label"])           # a Points leg: heavy-NBA tag only
+        self.assertIn("Without the 1 NBA Pts + Reb leg (your call, nothing is dropped): 1 leg,",
+                      B.text(dict(games=t["games"], left_off=[])))
         self.assertEqual(len(B.safest(t)["games"]["G"]), 2)
 
 

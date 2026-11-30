@@ -329,6 +329,12 @@ def text(t):
     # 2026-11-28: the full note once, not on every leg (29 of 38 legs carried it in a dry run)
     if any(PTS_REB_TAG in x.get("label", "") for x in legs):
         out.append(PTS_REB_NOTE)
+        # 2026-11-30: the one ticket note running short since it was tagged
+        # (forward_check --notes: 6/8 against 7.8 priced) -- the same choice
+        # the heavy NBA and NHL lines give; the user's call, nothing dropped
+        rest = without_tagged(legs, PTS_REB_TAG, "NBA Pts + Reb")
+        if rest:
+            out.append(rest)
     if any(NBA_HEAVY_TAG in x.get("label", "") for x in legs):
         out.append(NBA_HEAVY_NOTE)
         # 2026-11-30: the same choice the heavy-NHL line gives -- the user's call
