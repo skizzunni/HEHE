@@ -129,7 +129,8 @@ class PropTest(unittest.TestCase):
         self.assertEqual(out[0], "ticket, 2 legs: 1 won, 1 lost, 0 still open")
         self.assertTrue(out[1].startswith("  lost: "), out[1])                   # the lost leg, named
         self.assertEqual(out[2], "  safest bands 0/0, the rest 1/2 (50%)")     # the main ticket's band split
-        self.assertEqual(out[3], "ladder stand-in, 1 legs: 1 won, 0 lost, 0 still open -- every leg won")
+        self.assertEqual(out[3], "ladder stand-in, 1 legs: 1 won, 0 lost, 0 still open -- every leg won"
+                                 " (pays about 1.20x at the saved prices)")
         self.assertEqual(len(out), 4)                                            # no lost line when all won
 
     def test_slate_adds_the_short_ticket_result(self):
@@ -141,7 +142,9 @@ class PropTest(unittest.TestCase):
         json.dump([leg], open(os.path.join(d, "ticket.json"), "w"))
         with patch.object(G, "_short_clause", lambda picks, res: "; short 6: 6-0 (all won)"):
             out = G.slate(d, get=lambda u: BOX_DONE)
-        self.assertTrue(out[0].endswith("-- every leg won; short 6: 6-0 (all won)"), out[0])
+        self.assertTrue(out[0].endswith("-- every leg won (pays about 1.20x at the saved prices); short 6: 6-0 (all won)"), out[0])
+        self.assertEqual(G._pays([dict(price="+150"), dict(price=-200)]), " (pays about 3.75x at the saved prices)")
+        self.assertEqual(G._pays([dict(price=None)]), "")
 
     def test_watch_picks_up_a_drop_made_while_it_runs(self):
         """A recheck at 6:30 PM may drop a leg after the watch started; the

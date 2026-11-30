@@ -490,7 +490,7 @@ def slate(folder, get=None):
         except Exception:
             short_part = ""
         out.append(f"{NAMES.get(os.path.basename(f), os.path.basename(f))}, {len(picks)} legs: {head}"
-                   + (" -- every leg won" if all_won and picks else "") + short_part)
+                   + (" -- every leg won" + _pays(picks) if all_won and picks else "") + short_part)
         # 2026-11-29: every lost leg has to be explained at the end of the
         # night; the counts alone sent that back to a second, per-file lookup
         lost = [r[5:].strip() for r in rows[1:] if r.startswith("LOST")]
@@ -501,6 +501,18 @@ def slate(folder, get=None):
             if b:
                 out.append(b)
     return out
+
+
+def _pays(picks):
+    """' (pays about 2.02x at the saved prices)' for a ticket that cashed --
+    2026-11-29: the backup's 2x combo and ladder stand-in both won and the
+    summary did not say what that paid. '' when a price is missing."""
+    import math
+    try:
+        dec = [1 + (int(p["price"]) / 100 if int(p["price"]) > 0 else 100 / -int(p["price"])) for p in picks]
+    except (KeyError, TypeError, ValueError):
+        return ""
+    return f" (pays about {math.prod(dec):.2f}x at the saved prices)"
 
 
 def in_safest(p):
