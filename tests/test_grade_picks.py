@@ -380,7 +380,9 @@ class PropTest(unittest.TestCase):
                  " 39/44 before (README 2026-11-27, on watch) [props like it 85% on 345] -- had 4")
         self.assertEqual(G.short_notes(catch), "WON C: 3+ Receptions -1400 (87%) -- note: 3+ catches [props like it 85% on 345] -- had 4")
         plain = "WON D: 5+ Points -3000 (87%) [props like it 94% on 316] -- note: heavy NHL shots (see below) -- had 9"
-        self.assertEqual(G.short_notes(plain), plain)
+        self.assertEqual(G.short_notes(plain), plain.replace(" (see below)", ""))   # 2026-11-30: no 'below' live
+        tagged = "WON D: 1+ Shots on Goal -1500 (87%) -- note: heavy NHL shots (see below) -- had 3"
+        self.assertEqual(G.short_notes(tagged), "WON D: 1+ Shots on Goal -1500 (87%) -- note: heavy NHL shots -- had 3")
 
     def test_cli_outputs_use_short_notes(self):
         """--slate, --brief, --live and the plain grade all print through

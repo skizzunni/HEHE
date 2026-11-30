@@ -864,7 +864,9 @@ def short_notes(line):
     """Live-watch lines with the long NFL note cut to its name. 2026-11-29:
     tickets saved before the notes became short tags print ~150 characters of
     'early kickoff ... (README 2026-11-27, on watch)' on every settle."""
-    return _OLD_NOTE.sub(lambda m: f" -- note: {m.group(1)}", line)
+    # 2026-11-30: the live lines read 'note: heavy NHL shots (see below)' with
+    # nothing below them -- the full note is printed under the ticket only
+    return _OLD_NOTE.sub(lambda m: f" -- note: {m.group(1)}", line).replace(" (see below)", "")
 
 
 def watch_many(paths, emit=print, watch_fn=None):
