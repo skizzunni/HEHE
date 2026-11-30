@@ -57,6 +57,14 @@ def legs(graded):
     return out
 
 
+def voids(graded):
+    """Prop legs voided (did not play), each label once per day -- left out of
+    every count; 2026-11-29 Zion Williamson was voided off the safest ticket
+    though he was not on the 12:45 PM injury report."""
+    return len({(day, p.get("label", "").split(" -- ")[0]) for day, picks, results in graded
+                for p, r in zip(picks, results) if p.get("kind") == "prop" and r == "push"})
+
+
 def table(found):
     """[(league, band, won, n, priced, z)] by league and band."""
     rows = []
@@ -210,6 +218,7 @@ def main(argv):
     found = only_league(legs(graded), lg)
     print(f"{len(found)} settled prop legs, each once per day, from {len(graded)} saved tickets"
           + filters_note(lg, text)
+          + (f"; {voids(graded)} void (did not play) left out" if voids(graded) else "")
           + (f" (could not grade: {', '.join(skipped)})" if skipped else ""))
     for lg, band, won, n, ex, z in table(found):
         print(f"  {lg} {band}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})")

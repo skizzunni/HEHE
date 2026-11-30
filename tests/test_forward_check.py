@@ -28,6 +28,12 @@ class ForwardCheckTest(unittest.TestCase):
         self.assertIn(("11-28", "nhl", "-1500 or shorter", 0, 1), rows)
         self.assertIn(("11-28", "nba", "-2500 or shorter", 1, 1), rows)
 
+    def test_voids_counted_once_per_day(self):
+        z = dict(kind="prop", label="Zion Williamson: 15+ Pts + Reb -4000 -- note: x")
+        graded = [("11-29", [z], ["push"]), ("11-29", [dict(z, label="Zion Williamson: 15+ Pts + Reb -4000")], ["push"]),
+                  ("11-28", [z], ["won"])]
+        self.assertEqual(F.voids(graded), 1)
+
     def test_day_totals(self):
         found = {("11-27", "nhl", "A"): (-400, False, "1"), ("11-27", "nba", "B"): (-400, True, "2"),
                  ("11-28", "nhl", "A"): (-400, True, "3")}
