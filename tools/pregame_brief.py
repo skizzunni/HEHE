@@ -21,6 +21,7 @@ dead feed prints a one-line note, the rest still prints):
 """
 import datetime as dt
 import os
+import re
 import sys
 from zoneinfo import ZoneInfo
 
@@ -75,6 +76,9 @@ def _ticket(day):
     # 2026-11-26: the safest ticket became the main one; both are re-checked.
     parts = [(f"[{os.path.basename(p)}]\n" if len(found) > 1 else "") + recheck_ticket.main(p, day, final=True)
              for p in found]
+    tags = tag_counts(found)
+    if tags:
+        parts.append(tags)
     both = shared_players(found)
     if both:
         parts.append(shared_text(both))
@@ -99,6 +103,30 @@ def shared_players(paths):
         except (OSError, ValueError):
             return []
     return sorted(set.intersection(*sets)) if len(sets) > 1 else []
+
+
+_TAG = re.compile(r" -- note: (.+?)(?= \(| \[| --|$)")
+
+
+def tag_counts(paths):
+    """'ticket_safe.json: 53 legs, flagged: 12 early kickoff, ...' per ticket.
+    2026-11-30: the caution tags (heavy NBA 60/69, heavy NHL shots, early
+    kickoff, ...) sat on single legs; the brief gave no count of how many
+    flagged legs each ticket carries before the games start."""
+    import json
+    from collections import Counter
+    out = []
+    for p in paths:
+        try:
+            legs = json.load(open(p))
+        except (OSError, ValueError):
+            continue
+        if not legs:
+            continue
+        c = Counter(m.group(1) for L in legs for m in [_TAG.search(L.get("label", ""))] if m)
+        body = ", ".join(f"{n} {t}" for t, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))) or "none"
+        out.append(f"{os.path.basename(p)}: {len(legs)} legs, flagged: {body}")
+    return "\n".join(out)
 
 
 def _other(day):
