@@ -91,6 +91,9 @@ class ForwardCheckTest(unittest.TestCase):
         got = F.matching([("11-28", [a, b], ["won", "lost"])], "Big Favourite")
         self.assertEqual(got, [("11-28", [a], ["won"])])
         self.assertEqual(F.matching([("11-28", [a], ["won"])], None), [("11-28", [a], ["won"])])
+        c = dict(label="C: 1+ Receptions -1000")
+        got = F.matching([("11-29", [a, b, c], ["won", "lost", "lost"])], ": 5+ Points|: 1+ Receptions")
+        self.assertEqual(got, [("11-29", [b, c], ["lost", "lost"])])
 
     def test_filters_note(self):
         self.assertEqual(F.filters_note(None, None), "")

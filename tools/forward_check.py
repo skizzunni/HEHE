@@ -23,7 +23,7 @@ check of one band does not need the whole table.
 
 `--match TEXT` keeps only legs whose saved label carries TEXT (a caution or
 note tag, e.g. "big favourite"), so a tag the ticket prints can be checked
-against the record it claims.
+against the record it claims; "A|B" keeps legs carrying either.
 
   python3 tools/forward_check.py [--since 2026-11-24] [--root work] [--scoring] [--days] [--league nhl] [--match TEXT]
 """
@@ -145,9 +145,12 @@ def matching(graded, text):
     (tags included) contains text; None keeps all."""
     if not text:
         return graded
+    # 2026-11-29: 'A|B' keeps legs carrying either text (Felton 5+ receiving
+    # yards and Shaheed 1+ catches lost the same way: a depth receiver without the ball)
+    parts = [t.lower() for t in text.split("|") if t]
     out = []
     for day, picks, results in graded:
-        kept = [(p, r) for p, r in zip(picks, results) if text.lower() in p.get("label", "").lower()]
+        kept = [(p, r) for p, r in zip(picks, results) if any(t in p.get("label", "").lower() for t in parts)]
         out.append((day, [p for p, _ in kept], [r for _, r in kept]))
     return out
 
