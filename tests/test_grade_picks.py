@@ -503,5 +503,15 @@ class NoteSplitTest(unittest.TestCase):
                          "  by note: NBA Pts + Reb 1/2, early kickoff 1/1; no note 1/1")
         self.assertEqual(G.note_split(picks[2:4], res[2:4]), "")
 
+
+class GameDoneTest(unittest.TestCase):
+    def test_last_leg_of_a_game(self):
+        picks = [dict(label="A", id="g1"), dict(label="B", id="g1"), dict(label="C", id="g2")]
+        seen = {"A": "won", "A|final": True}
+        self.assertEqual(G._game_done(picks, seen, "g1"), "")              # B still open
+        seen.update({"B": "won", "B|final": True})
+        self.assertEqual(G._game_done(picks, seen, "g1"), " -- game done: 2/2 legs won here (ticket now 2-0, 1 to go)")
+        self.assertEqual(G._game_done(picks, seen, None), "")
+
 if __name__ == "__main__":
     unittest.main()

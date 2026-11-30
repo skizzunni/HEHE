@@ -736,7 +736,7 @@ def watch(path, every=120, get=None, sleep=None, emit=print, remember=True):
                 seen[key] = r
                 seen[key + "|final"] = True
                 emit(f"{r.upper()} {key}{detail(p, scores, d)}" + _corrections(seen.get(key + "|corr", 0))
-                     + (_standing(picks, seen) if r == "lost" else ""))
+                     + (_standing(picks, seen) if r == "lost" else _game_done(picks, seen, p.get("id"))))
                 if remember:
                     _save_seen(path, seen)
         if not open_n:
@@ -774,6 +774,20 @@ def _standing(picks, seen):
     # 2026-11-27: Owen Tippett's void (did not play) went uncounted, so the
     # live line and the brief disagreed by one; voids are named now
     return f" (ticket now {w}-{l}" + (f", {v} void" if v else "") + f", {len(keys) - len(fin)} to go)"
+
+
+def _game_done(picks, seen, gid):
+    """' -- game done: 3/3 legs won here (ticket now 6-0, 28 to go)' on the
+    settle line of a game's last leg; '' while any leg of that game is open.
+    2026-11-30: OTT @ NSH's five settles arrived as five separate WON lines
+    with no word that the game was finished or where the ticket stood."""
+    if not gid:
+        return ""
+    keys = [p.get("label") or json.dumps(p, sort_keys=True) for p in picks if p.get("id") == gid]
+    if len(keys) < 2 or not all(seen.get(k + "|final") for k in keys):   # one leg: its own line says it
+        return ""
+    won = sum(seen.get(k) == "won" for k in keys)
+    return f" -- game done: {won}/{len(keys)} legs won here" + _standing(picks, seen)
 
 
 def _short_clause(picks, res):
