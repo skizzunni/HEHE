@@ -34,6 +34,16 @@ class ForwardCheckTest(unittest.TestCase):
                   ("11-28", [z], ["won"])]
         self.assertEqual(F.voids(graded), 1)
 
+    def test_halves_split_at_the_middle_day(self):
+        found = {("11-24", "nba", "A"): (-3000, True, "1"), ("11-25", "nba", "B"): (-3000, False, "2"),
+                 ("11-28", "nba", "C"): (-3000, True, "3"), ("11-29", "nba", "D"): (-3000, True, "4")}
+        rows = F.halves(found)
+        self.assertEqual(len(rows), 1)
+        lg, band, a, b = rows[0]
+        self.assertEqual((lg, band, a[0], a[1], a[2], b[0], b[1], b[2]),
+                         ("nba", "-2500 or shorter", "11-24..11-25", 1, 2, "11-28..11-29", 2, 2))
+        self.assertEqual(F.halves({("11-24", "nba", "A"): (-3000, True, "1")}), [])
+
     def test_day_totals(self):
         found = {("11-27", "nhl", "A"): (-400, False, "1"), ("11-27", "nba", "B"): (-400, True, "2"),
                  ("11-28", "nhl", "A"): (-400, True, "3")}

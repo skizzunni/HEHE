@@ -25,7 +25,7 @@ check of one band does not need the whole table.
 note tag, e.g. "big favourite"), so a tag the ticket prints can be checked
 against the record it claims; "A|B" keeps legs carrying either.
 
-  python3 tools/forward_check.py [--since 2026-11-24] [--root work] [--scoring] [--days] [--league nhl] [--match TEXT]
+  python3 tools/forward_check.py [--since 2026-11-24] [--root work] [--scoring] [--days] [--league nhl] [--match TEXT] [--halves]
 """
 import glob
 import math
@@ -98,6 +98,29 @@ def by_day(found):
                 t = [w for (d, l, _), (pr, w, *_) in found.items() if d == day and l == lg and (pr <= cut) == heavy]
                 if t:
                     rows.append((day, lg, f"{cut} or shorter" if heavy else f"longer than {cut}", sum(t), len(t)))
+    return rows
+
+
+def halves(found):
+    """[(league, band, (first days, won, n, priced, z), (second days, ...))] --
+    the forward legs split at the middle day, so the README's 'z >= 2.8 in
+    both halves' bar is read off one line instead of re-run by hand
+    (2026-11-30: the NBA -2500 band needed a one-off script for -2.36 / -5.57)."""
+    days = sorted({d for d, _, _ in found})
+    if len(days) < 2:
+        return []
+    cut = days[len(days) // 2]
+    rows = []
+    for lg, c in CUTS.items():
+        for heavy in (True, False):
+            parts = []
+            for lo in (True, False):
+                t = [(pr, w) for (d, l, _), (pr, w, *_) in found.items()
+                     if l == lg and (pr <= c) == heavy and (d < cut) == lo]
+                span = [d for d in days if (d < cut) == lo]
+                parts.append((f"{span[0]}..{span[-1]}",) + _z(t) if t else None)
+            if all(parts):
+                rows.append((lg, f"{c} or shorter" if heavy else f"longer than {c}", parts[0], parts[1]))
     return rows
 
 
@@ -228,6 +251,10 @@ def main(argv):
             print(f"  {day} {lg} {band}: {won}/{n}")
         for day, won, n, ex, z in day_totals(found):
             print(f"  {day} all legs: {won}/{n} against {ex:.1f} priced (z {z:+.2f})")
+    if "--halves" in argv:
+        print("by date half (the README bar: z -2.8 or beyond in both halves before a cut):")
+        for lg, band, a, b in halves(found):
+            print(f"  {lg} {band}: {a[0]} {a[1]}/{a[2]} (z {a[4]:+.2f}); {b[0]} {b[1]}/{b[2]} (z {b[4]:+.2f})")
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")
