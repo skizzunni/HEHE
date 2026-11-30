@@ -84,6 +84,25 @@ class ForwardCheckTest(unittest.TestCase):
             F.main(["x", "--root", root, "--since", "2026-11-24", "--days"])
         self.assertIn("11-27 all legs: 1/1 against 1.0 priced", out.getvalue())   # the night's legs together
 
+    def test_main_header_names_voids_and_filters(self):
+        import io
+        import os
+        import tempfile
+        from contextlib import redirect_stdout
+        from unittest.mock import patch
+        import grade_picks
+        root = tempfile.mkdtemp()
+        os.makedirs(os.path.join(root, "slate_nov29"))
+        open(os.path.join(root, "slate_nov29", "ticket.json"), "w").close()
+        won = dict(kind="prop", lg="nhl", label="A: 1+ Shots on Goal -2000", price="-2000", id="1")
+        void = dict(kind="prop", lg="nba", label="Zion Williamson: 15+ Pts + Reb -4000", price="-4000", id="2")
+        out = io.StringIO()
+        with patch.object(grade_picks, "main", lambda p, get=None: ([won, void], ["won", "push"], {})), \
+                redirect_stdout(out):
+            F.main(["x", "--root", root, "--league", "nhl"])
+        self.assertIn("1 settled prop legs, each once per day, from 1 saved tickets (nhl only); "
+                      "1 void (did not play) left out", out.getvalue())
+
     def test_only_league(self):
         found = {("11-27", "nhl", "A"): (-2000, False, "1"), ("11-27", "nba", "B"): (-3000, True, "2")}
         self.assertEqual(list(F.only_league(found, "nhl")), [("11-27", "nhl", "A")])
