@@ -86,7 +86,7 @@ class TagCountsTest(unittest.TestCase):
         import tempfile
         d = tempfile.mkdtemp()
         a, b, e = (os.path.join(d, n) for n in ("ticket_safe.json", "ticket.json", "empty.json"))
-        json.dump([{"label": "X: 10+ Points -- note: heavy NBA (see below)"},
+        json.dump([{"label": "X: 10+ Pts + Reb -- note: NBA Pts + Reb (see below) -- note: heavy NBA (see below)"},
                    {"label": "Y: 2+ Shots -- note: heavy NBA (see below)"},
                    {"label": "Z: 5+ Rushing -- note: early kickoff (before 3 PM ET) -- NFL props there ran"},
                    {"label": "W: 1+ Reception -- note: no ESPN game log found, last-10 check skipped [props 94%]"},
@@ -94,7 +94,7 @@ class TagCountsTest(unittest.TestCase):
         json.dump([{"label": "V: Over 6.5"}], open(b, "w"))
         json.dump([], open(e, "w"))
         self.assertEqual(P.tag_counts([a, b, e, os.path.join(d, "missing.json")]),
-                         "ticket_safe.json: 5 legs, flagged: 2 heavy NBA, 1 early kickoff, "
+                         "ticket_safe.json: 5 legs, flagged: 2 heavy NBA, 1 NBA Pts + Reb, 1 early kickoff, "
                          "1 no ESPN game log found, last-10 check skipped\n"
                          "ticket.json: 1 legs, flagged: none")
 
