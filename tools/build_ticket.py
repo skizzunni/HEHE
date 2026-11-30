@@ -906,8 +906,9 @@ def _early_et(start):
 
 PTS_REB_TAG = " -- note: NBA Pts + Reb (see below)"
 PTS_REB_NOTE = ("Note on the legs marked 'NBA Pts + Reb': NBA Pts + Reb at -1000 or shorter won 39/52 (75%) against"
-                " 94% priced, 19.4 points short (z -4.18) from Oct 21 to Nov 5; on the saved tickets since, 5/6"
-                " (Nov 27-28) -- too few to judge, so still one half only (README 2026-11-27, caution, not a cut).")
+                " 94% priced, 19.4 points short (z -4.18) from Oct 21 to Nov 5; the legs tagged on the saved tickets"
+                " since went 6/8 against 7.8 priced (z -4.09; Nov 28 1/2, Nov 29 5/6 -- forward_check --notes)"
+                " -- past the bar on one night only, so a caution, not a cut (README 2026-11-30).")
 
 
 NHL_SOG_TAG = " -- note: heavy NHL shots (see below)"
