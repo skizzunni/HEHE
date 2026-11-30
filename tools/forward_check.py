@@ -179,6 +179,20 @@ def only_league(found, lg):
     return {k: v for k, v in found.items() if k[1] == lg}
 
 
+def graded_league(graded, lg):
+    """graded [(day, picks, results)] with one league's legs kept; None keeps
+    all. 2026-11-30: --league filtered the band table but not --notes, so
+    every league printed the same no-note line."""
+    if lg is None:
+        return graded
+    only_league({}, lg)                           # same check for an unknown league
+    out = []
+    for day, picks, results in graded:
+        kept = [(p, r) for p, r in zip(picks, results) if p.get("lg") == lg]
+        out.append((day, [p for p, _ in kept], [r for _, r in kept]))
+    return out
+
+
 def matching(graded, text):
     """graded [(day, picks, results)] with only the legs whose full label
     (tags included) contains text; None keeps all."""
@@ -326,9 +340,10 @@ def main(argv):
                   + verdict(a[4], b[4]))
     if "--notes" in argv:
         print("by ticket note (each note's legs since it was first put on a ticket):")
-        for note, won, n, ex, z in by_note(graded):
-            print(f"  {note}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})" + note_halves(graded, note))
-        won, n, ex, z = unflagged(graded)
+        g = graded_league(graded, lg)
+        for note, won, n, ex, z in by_note(g):
+            print(f"  {note}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})" + note_halves(g, note))
+        won, n, ex, z = unflagged(g)
         print(f"  (no note, same tickets: {won}/{n} against {ex:.1f} priced (z {z:+.2f}))")
     if "--scoring" in argv:
         import both_sides

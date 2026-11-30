@@ -167,6 +167,10 @@ class ByNoteTest(unittest.TestCase):
         self.assertTrue(h.startswith("; halves 11-28..11-28 0/1 (z "), h)
         self.assertIn(", 11-29..11-29 1/1 (z ", h)
         self.assertEqual(F.unflagged(graded)[:2], (0, 1))                       # F: 1+ Threes lost; D is a total
+        self.assertEqual(F.by_note(F.graded_league(graded, "nhl")), [])        # every leg here is nba
+        self.assertEqual(F.graded_league(graded, None), graded)
+        with self.assertRaises(SystemExit):
+            F.graded_league(graded, "mlb")
 
 if __name__ == "__main__":
     unittest.main()
