@@ -222,6 +222,20 @@ def by_note(graded):
     return sorted(rows, key=lambda r: r[4])
 
 
+def unflagged(graded):
+    """(won, n, priced, z) for the settled prop legs that carried no ticket
+    note, each label once per day -- the baseline the --notes rows are read
+    against (2026-11-30: flagged legs 68/75 vs no note 98/108 in the daily
+    review; --notes gave the flagged side only)."""
+    seen = {}
+    for day, picks, results in graded:
+        for p, r in zip(picks, results):
+            label = p.get("label", "")
+            if p.get("kind") == "prop" and r in ("won", "lost") and not NOTE.search(label):
+                seen[(day, label.split(" -- ")[0])] = (int(p["price"]), r == "won")
+    return _z(list(seen.values()))
+
+
 def note_halves(graded, note):
     """'; halves 11-28..11-28 1/2 (z -4.21), 11-29..11-29 5/6 (z -2.26) -- one
     half only' -- the note's own days split at the middle, so the README bar
@@ -314,6 +328,8 @@ def main(argv):
         print("by ticket note (each note's legs since it was first put on a ticket):")
         for note, won, n, ex, z in by_note(graded):
             print(f"  {note}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})" + note_halves(graded, note))
+        won, n, ex, z = unflagged(graded)
+        print(f"  (no note, same tickets: {won}/{n} against {ex:.1f} priced (z {z:+.2f}))")
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")
