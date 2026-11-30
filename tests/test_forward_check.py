@@ -190,5 +190,18 @@ class FinalCacheTest(unittest.TestCase):
         self.assertEqual(calls, ["u1", "u2", "u2"])      # the finished game read once, the live one each time
         self.assertEqual(F.final_cache(d, lambda u: None)("u1"), done)   # read back by a new run
 
+
+class NotesTextTest(unittest.TestCase):
+    def test_all_leagues_unless_asked(self):
+        mk = lambda lg, label: dict(label=label, price="-500", kind="prop", lg=lg)
+        graded = [("11-29", [mk("nba", "A: 10+ Points"), mk("nhl", "B: 1+ Shots -- note: heavy NHL shots (see below)"),
+                             mk("nfl", "C: 5+ Rush")], ["won", "won", "lost"])]
+        out = F.notes_text(graded)
+        self.assertIn("heavy NHL shots: 1/1", out)
+        self.assertIn("(no note, same tickets: 1/2 ", out)          # nba and nfl both counted
+        nfl = F.notes_text(graded, "nfl")
+        self.assertNotIn("heavy NHL shots", nfl)
+        self.assertIn("(no note, same tickets: 0/1 ", nfl)
+
 if __name__ == "__main__":
     unittest.main()

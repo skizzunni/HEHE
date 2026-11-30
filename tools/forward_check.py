@@ -179,6 +179,20 @@ def only_league(found, lg):
     return {k: v for k, v in found.items() if k[1] == lg}
 
 
+def notes_text(graded, lg=None):
+    """The --notes block: each note's record and halves, then the no-note
+    baseline, for one league or all. A function so it can be tested: on
+    2026-11-30 a loop above it reused 'lg' and the all-league run quietly
+    printed NFL only (fixed in ee836303)."""
+    g = graded_league(graded, lg)
+    out = ["by ticket note (each note's legs since it was first put on a ticket):"]
+    for note, won, n, ex, z in by_note(g):
+        out.append(f"  {note}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})" + note_halves(g, note))
+    won, n, ex, z = unflagged(g)
+    out.append(f"  (no note, same tickets: {won}/{n} against {ex:.1f} priced (z {z:+.2f}))")
+    return "\n".join(out)
+
+
 def graded_league(graded, lg):
     """graded [(day, picks, results)] with one league's legs kept; None keeps
     all. 2026-11-30: --league filtered the band table but not --notes, so
@@ -370,12 +384,7 @@ def main(argv):
             print(f"  {row_lg} {band}: {a[0]} {a[1]}/{a[2]} (z {a[4]:+.2f}); {b[0]} {b[1]}/{b[2]} (z {b[4]:+.2f})"
                   + verdict(a[4], b[4]))
     if "--notes" in argv:
-        print("by ticket note (each note's legs since it was first put on a ticket):")
-        g = graded_league(graded, lg)
-        for note, won, n, ex, z in by_note(g):
-            print(f"  {note}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})" + note_halves(g, note))
-        won, n, ex, z = unflagged(g)
-        print(f"  (no note, same tickets: {won}/{n} against {ex:.1f} priced (z {z:+.2f}))")
+        print(notes_text(graded, lg))
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")
