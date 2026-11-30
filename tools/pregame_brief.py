@@ -105,7 +105,7 @@ def shared_players(paths):
     return sorted(set.intersection(*sets)) if len(sets) > 1 else []
 
 
-_TAG = re.compile(r" -- note: (.+?)(?= \(| \[| --|$)")
+from forward_check import NOTE as _TAG  # one definition of a ticket note, shared with forward_check --notes
 
 
 def tag_counts(paths):

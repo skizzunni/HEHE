@@ -488,7 +488,7 @@ def slate(folder, get=None):
             _, res, _ = main(f, get)
             short_part = _short_clause(picks, res)
         except Exception:
-            short_part = ""
+            res, short_part = None, ""
         out.append(f"{NAMES.get(os.path.basename(f), os.path.basename(f))}, {len(picks)} legs: {head}"
                    + (" -- every leg won" + _pays(picks) if all_won and picks else "") + short_part)
         # 2026-11-29: every lost leg has to be explained at the end of the
@@ -496,11 +496,37 @@ def slate(folder, get=None):
         lost = [r[5:].strip() for r in rows[1:] if r.startswith("LOST")]
         if lost:
             out.append("  lost: " + "; ".join(lost))
+        notes = note_split(picks, res) if res else ""
+        if notes:
+            out.append(notes)
         if os.path.basename(f) == "ticket.json":
             b = band_split(f, get)
             if b:
                 out.append(b)
     return out
+
+
+def note_split(picks, results):
+    """'  by note: heavy NBA 3/4, early kickoff 5/5; no note 40/42' -- settled
+    legs that carried each ticket note against those with none. 2026-11-30:
+    the notes' forward record needed forward_check --notes after the fact;
+    the end-of-night summary now says whether the flagged legs did worse
+    tonight. '' when no settled leg carries a note."""
+    from forward_check import NOTE
+    from collections import defaultdict
+    tally = defaultdict(lambda: [0, 0])
+    for p, r in zip(picks, results):
+        if r not in ("won", "lost"):
+            continue
+        names = {m.group(1) for m in NOTE.finditer(p.get("label", ""))} or {None}
+        for n in names:
+            tally[n][0] += r == "won"
+            tally[n][1] += 1
+    if set(tally) <= {None}:
+        return ""
+    parts = [f"{n} {w}/{t}" for n, (w, t) in sorted(((k, v) for k, v in tally.items() if k), key=lambda x: x[0])]
+    plain = tally.get(None)
+    return "  by note: " + ", ".join(parts) + (f"; no note {plain[0]}/{plain[1]}" if plain else "")
 
 
 def _pays(picks):

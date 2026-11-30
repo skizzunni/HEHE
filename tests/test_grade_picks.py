@@ -491,6 +491,17 @@ class RecordLineTest(unittest.TestCase):
         self.assertTrue(G.record_line(dict(won=0, lost=0, push=1, open=35, units=0.0))
                         .endswith("(add --live for each open leg's count so far)"))
 
+
+class NoteSplitTest(unittest.TestCase):
+    def test_flagged_vs_plain(self):
+        picks = [dict(label="A: 10+ Pts + Reb -- note: NBA Pts + Reb (see below)"),
+                 dict(label="B: 5+ Rush -- note: early kickoff (before 3 PM ET) -- NFL props ran"),
+                 dict(label="C: 1+ Threes"), dict(label="D: 2+ Shots"),
+                 dict(label="E: 10+ Pts + Reb -- note: NBA Pts + Reb at -1000 or shorter won 39/52")]
+        res = ["lost", "won", "won", "push", "won"]
+        self.assertEqual(G.note_split(picks, res),
+                         "  by note: NBA Pts + Reb 1/2, early kickoff 1/1; no note 1/1")
+        self.assertEqual(G.note_split(picks[2:4], res[2:4]), "")
+
 if __name__ == "__main__":
     unittest.main()
-
