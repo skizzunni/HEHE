@@ -606,6 +606,7 @@ def user_tickets_line(root=None, grade_fn=None, last=3):
         bits = []
         lost = {}
         shorts = []
+        noted = {}
         for d in dirs:
             for f in sorted(glob.glob(os.path.join(d, "ticket*.json"))):
                 picks, res, sm = grade_fn(f)
@@ -625,6 +626,7 @@ def user_tickets_line(root=None, grade_fn=None, last=3):
                     if sh:
                         bits[-1] += f" [{sh}]"
                         shorts.append(sh.endswith("(all won)"))
+                    note_tally(noted, os.path.basename(d), picks, res)
                 for pk, rr in zip(picks, res):
                     if rr == "lost":
                         lost.setdefault((os.path.basename(d), pk.get("label")), (pk, set()))[1].add(kind)
@@ -633,7 +635,31 @@ def user_tickets_line(root=None, grade_fn=None, last=3):
     # 2026-11-28: the short ticket's forward record in one place, not read off each bracket
     tally = (f" Short tickets: {sum(shorts)} of {len(shorts)} all won (each pays about 1.1x; the 38-day"
              " replay still lost money)." if shorts else "")
-    return "Your tickets: " + "; ".join(bits) + "." + tally + (" " + lost_legs_clause(lost) if lost else "")
+    return ("Your tickets: " + "; ".join(bits) + "." + tally + note_clause(noted)
+            + (" " + lost_legs_clause(lost) if lost else ""))
+
+
+def note_tally(noted, day, picks, res):
+    """Settled legs into noted[(day, label)] = (has a ticket note, won), each
+    leg once per day across the ticket and the safest ticket."""
+    from forward_check import NOTE
+    for pk, r in zip(picks, res):
+        if r in ("won", "lost"):
+            label = pk.get("label", "")
+            noted[(day, label.split(" -- ")[0])] = (bool(NOTE.search(label)), r == "won")
+
+
+def note_clause(noted):
+    """' Legs with a caution note: 45/52 (87%); no note: 120/130 (92%).' --
+    2026-11-30: the notes (heavy NBA, heavy NHL shots, Pts + Reb, early
+    kickoff, ...) are cautions, not cuts; this keeps the flagged legs' record
+    beside the rest in the daily review. '' when no settled leg has a note."""
+    f = [w for has, w in noted.values() if has]
+    p = [w for has, w in noted.values() if not has]
+    if not f:
+        return ""
+    pct = lambda x: f"{sum(x)}/{len(x)} ({100 * sum(x) / len(x):.0f}%)"
+    return f" Legs with a caution note: {pct(f)}; no note: {pct(p)}." if p else f" Legs with a caution note: {pct(f)}."
 
 
 def short_ticket_result(picks, res, n=6):

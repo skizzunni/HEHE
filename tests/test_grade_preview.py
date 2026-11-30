@@ -98,6 +98,17 @@ class UserTicketsLineTest(unittest.TestCase):
         self.assertIn("2-leg other-side card 1-0 (all won, pays about 2.40x at the saved prices)",
                       daily_review.user_tickets_line(root, g5))
 
+    def test_note_clause(self):
+        import daily_review as R
+        noted = {}
+        picks = [dict(label="A: 5+ Points -9000 (87%) -- note: heavy NBA (see below)"),
+                 dict(label="B: 1+ Shots -1200 (87%)"), dict(label="C: 1+ Shots -1300 (87%)"),
+                 dict(label="D: 2+ Ast -900 (87%) -- note: heavy NBA (see below)")]
+        R.note_tally(noted, "slate_nov30", picks, ["lost", "won", "lost", "open"])
+        R.note_tally(noted, "slate_nov30", picks[:1], ["lost"])          # same leg on the other ticket: once
+        self.assertEqual(R.note_clause(noted), " Legs with a caution note: 0/1 (0%); no note: 1/2 (50%).")
+        self.assertEqual(R.note_clause({}), "")
+
     def test_short_ticket_tally(self):
         import json
         import tempfile
