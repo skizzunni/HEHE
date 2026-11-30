@@ -287,6 +287,37 @@ def grade_one(path, grade_fn):
         return None
 
 
+def final_cache(folder, get=None):
+    """A fetch that keeps ESPN summaries of finished games on disk (work/ is
+    local, never committed) and reads them back on the next run. 2026-11-30:
+    every --notes / --match / --league run re-read every finished game on ten
+    saved tickets -- over 2 minutes a run, past the shell's limit twice. Only
+    a summary whose game reads completed is kept; --fresh skips the cache."""
+    import hashlib
+    import json
+    import grade_picks
+    get = get or grade_picks._fetch
+
+    def fetch(u):
+        path = os.path.join(folder, hashlib.sha1(u.encode()).hexdigest()[:20] + ".json")
+        try:
+            with open(path) as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            pass
+        d = get(u)
+        comp = (((d or {}).get("header") or {}).get("competitions") or [{}])[0]
+        if ((comp.get("status") or {}).get("type") or {}).get("completed"):
+            try:
+                os.makedirs(folder, exist_ok=True)
+                with open(path, "w") as f:
+                    json.dump(d, f)
+            except OSError:
+                pass                              # a full disk only costs the speed-up
+        return d
+    return fetch
+
+
 def day_of(folder):
     """'slate_nov27' -> '11-27' (sortable within a season); None if unreadable."""
     b = os.path.basename(folder).replace("slate_", "")
@@ -303,7 +334,7 @@ def main(argv):
     graded, skipped = [], []
     # one ESPN read per finished game across every saved ticket (the safest
     # and backup tickets share most games; 2026-11-29 a full run took over 2 min)
-    shared = grade_picks._once(None)
+    shared = grade_picks._once(None if "--fresh" in argv else final_cache(os.path.join(root, ".espn_final")))
     grade_fn = lambda p: grade_picks.main(p, shared)
     for folder in sorted(glob.glob(os.path.join(root, "slate_*"))):
         day = day_of(folder)
@@ -325,18 +356,18 @@ def main(argv):
           + filters_note(lg, text)
           + (f"; {voids(graded)} void (did not play) left out" if voids(graded) else "")
           + (f" (could not grade: {', '.join(skipped)})" if skipped else ""))
-    for lg, band, won, n, ex, z in table(found):
-        print(f"  {lg} {band}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})")
+    for row_lg, band, won, n, ex, z in table(found):
+        print(f"  {row_lg} {band}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})")
     if "--days" in argv:
         print("by day:")
-        for day, lg, band, won, n in by_day(found):
-            print(f"  {day} {lg} {band}: {won}/{n}")
+        for day, row_lg, band, won, n in by_day(found):
+            print(f"  {day} {row_lg} {band}: {won}/{n}")
         for day, won, n, ex, z in day_totals(found):
             print(f"  {day} all legs: {won}/{n} against {ex:.1f} priced (z {z:+.2f})")
     if "--halves" in argv:
         print("by date half (the README bar: z -2.8 or beyond in both halves before a cut):")
-        for lg, band, a, b in halves(found):
-            print(f"  {lg} {band}: {a[0]} {a[1]}/{a[2]} (z {a[4]:+.2f}); {b[0]} {b[1]}/{b[2]} (z {b[4]:+.2f})"
+        for row_lg, band, a, b in halves(found):
+            print(f"  {row_lg} {band}: {a[0]} {a[1]}/{a[2]} (z {a[4]:+.2f}); {b[0]} {b[1]}/{b[2]} (z {b[4]:+.2f})"
                   + verdict(a[4], b[4]))
     if "--notes" in argv:
         print("by ticket note (each note's legs since it was first put on a ticket):")
@@ -348,8 +379,8 @@ def main(argv):
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")
-        for lg, side, games, won, n, ex, z in by_scoring(found, both_sides.scoring):
-            print(f"  {lg} games that went {side} ({games}): {won}/{n} against {ex:.1f} priced (z {z:+.2f})")
+        for row_lg, side, games, won, n, ex, z in by_scoring(found, both_sides.scoring):
+            print(f"  {row_lg} games that went {side} ({games}): {won}/{n} against {ex:.1f} priced (z {z:+.2f})")
 
 
 if __name__ == "__main__":

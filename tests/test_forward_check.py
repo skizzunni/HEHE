@@ -172,5 +172,23 @@ class ByNoteTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             F.graded_league(graded, "mlb")
 
+
+class FinalCacheTest(unittest.TestCase):
+    def test_keeps_finished_games_only(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        calls = []
+        done = {"header": {"competitions": [{"status": {"type": {"completed": True}}}]}}
+        live = {"header": {"competitions": [{"status": {"type": {"completed": False}}}]}}
+        src = {"u1": done, "u2": live}
+        get = lambda u: calls.append(u) or src[u]
+        f = F.final_cache(d, get)
+        self.assertEqual(f("u1"), done)
+        self.assertEqual(f("u1"), done)
+        self.assertEqual(f("u2"), live)
+        self.assertEqual(f("u2"), live)
+        self.assertEqual(calls, ["u1", "u2", "u2"])      # the finished game read once, the live one each time
+        self.assertEqual(F.final_cache(d, lambda u: None)("u1"), done)   # read back by a new run
+
 if __name__ == "__main__":
     unittest.main()
