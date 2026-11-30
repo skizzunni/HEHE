@@ -162,6 +162,10 @@ class ByNoteTest(unittest.TestCase):
         self.assertEqual(rows, {"NBA Pts + Reb": (1, 2), "heavy NHL shots": (1, 1), "early kickoff": (1, 1)})
         self.assertEqual(F.by_note(graded)[0][0], "NBA Pts + Reb")
         self.assertEqual(F.by_note([]), [])
+        self.assertEqual(F.note_halves(graded, "heavy NHL shots"), "")            # one day only
+        h = F.note_halves(graded, "NBA Pts + Reb")
+        self.assertTrue(h.startswith("; halves 11-28..11-28 0/1 (z "), h)
+        self.assertIn(", 11-29..11-29 1/1 (z ", h)
 
 if __name__ == "__main__":
     unittest.main()

@@ -197,11 +197,8 @@ def matching(graded, text):
 NOTE = re.compile(r" -- note: (.+?)(?= \(| \[| --| at [-+]\d|$)")
 
 
-def by_note(graded):
-    """[(note, won, n, priced, z)] -- every settled prop leg carrying a ticket
-    note ('heavy NBA', 'early kickoff', ...), each label once per day, worst z
-    first. 2026-11-30: each note's forward record was read one --match at a
-    time; this lists them all in one run."""
+def _note_legs(graded):
+    """{(note, day, label): (price, won)} -- settled prop legs carrying a ticket note."""
     seen = {}
     for day, picks, results in graded:
         for p, r in zip(picks, results):
@@ -210,10 +207,37 @@ def by_note(graded):
             label = p.get("label", "")
             for m in NOTE.finditer(label):
                 seen[(m.group(1), day, label.split(" -- ")[0])] = (int(p["price"]), r == "won")
+    return seen
+
+
+def by_note(graded):
+    """[(note, won, n, priced, z)] -- every settled prop leg carrying a ticket
+    note ('heavy NBA', 'early kickoff', ...), each label once per day, worst z
+    first. 2026-11-30: each note's forward record was read one --match at a
+    time; this lists them all in one run."""
+    seen = _note_legs(graded)
     rows = []
     for note in sorted({k[0] for k in seen}):
         rows.append((note,) + _z([v for k, v in seen.items() if k[0] == note]))
     return sorted(rows, key=lambda r: r[4])
+
+
+def note_halves(graded, note):
+    """'; halves 11-28..11-28 1/2 (z -4.21), 11-29..11-29 5/6 (z -2.26) -- one
+    half only' -- the note's own days split at the middle, so the README bar
+    reads off the --notes line (2026-11-30: Pts + Reb needed a second --match
+    --halves run). '' with fewer than two days."""
+    seen = {k: v for k, v in _note_legs(graded).items() if k[0] == note}
+    days = sorted({k[1] for k in seen})
+    if len(days) < 2:
+        return ""
+    cut = days[len(days) // 2]
+    parts = []
+    for lo in (True, False):
+        span = [d for d in days if (d < cut) == lo]
+        won, n, _, z = _z([v for k, v in seen.items() if (k[1] < cut) == lo])
+        parts.append((f"{span[0]}..{span[-1]} {won}/{n} (z {z:+.2f})", z))
+    return f"; halves {parts[0][0]}, {parts[1][0]}" + verdict(parts[0][1], parts[1][1])
 
 
 def filters_note(lg, text):
@@ -289,7 +313,7 @@ def main(argv):
     if "--notes" in argv:
         print("by ticket note (each note's legs since it was first put on a ticket):")
         for note, won, n, ex, z in by_note(graded):
-            print(f"  {note}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})")
+            print(f"  {note}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})" + note_halves(graded, note))
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")
