@@ -146,5 +146,22 @@ class ForwardCheckTest(unittest.TestCase):
         self.assertIsNone(F.day_of("work/strategy_lab"))
 
 
+
+class ByNoteTest(unittest.TestCase):
+    def test_notes_counted_once_per_day_worst_first(self):
+        mk = lambda label, price="-500", kind="prop": dict(label=label, price=price, kind=kind, lg="nba")
+        graded = [("11-28", [mk("A: 10+ Pts + Reb -- note: NBA Pts + Reb at -1000 or shorter won 39/52 (75%)"),
+                             mk("B: 2+ Shots -- note: heavy NHL shots (see below)"),
+                             mk("C: 5+ Rush -- note: early kickoff (before 3 PM ET) -- NFL props ran"),
+                             mk("D: Over 210.5", kind="total")],
+                   ["lost", "won", "won", "won"]),
+                  ("11-28", [mk("A: 10+ Pts + Reb -- note: NBA Pts + Reb (see below)")], ["lost"]),
+                  ("11-29", [mk("E: 8+ Pts + Reb -- note: NBA Pts + Reb (see below)"),
+                             mk("F: 1+ Threes")], ["won", "lost"])]
+        rows = {r[0]: r[1:3] for r in F.by_note(graded)}
+        self.assertEqual(rows, {"NBA Pts + Reb": (1, 2), "heavy NHL shots": (1, 1), "early kickoff": (1, 1)})
+        self.assertEqual(F.by_note(graded)[0][0], "NBA Pts + Reb")
+        self.assertEqual(F.by_note([]), [])
+
 if __name__ == "__main__":
     unittest.main()

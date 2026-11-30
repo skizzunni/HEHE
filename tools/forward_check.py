@@ -30,6 +30,7 @@ against the record it claims; "A|B" keeps legs carrying either.
 import glob
 import math
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -193,6 +194,28 @@ def matching(graded, text):
     return out
 
 
+NOTE = re.compile(r" -- note: (.+?)(?= \(| \[| --| at [-+]\d|$)")
+
+
+def by_note(graded):
+    """[(note, won, n, priced, z)] -- every settled prop leg carrying a ticket
+    note ('heavy NBA', 'early kickoff', ...), each label once per day, worst z
+    first. 2026-11-30: each note's forward record was read one --match at a
+    time; this lists them all in one run."""
+    seen = {}
+    for day, picks, results in graded:
+        for p, r in zip(picks, results):
+            if p.get("kind") != "prop" or r not in ("won", "lost"):
+                continue
+            label = p.get("label", "")
+            for m in NOTE.finditer(label):
+                seen[(m.group(1), day, label.split(" -- ")[0])] = (int(p["price"]), r == "won")
+    rows = []
+    for note in sorted({k[0] for k in seen}):
+        rows.append((note,) + _z([v for k, v in seen.items() if k[0] == note]))
+    return sorted(rows, key=lambda r: r[4])
+
+
 def filters_note(lg, text):
     """' (nhl only; labels with "big favourite")' -- 2026-11-29: a filtered
     count printed under the same header as the full one reads as the whole
@@ -263,6 +286,10 @@ def main(argv):
         for lg, band, a, b in halves(found):
             print(f"  {lg} {band}: {a[0]} {a[1]}/{a[2]} (z {a[4]:+.2f}); {b[0]} {b[1]}/{b[2]} (z {b[4]:+.2f})"
                   + verdict(a[4], b[4]))
+    if "--notes" in argv:
+        print("by ticket note (each note's legs since it was first put on a ticket):")
+        for note, won, n, ex, z in by_note(graded):
+            print(f"  {note}: {won}/{n} against {ex:.1f} priced (z {z:+.2f})")
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")
