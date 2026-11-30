@@ -935,17 +935,7 @@ def without_heavy_nhl(legs):
     about 1.6x' -- the ticket with the tagged legs taken out, for the user to
     weigh (2026-11-28: 29 of the dry run's 38 safest legs were tagged). Their
     call; nothing is dropped. '' when no leg is tagged or none would remain."""
-    keep = [x for x in legs if NHL_SOG_TAG not in x.get("label", "")]
-    n = len(legs) - len(keep)
-    if not n or not keep:
-        return ""
-    allwin = math.prod(x["chance"] for x in keep)
-    try:
-        pays = f", pays about {math.prod(_dec(x['price']) for x in keep):.2f}x"
-    except (TypeError, ValueError, KeyError):
-        pays = ""
-    return (f"Without the {n} heavy NHL shots leg{'s' if n != 1 else ''} (your call, nothing is dropped): "
-            f"{len(keep)} leg{'s' if len(keep) != 1 else ''}, {chance_text(allwin)} all win{pays}.")
+    return without_tagged(legs, NHL_SOG_TAG, "heavy NHL shots")
 
 
 def nhl_notes(t):
