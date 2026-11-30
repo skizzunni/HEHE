@@ -124,6 +124,13 @@ def halves(found):
     return rows
 
 
+def verdict(z1, z2, bar=2.8):
+    """' -- PAST THE BAR in both halves' when both halves run short by the
+    README's bar, ' -- one half only' when one does, '' otherwise."""
+    short = [z <= -bar for z in (z1, z2)]
+    return " -- PAST THE BAR in both halves" if all(short) else " -- one half only" if any(short) else ""
+
+
 def day_totals(found):
     """[(day, won, n, priced, z)] -- every settled prop leg of the day, all
     leagues and bands together, against its price. 2026-11-29: the by-day
@@ -254,7 +261,8 @@ def main(argv):
     if "--halves" in argv:
         print("by date half (the README bar: z -2.8 or beyond in both halves before a cut):")
         for lg, band, a, b in halves(found):
-            print(f"  {lg} {band}: {a[0]} {a[1]}/{a[2]} (z {a[4]:+.2f}); {b[0]} {b[1]}/{b[2]} (z {b[4]:+.2f})")
+            print(f"  {lg} {band}: {a[0]} {a[1]}/{a[2]} (z {a[4]:+.2f}); {b[0]} {b[1]}/{b[2]} (z {b[4]:+.2f})"
+                  + verdict(a[4], b[4]))
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")

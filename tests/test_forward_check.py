@@ -44,6 +44,11 @@ class ForwardCheckTest(unittest.TestCase):
                          ("nba", "-2500 or shorter", "11-24..11-25", 1, 2, "11-28..11-29", 2, 2))
         self.assertEqual(F.halves({("11-24", "nba", "A"): (-3000, True, "1")}), [])
 
+    def test_verdict(self):
+        self.assertEqual(F.verdict(-3.0, -2.9), " -- PAST THE BAR in both halves")
+        self.assertEqual(F.verdict(0.38, -5.96), " -- one half only")
+        self.assertEqual(F.verdict(-1.0, -2.0), "")
+
     def test_day_totals(self):
         found = {("11-27", "nhl", "A"): (-400, False, "1"), ("11-27", "nba", "B"): (-400, True, "2"),
                  ("11-28", "nhl", "A"): (-400, True, "3")}
