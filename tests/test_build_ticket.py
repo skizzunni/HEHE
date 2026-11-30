@@ -623,6 +623,8 @@ class NbaHeavyNoteTest(unittest.TestCase):
         self.assertEqual(len(B.safest(t)["games"]["G"]), len(B.safest({"games": {"G": [dict(heavy), light]}})["games"]["G"]))
         out = B.text(dict(games=t["games"], left_off=[]))
         self.assertEqual(out.count("NBA props at -2500 or shorter went 60/69"), 1)
+        self.assertIn("Without the 1 heavy NBA leg (your call, nothing is dropped): 1 leg,", out)
+        self.assertEqual(B.without_tagged([light], B.NBA_HEAVY_TAG, "heavy NBA"), "")
 
 
 class NhlNotesTest(unittest.TestCase):

@@ -331,6 +331,10 @@ def text(t):
         out.append(PTS_REB_NOTE)
     if any(NBA_HEAVY_TAG in x.get("label", "") for x in legs):
         out.append(NBA_HEAVY_NOTE)
+        # 2026-11-30: the same choice the heavy-NHL line gives -- the user's call
+        rest = without_tagged(legs, NBA_HEAVY_TAG, "heavy NBA")
+        if rest:
+            out.append(rest)
     # 2026-11-29: each NFL note once below the legs, like the NHL and NBA ones
     for tag, full in ((EARLY_NOTE, EARLY_FULL), (LOW_RUSH_NOTE, LOW_RUSH_FULL), (CATCH3_NOTE, CATCH3_FULL)):
         if any(tag in x.get("label", "") for x in legs):
@@ -907,6 +911,23 @@ NHL_SOG_NOTE = ("Note on the legs marked 'heavy NHL shots': NHL 1+ shots at -150
                 " heavy band ran closer to its price (195/213, z -1.53 / -1.78) than the -1000 to -1499 band"
                 " (424/492, z -2.49 / -4.05) -- every NHL 1+ shots band runs short of FanDuel's price, so swapping"
                 " heavy legs for cheaper ones is not shown to help (README 2026-11-29, caution, not a cut).")
+
+
+def without_tagged(legs, tag, name):
+    """'Without the N <name> legs (your call, nothing is dropped): ...' -- the
+    ticket with the legs carrying tag taken out. '' when none is tagged or
+    none would remain."""
+    keep = [x for x in legs if tag not in x.get("label", "")]
+    n = len(legs) - len(keep)
+    if not n or not keep:
+        return ""
+    allwin = math.prod(x["chance"] for x in keep)
+    try:
+        pays = f", pays about {math.prod(_dec(x['price']) for x in keep):.2f}x"
+    except (TypeError, ValueError, KeyError):
+        pays = ""
+    return (f"Without the {n} {name} leg{'s' if n != 1 else ''} (your call, nothing is dropped): "
+            f"{len(keep)} leg{'s' if len(keep) != 1 else ''}, {chance_text(allwin)} all win{pays}.")
 
 
 def without_heavy_nhl(legs):
