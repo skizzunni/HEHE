@@ -180,18 +180,20 @@ def main(argv):
     n = int(argv[argv.index("--legs") + 1]) if "--legs" in argv else 7
     rows = both_sides.not_started(slate_sheet.main(day))
     games = {str(g["id"]).split(":")[-1]: g for g in build_ticket._fd_props(rows)}
-    # only games FanDuel has priced (Dec 1: LAC @ PHX had the biggest gap but no props yet)
-    priced = [r for r in rows if len(legs_for(games.get(str(r.get("id")).split(":")[-1]) or {}, r.get("lg"), n)) >= MIN_LEGS]
-    row = hot_game(priced)
-    if not row:
-        print("Script ticket: no priced game on the slate with a posted and a price-blind total.")
-        return None
-    game = games[str(row["id"]).split(":")[-1]]
     try:
         status_fn = build_ticket._report_status(day)
     except Exception as ex:                       # the ticket still builds, and says so
         status_fn = None
         print(f"(injury report unavailable: {type(ex).__name__} -- check every player before betting)")
+    # only games FanDuel has priced (Dec 1: LAC @ PHX had the biggest gap but no props yet), counted
+    # AFTER the injury report -- a game with 5 legs before it and 3 after must not be picked
+    priced = [r for r in rows if len(legs_for(games.get(str(r.get("id")).split(":")[-1]) or {}, r.get("lg"), n,
+                                              status_fn=status_fn)) >= MIN_LEGS]
+    row = hot_game(priced)
+    if not row:
+        print("Script ticket: no priced game on the slate with a posted and a price-blind total.")
+        return None
+    game = games[str(row["id"]).split(":")[-1]]
     t = ticket(row, game, n, status_fn=status_fn)
     if row["lg"] == "nfl":
         try:
