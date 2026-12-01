@@ -47,5 +47,21 @@ class BumpTest(unittest.TestCase):
         self.assertEqual(T.bump_to(game, base, 1.0), base)                                     # already there
 
 
+class TdTest(unittest.TestCase):
+    def test_td_legs_join_the_ticket(self):
+        game = {"id": "nfl:9", "props": [mk("QB", "250+", "-150", "Passing Yards"), mk("RB", "70+", "-150", "Rushing Yards")]}
+        t = T.ticket(dict(lg="nfl", game="A @ B", total=48, blind_total=47), game)
+        base = t["pays"]
+        td = [dict(label="RB: anytime TD -140 (55%)", id="9", lg="nfl", kind="prop", player="RB", stat="TD",
+                   market="Anytime Touchdown Scorer", line=1.0, line_text="1+", price="-140"),
+              dict(label="X: anytime TD None (0%)", price=None)]
+        T.with_td(t, td)
+        self.assertEqual(len(t["td"]), 1)                       # the unpriced one left off
+        self.assertAlmostEqual(t["pays"], base * (1 + 100 / 140))
+        self.assertIn("RB: anytime TD -140", T.text(t))
+        self.assertIn("3 legs", T.text(t))
+        self.assertEqual(T.saved_legs(t, "nfl:9")[0]["stat"], "TD")
+
+
 if __name__ == "__main__":
     unittest.main()

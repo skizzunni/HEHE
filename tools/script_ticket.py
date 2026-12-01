@@ -125,14 +125,30 @@ def text(t):
     out = [f"Script ticket -- {t['match']} ({t['lg'].upper()}), the slate's highest posted total "
            f"({t['total']}); every leg needs this game to run hot:"]
     out += [f"  {p['label']} {p['price']}" for p in t["legs"]]
-    out.append(f"{len(t['legs'])} legs, pays about {t['pays']:.1f}x as one ticket.")
+    out += [f"  {p['label'].split(' (')[0]}" for p in t.get("td") or []]
+    out.append(f"{len(t['legs']) + len(t.get('td') or [])} legs, pays about {t['pays']:.1f}x as one ticket.")
     return "\n".join(out)
+
+
+def with_td(t, td):
+    """Add anytime-TD legs (td_fallback.legs format) to an NFL script ticket:
+    the user's Dec 1 CAR @ TB 111x had both backs to score. Multiplies them
+    into the payout; legs without a usable price are left off."""
+    keep = []
+    for L in td or []:
+        try:
+            t["pays"] *= _dec(int(str(L["price"]).replace("+", "")))
+            keep.append(L)
+        except (KeyError, TypeError, ValueError):
+            continue
+    t["td"] = keep
+    return t
 
 
 def saved_legs(t, gid):
     """grade_picks' file format."""
     import build_ticket
-    return [dict(label=f"{p['label']} {p['price']}", id=str(gid).split(":")[-1], lg=t["lg"], kind="prop",
+    return list(t.get("td") or []) + [dict(label=f"{p['label']} {p['price']}", id=str(gid).split(":")[-1], lg=t["lg"], kind="prop",
                  player=p["name"], stat=build_ticket.STAT.get(p["market"], p["market"]), market=p["market"],
                  line_text=str(p["line"]), line=_num(p["line"]), price=p["price"]) for p in t["legs"]]
 
@@ -154,6 +170,13 @@ def main(argv):
         return None
     game = games[str(row["id"]).split(":")[-1]]
     t = ticket(row, game, n)
+    if row["lg"] == "nfl":
+        try:
+            import td_fallback
+            gid = str(row["id"]).split(":")[-1]
+            with_td(t, td_fallback.legs([g for g in td_fallback.main(day) if str(g["id"]).split(":")[-1] == gid], top=2))
+        except Exception as ex:                   # the yards legs still print
+            print(f"(anytime-TD legs unavailable: {type(ex).__name__})")
     print(text(t))
     # 2026-12-01, user: "I need tickets like these everyday" -- their CAR @ TB combo paid 111x;
     # the same game and players one rung higher on each ladder (nearest -110) pays in that range
@@ -161,6 +184,7 @@ def main(argv):
     big["pays"] = 1.0
     for p in big["legs"]:
         big["pays"] *= _dec(_price(p))
+    with_td(big, t.get("td"))                     # the TD legs ride on the big version too
     if big["legs"] and big["pays"] > t["pays"] * 1.5:
         print("\nBigger version (like your CAR @ TB 111x), same game and players, the shortest legs moved one rung up:\n" + text(big).split("\n", 1)[1])
         if "--save" in argv:
