@@ -63,6 +63,8 @@ class TicketSectionTest(unittest.TestCase):
                 mock.patch.object(recheck_ticket, "main", lambda p, d, final=False: os.path.basename(p)):
             self.assertEqual(P._ticket("2026-11-26"),
                              "[ticket_safe.json]\nticket_safe.json\n\n[ticket.json]\nticket.json")
+            open(os.path.join(os.path.dirname(path), "ticket_script.json"), "w").write("[]")
+            self.assertTrue(P._ticket("2026-11-26").endswith("[ticket_script.json]\nticket_script.json"))
 
     def test_key_absences_section(self):
         import key_absences
