@@ -664,6 +664,8 @@ def detail(pick, scores, summary):
                 # ice time beside the stat: 2026-11-25 Lafreniere lost 1+ shots with 0
                 # in 19:43 -- it tells a full-shift miss from a short night or injury
                 toi = _toi(summary, pick["player"])
+                if toi and not toi.replace(":", "").strip("0"):
+                    toi = None                  # 2026-11-30: Marchenko 'had 2 in 0:00 of ice time' -- a feed gap, not his night
                 return (f" -- had {v:g}" + (f" in {toi} of ice time" if toi else "")
                         + _box_note(summary, pick["player"]) + fin)
             m = player_stat(summary, pick["player"], "MIN") if pick.get("lg") in ("nba", "ncaab", "wnba") else None

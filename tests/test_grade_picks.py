@@ -515,5 +515,17 @@ class GameDoneTest(unittest.TestCase):
         self.assertEqual(G._game_done(picks, seen, "g1"), " -- game done: 2/2 legs won here (ticket now 2-0, 1 to go)")
         self.assertEqual(G._game_done(picks, seen, None), "")
 
+
+class IceTimeTest(unittest.TestCase):
+    def test_zero_ice_time_is_left_out(self):
+        from unittest import mock
+        pick = dict(kind="prop", lg="nhl", player="K M", market="Shots on Goal", line=1)
+        with mock.patch.object(G, "board_value", return_value=(2,)), mock.patch.object(G, "_dnp", return_value=False), \
+                mock.patch.object(G, "_completed", return_value=False), mock.patch.object(G, "_box_note", return_value=""):
+            with mock.patch.object(G, "_toi", return_value="0:00"):
+                self.assertEqual(G.detail(pick, {}, {}), " -- had 2")
+            with mock.patch.object(G, "_toi", return_value="12:05"):
+                self.assertEqual(G.detail(pick, {}, {}), " -- had 2 in 12:05 of ice time")
+
 if __name__ == "__main__":
     unittest.main()
