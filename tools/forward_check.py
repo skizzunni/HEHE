@@ -332,6 +332,22 @@ def final_cache(folder, get=None):
     return fetch
 
 
+# 2026-12-01: --script reads the one-game script tickets (tools/script_ticket.py)
+# instead of the safest and wide tickets -- their own forward record, kept apart
+TICKETS = {False: ("ticket_safe.json", "ticket.json"), True: ("ticket_script.json", "ticket_script_big.json")}
+
+
+def cashed(graded):
+    """[(day, won, settled, all_won)] per graded ticket -- did the whole
+    ticket cash? Voids drop out the way a book drops them."""
+    out = []
+    for day, picks, results in graded:
+        settled = [r for r in results if r in ("won", "lost")]
+        if settled and all(r in ("won", "lost", "push") for r in results):
+            out.append((day, settled.count("won"), len(settled), "lost" not in settled))
+    return out
+
+
 def day_of(folder):
     """'slate_nov27' -> '11-27' (sortable within a season); None if unreadable."""
     b = os.path.basename(folder).replace("slate_", "")
@@ -354,7 +370,7 @@ def main(argv):
         day = day_of(folder)
         if not day or day < since:
             continue
-        for name in ("ticket_safe.json", "ticket.json"):
+        for name in TICKETS["--script" in argv]:
             path = os.path.join(folder, name)
             if os.path.exists(path):
                 g = grade_one(path, grade_fn)
@@ -385,6 +401,10 @@ def main(argv):
                   + verdict(a[4], b[4]))
     if "--notes" in argv:
         print(notes_text(graded, lg))
+    if "--script" in argv:
+        rows = cashed(graded)
+        print(f"script tickets cashed: {sum(r[3] for r in rows)} of {len(rows)} settled"
+              + "".join(f"\n  {d}: {w}/{n} legs" + (" -- CASHED" if a else "") for d, w, n, a in rows))
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")

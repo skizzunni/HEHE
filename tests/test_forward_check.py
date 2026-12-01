@@ -203,5 +203,13 @@ class NotesTextTest(unittest.TestCase):
         self.assertNotIn("heavy NHL shots", nfl)
         self.assertIn("(no note, same tickets: 0/1 ", nfl)
 
+
+class ScriptTest(unittest.TestCase):
+    def test_cashed(self):
+        graded = [("12-01", [{}] * 3, ["won", "won", "push"]), ("12-02", [{}] * 2, ["won", "lost"]),
+                  ("12-03", [{}] * 2, ["won", "open"])]
+        self.assertEqual(F.cashed(graded), [("12-01", 2, 2, True), ("12-02", 1, 2, False)])
+        self.assertEqual(F.TICKETS[True], ("ticket_script.json", "ticket_script_big.json"))
+
 if __name__ == "__main__":
     unittest.main()
