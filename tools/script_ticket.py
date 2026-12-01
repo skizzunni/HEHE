@@ -133,7 +133,14 @@ def ticket(game_row, game, n=7, target=TARGET, lo=LO, hi=HI, status_fn=None):
 def text(t):
     if not t or not t["legs"]:
         return "Script ticket: no game with enough priced milestones today."
-    out = [f"Script ticket -- {t['match']} ({t['lg'].upper()}), the slate's highest posted total "
+    when = ""
+    if t.get("start"):
+        try:
+            import build_ticket
+            when = f", {build_ticket.kickoff_et(t['start'])}"
+        except Exception:
+            when = ""                             # 2026-12-01: the start time is extra; never sink the ticket over it
+    out = [f"Script ticket -- {t['match']} ({t['lg'].upper()}{when}), the slate's highest posted total "
            f"({t['total']}); every leg needs this game to run hot:"]
     out += [f"  {p['label']} {p['price']}" for p in t["legs"]]
     out += [f"  {p['label'].split(' (')[0]}" for p in t.get("td") or []]

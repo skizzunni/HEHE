@@ -33,6 +33,7 @@ class LegsTest(unittest.TestCase):
         t = T.ticket(dict(lg="nba", game="X @ Y", total=220, blind_total=224), game)
         self.assertAlmostEqual(t["pays"], (1 + 100 / 150) ** 2)
         self.assertIn("2 legs, pays about 2.8x", T.text(t))
+        self.assertIn("(NBA, ", T.text(dict(t, start="2026-12-02T00:00Z")))       # kickoff time beside the league
         leg = T.saved_legs(t, "nba:1")[0]
         self.assertEqual((leg["id"], leg["kind"], leg["stat"], leg["line"]), ("1", "prop", "PTS", 20.0))
         self.assertIn("no game", T.text(dict(legs=[])))
