@@ -150,6 +150,21 @@ def _dnp(summary, player):
     return False
 
 
+def _dnp_reason(summary, player):
+    """' (in the box score: DNP, coach's decision)' when ESPN lists the player
+    as did-not-play with a reason; ' (not in the box score at all)' when he is
+    absent. 2026-11-30: three DEN @ DET legs voided -- Paul Reed sat on a
+    coach's decision, Huerter and Braun were not listed at all; the void line
+    said the same thing for both."""
+    for t in ((summary or {}).get("boxscore") or {}).get("players") or []:
+        for cat in t.get("statistics") or []:
+            for a in cat.get("athletes") or []:
+                if _fold((a.get("athlete") or {}).get("displayName")) == _fold(player):
+                    why = (a.get("reason") or "").strip().lower()
+                    return f" (in the box score: DNP, {why})" if why else " (in the box score with no minutes)"
+    return " (not in the box score at all)"
+
+
 def final(lg, gid, get=None, with_clock=False, raw=False):
     """{abbr: score} and completed flag for one game, from ESPN (and the
     game clock text, e.g. "9:51 - 3rd", when with_clock)."""
@@ -655,7 +670,7 @@ def detail(pick, scores, summary):
                 # 2026-11-25: "PUSH CJ Daniels: 5+ Receiving Yards" said nothing --
                 # he was a game-day inactive, absent from the box score: a void
                 if _completed(summary) and _dnp_or_absent(summary, pick["player"]):
-                    return " -- did not play (not in the box score): void, the parlay pays on the rest"
+                    return " -- did not play" + _dnp_reason(summary, pick["player"]) + ": void, the parlay pays on the rest"
                 return ""
             # 2026-11-27: Stamkos lost 1+ shots with 0 in 17:27 -- in a 6-5 shootout;
             # the final score beside a settled prop says what kind of game it was

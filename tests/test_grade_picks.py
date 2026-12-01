@@ -535,5 +535,15 @@ class ProgressTest(unittest.TestCase):
         self.assertEqual(G._progress(picks, {"A": "lost"}), "; ticket: 0 of 3 legs reached or won, 1 lost")
         self.assertEqual(G._progress(picks[:1], {"A": "reached"}), "")
 
+
+class DnpReasonTest(unittest.TestCase):
+    def test_reason_or_absent(self):
+        box = {"boxscore": {"players": [{"statistics": [{"athletes": [
+            {"athlete": {"displayName": "Paul Reed"}, "didNotPlay": True, "reason": "COACH'S DECISION"},
+            {"athlete": {"displayName": "Jalen Duren"}, "didNotPlay": True}]}]}]}}
+        self.assertEqual(G._dnp_reason(box, "Paul Reed"), " (in the box score: DNP, coach's decision)")
+        self.assertEqual(G._dnp_reason(box, "Jalen Duren"), " (in the box score with no minutes)")
+        self.assertEqual(G._dnp_reason(box, "Kevin Huerter"), " (not in the box score at all)")
+
 if __name__ == "__main__":
     unittest.main()
