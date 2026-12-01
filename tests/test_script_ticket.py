@@ -38,5 +38,14 @@ class LegsTest(unittest.TestCase):
         self.assertIn("no game", T.text(dict(legs=[])))
 
 
+class BumpTest(unittest.TestCase):
+    def test_shortest_leg_moves_up_until_goal(self):
+        game = {"props": [mk("A", "20+", "-300"), mk("A", "25+", "+150"), mk("B", "20+", "-150"), mk("B", "25+", "+200")]}
+        base = [game["props"][0], game["props"][2]]
+        out = T.bump_to(game, base, 4.0)
+        self.assertEqual([(p["name"], p["line"]) for p in out], [("A", "25+"), ("B", "20+")])   # 2.5 x 1.67 = 4.2
+        self.assertEqual(T.bump_to(game, base, 1.0), base)                                     # already there
+
+
 if __name__ == "__main__":
     unittest.main()

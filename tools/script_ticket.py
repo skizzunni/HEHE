@@ -30,6 +30,7 @@ MAIN = {"nba": ("Points",), "nhl": ("Shots on Goal",),
 ORDER = ("nfl", "nba", "nhl")
 TARGET, LO, HI = -150, -300, 120
 MIN_LEGS = 5
+BIG = 100
 
 
 def _price(p):
@@ -56,7 +57,7 @@ def hot_game(rows):
     return None
 
 
-def legs_for(game, lg, n=7):
+def legs_for(game, lg, n=7, target=TARGET, lo=LO, hi=HI):
     """[prop] -- one milestone over per main player, nearest -150."""
     props = [p for p in game.get("props") or [] if p.get("market") in MAIN.get(lg, ())
              and str(p.get("line", "")).endswith("+") and _price(p) is not None]
@@ -65,16 +66,39 @@ def legs_for(game, lg, n=7):
         size[p["name"]] = max(size.get(p["name"], 0), _num(p["line"]) or 0)
     out = []
     for name in sorted(size, key=lambda k: -size[k]):
-        mine = [p for p in props if p["name"] == name and LO <= _price(p) <= HI]
+        mine = [p for p in props if p["name"] == name and lo <= _price(p) <= hi]
         if not mine:
             continue
         # one market per player: the market of his biggest line (a QB's passing, a back's rushing)
         mk = max(mine, key=lambda p: _num(p["line"]) or 0)["market"]
-        best = min((p for p in mine if p["market"] == mk), key=lambda p: abs(_price(p) - TARGET))
+        best = min((p for p in mine if p["market"] == mk), key=lambda p: abs(_price(p) - target))
         out.append(best)
         if len(out) >= n:
             break
     return out
+
+
+def bump_to(game, legs, goal):
+    """The same players, each moved one rung up his ladder (same market, the
+    next bigger line), shortest-priced first, until the ticket pays about
+    `goal`x. 2026-12-01: the user's CAR @ TB combo paid 111x."""
+    legs = list(legs)
+
+    def pays(ls):
+        out = 1.0
+        for p in ls:
+            out *= _dec(_price(p))
+        return out
+    for i in sorted(range(len(legs)), key=lambda k: _price(legs[k])):
+        if pays(legs) >= goal:
+            break
+        cur = legs[i]
+        up = [p for p in game.get("props") or [] if p["name"] == cur["name"] and p["market"] == cur["market"]
+              and str(p.get("line", "")).endswith("+") and (_num(p["line"]) or 0) > (_num(cur["line"]) or 0)
+              and _price(p) is not None]
+        if up:
+            legs[i] = min(up, key=lambda p: _num(p["line"]))
+    return legs
 
 
 def _dec(price):
@@ -82,9 +106,9 @@ def _dec(price):
     return 1 + (a / 100 if a > 0 else 100 / -a)
 
 
-def ticket(game_row, game, n=7):
+def ticket(game_row, game, n=7, target=TARGET, lo=LO, hi=HI):
     lg = game_row["lg"]
-    legs = legs_for(game, lg, n)
+    legs = legs_for(game, lg, n, target, lo, hi)
     pays = 1.0
     for p in legs:
         pays *= _dec(_price(p))
@@ -129,6 +153,19 @@ def main(argv):
     game = games[str(row["id"]).split(":")[-1]]
     t = ticket(row, game, n)
     print(text(t))
+    # 2026-12-01, user: "I need tickets like these everyday" -- their CAR @ TB combo paid 111x;
+    # the same game and players one rung higher on each ladder (nearest -110) pays in that range
+    big = dict(t, legs=bump_to(game, t["legs"], BIG))
+    big["pays"] = 1.0
+    for p in big["legs"]:
+        big["pays"] *= _dec(_price(p))
+    if big["legs"] and big["pays"] > t["pays"] * 1.5:
+        print("\nBigger version (like your CAR @ TB 111x), same game and players, the shortest legs moved one rung up:\n" + text(big).split("\n", 1)[1])
+        if "--save" in argv:
+            path = argv[argv.index("--save") + 1].replace(".json", "_big.json")
+            if not os.path.exists(path):
+                json.dump(saved_legs(big, game.get("id", row["id"])), open(path, "w"), indent=1)
+                print(f"saved: {path}")
     if "--save" in argv and t["legs"]:
         path = argv[argv.index("--save") + 1]
         if os.path.exists(path):
