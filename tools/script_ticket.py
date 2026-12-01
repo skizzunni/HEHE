@@ -60,10 +60,21 @@ def hot_game(rows):
     return None
 
 
-def legs_for(game, lg, n=7, target=TARGET, lo=LO, hi=HI):
-    """[prop] -- one milestone over per main player, nearest -150."""
+OFF = ("Out", "Doubtful", "Questionable")
+
+
+def legs_for(game, lg, n=7, target=TARGET, lo=LO, hi=HI, status_fn=None):
+    """[prop] -- one milestone over per main player, nearest -150. Players
+    listed Out / Doubtful / Questionable (status_fn: name -> status) are left
+    off: 2026-11-30 nine legs voided on players who did not play, and one
+    scratch costs a 7-leg one-game ticket a leg it was built around."""
+    def ok(name):
+        try:
+            return not status_fn or status_fn(name) not in OFF
+        except Exception:
+            return True
     props = [p for p in game.get("props") or [] if p.get("market") in MAIN.get(lg, ())
-             and str(p.get("line", "")).endswith("+") and _price(p) is not None]
+             and str(p.get("line", "")).endswith("+") and _price(p) is not None and ok(p.get("name"))]
     size = {}
     for p in props:
         size[p["name"]] = max(size.get(p["name"], 0), _num(p["line"]) or 0)
@@ -109,9 +120,9 @@ def _dec(price):
     return 1 + (a / 100 if a > 0 else 100 / -a)
 
 
-def ticket(game_row, game, n=7, target=TARGET, lo=LO, hi=HI):
+def ticket(game_row, game, n=7, target=TARGET, lo=LO, hi=HI, status_fn=None):
     lg = game_row["lg"]
-    legs = legs_for(game, lg, n, target, lo, hi)
+    legs = legs_for(game, lg, n, target, lo, hi, status_fn)
     pays = 1.0
     for p in legs:
         pays *= _dec(_price(p))
@@ -169,7 +180,12 @@ def main(argv):
         print("Script ticket: no priced game on the slate with a posted and a price-blind total.")
         return None
     game = games[str(row["id"]).split(":")[-1]]
-    t = ticket(row, game, n)
+    try:
+        status_fn = build_ticket._report_status(day)
+    except Exception as ex:                       # the ticket still builds, and says so
+        status_fn = None
+        print(f"(injury report unavailable: {type(ex).__name__} -- check every player before betting)")
+    t = ticket(row, game, n, status_fn=status_fn)
     if row["lg"] == "nfl":
         try:
             import td_fallback

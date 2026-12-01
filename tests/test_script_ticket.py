@@ -63,5 +63,13 @@ class TdTest(unittest.TestCase):
         self.assertEqual(T.saved_legs(t, "nfl:9")[0]["stat"], "TD")
 
 
+class InjuryTest(unittest.TestCase):
+    def test_injured_players_left_off(self):
+        game = {"props": [mk("Star", "25+", "-150"), mk("Hurt", "30+", "-150"), mk("Bench", "10+", "-150")]}
+        st = {"Hurt": "Out", "Bench": "Probable"}.get
+        self.assertEqual([p["name"] for p in T.legs_for(game, "nba", status_fn=st)], ["Star", "Bench"])
+        self.assertEqual(len(T.legs_for(game, "nba", status_fn=lambda n: 1 / 0)), 3)   # a broken report drops nobody
+
+
 if __name__ == "__main__":
     unittest.main()
