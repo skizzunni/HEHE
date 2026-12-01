@@ -212,7 +212,9 @@ def main(argv):
         print("\nBigger version (like your CAR @ TB 111x), same game and players, the shortest legs moved one rung up:\n" + text(big).split("\n", 1)[1])
         if "--save" in argv:
             path = argv[argv.index("--save") + 1].replace(".json", "_big.json")
-            if not os.path.exists(path):
+            if os.path.exists(path):
+                print(f"not saved: {path} already exists (saved tickets are never overwritten)")
+            else:
                 json.dump(saved_legs(big, game.get("id", row["id"])), open(path, "w"), indent=1)
                 print(f"saved: {path}")
     if "--save" in argv and t["legs"]:
