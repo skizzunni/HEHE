@@ -479,7 +479,9 @@ def brief(path, get=None):
 NAMES = {"ticket.json": "ticket", "ticket_2x.json": "2x combo", "ticket_ladder.json": "ladder stand-in",
          "ticket_td.json": "touchdown scorers", "ticket_safe.json": "safest ticket",
          "ticket_safe_2x.json": "safest 2x combo", "ticket_safe_ladder.json": "safest ladder stand-in",
-         "ticket_other.json": "other-side card"}
+         "ticket_other.json": "other-side card",
+         # 2026-12-01: tools/script_ticket.py (user: "I need tickets like these everyday")
+         "ticket_script.json": "script ticket", "ticket_script_big.json": "script ticket, big"}
 
 
 def slate(folder, get=None):

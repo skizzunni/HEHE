@@ -93,6 +93,11 @@ class UserTicketsLineTest(unittest.TestCase):
         res["ticket_other.json"] = dict(won=1, lost=0, push=0, open=0)
         g4 = lambda f: ([{}], [], res[os.path.basename(f)]) if f.endswith("other.json") else g3(f)
         self.assertIn("1-leg other-side card 1-0 (all won)", daily_review.user_tickets_line(root, g4))
+        json.dump([{}], open(os.path.join(d, "ticket_script_big.json"), "w"))
+        res["ticket_script_big.json"] = dict(won=7, lost=0, push=0, open=0)
+        g6 = lambda f: ([{}] * 7, [], res[os.path.basename(f)]) if f.endswith("script_big.json") else g4(f)
+        self.assertIn("7-leg script ticket, big 7-0 (all won)", daily_review.user_tickets_line(root, g6))
+        os.remove(os.path.join(d, "ticket_script_big.json"))
         # a cashed ticket with prices says what it paid (2026-11-30)
         g5 = lambda f: ([{"price": "-500"}, {"price": "+100"}], [], res[os.path.basename(f)]) if f.endswith("other.json") else g3(f)
         self.assertIn("2-leg other-side card 1-0 (all won, pays about 2.40x at the saved prices)",

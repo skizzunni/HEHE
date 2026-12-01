@@ -614,7 +614,8 @@ def user_tickets_line(root=None, grade_fn=None, last=3):
                          "ticket_td.json": "touchdown scorers", "ticket_safe.json": "safest ticket",
                          "ticket_safe_2x.json": "safest 2x combo",
                          "ticket_safe_ladder.json": "safest ladder stand-in",
-                         "ticket_other.json": "other-side card"}.get(os.path.basename(f), "ticket")
+                         "ticket_other.json": "other-side card", "ticket_script.json": "script ticket",
+                         "ticket_script_big.json": "script ticket, big"}.get(os.path.basename(f), "ticket")
                 tag = f"{os.path.basename(d).replace('slate_', '')} {len(picks)}-leg {kind}"
                 # 2026-11-30: a cashed ticket says what it paid (Nov 29's 5-leg 2x combo, about 2.01x)
                 state = ("all won" + grade_picks._pays(picks).replace(" (pays", ", pays").replace(")", "")
