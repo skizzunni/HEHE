@@ -4,10 +4,13 @@ their numbers -- it cashed 111x when the game went 14.5 over its total).
 
 User, 2026-12-01: "I need stuff like this to hit ... Get it done".
 
-How the game is picked: per league, the game where our price-blind total
-(slate_sheet's blind_total) sits furthest ABOVE the posted total -- the game
-our own number expects to score more than the book does. NFL first, then
-NBA, then NHL.
+How the game is picked: per league, the game with the highest posted total
+(the book's own biggest-scoring game). NFL first, then NBA, then NHL.
+2026-12-01 backtest (README): the first rule -- our price-blind total
+furthest above the posted total -- picked games that went OVER only 31 of
+85 times this season (NBA 9/28, NFL 12/29, NHL 10/28) against 42.8 at each
+league's base rate (z -2.56); the highest posted total went over 44/85
+(z +0.27). The gap rule is dropped.
 
 How the legs are picked: the game's main players (ranked by their biggest
 milestone line in the league's main market), one leg each, in that market,
@@ -48,12 +51,12 @@ def _num(line):
 
 
 def hot_game(rows):
-    """The slate row whose blind_total is furthest above its posted total,
-    by league in ORDER; None when no row has both."""
+    """The slate row with the highest posted total, by league in ORDER; None
+    when no row has one. (Not our blind-total gap: see the module note.)"""
     for lg in ORDER:
-        cand = [r for r in rows if r.get("lg") == lg and r.get("total") is not None and r.get("blind_total") is not None]
+        cand = [r for r in rows if r.get("lg") == lg and r.get("total") is not None]
         if cand:
-            return max(cand, key=lambda r: float(r["blind_total"]) - float(r["total"]))
+            return max(cand, key=lambda r: float(r["total"]))
     return None
 
 
@@ -119,9 +122,8 @@ def ticket(game_row, game, n=7, target=TARGET, lo=LO, hi=HI):
 def text(t):
     if not t or not t["legs"]:
         return "Script ticket: no game with enough priced milestones today."
-    gap = float(t["blind_total"]) - float(t["total"])
-    out = [f"Script ticket -- {t['match']} ({t['lg'].upper()}): our number {t['blind_total']} vs the posted "
-           f"total {t['total']} ({gap:+.1f}); every leg needs this game to run hot:"]
+    out = [f"Script ticket -- {t['match']} ({t['lg'].upper()}), the slate's highest posted total "
+           f"({t['total']}); every leg needs this game to run hot:"]
     out += [f"  {p['label']} {p['price']}" for p in t["legs"]]
     out.append(f"{len(t['legs'])} legs, pays about {t['pays']:.1f}x as one ticket.")
     return "\n".join(out)

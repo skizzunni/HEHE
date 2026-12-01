@@ -11,10 +11,10 @@ def mk(name, line, price, market="Points"):
 
 
 class HotGameTest(unittest.TestCase):
-    def test_biggest_gap_league_order(self):
+    def test_highest_total_league_order(self):
         rows = [dict(lg="nba", game="A", total=220, blind_total=225), dict(lg="nba", game="B", total=230, blind_total=229),
                 dict(lg="nhl", game="C", total=5.5, blind_total=8.0)]
-        self.assertEqual(T.hot_game(rows)["game"], "A")          # nba before nhl, then the biggest gap
+        self.assertEqual(T.hot_game(rows)["game"], "B")          # nba before nhl, then the highest total (not the gap)
         rows.append(dict(lg="nfl", game="D", total=40, blind_total=39))
         self.assertEqual(T.hot_game(rows)["game"], "D")          # nfl first
         self.assertIsNone(T.hot_game([dict(lg="nba", total=None, blind_total=None)]))
