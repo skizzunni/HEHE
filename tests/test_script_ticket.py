@@ -1,0 +1,42 @@
+import os
+import sys
+import unittest
+
+sys.path[:0] = [os.path.join(os.path.dirname(__file__), "..", "tools"), os.path.join(os.path.dirname(__file__), "..")]
+import script_ticket as T  # noqa: E402
+
+
+def mk(name, line, price, market="Points"):
+    return dict(name=name, market=market, line=line, price=price, label=f"{name}: {line} {market}")
+
+
+class HotGameTest(unittest.TestCase):
+    def test_biggest_gap_league_order(self):
+        rows = [dict(lg="nba", game="A", total=220, blind_total=225), dict(lg="nba", game="B", total=230, blind_total=229),
+                dict(lg="nhl", game="C", total=5.5, blind_total=8.0)]
+        self.assertEqual(T.hot_game(rows)["game"], "A")          # nba before nhl, then the biggest gap
+        rows.append(dict(lg="nfl", game="D", total=40, blind_total=39))
+        self.assertEqual(T.hot_game(rows)["game"], "D")          # nfl first
+        self.assertIsNone(T.hot_game([dict(lg="nba", total=None, blind_total=None)]))
+
+
+class LegsTest(unittest.TestCase):
+    def test_one_leg_per_player_near_minus_150(self):
+        game = {"props": [mk("Star", "15+", "-3500"), mk("Star", "25+", "-164"), mk("Star", "30+", "+164"),
+                          mk("Star", "u26.5", "-122"), mk("Big", "10+", "-390"), mk("Big", "15+", "+120"),
+                          mk("Star", "5+", "-130", "Assists")]}
+        legs = T.legs_for(game, "nba")
+        self.assertEqual([(p["name"], p["line"]) for p in legs], [("Star", "25+"), ("Big", "15+")])
+
+    def test_ticket_payout_and_saved_format(self):
+        game = {"id": "nba:1", "props": [mk("A", "20+", "-150"), mk("B", "20+", "-150")]}
+        t = T.ticket(dict(lg="nba", game="X @ Y", total=220, blind_total=224), game)
+        self.assertAlmostEqual(t["pays"], (1 + 100 / 150) ** 2)
+        self.assertIn("2 legs, pays about 2.8x", T.text(t))
+        leg = T.saved_legs(t, "nba:1")[0]
+        self.assertEqual((leg["id"], leg["kind"], leg["stat"], leg["line"]), ("1", "prop", "PTS", 20.0))
+        self.assertIn("no game", T.text(dict(legs=[])))
+
+
+if __name__ == "__main__":
+    unittest.main()
