@@ -722,7 +722,7 @@ def watch(path, every=120, get=None, sleep=None, emit=print, remember=True):
                 open_n += 1
                 if r == "won" and was not in ("won", "reached"):
                     seen[key] = "reached"
-                    emit(f"REACHED {key}{detail(p, scores, d)} (settles when the game ends)")
+                    emit(f"REACHED {key}{detail(p, scores, d)} (settles when the game ends)" + _progress(picks, seen))
                 elif r != "won" and was in ("won", "reached"):
                     seen[key] = "open"
                     seen[key + "|corr"] = seen.get(key + "|corr", 0) + 1
@@ -776,6 +776,17 @@ def _standing(picks, seen):
     # 2026-11-27: Owen Tippett's void (did not play) went uncounted, so the
     # live line and the brief disagreed by one; voids are named now
     return f" (ticket now {w}-{l}" + (f", {v} void" if v else "") + f", {len(keys) - len(fin)} to go)"
+
+
+def _progress(picks, seen):
+    """'; ticket: 21 of 34 legs reached or won, 0 lost' on a REACHED line --
+    2026-11-30: thirty REACHED lines across two tickets gave no running sense
+    of how close each ticket was. '' on a one-leg ticket."""
+    if len(picks) < 2:
+        return ""
+    vals = [seen.get(p.get("label") or json.dumps(p, sort_keys=True)) for p in picks]
+    good = sum(v in ("won", "reached") for v in vals)
+    return f"; ticket: {good} of {len(picks)} legs reached or won, {vals.count('lost')} lost"
 
 
 def _game_done(picks, seen, gid):

@@ -261,7 +261,7 @@ class PropTest(unittest.TestCase):
         box = dict(BOX)
         out = []
         G.watch(path, get=lambda u: box, sleep=sleep, emit=out.append)
-        self.assertEqual(out, ["REACHED Murray 5+ -- had 5 in 20 min (settles when the game ends)",
+        self.assertEqual(out, ["REACHED Murray 5+ -- had 5 in 20 min (settles when the game ends); ticket: 1 of 2 legs reached or won, 0 lost",
                                "WON Murray 5+ -- had 5 in 20 min (final: SAC 36, SA 35)", "LOST Murray 9 reb -- had 3 in 20 min (final: SAC 36, SA 35) (ticket now 1-1, 0 to go)", "all picks settled: 1-1; all won: no"])
 
     def test_restarted_watch_does_not_repeat(self):
@@ -526,6 +526,14 @@ class IceTimeTest(unittest.TestCase):
                 self.assertEqual(G.detail(pick, {}, {}), " -- had 2")
             with mock.patch.object(G, "_toi", return_value="12:05"):
                 self.assertEqual(G.detail(pick, {}, {}), " -- had 2 in 12:05 of ice time")
+
+
+class ProgressTest(unittest.TestCase):
+    def test_running_count(self):
+        picks = [dict(label="A"), dict(label="B"), dict(label="C")]
+        self.assertEqual(G._progress(picks, {"A": "won", "B": "reached"}), "; ticket: 2 of 3 legs reached or won, 0 lost")
+        self.assertEqual(G._progress(picks, {"A": "lost"}), "; ticket: 0 of 3 legs reached or won, 1 lost")
+        self.assertEqual(G._progress(picks[:1], {"A": "reached"}), "")
 
 if __name__ == "__main__":
     unittest.main()
