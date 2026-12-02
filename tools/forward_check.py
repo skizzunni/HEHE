@@ -334,7 +334,8 @@ def final_cache(folder, get=None):
 
 # 2026-12-01: --script reads the one-game script tickets (tools/script_ticket.py)
 # instead of the safest and wide tickets -- their own forward record, kept apart
-TICKETS = {False: ("ticket_safe.json", "ticket.json"), True: ("ticket_script.json", "ticket_script_big.json")}
+TICKETS = {False: ("ticket_safe.json", "ticket.json"), True: ("ticket_script.json", "ticket_script_big.json",
+                                                                        "ticket_script_pra.json", "ticket_script_core.json")}
 
 
 def cashed(graded):
@@ -348,7 +349,8 @@ def cashed(graded):
     return out
 
 
-SCRIPT_NAMES = {"ticket_script.json": "script", "ticket_script_big.json": "script, big"}
+SCRIPT_NAMES = {"ticket_script.json": "script", "ticket_script_big.json": "script, big",
+                "ticket_script_pra.json": "script, Pts + Reb + Ast", "ticket_script_core.json": "script, core 4"}
 
 
 def _pays(picks):
