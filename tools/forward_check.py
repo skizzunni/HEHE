@@ -363,7 +363,28 @@ def _pays(picks):
     return out
 
 
-def script_lines(graded, names):
+def _game_line(picks, scoring):
+    """', game went over by 4.5' for a script ticket's one game; '' when unknown.
+    2026-12-02: a script ticket lives or dies on the game running hot -- the
+    record should say whether it did (Dec 1 IND @ CLE went under by 3.5)."""
+    if not scoring:
+        return ""
+    games = {(p.get("lg"), str(p.get("id"))) for p in picks if p.get("id") and p.get("lg")}
+    if len(games) != 1:
+        return ""
+    try:
+        sc = scoring(*games.pop())
+    except Exception:
+        return ""
+    if not sc:
+        return ""
+    pts, total = sc
+    if pts == total:
+        return ", game landed on its total"
+    return f", game went {'over' if pts > total else 'under'} by {abs(pts - total):g}"
+
+
+def script_lines(graded, names, scoring=None):
     """One line per settled script ticket: day, which ticket, legs won, what it
     paid or would have paid. 2026-12-02: the plain '12-01: 2/6 legs' twice did
     not say which line was the 63x and which the 105x."""
@@ -376,6 +397,7 @@ def script_lines(graded, names):
         won = "lost" not in settled
         out.append(f"  {day} {SCRIPT_NAMES.get(name, name)}: {settled.count('won')}/{len(settled)} legs"
                    + (f", {'paid' if won else 'would have paid'} about {x:.0f}x" if x else "")
+                   + _game_line(picks, scoring)
                    + (" -- CASHED" if won else ""))
     return out
 
@@ -438,7 +460,8 @@ def main(argv):
         rows = cashed(graded)
         print(f"script tickets cashed: {sum(r[3] for r in rows)} of {len(rows)} settled")
         if text is None:                          # --match filters graded; names line up only unfiltered
-            print("\n".join(script_lines(graded, names)))
+            import both_sides
+            print("\n".join(script_lines(graded, names, both_sides.scoring)))
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")

@@ -219,6 +219,15 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual(out, ["  12-01 script: 1/2 legs, would have paid about 4x",
                                "  12-01 script, big: 2/2 legs, paid about 4x -- CASHED"])
 
+    def test_script_lines_say_how_the_game_scored(self):
+        picks = [{"price": "+100", "id": "401", "lg": "nba"}, {"price": "+100", "id": "401", "lg": "nba"}]
+        out = F.script_lines([("12-01", picks, ["won", "lost"])], ["ticket_script.json"],
+                             lambda lg, eid: (231, 234.5) if (lg, eid) == ("nba", "401") else None)
+        self.assertEqual(out, ["  12-01 script: 1/2 legs, would have paid about 4x, game went under by 3.5"])
+        boom = lambda lg, eid: 1 / 0
+        self.assertEqual(F.script_lines([("12-01", picks, ["won", "lost"])], ["ticket_script.json"], boom),
+                         ["  12-01 script: 1/2 legs, would have paid about 4x"])
+
     def test_script_lines_survive_an_unreadable_price(self):
         out = F.script_lines([("12-01", [{"price": None}], ["lost"])], ["ticket_script.json"])
         self.assertEqual(out, ["  12-01 script: 0/1 legs"])
