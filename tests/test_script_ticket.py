@@ -28,6 +28,13 @@ class LegsTest(unittest.TestCase):
         legs = T.legs_for(game, "nba")
         self.assertEqual([(p["name"], p["line"]) for p in legs], [("Star", "25+"), ("Big", "15+")])
 
+    def test_pra_markets_build_on_pts_reb_ast(self):
+        game = {"props": [mk("Big", "15+", "-150"), mk("Big", "30+", "-160", "Pts + Reb + Ast"),
+                          mk("Big", "35+", "+130", "Pts + Reb + Ast")]}
+        legs = T.legs_for(game, "nba", markets=T.PRA)
+        self.assertEqual([(p["market"], p["line"]) for p in legs], [("Pts + Reb + Ast", "30+")])
+        self.assertEqual([p["market"] for p in T.legs_for(game, "nba")], ["Points"])   # default unchanged
+
     def test_ticket_payout_and_saved_format(self):
         game = {"id": "nba:1", "props": [mk("A", "20+", "-150"), mk("B", "20+", "-150")]}
         t = T.ticket(dict(lg="nba", game="X @ Y", total=220, blind_total=224), game)

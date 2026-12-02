@@ -18,7 +18,7 @@ at the FanDuel milestone priced closest to -150 (between -300 and +120). All
 legs need the same thing -- points, yards, shots -- so they win together when
 the game runs hot. Information only; the stake is the user's call.
 
-  python3 tools/script_ticket.py [today|YYYY-MM-DD] [--legs 7] [--save work/slate_x/ticket_script.json]
+  python3 tools/script_ticket.py [today|YYYY-MM-DD] [--legs 7] [--pra] [--save work/slate_x/ticket_script.json]
 """
 import datetime as dt
 import json
@@ -31,6 +31,11 @@ sys.path[:0] = [HERE, os.path.dirname(HERE)]
 MAIN = {"nba": ("Points",), "nhl": ("Shots on Goal",),
         "nfl": ("Passing Yards", "Rushing Yards", "Receiving Yards")}
 ORDER = ("nfl", "nba", "nhl")
+# 2026-12-02, user: "Keep around the same earnings but I just need better selections" -- Dec 1's
+# points-only legs died when IND @ CLE's bigs went cold (Allen 9, Zubac 5). --pra builds the NBA
+# ticket on Pts + Reb + Ast instead, so boards and assists count too. A trial, tracked beside the
+# points ticket (forward_check --script); not yet shown better.
+PRA = {"nba": ("Pts + Reb + Ast",)}
 TARGET, LO, HI = -150, -300, 120
 MIN_LEGS = 5
 BIG = 100
@@ -63,7 +68,7 @@ def hot_game(rows):
 OFF = ("Out", "Doubtful", "Questionable")
 
 
-def legs_for(game, lg, n=7, target=TARGET, lo=LO, hi=HI, status_fn=None):
+def legs_for(game, lg, n=7, target=TARGET, lo=LO, hi=HI, status_fn=None, markets=None):
     """[prop] -- one milestone over per main player, nearest -150. Players
     listed Out / Doubtful / Questionable (status_fn: name -> status) are left
     off: 2026-11-30 nine legs voided on players who did not play, and one
@@ -73,7 +78,7 @@ def legs_for(game, lg, n=7, target=TARGET, lo=LO, hi=HI, status_fn=None):
             return not status_fn or status_fn(name) not in OFF
         except Exception:
             return True
-    props = [p for p in game.get("props") or [] if p.get("market") in MAIN.get(lg, ())
+    props = [p for p in game.get("props") or [] if p.get("market") in (markets or MAIN).get(lg, ())
              and str(p.get("line", "")).endswith("+") and _price(p) is not None and ok(p.get("name"))]
     size = {}
     for p in props:
@@ -120,9 +125,9 @@ def _dec(price):
     return 1 + (a / 100 if a > 0 else 100 / -a)
 
 
-def ticket(game_row, game, n=7, target=TARGET, lo=LO, hi=HI, status_fn=None):
+def ticket(game_row, game, n=7, target=TARGET, lo=LO, hi=HI, status_fn=None, markets=None):
     lg = game_row["lg"]
-    legs = legs_for(game, lg, n, target, lo, hi, status_fn)
+    legs = legs_for(game, lg, n, target, lo, hi, status_fn, markets)
     pays = 1.0
     for p in legs:
         pays *= _dec(_price(p))
@@ -212,7 +217,7 @@ def main(argv):
         print("Script ticket: no priced game on the slate with a posted and a price-blind total.")
         return None
     game = games[str(row["id"]).split(":")[-1]]
-    t = ticket(row, game, n, status_fn=status_fn)
+    t = ticket(row, game, n, status_fn=status_fn, markets=PRA if "--pra" in argv and row["lg"] == "nba" else None)
     if row["lg"] == "nfl":
         try:
             import td_fallback
