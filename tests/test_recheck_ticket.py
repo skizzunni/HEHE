@@ -420,6 +420,12 @@ class SavedFilesTest(unittest.TestCase):
 
 
 
+class LegsWordTest(unittest.TestCase):
+    def test_one_leg_singular(self):
+        self.assertEqual(R._legs(1), "1 leg")
+        self.assertEqual(R._legs(3), "3 legs")
+
+
 class PropChanceTest(unittest.TestCase):
     def test_script_leg_outside_every_band_uses_its_price(self):
         L = dict(kind="prop", lg="nba", label="Saddiq Bey: 15+ Points +106", price="+106")

@@ -542,7 +542,7 @@ def final_text(legs, flags, games=None, asof=None, now_prices=None, now_chance=N
         open_legs = [L for L in kept_legs if str(L.get("id")) not in {str(x) for x in started}]
         b = best_2x(leg_odds(open_legs, now_prices, now_chance or {}, record or {}) or [])
         if b:
-            out.append(f"Most likely 2x from these legs: {len(b['legs'])} legs, about {100 * b['chance']:.0f}% all win, "
+            out.append(f"Most likely 2x from these legs: {_legs(len(b['legs']))}, about {100 * b['chance']:.0f}% all win, "
                        f"pays {b['pays']:.2f}x -- " + "; ".join(_short(L, now_prices) for L in b["legs"]) + ".")
         lad = ladder_now(open_legs, now_prices, now_chance or {}, record or {})
         if lad:
@@ -569,7 +569,7 @@ def ladder_now(kept, now_prices, now_chance, record):
     combo = B.ladder_fallback({"games": games})
     if not combo:
         return ""
-    return (f"Ladder stand-in now (one leg per game, 2x-5x): {len(combo)} legs, about "
+    return (f"Ladder stand-in now (one leg per game, 2x-5x): {_legs(len(combo))}, about "
             f"{100 * math.prod(L['chance'] for L in combo):.0f}% all win, pays "
             f"{math.prod(B._dec(L['price']) for L in combo):.2f}x -- " + "; ".join(_short(L, now_prices) for L in combo) + ".")
 
@@ -590,6 +590,11 @@ def saved_line(name, labels, legs, notes, now_prices, now_chance, record):
         return f"Your morning {name}: {len(mine)} legs, a price is missing now."
     return (f"Your morning {name}: {len(mine)} legs, now about {100 * math.prod(c for _, _, c in odds):.0f}% all win, "
             f"pays {math.prod(d for _, d, _ in odds):.2f}x at current prices.")
+
+
+def _legs(n):
+    """'1 leg' / '3 legs' -- 2026-12-02 the brief printed 'Most likely 2x from these legs: 1 legs'."""
+    return f"{n} leg{'' if n == 1 else 's'}"
 
 
 def prop_chance(L, price, record):
