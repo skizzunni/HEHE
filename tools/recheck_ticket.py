@@ -592,6 +592,19 @@ def saved_line(name, labels, legs, notes, now_prices, now_chance, record):
             f"pays {math.prod(d for _, d, _ in odds):.2f}x at current prices.")
 
 
+def prop_chance(L, price, record):
+    """A prop leg's chance: the lower of the board cap and its band's record.
+    Outside every band (longer than -300 -- the script tickets' -150 and +106
+    legs) the price's own implied chance, capped: 2026-12-02 the brief read a
+    +106 script leg as 87% and a 7-leg ~31x ticket as 'about 39% all win'."""
+    import build_ticket as B
+    band = B._band(price)
+    if band is None:
+        return min(B.PROP_CAP, 1 / B._dec(price))
+    w, n = record.get((L.get("lg"), band), (0, 0))
+    return min(B.PROP_CAP, w / n) if n >= B.RECORD_MIN else B.PROP_CAP
+
+
 def leg_odds(kept, now_prices, now_chance, record):
     """[(leg, decimal payout now, chance)] -- the chances all_win_line uses."""
     import build_ticket as B
@@ -603,8 +616,7 @@ def leg_odds(kept, now_prices, now_chance, record):
         except (TypeError, ValueError):
             return None
         if L.get("kind") == "prop":
-            w, n = record.get((L.get("lg"), B._band(price)), (0, 0))
-            c = min(B.PROP_CAP, w / n) if n >= B.RECORD_MIN else B.PROP_CAP
+            c = prop_chance(L, price, record)
         else:
             c = now_chance.get(L.get("label"), 1 / d)
         out.append((L, d, c))
@@ -709,8 +721,7 @@ def all_win_line(kept, now_prices, now_chance, record):
         except (TypeError, ValueError):
             return "All-win chance at current prices: unavailable (a price is missing)."
         if L.get("kind") == "prop":
-            w, n = record.get((L.get("lg"), B._band(price)), (0, 0))
-            p *= min(B.PROP_CAP, w / n) if n >= B.RECORD_MIN else B.PROP_CAP
+            p *= prop_chance(L, price, record)
         else:
             p *= now_chance.get(L.get("label"), 1 / B._dec(price))
     import build_ticket as B

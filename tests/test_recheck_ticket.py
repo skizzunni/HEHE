@@ -419,5 +419,20 @@ class SavedFilesTest(unittest.TestCase):
                          [("ticket_safe_2x.json", "2x"), ("ticket_safe_ladder.json", "ladder stand-in")])
 
 
+
+class PropChanceTest(unittest.TestCase):
+    def test_script_leg_outside_every_band_uses_its_price(self):
+        L = dict(kind="prop", lg="nba", label="Saddiq Bey: 15+ Points +106", price="+106")
+        self.assertAlmostEqual(R.prop_chance(L, "+106", {}), 100 / 206, places=4)
+        self.assertAlmostEqual(R.prop_chance(L, "-150", {}), 0.6, places=4)
+        line = R.all_win_line([L, dict(L, price="-150")], {}, {}, {})
+        self.assertIn("pays about 3.43x", line)
+        self.assertNotIn("39%", line)
+
+    def test_heavy_prop_keeps_the_board_cap(self):
+        import build_ticket as B
+        L = dict(kind="prop", lg="nba", price="-3000")
+        self.assertEqual(R.prop_chance(L, "-3000", {}), B.PROP_CAP)
+
 if __name__ == "__main__":
     unittest.main()
