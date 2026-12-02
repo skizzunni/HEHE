@@ -211,5 +211,17 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual(F.cashed(graded), [("12-01", 2, 2, True), ("12-02", 1, 2, False)])
         self.assertEqual(F.TICKETS[True], ("ticket_script.json", "ticket_script_big.json"))
 
+    def test_script_lines_name_each_ticket_and_its_payout(self):
+        graded = [("12-01", [{"price": "+100"}, {"price": "+100"}, {"price": "-150"}], ["won", "lost", "push"]),
+                  ("12-01", [{"price": "+100"}, {"price": "+100"}], ["won", "won"]),
+                  ("12-02", [{"price": "+100"}], ["open"])]
+        out = F.script_lines(graded, ["ticket_script.json", "ticket_script_big.json", "ticket_script.json"])
+        self.assertEqual(out, ["  12-01 script: 1/2 legs, would have paid about 4x",
+                               "  12-01 script, big: 2/2 legs, paid about 4x -- CASHED"])
+
+    def test_script_lines_survive_an_unreadable_price(self):
+        out = F.script_lines([("12-01", [{"price": None}], ["lost"])], ["ticket_script.json"])
+        self.assertEqual(out, ["  12-01 script: 0/1 legs"])
+
 if __name__ == "__main__":
     unittest.main()

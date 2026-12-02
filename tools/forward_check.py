@@ -348,6 +348,38 @@ def cashed(graded):
     return out
 
 
+SCRIPT_NAMES = {"ticket_script.json": "script", "ticket_script_big.json": "script, big"}
+
+
+def _pays(picks):
+    """The ticket's payout at its saved prices (x stake); None if a price is unreadable."""
+    out = 1.0
+    try:
+        for p in picks:
+            a = float(str(p.get("price")).replace("+", ""))
+            out *= 1 + (a / 100 if a > 0 else 100 / -a)
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+    return out
+
+
+def script_lines(graded, names):
+    """One line per settled script ticket: day, which ticket, legs won, what it
+    paid or would have paid. 2026-12-02: the plain '12-01: 2/6 legs' twice did
+    not say which line was the 63x and which the 105x."""
+    out = []
+    for (day, picks, results), name in zip(graded, names):
+        settled = [r for r in results if r in ("won", "lost")]
+        if not settled or not all(r in ("won", "lost", "push") for r in results):
+            continue
+        x = _pays([p for p, r in zip(picks, results) if r in ("won", "lost")])
+        won = "lost" not in settled
+        out.append(f"  {day} {SCRIPT_NAMES.get(name, name)}: {settled.count('won')}/{len(settled)} legs"
+                   + (f", {'paid' if won else 'would have paid'} about {x:.0f}x" if x else "")
+                   + (" -- CASHED" if won else ""))
+    return out
+
+
 def day_of(folder):
     """'slate_nov27' -> '11-27' (sortable within a season); None if unreadable."""
     b = os.path.basename(folder).replace("slate_", "")
@@ -361,7 +393,7 @@ def main(argv):
     import grade_picks
     root = argv[argv.index("--root") + 1] if "--root" in argv else os.path.join(os.path.dirname(HERE), "work")
     since = (argv[argv.index("--since") + 1] if "--since" in argv else "2026-11-24")[5:]
-    graded, skipped = [], []
+    graded, skipped, names = [], [], []
     # one ESPN read per finished game across every saved ticket (the safest
     # and backup tickets share most games; 2026-11-29 a full run took over 2 min)
     shared = grade_picks._once(None if "--fresh" in argv else final_cache(os.path.join(root, ".espn_final")))
@@ -376,6 +408,7 @@ def main(argv):
                 g = grade_one(path, grade_fn)
                 if g:
                     graded.append((day,) + g)
+                    names.append(name)
                 else:
                     skipped.append(os.path.relpath(path))
     text = argv[argv.index("--match") + 1] if "--match" in argv else None
@@ -403,8 +436,9 @@ def main(argv):
         print(notes_text(graded, lg))
     if "--script" in argv:
         rows = cashed(graded)
-        print(f"script tickets cashed: {sum(r[3] for r in rows)} of {len(rows)} settled"
-              + "".join(f"\n  {d}: {w}/{n} legs" + (" -- CASHED" if a else "") for d, w, n, a in rows))
+        print(f"script tickets cashed: {sum(r[3] for r in rows)} of {len(rows)} settled")
+        if text is None:                          # --match filters graded; names line up only unfiltered
+            print("\n".join(script_lines(graded, names)))
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")
