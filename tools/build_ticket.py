@@ -357,6 +357,11 @@ def text(t):
         rest = without_tagged(legs, NBA_HEAVY_TAG, "heavy NBA")
         if rest:
             out.append(rest)
+    if any(NBA_REB_TAG in x.get("label", "") for x in legs):
+        out.append(NBA_REB_NOTE)
+        rest = without_tagged(legs, NBA_REB_TAG, "NBA rebounds")
+        if rest:
+            out.append(rest)
     # 2026-11-29: each NFL note once below the legs, like the NHL and NBA ones
     for tag, full in ((EARLY_NOTE, EARLY_FULL), (LOW_RUSH_NOTE, LOW_RUSH_FULL), (CATCH3_NOTE, CATCH3_FULL)):
         if any(tag in x.get("label", "") for x in legs):
@@ -984,6 +989,13 @@ NBA_HEAVY_NOTE = ("Note on the legs marked 'heavy NBA': NBA props at -2500 or sh
                   " them at 94% on 316: they run below their ~97% price, and forward the gap is wider.")
 
 
+NBA_REB_TAG = " -- note: NBA rebounds (see below)"
+NBA_REB_NOTE = ("Note on the legs marked 'NBA rebounds': NBA Rebounds legs longer than -2500 went 12/16 on the saved"
+                " tickets Nov 24-Dec 1 against 15.0 priced (z -3.16; Nov 24-27 4/5 z -1.22, Nov 28-Dec 1 8/11"
+                " z -3.00) -- past the bar in one half only, so a caution, not a cut (README 2026-12-02). Dec 1 lost"
+                " Coward 4+ (3), Jalen Smith 4+ (1) and Amen Thompson 4+ (2).")
+
+
 def nba_notes(t):
     """Information-only notes on NBA legs (README 2026-11-27, 2026-11-30): a note, never a cut."""
     for legs in (t.get("games") or {}).values():
@@ -998,6 +1010,10 @@ def nba_notes(t):
                 heavy = False
             if heavy and NBA_HEAVY_TAG not in L.get("label", ""):
                 L["label"] = L["label"] + NBA_HEAVY_TAG
+            # 2026-12-02: rebounds below the heavy band ran short forward (one half past the bar)
+            if L.get("market") == "Rebounds" and not heavy and L.get("kind", "prop") == "prop" \
+                    and NBA_REB_TAG not in L.get("label", ""):
+                L["label"] = L["label"] + NBA_REB_TAG
     return t
 
 

@@ -629,6 +629,25 @@ class NbaHeavyNoteTest(unittest.TestCase):
         self.assertEqual(B.without_tagged([light], B.NBA_HEAVY_TAG, "heavy NBA"), "")
 
 
+class NbaReboundsNoteTest(unittest.TestCase):
+    def test_rebounds_below_heavy_band_tagged_once_never_cut(self):
+        reb = dict(label="Jalen Smith: 4+ Rebounds -1600 (87%)", lg="nba", kind="prop", market="Rebounds",
+                   line=4.0, price="-1600", chance=0.87)
+        heavy = dict(reb, label="Jayson Tatum: 4+ Rebounds -4000 (87%)", price="-4000")
+        pts = dict(reb, label="Ty Jerome: 10+ Points -1600 (87%)", market="Points")
+        plain = [dict(reb), dict(heavy), dict(pts)]
+        t = B.nba_notes(B.nba_notes({"games": {"G": [reb, heavy, pts]}}))
+        g = t["games"]["G"]
+        self.assertEqual(g[0]["label"].count(B.NBA_REB_TAG), 1)
+        self.assertNotIn(B.NBA_REB_TAG, g[1]["label"])                     # heavy: the heavy-NBA tag instead
+        self.assertIn(B.NBA_HEAVY_TAG, g[1]["label"])
+        self.assertNotIn("note:", g[2]["label"])
+        self.assertEqual(len(B.safest(t)["games"]["G"]), len(B.safest({"games": {"G": plain}})["games"]["G"]))
+        out = B.text(dict(games=t["games"], left_off=[]))
+        self.assertEqual(out.count("NBA Rebounds legs longer than -2500 went 12/16"), 1)
+        self.assertIn("Without the 1 NBA rebounds leg (your call, nothing is dropped): 2 legs,", out)
+
+
 class NhlNotesTest(unittest.TestCase):
     def test_heavy_one_shot_noted_once(self):
         L = dict(label="William Nylander: 1+ Shots on Goal -1800 (87%)", lg="nhl", kind="prop",
