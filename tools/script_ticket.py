@@ -171,6 +171,24 @@ def saved_legs(t, gid):
                  line_text=str(p["line"]), line=_num(p["line"]), price=p["price"]) for p in t["legs"]]
 
 
+def record_text(run=None):
+    """The script tickets' record so far, from forward_check --script (2026-12-02:
+    the user sees each new ticket next to how the last ones did). '' when the
+    check cannot run -- the ticket never waits on it."""
+    import subprocess
+    try:
+        out = (run or (lambda: subprocess.run([sys.executable, os.path.join(HERE, "forward_check.py"), "--script"],
+                                              capture_output=True, text=True, timeout=300).stdout))()
+    except Exception:
+        return ""
+    lines = out.splitlines()
+    for i, ln in enumerate(lines):
+        if ln.startswith("script tickets cashed:"):
+            rows = [r for r in lines[i + 1:] if r.startswith("  ")]
+            return "\n".join(["Script tickets so far -- " + ln.split(": ", 1)[1]] + rows)
+    return ""
+
+
 def main(argv):
     import build_ticket
     import both_sides
@@ -227,6 +245,9 @@ def main(argv):
             os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
             json.dump(saved_legs(t, game.get("id", row["id"])), open(path, "w"), indent=1)
             print(f"saved: {path}")
+    rec = record_text() if "--no-record" not in argv else ""
+    if rec:
+        print("\n" + rec)
     return t
 
 

@@ -72,5 +72,20 @@ class InjuryTest(unittest.TestCase):
         self.assertEqual(len(T.legs_for(game, "nba", status_fn=lambda n: 1 / 0)), 3)   # a broken report drops nobody
 
 
+
+class RecordTextTest(unittest.TestCase):
+    def test_record_lines_lifted_from_forward_check(self):
+        out = ("7 settled prop legs\n  nba longer than -2500: 2/7\nscript tickets cashed: 0 of 2 settled\n"
+               "  12-01 script: 2/6 legs, would have paid about 34x\n  12-01 script, big: 1/6 legs\n")
+        self.assertEqual(T.record_text(lambda: out),
+                         "Script tickets so far -- 0 of 2 settled\n  12-01 script: 2/6 legs, would have paid about 34x\n"
+                         "  12-01 script, big: 1/6 legs")
+
+    def test_record_never_sinks_the_ticket(self):
+        def boom():
+            raise OSError("no network")
+        self.assertEqual(T.record_text(boom), "")
+        self.assertEqual(T.record_text(lambda: "nothing here"), "")
+
 if __name__ == "__main__":
     unittest.main()
