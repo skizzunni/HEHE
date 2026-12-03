@@ -36,6 +36,12 @@ def kickoff(iso):
 
 def game_name(lg, gid, get=None):
     """'LAL @ NO' from ESPN's summary header; '' when unreadable."""
+    return game_info(lg, gid, get)[0]
+
+
+def game_info(lg, gid, get=None):
+    """('LAL @ NO, Thu 7:00 PM ET', '2026-12-04T00:00Z'); ('', '') when
+    unreadable. 2026-12-03: the start time also feeds a 'starts in' countdown."""
     try:
         import grade_picks as G
         import urllib.request
@@ -44,9 +50,10 @@ def game_name(lg, gid, get=None):
         c = d["header"]["competitions"][0]["competitors"]
         away = [x for x in c if x.get("homeAway") == "away"][0]["team"]["abbreviation"]
         home = [x for x in c if x.get("homeAway") == "home"][0]["team"]["abbreviation"]
-        return f"{away} @ {home}" + kickoff(d["header"]["competitions"][0].get("date"))
+        iso = d["header"]["competitions"][0].get("date") or ""
+        return f"{away} @ {home}" + kickoff(iso), str(iso)
     except Exception:
-        return ""
+        return "", ""
 
 
 def results(path, grade=None):
@@ -115,7 +122,9 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
     res = res or []
     why = why or []
     games = sorted({(L.get("lg"), str(L.get("id"))) for L in legs if L.get("id")})
-    game = ", ".join(n for n in (game_name(lg, gid, get) for lg, gid in games) if n) if len(games) <= 3 else f"{len(games)} games"
+    info = [game_info(lg, gid, get) for lg, gid in games]    # every game: the first one starts the clock
+    game = ", ".join(n for n, _ in info if n) if len(games) <= 3 else f"{len(games)} games"
+    starts = min((i for _, i in info if i), default="")
     out = dict(name=NAMES.get(name, name), game=game, pays=f"{pays:.1f}" if pays else "?",
                 legs=[dict(label=clean_label(L),
                            price=str(L.get("price") or ""), result=res[i] if i < len(res) else "",
@@ -123,6 +132,8 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
                       for i, L in enumerate(legs)],
                 result=("cashed" if res and all(r in ("won", "push") for r in res) else
                         "lost" if "lost" in res else "open"))
+    if starts:
+        out["starts"] = starts
     if now and not res:                       # only before the game: a settled ticket keeps its saved prices
         cur = [now(L) for L in legs]
         if all(cur):

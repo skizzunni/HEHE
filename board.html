@@ -3793,6 +3793,17 @@ function legTally(legs){
   return ": " + n("won") + " won, " + n("lost") + " lost" + (n("push") ? ", " + n("push") + " push" : "")
     + (n("open") ? ", " + n("open") + " open" : "");
 }
+// " -- starts in 1h 20m" / " -- underway" from the ticket's first start
+// (ESPN "2026-12-04T01:15Z"); "" once settled or unreadable (2026-12-03:
+// the last check is ~15 minutes before the first game, so say how long is left)
+function startsIn(t, now){
+  if(!t.starts || t.result !== "open") return "";
+  const d = new Date(String(t.starts).replace(/Z$/, ":00Z"));
+  if(isNaN(d)) return "";
+  const m = Math.round((d - (now || new Date())) / 60000);
+  if(m <= 0) return " \u2014 underway";
+  return " \u2014 starts in " + (m >= 60 ? Math.floor(m / 60) + "h " : "") + (m % 60) + "m";
+}
 function drawScripts(){
   if(SCR === null && SCRERR === null){
     panel.innerHTML = '<p class="empty">Loading the script tickets&hellip;</p>';
@@ -3819,7 +3830,7 @@ function drawScripts(){
       : '<p class="note"><strong>On the injury report now:</strong> ' + SCR.injuries.map(esc).join(", ")
         + ' &mdash; swap that leg before betting.</p>')
     + SCR.tickets.map(t => '<div class="sect"><h2>' + esc(t.name) + '</h2>'
-      + (t.game ? '<p class="note">' + esc(t.game) + '</p>' : '')
+      + (t.game ? '<p class="note">' + esc(t.game) + esc(startsIn(t)) + '</p>' : '')
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'
       + (t.legs || []).map(L => '<tr><td>' + esc(L.label)
         + (L.note ? '<br><small class="note">' + esc(L.note) + '</small>' : '') + '</td><td class="num">' + esc(L.price)

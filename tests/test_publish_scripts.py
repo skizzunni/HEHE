@@ -44,6 +44,19 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertIsNone(P.injury_check([], status=lambda n: 1 / 0) if False else P.injury_check([{"legs": [{"label": "A: 1+ X"}]}], status=lambda n: 1 / 0))
         self.assertEqual(P.injury_check([{"legs": [{"label": "A: 1+ X"}]}], status=lambda n: None), [])
 
+    def test_start_time_kept_for_countdown(self):
+        summary = {"header": {"competitions": [{"date": "2026-12-04T01:15Z", "competitors": [
+            {"homeAway": "home", "team": {"abbreviation": "LAR"}},
+            {"homeAway": "away", "team": {"abbreviation": "KC"}}]}]}}
+        self.assertEqual(P.game_info("nfl", "1", get=lambda u: summary),
+                         ("KC @ LAR, Thu 8:15 PM ET", "2026-12-04T01:15Z"))
+        t = P.ticket("ticket_script.json", [{"label": "A: 1+ X", "price": "-110", "lg": "nfl", "id": "1"}],
+                     get=lambda u: summary)
+        self.assertEqual(t["starts"], "2026-12-04T01:15Z")
+        self.assertNotIn("starts", P.ticket("ticket_script.json", [{"label": "A: 1+ X", "price": "-110",
+                                                                    "lg": "nfl", "id": "1"}], get=lambda u: 1 / 0))
+        self.assertEqual(P.game_info("nba", "1", get=lambda u: 1 / 0), ("", ""))
+
     def test_unreadable_game_and_record_never_sink_it(self):
         self.assertEqual(P.game_name("nba", "1", get=lambda u: 1 / 0), "")
         self.assertEqual(P.kickoff("2026-12-04T01:15Z"), ", Thu 8:15 PM ET")
