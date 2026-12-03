@@ -66,6 +66,46 @@ def hot_game(rows):
 
 
 OFF = ("Out", "Doubtful", "Questionable")
+ROSTER = "https://site.api.espn.com/apis/site/v2/sports/{}/teams/{}/roster"
+
+
+def slate_roster(rows, get=None):
+    """{normalised name} of every player on the current ESPN roster of each team
+    on the slate; empty when nothing could be read (then no one is dropped).
+    2026-12-03, user: "dont bs the picks" -- a leg on a player who was traded or
+    released would be dead before tip; a by-hand check of KC @ LAR found all 8
+    on their rosters, and this does it for every game, every day."""
+    import grade_picks as G
+    import props_ledger as PL
+    import urllib.request
+    fetch = get or (lambda u: json.load(urllib.request.urlopen(u, timeout=30)))
+    out = set()
+    for r in rows:
+        try:
+            lg, gid = r["lg"], str(r["id"]).split(":")[-1]
+            comp = fetch(G.SUMMARY.format(G.SPORT[lg], gid))["header"]["competitions"][0]["competitors"]
+            for c in comp:
+                ro = fetch(ROSTER.format(G.SPORT[lg], c["team"]["id"]))
+                groups = ro.get("athletes") or []
+                items = [a for g in groups for a in (g.get("items") or [])] if groups and isinstance(groups[0], dict) and "items" in groups[0] else groups
+                out.update(PL.norm_name(a["displayName"]) for a in items if a.get("displayName"))
+        except Exception:
+            continue
+    return out
+
+
+def with_roster(status_fn, roster):
+    """status_fn that also calls anyone off tonight's rosters 'Out' (left off the
+    ticket). An empty roster set changes nothing."""
+    if not roster:
+        return status_fn
+    import props_ledger as PL
+
+    def fn(name):
+        if PL.norm_name(name) not in roster:
+            return "Out"
+        return status_fn(name) if status_fn else None
+    return fn
 
 
 def legs_for(game, lg, n=7, target=TARGET, lo=LO, hi=HI, status_fn=None, markets=None):
@@ -260,6 +300,10 @@ def main(argv):
     except Exception as ex:                       # the ticket still builds, and says so
         status_fn = None
         print(f"(injury report unavailable: {type(ex).__name__} -- check every player before betting)")
+    roster = slate_roster(rows)
+    if not roster:
+        print("(team rosters unavailable -- check every player is still on his team before betting)")
+    status_fn = with_roster(status_fn, roster)
     # only games FanDuel has priced (Dec 1: LAC @ PHX had the biggest gap but no props yet), counted
     # AFTER the injury report -- a game with 5 legs before it and 3 after must not be picked
     priced = [r for r in rows if len(legs_for(games.get(str(r.get("id")).split(":")[-1]) or {}, r.get("lg"), n,

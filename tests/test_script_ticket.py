@@ -80,6 +80,19 @@ class InjuryTest(unittest.TestCase):
 
 
 
+class RosterTest(unittest.TestCase):
+    def test_players_off_the_slate_rosters_are_out(self):
+        pages = {"summary": {"header": {"competitions": [{"competitors": [{"team": {"id": "1"}}, {"team": {"id": "2"}}]}]}},
+                 "/1/roster": {"athletes": [{"items": [{"displayName": "Patrick Mahomes"}]}]},
+                 "/2/roster": {"athletes": [{"displayName": "Matthew Stafford"}]}}
+        get = lambda u: next(v for k, v in pages.items() if k in u)
+        roster = T.slate_roster([{"lg": "nfl", "id": "nfl:9"}], get=get)
+        fn = T.with_roster(lambda n: "Questionable" if n == "Matthew Stafford" else None, roster)
+        self.assertEqual((fn("Patrick Mahomes"), fn("Matthew Stafford"), fn("Traded Guy")), (None, "Questionable", "Out"))
+        self.assertEqual(T.slate_roster([{"lg": "nfl", "id": "9"}], get=lambda u: 1 / 0), set())
+        self.assertIsNone(T.with_roster(None, set()))
+
+
 class SpreadTest(unittest.TestCase):
     @staticmethod
     def _game(*players):
