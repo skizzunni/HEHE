@@ -49,7 +49,6 @@ Teams backed most, furthest behind (10+ picks): NBA New York Knicks 10/19 vs 69%
 High-chance sweep: 70%+ today 0-0, 1 open; swept 3 of 40 past days (last 2026-11-11) | 80%+ today 0-0, 1 open; swept 12 of 39 past days (last 2026-11-19).
 Back-to-backs, board record so far: NHL on the tired side 5/12 vs 56%, against it 19/33 vs 61%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
 Next UFC card 2026-12-05 (11 fights priced, 7 close): Akbar Abdullaev 73%; Anvarbek Daniyalbekov 68%; Abdul Hussein 62%; Magomed Tuchalov 60%; Islam Dulatov 59% (close); Ian Machado Garry 59% (close); Uran Satybaldiev 57% (close); Pavel Andrusca 55% (close); Matthieu Letho Duclos 54% (close); Mateusz Rębecki 54% (close); Luke Riley 53% (close); favourites since 2021 by band: 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
-MISSING today's ladder ticket (2026-12-02): the 8 AM card is saved but no ticket was built from it (no combination paying 2x-5x?); check ladder.choose.
 Props priced -2500 or shorter, by half: 170/186 (91.4% vs 87.5% stated, z +1.6) then 181/187 (96.8% vs 87.3% stated, z +3.9) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.5% hit vs 44.7% stated on 598 (by half 144/351 then 98/247, 41% / 40% vs 45% / 45% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 0/34 against 4.4 expected (README 2026-11-27, caution)
 Board sweep: 0-0, 2 open -- still clean.
