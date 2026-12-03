@@ -12561,7 +12561,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T19:03:17+00:00",
+      "checked_at": "2026-12-03T19:07:10+00:00",
       "conf": 79,
       "dc": false,
       "gate": {
@@ -12634,7 +12634,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T19:03:17+00:00",
+      "checked_at": "2026-12-03T19:07:10+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
@@ -12707,7 +12707,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T19:03:17+00:00",
+      "checked_at": "2026-12-03T19:07:10+00:00",
       "conf": 72,
       "dc": false,
       "gate": {
@@ -12730,7 +12730,7 @@
       "start": "2026-12-04T00:00Z"
      },
      "dc": false,
-     "fp": "1a7de1d7d7a6",
+     "fp": "d86af2360d9c",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed goalies (1 of 2)"
@@ -12767,10 +12767,15 @@
        "event": "news",
        "t": "2026-12-03T19:03:17+00:00",
        "what": "awaiting confirmed goalies (1 of 2)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-03T19:07:10+00:00",
+       "what": "awaiting confirmed goalies (1 of 2)"
       }
      ],
      "match": "CBJ @ CAR",
-     "news_at": "2026-12-03T19:03:17+00:00",
+     "news_at": "2026-12-03T19:07:10+00:00",
      "pick": "Carolina Hurricanes",
      "price": "-310",
      "price_at": "2026-12-03T13:00:22+00:00",
@@ -12791,7 +12796,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T19:03:17+00:00",
+      "checked_at": "2026-12-03T19:07:10+00:00",
       "conf": 64,
       "dc": false,
       "gate": {
@@ -12875,7 +12880,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T19:03:17+00:00",
+      "checked_at": "2026-12-03T19:07:10+00:00",
       "conf": 51,
       "dc": false,
       "gate": {
@@ -12941,7 +12946,7 @@
     }
    ],
    "candidate_news": {
-    "epl": "2026-12-03T19:03:17+00:00",
+    "epl": "2026-12-03T19:07:10+00:00",
     "nba": "2026-12-03T14:58:59+00:00"
    },
    "candidate_observations": {
@@ -12953,12 +12958,12 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T19:03:17+00:00",
+      "checked_at": "2026-12-03T19:07:10+00:00",
       "conf": 78,
       "dc": true,
       "gate": {
-       "ok": false,
-       "what": "awaiting confirmed XIs"
+       "ok": true,
+       "what": "both XIs confirmed"
       },
       "id": "epl:401878749",
       "league": "epl",
@@ -12971,27 +12976,27 @@
       "prob_at": "2026-12-03T19:02:53+00:00",
       "rank": null,
       "ready": false,
-      "reason": "awaiting confirmed XIs",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-03T20:00Z"
      },
      "dc": true,
-     "fp": "6acf459eb5a7",
+     "fp": "4dd8eb847e62",
      "gate": {
-      "ok": false,
-      "what": "awaiting confirmed XIs"
+      "ok": true,
+      "what": "both XIs confirmed"
      },
      "id": "epl:401878749",
      "league": "epl",
      "log": [
       {
        "event": "news",
-       "t": "2026-12-03T19:03:17+00:00",
-       "what": "awaiting confirmed XIs"
+       "t": "2026-12-03T19:07:10+00:00",
+       "what": "both XIs confirmed"
       }
      ],
      "match": "FUL @ TOT",
-     "news_at": "2026-12-03T19:03:17+00:00",
+     "news_at": "2026-12-03T19:07:10+00:00",
      "pick": "Tottenham Hotspur or draw",
      "price": "-450",
      "price_at": "2026-12-03T18:57:59+00:00",
@@ -13009,7 +13014,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T19:03:17+00:00",
+      "checked_at": "2026-12-03T19:07:10+00:00",
       "conf": 79,
       "dc": false,
       "gate": {
@@ -13057,7 +13062,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T19:03:17+00:00",
+      "checked_at": "2026-12-03T19:07:10+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
@@ -13104,17 +13109,17 @@
    "news": {
     "nba": "2026-12-03T14:58:59+00:00",
     "nfl": "2026-12-03T14:58:59+00:00",
-    "nhl": "2026-12-03T19:03:17+00:00"
+    "nhl": "2026-12-03T19:07:10+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-03T13:00:41+00:00",
     "best_ceiling": 1.513,
-    "checks": 73,
-    "last": "2026-12-03T19:03:17+00:00",
+    "checks": 74,
+    "last": "2026-12-03T19:07:10+00:00",
     "max_ready": 2,
     "reasons": {
      "awaiting confirmed XIs": 127,
-     "awaiting this game's price after its lineup/news change": 6,
+     "awaiting this game's price after its lineup/news change": 7,
      "injury report not fetched or game summary unverifiable": 4
     }
    }
