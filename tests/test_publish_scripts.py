@@ -57,6 +57,17 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertEqual(P.ticket("ticket_script.json", [{"label": "A: 1+ X -200", "price": "-200"}], res=["won"])["result"], "cashed")
 
 
+class CleanLabelTest(unittest.TestCase):
+    def test_price_and_chance_are_cut_from_the_label(self):
+        self.assertEqual(P.clean_label({"label": "Kenneth Walker III: anytime TD -130 (46%)", "price": "-130"}),
+                         "Kenneth Walker III: anytime TD")
+        self.assertEqual(P.clean_label({"label": "Josh Downs: 30+ Receiving Yards -180", "price": "-180"}),
+                         "Josh Downs: 30+ Receiving Yards")
+        self.assertEqual(P.clean_label({"label": "Mahomes: 250+ Passing Yards +100", "price": "+100"}),
+                         "Mahomes: 250+ Passing Yards")
+        self.assertEqual(P.clean_label({"label": "A: 1+ X"}), "A: 1+ X")
+
+
 class ShortByTest(unittest.TestCase):
     def test_gap_only_for_a_real_miss_with_both_numbers(self):
         self.assertEqual(P.short_by("Austin Reaves: 20+ Points", "had 19 in 38 min"), 1)

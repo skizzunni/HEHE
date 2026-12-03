@@ -96,6 +96,19 @@ def short_by(label, note):
     return gap if gap > 0 else None
 
 
+def clean_label(L):
+    """'Kenneth Walker III: anytime TD -130 (46%)' -> 'Kenneth Walker III:
+    anytime TD'. The price has its own column, and no chance goes on the page
+    (user, Dec 1: "Don't tell me probability"). 2026-12-03: the TD legs
+    carried a trailing chance, so only it was cut and the price stayed."""
+    import re
+    label = re.sub(r"\s*\(\d+(?:\.\d+)?%\)\s*$", "", str(L.get("label", "")))
+    price = str(L.get("price") or "")
+    if price and label.endswith(" " + price):
+        label = label[: -len(price) - 1]
+    return label
+
+
 def ticket(name, legs, get=None, res=None, why=None):
     import forward_check as F
     pays = F._pays(legs)
@@ -104,7 +117,7 @@ def ticket(name, legs, get=None, res=None, why=None):
     games = sorted({(L.get("lg"), str(L.get("id"))) for L in legs if L.get("id")})
     game = ", ".join(n for n in (game_name(lg, gid, get) for lg, gid in games) if n) if len(games) <= 3 else f"{len(games)} games"
     out = dict(name=NAMES.get(name, name), game=game, pays=f"{pays:.1f}" if pays else "?",
-                legs=[dict(label=str(L.get("label", "")).rsplit(" ", 1)[0] if L.get("price") else L.get("label", ""),
+                legs=[dict(label=clean_label(L),
                            price=str(L.get("price") or ""), result=res[i] if i < len(res) else "",
                            note=why[i] if i < len(why) and i < len(res) and res[i] in ("won", "lost", "push") else "")
                       for i, L in enumerate(legs)],
@@ -158,7 +171,7 @@ def near_misses(root, grade=None, note=None):
         day = os.path.basename(os.path.dirname(path))
         for i, L in enumerate(legs):
             if i < len(res) and res[i] == "lost" and i < len(why):
-                label = str(L.get("label", "")).rsplit(" ", 1)[0] if L.get("price") else L.get("label", "")
+                label = clean_label(L)
                 gap = short_by(label, why[i])
                 if gap:
                     seen[(day, label)] = gap
