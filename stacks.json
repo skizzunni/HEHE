@@ -15730,6 +15730,22 @@
    },
    "status": "won"
   },
+  "ksa:401900867|Over 0.5 goals": {
+   "away": "Al Diriyah",
+   "date": "2026-12-03",
+   "home": "Al Hilal",
+   "label": "Over 0.5 goals",
+   "league": "ksa",
+   "logged": "2026-12-03T04:26",
+   "match": "Al Diriyah at Al Hilal",
+   "p": 0.9781,
+   "p_model": 0.9759,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "ksa:401900880|Over 0.5 goals": {
    "away": "Al Qadsiah",
    "date": "2026-10-29",
@@ -23040,6 +23056,23 @@
     "line": 12.5,
     "t": "nomargin",
     "team": "Chicago Bulls"
+   },
+   "status": "open"
+  },
+  "nba:401910087|No \u00b7 Cleveland Cavaliers wins by over 19.5 points": {
+   "away": "Cleveland Cavaliers",
+   "date": "2026-12-03",
+   "home": "Chicago Bulls",
+   "label": "No \u00b7 Cleveland Cavaliers wins by over 19.5 points",
+   "league": "nba",
+   "logged": "2026-12-03T04:26",
+   "match": "Cleveland Cavaliers at Chicago Bulls",
+   "p": 0.8851,
+   "p_model": 0.9088,
+   "spec": {
+    "line": 19.5,
+    "t": "nomargin",
+    "team": "Cleveland Cavaliers"
    },
    "status": "open"
   },
@@ -60397,6 +60430,25 @@
    "prob": 0.5926,
    "status": "open"
   },
+  "20261203:10:2": {
+   "fair": 1.66,
+   "legs": [
+    "nfl:401873096|Over 29.5 points",
+    "nhl:401892854|Over 2.5 goals",
+    "nhl:401892845|Over 2.5 goals",
+    "nhl:401892847|Over 2.5 goals",
+    "mex:401931999|Under 5.5 goals",
+    "nhl:401892844|Over 2.5 goals",
+    "nhl:401892849|Over 2.5 goals",
+    "epl:401878749|No \u00b7 Tottenham Hotspur wins by over 3.5 goals",
+    "nhl:401892852|Over 2.5 goals",
+    "nhl:401892846|Over 2.5 goals"
+   ],
+   "logged": "2026-12-03T04:26",
+   "n": 10,
+   "prob": 0.6041,
+   "status": "open"
+  },
   "20261203:15:0": {
    "fair": 1.78,
    "legs": [
@@ -60496,6 +60548,64 @@
    "logged": "2026-12-03T00:04",
    "n": 20,
    "prob": 0.3966,
+   "status": "open"
+  },
+  "20261203:20:1": {
+   "fair": 2.33,
+   "legs": [
+    "nfl:401873096|Over 29.5 points",
+    "nhl:401892854|Over 2.5 goals",
+    "nhl:401892845|Over 2.5 goals",
+    "nhl:401892847|Over 2.5 goals",
+    "mex:401931999|Under 5.5 goals",
+    "nhl:401892844|Over 2.5 goals",
+    "nhl:401892849|Over 2.5 goals",
+    "epl:401878749|No \u00b7 Tottenham Hotspur wins by over 3.5 goals",
+    "nhl:401892852|Over 2.5 goals",
+    "nhl:401892846|Over 2.5 goals",
+    "nhl:401892848|Over 2.5 goals",
+    "cit:401912261|Over 0.5 goals",
+    "nba:401910089|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "nba:401910086|No \u00b7 Washington Wizards wins by over 12.5 points",
+    "nhl:401892850|Over 2.5 goals",
+    "nhl:401892843|Over 2.5 goals",
+    "uru:401936535|Under 4.5 goals",
+    "nhl:401892853|Over 2.5 goals",
+    "nhl:401892851|Over 2.5 goals",
+    "ksa:401900867|Over 0.5 goals"
+   ],
+   "logged": "2026-12-03T04:26",
+   "n": 20,
+   "prob": 0.4297,
+   "status": "open"
+  },
+  "20261203:20:2": {
+   "fair": 2.57,
+   "legs": [
+    "nba:401910087|No \u00b7 Cleveland Cavaliers wins by over 19.5 points",
+    "nfl:401873096|Over 29.5 points",
+    "nhl:401892854|Over 2.5 goals",
+    "nhl:401892845|Over 2.5 goals",
+    "nhl:401892847|Over 2.5 goals",
+    "mex:401931999|Under 5.5 goals",
+    "nhl:401892844|Over 2.5 goals",
+    "nhl:401892849|Over 2.5 goals",
+    "epl:401878749|No \u00b7 Tottenham Hotspur wins by over 3.5 goals",
+    "nhl:401892852|Over 2.5 goals",
+    "nhl:401892846|Over 2.5 goals",
+    "nhl:401892848|Over 2.5 goals",
+    "cit:401912261|Over 0.5 goals",
+    "nba:401910089|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "nba:401910086|No \u00b7 Washington Wizards wins by over 12.5 points",
+    "nhl:401892850|Over 2.5 goals",
+    "nhl:401892843|Over 2.5 goals",
+    "uru:401936535|Under 4.5 goals",
+    "nhl:401892853|Over 2.5 goals",
+    "nhl:401892851|Over 2.5 goals"
+   ],
+   "logged": "2026-12-03T04:26",
+   "n": 20,
+   "prob": 0.3888,
    "status": "open"
   },
   "20261203:2:0": {

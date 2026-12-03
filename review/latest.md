@@ -47,12 +47,12 @@ Home and away picks, by half: NBA home 69% vs 67% then 69% vs 71%, away 78% vs 6
 Injuries at tip-off (332 games, 21 days, early read): my side more out: 1st 32/47 68% vs 64% | 2nd 40/59 68% vs 64%; even: 1st 30/42 71% vs 64% | 2nd 29/55 53% vs 63%; their side more out: 1st 56/68 82% vs 65% | 2nd 40/61 66% vs 67%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 86% then 86% vs 93%, 93% stated (14+22).
 Teams backed most, furthest behind (10+ picks): NBA New York Knicks 10/19 vs 69% stated (10.5% by luck; about 6.7 of 64 teams expected this far behind by chance); NBA Oklahoma City Thunder 10/18 vs 71% stated (11.2% by luck; about 7.2 of 64 teams expected this far behind by chance); NHL Detroit Red Wings 3/10 vs 54% stated (11.7% by luck; about 7.5 of 64 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 0-0, 6 open; swept 4 of 41 past days (last 2026-12-02) | 80%+ today 0-0; swept 13 of 40 past days (last 2026-12-02).
+High-chance sweep: 70%+ today 0-0, 7 open; swept 4 of 41 past days (last 2026-12-02) | 80%+ today 0-0; swept 13 of 40 past days (last 2026-12-02).
 Back-to-backs, board record so far: NHL on the tired side 5/12 vs 56%, against it 19/33 vs 61%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
 Next UFC card 2026-12-05 (11 fights priced, 7 close): Akbar Abdullaev 73%; Anvarbek Daniyalbekov 68%; Abdul Hussein 62%; Magomed Tuchalov 60%; Islam Dulatov 59% (close); Ian Machado Garry 59% (close); Uran Satybaldiev 57% (close); Pavel Andrusca 55% (close); Matthieu Letho Duclos 54% (close); Mateusz Rębecki 54% (close); Luke Riley 53% (close); favourites since 2021 by band: 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
 Props priced -2500 or shorter, by half: 170/186 (91.4% vs 87.5% stated, z +1.6) then 181/187 (96.8% vs 87.3% stated, z +3.9) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.5% hit vs 44.7% stated on 598 (by half 144/351 then 98/247, 41% / 40% vs 45% / 45% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 0/34 against 4.4 expected (README 2026-11-27, caution)
-Board sweep: 0-0, 21 open -- still clean.
+Board sweep: 0-0, 22 open -- still clean.
 Why picks lost (14 days): close game 74, favourite lost 66, upset 37, coin flip 25, blowout 18, drawn 11, price moved against it 5.
 Yesterday (2026-12-02): board 2-0, clean sweep.
 Ladder-consistency props (all time): 3266/3944 won (82.8%) vs 86.4% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
