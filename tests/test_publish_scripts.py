@@ -44,6 +44,15 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertIsNone(P.injury_check([], status=lambda n: 1 / 0) if False else P.injury_check([{"legs": [{"label": "A: 1+ X"}]}], status=lambda n: 1 / 0))
         self.assertEqual(P.injury_check([{"legs": [{"label": "A: 1+ X"}]}], status=lambda n: None), [])
 
+    def test_price_move_direction(self):
+        self.assertEqual(P.moved("-130", "-150"), "shorter")
+        self.assertEqual(P.moved("-130", "-110"), "longer")
+        self.assertEqual(P.moved("+120", "-105"), "shorter")
+        self.assertEqual(P.moved("-110", "+100"), "longer")
+        self.assertEqual(P.moved("-110", "-110"), "")
+        self.assertEqual(P.moved("?", "-110"), "")
+        self.assertEqual(P.moved("+0", "-110"), "")
+
     def test_start_time_kept_for_countdown(self):
         summary = {"header": {"competitions": [{"date": "2026-12-04T01:15Z", "competitors": [
             {"homeAway": "home", "team": {"abbreviation": "LAR"}},

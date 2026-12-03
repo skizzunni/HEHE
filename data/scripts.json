@@ -1,6 +1,6 @@
 {
  "day": "12-03",
- "built": "2026-12-03 20:56 UTC",
+ "built": "2026-12-03 21:56 UTC",
  "tickets": [
   {
    "name": "Script ticket",
@@ -12,28 +12,30 @@
      "price": "-130",
      "result": "",
      "note": "",
-     "now": "-125"
+     "now": ""
     },
     {
      "label": "Blake Corum: anytime TD",
      "price": "-115",
      "result": "",
      "note": "",
-     "now": "-130"
+     "now": "-135",
+     "moved": "shorter"
     },
     {
      "label": "Patrick Mahomes: 225+ Passing Yards",
      "price": "-188",
      "result": "",
      "note": "",
-     "now": ""
+     "now": "-192",
+     "moved": "shorter"
     },
     {
      "label": "Matthew Stafford: 200+ Passing Yards",
      "price": "-174",
      "result": "",
      "note": "",
-     "now": "-205"
+     "now": ""
     },
     {
      "label": "Blake Corum: 70+ Rushing Yards",
@@ -47,33 +49,37 @@
      "price": "-182",
      "result": "",
      "note": "",
-     "now": "-180"
+     "now": "-174",
+     "moved": "longer"
     },
     {
      "label": "Konata Mumpfield: 40+ Receiving Yards",
      "price": "-154",
      "result": "",
      "note": "",
-     "now": "-152"
+     "now": "-152",
+     "moved": "longer"
     },
     {
      "label": "Rashee Rice: 40+ Receiving Yards",
      "price": "-138",
      "result": "",
      "note": "",
-     "now": "-146"
+     "now": "-140",
+     "moved": "shorter"
     },
     {
      "label": "Josh Downs: 30+ Receiving Yards",
      "price": "-180",
      "result": "",
      "note": "",
-     "now": "-182"
+     "now": "-210",
+     "moved": "shorter"
     }
    ],
    "result": "open",
    "starts": "2026-12-04T01:15Z",
-   "pays_now": "91.7"
+   "pays_now": "91.5"
   },
   {
    "name": "Script ticket, big",
@@ -85,28 +91,30 @@
      "price": "-130",
      "result": "",
      "note": "",
-     "now": "-125"
+     "now": ""
     },
     {
      "label": "Blake Corum: anytime TD",
      "price": "-115",
      "result": "",
      "note": "",
-     "now": "-130"
+     "now": "-135",
+     "moved": "shorter"
     },
     {
      "label": "Patrick Mahomes: 250+ Passing Yards",
      "price": "+100",
      "result": "",
      "note": "",
-     "now": "-102"
+     "now": "-102",
+     "moved": "shorter"
     },
     {
      "label": "Matthew Stafford: 225+ Passing Yards",
      "price": "+114",
      "result": "",
      "note": "",
-     "now": "-106"
+     "now": ""
     },
     {
      "label": "Blake Corum: 70+ Rushing Yards",
@@ -120,7 +128,8 @@
      "price": "-102",
      "result": "",
      "note": "",
-     "now": "-104"
+     "now": "+100",
+     "moved": "longer"
     },
     {
      "label": "Konata Mumpfield: 50+ Receiving Yards",
@@ -134,19 +143,21 @@
      "price": "-138",
      "result": "",
      "note": "",
-     "now": "-146"
+     "now": "-140",
+     "moved": "shorter"
     },
     {
      "label": "Josh Downs: 40+ Receiving Yards",
      "price": "+110",
      "result": "",
      "note": "",
-     "now": "+104"
+     "now": "-112",
+     "moved": "shorter"
     }
    ],
    "result": "open",
    "starts": "2026-12-04T01:15Z",
-   "pays_now": "332.0"
+   "pays_now": "340.3"
   },
   {
    "name": "Script ticket, all games",
@@ -158,28 +169,32 @@
      "price": "-188",
      "result": "",
      "note": "",
-     "now": ""
+     "now": "-192",
+     "moved": "shorter"
     },
     {
      "label": "Donovan Mitchell: 25+ Points",
      "price": "-230",
      "result": "",
      "note": "",
-     "now": "-235"
+     "now": "-245",
+     "moved": "shorter"
     },
     {
      "label": "Anthony Davis: 20+ Points",
      "price": "-230",
      "result": "",
      "note": "",
-     "now": "-215"
+     "now": "-215",
+     "moved": "longer"
     },
     {
      "label": "Keyonte George: 20+ Points",
      "price": "-162",
      "result": "",
      "note": "",
-     "now": "-150"
+     "now": "-148",
+     "moved": "longer"
     }
    ],
    "result": "open",

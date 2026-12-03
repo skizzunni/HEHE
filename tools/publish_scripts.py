@@ -116,6 +116,21 @@ def clean_label(L):
     return label
 
 
+def moved(was, now):
+    """'shorter' when the price got shorter since the build (-130 -> -150:
+    the market moved toward the leg), 'longer' when it drifted away
+    (-130 -> -110); '' when either is unreadable or unchanged. 2026-12-03:
+    the page showed the new price but not which way it went."""
+    def dec(a):
+        a = int(str(a).replace("+", ""))
+        return 1 + (a / 100 if a > 0 else 100 / -a)
+    try:
+        a, b = dec(was), dec(now)
+    except (TypeError, ValueError, ZeroDivisionError):
+        return ""
+    return "shorter" if b < a else "longer" if b > a else ""
+
+
 def ticket(name, legs, get=None, res=None, why=None, now=None):
     import forward_check as F
     pays = F._pays(legs)
@@ -139,6 +154,8 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
         if all(cur):
             for L, c in zip(out["legs"], cur):
                 L["now"] = c if c != L["price"] else ""
+                if L["now"] and moved(L["price"], c):
+                    L["moved"] = moved(L["price"], c)
             if any(L["now"] for L in out["legs"]):
                 pays = F._pays([dict(L, price=c) for L, c in zip(legs, cur)])
                 out["pays_now"] = f"{pays:.1f}" if pays else ""
