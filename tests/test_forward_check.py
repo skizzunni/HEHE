@@ -240,5 +240,21 @@ class ScriptTest(unittest.TestCase):
         out = F.script_lines([("12-01", [{"price": None}], ["lost"])], ["ticket_script.json"])
         self.assertEqual(out, ["  12-01 script: 0/1 legs; missed: ?"])
 
+class LossLinesTest(unittest.TestCase):
+    def test_each_lost_leg_once_with_its_tickets_and_a_tally(self):
+        a = {"label": "Aaron Gordon: 5+ Points -4000 (87%) -- note: heavy NBA", "lg": "nba", "id": "1", "market": "Points"}
+        b = {"label": "Sam Reinhart: 1+ Shots on Goal -2000", "lg": "nhl", "id": "2", "market": "Shots on Goal"}
+        w = {"label": "Won leg", "lg": "nba", "id": "1", "market": "Points"}
+        graded = [("12-02", [a, w], ["lost", "won"]), ("12-02", [a, b], ["lost", "lost"])]
+        sc = lambda lg, eid: {"1": (222, 228.5), "2": (7, 5.5)}[eid]
+        out = F.loss_lines(graded, ["ticket_safe.json", "ticket_script_core.json"], sc)
+        self.assertEqual(out, ["2 lost legs:",
+                               "  12-02 [safest + script, core 4] Aaron Gordon: 5+ Points -4000, game went under by 6.5",
+                               "  12-02 [script, core 4] Sam Reinhart: 1+ Shots on Goal -2000, game went over by 1.5",
+                               "by market: nba Points 1, nhl Shots on Goal 1",
+                               "games those legs were in went: under 1, over 1"])
+        self.assertEqual(F.loss_lines([("12-02", [w], ["won"])], ["ticket.json"]), ["no lost legs on the saved tickets"])
+
+
 if __name__ == "__main__":
     unittest.main()

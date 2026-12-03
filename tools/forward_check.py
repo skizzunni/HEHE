@@ -417,6 +417,40 @@ def _missed(picks, results):
     return "; missed: " + ", ".join(out) if out else ""
 
 
+TICKET_NAMES = {"ticket_safe.json": "safest", "ticket.json": "wide", **SCRIPT_NAMES}
+
+
+def loss_lines(graded, names, scoring=None):
+    """Every lost leg, one line each, oldest first, then a tally by market and
+    by how the game scored. 2026-12-03 (user: "Track losses"): the misses were
+    spread over each night's grading output; this keeps them in one list. A
+    leg on two tickets the same day is listed once, with both ticket names."""
+    seen = {}
+    for (day, picks, results), name in zip(graded, names):
+        for p, r in zip(picks, results):
+            if r != "lost" or not isinstance(p, dict):
+                continue
+            key = (day, p.get("label"))
+            if key in seen:
+                seen[key][1].append(TICKET_NAMES.get(name, name))
+            else:
+                seen[key] = [p, [TICKET_NAMES.get(name, name)]]
+    out, by_market, by_game = [], {}, {}
+    for (day, label), (p, tickets) in sorted(seen.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
+        game = _game_line([p], scoring) if p.get("id") else ""
+        short = str(label).split(" (")[0].split(" -- ")[0]
+        out.append(f"  {day} [{' + '.join(tickets)}] {short}{game}")
+        m = f"{p.get('lg', '?')} {p.get('market') or p.get('kind') or '?'}"
+        by_market[m] = by_market.get(m, 0) + 1
+        side = "under" if "went under" in game else "over" if "went over" in game else "unknown"
+        by_game[side] = by_game.get(side, 0) + 1
+    if not out:
+        return ["no lost legs on the saved tickets"]
+    tally = ", ".join(f"{m} {n}" for m, n in sorted(by_market.items(), key=lambda kv: (-kv[1], kv[0])))
+    games = ", ".join(f"{k} {by_game[k]}" for k in ("under", "over", "unknown") if by_game.get(k))
+    return ([f"{len(out)} lost legs:"] + out + [f"by market: {tally}", f"games those legs were in went: {games}"])
+
+
 def day_of(folder):
     """'slate_nov27' -> '11-27' (sortable within a season); None if unreadable."""
     b = os.path.basename(folder).replace("slate_", "")
@@ -439,7 +473,7 @@ def main(argv):
         day = day_of(folder)
         if not day or day < since:
             continue
-        for name in TICKETS["--script" in argv]:
+        for name in (TICKETS[False] + TICKETS[True] if "--losses" in argv else TICKETS["--script" in argv]):
             path = os.path.join(folder, name)
             if os.path.exists(path):
                 g = grade_one(path, grade_fn)
@@ -477,6 +511,14 @@ def main(argv):
         if text is None:                          # --match filters graded; names line up only unfiltered
             import both_sides
             print("\n".join(script_lines(graded, names, both_sides.scoring)))
+    if "--losses" in argv and text is None:
+        import both_sides
+        lines = loss_lines(graded, names, both_sides.scoring)
+        print("\n".join(lines))
+        if "--save" in argv:
+            with open(argv[argv.index("--save") + 1], "w") as f:
+                f.write("# Lost legs on the saved tickets\n\nWritten by `tools/forward_check.py --losses --save LOSSES.md`"
+                        " after each night's grading.\n\n```\n" + "\n".join(lines) + "\n```\n")
     if "--scoring" in argv:
         import both_sides
         print("by how the game scored against its ESPN total (known only after the game):")
