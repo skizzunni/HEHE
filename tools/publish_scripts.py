@@ -23,6 +23,17 @@ NAMES = {"ticket_script.json": "Script ticket", "ticket_script_big.json": "Scrip
          "ticket_script_core.json": "Script ticket, core 4"}
 
 
+def kickoff(iso):
+    """', Thu 8:15 PM ET' from ESPN's '2026-12-04T01:15Z'; '' when unreadable.
+    2026-12-03: the Scripts tab named the game but not when it starts."""
+    try:
+        from zoneinfo import ZoneInfo
+        t = dt.datetime.strptime(str(iso).replace("Z", "+0000"), "%Y-%m-%dT%H:%M%z").astimezone(ZoneInfo("America/New_York"))
+        return ", " + t.strftime("%a %I:%M %p ET").replace(" 0", " ")
+    except Exception:
+        return ""
+
+
 def game_name(lg, gid, get=None):
     """'LAL @ NO' from ESPN's summary header; '' when unreadable."""
     try:
@@ -33,7 +44,7 @@ def game_name(lg, gid, get=None):
         c = d["header"]["competitions"][0]["competitors"]
         away = [x for x in c if x.get("homeAway") == "away"][0]["team"]["abbreviation"]
         home = [x for x in c if x.get("homeAway") == "home"][0]["team"]["abbreviation"]
-        return f"{away} @ {home}"
+        return f"{away} @ {home}" + kickoff(d["header"]["competitions"][0].get("date"))
     except Exception:
         return ""
 

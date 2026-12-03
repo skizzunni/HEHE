@@ -41,6 +41,9 @@ class PublishScriptsTest(unittest.TestCase):
 
     def test_unreadable_game_and_record_never_sink_it(self):
         self.assertEqual(P.game_name("nba", "1", get=lambda u: 1 / 0), "")
+        self.assertEqual(P.kickoff("2026-12-04T01:15Z"), ", Thu 8:15 PM ET")
+        self.assertEqual(P.kickoff("2026-12-04T00:00Z"), ", Thu 7:00 PM ET")
+        self.assertEqual(P.kickoff(None), "")
         self.assertEqual(P.record(run=lambda: 1 / 0), [])
         self.assertEqual(P.results("x", grade=lambda p: 1 / 0), [])
         self.assertEqual(P.misses(run=lambda: 1 / 0), [])
