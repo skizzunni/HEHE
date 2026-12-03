@@ -3804,6 +3804,15 @@ function startsIn(t, now){
   if(m <= 0) return " \u2014 underway";
   return " \u2014 starts in " + (m >= 60 ? Math.floor(m / 60) + "h " : "") + (m % 60) + "m";
 }
+// tick the countdowns once a minute while the Scripts tab is open, so a page
+// left open still reads right at the ~15-minute last check (2026-12-03)
+setInterval(() => {
+  if(!SCR || !SCR.tickets) return;
+  document.querySelectorAll(".startsin").forEach(el => {
+    const t = SCR.tickets[+el.dataset.i];
+    if(t) el.textContent = startsIn(t);
+  });
+}, 60000);
 function drawScripts(){
   if(SCR === null && SCRERR === null){
     panel.innerHTML = '<p class="empty">Loading the script tickets&hellip;</p>';
@@ -3830,7 +3839,8 @@ function drawScripts(){
       : '<p class="note"><strong>On the injury report now:</strong> ' + SCR.injuries.map(esc).join(", ")
         + ' &mdash; swap that leg before betting.</p>')
     + SCR.tickets.map(t => '<div class="sect"><h2>' + esc(t.name) + '</h2>'
-      + (t.game ? '<p class="note">' + esc(t.game) + esc(startsIn(t)) + '</p>' : '')
+      + (t.game ? '<p class="note">' + esc(t.game) + '<span class="startsin" data-i="' + SCR.tickets.indexOf(t) + '">'
+        + esc(startsIn(t)) + '</span></p>' : '')
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'
       + (t.legs || []).map(L => '<tr><td>' + esc(L.label)
         + (L.note ? '<br><small class="note">' + esc(L.note) + '</small>' : '') + '</td><td class="num">' + esc(L.price)
