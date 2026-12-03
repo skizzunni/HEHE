@@ -12487,7 +12487,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T03:19:01+00:00",
+      "checked_at": "2026-12-03T03:23:25+00:00",
       "conf": 91,
       "dc": false,
       "gate": {
@@ -12499,10 +12499,10 @@
       "match": "WASH @ USC",
       "pick": "USC Trojans",
       "price": "-1200",
-      "price_at": "2026-12-03T03:18:28+00:00",
+      "price_at": "2026-12-03T03:23:07+00:00",
       "price_market": "moneyline",
       "price_ref": "35125426:0ML87512107_1",
-      "prob_at": "2026-12-03T03:18:28+00:00",
+      "prob_at": "2026-12-03T03:23:07+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -12537,37 +12537,45 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T03:19:01+00:00",
+      "checked_at": "2026-12-03T03:23:25+00:00",
       "conf": 60,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (10 listed)"
       },
       "id": "nba:401910084",
       "league": "nba",
       "match": "MIN @ LAC",
       "pick": "Minnesota Timberwolves",
       "price": "-170",
-      "price_at": "2026-12-03T03:18:27+00:00",
+      "price_at": "2026-12-03T03:23:07+00:00",
       "price_market": "moneyline",
       "price_ref": "35116450:0ML87489139_3",
-      "prob_at": "2026-12-03T03:18:27+00:00",
+      "prob_at": "2026-12-03T03:23:07+00:00",
       "rank": 2,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-03T03:30Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "95255e36fc61",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (10 listed)"
      },
      "id": "nba:401910084",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-03T03:23:25+00:00",
+       "what": "injury report checked (10 listed)"
+      }
+     ],
      "match": "MIN @ LAC",
+     "news_at": "2026-12-03T03:23:25+00:00",
      "pick": "Minnesota Timberwolves",
      "price": "-170",
      "price_at": "2026-12-03T03:18:27+00:00",
@@ -12590,7 +12598,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T03:19:01+00:00",
+      "checked_at": "2026-12-03T03:23:25+00:00",
       "conf": 91,
       "dc": false,
       "gate": {
@@ -12602,10 +12610,10 @@
       "match": "WASH @ USC",
       "pick": "USC Trojans",
       "price": "-1200",
-      "price_at": "2026-12-03T03:18:28+00:00",
+      "price_at": "2026-12-03T03:23:07+00:00",
       "price_market": "moneyline",
       "price_ref": "35125426:0ML87512107_1",
-      "prob_at": "2026-12-03T03:18:28+00:00",
+      "prob_at": "2026-12-03T03:23:07+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -12622,7 +12630,7 @@
      "match": "WASH @ USC",
      "pick": "USC Trojans",
      "price": "-1200",
-     "price_at": "2026-12-03T03:18:28+00:00",
+     "price_at": "2026-12-03T03:23:07+00:00",
      "price_market": "moneyline",
      "price_ref": "35125426:0ML87512107_1",
      "side": "home",
@@ -12630,7 +12638,12 @@
      "tip": "10:30 PM"
     }
    },
-   "frozen": []
+   "frozen": [
+    "nba"
+   ],
+   "news": {
+    "nba": "2026-12-03T03:23:25+00:00"
+   }
   }
  }
 }

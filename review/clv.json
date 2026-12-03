@@ -2,16 +2,16 @@
  "beats_close": false,
  "enough": true,
  "last": {
-  "beat_close_pct": 60.3,
-  "brier_close": 0.2116,
-  "brier_published": 0.2119,
+  "beat_close_pct": 59.7,
+  "brier_close": 0.2065,
+  "brier_published": 0.2073,
   "dates": [
-   "2026-11-20",
+   "2026-11-21",
    "2026-11-24"
   ],
-  "logloss_close": 0.6119,
-  "logloss_published": 0.6126,
-  "mean_clv_pts": 0.68,
+  "logloss_close": 0.6,
+  "logloss_published": 0.6018,
+  "mean_clv_pts": 0.54,
   "n": 300
  },
  "market_is_model": true,
@@ -2255,6 +2255,15 @@
    "published": 0.84,
    "won": 1
   },
+  "bra:401841320": {
+   "call": false,
+   "close": 0.7986,
+   "clv": -0.14,
+   "day": "2026-11-23",
+   "league": "bra",
+   "published": 0.8,
+   "won": 0
+  },
   "bra:401841321": {
    "call": false,
    "close": 0.6561,
@@ -3491,6 +3500,15 @@
    "published": 0.66,
    "won": 0
   },
+  "col:401934688": {
+   "call": false,
+   "close": 0.8314,
+   "clv": -1.86,
+   "day": "2026-11-24",
+   "league": "col",
+   "published": 0.85,
+   "won": 1
+  },
   "col:401934689": {
    "call": false,
    "close": 0.6646,
@@ -4282,6 +4300,33 @@
    "day": "2026-11-24",
    "league": "efl1",
    "published": 0.73,
+   "won": 1
+  },
+  "efl1:401880142": {
+   "call": false,
+   "close": 0.7125,
+   "clv": 7.25,
+   "day": "2026-11-24",
+   "league": "efl1",
+   "published": 0.64,
+   "won": 1
+  },
+  "efl1:401880143": {
+   "call": false,
+   "close": 0.7926,
+   "clv": 3.26,
+   "day": "2026-11-24",
+   "league": "efl1",
+   "published": 0.76,
+   "won": 0
+  },
+  "efl1:401880145": {
+   "call": false,
+   "close": 0.6419,
+   "clv": -1.81,
+   "day": "2026-11-24",
+   "league": "efl1",
+   "published": 0.66,
    "won": 1
   },
   "efl1:401880146": {
@@ -8485,6 +8530,15 @@
    "league": "intl",
    "published": 0.67,
    "won": 0
+  },
+  "ita2:401899532": {
+   "call": false,
+   "close": 0.6691,
+   "clv": 1.91,
+   "day": "2026-11-24",
+   "league": "ita2",
+   "published": 0.65,
+   "won": 1
   },
   "ita2:401899582": {
    "call": false,
@@ -15393,6 +15447,15 @@
    "published": 0.53,
    "won": 1
   },
+  "nba:401909315": {
+   "call": false,
+   "close": 0.7869,
+   "clv": -0.31,
+   "day": "2026-11-24",
+   "league": "nba",
+   "published": 0.79,
+   "won": 1
+  },
   "nba:401909316": {
    "call": false,
    "close": 0.7061,
@@ -17229,6 +17292,15 @@
    "published": 0.59,
    "won": 1
   },
+  "nba:401910037": {
+   "call": false,
+   "close": 0.5022,
+   "clv": -6.78,
+   "day": "2026-11-23",
+   "league": "nba",
+   "published": 0.57,
+   "won": 1
+  },
   "nba:401910038": {
    "call": false,
    "close": 0.6305,
@@ -17237,6 +17309,60 @@
    "league": "nba",
    "published": 0.63,
    "won": 0
+  },
+  "nba:401910039": {
+   "call": false,
+   "close": 0.7765,
+   "clv": -1.35,
+   "day": "2026-11-23",
+   "league": "nba",
+   "published": 0.79,
+   "won": 0
+  },
+  "nba:401910040": {
+   "call": true,
+   "close": 0.8062,
+   "clv": -1.38,
+   "day": "2026-11-23",
+   "league": "nba",
+   "published": 0.82,
+   "won": 1
+  },
+  "nba:401910041": {
+   "call": false,
+   "close": 0.7484,
+   "clv": -1.16,
+   "day": "2026-11-23",
+   "league": "nba",
+   "published": 0.76,
+   "won": 0
+  },
+  "nba:401910042": {
+   "call": false,
+   "close": 0.584,
+   "clv": 1.4,
+   "day": "2026-11-23",
+   "league": "nba",
+   "published": 0.57,
+   "won": 1
+  },
+  "nba:401910043": {
+   "call": false,
+   "close": 0.8409,
+   "clv": 2.09,
+   "day": "2026-11-23",
+   "league": "nba",
+   "published": 0.82,
+   "won": 1
+  },
+  "nba:401910044": {
+   "call": true,
+   "close": 0.8475,
+   "clv": 0.75,
+   "day": "2026-11-23",
+   "league": "nba",
+   "published": 0.84,
+   "won": 1
   },
   "nba:401910045": {
    "call": false,
@@ -17382,6 +17508,15 @@
    "published": 0.99,
    "won": 1
   },
+  "ncaab:401906762": {
+   "call": false,
+   "close": 0.5346,
+   "clv": 0.46,
+   "day": "2026-11-24",
+   "league": "ncaab",
+   "published": 0.53,
+   "won": 0
+  },
   "ncaab:401906769": {
    "call": false,
    "close": 0.7186,
@@ -17452,6 +17587,15 @@
    "day": "2026-11-20",
    "league": "ncaab",
    "published": 0.99,
+   "won": 1
+  },
+  "ncaab:401906853": {
+   "call": false,
+   "close": 0.5768,
+   "clv": -9.32,
+   "day": "2026-11-24",
+   "league": "ncaab",
+   "published": 0.67,
    "won": 1
   },
   "ncaab:401906866": {
@@ -17643,6 +17787,15 @@
    "published": 0.72,
    "won": 0
   },
+  "ncaab:401915942": {
+   "call": false,
+   "close": 0.5993,
+   "clv": -7.07,
+   "day": "2026-11-24",
+   "league": "ncaab",
+   "published": 0.67,
+   "won": 0
+  },
   "ncaab:401915943": {
    "call": false,
    "close": 0.8384,
@@ -17686,6 +17839,15 @@
    "day": "2026-11-13",
    "league": "ncaab",
    "published": 0.81,
+   "won": 1
+  },
+  "ncaab:401916319": {
+   "call": false,
+   "close": 0.5454,
+   "clv": -2.46,
+   "day": "2026-11-24",
+   "league": "ncaab",
+   "published": 0.57,
    "won": 1
   },
   "ncaab:401917512": {
@@ -18012,6 +18174,15 @@
    "published": 0.83,
    "won": 1
   },
+  "ncaab:401921709": {
+   "call": false,
+   "close": 0.4453,
+   "clv": -5.47,
+   "day": "2026-11-24",
+   "league": "ncaab",
+   "published": 0.5,
+   "won": 0
+  },
   "ncaab:401921720": {
    "call": false,
    "close": 0.9984,
@@ -18089,6 +18260,15 @@
    "close": 0.9984,
    "clv": -0.16,
    "day": "2026-11-13",
+   "league": "ncaab",
+   "published": 1.0,
+   "won": 1
+  },
+  "ncaab:401921804": {
+   "call": false,
+   "close": 0.9969,
+   "clv": -0.31,
+   "day": "2026-11-16",
    "league": "ncaab",
    "published": 1.0,
    "won": 1
@@ -23771,6 +23951,24 @@
    "league": "ncaaf",
    "published": 0.52,
    "won": 1
+  },
+  "ncaaf:401866470": {
+   "call": false,
+   "close": 0.7034,
+   "clv": 3.34,
+   "day": "2026-11-24",
+   "league": "ncaaf",
+   "published": 0.67,
+   "won": 1
+  },
+  "ncaaf:401866471": {
+   "call": false,
+   "close": 0.6459,
+   "clv": -8.41,
+   "day": "2026-11-24",
+   "league": "ncaaf",
+   "published": 0.73,
+   "won": 0
   },
   "ncaaf:401866476": {
    "call": false,
@@ -29892,6 +30090,15 @@
    "published": 0.52,
    "won": 1
   },
+  "nhl:401892773": {
+   "call": false,
+   "close": 0.6369,
+   "clv": -0.31,
+   "day": "2026-11-23",
+   "league": "nhl",
+   "published": 0.64,
+   "won": 1
+  },
   "nhl:401892774": {
    "call": false,
    "close": 0.583,
@@ -29944,6 +30151,15 @@
    "day": "2026-11-23",
    "league": "nhl",
    "published": 0.66,
+   "won": 1
+  },
+  "nhl:401892780": {
+   "call": false,
+   "close": 0.5217,
+   "clv": 2.17,
+   "day": "2026-11-24",
+   "league": "nhl",
+   "published": 0.5,
    "won": 1
   },
   "nor:401843366": {
@@ -31532,6 +31748,15 @@
    "published": 0.67,
    "won": 1
   },
+  "sco:401878348": {
+   "call": false,
+   "close": 0.8362,
+   "clv": 2.62,
+   "day": "2026-11-24",
+   "league": "sco",
+   "published": 0.81,
+   "won": 1
+  },
   "sco:401878349": {
    "call": false,
    "close": 0.8431,
@@ -32068,6 +32293,24 @@
    "record_excluded": "unpriced_or_unverifiable",
    "won": 1
   },
+  "ucl:401915294": {
+   "call": false,
+   "close": 0.7441,
+   "clv": 9.41,
+   "day": "2026-11-24",
+   "league": "ucl",
+   "published": 0.65,
+   "won": 1
+  },
+  "ucl:401915295": {
+   "call": false,
+   "close": 0.6545,
+   "clv": -3.55,
+   "day": "2026-11-24",
+   "league": "ucl",
+   "published": 0.69,
+   "won": 0
+  },
   "ucl:401915296": {
    "call": false,
    "close": 0.7572,
@@ -32075,6 +32318,33 @@
    "day": "2026-11-24",
    "league": "ucl",
    "published": 0.74,
+   "won": 1
+  },
+  "ucl:401915297": {
+   "call": false,
+   "close": 0.6904,
+   "clv": -7.96,
+   "day": "2026-11-24",
+   "league": "ucl",
+   "published": 0.77,
+   "won": 1
+  },
+  "ucl:401915298": {
+   "call": false,
+   "close": 0.8445,
+   "clv": 4.45,
+   "day": "2026-11-24",
+   "league": "ucl",
+   "published": 0.8,
+   "won": 1
+  },
+  "ucl:401915299": {
+   "call": false,
+   "close": 0.6899,
+   "clv": 0.99,
+   "day": "2026-11-24",
+   "league": "ucl",
+   "published": 0.68,
    "won": 1
   },
   "ucl:401915300": {
@@ -34623,5 +34893,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-03T03:22+00:00"
+ "updated": "2026-12-03T03:24+00:00"
 }
