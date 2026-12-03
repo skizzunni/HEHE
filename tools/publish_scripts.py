@@ -130,6 +130,34 @@ def misses(run=None):
             or (ln.endswith("lost legs:") and ln.split(" ")[0].isdigit())]
 
 
+def near_misses(root, grade=None, note=None):
+    """One line: how far the lost milestone legs on every saved script ticket
+    fell short, deduped by day and leg -- 'Script legs lost: 11 -- by 1-2: 5,
+    by 3-5: 4, by 6+: 2'. 2026-12-03, user: "dont want all scripts to lose ALL
+    the time" -- whether they die by a point or by ten says which fix to try
+    (a rung lower vs a different player). '' when nothing could be read."""
+    import glob
+    seen = {}
+    for path in sorted(glob.glob(os.path.join(root, "slate_*", "ticket_script*.json"))):
+        try:
+            legs = json.load(open(path))
+        except Exception:
+            continue
+        res, why = results(path, grade), notes(path, note)
+        day = os.path.basename(os.path.dirname(path))
+        for i, L in enumerate(legs):
+            if i < len(res) and res[i] == "lost" and i < len(why):
+                label = str(L.get("label", "")).rsplit(" ", 1)[0] if L.get("price") else L.get("label", "")
+                gap = short_by(label, why[i])
+                if gap:
+                    seen[(day, label)] = gap
+    if not seen:
+        return ""
+    g = list(seen.values())
+    return (f"Script legs lost: {len(g)} -- by 1-2: {sum(x <= 2 for x in g)}, "
+            f"by 3-5: {sum(2 < x <= 5 for x in g)}, by 6+: {sum(x > 5 for x in g)}")
+
+
 def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None):
     tickets = []
     for name in ORDER:
@@ -141,7 +169,9 @@ def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=No
     import forward_check as F
     day = F.day_of(folder) or os.path.basename(folder)
     built = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")
-    return dict(day=day, built=built, tickets=tickets, record=record(run), misses=misses(losses))
+    near = near_misses(os.path.dirname(os.path.abspath(folder)), grade, note)
+    return dict(day=day, built=built, tickets=tickets, record=record(run),
+                misses=misses(losses) + ([near] if near else []))
 
 
 def main(argv):

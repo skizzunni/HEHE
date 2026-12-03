@@ -35,7 +35,8 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertEqual((t["legs"][1]["result"], t["result"]), ("lost", "lost"))
         self.assertEqual(t["legs"][1]["note"], "had 14 in 32 min -- short by 6")
         self.assertEqual(out["misses"], ["71 lost legs:", "by market: nhl Shots on Goal 17",
-                                         "games those legs were in went: under 49, over 22"])
+                                         "games those legs were in went: under 49, over 22",
+                                         "Script legs lost: 1 -- by 1-2: 0, by 3-5: 0, by 6+: 1"])
         self.assertEqual(out["record"], ["script tickets cashed: 0 of 2 settled", "12-01 script: 2/6 legs"])
 
     def test_unreadable_game_and_record_never_sink_it(self):
