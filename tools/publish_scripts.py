@@ -72,6 +72,19 @@ def notes(path, note=None):
         return []
 
 
+def short_by(label, note):
+    """How far a lost milestone leg fell short: '20+ Points' with 'had 19' -> 1.
+    None when either number is missing (TDs, moneylines, an unread box score).
+    2026-12-03: Reaves 19 of 20, Williamson 18 of 20 -- a ticket that dies by
+    a point or two reads differently from one that was never close."""
+    import re
+    m, h = re.search(r"(\d+(?:\.\d+)?)\+", label or ""), re.search(r"had (\d+(?:\.\d+)?)", note or "")
+    if not m or not h:
+        return None
+    gap = float(m.group(1)) - float(h.group(1))
+    return gap if gap > 0 else None
+
+
 def ticket(name, legs, get=None, res=None, why=None):
     import forward_check as F
     pays = F._pays(legs)
@@ -79,13 +92,17 @@ def ticket(name, legs, get=None, res=None, why=None):
     why = why or []
     games = sorted({(L.get("lg"), str(L.get("id"))) for L in legs if L.get("id")})
     game = ", ".join(n for n in (game_name(lg, gid, get) for lg, gid in games) if n) if len(games) <= 3 else f"{len(games)} games"
-    return dict(name=NAMES.get(name, name), game=game, pays=f"{pays:.1f}" if pays else "?",
+    out = dict(name=NAMES.get(name, name), game=game, pays=f"{pays:.1f}" if pays else "?",
                 legs=[dict(label=str(L.get("label", "")).rsplit(" ", 1)[0] if L.get("price") else L.get("label", ""),
                            price=str(L.get("price") or ""), result=res[i] if i < len(res) else "",
                            note=why[i] if i < len(why) and i < len(res) and res[i] in ("won", "lost", "push") else "")
                       for i, L in enumerate(legs)],
                 result=("cashed" if res and all(r in ("won", "push") for r in res) else
                         "lost" if "lost" in res else "open"))
+    for L in out["legs"]:
+        if L["result"] == "lost" and short_by(L["label"], L["note"]):
+            L["note"] += f" -- short by {short_by(L['label'], L['note']):g}"
+    return out
 
 
 def record(run=None):

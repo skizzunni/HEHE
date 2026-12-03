@@ -33,6 +33,7 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertEqual(t["legs"][0], {"label": "Luka Doncic: 30+ Points", "price": "-215", "result": "won",
                                         "note": "had 14 in 32 min"})
         self.assertEqual((t["legs"][1]["result"], t["result"]), ("lost", "lost"))
+        self.assertEqual(t["legs"][1]["note"], "had 14 in 32 min -- short by 6")
         self.assertEqual(out["misses"], ["71 lost legs:", "by market: nhl Shots on Goal 17",
                                          "games those legs were in went: under 49, over 22"])
         self.assertEqual(out["record"], ["script tickets cashed: 0 of 2 settled", "12-01 script: 2/6 legs"])
@@ -46,6 +47,15 @@ class PublishScriptsTest(unittest.TestCase):
         # an open leg carries no note even if one was read
         self.assertEqual(P.ticket("t", [{"label": "A: 1+ X -200", "price": "-200"}], res=["open"], why=["had 0"])["legs"][0]["note"], "")
         self.assertEqual(P.ticket("ticket_script.json", [{"label": "A: 1+ X -200", "price": "-200"}], res=["won"])["result"], "cashed")
+
+
+class ShortByTest(unittest.TestCase):
+    def test_gap_only_for_a_real_miss_with_both_numbers(self):
+        self.assertEqual(P.short_by("Austin Reaves: 20+ Points", "had 19 in 38 min"), 1)
+        self.assertEqual(P.short_by("Josh Downs: 30+ Receiving Yards", "had 22.0"), 8)
+        self.assertIsNone(P.short_by("Blake Corum: anytime TD", "had 0"))
+        self.assertIsNone(P.short_by("A: 20+ Points", "did not play: void"))
+        self.assertIsNone(P.short_by("A: 20+ Points", "had 25"))
 
 
 if __name__ == "__main__":
