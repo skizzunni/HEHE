@@ -25,6 +25,7 @@ class PublishScriptsTest(unittest.TestCase):
                       now=dt.datetime(2026, 12, 3, 4, 0, tzinfo=dt.timezone.utc),
                       grade=lambda p: (None, ["won", "lost"], None),
                       note=lambda p: " -- had 14 in 32 min (final: LAL 129, NO 123)",
+                      status=lambda n: "Questionable" if n == "Zion Williamson" else None,
                       losses=lambda: "71 lost legs:\n  11-24 x\nby market: nhl Shots on Goal 17\ngames those legs were in went: under 49, over 22\n")
         self.assertEqual(out["day"], "12-02")
         self.assertEqual(out["built"], "2026-12-03 04:00 UTC")
@@ -38,6 +39,9 @@ class PublishScriptsTest(unittest.TestCase):
                                          "games those legs were in went: under 49, over 22",
                                          "Script legs lost: 1 -- by 1-2: 0, by 3-5: 0, by 6+: 1"])
         self.assertEqual(out["record"], ["script tickets cashed: 0 of 2 settled", "12-01 script: 2/6 legs"])
+        self.assertEqual(out["injuries"], ["Zion Williamson: Questionable"])
+        self.assertIsNone(P.injury_check([], status=lambda n: 1 / 0) if False else P.injury_check([{"legs": [{"label": "A: 1+ X"}]}], status=lambda n: 1 / 0))
+        self.assertEqual(P.injury_check([{"legs": [{"label": "A: 1+ X"}]}], status=lambda n: None), [])
 
     def test_unreadable_game_and_record_never_sink_it(self):
         self.assertEqual(P.game_name("nba", "1", get=lambda u: 1 / 0), "")

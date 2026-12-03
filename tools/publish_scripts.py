@@ -169,7 +169,22 @@ def near_misses(root, grade=None, note=None):
             f"by 3-5: {sum(2 < x <= 5 for x in g)}, by 6+: {sum(x > 5 for x in g)}")
 
 
-def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None):
+def injury_check(tickets, status=None, day=None):
+    """['Travis Kelce: Questionable', ...] for any script player now on the
+    injury report, or [] when all clear; None when the report could not be
+    read. 2026-12-03, user: "dont bs the picks" -- the tab says when every
+    player was last checked, and flags anyone listed since the build."""
+    try:
+        if status is None:
+            import build_ticket
+            status = build_ticket._report_status(day)
+        names = sorted({L["label"].split(":")[0] for t in tickets for L in t["legs"] if ":" in L["label"]})
+        return [f"{n}: {status(n)}" for n in names if status(n)]
+    except Exception:
+        return None
+
+
+def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None, status=None):
     tickets = []
     for name in ORDER:
         path = os.path.join(folder, name)
@@ -180,8 +195,10 @@ def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=No
     import forward_check as F
     day = F.day_of(folder) or os.path.basename(folder)
     built = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")
+    when = now or dt.datetime.now(dt.timezone.utc)
+    flags = injury_check(tickets, status, f"{when.year}-{day}" if len(day) == 5 else None)
     near = near_misses(os.path.dirname(os.path.abspath(folder)), grade, note)
-    return dict(day=day, built=built, tickets=tickets, record=record(run),
+    return dict(day=day, built=built, tickets=tickets, record=record(run), injuries=flags,
                 misses=misses(losses) + ([near] if near else []))
 
 

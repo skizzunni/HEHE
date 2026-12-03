@@ -3812,6 +3812,12 @@ function drawScripts(){
       + 'from about 8:30 AM ET and is final by 12 PM ET. Below: the last script tickets (' + esc(SCR.day) + ') and how they finished.</p>' : '')
     + '<p class="note">Script tickets for ' + esc(SCR.day) + ' (posted '
     + esc(etTime(SCR.built)) + ').</p>'
+    // every script player checked against the injury report at that time:
+    // all clear, or who is listed now (2026-12-03, user: "dont bs the picks")
+    + (SCR.injuries == null ? '' : !SCR.injuries.length
+      ? '<p class="note">Injury report checked at ' + esc(etTime(SCR.built)) + ': every script player is clear.</p>'
+      : '<p class="note"><strong>On the injury report now:</strong> ' + SCR.injuries.map(esc).join(", ")
+        + ' &mdash; swap that leg before betting.</p>')
     + SCR.tickets.map(t => '<div class="sect"><h2>' + esc(t.name) + '</h2>'
       + (t.game ? '<p class="note">' + esc(t.game) + '</p>' : '')
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'
