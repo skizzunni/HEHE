@@ -218,21 +218,27 @@ class ScriptTest(unittest.TestCase):
                   ("12-01", [{"price": "+100"}, {"price": "+100"}], ["won", "won"]),
                   ("12-02", [{"price": "+100"}], ["open"])]
         out = F.script_lines(graded, ["ticket_script.json", "ticket_script_big.json", "ticket_script.json"])
-        self.assertEqual(out, ["  12-01 script: 1/2 legs, would have paid about 4x",
+        self.assertEqual(out, ["  12-01 script: 1/2 legs, would have paid about 4x; missed: ?",
                                "  12-01 script, big: 2/2 legs, paid about 4x -- CASHED"])
 
     def test_script_lines_say_how_the_game_scored(self):
         picks = [{"price": "+100", "id": "401", "lg": "nba"}, {"price": "+100", "id": "401", "lg": "nba"}]
         out = F.script_lines([("12-01", picks, ["won", "lost"])], ["ticket_script.json"],
                              lambda lg, eid: (231, 234.5) if (lg, eid) == ("nba", "401") else None)
-        self.assertEqual(out, ["  12-01 script: 1/2 legs, would have paid about 4x, game went under by 3.5"])
+        self.assertEqual(out, ["  12-01 script: 1/2 legs, would have paid about 4x, game went under by 3.5; missed: ?"])
         boom = lambda lg, eid: 1 / 0
         self.assertEqual(F.script_lines([("12-01", picks, ["won", "lost"])], ["ticket_script.json"], boom),
-                         ["  12-01 script: 1/2 legs, would have paid about 4x"])
+                         ["  12-01 script: 1/2 legs, would have paid about 4x; missed: ?"])
+
+    def test_script_lines_name_the_missed_legs(self):
+        picks = [{"price": "+100", "player": "Obi Toppin", "line_text": "15+", "market": "Points"},
+                 {"price": "+100", "label": "Odd leg"}, {"price": "+100", "player": "A B"}]
+        out = F.script_lines([("12-01", picks, ["lost", "lost", "won"])], ["ticket_script.json"])
+        self.assertEqual(out, ["  12-01 script: 1/3 legs, would have paid about 8x; missed: Toppin 15+ Points, Odd leg"])
 
     def test_script_lines_survive_an_unreadable_price(self):
         out = F.script_lines([("12-01", [{"price": None}], ["lost"])], ["ticket_script.json"])
-        self.assertEqual(out, ["  12-01 script: 0/1 legs"])
+        self.assertEqual(out, ["  12-01 script: 0/1 legs; missed: ?"])
 
 if __name__ == "__main__":
     unittest.main()

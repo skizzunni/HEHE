@@ -400,8 +400,21 @@ def script_lines(graded, names, scoring=None):
         out.append(f"  {day} {SCRIPT_NAMES.get(name, name)}: {settled.count('won')}/{len(settled)} legs"
                    + (f", {'paid' if won else 'would have paid'} about {x:.0f}x" if x else "")
                    + _game_line(picks, scoring)
-                   + (" -- CASHED" if won else ""))
+                   + (" -- CASHED" if won else _missed(picks, results)))
     return out
+
+
+def _missed(picks, results):
+    """'; missed: Toppin 15+ Points, Allen 10+ Points' -- which legs sank a
+    script ticket (2026-12-03: the record said 2/6 but not who missed)."""
+    out = []
+    for p, r in zip(picks, results):
+        if r != "lost" or not isinstance(p, dict):
+            continue
+        who = (p.get("player") or "").split(" ")[-1]
+        what = " ".join(x for x in (p.get("line_text"), p.get("market")) if x)
+        out.append(" ".join(x for x in (who, what) if x) or str(p.get("label") or "?"))
+    return "; missed: " + ", ".join(out) if out else ""
 
 
 def day_of(folder):
