@@ -3786,7 +3786,15 @@ function drawScripts(){
     panel.innerHTML = '<p class="empty">No script tickets posted yet today.</p>';
     return;
   }
-  panel.innerHTML = '<p class="note">Script tickets for ' + esc(SCR.day) + ' (posted '
+  // today's month-day in New York, the scripts' day ("12-03"): an older day is
+  // said plainly, with when today's posts (2026-12-03: the user was promised
+  // the finalized script by 12 PM ET at the latest)
+  const etDay = new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York", month: "2-digit", day: "2-digit"})
+    .format(new Date()).replace("/", "-");
+  const old = SCR.day && SCR.day !== etDay;
+  panel.innerHTML = (old ? '<p class="note"><strong>Today&rsquo;s script is not posted yet</strong> &mdash; it posts '
+      + 'from about 8:30 AM ET and is final by 12 PM ET. Below: the last script tickets (' + esc(SCR.day) + ') and how they finished.</p>' : '')
+    + '<p class="note">Script tickets for ' + esc(SCR.day) + ' (posted '
     + esc(SCR.built) + ').</p>'
     + SCR.tickets.map(t => '<div class="sect"><h2>' + esc(t.name) + '</h2>'
       + (t.game ? '<p class="note">' + esc(t.game) + '</p>' : '')
