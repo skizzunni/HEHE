@@ -129,7 +129,7 @@ def tag_counts(paths):
             continue
         c = Counter(m.group(1) for L in legs for m in _TAG.finditer(L.get("label", "")))
         body = ", ".join(f"{n} {t}" for t, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))) or "none"
-        out.append(f"{os.path.basename(p)}: {len(legs)} legs, flagged: {body}")
+        out.append(f"{os.path.basename(p)}: {len(legs)} leg{'' if len(legs) == 1 else 's'}, flagged: {body}")
     return "\n".join(out)
 
 

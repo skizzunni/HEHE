@@ -98,7 +98,7 @@ class TagCountsTest(unittest.TestCase):
         self.assertEqual(P.tag_counts([a, b, e, os.path.join(d, "missing.json")]),
                          "ticket_safe.json: 5 legs, flagged: 2 heavy NBA, 1 NBA Pts + Reb, 1 early kickoff, "
                          "1 no ESPN game log found, last-10 check skipped\n"
-                         "ticket.json: 1 legs, flagged: none")
+                         "ticket.json: 1 leg, flagged: none")
 
 
 class SharedPlayersTest(unittest.TestCase):
