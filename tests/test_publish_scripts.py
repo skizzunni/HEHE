@@ -59,5 +59,27 @@ class ShortByTest(unittest.TestCase):
         self.assertIsNone(P.short_by("A: 20+ Points", "had 25"))
 
 
+class CommittedScriptsTest(unittest.TestCase):
+    """The committed data/scripts.json is what the Scripts tab reads: a bad
+    hand edit or a half-written file would blank the tab (2026-12-03: the
+    user asked "where is the script posted"). Check the shape the page uses."""
+    def test_committed_file_has_the_shape_the_page_reads(self):
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "scripts.json")
+        if not os.path.exists(path):
+            self.skipTest("no scripts posted yet")
+        d = json.load(open(path))
+        self.assertRegex(d["day"], r"^\d\d-\d\d$")
+        self.assertRegex(d["built"], r"^\d{4}-\d\d-\d\d \d\d:\d\d UTC$")
+        self.assertTrue(d["tickets"])
+        for t in d["tickets"]:
+            self.assertIn(t["result"], ("cashed", "lost", "open"))
+            self.assertTrue(t["legs"])
+            for L in t["legs"]:
+                self.assertTrue(L["label"])
+                self.assertIn(L["result"], ("", "won", "lost", "push", "open"))
+        self.assertIsInstance(d["record"], list)
+        self.assertIsInstance(d["misses"], list)
+
+
 if __name__ == "__main__":
     unittest.main()
