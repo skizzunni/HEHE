@@ -3813,6 +3813,20 @@ setInterval(() => {
     if(t) el.textContent = startsIn(t);
   });
 }, 60000);
+// "Copy legs": one leg per line with its price, to paste into the sportsbook
+// slip or a note (2026-12-03). Copies the current price when it moved.
+function scriptText(t){
+  return t.name + (t.game ? " (" + t.game + ")" : "") + "\n"
+    + (t.legs || []).map(L => L.label + " " + (L.now || L.price)).join("\n");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(".copylegs");
+  if(!b || !SCR) return;
+  const t = SCR.tickets[+b.dataset.i];
+  if(!t) return;
+  const done = ok => { b.textContent = ok ? "Copied" : "Copy failed"; setTimeout(() => b.textContent = "Copy legs", 2000); };
+  try { navigator.clipboard.writeText(scriptText(t)).then(() => done(true), () => done(false)); } catch(_) { done(false); }
+});
 function drawScripts(){
   if(SCR === null && SCRERR === null){
     panel.innerHTML = '<p class="empty">Loading the script tickets&hellip;</p>';
@@ -3852,7 +3866,8 @@ function drawScripts(){
       + esc(t.pays) + 'x as one ticket'
       // FanDuel's prices move after the 8 AM build: what the same legs pay now
       + (t.pays_now ? ' (about ' + esc(t.pays_now) + 'x at the prices now)' : '') + (t.result === "cashed" ? ' &mdash; CASHED' : t.result === "lost" ? ' &mdash; lost' : '')
-      + '.</p></div>').join("")
+      + '.</p>' + (t.result === "open" ? '<p><button class="copylegs" data-i="' + SCR.tickets.indexOf(t)
+        + '">Copy legs</button></p>' : '') + '</div>').join("")
     + ((SCR.record || []).length ? '<div class="sect"><h2>Script record</h2><p class="note">'
       + SCR.record.map(esc).join("<br>") + '</p></div>' : '')
     + ((SCR.misses || []).length ? '<div class="sect"><h2>Where legs keep missing</h2><p class="note">'
