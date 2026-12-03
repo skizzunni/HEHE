@@ -3777,6 +3777,22 @@ function loadScripts(){
     .catch(e => { SCRERR = e; })
     .then(() => { if(slot === "scripts") render(); });
 }
+// "2026-12-03 13:30 UTC" -> "Thu 8:30 AM ET": the promised times are in ET
+// (picks ~8:30 AM, scripts final by 12 PM), so the posted time is too.
+function etTime(built){
+  const d = new Date(String(built || "").replace(" UTC", "Z").replace(" ", "T"));
+  if(isNaN(d)) return String(built || "");
+  return new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", weekday: "short",
+    hour: "numeric", minute: "2-digit"}).format(d).replace(",", "") + " ET";
+}
+// ", 5 won, 2 lost, 0 open" once any leg is settled: how close a ticket came
+// at a glance (2026-12-02: 5 of 7 hit and it still read only "lost").
+function legTally(legs){
+  const n = r => legs.filter(L => (L.result || "open") === r).length;
+  if(!n("won") && !n("lost")) return "";
+  return ": " + n("won") + " won, " + n("lost") + " lost" + (n("push") ? ", " + n("push") + " push" : "")
+    + (n("open") ? ", " + n("open") + " open" : "");
+}
 function drawScripts(){
   if(SCR === null && SCRERR === null){
     panel.innerHTML = '<p class="empty">Loading the script tickets&hellip;</p>';
@@ -3795,14 +3811,15 @@ function drawScripts(){
   panel.innerHTML = (old ? '<p class="note"><strong>Today&rsquo;s script is not posted yet</strong> &mdash; it posts '
       + 'from about 8:30 AM ET and is final by 12 PM ET. Below: the last script tickets (' + esc(SCR.day) + ') and how they finished.</p>' : '')
     + '<p class="note">Script tickets for ' + esc(SCR.day) + ' (posted '
-    + esc(SCR.built) + ').</p>'
+    + esc(etTime(SCR.built)) + ').</p>'
     + SCR.tickets.map(t => '<div class="sect"><h2>' + esc(t.name) + '</h2>'
       + (t.game ? '<p class="note">' + esc(t.game) + '</p>' : '')
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'
       + (t.legs || []).map(L => '<tr><td>' + esc(L.label) + '</td><td class="num">' + esc(L.price) + '</td><td class="num'
         + (L.result === "won" ? ' edge pos' : L.result === "lost" ? ' edge neg' : ' none') + '">'
         + esc(L.result || "open") + '</td></tr>').join("")
-      + '</tbody></table><p class="note">' + (t.legs || []).length + ' legs, pays about '
+      + '</tbody></table><p class="note">' + (t.legs || []).length + ' legs'
+      + legTally(t.legs || []) + ', pays about '
       + esc(t.pays) + 'x as one ticket' + (t.result === "cashed" ? ' &mdash; CASHED' : t.result === "lost" ? ' &mdash; lost' : '')
       + '.</p></div>').join("")
     + ((SCR.record || []).length ? '<div class="sect"><h2>Script record</h2><p class="note">'
