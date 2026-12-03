@@ -295,17 +295,17 @@
  },
  "2026-W49": {
   "all": {
-   "beat_close_pct": 50.0,
-   "brier_close": 0.0732,
-   "brier_published": 0.0727,
+   "beat_close_pct": 60.0,
+   "brier_close": 0.0818,
+   "brier_published": 0.0826,
    "dates": [
     "2026-12-02",
     "2026-12-03"
    ],
-   "logloss_close": 0.2943,
-   "logloss_published": 0.2923,
-   "mean_clv_pts": -0.17,
-   "n": 4
+   "logloss_close": 0.3188,
+   "logloss_published": 0.32,
+   "mean_clv_pts": 0.05,
+   "n": 5
   },
   "calls": {
    "beat_close_pct": 50.0,
