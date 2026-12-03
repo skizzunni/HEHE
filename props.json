@@ -13,7 +13,8 @@
   "p": 0.8,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "epl:401878759|289824|Goalkeeper Saves|1+": {
   "aid": "289824",
@@ -68354,6 +68355,22 @@
   "p": 0.8604,
   "p_fair": 0.8681,
   "price": "-900",
+  "status": "open"
+ },
+ "nba:401910087|n:jaylon tyson|Pts + Reb + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-03",
+  "edge": 4.0,
+  "gid": "nba:401910087",
+  "imp": 0.9167,
+  "label": "Jaylon Tyson: 10+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Reb + Ast",
+  "name": "Jaylon Tyson",
+  "p": 0.8591,
+  "p_fair": 0.9537,
+  "price": "-1100",
   "status": "open"
  },
  "nba:401910087|n:jaylon tyson|Reb + Ast|5+": {
