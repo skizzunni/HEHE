@@ -51,15 +51,38 @@ def results(path, grade=None):
         return []
 
 
-def ticket(name, legs, get=None, res=None):
+def notes(path, note=None):
+    """[' -- had 14 in 33 min (...)' ...] per leg from grade_picks.detail; [] when
+    it cannot read them. 2026-12-03: a lost leg showed only 'lost' -- whether
+    Reaves missed 20+ by one point or by ten is the story of the ticket."""
+    try:
+        if note is None:
+            import grade_picks as G
+            get = G._once(None)
+
+            def note(p):
+                scores, done, d = G.final(p["lg"], p["id"], get, raw=True)
+                return G.detail(p, scores, d) if done else ""
+            picks = G.load(path)
+        else:
+            picks = json.load(open(path))
+        # the game's final score is the same on every leg; the leg keeps its own line
+        return [str(note(p) or "").removeprefix(" -- ").split(" (final")[0] for p in picks]
+    except Exception:
+        return []
+
+
+def ticket(name, legs, get=None, res=None, why=None):
     import forward_check as F
     pays = F._pays(legs)
     res = res or []
+    why = why or []
     games = sorted({(L.get("lg"), str(L.get("id"))) for L in legs if L.get("id")})
     game = ", ".join(n for n in (game_name(lg, gid, get) for lg, gid in games) if n) if len(games) <= 3 else f"{len(games)} games"
     return dict(name=NAMES.get(name, name), game=game, pays=f"{pays:.1f}" if pays else "?",
                 legs=[dict(label=str(L.get("label", "")).rsplit(" ", 1)[0] if L.get("price") else L.get("label", ""),
-                           price=str(L.get("price") or ""), result=res[i] if i < len(res) else "")
+                           price=str(L.get("price") or ""), result=res[i] if i < len(res) else "",
+                           note=why[i] if i < len(why) and i < len(res) and res[i] in ("won", "lost", "push") else "")
                       for i, L in enumerate(legs)],
                 result=("cashed" if res and all(r in ("won", "push") for r in res) else
                         "lost" if "lost" in res else "open"))
@@ -90,14 +113,14 @@ def misses(run=None):
             or (ln.endswith("lost legs:") and ln.split(" ")[0].isdigit())]
 
 
-def build(folder, get=None, run=None, now=None, grade=None, losses=None):
+def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None):
     tickets = []
     for name in ORDER:
         path = os.path.join(folder, name)
         if os.path.exists(path):
             legs = json.load(open(path))
             if legs:
-                tickets.append(ticket(name, legs, get, results(path, grade)))
+                tickets.append(ticket(name, legs, get, results(path, grade), notes(path, note)))
     import forward_check as F
     day = F.day_of(folder) or os.path.basename(folder)
     built = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")

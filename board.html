@@ -3815,7 +3815,8 @@ function drawScripts(){
     + SCR.tickets.map(t => '<div class="sect"><h2>' + esc(t.name) + '</h2>'
       + (t.game ? '<p class="note">' + esc(t.game) + '</p>' : '')
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'
-      + (t.legs || []).map(L => '<tr><td>' + esc(L.label) + '</td><td class="num">' + esc(L.price) + '</td><td class="num'
+      + (t.legs || []).map(L => '<tr><td>' + esc(L.label)
+        + (L.note ? '<br><small class="note">' + esc(L.note) + '</small>' : '') + '</td><td class="num">' + esc(L.price) + '</td><td class="num'
         + (L.result === "won" ? ' edge pos' : L.result === "lost" ? ' edge neg' : ' none') + '">'
         + esc(L.result || "open") + '</td></tr>').join("")
       + '</tbody></table><p class="note">' + (t.legs || []).length + ' legs'
