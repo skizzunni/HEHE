@@ -25,6 +25,7 @@ class PublishScriptsTest(unittest.TestCase):
                       now=dt.datetime(2026, 12, 3, 4, 0, tzinfo=dt.timezone.utc),
                       grade=lambda p: (None, ["won", "lost"], None),
                       note=lambda p: " -- had 14 in 32 min (final: LAL 129, NO 123)",
+                      prices=lambda L: None,
                       status=lambda n: "Questionable" if n == "Zion Williamson" else None,
                       losses=lambda: "71 lost legs:\n  11-24 x\nby market: nhl Shots on Goal 17\ngames those legs were in went: under 49, over 22\n")
         self.assertEqual(out["day"], "12-02")
@@ -55,6 +56,23 @@ class PublishScriptsTest(unittest.TestCase):
         # an open leg carries no note even if one was read
         self.assertEqual(P.ticket("t", [{"label": "A: 1+ X -200", "price": "-200"}], res=["open"], why=["had 0"])["legs"][0]["note"], "")
         self.assertEqual(P.ticket("ticket_script.json", [{"label": "A: 1+ X -200", "price": "-200"}], res=["won"])["result"], "cashed")
+
+
+class PriceNowTest(unittest.TestCase):
+    def test_open_ticket_shows_moved_prices_and_payout_now(self):
+        legs = [{"label": "A: 225+ Passing Yards -188", "price": "-188", "player": "A", "market": "Passing Yards", "line_text": "225+", "id": "9"},
+                {"label": "B: 40+ Receiving Yards -150", "price": "-150", "player": "B", "market": "Receiving Yards", "line_text": "40+", "id": "9"}]
+        now = P.current_prices("2026-12-03", get_games=lambda: {"9": {"props": [
+            {"name": "A", "market": "Passing Yards", "line": "225+", "price": "-192"},
+            {"name": "B", "market": "Receiving Yards", "line": "40+", "price": "-150"}]}})
+        t = P.ticket("ticket_script.json", legs, get=lambda u: 1 / 0, now=now)
+        self.assertEqual([L["now"] for L in t["legs"]], ["-192", ""])
+        self.assertTrue(float(t["pays_now"]) < float(t["pays"]))
+        # a settled ticket keeps its saved prices
+        self.assertNotIn("now", P.ticket("t", legs, get=lambda u: 1 / 0, res=["won", "lost"], now=now)["legs"][0])
+        # a line no longer posted: no 'now' at all
+        gone = P.current_prices("x", get_games=lambda: {"9": {"props": []}})
+        self.assertNotIn("pays_now", P.ticket("t", legs, get=lambda u: 1 / 0, now=gone))
 
 
 class CleanLabelTest(unittest.TestCase):

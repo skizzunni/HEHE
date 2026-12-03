@@ -109,7 +109,7 @@ def clean_label(L):
     return label
 
 
-def ticket(name, legs, get=None, res=None, why=None):
+def ticket(name, legs, get=None, res=None, why=None, now=None):
     import forward_check as F
     pays = F._pays(legs)
     res = res or []
@@ -123,6 +123,14 @@ def ticket(name, legs, get=None, res=None, why=None):
                       for i, L in enumerate(legs)],
                 result=("cashed" if res and all(r in ("won", "push") for r in res) else
                         "lost" if "lost" in res else "open"))
+    if now and not res:                       # only before the game: a settled ticket keeps its saved prices
+        cur = [now(L) for L in legs]
+        if all(cur):
+            for L, c in zip(out["legs"], cur):
+                L["now"] = c if c != L["price"] else ""
+            if any(L["now"] for L in out["legs"]):
+                pays = F._pays([dict(L, price=c) for L, c in zip(legs, cur)])
+                out["pays_now"] = f"{pays:.1f}" if pays else ""
     for L in out["legs"]:
         if L["result"] == "lost" and short_by(L["label"], L["note"]):
             L["note"] += f" -- short by {short_by(L['label'], L['note']):g}"
@@ -182,6 +190,30 @@ def near_misses(root, grade=None, note=None):
             f"by 3-5: {sum(2 < x <= 5 for x in g)}, by 6+: {sum(x > 5 for x in g)}")
 
 
+def current_prices(day, get_games=None):
+    """leg -> FanDuel's price now for the same player, market and line, or
+    None. 2026-12-03: Stafford 200+ went -174 -> -186 between the 8 AM build
+    and noon; the tab shows the price the user will actually get."""
+    try:
+        if get_games is None:
+            import build_ticket
+            import both_sides
+            import slate_sheet
+            rows = both_sides.not_started(slate_sheet.main(day))
+            games = {str(g["id"]).split(":")[-1]: g for g in build_ticket._fd_props(rows)}
+        else:
+            games = get_games()
+    except Exception:
+        return lambda L: None
+
+    def now(L):
+        g = games.get(str(L.get("id")).split(":")[-1]) or {}
+        m = [p for p in g.get("props") or [] if p.get("name") == L.get("player") and p.get("market") == L.get("market")
+             and str(p.get("line")) == str(L.get("line_text"))]
+        return str(m[0]["price"]) if m and m[0].get("price") else None
+    return now
+
+
 def injury_check(tickets, status=None, day=None):
     """['Travis Kelce: Questionable', ...] for any script player now on the
     injury report, or [] when all clear; None when the report could not be
@@ -197,18 +229,21 @@ def injury_check(tickets, status=None, day=None):
         return None
 
 
-def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None, status=None):
+def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None, status=None, prices=None):
     tickets = []
+    import forward_check as F
+    day = F.day_of(folder) or os.path.basename(folder)
+    when = now or dt.datetime.now(dt.timezone.utc)
+    price_now = prices if prices is not None else (current_prices(f"{when.year}-{day}") if len(day) == 5 else None)
     for name in ORDER:
         path = os.path.join(folder, name)
         if os.path.exists(path):
             legs = json.load(open(path))
             if legs:
-                tickets.append(ticket(name, legs, get, results(path, grade), notes(path, note)))
-    import forward_check as F
-    day = F.day_of(folder) or os.path.basename(folder)
-    built = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")
-    when = now or dt.datetime.now(dt.timezone.utc)
+                res = results(path, grade)
+                tickets.append(ticket(name, legs, get, res if any(r in ("won", "lost", "push") for r in res) else [],
+                                      notes(path, note), price_now))
+    built = when.strftime("%Y-%m-%d %H:%M UTC")
     flags = injury_check(tickets, status, f"{when.year}-{day}" if len(day) == 5 else None)
     near = near_misses(os.path.dirname(os.path.abspath(folder)), grade, note)
     return dict(day=day, built=built, tickets=tickets, record=record(run), injuries=flags,

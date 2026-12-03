@@ -3822,12 +3822,15 @@ function drawScripts(){
       + (t.game ? '<p class="note">' + esc(t.game) + '</p>' : '')
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'
       + (t.legs || []).map(L => '<tr><td>' + esc(L.label)
-        + (L.note ? '<br><small class="note">' + esc(L.note) + '</small>' : '') + '</td><td class="num">' + esc(L.price) + '</td><td class="num'
+        + (L.note ? '<br><small class="note">' + esc(L.note) + '</small>' : '') + '</td><td class="num">' + esc(L.price)
+        + (L.now ? '<br><small class="note">now ' + esc(L.now) + '</small>' : '') + '</td><td class="num'
         + (L.result === "won" ? ' edge pos' : L.result === "lost" ? ' edge neg' : ' none') + '">'
         + esc(L.result || "open") + '</td></tr>').join("")
       + '</tbody></table><p class="note">' + (t.legs || []).length + ' legs'
       + legTally(t.legs || []) + ', pays about '
-      + esc(t.pays) + 'x as one ticket' + (t.result === "cashed" ? ' &mdash; CASHED' : t.result === "lost" ? ' &mdash; lost' : '')
+      + esc(t.pays) + 'x as one ticket'
+      // FanDuel's prices move after the 8 AM build: what the same legs pay now
+      + (t.pays_now ? ' (about ' + esc(t.pays_now) + 'x at the prices now)' : '') + (t.result === "cashed" ? ' &mdash; CASHED' : t.result === "lost" ? ' &mdash; lost' : '')
       + '.</p></div>').join("")
     + ((SCR.record || []).length ? '<div class="sect"><h2>Script record</h2><p class="note">'
       + SCR.record.map(esc).join("<br>") + '</p></div>' : '')
