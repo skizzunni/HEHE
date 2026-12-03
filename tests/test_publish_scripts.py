@@ -44,6 +44,17 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertIsNone(P.injury_check([], status=lambda n: 1 / 0) if False else P.injury_check([{"legs": [{"label": "A: 1+ X"}]}], status=lambda n: 1 / 0))
         self.assertEqual(P.injury_check([{"legs": [{"label": "A: 1+ X"}]}], status=lambda n: None), [])
 
+    def test_last_check_read_from_the_saved_brief(self):
+        d = tempfile.mkdtemp()
+        self.assertIsNone(P.last_check(d))
+        open(os.path.join(d, "brief_1850.txt"), "w").write(
+            "Pre-game brief, 2026-12-03 (as of 06:45 PM ET)\n\n[ticket_safe.json]\n35 of 35 legs stay.\n"
+            "[ticket_script.json]\n  KEEP x\n9 of 9 legs stay.\n[ticket_script_all.json]\n3 of 4 legs stay.\n")
+        self.assertEqual(P.last_check(d), {"at": "6:45 PM ET", "stay": [
+            "Script ticket: 9 of 9 legs stay", "Script ticket, all games: 3 of 4 legs stay"]})
+        open(os.path.join(d, "brief_1900.txt"), "w").write("garbled")
+        self.assertIsNone(P.last_check(d))
+
     def test_price_move_direction(self):
         self.assertEqual(P.moved("-130", "-150"), "shorter")
         self.assertEqual(P.moved("-130", "-110"), "longer")

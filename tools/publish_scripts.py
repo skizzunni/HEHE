@@ -257,6 +257,34 @@ def injury_check(tickets, status=None, day=None):
         return None
 
 
+def last_check(folder):
+    """The latest pregame brief saved in the folder (brief_HHMM.txt), as
+    {"at": "06:45 PM ET", "stay": ["Script ticket: 9 of 9 legs stay", ...]} for
+    the script tickets; None when there is none or it is unreadable.
+    2026-12-03: the tab said when the last check would run but not what it found."""
+    import glob
+    import re
+    try:
+        briefs = sorted(glob.glob(os.path.join(folder, "brief_*.txt")))
+        if not briefs:
+            return None
+        text = open(briefs[-1]).read()
+        m = re.search(r"\(as of (\d\d?:\d\d [AP]M ET)\)", text)
+        stay, cur = [], None
+        for line in text.splitlines():
+            h = re.match(r"^\[(ticket_script[\w]*\.json)\]$", line.strip())
+            if h:
+                cur = h.group(1)
+                continue
+            s = re.match(r"^(\d+ of \d+ legs stay)\.", line.strip())
+            if s and cur in NAMES:
+                stay.append(f"{NAMES[cur]}: {s.group(1)}")
+                cur = None
+        return dict(at=m.group(1).lstrip("0"), stay=stay) if m and stay else None
+    except Exception:
+        return None
+
+
 def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None, status=None, prices=None):
     tickets = []
     import forward_check as F
@@ -274,8 +302,12 @@ def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=No
     built = when.strftime("%Y-%m-%d %H:%M UTC")
     flags = injury_check(tickets, status, f"{when.year}-{day}" if len(day) == 5 else None)
     near = near_misses(os.path.dirname(os.path.abspath(folder)), grade, note)
-    return dict(day=day, built=built, tickets=tickets, record=record(run), injuries=flags,
-                misses=misses(losses) + ([near] if near else []))
+    out = dict(day=day, built=built, tickets=tickets, record=record(run), injuries=flags,
+               misses=misses(losses) + ([near] if near else []))
+    lc = last_check(folder)
+    if lc:
+        out["last_check"] = lc
+    return out
 
 
 def main(argv):

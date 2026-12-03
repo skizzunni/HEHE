@@ -3831,6 +3831,10 @@ document.addEventListener("click", e => {
 // game" -- the promised pregame re-check of injuries and prices, from the
 // earliest open ticket's start (2026-12-03); "" once every game is underway
 function lastCheck(tickets, now){
+  // once the pregame check has run, say what it found instead of when it runs
+  const lc = SCR && SCR.last_check;
+  if(lc && (lc.stay || []).length)
+    return '<p class="note">Last check before betting, ' + esc(lc.at) + ': ' + lc.stay.map(esc).join("; ") + '.</p>';
   const t0 = tickets.filter(t => t.result === "open" && t.starts)
     .map(t => new Date(String(t.starts).replace(/Z$/, ":00Z"))).filter(d => !isNaN(d))
     .sort((a, b) => a - b)[0];
