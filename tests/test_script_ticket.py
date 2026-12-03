@@ -96,10 +96,11 @@ class SpreadTest(unittest.TestCase):
         legs, pays = T.spread(rows, games, goal=2.0)
         self.assertEqual([p["name"] for _, p in legs], ["Star Two", "Star One"])        # NHL left out
         self.assertAlmostEqual(pays, 2.25)
-        legs, pays = T.spread(rows, games, goal=4.0)                                 # second round: next stars
-        self.assertEqual([p["name"] for _, p in legs], ["Star Two", "Star One", "Role Two", "Role One"])
-        legs, _ = T.spread(rows, games, goal=100, most=3)
-        self.assertEqual(len(legs), 3)
+        legs, pays = T.spread(rows, games, goal=4.0)                                 # no filler: stars only
+        self.assertEqual([p["name"] for _, p in legs], ["Star Two", "Star One"])
+        self.assertIn("Short of 4.0x", T.spread_text(legs, pays, 4.0))
+        legs, _ = T.spread(rows, games, goal=100, most=1)
+        self.assertEqual(len(legs), 1)
         saved = T.spread_saved(legs[:1])
         self.assertEqual((saved[0]["id"], saved[0]["player"], saved[0]["line"]), ("2", "Star Two", 30.0))
         self.assertIn("2 legs, pays about 2.2x", T.spread_text(*T.spread(rows, games, goal=2.0), 2.0))

@@ -133,7 +133,7 @@ def spread(rows, games, goal, status_fn=None, target=SPREAD_TARGET, lo=SPREAD_LO
     the biggest line in the league's main market), at the rung nearest -200
     (between -300 and -120 -- a shorter rung than the one-game ticket's -150),
     hottest posted total first, one leg per game; a second round takes each
-    game's next star only if one per game does not reach `goal`x. NHL is left
+    game's next star -- dropped the same night (no filler legs). NHL is left
     out: 1+ shots legs are the biggest leak in LOSSES.md (17 of 71). Stops at
     `goal`x or `most` legs. A trial, tracked beside the one-game tickets."""
     order = sorted((r for r in rows if r.get("lg") in leagues),
@@ -143,14 +143,15 @@ def spread(rows, games, goal, status_fn=None, target=SPREAD_TARGET, lo=SPREAD_LO
         g = games.get(str(r.get("id")).split(":")[-1]) or {}
         ranked = legs_for(g, r["lg"], n=2, target=target, lo=lo, hi=hi, status_fn=status_fn)
         stars.append([(r, p) for p in ranked])
+    # 2026-12-03, user: "dont bs the picks" -- no second-round filler: one star per
+    # game, and when that falls short of `goal` the ticket ships shorter and says so
     out, pays = [], 1.0
-    for rnd in (0, 1):
-        for cand in stars:
-            if pays >= goal or len(out) >= most:
-                return out, pays
-            if len(cand) > rnd:
-                out.append(cand[rnd])
-                pays *= _dec(_price(cand[rnd][1]))
+    for cand in stars:
+        if pays >= goal or len(out) >= most:
+            break
+        if cand:
+            out.append(cand[0])
+            pays *= _dec(_price(cand[0][1]))
     return out, pays
 
 
@@ -159,7 +160,8 @@ def spread_text(legs, pays, goal):
         return "All-games script ticket: no priced stars on the slate."
     out = [f"All-games script ticket -- each game's star, one leg per game (pays at least the one-game ticket's {goal:.1f}x):"]
     out += [f"  {p['label']} {p['price']} ({r.get('game')})" for r, p in legs]
-    out.append(f"{len(legs)} legs, pays about {pays:.1f}x as one ticket.")
+    out.append(f"{len(legs)} legs, pays about {pays:.1f}x as one ticket."
+               + (f" Short of {goal:.1f}x: not enough games with a priced star, and no filler legs added." if pays < goal else ""))
     return "\n".join(out)
 
 
