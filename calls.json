@@ -12484,30 +12484,7 @@
      "close": true,
      "conf": 91,
      "conf_first": 91,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T03:26:44+00:00",
-      "conf": 91,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaab:401921879",
-      "league": "ncaab",
-      "match": "WASH @ USC",
-      "pick": "USC Trojans",
-      "price": "-1200",
-      "price_at": "2026-12-03T03:23:07+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35125426:0ML87512107_1",
-      "prob_at": "2026-12-03T03:23:07+00:00",
-      "rank": 1,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-03T03:30Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "6acf459eb5a7",
      "gate": {
@@ -12534,31 +12511,7 @@
      "close": true,
      "conf": 60,
      "conf_first": 60,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T03:26:44+00:00",
-      "conf": 60,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (10 listed)"
-      },
-      "id": "nba:401910084",
-      "league": "nba",
-      "match": "MIN @ LAC",
-      "pick": "Minnesota Timberwolves",
-      "price": "-170",
-      "price_at": "2026-12-03T03:23:07+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35116450:0ML87489139_3",
-      "prob_at": "2026-12-03T03:23:07+00:00",
-      "rank": 2,
-      "ready": false,
-      "reason": "awaiting this game's price after its lineup/news change",
-      "side": "away",
-      "start": "2026-12-03T03:30Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "95255e36fc61",
      "gate": {
@@ -12589,55 +12542,7 @@
     }
    ],
    "candidate_news": {},
-   "candidate_observations": {
-    "ncaab:401921879": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 91,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-03T03:26:44+00:00",
-      "conf": 91,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaab:401921879",
-      "league": "ncaab",
-      "match": "WASH @ USC",
-      "pick": "USC Trojans",
-      "price": "-1200",
-      "price_at": "2026-12-03T03:23:07+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35125426:0ML87512107_1",
-      "prob_at": "2026-12-03T03:23:07+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-03T03:30Z"
-     },
-     "dc": false,
-     "fp": "6acf459eb5a7",
-     "gate": {
-      "ok": true,
-      "what": "no lineup gate for this league"
-     },
-     "id": "ncaab:401921879",
-     "league": "ncaab",
-     "match": "WASH @ USC",
-     "pick": "USC Trojans",
-     "price": "-1200",
-     "price_at": "2026-12-03T03:23:07+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35125426:0ML87512107_1",
-     "side": "home",
-     "start": "2026-12-03T03:30Z",
-     "tip": "10:30 PM"
-    }
-   },
+   "candidate_observations": {},
    "frozen": [
     "nba"
    ],
