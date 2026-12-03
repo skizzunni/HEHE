@@ -3827,6 +3827,19 @@ document.addEventListener("click", e => {
   const done = ok => { b.textContent = ok ? "Copied" : "Copy failed"; setTimeout(() => b.textContent = "Copy legs", 2000); };
   try { navigator.clipboard.writeText(scriptText(t)).then(() => done(true), () => done(false)); } catch(_) { done(false); }
 });
+// "Last check before betting: about 8:00 PM ET, 15 minutes before the first
+// game" -- the promised pregame re-check of injuries and prices, from the
+// earliest open ticket's start (2026-12-03); "" once every game is underway
+function lastCheck(tickets, now){
+  const t0 = tickets.filter(t => t.result === "open" && t.starts)
+    .map(t => new Date(String(t.starts).replace(/Z$/, ":00Z"))).filter(d => !isNaN(d))
+    .sort((a, b) => a - b)[0];
+  if(!t0 || t0 <= (now || new Date())) return "";
+  const at = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", hour: "numeric", minute: "2-digit"})
+    .format(new Date(t0 - 15 * 60000));
+  return '<p class="note">Last check before betting: about ' + esc(at) + ' ET, 15 minutes before the first game '
+    + '(injuries and prices re-checked; any swap is posted here).</p>';
+}
 function drawScripts(){
   if(SCR === null && SCRERR === null){
     panel.innerHTML = '<p class="empty">Loading the script tickets&hellip;</p>';
@@ -3852,6 +3865,7 @@ function drawScripts(){
       ? '<p class="note">Injury report checked at ' + esc(etTime(SCR.built)) + ': every script player is clear.</p>'
       : '<p class="note"><strong>On the injury report now:</strong> ' + SCR.injuries.map(esc).join(", ")
         + ' &mdash; swap that leg before betting.</p>')
+    + lastCheck(SCR.tickets)
     + SCR.tickets.map(t => '<div class="sect"><h2>' + esc(t.name) + '</h2>'
       + (t.game ? '<p class="note">' + esc(t.game) + '<span class="startsin" data-i="' + SCR.tickets.indexOf(t) + '">'
         + esc(startsIn(t)) + '</span></p>' : '')

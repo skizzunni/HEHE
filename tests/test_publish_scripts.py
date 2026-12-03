@@ -135,6 +135,12 @@ class CommittedScriptsTest(unittest.TestCase):
             for L in t["legs"]:
                 self.assertTrue(L["label"])
                 self.assertIn(L["result"], ("", "won", "lost", "push", "open"))
+                # optional fields the page reads: a moved price says which way it went
+                self.assertIn(L.get("moved", ""), ("", "shorter", "longer"))
+                if L.get("moved"):
+                    self.assertTrue(L.get("now"))
+            if "starts" in t:                    # ESPN start, read by the countdown and last-check line
+                self.assertRegex(t["starts"], r"^\d{4}-\d\d-\d\dT\d\d:\d\dZ$")
         self.assertIsInstance(d["record"], list)
         self.assertIsInstance(d["misses"], list)
 
