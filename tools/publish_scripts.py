@@ -38,14 +38,31 @@ def game_name(lg, gid, get=None):
         return ""
 
 
-def ticket(name, legs, get=None):
+def results(path, grade=None):
+    """['won', 'lost', 'open', ...] per leg, from grade_picks; [] when it cannot
+    grade (the ticket still posts). 2026-12-03: the tab showed legs but not
+    which ones missed."""
+    try:
+        if grade is None:
+            import grade_picks as G
+            grade = lambda p: G.main(p)
+        return list(grade(path)[1])
+    except Exception:
+        return []
+
+
+def ticket(name, legs, get=None, res=None):
     import forward_check as F
     pays = F._pays(legs)
+    res = res or []
     games = sorted({(L.get("lg"), str(L.get("id"))) for L in legs if L.get("id")})
     game = ", ".join(n for n in (game_name(lg, gid, get) for lg, gid in games) if n) if len(games) <= 3 else f"{len(games)} games"
     return dict(name=NAMES.get(name, name), game=game, pays=f"{pays:.1f}" if pays else "?",
                 legs=[dict(label=str(L.get("label", "")).rsplit(" ", 1)[0] if L.get("price") else L.get("label", ""),
-                           price=str(L.get("price") or "")) for L in legs])
+                           price=str(L.get("price") or ""), result=res[i] if i < len(res) else "")
+                      for i, L in enumerate(legs)],
+                result=("cashed" if res and all(r in ("won", "push") for r in res) else
+                        "lost" if "lost" in res else "open"))
 
 
 def record(run=None):
@@ -61,14 +78,14 @@ def record(run=None):
     return []
 
 
-def build(folder, get=None, run=None, now=None):
+def build(folder, get=None, run=None, now=None, grade=None):
     tickets = []
     for name in ORDER:
         path = os.path.join(folder, name)
         if os.path.exists(path):
             legs = json.load(open(path))
             if legs:
-                tickets.append(ticket(name, legs, get))
+                tickets.append(ticket(name, legs, get, results(path, grade)))
     import forward_check as F
     day = F.day_of(folder) or os.path.basename(folder)
     built = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")

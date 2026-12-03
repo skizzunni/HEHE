@@ -1,6 +1,6 @@
 {
  "day": "12-02",
- "built": "2026-12-03 03:24 UTC",
+ "built": "2026-12-03 03:56 UTC",
  "tickets": [
   {
    "name": "Script ticket",
@@ -9,33 +9,41 @@
    "legs": [
     {
      "label": "Luka Doncic: 30+ Points",
-     "price": "-215"
+     "price": "-215",
+     "result": "won"
     },
     {
      "label": "Austin Reaves: 20+ Points",
-     "price": "-200"
+     "price": "-200",
+     "result": "lost"
     },
     {
      "label": "Zion Williamson: 20+ Points",
-     "price": "-194"
+     "price": "-194",
+     "result": "lost"
     },
     {
      "label": "Trey Murphy III: 15+ Points",
-     "price": "-162"
+     "price": "-162",
+     "result": "won"
     },
     {
      "label": "Saddiq Bey: 15+ Points",
-     "price": "+106"
+     "price": "+106",
+     "result": "won"
     },
     {
      "label": "Jeremiah Fears: 15+ Points",
-     "price": "-172"
+     "price": "-172",
+     "result": "won"
     },
     {
      "label": "Quentin Grimes: 10+ Points",
-     "price": "+106"
+     "price": "+106",
+     "result": "won"
     }
-   ]
+   ],
+   "result": "lost"
   },
   {
    "name": "Script ticket, big",
@@ -44,33 +52,41 @@
    "legs": [
     {
      "label": "Luka Doncic: 35+ Points",
-     "price": "+128"
+     "price": "+128",
+     "result": "won"
     },
     {
      "label": "Austin Reaves: 25+ Points",
-     "price": "+158"
+     "price": "+158",
+     "result": "lost"
     },
     {
      "label": "Zion Williamson: 25+ Points",
-     "price": "+154"
+     "price": "+154",
+     "result": "lost"
     },
     {
      "label": "Trey Murphy III: 15+ Points",
-     "price": "-162"
+     "price": "-162",
+     "result": "won"
     },
     {
      "label": "Saddiq Bey: 15+ Points",
-     "price": "+106"
+     "price": "+106",
+     "result": "won"
     },
     {
      "label": "Jeremiah Fears: 15+ Points",
-     "price": "-172"
+     "price": "-172",
+     "result": "won"
     },
     {
      "label": "Quentin Grimes: 10+ Points",
-     "price": "+106"
+     "price": "+106",
+     "result": "won"
     }
-   ]
+   ],
+   "result": "lost"
   },
   {
    "name": "Script ticket, Pts + Reb + Ast",
@@ -79,33 +95,41 @@
    "legs": [
     {
      "label": "Luka Doncic: 45+ Pts + Reb + Ast",
-     "price": "-178"
+     "price": "-178",
+     "result": "won"
     },
     {
      "label": "Austin Reaves: 30+ Pts + Reb + Ast",
-     "price": "-170"
+     "price": "-170",
+     "result": "lost"
     },
     {
      "label": "Zion Williamson: 30+ Pts + Reb + Ast",
-     "price": "-170"
+     "price": "-170",
+     "result": "lost"
     },
     {
      "label": "Trey Murphy III: 25+ Pts + Reb + Ast",
-     "price": "-104"
+     "price": "-104",
+     "result": "won"
     },
     {
      "label": "Jeremiah Fears: 25+ Pts + Reb + Ast",
-     "price": "-162"
+     "price": "-162",
+     "result": "won"
     },
     {
      "label": "Saddiq Bey: 20+ Pts + Reb + Ast",
-     "price": "-156"
+     "price": "-156",
+     "result": "won"
     },
     {
      "label": "Sandro Mamukelashvili: 15+ Pts + Reb + Ast",
-     "price": "-128"
+     "price": "-128",
+     "result": "lost"
     }
-   ]
+   ],
+   "result": "lost"
   },
   {
    "name": "Script ticket, core 4",
@@ -114,26 +138,35 @@
    "legs": [
     {
      "label": "Luka Doncic: 30+ Points",
-     "price": "-215"
+     "price": "-215",
+     "result": "won"
     },
     {
      "label": "Zion Williamson: 20+ Points",
-     "price": "-194"
+     "price": "-194",
+     "result": "lost"
     },
     {
      "label": "Trey Murphy III: 15+ Points",
-     "price": "-162"
+     "price": "-162",
+     "result": "won"
     },
     {
      "label": "Jeremiah Fears: 15+ Points",
-     "price": "-172"
+     "price": "-172",
+     "result": "won"
     }
-   ]
+   ],
+   "result": "lost"
   }
  ],
  "record": [
-  "script tickets cashed: 0 of 2 settled",
+  "script tickets cashed: 0 of 6 settled",
   "12-01 script: 2/6 legs, would have paid about 34x, game went under by 3.5; missed: Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
-  "12-01 script, big: 1/6 legs, would have paid about 55x, game went under by 3.5; missed: Mitchell 30+ Points, Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points"
+  "12-01 script, big: 1/6 legs, would have paid about 55x, game went under by 3.5; missed: Mitchell 30+ Points, Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
+  "12-02 script: 5/7 legs, would have paid about 36x, game went over by 21.5; missed: Reaves 20+ Points, Williamson 20+ Points",
+  "12-02 script, big: 5/7 legs, would have paid about 162x, game went over by 21.5; missed: Reaves 25+ Points, Williamson 25+ Points",
+  "12-02 script, Pts + Reb + Ast: 4/7 legs, would have paid about 37x, game went over by 21.5; missed: Reaves 30+ Pts + Reb + Ast, Williamson 30+ Pts + Reb + Ast, Mamukelashvili 15+ Pts + Reb + Ast",
+  "12-02 script, core 4: 3/4 legs, would have paid about 6x, game went over by 21.5; missed: Williamson 20+ Points"
  ]
 }
