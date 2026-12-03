@@ -1,0 +1,88 @@
+"""Write the day's saved script tickets to data/scripts.json for the site's
+Scripts tab (the board build copies it to site/scripts.json).
+
+User, 2026-12-03: "where is the script posted" -- the script tickets were only
+in chat and in work/ (local). This posts what was saved, unchanged: legs,
+prices, payout, and the script record so far (forward_check --script).
+
+  python3 tools/publish_scripts.py work/slate_dec03 [--out data/scripts.json]
+"""
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+
+ORDER = ("ticket_script.json", "ticket_script_big.json", "ticket_script_all.json",
+         "ticket_script_pra.json", "ticket_script_core.json")
+NAMES = {"ticket_script.json": "Script ticket", "ticket_script_big.json": "Script ticket, big",
+         "ticket_script_all.json": "Script ticket, all games", "ticket_script_pra.json": "Script ticket, Pts + Reb + Ast",
+         "ticket_script_core.json": "Script ticket, core 4"}
+
+
+def game_name(lg, gid, get=None):
+    """'LAL @ NO' from ESPN's summary header; '' when unreadable."""
+    try:
+        import grade_picks as G
+        import urllib.request
+        fetch = get or (lambda u: json.load(urllib.request.urlopen(u, timeout=30)))
+        d = fetch(G.SUMMARY.format(G.SPORT[lg], gid))
+        c = d["header"]["competitions"][0]["competitors"]
+        away = [x for x in c if x.get("homeAway") == "away"][0]["team"]["abbreviation"]
+        home = [x for x in c if x.get("homeAway") == "home"][0]["team"]["abbreviation"]
+        return f"{away} @ {home}"
+    except Exception:
+        return ""
+
+
+def ticket(name, legs, get=None):
+    import forward_check as F
+    pays = F._pays(legs)
+    games = sorted({(L.get("lg"), str(L.get("id"))) for L in legs if L.get("id")})
+    game = ", ".join(n for n in (game_name(lg, gid, get) for lg, gid in games) if n) if len(games) <= 3 else f"{len(games)} games"
+    return dict(name=NAMES.get(name, name), game=game, pays=f"{pays:.1f}" if pays else "?",
+                legs=[dict(label=str(L.get("label", "")).rsplit(" ", 1)[0] if L.get("price") else L.get("label", ""),
+                           price=str(L.get("price") or "")) for L in legs])
+
+
+def record(run=None):
+    try:
+        out = (run or (lambda: subprocess.run([sys.executable, os.path.join(HERE, "forward_check.py"), "--script"],
+                                              capture_output=True, text=True, timeout=300).stdout))()
+    except Exception:
+        return []
+    lines = out.splitlines()
+    for i, ln in enumerate(lines):
+        if ln.startswith("script tickets cashed:"):
+            return [ln] + [r.strip() for r in lines[i + 1:] if r.startswith("  ")]
+    return []
+
+
+def build(folder, get=None, run=None, now=None):
+    tickets = []
+    for name in ORDER:
+        path = os.path.join(folder, name)
+        if os.path.exists(path):
+            legs = json.load(open(path))
+            if legs:
+                tickets.append(ticket(name, legs, get))
+    import forward_check as F
+    day = F.day_of(folder) or os.path.basename(folder)
+    built = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")
+    return dict(day=day, built=built, tickets=tickets, record=record(run))
+
+
+def main(argv):
+    folder = argv[1]
+    out = argv[argv.index("--out") + 1] if "--out" in argv else os.path.join(os.path.dirname(HERE), "data", "scripts.json")
+    d = build(folder)
+    json.dump(d, open(out, "w"), indent=1)
+    print(f"wrote {out}: {len(d['tickets'])} script tickets for {d['day']}")
+    return d
+
+
+if __name__ == "__main__":
+    main(sys.argv)

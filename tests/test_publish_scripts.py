@@ -1,0 +1,39 @@
+import datetime as dt
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import publish_scripts as P  # noqa: E402
+
+
+class PublishScriptsTest(unittest.TestCase):
+    def test_saved_tickets_posted_unchanged_with_game_payout_and_record(self):
+        d = tempfile.mkdtemp()
+        folder = os.path.join(d, "slate_dec02")
+        os.makedirs(folder)
+        legs = [{"label": "Luka Doncic: 30+ Points -215", "price": "-215", "lg": "nba", "id": "9"},
+                {"label": "Zion Williamson: 20+ Points +100", "price": "+100", "lg": "nba", "id": "9"}]
+        json.dump(legs, open(os.path.join(folder, "ticket_script.json"), "w"))
+        summary = {"header": {"competitions": [{"competitors": [
+            {"homeAway": "home", "team": {"abbreviation": "NO"}},
+            {"homeAway": "away", "team": {"abbreviation": "LAL"}}]}]}}
+        out = P.build(folder, get=lambda u: summary,
+                      run=lambda: "x\nscript tickets cashed: 0 of 2 settled\n  12-01 script: 2/6 legs\n",
+                      now=dt.datetime(2026, 12, 3, 4, 0, tzinfo=dt.timezone.utc))
+        self.assertEqual(out["day"], "12-02")
+        self.assertEqual(out["built"], "2026-12-03 04:00 UTC")
+        t = out["tickets"][0]
+        self.assertEqual((t["name"], t["game"], t["pays"]), ("Script ticket", "LAL @ NO", "2.9"))
+        self.assertEqual(t["legs"][0], {"label": "Luka Doncic: 30+ Points", "price": "-215"})
+        self.assertEqual(out["record"], ["script tickets cashed: 0 of 2 settled", "12-01 script: 2/6 legs"])
+
+    def test_unreadable_game_and_record_never_sink_it(self):
+        self.assertEqual(P.game_name("nba", "1", get=lambda u: 1 / 0), "")
+        self.assertEqual(P.record(run=lambda: 1 / 0), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

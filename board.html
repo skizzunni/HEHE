@@ -1013,7 +1013,7 @@ const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g,
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 function buildTabs(){
-  if(slot === "calls" || slot === "results" || slot === "card" || slot === "stacks" || slot === "markets" || slot === "props" || slot === "shared" || slot === "bot" || slot === "locks" || slot === "lottery" || slot === "targets"){
+  if(slot === "scripts" || slot === "calls" || slot === "results" || slot === "card" || slot === "stacks" || slot === "markets" || slot === "props" || slot === "shared" || slot === "bot" || slot === "locks" || slot === "lottery" || slot === "targets"){
     tabs.innerHTML = ""; tabs.hidden = true; return;
   }
   tabs.innerHTML = "";
@@ -1095,6 +1095,10 @@ function renderView(){
   if(slot === "bot"){
     tabs.hidden = true; how.hidden = true;
     return drawBot();
+  }
+  if(slot === "scripts"){
+    tabs.hidden = true; how.hidden = true;
+    return drawScripts();
   }
   if(slot === "locks"){
     tabs.hidden = true; how.hidden = true;
@@ -3669,6 +3673,7 @@ const ICON = {
   card: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
   stacks: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
   markets: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  scripts: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/>',
   bot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',
   more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'
 };
@@ -3682,7 +3687,7 @@ function showMore(){
   const t = document.getElementById("moreToggle");
   if(t){ t.classList.toggle("active", MORE.includes(slot)); t.setAttribute("aria-expanded", String(moreOpen)); [...t.childNodes].filter(n => n.nodeType === 3)[0].textContent = moreOpen ? "Less" : "More"; }
 }
-["calls","locks","targets","results","|"].concat(MORE).forEach(s => {
+["scripts","calls","locks","targets","results","|"].concat(MORE).forEach(s => {
   if(s === "|"){
     const d = document.createElement("button");
     d.type = "button"; d.id = "moreToggle"; d.className = "moretoggle";
@@ -3711,6 +3716,8 @@ function showMore(){
     b.innerHTML = "Lottery" + '<span class="dnum">1 in 100 &middot; $10k</span>';
   } else if(s === "bot"){
     b.innerHTML = "Bot" + '<span class="dnum">Kalshi</span>';
+  } else if(s === "scripts"){
+    b.innerHTML = "Scripts" + '<span class="dnum">daily tickets</span>';
   } else if(s === "props"){
     const P = D.props || {};
     const n = ["today", "tomorrow"].reduce((a, d) => a + ((P[d] || {}).games || [])
@@ -3757,6 +3764,39 @@ function showMore(){
   days.appendChild(b);
 });
 showMore();
+
+// ------------------------------------------------------------ scripts view
+// scripts.json is the day's saved script tickets (tools/publish_scripts.py),
+// fetched like bot.json: it is written outside the board build.
+// 2026-12-03, user: "where is the script posted".
+let SCR = null, SCRERR = null;
+function loadScripts(){
+  fetch("scripts.json?" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => { SCR = j; SCRERR = null; })
+    .catch(e => { SCRERR = e; })
+    .then(() => { if(slot === "scripts") render(); });
+}
+function drawScripts(){
+  if(SCR === null && SCRERR === null){
+    panel.innerHTML = '<p class="empty">Loading the script tickets&hellip;</p>';
+    return loadScripts();
+  }
+  if(SCRERR !== null || !(SCR.tickets || []).length){
+    panel.innerHTML = '<p class="empty">No script tickets posted yet today.</p>';
+    return;
+  }
+  panel.innerHTML = '<p class="note">Script tickets for ' + esc(SCR.day) + ' (posted '
+    + esc(SCR.built) + ').</p>'
+    + SCR.tickets.map(t => '<div class="sect"><h2>' + esc(t.name) + '</h2>'
+      + (t.game ? '<p class="note">' + esc(t.game) + '</p>' : '')
+      + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th></tr></thead><tbody>'
+      + (t.legs || []).map(L => '<tr><td>' + esc(L.label) + '</td><td class="num">' + esc(L.price) + '</td></tr>').join("")
+      + '</tbody></table><p class="note">' + (t.legs || []).length + ' legs, pays about '
+      + esc(t.pays) + 'x as one ticket.</p></div>').join("")
+    + ((SCR.record || []).length ? '<div class="sect"><h2>Script record</h2><p class="note">'
+      + SCR.record.map(esc).join("<br>") + '</p></div>' : '');
+}
 
 // ---------------------------------------------------------------- bot view
 // bot.json is written by bot/kalshi_bot.py after every rebuild. It is fetched
