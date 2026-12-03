@@ -120,6 +120,33 @@ def _box_note(summary, player):
     return ""
 
 
+def _team_margin(summary, player):
+    """'; his team lost by 16' / 'won by 3' / 'tied' for a finished game, from
+    the box-score side the player is listed on; '' when unreadable.
+    2026-12-03: Aaron Gordon lost 5+ points with 3 in 21 min as Denver lost by
+    16 -- the final score alone did not say which side he was on."""
+    try:
+        abbr = None
+        for t in ((summary or {}).get("boxscore") or {}).get("players") or []:
+            for cat in t.get("statistics") or []:
+                if any(_same_player((a.get("athlete") or {}).get("displayName"), player)
+                       for a in cat.get("athletes") or []):
+                    abbr = (t.get("team") or {}).get("abbreviation")
+            if abbr:
+                break
+        if not abbr:
+            return ""
+        comp = summary["header"]["competitions"][0]["competitors"]
+        mine = [int(x["score"]) for x in comp if x["team"]["abbreviation"] == abbr]
+        other = [int(x["score"]) for x in comp if x["team"]["abbreviation"] != abbr]
+        if len(mine) != 1 or len(other) != 1:
+            return ""
+        d = mine[0] - other[0]
+        return "; his team " + ("tied" if d == 0 else f"{'won' if d > 0 else 'lost'} by {abs(d)}")
+    except (KeyError, IndexError, TypeError, ValueError):
+        return ""
+
+
 def _completed(summary):
     """True when an ESPN summary is for a finished game (never mid-game or pre-game)."""
     if (summary or {}).get("completed"):
@@ -678,6 +705,8 @@ def detail(pick, scores, summary):
             # 2026-11-27: Stamkos lost 1+ shots with 0 in 17:27 -- in a 6-5 shootout;
             # the final score beside a settled prop says what kind of game it was
             fin = _final_score(summary) if _completed(summary) else ""
+            if fin:
+                fin = fin[:-1] + _team_margin(summary, pick["player"]) + ")"
             if pick.get("lg") == "nhl":
                 # ice time beside the stat: 2026-11-25 Lafreniere lost 1+ shots with 0
                 # in 19:43 -- it tells a full-shift miss from a short night or injury

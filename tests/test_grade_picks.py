@@ -235,6 +235,20 @@ class PropTest(unittest.TestCase):
         sm["pickcenter"] = [{"overUnder": 11}]
         self.assertEqual(G._final_score(sm), " (final: UTA 6, NSH 5; total 11, landed on it)")
 
+    def test_team_margin(self):
+        sm = {"header": {"competitions": [{"competitors": [{"team": {"abbreviation": "PHI"}, "score": "119"},
+                                                           {"team": {"abbreviation": "DEN"}, "score": "103"}]}]},
+              "boxscore": {"players": [{"team": {"abbreviation": "DEN"}, "statistics": [
+                  {"athletes": [{"athlete": {"displayName": "Aaron Gordon"}}]}]},
+                                       {"team": {"abbreviation": "PHI"}, "statistics": [
+                  {"athletes": [{"athlete": {"displayName": "Tyrese Maxey"}}]}]}]}}
+        self.assertEqual(G._team_margin(sm, "Aaron Gordon"), "; his team lost by 16")
+        self.assertEqual(G._team_margin(sm, "Tyrese Maxey"), "; his team won by 16")
+        self.assertEqual(G._team_margin(sm, "Nobody"), "")
+        self.assertEqual(G._team_margin({}, "Aaron Gordon"), "")
+        sm["header"]["competitions"][0]["competitors"][1]["score"] = "119"
+        self.assertEqual(G._team_margin(sm, "Aaron Gordon"), "; his team tied")
+
     def test_short_clause(self):
         picks = [dict(id=str(g), price=p) for g in range(6) for p in ("-1500", "-6000")]
         res = ["lost", "won"] * 6
