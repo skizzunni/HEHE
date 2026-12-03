@@ -69,7 +69,7 @@ def _ticket(day):
     # 2026-12-01: the script tickets (tools/script_ticket.py) get the same re-check -- a late scratch
     # on a 7-leg one-game ticket sinks it as surely as on the long ones
     script = [os.path.join(os.path.dirname(path), n) for n in ("ticket_script.json", "ticket_script_big.json",
-                                                                         "ticket_script_pra.json", "ticket_script_core.json")]
+                                                                         "ticket_script_pra.json", "ticket_script_core.json", "ticket_script_all.json")]
     found = [p for p in [safe, path] + script if os.path.exists(p)]
     if not found:
         return f"no saved ticket ({os.path.relpath(path)})"

@@ -80,6 +80,31 @@ class InjuryTest(unittest.TestCase):
 
 
 
+class SpreadTest(unittest.TestCase):
+    @staticmethod
+    def _game(*players):
+        return {"props": [{"name": n, "market": "Points", "line": f"{ln}+", "price": pr, "label": f"{n}: {ln}+ Points"}
+                          for n, ln, pr in players]}
+
+    def test_one_star_per_game_hottest_first_until_the_goal(self):
+        rows = [{"id": "nba:1", "lg": "nba", "game": "A @ B", "total": 220},
+                {"id": "nba:2", "lg": "nba", "game": "C @ D", "total": 240},
+                {"id": "nhl:3", "lg": "nhl", "game": "E @ F", "total": 6.5}]
+        games = {"1": self._game(("Star One", 25, "-200"), ("Role One", 15, "-200")),
+                 "2": self._game(("Star Two", 30, "-200"), ("Role Two", 10, "-200")),
+                 "3": {"props": [{"name": "Skater", "market": "Shots on Goal", "line": "3+", "price": "-200"}]}}
+        legs, pays = T.spread(rows, games, goal=2.0)
+        self.assertEqual([p["name"] for _, p in legs], ["Star Two", "Star One"])        # NHL left out
+        self.assertAlmostEqual(pays, 2.25)
+        legs, pays = T.spread(rows, games, goal=4.0)                                 # second round: next stars
+        self.assertEqual([p["name"] for _, p in legs], ["Star Two", "Star One", "Role Two", "Role One"])
+        legs, _ = T.spread(rows, games, goal=100, most=3)
+        self.assertEqual(len(legs), 3)
+        saved = T.spread_saved(legs[:1])
+        self.assertEqual((saved[0]["id"], saved[0]["player"], saved[0]["line"]), ("2", "Star Two", 30.0))
+        self.assertIn("2 legs, pays about 2.2x", T.spread_text(*T.spread(rows, games, goal=2.0), 2.0))
+
+
 class RecordTextTest(unittest.TestCase):
     def test_record_lines_lifted_from_forward_check(self):
         out = ("7 settled prop legs\n  nba longer than -2500: 2/7\nscript tickets cashed: 0 of 2 settled\n"

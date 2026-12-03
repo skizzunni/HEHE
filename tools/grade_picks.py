@@ -509,7 +509,8 @@ NAMES = {"ticket.json": "ticket", "ticket_2x.json": "2x combo", "ticket_ladder.j
          "ticket_other.json": "other-side card",
          # 2026-12-01: tools/script_ticket.py (user: "I need tickets like these everyday")
          "ticket_script.json": "script ticket", "ticket_script_big.json": "script ticket, big",
-         "ticket_script_pra.json": "script ticket, Pts + Reb + Ast", "ticket_script_core.json": "script ticket, core 4"}
+         "ticket_script_pra.json": "script ticket, Pts + Reb + Ast", "ticket_script_core.json": "script ticket, core 4",
+         "ticket_script_all.json": "script ticket, all games"}
 
 
 def slate(folder, get=None):

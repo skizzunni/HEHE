@@ -210,7 +210,8 @@ class ScriptTest(unittest.TestCase):
                   ("12-03", [{}] * 2, ["won", "open"])]
         self.assertEqual(F.cashed(graded), [("12-01", 2, 2, True), ("12-02", 1, 2, False)])
         self.assertEqual(F.TICKETS[True], ("ticket_script.json", "ticket_script_big.json",
-                                           "ticket_script_pra.json", "ticket_script_core.json"))
+                                           "ticket_script_pra.json", "ticket_script_core.json",
+                                           "ticket_script_all.json"))
         self.assertEqual(F.SCRIPT_NAMES["ticket_script_pra.json"], "script, Pts + Reb + Ast")
 
     def test_script_lines_name_each_ticket_and_its_payout(self):
