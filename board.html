@@ -3798,7 +3798,10 @@ function drawScripts(){
       + esc(t.pays) + 'x as one ticket' + (t.result === "cashed" ? ' &mdash; CASHED' : t.result === "lost" ? ' &mdash; lost' : '')
       + '.</p></div>').join("")
     + ((SCR.record || []).length ? '<div class="sect"><h2>Script record</h2><p class="note">'
-      + SCR.record.map(esc).join("<br>") + '</p></div>' : '');
+      + SCR.record.map(esc).join("<br>") + '</p></div>' : '')
+    + ((SCR.misses || []).length ? '<div class="sect"><h2>Where legs keep missing</h2><p class="note">'
+      + 'Every lost leg on the saved tickets, from the loss log (LOSSES.md).<br>'
+      + SCR.misses.map(esc).join("<br>") + '</p></div>' : '');
 }
 
 // ---------------------------------------------------------------- bot view

@@ -78,7 +78,19 @@ def record(run=None):
     return []
 
 
-def build(folder, get=None, run=None, now=None, grade=None):
+def misses(run=None):
+    """The loss log's tally lines (forward_check --losses): which markets keep
+    missing, and how their games went. 2026-12-03, user: "Track losses"."""
+    try:
+        out = (run or (lambda: subprocess.run([sys.executable, os.path.join(HERE, "forward_check.py"), "--losses"],
+                                              capture_output=True, text=True, timeout=300).stdout))()
+    except Exception:
+        return []
+    return [ln for ln in out.splitlines() if ln.startswith(("by market:", "games those legs were in went:"))
+            or (ln.endswith("lost legs:") and ln.split(" ")[0].isdigit())]
+
+
+def build(folder, get=None, run=None, now=None, grade=None, losses=None):
     tickets = []
     for name in ORDER:
         path = os.path.join(folder, name)
@@ -89,7 +101,7 @@ def build(folder, get=None, run=None, now=None, grade=None):
     import forward_check as F
     day = F.day_of(folder) or os.path.basename(folder)
     built = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")
-    return dict(day=day, built=built, tickets=tickets, record=record(run))
+    return dict(day=day, built=built, tickets=tickets, record=record(run), misses=misses(losses))
 
 
 def main(argv):

@@ -23,19 +23,23 @@ class PublishScriptsTest(unittest.TestCase):
         out = P.build(folder, get=lambda u: summary,
                       run=lambda: "x\nscript tickets cashed: 0 of 2 settled\n  12-01 script: 2/6 legs\n",
                       now=dt.datetime(2026, 12, 3, 4, 0, tzinfo=dt.timezone.utc),
-                      grade=lambda p: (None, ["won", "lost"], None))
+                      grade=lambda p: (None, ["won", "lost"], None),
+                      losses=lambda: "71 lost legs:\n  11-24 x\nby market: nhl Shots on Goal 17\ngames those legs were in went: under 49, over 22\n")
         self.assertEqual(out["day"], "12-02")
         self.assertEqual(out["built"], "2026-12-03 04:00 UTC")
         t = out["tickets"][0]
         self.assertEqual((t["name"], t["game"], t["pays"]), ("Script ticket", "LAL @ NO", "2.9"))
         self.assertEqual(t["legs"][0], {"label": "Luka Doncic: 30+ Points", "price": "-215", "result": "won"})
         self.assertEqual((t["legs"][1]["result"], t["result"]), ("lost", "lost"))
+        self.assertEqual(out["misses"], ["71 lost legs:", "by market: nhl Shots on Goal 17",
+                                         "games those legs were in went: under 49, over 22"])
         self.assertEqual(out["record"], ["script tickets cashed: 0 of 2 settled", "12-01 script: 2/6 legs"])
 
     def test_unreadable_game_and_record_never_sink_it(self):
         self.assertEqual(P.game_name("nba", "1", get=lambda u: 1 / 0), "")
         self.assertEqual(P.record(run=lambda: 1 / 0), [])
         self.assertEqual(P.results("x", grade=lambda p: 1 / 0), [])
+        self.assertEqual(P.misses(run=lambda: 1 / 0), [])
         self.assertEqual(P.ticket("ticket_script.json", [{"label": "A: 1+ X -200", "price": "-200"}], res=["won"])["result"], "cashed")
 
 
