@@ -65,6 +65,23 @@ def hot_game(rows):
     return None
 
 
+def unpriced_note(rows, priced):
+    """'Not priced yet (no player lines): 9 nba games' -- slate games in ORDER
+    leagues that FanDuel has no usable player lines for yet, so neither the
+    one-game script nor the all-games ticket could use them. '' when none.
+    2026-12-03: at 3 AM ET only KC @ LAR had props; the 8:05 build must say
+    when the all-games ticket is missing a league so it is rebuilt later."""
+    ids = {id(r) for r in priced}
+    miss = {}
+    for r in rows:
+        if r.get("lg") in ORDER and id(r) not in ids:
+            miss[r["lg"]] = miss.get(r["lg"], 0) + 1
+    if not miss:
+        return ""
+    return ("Not priced yet (no player lines): " + ", ".join(f"{n} {lg} game{'s' * (n > 1)}" for lg, n in miss.items())
+            + " -- rebuild the all-games ticket once they post.")
+
+
 OFF = ("Out", "Doubtful", "Questionable")
 ROSTER = "https://site.api.espn.com/apis/site/v2/sports/{}/teams/{}/roster"
 
@@ -309,6 +326,9 @@ def main(argv):
     priced = [r for r in rows if len(legs_for(games.get(str(r.get("id")).split(":")[-1]) or {}, r.get("lg"), n,
                                               status_fn=status_fn)) >= MIN_LEGS]
     priced_all = rows
+    note = unpriced_note(rows, priced)
+    if note:
+        print(note)
     row = hot_game(priced)
     if not row:
         print("Script ticket: no priced game on the slate with a posted and a price-blind total.")

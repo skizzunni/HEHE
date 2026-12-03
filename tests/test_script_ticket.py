@@ -133,5 +133,13 @@ class RecordTextTest(unittest.TestCase):
         self.assertEqual(T.record_text(boom), "")
         self.assertEqual(T.record_text(lambda: "nothing here"), "")
 
+class UnpricedNoteTest(unittest.TestCase):
+    def test_counts_unpriced_games_by_league(self):
+        a, b, c, d = {"lg": "nfl"}, {"lg": "nba"}, {"lg": "nba"}, {"lg": "ncaab"}
+        self.assertEqual(T.unpriced_note([a, b, c, d], [a]),
+                         "Not priced yet (no player lines): 2 nba games -- rebuild the all-games ticket once they post.")
+        self.assertEqual(T.unpriced_note([a, b], [a, b]), "")
+
+
 if __name__ == "__main__":
     unittest.main()
