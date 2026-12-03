@@ -1,5 +1,5 @@
 {
- "run": "2026-11-24",
+ "run": "2026-12-03",
  "rule": "promote only if the day-bootstrap 95% interval of (new wins - old wins) on untouched later days is above zero (lab inputs: net >= 2 SE)",
  "studies": [
   {
@@ -7,20 +7,20 @@
    "baseline": "the pick as published (hand-set model weights in NFL/WNBA/MLB/tennis)",
    "proposal": "the same-time market favourite (tested weight 0)",
    "same": "one pick per game, same game, same price",
-   "untouched_from": "2026-10-12",
+   "untouched_from": "2026-10-13",
    "result": {
     "all": {
      "days": 43,
-     "picks": 1105,
-     "old_won": 765,
-     "new_won": 767,
-     "diff": 2,
+     "picks": 1120,
+     "old_won": 771,
+     "new_won": 774,
+     "diff": 3,
      "ci95_diff": [
-      -4,
-      11
+      -3,
+      12
      ],
      "new_won_old_missed": 9,
-     "old_won_new_missed": 7,
+     "old_won_new_missed": 6,
      "promote": false,
      "examples_new": [
       {
@@ -74,12 +74,6 @@
      ],
      "examples_old": [
       {
-       "day": "2026-10-12",
-       "old": "Ottawa Senators",
-       "game": "nhl:401892486",
-       "won": true
-      },
-      {
        "day": "2026-10-13",
        "old": "Middle Tennessee Blue Raiders",
        "game": "ncaaf:401871067",
@@ -118,10 +112,10 @@
      ]
     },
     "nba": {
-     "days": 33,
-     "picks": 248,
-     "old_won": 176,
-     "new_won": 176,
+     "days": 35,
+     "picks": 253,
+     "old_won": 179,
+     "new_won": 179,
      "diff": 0,
      "ci95_diff": [
       0,
@@ -132,10 +126,10 @@
      "promote": false
     },
     "ncaab": {
-     "days": 21,
-     "picks": 95,
-     "old_won": 84,
-     "new_won": 84,
+     "days": 22,
+     "picks": 102,
+     "old_won": 87,
+     "new_won": 87,
      "diff": 0,
      "ci95_diff": [
       0,
@@ -175,16 +169,16 @@
     },
     "nhl": {
      "days": 41,
-     "picks": 291,
+     "picks": 294,
      "old_won": 172,
-     "new_won": 176,
-     "diff": 4,
+     "new_won": 177,
+     "diff": 5,
      "ci95_diff": [
-      -1,
+      0,
       12
      ],
      "new_won_old_missed": 7,
-     "old_won_new_missed": 3,
+     "old_won_new_missed": 2,
      "promote": false
     },
     "ufc": {

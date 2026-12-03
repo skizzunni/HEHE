@@ -103,6 +103,7 @@
    "seen": "2026-11-23T18:15:55+00:00",
    "side": "home",
    "start": "2026-11-24T21:00Z",
+   "status": "won",
    "team": "Chapecoense",
    "tip": "4:00 PM",
    "venue": "FanDuel"
@@ -210,6 +211,7 @@
    "seen": "2026-11-23T19:49:14+00:00",
    "side": "away",
    "start": "2026-11-24T19:45Z",
+   "status": "won",
    "team": "Preston North End",
    "tip": "2:45 PM",
    "venue": "FanDuel"
@@ -10119,6 +10121,7 @@
     "t": "under"
    },
    "start": "2026-11-24T00:00Z",
+   "status": "lost",
    "team": "under 215.5",
    "tip": "7:00 PM",
    "venue": "Kalshi"
@@ -10182,6 +10185,7 @@
    "seen": "2026-11-23T22:50:03+00:00",
    "side": "away",
    "start": "2026-11-24T00:30Z",
+   "status": "lost",
    "team": "Oklahoma City Thunder",
    "tip": "7:30 PM",
    "venue": "Kalshi"
@@ -10199,6 +10203,7 @@
    "seen": "2026-11-23T18:24:47+00:00",
    "side": "home",
    "start": "2026-11-24T00:30Z",
+   "status": "won",
    "team": "Indiana Pacers",
    "tip": "7:30 PM",
    "venue": "FanDuel"
@@ -10349,6 +10354,7 @@
    "seen": "2026-11-23T02:37:05+00:00",
    "side": "home",
    "start": "2026-11-24T03:00Z",
+   "status": "lost",
    "team": "Sacramento Kings",
    "tip": "10:00 PM",
    "venue": "FanDuel"
@@ -10374,6 +10380,29 @@
    "match": "SA @ SAC",
    "profit": 0.0152,
    "seen": "2026-11-23T20:23:55+00:00"
+  },
+  "nba:401910086|{\"line\": 231.5, \"t\": \"over\"}|Kalshi": {
+   "dec": 2.0513,
+   "dk": "-110",
+   "ev": 0.0256,
+   "fair": 0.5,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401910086",
+   "kind": "single",
+   "league": "nba",
+   "market": "over",
+   "match": "WSH @ MIA",
+   "price": "+105",
+   "seen": "2026-12-03T03:19:31+00:00",
+   "side": "{\"line\": 231.5, \"t\": \"over\"}",
+   "spec": {
+    "line": 231.5,
+    "t": "over"
+   },
+   "start": "2026-12-04T00:30Z",
+   "team": "over 231.5",
+   "tip": "7:30 PM",
+   "venue": "Kalshi"
   },
   "ncaab:401902281|home|Kalshi": {
    "dec": 7.2464,
@@ -10548,6 +10577,7 @@
    "seen": "2026-11-23T16:44:03+00:00",
    "side": "home",
    "start": "2026-11-25T03:00Z",
+   "status": "lost",
    "team": "Alabama Crimson Tide",
    "tip": "10:00 PM",
    "venue": "Kalshi"
@@ -10844,6 +10874,7 @@
    "seen": "2026-11-23T20:13:31+00:00",
    "side": "away",
    "start": "2026-11-24T20:00Z",
+   "status": "won",
    "team": "Tennessee Volunteers",
    "tip": "3:00 PM",
    "venue": "Kalshi"
@@ -10867,6 +10898,7 @@
     "t": "under"
    },
    "start": "2026-11-24T20:00Z",
+   "status": "won",
    "team": "under 145.5",
    "tip": "3:00 PM",
    "venue": "Kalshi"
@@ -10916,6 +10948,7 @@
     "team": "Creighton Bluejays"
    },
    "start": "2026-11-24T22:30Z",
+   "status": "won",
    "team": "Creighton Bluejays +4.5",
    "tip": "5:30 PM",
    "venue": "Kalshi"
@@ -11227,6 +11260,7 @@
     "t": "under"
    },
    "start": "2026-11-24T04:30Z",
+   "status": "lost",
    "team": "under 158.5",
    "tip": "11:30 PM",
    "venue": "Kalshi"
@@ -11568,6 +11602,7 @@
    "seen": "2026-11-23T16:23:29+00:00",
    "side": "home",
    "start": "2026-11-25T01:00Z",
+   "status": "won",
    "team": "Louisville Cardinals",
    "tip": "8:00 PM",
    "venue": "Kalshi"
@@ -11591,6 +11626,7 @@
     "t": "under"
    },
    "start": "2026-11-25T01:00Z",
+   "status": "won",
    "team": "under 153.5",
    "tip": "8:00 PM",
    "venue": "Kalshi"
@@ -11608,6 +11644,7 @@
    "seen": "2026-11-23T16:28:31+00:00",
    "side": "away",
    "start": "2026-11-25T03:30Z",
+   "status": "lost",
    "team": "Oregon Ducks",
    "tip": "10:30 PM",
    "venue": "Kalshi"
@@ -21793,6 +21830,7 @@
     "t": "under"
    },
    "start": "2026-11-24T00:30Z",
+   "status": "won",
    "team": "under 5.5",
    "tip": "7:30 PM",
    "venue": "Kalshi"
@@ -21816,6 +21854,7 @@
     "t": "over"
    },
    "start": "2026-11-24T00:30Z",
+   "status": "lost",
    "team": "over 6.5",
    "tip": "7:30 PM",
    "venue": "FanDuel"
@@ -21839,6 +21878,7 @@
     "t": "over"
    },
    "start": "2026-11-24T02:40Z",
+   "status": "lost",
    "team": "over 6.5",
    "tip": "9:40 PM",
    "venue": "FanDuel"
@@ -21862,6 +21902,7 @@
     "t": "over"
    },
    "start": "2026-11-24T02:40Z",
+   "status": "lost",
    "team": "over 6.5",
    "tip": "9:40 PM",
    "venue": "Kalshi"
@@ -24654,6 +24695,7 @@
    "payout": 2.84,
    "prob": 0.3602,
    "seen": "2026-11-23T18:24:47+00:00",
+   "status": "won",
    "target": 2.0,
    "venue": "FanDuel"
   },
@@ -26257,6 +26299,7 @@
    "seen": "2026-11-23T08:49:49+00:00",
    "side": "home",
    "start": "2026-11-24T17:45Z",
+   "status": "won",
    "team": "Galatasaray",
    "tip": "12:45 PM",
    "venue": "FanDuel"
@@ -26274,6 +26317,7 @@
    "seen": "2026-11-23T17:46:44+00:00",
    "side": "away",
    "start": "2026-11-24T17:45Z",
+   "status": "lost",
    "team": "LASK Linz",
    "tip": "12:45 PM",
    "venue": "FanDuel"

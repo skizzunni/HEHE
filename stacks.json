@@ -3465,12 +3465,13 @@
    "match": "Gr\u00eamio at Santos",
    "p": 0.9395,
    "p_model": 0.9336,
+   "score": "Gr\u00eamio 2 - Santos 0",
    "spec": {
     "line": 3.5,
     "t": "nomargin",
     "team": "Santos"
    },
-   "status": "open"
+   "status": "won"
   },
   "bra:401841320|Over 0.5 goals": {
    "away": "Gr\u00eamio",
@@ -3482,11 +3483,12 @@
    "match": "Gr\u00eamio at Santos",
    "p": 0.9574,
    "p_model": 0.9532,
+   "score": "Gr\u00eamio 2 - Santos 0",
    "spec": {
     "line": 0.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "bra:401841323|No \u00b7 Internacional wins by over 3.5 goals": {
    "away": "Vit\u00f3ria",
@@ -22632,12 +22634,13 @@
    "match": "Memphis Grizzlies at Charlotte Hornets",
    "p": 0.886,
    "p_model": 0.9088,
+   "score": "Memphis Grizzlies 117 - Charlotte Hornets 111",
    "spec": {
     "line": 19.5,
     "t": "nomargin",
     "team": "Memphis Grizzlies"
    },
-   "status": "open"
+   "status": "won"
   },
   "nba:401910037|No \u00b7 Philadelphia 76ers wins by over 19.5 points": {
    "away": "Portland Trail Blazers",
@@ -22683,12 +22686,13 @@
    "match": "Milwaukee Bucks at Toronto Raptors",
    "p": 0.9654,
    "p_model": 0.9724,
+   "score": "Milwaukee Bucks 116 - Toronto Raptors 111",
    "spec": {
     "line": 12.5,
     "t": "nomargin",
     "team": "Milwaukee Bucks"
    },
-   "status": "open"
+   "status": "won"
   },
   "nba:401910040|No \u00b7 Brooklyn Nets wins by over 12.5 points": {
    "away": "Brooklyn Nets",
@@ -22717,12 +22721,13 @@
    "match": "Brooklyn Nets at Minnesota Timberwolves",
    "p": 0.9403,
    "p_model": 0.9522,
+   "score": "Brooklyn Nets 116 - Minnesota Timberwolves 142",
    "spec": {
     "line": 8.5,
     "t": "nomargin",
     "team": "Brooklyn Nets"
    },
-   "status": "open"
+   "status": "won"
   },
   "nba:401910041|No \u00b7 Chicago Bulls wins by over 12.5 points": {
    "away": "Cleveland Cavaliers",
@@ -22734,12 +22739,13 @@
    "match": "Cleveland Cavaliers at Chicago Bulls",
    "p": 0.9499,
    "p_model": 0.9599,
+   "score": "Cleveland Cavaliers 108 - Chicago Bulls 122",
    "spec": {
     "line": 12.5,
     "t": "nomargin",
     "team": "Chicago Bulls"
    },
-   "status": "open"
+   "status": "lost"
   },
   "nba:401910041|No \u00b7 Chicago Bulls wins by over 8.5 points": {
    "away": "Cleveland Cavaliers",
@@ -22751,12 +22757,13 @@
    "match": "Cleveland Cavaliers at Chicago Bulls",
    "p": 0.9021,
    "p_model": 0.9217,
+   "score": "Cleveland Cavaliers 108 - Chicago Bulls 122",
    "spec": {
     "line": 8.5,
     "t": "nomargin",
     "team": "Chicago Bulls"
    },
-   "status": "open"
+   "status": "lost"
   },
   "nba:401910042|No \u00b7 Phoenix Suns wins by over 19.5 points": {
    "away": "Phoenix Suns",
@@ -22768,12 +22775,13 @@
    "match": "Phoenix Suns at New Orleans Pelicans",
    "p": 0.886,
    "p_model": 0.9088,
+   "score": "Phoenix Suns 123 - New Orleans Pelicans 119",
    "spec": {
     "line": 19.5,
     "t": "nomargin",
     "team": "Phoenix Suns"
    },
-   "status": "open"
+   "status": "won"
   },
   "nba:401910043|No \u00b7 LA Clippers wins by over 4.5 points": {
    "away": "LA Clippers",
@@ -22819,12 +22827,13 @@
    "match": "Utah Jazz at Los Angeles Lakers",
    "p": 0.9583,
    "p_model": 0.9666,
+   "score": "Utah Jazz 94 - Los Angeles Lakers 109",
    "spec": {
     "line": 8.5,
     "t": "nomargin",
     "team": "Utah Jazz"
    },
-   "status": "open"
+   "status": "won"
   },
   "nba:401910045|No \u00b7 Sacramento Kings wins by over 12.5 points": {
    "away": "San Antonio Spurs",
@@ -22836,10 +22845,28 @@
    "match": "San Antonio Spurs at Sacramento Kings",
    "p": 0.9654,
    "p_model": 0.9724,
+   "score": "San Antonio Spurs 123 - Sacramento Kings 107",
    "spec": {
     "line": 12.5,
     "t": "nomargin",
     "team": "Sacramento Kings"
+   },
+   "status": "won"
+  },
+  "nba:401910084|No \u00b7 Minnesota Timberwolves wins by over 19.5 points": {
+   "away": "Minnesota Timberwolves",
+   "date": "2026-12-02",
+   "home": "LA Clippers",
+   "label": "No \u00b7 Minnesota Timberwolves wins by over 19.5 points",
+   "league": "nba",
+   "logged": "2026-12-02T22:20",
+   "match": "Minnesota Timberwolves at LA Clippers",
+   "p": 0.886,
+   "p_model": 0.9088,
+   "spec": {
+    "line": 19.5,
+    "t": "nomargin",
+    "team": "Minnesota Timberwolves"
    },
    "status": "open"
   },
@@ -23335,12 +23362,13 @@
    "match": "Colorado State Rams at Arizona Wildcats",
    "p": 0.9719,
    "p_model": 0.9719,
+   "score": "Colorado State Rams 83 - Arizona Wildcats 96",
    "spec": {
     "line": 4.5,
     "t": "nomargin",
     "team": "Colorado State Rams"
    },
-   "status": "open"
+   "status": "won"
   },
   "ncaab:401909771|No \u00b7 Memphis Tigers wins by over 4.5 points": {
    "away": "Memphis Tigers",
@@ -24215,6 +24243,22 @@
     "team": "Kentucky Wildcats"
    },
    "status": "won"
+  },
+  "ncaab:401921879|USC Trojans to win": {
+   "away": "Washington Huskies",
+   "date": "2026-12-02",
+   "home": "USC Trojans",
+   "label": "USC Trojans to win",
+   "league": "ncaab",
+   "logged": "2026-12-02T22:20",
+   "match": "Washington Huskies at USC Trojans",
+   "p": 0.911,
+   "p_model": 0.9063,
+   "spec": {
+    "t": "win",
+    "team": "USC Trojans"
+   },
+   "status": "open"
   },
   "ncaab:401924856|No \u00b7 Michigan State Spartans wins by over 45.5 points": {
    "away": "Quinnipiac Bobcats",
@@ -29196,12 +29240,13 @@
    "match": "Cincinnati Bengals at Washington Commanders",
    "p": 0.8892,
    "p_model": 0.8892,
+   "score": "Cincinnati Bengals 20 - Washington Commanders 22",
    "spec": {
     "line": 10.5,
     "t": "nomargin",
     "team": "Washington Commanders"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401891807|Over 2.5 goals": {
    "away": "Montreal Canadiens",
@@ -35412,11 +35457,12 @@
    "match": "Columbus Blue Jackets at New Jersey Devils",
    "p": 0.9637,
    "p_model": 0.9626,
+   "score": "Columbus Blue Jackets 2 - New Jersey Devils 3",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892774|No \u00b7 Los Angeles Kings wins by over 2.5 goals": {
    "away": "Los Angeles Kings",
@@ -35428,12 +35474,13 @@
    "match": "Los Angeles Kings at Montreal Canadiens",
    "p": 0.8911,
    "p_model": 0.8877,
+   "score": "Los Angeles Kings 2 - Montreal Canadiens 1",
    "spec": {
     "line": 2.5,
     "t": "nomargin",
     "team": "Los Angeles Kings"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892774|Over 2.5 goals": {
    "away": "Los Angeles Kings",
@@ -35445,11 +35492,12 @@
    "match": "Los Angeles Kings at Montreal Canadiens",
    "p": 0.964,
    "p_model": 0.9629,
+   "score": "Los Angeles Kings 2 - Montreal Canadiens 1",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892775|Over 2.5 goals": {
    "away": "Calgary Flames",
@@ -35461,11 +35509,12 @@
    "match": "Calgary Flames at Ottawa Senators",
    "p": 0.9572,
    "p_model": 0.9558,
+   "score": "Calgary Flames 1 - Ottawa Senators 2",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892776|No \u00b7 Toronto Maple Leafs wins by over 2.5 goals": {
    "away": "Toronto Maple Leafs",
@@ -35477,12 +35526,13 @@
    "match": "Toronto Maple Leafs at New York Islanders",
    "p": 0.8954,
    "p_model": 0.8921,
+   "score": "Toronto Maple Leafs 4 - New York Islanders 2",
    "spec": {
     "line": 2.5,
     "t": "nomargin",
     "team": "Toronto Maple Leafs"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892776|Over 2.5 goals": {
    "away": "Toronto Maple Leafs",
@@ -35494,11 +35544,12 @@
    "match": "Toronto Maple Leafs at New York Islanders",
    "p": 0.9702,
    "p_model": 0.9693,
+   "score": "Toronto Maple Leafs 4 - New York Islanders 2",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892777|Over 2.5 goals": {
    "away": "Utah Mammoth",
@@ -35510,11 +35561,12 @@
    "match": "Utah Mammoth at Winnipeg Jets",
    "p": 0.9703,
    "p_model": 0.9694,
+   "score": "Utah Mammoth 2 - Winnipeg Jets 4",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892777|Under 9.5 goals": {
    "away": "Utah Mammoth",
@@ -35526,11 +35578,12 @@
    "match": "Utah Mammoth at Winnipeg Jets",
    "p": 0.8937,
    "p_model": 0.8904,
+   "score": "Utah Mammoth 2 - Winnipeg Jets 4",
    "spec": {
     "line": 9.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892778|Over 2.5 goals": {
    "away": "Anaheim Ducks",
@@ -35542,11 +35595,12 @@
    "match": "Anaheim Ducks at Seattle Kraken",
    "p": 0.9749,
    "p_model": 0.9741,
+   "score": "Anaheim Ducks 2 - Seattle Kraken 3",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892778|Over 3.5 goals": {
    "away": "Anaheim Ducks",
@@ -35558,11 +35612,12 @@
    "match": "Anaheim Ducks at Seattle Kraken",
    "p": 0.8956,
    "p_model": 0.8924,
+   "score": "Anaheim Ducks 2 - Seattle Kraken 3",
    "spec": {
     "line": 3.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892779|Over 2.5 goals": {
    "away": "Minnesota Wild",
@@ -35590,11 +35645,12 @@
    "match": "Minnesota Wild at San Jose Sharks",
    "p": 0.9078,
    "p_model": 0.9049,
+   "score": "Minnesota Wild 5 - San Jose Sharks 2",
    "spec": {
     "line": 9.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "won"
   },
   "nor:401843366|No \u00b7 IK Start wins by over 3.5 goals": {
    "away": "Sandefjord",
@@ -59242,7 +59298,7 @@
    "logged": "2026-11-23T00:03",
    "n": 10,
    "prob": 0.6931,
-   "status": "open"
+   "status": "lost"
   },
   "20261123:10:2": {
    "fair": 1.75,
@@ -59309,7 +59365,7 @@
    "logged": "2026-11-23T00:03",
    "n": 15,
    "prob": 0.4699,
-   "status": "open"
+   "status": "lost"
   },
   "20261123:15:2": {
    "fair": 2.15,
@@ -59362,7 +59418,7 @@
    "logged": "2026-11-23T00:03",
    "n": 20,
    "prob": 0.4572,
-   "status": "open"
+   "status": "lost"
   },
   "20261123:20:1": {
    "fair": 3.09,
@@ -59420,7 +59476,7 @@
    "logged": "2026-11-23T00:03",
    "n": 20,
    "prob": 0.458,
-   "status": "open"
+   "status": "lost"
   },
   "20261123:2:0": {
    "fair": 1.23,
@@ -59431,7 +59487,7 @@
    "logged": "2026-11-23T00:03",
    "n": 2,
    "prob": 0.8138,
-   "status": "open"
+   "status": "lost"
   },
   "20261123:2:1": {
    "fair": 1.24,
@@ -59453,7 +59509,7 @@
    "logged": "2026-11-23T00:03",
    "n": 2,
    "prob": 0.8003,
-   "status": "open"
+   "status": "won"
   },
   "20261123:3:0": {
    "fair": 1.36,
@@ -59465,7 +59521,7 @@
    "logged": "2026-11-23T00:03",
    "n": 3,
    "prob": 0.7341,
-   "status": "open"
+   "status": "lost"
   },
   "20261123:3:1": {
    "fair": 1.4,
@@ -59477,7 +59533,7 @@
    "logged": "2026-11-23T00:03",
    "n": 3,
    "prob": 0.7167,
-   "status": "open"
+   "status": "won"
   },
   "20261123:3:2": {
    "fair": 1.36,
@@ -59489,7 +59545,7 @@
    "logged": "2026-11-23T00:03",
    "n": 3,
    "prob": 0.7347,
-   "status": "open"
+   "status": "void"
   },
   "20261123:4:0": {
    "fair": 1.28,
@@ -59502,7 +59558,7 @@
    "logged": "2026-11-23T00:03",
    "n": 4,
    "prob": 0.7809,
-   "status": "open"
+   "status": "won"
   },
   "20261123:4:1": {
    "fair": 1.3,
@@ -59528,7 +59584,7 @@
    "logged": "2026-11-23T00:03",
    "n": 4,
    "prob": 0.7696,
-   "status": "open"
+   "status": "lost"
   },
   "20261123:6:0": {
    "fair": 1.29,
@@ -59573,7 +59629,7 @@
    "logged": "2026-11-23T00:03",
    "n": 6,
    "prob": 0.7902,
-   "status": "open"
+   "status": "lost"
   },
   "20261123:8:0": {
    "fair": 1.38,
@@ -59624,6 +59680,17 @@
    "logged": "2026-11-23T00:03",
    "n": 8,
    "prob": 0.7396,
+   "status": "lost"
+  },
+  "20261202:2:0": {
+   "fair": 1.24,
+   "legs": [
+    "ncaab:401921879|USC Trojans to win",
+    "nba:401910084|No \u00b7 Minnesota Timberwolves wins by over 19.5 points"
+   ],
+   "logged": "2026-12-02T22:20",
+   "n": 2,
+   "prob": 0.8071,
    "status": "open"
   }
  }

@@ -2,20 +2,29 @@
  "beats_close": false,
  "enough": true,
  "last": {
-  "beat_close_pct": 59.3,
-  "brier_close": 0.2131,
-  "brier_published": 0.2146,
+  "beat_close_pct": 60.3,
+  "brier_close": 0.2116,
+  "brier_published": 0.2119,
   "dates": [
    "2026-11-20",
-   "2026-11-23"
+   "2026-11-24"
   ],
-  "logloss_close": 0.6162,
-  "logloss_published": 0.6202,
-  "mean_clv_pts": 0.61,
+  "logloss_close": 0.6119,
+  "logloss_published": 0.6126,
+  "mean_clv_pts": 0.68,
   "n": 300
  },
  "market_is_model": true,
  "picks": {
+  "afc:401912584": {
+   "call": false,
+   "close": 0.7742,
+   "clv": 3.42,
+   "day": "2026-11-24",
+   "league": "afc",
+   "published": 0.74,
+   "won": 1
+  },
   "afc:401912601": {
    "call": false,
    "close": 0.7179,
@@ -59,6 +68,15 @@
    "day": "2026-11-02",
    "league": "afc",
    "published": 0.65,
+   "won": 1
+  },
+  "afc:401912609": {
+   "call": false,
+   "close": 0.7763,
+   "clv": 11.63,
+   "day": "2026-11-24",
+   "league": "afc",
+   "published": 0.66,
    "won": 1
   },
   "afc:401912612": {
@@ -2282,6 +2300,15 @@
    "published": 0.65,
    "won": 1
   },
+  "bra:401841326": {
+   "call": false,
+   "close": 0.727,
+   "clv": 2.7,
+   "day": "2026-11-23",
+   "league": "bra",
+   "published": 0.7,
+   "won": 1
+  },
   "bra:401841327": {
    "call": false,
    "close": 0.8431,
@@ -2289,6 +2316,15 @@
    "day": "2026-11-21",
    "league": "bra",
    "published": 0.84,
+   "won": 0
+  },
+  "bra:401841335": {
+   "call": false,
+   "close": 0.7175,
+   "clv": -3.25,
+   "day": "2026-11-24",
+   "league": "bra",
+   "published": 0.75,
    "won": 0
   },
   "bra:401913077": {
@@ -3473,6 +3509,15 @@
    "published": 0.68,
    "won": 1
   },
+  "col:401934706": {
+   "call": false,
+   "close": 0.7704,
+   "clv": 2.04,
+   "day": "2026-11-24",
+   "league": "col",
+   "published": 0.75,
+   "won": 1
+  },
   "col:401934707": {
    "call": false,
    "close": 0.6566,
@@ -4228,6 +4273,42 @@
    "league": "ecu",
    "published": 0.752,
    "record_excluded": "unpriced_or_unverifiable",
+   "won": 1
+  },
+  "efl1:401880141": {
+   "call": false,
+   "close": 0.7472,
+   "clv": 1.72,
+   "day": "2026-11-24",
+   "league": "efl1",
+   "published": 0.73,
+   "won": 1
+  },
+  "efl1:401880146": {
+   "call": false,
+   "close": 0.633,
+   "clv": -1.7,
+   "day": "2026-11-24",
+   "league": "efl1",
+   "published": 0.65,
+   "won": 0
+  },
+  "efl1:401880147": {
+   "call": false,
+   "close": 0.8419,
+   "clv": 1.19,
+   "day": "2026-11-24",
+   "league": "efl1",
+   "published": 0.83,
+   "won": 0
+  },
+  "efl1:401880148": {
+   "call": false,
+   "close": 0.7102,
+   "clv": 4.02,
+   "day": "2026-11-24",
+   "league": "efl1",
+   "published": 0.67,
    "won": 1
   },
   "efl1:401880149": {
@@ -13812,6 +13893,15 @@
    "published": 0.69,
    "won": 0
   },
+  "mls:401933738": {
+   "call": false,
+   "close": 0.7426,
+   "clv": 3.26,
+   "day": "2026-11-24",
+   "league": "mls",
+   "published": 0.71,
+   "won": 1
+  },
   "mls:401933739": {
    "call": false,
    "close": 0.7944,
@@ -15293,6 +15383,24 @@
    "league": "nba",
    "published": 0.88,
    "won": 1
+  },
+  "nba:401909314": {
+   "call": false,
+   "close": 0.4244,
+   "clv": -10.56,
+   "day": "2026-11-24",
+   "league": "nba",
+   "published": 0.53,
+   "won": 1
+  },
+  "nba:401909316": {
+   "call": false,
+   "close": 0.7061,
+   "clv": -2.39,
+   "day": "2026-11-24",
+   "league": "nba",
+   "published": 0.73,
+   "won": 0
   },
   "nba:401909834": {
    "call": false,
@@ -17112,6 +17220,33 @@
    "published": 0.76,
    "won": 0
   },
+  "nba:401910036": {
+   "call": false,
+   "close": 0.5731,
+   "clv": -1.69,
+   "day": "2026-11-23",
+   "league": "nba",
+   "published": 0.59,
+   "won": 1
+  },
+  "nba:401910038": {
+   "call": false,
+   "close": 0.6305,
+   "clv": 0.05,
+   "day": "2026-11-23",
+   "league": "nba",
+   "published": 0.63,
+   "won": 0
+  },
+  "nba:401910045": {
+   "call": false,
+   "close": 0.7249,
+   "clv": -6.51,
+   "day": "2026-11-23",
+   "league": "nba",
+   "published": 0.79,
+   "won": 1
+  },
   "nba:401914101": {
    "call": false,
    "close": 0.6309,
@@ -17328,6 +17463,15 @@
    "published": 0.67,
    "won": 1
   },
+  "ncaab:401909495": {
+   "call": false,
+   "close": 0.7186,
+   "clv": 2.86,
+   "day": "2026-11-24",
+   "league": "ncaab",
+   "published": 0.69,
+   "won": 0
+  },
   "ncaab:401909524": {
    "call": false,
    "close": 0.5883,
@@ -17409,6 +17553,15 @@
    "published": 0.59,
    "won": 1
   },
+  "ncaab:401909743": {
+   "call": true,
+   "close": 0.9466,
+   "clv": -0.34,
+   "day": "2026-11-23",
+   "league": "ncaab",
+   "published": 0.95,
+   "won": 1
+  },
   "ncaab:401909771": {
    "call": false,
    "close": 0.9318,
@@ -17480,6 +17633,24 @@
    "league": "ncaab",
    "published": 0.55,
    "won": 0
+  },
+  "ncaab:401915941": {
+   "call": false,
+   "close": 0.6744,
+   "clv": -4.56,
+   "day": "2026-11-24",
+   "league": "ncaab",
+   "published": 0.72,
+   "won": 0
+  },
+  "ncaab:401915943": {
+   "call": false,
+   "close": 0.8384,
+   "clv": 4.84,
+   "day": "2026-11-24",
+   "league": "ncaab",
+   "published": 0.79,
+   "won": 1
   },
   "ncaab:401916289": {
    "call": false,
@@ -26319,6 +26490,15 @@
    "published": 0.61,
    "won": 1
   },
+  "nfl:401873078": {
+   "call": false,
+   "close": 0.7148,
+   "clv": -0.52,
+   "day": "2026-11-23",
+   "league": "nfl",
+   "published": 0.72,
+   "won": 0
+  },
   "nhl:401891773": {
    "call": false,
    "close": 0.5427,
@@ -29712,6 +29892,60 @@
    "published": 0.52,
    "won": 1
   },
+  "nhl:401892774": {
+   "call": false,
+   "close": 0.583,
+   "clv": 1.3,
+   "day": "2026-11-23",
+   "league": "nhl",
+   "published": 0.57,
+   "won": 0
+  },
+  "nhl:401892775": {
+   "call": false,
+   "close": 0.7002,
+   "clv": 4.02,
+   "day": "2026-11-23",
+   "league": "nhl",
+   "published": 0.66,
+   "won": 1
+  },
+  "nhl:401892776": {
+   "call": false,
+   "close": 0.583,
+   "clv": 1.3,
+   "day": "2026-11-23",
+   "league": "nhl",
+   "published": 0.57,
+   "won": 0
+  },
+  "nhl:401892777": {
+   "call": false,
+   "close": 0.5043,
+   "clv": 0.43,
+   "day": "2026-11-23",
+   "league": "nhl",
+   "published": 0.5,
+   "won": 0
+  },
+  "nhl:401892778": {
+   "call": false,
+   "close": 0.5174,
+   "clv": 0.74,
+   "day": "2026-11-23",
+   "league": "nhl",
+   "published": 0.51,
+   "won": 1
+  },
+  "nhl:401892779": {
+   "call": false,
+   "close": 0.6164,
+   "clv": -4.36,
+   "day": "2026-11-23",
+   "league": "nhl",
+   "published": 0.66,
+   "won": 1
+  },
   "nor:401843366": {
    "call": false,
    "close": 0.6503,
@@ -30911,6 +31145,24 @@
    "record_excluded": "unpriced_or_unverifiable",
    "won": 0
   },
+  "rsa:401902004": {
+   "call": false,
+   "close": 0.6463,
+   "clv": -4.37,
+   "day": "2026-11-24",
+   "league": "rsa",
+   "published": 0.69,
+   "won": 1
+  },
+  "rsa:401902008": {
+   "call": false,
+   "close": 0.743,
+   "clv": -1.7,
+   "day": "2026-11-24",
+   "league": "rsa",
+   "published": 0.76,
+   "won": 1
+  },
   "rsa:401902010": {
    "call": false,
    "close": 0.7316,
@@ -31252,6 +31504,15 @@
    "league": "sco",
    "published": 0.67,
    "won": 0
+  },
+  "sco:401878345": {
+   "call": false,
+   "close": 0.7794,
+   "clv": 2.94,
+   "day": "2026-11-24",
+   "league": "sco",
+   "published": 0.75,
+   "won": 1
   },
   "sco:401878346": {
    "call": false,
@@ -31807,6 +32068,24 @@
    "record_excluded": "unpriced_or_unverifiable",
    "won": 1
   },
+  "ucl:401915296": {
+   "call": false,
+   "close": 0.7572,
+   "clv": 1.72,
+   "day": "2026-11-24",
+   "league": "ucl",
+   "published": 0.74,
+   "won": 1
+  },
+  "ucl:401915300": {
+   "call": false,
+   "close": 0.7192,
+   "clv": 7.92,
+   "day": "2026-11-24",
+   "league": "ucl",
+   "published": 0.64,
+   "won": 0
+  },
   "ucl:401915301": {
    "call": false,
    "close": 0.7436,
@@ -31913,6 +32192,24 @@
    "day": "2026-10-21",
    "league": "ucl",
    "published": 0.763,
+   "won": 1
+  },
+  "ucl:401915379": {
+   "call": false,
+   "close": 0.7616,
+   "clv": 0.16,
+   "day": "2026-11-24",
+   "league": "ucl",
+   "published": 0.76,
+   "won": 0
+  },
+  "ucl:401915380": {
+   "call": false,
+   "close": 0.8722,
+   "clv": 6.22,
+   "day": "2026-11-24",
+   "league": "ucl",
+   "published": 0.81,
    "won": 1
   },
   "ucl:401915381": {
@@ -34326,5 +34623,5 @@
    "won": 0
   }
  },
- "updated": "2026-11-24T00:59+00:00"
+ "updated": "2026-12-03T03:22+00:00"
 }
