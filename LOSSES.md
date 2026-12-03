@@ -3,7 +3,7 @@
 Written by `tools/forward_check.py --losses --save LOSSES.md` after each night's grading.
 
 ```
-71 lost legs:
+82 lost legs:
   11-24 [wide] Jamal Murray: 4+ Assists -1000, game went under by 13.5
   11-25 [wide] Alexis Lafreniere: 1+ Shots on Goal -1500, game went under by 0.5
   11-25 [wide] Brandon Miller: 2+ Assists -900, game went under by 5.5
@@ -75,6 +75,17 @@ Written by `tools/forward_check.py --losses --save LOSSES.md` after each night's
   12-01 [wide] Jesper Bratt: 1+ Shots on Goal -1450, game went over by 0.5
   12-01 [script + script, big] Obi Toppin: 10+ Points -156, game went under by 3.5
   12-02 [safest] Aaron Gordon: 5+ Points -4000, game went under by 6.5
-by market: nhl Shots on Goal 17, nba Points 10, nba Assists 8, nba Reb + Ast 6, nba Rebounds 5, nfl Receiving Yards 5, nba Pts + Ast 4, nba Pts + Reb + Ast 3, nba ml 3, nfl Receptions 3, nba Pts + Reb 2, nfl Passing Yards 2, nba Threes Made 1, nfl Rushing Yards 1, nfl ml 1
-games those legs were in went: under 49, over 22
+  12-02 [script] Austin Reaves: 20+ Points -200, game went over by 21.5
+  12-02 [script, big] Austin Reaves: 25+ Points +158, game went over by 21.5
+  12-02 [script, Pts + Reb + Ast] Austin Reaves: 30+ Pts + Reb + Ast -170, game went over by 21.5
+  12-02 [wide] Jalen Suggs: 10+ Pts + Ast -1100, game went under by 18.5
+  12-02 [wide] Nickeil Alexander-Walker: 15+ Pts + Ast -1100, game went over by 17.5
+  12-02 [safest] Nickeil Alexander-Walker: 15+ Pts + Reb + Ast -3500, game went over by 17.5
+  12-02 [wide] OKC moneyline -620, game went over by 6.5
+  12-02 [script, Pts + Reb + Ast] Sandro Mamukelashvili: 15+ Pts + Reb + Ast -128, game went over by 21.5
+  12-02 [script + script, core 4] Zion Williamson: 20+ Points -194, game went over by 21.5
+  12-02 [script, big] Zion Williamson: 25+ Points +154, game went over by 21.5
+  12-02 [script, Pts + Reb + Ast] Zion Williamson: 30+ Pts + Reb + Ast -170, game went over by 21.5
+by market: nhl Shots on Goal 17, nba Points 14, nba Assists 8, nba Pts + Reb + Ast 7, nba Pts + Ast 6, nba Reb + Ast 6, nba Rebounds 5, nfl Receiving Yards 5, nba ml 4, nfl Receptions 3, nba Pts + Reb 2, nfl Passing Yards 2, nba Threes Made 1, nfl Rushing Yards 1, nfl ml 1
+games those legs were in went: under 50, over 32
 ```
