@@ -18,10 +18,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 
 ORDER = ("ticket_script.json", "ticket_script_big.json", "ticket_script_all.json",
-         "ticket_script_pra.json", "ticket_script_core.json")
+         "ticket_script_pra.json", "ticket_script_core.json",
+         # 2026-12-04: the main script is now one leg per game across the slate (handicapped);
+         # the old single-game build is saved as ticket_script_game*.json
+         "ticket_script_game.json", "ticket_script_game_big.json", "ticket_script_game_all.json")
 NAMES = {"ticket_script.json": "Script ticket", "ticket_script_big.json": "Script ticket, big",
          "ticket_script_all.json": "Script ticket, all games", "ticket_script_pra.json": "Script ticket, Pts + Reb + Ast",
-         "ticket_script_core.json": "Script ticket, core 4"}
+         "ticket_script_core.json": "Script ticket, core 4",
+         "ticket_script_game.json": "One-game script", "ticket_script_game_big.json": "One-game script, big",
+         "ticket_script_game_all.json": "Script ticket, all games (points)"}
 
 
 def kickoff(iso):
