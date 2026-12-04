@@ -105,6 +105,69 @@
    "status": "open",
    "ticker": "KXNCAAFGAME-26DEC04UTAHTTU-UTAH"
   },
+  "KXNCAAFGAME-26DEC05INDUCLA-IND|YES": {
+   "ask": 0.85,
+   "bid": 0.84,
+   "cost": 0.8424,
+   "edge": 0.0038,
+   "fair": 0.8456,
+   "id": "ncaaf:401869534",
+   "label": "Indiana Hoosiers",
+   "league": "ncaaf",
+   "match": "UCLA @ IU",
+   "posted": "2026-12-04T05:03:38+00:00",
+   "queue": 3.0,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Indiana Hoosiers"
+   },
+   "start": "2026-12-06T01:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-26DEC05INDUCLA-IND"
+  },
+  "KXNCAAFGAME-26DEC05TEXUGA-UGA|YES": {
+   "ask": 0.75,
+   "bid": 0.74,
+   "cost": 0.7434,
+   "edge": 0.0147,
+   "fair": 0.7543,
+   "id": "ncaaf:401869545",
+   "label": "Georgia Bulldogs",
+   "league": "ncaaf",
+   "match": "TEX @ UGA",
+   "posted": "2026-12-04T05:03:38+00:00",
+   "queue": 16401.23,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Georgia Bulldogs"
+   },
+   "start": "2026-12-05T21:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-26DEC05TEXUGA-UGA"
+  },
+  "KXNCAAFGAME-26DEC05WAKEMIA-MIA|YES": {
+   "ask": 0.59,
+   "bid": 0.58,
+   "cost": 0.5843,
+   "edge": 0.0222,
+   "fair": 0.5973,
+   "id": "ncaaf:401858318",
+   "label": "Miami Hurricanes",
+   "league": "ncaaf",
+   "match": "WAKE @ MIA",
+   "posted": "2026-12-04T05:03:38+00:00",
+   "queue": 16040.19,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Miami Hurricanes"
+   },
+   "start": "2026-12-05T17:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-26DEC05WAKEMIA-MIA"
+  },
   "KXNCAAFGAME-26NOV03BUFFMOH-MOH|YES": {
    "ask": 0.68,
    "bid": 0.67,
@@ -5805,6 +5868,28 @@
    "start": "2026-12-05T01:00Z",
    "status": "open",
    "ticker": "KXNCAAFSPREAD-26DEC04UTAHTTU-UTAH3"
+  },
+  "KXNCAAFSPREAD-26DEC05UNTUTSA-UTSA5|YES": {
+   "ask": 0.52,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0138,
+   "fair": 0.5113,
+   "id": "ncaaf:401869532",
+   "label": "UTSA Roadrunners -4.5",
+   "league": "ncaaf",
+   "match": "UNT @ UTSA",
+   "posted": "2026-12-04T05:03:38+00:00",
+   "queue": 3577.71,
+   "side": "YES",
+   "spec": {
+    "line": -4.5,
+    "t": "spread",
+    "team": "UTSA Roadrunners"
+   },
+   "start": "2026-12-06T01:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFSPREAD-26DEC05UNTUTSA-UTSA5"
   },
   "KXNCAAFSPREAD-26NOV03BUFFMOH-MOH7|NO": {
    "ask": 0.51,
@@ -14272,6 +14357,48 @@
    "start": "2026-12-05T01:00Z",
    "status": "open",
    "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62"
+  },
+  "KXNCAAFTOTAL-26DEC05INDUCLA-39|NO": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0138,
+   "fair": 0.5113,
+   "id": "ncaaf:401869534",
+   "label": "under 38.5",
+   "league": "ncaaf",
+   "match": "UCLA @ IU",
+   "posted": "2026-12-04T05:03:38+00:00",
+   "queue": 16546.98,
+   "side": "NO",
+   "spec": {
+    "line": 38.5,
+    "t": "under"
+   },
+   "start": "2026-12-06T01:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFTOTAL-26DEC05INDUCLA-39"
+  },
+  "KXNCAAFTOTAL-26DEC05TOLBUFF-50|NO": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0138,
+   "fair": 0.5113,
+   "id": "ncaaf:401869536",
+   "label": "under 49.5",
+   "league": "ncaaf",
+   "match": "TOL @ BUFF",
+   "posted": "2026-12-04T05:03:38+00:00",
+   "queue": 1.0,
+   "side": "NO",
+   "spec": {
+    "line": 49.5,
+    "t": "under"
+   },
+   "start": "2026-12-05T17:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFTOTAL-26DEC05TOLBUFF-50"
   },
   "KXNCAAFTOTAL-26NOV03BUFFMOH-45|YES": {
    "ask": 0.51,

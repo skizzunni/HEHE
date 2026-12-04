@@ -1499,6 +1499,55 @@
    },
    "status": "won"
   },
+  "aut:401881732|No \u00b7 RB Salzburg wins by over 3.5 goals": {
+   "away": "RB Salzburg",
+   "date": "2026-12-04",
+   "home": "SC Rheindorf Altach",
+   "label": "No \u00b7 RB Salzburg wins by over 3.5 goals",
+   "league": "aut",
+   "logged": "2026-12-04T00:03",
+   "match": "RB Salzburg at SC Rheindorf Altach",
+   "p": 0.9418,
+   "p_model": 0.9353,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "RB Salzburg"
+   },
+   "status": "open"
+  },
+  "aut:401881732|Over 0.5 goals": {
+   "away": "RB Salzburg",
+   "date": "2026-12-04",
+   "home": "SC Rheindorf Altach",
+   "label": "Over 0.5 goals",
+   "league": "aut",
+   "logged": "2026-12-04T00:03",
+   "match": "RB Salzburg at SC Rheindorf Altach",
+   "p": 0.964,
+   "p_model": 0.96,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "aut:401881732|Under 5.5 goals": {
+   "away": "RB Salzburg",
+   "date": "2026-12-04",
+   "home": "SC Rheindorf Altach",
+   "label": "Under 5.5 goals",
+   "league": "aut",
+   "logged": "2026-12-04T00:03",
+   "match": "RB Salzburg at SC Rheindorf Altach",
+   "p": 0.9032,
+   "p_model": 0.8924,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
   "aut:401881745|No \u00b7 SK Sturm Graz wins by over 2.5 goals": {
    "away": "SK Sturm Graz",
    "date": "2026-11-22",
@@ -6510,6 +6559,39 @@
    },
    "status": "won"
   },
+  "efl1:401880116|No \u00b7 Sheffield United wins by over 2.5 goals": {
+   "away": "West Ham United",
+   "date": "2026-12-04",
+   "home": "Sheffield United",
+   "label": "No \u00b7 Sheffield United wins by over 2.5 goals",
+   "league": "efl1",
+   "logged": "2026-12-04T00:03",
+   "match": "West Ham United at Sheffield United",
+   "p": 0.9595,
+   "p_model": 0.955,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Sheffield United"
+   },
+   "status": "open"
+  },
+  "efl1:401880116|Over 0.5 goals": {
+   "away": "West Ham United",
+   "date": "2026-12-04",
+   "home": "Sheffield United",
+   "label": "Over 0.5 goals",
+   "league": "efl1",
+   "logged": "2026-12-04T00:03",
+   "match": "West Ham United at Sheffield United",
+   "p": 0.9352,
+   "p_model": 0.928,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "efl1:401880149|Over 0.5 goals": {
    "away": "Charlton Athletic",
    "date": "2026-11-21",
@@ -9365,6 +9447,22 @@
    },
    "status": "won"
   },
+  "esp:401882786|Under 5.5 goals": {
+   "away": "Espanyol",
+   "date": "2026-12-04",
+   "home": "Alav\u00e9s",
+   "label": "Under 5.5 goals",
+   "league": "esp",
+   "logged": "2026-12-04T00:03",
+   "match": "Espanyol at Alav\u00e9s",
+   "p": 0.9644,
+   "p_model": 0.9604,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
   "esp:401882797|No \u00b7 Sevilla wins by over 2.5 goals": {
    "away": "Real Betis",
    "date": "2026-11-21",
@@ -10444,6 +10542,22 @@
    },
    "status": "won"
   },
+  "facup:401933793|Over 0.5 goals": {
+   "away": "Bradford City",
+   "date": "2026-12-04",
+   "home": "Wimborne Town",
+   "label": "Over 0.5 goals",
+   "league": "facup",
+   "logged": "2026-12-04T00:03",
+   "match": "Bradford City at Wimborne Town",
+   "p": 0.9609,
+   "p_model": 0.9566,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "fra2:401876719|No \u00b7 Montpellier wins by over 3.5 goals": {
    "away": "Montpellier",
    "date": "2026-10-19",
@@ -10478,6 +10592,22 @@
     "t": "over"
    },
    "status": "won"
+  },
+  "fra:401876378|Over 0.5 goals": {
+   "away": "Paris Saint-Germain",
+   "date": "2026-12-04",
+   "home": "Toulouse",
+   "label": "Over 0.5 goals",
+   "league": "fra",
+   "logged": "2026-12-04T00:03",
+   "match": "Paris Saint-Germain at Toulouse",
+   "p": 0.9738,
+   "p_model": 0.9709,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "fra:401876395|No \u00b7 Le Havre AC wins by over 2.5 goals": {
    "away": "Le Havre AC",
@@ -11375,6 +11505,72 @@
    },
    "status": "won"
   },
+  "ger2:401885030|No \u00b7 Energie Cottbus wins by over 2.5 goals": {
+   "away": "VfL Osnabruck",
+   "date": "2026-12-04",
+   "home": "Energie Cottbus",
+   "label": "No \u00b7 Energie Cottbus wins by over 2.5 goals",
+   "league": "ger2",
+   "logged": "2026-12-04T00:03",
+   "match": "VfL Osnabruck at Energie Cottbus",
+   "p": 0.9418,
+   "p_model": 0.9354,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Energie Cottbus"
+   },
+   "status": "open"
+  },
+  "ger2:401885030|Over 0.5 goals": {
+   "away": "VfL Osnabruck",
+   "date": "2026-12-04",
+   "home": "Energie Cottbus",
+   "label": "Over 0.5 goals",
+   "league": "ger2",
+   "logged": "2026-12-04T00:03",
+   "match": "VfL Osnabruck at Energie Cottbus",
+   "p": 0.9529,
+   "p_model": 0.9477,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "ger2:401885031|No \u00b7 Arminia Bielefeld wins by over 3.5 goals": {
+   "away": "Dynamo Dresden",
+   "date": "2026-12-04",
+   "home": "Arminia Bielefeld",
+   "label": "No \u00b7 Arminia Bielefeld wins by over 3.5 goals",
+   "league": "ger2",
+   "logged": "2026-12-04T00:03",
+   "match": "Dynamo Dresden at Arminia Bielefeld",
+   "p": 0.9575,
+   "p_model": 0.9527,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Arminia Bielefeld"
+   },
+   "status": "open"
+  },
+  "ger2:401885031|Under 5.5 goals": {
+   "away": "Dynamo Dresden",
+   "date": "2026-12-04",
+   "home": "Arminia Bielefeld",
+   "label": "Under 5.5 goals",
+   "league": "ger2",
+   "logged": "2026-12-04T00:03",
+   "match": "Dynamo Dresden at Arminia Bielefeld",
+   "p": 0.9338,
+   "p_model": 0.9264,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
   "ger2:401885048|Over 0.5 goals": {
    "away": "Hertha Berlin",
    "date": "2026-11-22",
@@ -12133,6 +12329,22 @@
     "team": "Hannover 96"
    },
    "status": "won"
+  },
+  "ger:401884718|Over 1.5 goals": {
+   "away": "SC Paderborn 07",
+   "date": "2026-12-04",
+   "home": "Bayern Munich",
+   "label": "Over 1.5 goals",
+   "league": "ger",
+   "logged": "2026-12-04T00:03",
+   "match": "SC Paderborn 07 at Bayern Munich",
+   "p": 0.9369,
+   "p_model": 0.9299,
+   "spec": {
+    "line": 1.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "ger:401884728|Over 0.5 goals": {
    "away": "SC Freiburg",
@@ -14343,6 +14555,39 @@
    },
    "status": "won"
   },
+  "ita:401874984|No \u00b7 AS Roma wins by over 3.5 goals": {
+   "away": "AS Roma",
+   "date": "2026-12-04",
+   "home": "Bologna",
+   "label": "No \u00b7 AS Roma wins by over 3.5 goals",
+   "league": "ita",
+   "logged": "2026-12-04T00:03",
+   "match": "AS Roma at Bologna",
+   "p": 0.951,
+   "p_model": 0.9456,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "AS Roma"
+   },
+   "status": "open"
+  },
+  "ita:401874984|Under 5.5 goals": {
+   "away": "AS Roma",
+   "date": "2026-12-04",
+   "home": "Bologna",
+   "label": "Under 5.5 goals",
+   "league": "ita",
+   "logged": "2026-12-04T00:03",
+   "match": "AS Roma at Bologna",
+   "p": 0.9414,
+   "p_model": 0.9349,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
   "ita:401874988|Under 5.5 goals": {
    "away": "Juventus",
    "date": "2026-10-28",
@@ -14636,6 +14881,88 @@
     "t": "over"
    },
    "status": "won"
+  },
+  "jpn:401877514|No \u00b7 Kashima Antlers wins by over 3.5 goals": {
+   "away": "Kashima Antlers",
+   "date": "2026-12-04",
+   "home": "JEF United Ichihara-Chiba",
+   "label": "No \u00b7 Kashima Antlers wins by over 3.5 goals",
+   "league": "jpn",
+   "logged": "2026-12-04T00:03",
+   "match": "Kashima Antlers at JEF United Ichihara-Chiba",
+   "p": 0.9451,
+   "p_model": 0.9391,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Kashima Antlers"
+   },
+   "status": "open"
+  },
+  "jpn:401877514|Under 5.5 goals": {
+   "away": "Kashima Antlers",
+   "date": "2026-12-04",
+   "home": "JEF United Ichihara-Chiba",
+   "label": "Under 5.5 goals",
+   "league": "jpn",
+   "logged": "2026-12-04T00:03",
+   "match": "Kashima Antlers at JEF United Ichihara-Chiba",
+   "p": 0.9429,
+   "p_model": 0.9365,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "jpn:401877522|No \u00b7 FC Tokyo wins by over 3.5 goals": {
+   "away": "Kawasaki Frontale",
+   "date": "2026-12-04",
+   "home": "FC Tokyo",
+   "label": "No \u00b7 FC Tokyo wins by over 3.5 goals",
+   "league": "jpn",
+   "logged": "2026-12-04T00:03",
+   "match": "Kawasaki Frontale at FC Tokyo",
+   "p": 0.9363,
+   "p_model": 0.9292,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "FC Tokyo"
+   },
+   "status": "open"
+  },
+  "jpn:401877522|Over 0.5 goals": {
+   "away": "Kawasaki Frontale",
+   "date": "2026-12-04",
+   "home": "FC Tokyo",
+   "label": "Over 0.5 goals",
+   "league": "jpn",
+   "logged": "2026-12-04T00:03",
+   "match": "Kawasaki Frontale at FC Tokyo",
+   "p": 0.966,
+   "p_model": 0.9622,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "jpn:401877522|Under 5.5 goals": {
+   "away": "Kawasaki Frontale",
+   "date": "2026-12-04",
+   "home": "FC Tokyo",
+   "label": "Under 5.5 goals",
+   "league": "jpn",
+   "logged": "2026-12-04T00:03",
+   "match": "Kawasaki Frontale at FC Tokyo",
+   "p": 0.8973,
+   "p_model": 0.8859,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
   },
   "jpn:401877532|No \u00b7 Fagiano Okayama wins by over 2.5 goals": {
    "away": "Fagiano Okayama",
@@ -15750,6 +16077,22 @@
     "t": "over"
    },
    "status": "won"
+  },
+  "ksa:401900869|Over 0.5 goals": {
+   "away": "Al Faisaly",
+   "date": "2026-12-04",
+   "home": "Al Ahli",
+   "label": "Over 0.5 goals",
+   "league": "ksa",
+   "logged": "2026-12-04T00:03",
+   "match": "Al Faisaly at Al Ahli",
+   "p": 0.9743,
+   "p_model": 0.9715,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "ksa:401900880|Over 0.5 goals": {
    "away": "Al Qadsiah",
@@ -16945,12 +17288,13 @@
    "match": "Guadalajara at Monterrey",
    "p": 0.9485,
    "p_model": 0.9435,
+   "score": "Guadalajara 0 - Monterrey 0",
    "spec": {
     "line": 2.5,
     "t": "nomargin",
     "team": "Monterrey"
    },
-   "status": "open"
+   "status": "won"
   },
   "mex:401931999|Under 4.5 goals": {
    "away": "Guadalajara",
@@ -16962,11 +17306,12 @@
    "match": "Guadalajara at Monterrey",
    "p": 0.901,
    "p_model": 0.8912,
+   "score": "Guadalajara 0 - Monterrey 0",
    "spec": {
     "line": 4.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "won"
   },
   "mex:401931999|Under 5.5 goals": {
    "away": "Guadalajara",
@@ -16978,11 +17323,12 @@
    "match": "Guadalajara at Monterrey",
    "p": 0.9618,
    "p_model": 0.958,
+   "score": "Guadalajara 0 - Monterrey 0",
    "spec": {
     "line": 5.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "won"
   },
   "mlb:401908025|No \u00b7 Tampa Bay Rays wins by over 4.5 runs": {
    "away": "Tampa Bay Rays",
@@ -19324,6 +19670,57 @@
     "team": "Sacramento Kings"
    },
    "status": "won"
+  },
+  "nba:401909450|No \u00b7 Philadelphia 76ers wins by over 17.5 points": {
+   "away": "Philadelphia 76ers",
+   "date": "2026-12-04",
+   "home": "Atlanta Hawks",
+   "label": "No \u00b7 Philadelphia 76ers wins by over 17.5 points",
+   "league": "nba",
+   "logged": "2026-12-04T00:03",
+   "match": "Philadelphia 76ers at Atlanta Hawks",
+   "p": 0.8851,
+   "p_model": 0.9088,
+   "spec": {
+    "line": 17.5,
+    "t": "nomargin",
+    "team": "Philadelphia 76ers"
+   },
+   "status": "open"
+  },
+  "nba:401909451|No \u00b7 Dallas Mavericks wins by over 12.5 points": {
+   "away": "San Antonio Spurs",
+   "date": "2026-12-04",
+   "home": "Dallas Mavericks",
+   "label": "No \u00b7 Dallas Mavericks wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2026-12-04T00:03",
+   "match": "San Antonio Spurs at Dallas Mavericks",
+   "p": 0.9495,
+   "p_model": 0.9599,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Dallas Mavericks"
+   },
+   "status": "open"
+  },
+  "nba:401909451|No \u00b7 Dallas Mavericks wins by over 8.5 points": {
+   "away": "San Antonio Spurs",
+   "date": "2026-12-04",
+   "home": "Dallas Mavericks",
+   "label": "No \u00b7 Dallas Mavericks wins by over 8.5 points",
+   "league": "nba",
+   "logged": "2026-12-04T00:03",
+   "match": "San Antonio Spurs at Dallas Mavericks",
+   "p": 0.9014,
+   "p_model": 0.9217,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "Dallas Mavericks"
+   },
+   "status": "open"
   },
   "nba:401909834|No \u00b7 Orlando Magic wins by over 19.5 points": {
    "away": "Atlanta Hawks",
@@ -23744,6 +24141,40 @@
    },
    "status": "won"
   },
+  "ncaab:401913532|No \u00b7 UConn Huskies wins by over 12.5 points": {
+   "away": "UConn Huskies",
+   "date": "2026-12-04",
+   "home": "Illinois Fighting Illini",
+   "label": "No \u00b7 UConn Huskies wins by over 12.5 points",
+   "league": "ncaab",
+   "logged": "2026-12-04T00:03",
+   "match": "UConn Huskies at Illinois Fighting Illini",
+   "p": 0.9517,
+   "p_model": 0.9491,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "UConn Huskies"
+   },
+   "status": "open"
+  },
+  "ncaab:401913532|No \u00b7 UConn Huskies wins by over 8.5 points": {
+   "away": "UConn Huskies",
+   "date": "2026-12-04",
+   "home": "Illinois Fighting Illini",
+   "label": "No \u00b7 UConn Huskies wins by over 8.5 points",
+   "league": "ncaab",
+   "logged": "2026-12-04T00:03",
+   "match": "UConn Huskies at Illinois Fighting Illini",
+   "p": 0.9035,
+   "p_model": 0.8984,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "UConn Huskies"
+   },
+   "status": "open"
+  },
   "ncaab:401916289|No \u00b7 Arkansas Razorbacks wins by over 18.5 points": {
    "away": "Arkansas Razorbacks",
    "date": "2026-11-17",
@@ -27809,6 +28240,106 @@
    },
    "status": "won"
   },
+  "ncaaf:401869533|Over 44.5 points": {
+   "away": "Texas Tech Red Raiders",
+   "date": "2026-12-04",
+   "home": "Utah Utes",
+   "label": "Over 44.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-04T00:03",
+   "match": "Texas Tech Red Raiders at Utah Utes",
+   "p": 0.8935,
+   "p_model": 0.8816,
+   "spec": {
+    "line": 44.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "ncaaf:401869535|No \u00b7 Jacksonville State Gamecocks wins by over 14.5 points": {
+   "away": "Jacksonville State Gamecocks",
+   "date": "2026-12-04",
+   "home": "Liberty Flames",
+   "label": "No \u00b7 Jacksonville State Gamecocks wins by over 14.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-04T00:03",
+   "match": "Jacksonville State Gamecocks at Liberty Flames",
+   "p": 0.9542,
+   "p_model": 0.9491,
+   "spec": {
+    "line": 14.5,
+    "t": "nomargin",
+    "team": "Jacksonville State Gamecocks"
+   },
+   "status": "open"
+  },
+  "ncaaf:401869535|No \u00b7 Jacksonville State Gamecocks wins by over 7.5 points": {
+   "away": "Jacksonville State Gamecocks",
+   "date": "2026-12-04",
+   "home": "Liberty Flames",
+   "label": "No \u00b7 Jacksonville State Gamecocks wins by over 7.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-04T00:03",
+   "match": "Jacksonville State Gamecocks at Liberty Flames",
+   "p": 0.8985,
+   "p_model": 0.8873,
+   "spec": {
+    "line": 7.5,
+    "t": "nomargin",
+    "team": "Jacksonville State Gamecocks"
+   },
+   "status": "open"
+  },
+  "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 10.5 points": {
+   "away": "San Diego State Aztecs",
+   "date": "2026-12-04",
+   "home": "Boise State Broncos",
+   "label": "No \u00b7 San Diego State Aztecs wins by over 10.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-04T00:03",
+   "match": "San Diego State Aztecs at Boise State Broncos",
+   "p": 0.9596,
+   "p_model": 0.9551,
+   "spec": {
+    "line": 10.5,
+    "t": "nomargin",
+    "team": "San Diego State Aztecs"
+   },
+   "status": "open"
+  },
+  "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 7.5 points": {
+   "away": "San Diego State Aztecs",
+   "date": "2026-12-04",
+   "home": "Boise State Broncos",
+   "label": "No \u00b7 San Diego State Aztecs wins by over 7.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-04T00:03",
+   "match": "San Diego State Aztecs at Boise State Broncos",
+   "p": 0.9416,
+   "p_model": 0.9351,
+   "spec": {
+    "line": 7.5,
+    "t": "nomargin",
+    "team": "San Diego State Aztecs"
+   },
+   "status": "open"
+  },
+  "ncaaf:401869546|Over 34.5 points": {
+   "away": "Louisiana Tech Bulldogs",
+   "date": "2026-12-04",
+   "home": "Georgia Southern Eagles",
+   "label": "Over 34.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-04T00:03",
+   "match": "Louisiana Tech Bulldogs at Georgia Southern Eagles",
+   "p": 0.8964,
+   "p_model": 0.8848,
+   "spec": {
+    "line": 34.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "ncaaf:401869844|No \u00b7 Coastal Carolina Chanticleers wins by over 18.5 points": {
    "away": "App State Mountaineers",
    "date": "2026-10-16",
@@ -28450,6 +28981,40 @@
     "team": "Southern Miss Golden Eagles"
    },
    "status": "won"
+  },
+  "ncaaf:401874049|No \u00b7 North Dakota State Bison wins by over 10.5 points": {
+   "away": "North Dakota State Bison",
+   "date": "2026-12-04",
+   "home": "New Mexico Lobos",
+   "label": "No \u00b7 North Dakota State Bison wins by over 10.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-04T00:03",
+   "match": "North Dakota State Bison at New Mexico Lobos",
+   "p": 0.8985,
+   "p_model": 0.8873,
+   "spec": {
+    "line": 10.5,
+    "t": "nomargin",
+    "team": "North Dakota State Bison"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874049|No \u00b7 North Dakota State Bison wins by over 14.5 points": {
+   "away": "North Dakota State Bison",
+   "date": "2026-12-04",
+   "home": "New Mexico Lobos",
+   "label": "No \u00b7 North Dakota State Bison wins by over 14.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-04T00:03",
+   "match": "North Dakota State Bison at New Mexico Lobos",
+   "p": 0.9344,
+   "p_model": 0.9271,
+   "spec": {
+    "line": 14.5,
+    "t": "nomargin",
+    "team": "North Dakota State Bison"
+   },
+   "status": "open"
   },
   "ned2:401875841|Over 0.5 goals": {
    "away": "Jong PSV",
@@ -36346,6 +36911,119 @@
    },
    "status": "open"
   },
+  "nhl:401892855|Over 2.5 goals": {
+   "away": "San Jose Sharks",
+   "date": "2026-12-04",
+   "home": "New York Islanders",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-04T00:03",
+   "match": "San Jose Sharks at New York Islanders",
+   "p": 0.973,
+   "p_model": 0.9713,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892856|No \u00b7 Chicago Blackhawks wins by over 2.5 goals": {
+   "away": "Chicago Blackhawks",
+   "date": "2026-12-04",
+   "home": "St. Louis Blues",
+   "label": "No \u00b7 Chicago Blackhawks wins by over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-04T00:03",
+   "match": "Chicago Blackhawks at St. Louis Blues",
+   "p": 0.9421,
+   "p_model": 0.9384,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Chicago Blackhawks"
+   },
+   "status": "open"
+  },
+  "nhl:401892856|Over 2.5 goals": {
+   "away": "Chicago Blackhawks",
+   "date": "2026-12-04",
+   "home": "St. Louis Blues",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-04T00:03",
+   "match": "Chicago Blackhawks at St. Louis Blues",
+   "p": 0.9653,
+   "p_model": 0.9631,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892857|Over 2.5 goals": {
+   "away": "Buffalo Sabres",
+   "date": "2026-12-04",
+   "home": "Vancouver Canucks",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-04T00:03",
+   "match": "Buffalo Sabres at Vancouver Canucks",
+   "p": 0.9742,
+   "p_model": 0.9725,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892857|Over 3.5 goals": {
+   "away": "Buffalo Sabres",
+   "date": "2026-12-04",
+   "home": "Vancouver Canucks",
+   "label": "Over 3.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-04T00:03",
+   "match": "Buffalo Sabres at Vancouver Canucks",
+   "p": 0.8949,
+   "p_model": 0.8881,
+   "spec": {
+    "line": 3.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892858|Over 2.5 goals": {
+   "away": "Seattle Kraken",
+   "date": "2026-12-04",
+   "home": "Anaheim Ducks",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-04T00:03",
+   "match": "Seattle Kraken at Anaheim Ducks",
+   "p": 0.9749,
+   "p_model": 0.9733,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892858|Over 3.5 goals": {
+   "away": "Seattle Kraken",
+   "date": "2026-12-04",
+   "home": "Anaheim Ducks",
+   "label": "Over 3.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-04T00:03",
+   "match": "Seattle Kraken at Anaheim Ducks",
+   "p": 0.8969,
+   "p_model": 0.8903,
+   "spec": {
+    "line": 3.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "nor:401843366|No \u00b7 IK Start wins by over 3.5 goals": {
    "away": "Sandefjord",
    "date": "2026-10-25",
@@ -36982,6 +37660,39 @@
    },
    "status": "won"
   },
+  "nor:401843502|No \u00b7 Molde wins by over 2.5 goals": {
+   "away": "Viking FK",
+   "date": "2026-12-04",
+   "home": "Molde",
+   "label": "No \u00b7 Molde wins by over 2.5 goals",
+   "league": "nor",
+   "logged": "2026-12-04T00:03",
+   "match": "Viking FK at Molde",
+   "p": 0.9469,
+   "p_model": 0.941,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Molde"
+   },
+   "status": "open"
+  },
+  "nor:401843502|Over 1.5 goals": {
+   "away": "Viking FK",
+   "date": "2026-12-04",
+   "home": "Molde",
+   "label": "Over 1.5 goals",
+   "league": "nor",
+   "logged": "2026-12-04T00:03",
+   "match": "Viking FK at Molde",
+   "p": 0.9349,
+   "p_model": 0.9277,
+   "spec": {
+    "line": 1.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "nwsl:401854022|No \u00b7 Utah Royals wins by over 2.5 goals": {
    "away": "Kansas City Current",
    "date": "2026-10-17",
@@ -37157,6 +37868,22 @@
     "team": "Kansas City Current"
    },
    "status": "won"
+  },
+  "par:401888552|Over 0.5 goals": {
+   "away": "Sportivo San Lorenzo",
+   "date": "2026-12-04",
+   "home": "Club Olimpia",
+   "label": "Over 0.5 goals",
+   "league": "par",
+   "logged": "2026-12-04T00:03",
+   "match": "Sportivo San Lorenzo at Club Olimpia",
+   "p": 0.9753,
+   "p_model": 0.9725,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "par:401888569|Over 0.5 goals": {
    "away": "Sportivo San Lorenzo",
@@ -37467,6 +38194,22 @@
    },
    "status": "won"
   },
+  "por:401885376|Over 0.5 goals": {
+   "away": "Maritimo",
+   "date": "2026-12-04",
+   "home": "Sporting CP",
+   "label": "Over 0.5 goals",
+   "league": "por",
+   "logged": "2026-12-04T00:03",
+   "match": "Maritimo at Sporting CP",
+   "p": 0.9678,
+   "p_model": 0.9643,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "por:401885401|Over 0.5 goals": {
    "away": "Benfica",
    "date": "2026-11-08",
@@ -37655,6 +38398,22 @@
     "t": "under"
    },
    "status": "won"
+  },
+  "rsa:401902000|Under 4.5 goals": {
+   "away": "Chippa United",
+   "date": "2026-12-04",
+   "home": "Marumo Gallants",
+   "label": "Under 4.5 goals",
+   "league": "rsa",
+   "logged": "2026-12-04T00:03",
+   "match": "Chippa United at Marumo Gallants",
+   "p": 0.9551,
+   "p_model": 0.9501,
+   "spec": {
+    "line": 4.5,
+    "t": "under"
+   },
+   "status": "open"
   },
   "rsa:401902024|No \u00b7 Marumo Gallants wins by over 2.5 goals": {
    "away": "Siwelele",
@@ -38526,6 +39285,22 @@
     "t": "over"
    },
    "status": "won"
+  },
+  "tur:401888231|Over 0.5 goals": {
+   "away": "Caykur Rizespor",
+   "date": "2026-12-04",
+   "home": "Galatasaray",
+   "label": "Over 0.5 goals",
+   "league": "tur",
+   "logged": "2026-12-04T00:03",
+   "match": "Caykur Rizespor at Galatasaray",
+   "p": 0.9753,
+   "p_model": 0.9725,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "tur:401888249|Over 0.5 goals": {
    "away": "Eyupspor",
@@ -60647,7 +61422,7 @@
    "logged": "2026-12-03T00:04",
    "n": 2,
    "prob": 0.8109,
-   "status": "open"
+   "status": "won"
   },
   "20261203:2:1": {
    "fair": 1.24,
@@ -60681,7 +61456,7 @@
    "logged": "2026-12-03T00:04",
    "n": 3,
    "prob": 0.731,
-   "status": "open"
+   "status": "won"
   },
   "20261203:3:1": {
    "fair": 1.39,
@@ -60841,6 +61616,426 @@
    "n": 8,
    "prob": 0.6302,
    "status": "lost"
+  },
+  "20261204:10:0": {
+   "fair": 1.49,
+   "legs": [
+    "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 10.5 points",
+    "efl1:401880116|No \u00b7 Sheffield United wins by over 2.5 goals",
+    "facup:401933793|Over 0.5 goals",
+    "ger2:401885031|No \u00b7 Arminia Bielefeld wins by over 3.5 goals",
+    "aut:401881732|Over 0.5 goals",
+    "esp:401882786|Under 5.5 goals",
+    "rsa:401902000|Under 4.5 goals",
+    "nhl:401892856|Over 2.5 goals",
+    "ncaaf:401869535|No \u00b7 Jacksonville State Gamecocks wins by over 14.5 points",
+    "jpn:401877522|Over 0.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 10,
+   "prob": 0.6694,
+   "status": "open"
+  },
+  "20261204:10:1": {
+   "fair": 1.48,
+   "legs": [
+    "ger2:401885030|Over 0.5 goals",
+    "por:401885376|Over 0.5 goals",
+    "ncaab:401913532|No \u00b7 UConn Huskies wins by over 12.5 points",
+    "ita:401874984|No \u00b7 AS Roma wins by over 3.5 goals",
+    "nba:401909451|No \u00b7 Dallas Mavericks wins by over 12.5 points",
+    "nhl:401892855|Over 2.5 goals",
+    "nor:401843502|No \u00b7 Molde wins by over 2.5 goals",
+    "fra:401876378|Over 0.5 goals",
+    "nhl:401892857|Over 2.5 goals",
+    "ksa:401900869|Over 0.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 10,
+   "prob": 0.6748,
+   "status": "open"
+  },
+  "20261204:10:2": {
+   "fair": 1.92,
+   "legs": [
+    "jpn:401877514|No \u00b7 Kashima Antlers wins by over 3.5 goals",
+    "nhl:401892858|Over 2.5 goals",
+    "tur:401888231|Over 0.5 goals",
+    "par:401888552|Over 0.5 goals",
+    "ger:401884718|Over 1.5 goals",
+    "ncaaf:401874049|No \u00b7 North Dakota State Bison wins by over 14.5 points",
+    "ncaaf:401869546|Over 34.5 points",
+    "ncaaf:401869533|Over 44.5 points",
+    "nba:401909450|No \u00b7 Philadelphia 76ers wins by over 17.5 points",
+    "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 10.5 points"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 10,
+   "prob": 0.522,
+   "status": "open"
+  },
+  "20261204:15:0": {
+   "fair": 1.89,
+   "legs": [
+    "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 10.5 points",
+    "efl1:401880116|No \u00b7 Sheffield United wins by over 2.5 goals",
+    "facup:401933793|Over 0.5 goals",
+    "ger2:401885031|No \u00b7 Arminia Bielefeld wins by over 3.5 goals",
+    "aut:401881732|Over 0.5 goals",
+    "esp:401882786|Under 5.5 goals",
+    "rsa:401902000|Under 4.5 goals",
+    "nhl:401892856|Over 2.5 goals",
+    "ncaaf:401869535|No \u00b7 Jacksonville State Gamecocks wins by over 14.5 points",
+    "jpn:401877522|Over 0.5 goals",
+    "ger2:401885030|Over 0.5 goals",
+    "por:401885376|Over 0.5 goals",
+    "ncaab:401913532|No \u00b7 UConn Huskies wins by over 12.5 points",
+    "ita:401874984|No \u00b7 AS Roma wins by over 3.5 goals",
+    "nba:401909451|No \u00b7 Dallas Mavericks wins by over 12.5 points"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 15,
+   "prob": 0.5305,
+   "status": "open"
+  },
+  "20261204:15:1": {
+   "fair": 2.25,
+   "legs": [
+    "nhl:401892855|Over 2.5 goals",
+    "nor:401843502|No \u00b7 Molde wins by over 2.5 goals",
+    "fra:401876378|Over 0.5 goals",
+    "nhl:401892857|Over 2.5 goals",
+    "ksa:401900869|Over 0.5 goals",
+    "jpn:401877514|No \u00b7 Kashima Antlers wins by over 3.5 goals",
+    "nhl:401892858|Over 2.5 goals",
+    "tur:401888231|Over 0.5 goals",
+    "par:401888552|Over 0.5 goals",
+    "ger:401884718|Over 1.5 goals",
+    "ncaaf:401874049|No \u00b7 North Dakota State Bison wins by over 14.5 points",
+    "ncaaf:401869546|Over 34.5 points",
+    "ncaaf:401869533|Over 44.5 points",
+    "nba:401909450|No \u00b7 Philadelphia 76ers wins by over 17.5 points",
+    "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 10.5 points"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 15,
+   "prob": 0.4445,
+   "status": "open"
+  },
+  "20261204:15:2": {
+   "fair": 1.86,
+   "legs": [
+    "efl1:401880116|No \u00b7 Sheffield United wins by over 2.5 goals",
+    "facup:401933793|Over 0.5 goals",
+    "ger2:401885031|No \u00b7 Arminia Bielefeld wins by over 3.5 goals",
+    "aut:401881732|Over 0.5 goals",
+    "esp:401882786|Under 5.5 goals",
+    "rsa:401902000|Under 4.5 goals",
+    "nhl:401892856|Over 2.5 goals",
+    "ncaaf:401869535|No \u00b7 Jacksonville State Gamecocks wins by over 14.5 points",
+    "jpn:401877522|Over 0.5 goals",
+    "ger2:401885030|Over 0.5 goals",
+    "por:401885376|Over 0.5 goals",
+    "ncaab:401913532|No \u00b7 UConn Huskies wins by over 12.5 points",
+    "ita:401874984|No \u00b7 AS Roma wins by over 3.5 goals",
+    "nba:401909451|No \u00b7 Dallas Mavericks wins by over 12.5 points",
+    "nhl:401892855|Over 2.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 15,
+   "prob": 0.5378,
+   "status": "open"
+  },
+  "20261204:20:0": {
+   "fair": 2.21,
+   "legs": [
+    "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 10.5 points",
+    "efl1:401880116|No \u00b7 Sheffield United wins by over 2.5 goals",
+    "facup:401933793|Over 0.5 goals",
+    "ger2:401885031|No \u00b7 Arminia Bielefeld wins by over 3.5 goals",
+    "aut:401881732|Over 0.5 goals",
+    "esp:401882786|Under 5.5 goals",
+    "rsa:401902000|Under 4.5 goals",
+    "nhl:401892856|Over 2.5 goals",
+    "ncaaf:401869535|No \u00b7 Jacksonville State Gamecocks wins by over 14.5 points",
+    "jpn:401877522|Over 0.5 goals",
+    "ger2:401885030|Over 0.5 goals",
+    "por:401885376|Over 0.5 goals",
+    "ncaab:401913532|No \u00b7 UConn Huskies wins by over 12.5 points",
+    "ita:401874984|No \u00b7 AS Roma wins by over 3.5 goals",
+    "nba:401909451|No \u00b7 Dallas Mavericks wins by over 12.5 points",
+    "nhl:401892855|Over 2.5 goals",
+    "nor:401843502|No \u00b7 Molde wins by over 2.5 goals",
+    "fra:401876378|Over 0.5 goals",
+    "nhl:401892857|Over 2.5 goals",
+    "ksa:401900869|Over 0.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 20,
+   "prob": 0.4517,
+   "status": "open"
+  },
+  "20261204:20:1": {
+   "fair": 2.88,
+   "legs": [
+    "jpn:401877514|No \u00b7 Kashima Antlers wins by over 3.5 goals",
+    "nhl:401892858|Over 2.5 goals",
+    "tur:401888231|Over 0.5 goals",
+    "par:401888552|Over 0.5 goals",
+    "ger:401884718|Over 1.5 goals",
+    "ncaaf:401874049|No \u00b7 North Dakota State Bison wins by over 14.5 points",
+    "ncaaf:401869546|Over 34.5 points",
+    "ncaaf:401869533|Over 44.5 points",
+    "nba:401909450|No \u00b7 Philadelphia 76ers wins by over 17.5 points",
+    "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 10.5 points",
+    "efl1:401880116|No \u00b7 Sheffield United wins by over 2.5 goals",
+    "facup:401933793|Over 0.5 goals",
+    "ger2:401885031|No \u00b7 Arminia Bielefeld wins by over 3.5 goals",
+    "aut:401881732|Over 0.5 goals",
+    "esp:401882786|Under 5.5 goals",
+    "rsa:401902000|Under 4.5 goals",
+    "nhl:401892856|Over 2.5 goals",
+    "ncaaf:401869535|No \u00b7 Jacksonville State Gamecocks wins by over 14.5 points",
+    "jpn:401877522|Over 0.5 goals",
+    "ger2:401885030|Over 0.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 20,
+   "prob": 0.3469,
+   "status": "open"
+  },
+  "20261204:20:2": {
+   "fair": 2.82,
+   "legs": [
+    "por:401885376|Over 0.5 goals",
+    "ncaab:401913532|No \u00b7 UConn Huskies wins by over 12.5 points",
+    "ita:401874984|No \u00b7 AS Roma wins by over 3.5 goals",
+    "nba:401909451|No \u00b7 Dallas Mavericks wins by over 12.5 points",
+    "nhl:401892855|Over 2.5 goals",
+    "nor:401843502|No \u00b7 Molde wins by over 2.5 goals",
+    "fra:401876378|Over 0.5 goals",
+    "nhl:401892857|Over 2.5 goals",
+    "ksa:401900869|Over 0.5 goals",
+    "jpn:401877514|No \u00b7 Kashima Antlers wins by over 3.5 goals",
+    "nhl:401892858|Over 2.5 goals",
+    "tur:401888231|Over 0.5 goals",
+    "par:401888552|Over 0.5 goals",
+    "ger:401884718|Over 1.5 goals",
+    "ncaaf:401874049|No \u00b7 North Dakota State Bison wins by over 14.5 points",
+    "ncaaf:401869546|Over 34.5 points",
+    "ncaaf:401869533|Over 44.5 points",
+    "nba:401909450|No \u00b7 Philadelphia 76ers wins by over 17.5 points",
+    "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 10.5 points",
+    "efl1:401880116|No \u00b7 Sheffield United wins by over 2.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 20,
+   "prob": 0.3547,
+   "status": "open"
+  },
+  "20261204:2:0": {
+   "fair": 1.23,
+   "legs": [
+    "nba:401909451|No \u00b7 Dallas Mavericks wins by over 8.5 points",
+    "ncaaf:401869535|No \u00b7 Jacksonville State Gamecocks wins by over 7.5 points"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 2,
+   "prob": 0.8099,
+   "status": "open"
+  },
+  "20261204:2:1": {
+   "fair": 1.24,
+   "legs": [
+    "ncaaf:401874049|No \u00b7 North Dakota State Bison wins by over 10.5 points",
+    "jpn:401877522|Under 5.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 2,
+   "prob": 0.8062,
+   "status": "open"
+  },
+  "20261204:2:2": {
+   "fair": 1.23,
+   "legs": [
+    "nhl:401892858|Over 3.5 goals",
+    "aut:401881732|Under 5.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 2,
+   "prob": 0.8101,
+   "status": "open"
+  },
+  "20261204:3:0": {
+   "fair": 1.37,
+   "legs": [
+    "nba:401909451|No \u00b7 Dallas Mavericks wins by over 8.5 points",
+    "ncaaf:401869535|No \u00b7 Jacksonville State Gamecocks wins by over 7.5 points",
+    "ncaaf:401874049|No \u00b7 North Dakota State Bison wins by over 10.5 points"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 3,
+   "prob": 0.7277,
+   "status": "open"
+  },
+  "20261204:3:1": {
+   "fair": 1.38,
+   "legs": [
+    "jpn:401877522|Under 5.5 goals",
+    "nhl:401892858|Over 3.5 goals",
+    "aut:401881732|Under 5.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 3,
+   "prob": 0.7269,
+   "status": "open"
+  },
+  "20261204:3:2": {
+   "fair": 1.38,
+   "legs": [
+    "ncaab:401913532|No \u00b7 UConn Huskies wins by over 8.5 points",
+    "ncaaf:401869546|Over 34.5 points",
+    "nhl:401892857|Over 3.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 3,
+   "prob": 0.7249,
+   "status": "open"
+  },
+  "20261204:4:0": {
+   "fair": 1.27,
+   "legs": [
+    "ita:401874984|Under 5.5 goals",
+    "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 7.5 points",
+    "aut:401881732|No \u00b7 RB Salzburg wins by over 3.5 goals",
+    "ger2:401885030|No \u00b7 Energie Cottbus wins by over 2.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 4,
+   "prob": 0.7863,
+   "status": "open"
+  },
+  "20261204:4:1": {
+   "fair": 1.28,
+   "legs": [
+    "nhl:401892856|No \u00b7 Chicago Blackhawks wins by over 2.5 goals",
+    "jpn:401877514|Under 5.5 goals",
+    "ger:401884718|Over 1.5 goals",
+    "jpn:401877522|No \u00b7 FC Tokyo wins by over 3.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 4,
+   "prob": 0.7793,
+   "status": "open"
+  },
+  "20261204:4:2": {
+   "fair": 1.31,
+   "legs": [
+    "efl1:401880116|Over 0.5 goals",
+    "nor:401843502|Over 1.5 goals",
+    "ncaaf:401874049|No \u00b7 North Dakota State Bison wins by over 14.5 points",
+    "ger2:401885031|Under 5.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 4,
+   "prob": 0.7629,
+   "status": "open"
+  },
+  "20261204:6:0": {
+   "fair": 1.27,
+   "legs": [
+    "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 10.5 points",
+    "efl1:401880116|No \u00b7 Sheffield United wins by over 2.5 goals",
+    "facup:401933793|Over 0.5 goals",
+    "ger2:401885031|No \u00b7 Arminia Bielefeld wins by over 3.5 goals",
+    "aut:401881732|Over 0.5 goals",
+    "esp:401882786|Under 5.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 6,
+   "prob": 0.7877,
+   "status": "open"
+  },
+  "20261204:6:1": {
+   "fair": 1.28,
+   "legs": [
+    "rsa:401902000|Under 4.5 goals",
+    "nhl:401892856|Over 2.5 goals",
+    "ncaaf:401869535|No \u00b7 Jacksonville State Gamecocks wins by over 14.5 points",
+    "jpn:401877522|Over 0.5 goals",
+    "ger2:401885030|Over 0.5 goals",
+    "por:401885376|Over 0.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 6,
+   "prob": 0.7836,
+   "status": "open"
+  },
+  "20261204:6:2": {
+   "fair": 1.3,
+   "legs": [
+    "ncaab:401913532|No \u00b7 UConn Huskies wins by over 12.5 points",
+    "ita:401874984|No \u00b7 AS Roma wins by over 3.5 goals",
+    "nba:401909451|No \u00b7 Dallas Mavericks wins by over 12.5 points",
+    "nhl:401892855|Over 2.5 goals",
+    "nor:401843502|No \u00b7 Molde wins by over 2.5 goals",
+    "fra:401876378|Over 0.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 6,
+   "prob": 0.771,
+   "status": "open"
+  },
+  "20261204:8:0": {
+   "fair": 1.38,
+   "legs": [
+    "ncaaf:401869542|No \u00b7 San Diego State Aztecs wins by over 10.5 points",
+    "efl1:401880116|No \u00b7 Sheffield United wins by over 2.5 goals",
+    "facup:401933793|Over 0.5 goals",
+    "ger2:401885031|No \u00b7 Arminia Bielefeld wins by over 3.5 goals",
+    "aut:401881732|Over 0.5 goals",
+    "esp:401882786|Under 5.5 goals",
+    "rsa:401902000|Under 4.5 goals",
+    "nhl:401892856|Over 2.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 8,
+   "prob": 0.7262,
+   "status": "open"
+  },
+  "20261204:8:1": {
+   "fair": 1.41,
+   "legs": [
+    "ncaaf:401869535|No \u00b7 Jacksonville State Gamecocks wins by over 14.5 points",
+    "jpn:401877522|Over 0.5 goals",
+    "ger2:401885030|Over 0.5 goals",
+    "por:401885376|Over 0.5 goals",
+    "ncaab:401913532|No \u00b7 UConn Huskies wins by over 12.5 points",
+    "ita:401874984|No \u00b7 AS Roma wins by over 3.5 goals",
+    "nba:401909451|No \u00b7 Dallas Mavericks wins by over 12.5 points",
+    "nhl:401892855|Over 2.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 8,
+   "prob": 0.7107,
+   "status": "open"
+  },
+  "20261204:8:2": {
+   "fair": 1.3,
+   "legs": [
+    "nor:401843502|No \u00b7 Molde wins by over 2.5 goals",
+    "fra:401876378|Over 0.5 goals",
+    "nhl:401892857|Over 2.5 goals",
+    "ksa:401900869|Over 0.5 goals",
+    "jpn:401877514|No \u00b7 Kashima Antlers wins by over 3.5 goals",
+    "nhl:401892858|Over 2.5 goals",
+    "tur:401888231|Over 0.5 goals",
+    "par:401888552|Over 0.5 goals"
+   ],
+   "logged": "2026-12-04T00:03",
+   "n": 8,
+   "prob": 0.767,
+   "status": "open"
   }
  }
 }
