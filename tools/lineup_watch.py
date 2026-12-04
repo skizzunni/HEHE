@@ -34,7 +34,7 @@ SPORT = {"nba": "basketball/nba", "nfl": "football/nfl", "ncaaf": "football/coll
 
 
 def slip(folder, extra=()):
-    """(players, {(lg, id)}, nhl_teams) from the folder's script tickets plus extra names."""
+    """(players, {(lg, id)}, nhl leg labels) from the folder's script tickets plus extra names."""
     players, games, teams = set(extra), set(), set()
     for p in sorted(glob.glob(os.path.join(folder, "ticket_script*.json"))):
         try:
@@ -48,16 +48,24 @@ def slip(folder, extra=()):
             if L.get("lg") in SPORT and L.get("id"):
                 games.add((L["lg"], str(L["id"])))
             if L.get("lg") == "nhl":
-                label = str(L.get("label"))
-                # team nicknames/cities from the label; short or shared words ("New", "St") match other games
-                teams.update(w for w in re.findall(r"[A-Z][a-z]+", label) if len(w) > 3 and w not in ("Under", "Over"))
+                teams.add(str(L.get("label")))
     return players, games, teams
 
 
-def goalie_lines(text, teams=None):
-    """The goalie lines for the watched games (all games when teams is empty)."""
+def nicknames(line):
+    """Team nicknames from a goalie line's 'Away Team @ Home Team:' header (last word of each
+    name: Islanders, Leafs, Jackets -- unique in the NHL, unlike cities: 'York' is two teams)."""
+    head = line.split(":", 1)[0]
+    return [t.split()[-1] for t in head.split(" @ ") if t.split()]
+
+
+def goalie_lines(text, labels=None):
+    """The goalie lines for games a leg label names by nickname (all games when labels is empty).
+    Dec 4: matching any capitalised word of a label watched the Rangers' game for an Islanders
+    leg ('York') and the Blues' for 'Louis'."""
     out = [l.strip() for l in str(text).splitlines() if " @ " in l]
-    return sorted(l for l in out if not teams or any(t in l for t in teams))
+    words = set(re.findall(r"[A-Za-z]+", " ".join(labels or ())))
+    return sorted(l for l in out if not labels or any(n in words for n in nicknames(l)))
 
 
 def names_only(lines):
@@ -113,7 +121,7 @@ def main(argv):
     until = deadline(day, argv[argv.index("--until") + 1] if "--until" in argv else "23:50")
     folder = os.path.dirname(P.ticket_path(day))
     players, games, teams = slip(folder, extra)
-    print(f"watching {len(players)} players in {len(games)} games, goalies for {sorted(teams) or 'every game'}", flush=True)
+    print(f"watching {len(players)} players in {len(games)} games, goalies for {len(teams) or 'every'} NHL legs", flush=True)
     base = None
     while dt.datetime.now(dt.timezone.utc) < until:
         try:

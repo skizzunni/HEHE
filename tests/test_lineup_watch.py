@@ -37,8 +37,16 @@ class LineupWatch(unittest.TestCase):
             players, games, teams = W.slip(d, ["Joel Embiid"])
         self.assertEqual(players, {"Tyrese Maxey", "Joel Embiid"})
         self.assertEqual(games, {("nba", "9")})
-        self.assertIn("Islanders", teams)
+        self.assertEqual(teams, {"New York Islanders ML -178"})
         self.assertEqual(W.goalie_lines(NYI + "\n" + VAN + "\nNo other line", {"Islanders"}), [NYI])
+
+    def test_goalie_lines_by_nickname_not_city(self):
+        nyr = "Washington Capitals @ New York Rangers: Logan Thompson (Likely) vs Igor Shesterkin (Confirmed)"
+        stl = "Chicago Blackhawks @ St Louis Blues: Drew Commesso (Likely) vs Jordan Binnington (Likely)"
+        text = "\n".join([NYI, nyr, stl, VAN])
+        self.assertEqual(W.goalie_lines(text, {"New York Islanders ML -178"}), [NYI])
+        self.assertEqual(W.goalie_lines(text, {"Blackhawks @ Blues Under 6.5 -134"}), [stl])
+        self.assertEqual(len(W.goalie_lines(text)), 4)
 
     def test_deadline_rolls_past_midnight_utc(self):
         self.assertEqual(W.deadline("2026-12-04", "01:05").isoformat(), "2026-12-05T01:05:00+00:00")
