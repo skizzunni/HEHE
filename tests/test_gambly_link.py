@@ -9,68 +9,109 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import gambly_link as G  # noqa: E402
 
 
-def slip(names, n=None, perfect=True, sid="abc123"):
-    n = len(names) if n is None else n
-    return {"sharedBetSlipId": sid,
-            "bookSlipWizard": {"2": {"requestedCount": len(names), "matchedCount": n, "perfectMatch": perfect}},
-            "betAbstracts": [{"bookId": 2, "team": {"name": x}, "player": None, "price": -150} for x in names]
-            + [{"bookId": 1, "team": {"name": "Someone Else"}, "player": None}]}
+def slip(legs, n=None, perfect=True, sid="abc123", extra=(), live=False):
+    """legs: [(who, price, points, side, ref)] as Gambly would put them on the FanDuel slip."""
+    ab, det = [], []
+    for i, (who, price, pts, side, ref) in enumerate(legs):
+        m, s = (ref or "1.1:1").split(":")
+        ab.append({"id": i + 1, "bookId": 2, "team": None, "player": {"firstName": who.split()[0], "lastName": who.split()[-1]},
+                   "price": price, "points": pts, "overUnder": side, "isLiveBet": live,
+                   "dl": f"https://account.sportsbook.fanduel.com/sportsbook/addToBetslip?marketId[0]={m}&selectionId[0]={s}&fdId[0]=7"})
+        det.append({"id": i + 1, "price": price, "points": pts})
+    # FanDuel's main line and another book ride along in betAbstracts, not on the slip
+    ab += [{"id": 99, "bookId": 2, "player": {"firstName": "X", "lastName": "Decoy"}, "price": -110}]
+    ab += [{"id": 98, "bookId": 1, "team": {"name": "Someone Else"}, "price": -150}]
+    for e in extra:
+        ab.append(e)
+    return {"sharedBetSlipId": sid, "snapshotTimestamp": "2026-12-04T12:31:05.1Z",
+            "bookSlipWizard": {"2": {"requestedCount": len(legs), "matchedCount": len(legs) if n is None else n,
+                                     "perfectMatch": perfect, "betDetails": det}},
+            "betAbstracts": ab}
+
+
+MAXEY = {"label": "Tyrese Maxey: 25+ Points -125 (55%)", "kind": "prop"}
+WEMBY = {"label": "Victor Wembanyama: 20+ Points -1800", "kind": "prop"}
+GOOD = [("Tyrese Maxey", -125.0, 24.5, "over", None), ("Victor Wembanyama", -1800.0, 19.5, "over", None)]
 
 
 def _text():
-    L = {"label": "Luka Doncic: 30+ Points -215 (46%)", "kind": "prop"}
-    assert G.leg_text(L) == "Luka Doncic 30+ Points"
-    assert G.leg_name(L) == "Luka Doncic"
+    assert G.leg_text(MAXEY) == "Tyrese Maxey 25+ Points"
+    assert G.leg_name(MAXEY) == "Tyrese Maxey"
     M = {"label": "New York Islanders ML", "kind": "ml"}
     assert G.leg_text(M) == "New York Islanders moneyline"
     assert G.leg_name(M) == "New York Islanders"
     assert G.ask_for(["A moneyline", "B moneyline"]) == "2 leg parlay on FanDuel: A moneyline and B moneyline"
+    w = G.want(MAXEY)
+    assert (w["points"], w["side"], w["price"]) == (24.5, "over", "-125")
+    assert G.want({"label": "SEA @ ANA under 6.5 -110"})["side"] == "under"
 
 
 def _check():
-    assert G.check(slip(["New York Islanders", "St. Louis Blues"]), 2, ["Islanders", "Blues"]) == ""
-    assert "matched 1 of 2" in G.check(slip(["New York Islanders", "x"], n=1), 2)
-    assert "matched" in G.check(slip(["A", "B"], perfect=False), 2)
-    assert G.check(slip(["New York Islanders", "St. Louis Blues"]), 2, ["Islanders", "Kings"]) == "not matched: Kings"
-    # only FanDuel legs count
-    assert G.check(slip(["New York Islanders"]), 1, ["Someone Else"]) == "not matched: Someone Else"
+    assert G.check(slip(GOOD), [MAXEY, WEMBY]) == ""
+    assert "matched 1 of 2" in G.check(slip(GOOD, n=1), [MAXEY, WEMBY])
+    assert "matched" in G.check(slip(GOOD, perfect=False), [MAXEY, WEMBY])
+    # wrong line: Gambly put Maxey over 25.5 on the slip, the ticket says 25+ (24.5)
+    bad = [("Tyrese Maxey", -102.0, 25.5, "over", None), GOOD[1]]
+    assert "Maxey: not on the slip" in G.check(slip(bad), [MAXEY, WEMBY])
+    # the price ran since the ticket was saved (timing)
+    ran = [("Tyrese Maxey", -170.0, 24.5, "over", None), GOOD[1]]
+    assert "Maxey: price -125 -> -170" in G.check(slip(ran), [MAXEY, WEMBY])
+    # a game already started
+    assert "started" in G.check(slip(GOOD, live=True), [MAXEY, WEMBY])
+    # with FanDuel ids on the ticket, the slip must hold that exact selection
+    a = dict(MAXEY, fd="42.1:7")
+    assert G.check(slip([("Tyrese Maxey", -125.0, 24.5, "over", "42.1:7"), GOOD[1]]), [a, WEMBY]) == ""
+    assert "not on the slip" in G.check(slip([("Tyrese Maxey", -125.0, 24.5, "over", "42.1:8"), GOOD[1]]), [a, WEMBY])
 
 
 def _ticket(tmp_path):
     p = tmp_path / "ticket_script.json"
-    p.write_text(json.dumps([{"label": "Islanders ML", "kind": "ml"}, {"label": "Blues ML", "kind": "ml"}]))
+    p.write_text(json.dumps([MAXEY, WEMBY]))
     asked = []
-    url, why = G.ticket(str(p), run=lambda a: asked.append(a) or slip(["New York Islanders", "St. Louis Blues"]))
+    url, why = G.ticket(str(p), run=lambda a: asked.append(a) or slip(GOOD))
     assert url == "https://gambly.com/share-bet/abc123" and why == ""
-    assert (tmp_path / "ticket_script.json.gambly").read_text().strip() == url
-    assert asked[0] == "2 leg parlay on FanDuel: Islanders moneyline and Blues moneyline"
-    os.remove(str(p) + ".gambly")
-    url, why = G.ticket(str(p), run=lambda a: slip(["New York Islanders", "Chicago Blackhawks"]))
-    assert url is None and "Blues" in why and not os.path.exists(str(p) + ".gambly")
+    assert (tmp_path / "ticket_script.json.gambly").read_text().split("\n")[:2] == [url, "2026-12-04 12:31 UTC"]
+    assert asked[0] == "2 leg parlay on FanDuel: Tyrese Maxey 25+ Points and Victor Wembanyama 20+ Points"
+    # a rebuild that fails takes the stale link down
+    url, why = G.refresh(str(tmp_path), run=lambda a: slip(GOOD[:1] + [("Victor Wembanyama", -1800.0, 29.5, "over", None)]))["ticket_script.json"]
+    assert url is None and "Wembanyama" in why and not os.path.exists(str(p) + ".gambly")
 
 
 def _ufc(tmp_path):
     f = tmp_path / "ufc_picks.json"
     f.write_text(json.dumps({"600": {"Israel Adesanya": "Strong: why"}}))
-    url, _ = G.ufc("600", "Strong parlay", ["Israel Adesanya"], run=lambda a: slip(["Israel Adesanya"]), picks_path=str(f))
+    card = tmp_path / "ufc.json"
+    card.write_text(json.dumps({"cards": [{"id": "600", "bouts": [
+        {"a": {"name": "Israel Adesanya", "price": "-188", "ref": "736.1:2"}, "b": {"name": "Roman Kopylov"}}]}]}))
+    asked = []
+    run = lambda a: asked.append(a) or slip([("Israel Adesanya", -190.0, None, None, "736.1:2")])
+    url, _ = G.ufc("600", "Strong parlay", ["Israel Adesanya"], run=run, picks_path=str(f), card_path=str(card))
+    assert asked[0] == "Single bet on FanDuel: Israel Adesanya to win vs Roman Kopylov"
     d = json.loads(f.read_text())
     assert d["600"]["_links"]["Strong parlay"] == url and d["600"]["Israel Adesanya"] == "Strong: why"
+    assert d["600"]["_link_at"]["Strong parlay"] == "2026-12-04 12:31 UTC"
+    # refresh with a different selection: link comes down
+    run2 = lambda a: slip([("Israel Adesanya", -190.0, None, None, "736.1:3")])
+    G.ufc_refresh("600", run=run2, picks_path=str(f), card_path=str(card))
+    assert "Strong parlay" not in json.loads(f.read_text())["600"]["_links"]
 
 
 def _links(tmp_path):
     import publish_scripts as P
     import ufc_tab as U
     t = tmp_path / "t.json"
-    (tmp_path / "t.json.gambly").write_text("https://gambly.com/share-bet/abc123\n")
-    assert P.gambly(str(t)) == "https://gambly.com/share-bet/abc123"
+    (tmp_path / "t.json.gambly").write_text("https://gambly.com/share-bet/abc123\n2026-12-04 12:31 UTC\n")
+    assert P.gambly(str(t)) == ("https://gambly.com/share-bet/abc123", "2026-12-04 12:31 UTC")
     (tmp_path / "t.json.gambly").write_text("javascript:alert(1)")
-    assert P.gambly(str(t)) is None
+    assert P.gambly(str(t)) == (None, None)
     ev = {"id": "600", "name": "Card", "date": "2026-12-05T18:00Z", "status": {"type": {"state": "pre"}},
           "competitions": []}
     fetch = lambda url: {"events": [ev]}
     d = U.build(fetch=fetch, prices=[], picks={"600": {"_links": {"Strong parlay": "https://gambly.com/share-bet/x1",
-                                                                 "bad": "http://evil"}}})
+                                                                 "bad": "http://evil"},
+                                                      "_link_at": {"Strong parlay": "2026-12-04 12:31 UTC"}}})
     assert d["cards"][0]["links"] == {"Strong parlay": "https://gambly.com/share-bet/x1"}
+    assert d["cards"][0]["links_at"] == {"Strong parlay": "2026-12-04 12:31 UTC"}
 
 
 class GamblyLink(unittest.TestCase):
@@ -81,10 +122,10 @@ class GamblyLink(unittest.TestCase):
     def test_leg_text_and_name(self):
         _text()
 
-    def test_check_rejects_partial_or_wrong_slips(self):
+    def test_check_refuses_wrong_line_price_or_live(self):
         _check()
 
-    def test_ticket_writes_checked_link_only(self):
+    def test_ticket_link_stamped_and_refreshed(self):
         self._tmp(_ticket)
 
     def test_ufc_link_stored_per_card(self):

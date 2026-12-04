@@ -3820,7 +3820,8 @@ function drawUfc(){
       // checked Gambly share slips for the picks (2026-12-04, user: "have the links already on my site")
       + (Object.keys(c.links || {}).length ? '<p class="note"><strong>Gambly:</strong> '
         + Object.keys(c.links).filter(k => /^https:\/\/gambly\.com\/share-bet\/[\w-]+$/.test(c.links[k]))
-          .map(k => '<a href="' + esc(c.links[k]) + '" target="_blank" rel="noopener">' + esc(k) + '</a>').join(" &middot; ") + '</p>' : '')
+          .map(k => '<a href="' + esc(c.links[k]) + '" target="_blank" rel="noopener">' + esc(k) + '</a>'
+            + ((c.links_at || {})[k] ? ' (lines as of ' + esc(etTime(c.links_at[k])) + ')' : '')).join(" &middot; ") + '</p>' : '')
       + ((c.changes || []).length ? '<p class="note"><strong>Changes:</strong> '
         + c.changes.map(x => esc(x.what) + ' (' + esc(x.at) + ')').join("; ") + '</p>' : '')
       + (c.bouts || []).map(b => '<table class="mk"><thead><tr><th>' + esc(b.wc || "Bout")
@@ -3967,7 +3968,9 @@ function drawScripts(){
       + legTally(t)
       // the whole ticket as a checked Gambly share slip (2026-12-04)
       + (/^https:\/\/gambly\.com\/share-bet\/[\w-]+$/.test(t.gambly || "") ? '<p class="note"><a href="' + esc(t.gambly)
-        + '" target="_blank" rel="noopener"><strong>Open this ticket on Gambly</strong></a></p>' : '')
+        + '" target="_blank" rel="noopener"><strong>Open this ticket on Gambly</strong></a>'
+        // Gambly snapshots FanDuel when the slip is built: say when, so a moved line is no surprise
+        + (t.gambly_at ? ' (lines as of ' + esc(etTime(t.gambly_at)) + ')' : '') + '</p>' : '')
       // legs per team (2026-12-04): a ticket leaning on one offense says so
       + (t.split ? '<p class="note">Legs per team: ' + esc(t.split) + '</p>' : '')
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'

@@ -8,6 +8,9 @@ available. Gambly can build shareable links".
     python3 tools/gambly_link.py ticket work/slate_dec04/ticket_script.json
         -> writes the link next to the ticket (ticket_script.json.gambly);
            publish_scripts puts it on the Scripts tab
+    python3 tools/gambly_link.py refresh work/slate_dec04
+        -> rebuilds every script ticket's link (again before the first game)
+    python3 tools/gambly_link.py ufc-refresh <ESPN event id>
     python3 tools/gambly_link.py ufc <ESPN event id> "<label>" "Fighter A" "Fighter B" ...
         -> asks for those fighters to win (vs their opponent on data/ufc.json) on FanDuel and stores the link in
            data/ufc_picks.json under "_links" for that card (UFC tab)
@@ -16,10 +19,15 @@ available. Gambly can build shareable links".
 
 tools/gambly_share.js does the browser part (gambly.com/chat, no login, Share
 Slip). A link is only kept when Gambly matched every leg on FanDuel (its
-bookSlipWizard for FanDuel says requested == matched, perfect match) and every
-player / team asked for is among the matched legs -- a slip with a wrong or
-missing leg is never posted.
+bookSlipWizard for FanDuel says requested == matched, perfect match) and each
+leg on the slip is the ticket's leg: the same FanDuel selection when the ticket
+has its id, else the same player / team at the same line and side, at a price
+within 20 cents of the ticket's, and not live. Gambly reads FanDuel when the
+slip is built (user, Dec 4: "Gambly is based on timing so check thoroughly"),
+so links are rebuilt before the first game, and a rebuild that fails takes the
+old link down.
 """
+import datetime as dt
 import json
 import os
 import re
@@ -33,6 +41,7 @@ PICKS = os.path.join(ROOT, "data", "ufc_picks.json")
 UFC = os.path.join(ROOT, "data", "ufc.json")
 FANDUEL = "2"                     # Gambly's book id for FanDuel
 SHARE = "https://gambly.com/share-bet/{}"
+TICKETS = ("ticket_script.json", "ticket_script_big.json", "ticket_script_game.json", "ticket_script_game_big.json")
 
 
 def leg_text(L):
@@ -58,17 +67,25 @@ def ask_for(texts):
     return (f"{n} leg parlay on FanDuel: " if n > 1 else "Single bet on FanDuel: ") + body
 
 
-def matched(saved):
-    """[(name, price)] of the legs Gambly matched on FanDuel."""
+def slip_legs(saved):
+    """The legs actually on the FanDuel slip, in order: [{who, price, points, side, ref}].
+    betAbstracts also lists other books and FanDuel's main lines next to the
+    picked alt lines (Dec 4: a Maxey 25+ slip also carried Maxey over 25.5), so
+    the slip is read from bookSlipWizard's betDetails ids, never from the list."""
+    wiz = (saved.get("bookSlipWizard") or {}).get(FANDUEL) or {}
+    by_id = {b.get("id"): b for b in saved.get("betAbstracts") or [] if str(b.get("bookId")) == FANDUEL}
     out = []
-    for b in saved.get("betAbstracts") or []:
-        if str(b.get("bookId")) != FANDUEL:
-            continue
+    for d in wiz.get("betDetails") or []:
+        b = by_id.get(d.get("id")) or {}
         pl = b.get("player") or {}
-        # props carry player.name; UFC carries firstName / lastName ("Machado" / "Garry, Ian")
+        # props carry firstName / lastName; UFC too ("Machado" / "Garry, Ian"); team bets carry team.name
         who = " ".join(str(x) for x in (pl.get("name"), pl.get("preferredName"), pl.get("firstName"),
                                          pl.get("lastName"), (b.get("team") or {}).get("name")) if x)
-        out.append((who, b.get("price")))
+        m = re.search(r"marketId\[0\]=([\d.]+)&selectionId\[0\]=(\d+)", str(b.get("dl") or ""))
+        if b.get("isLiveBet"):
+            who += " (live)"
+        out.append(dict(live=bool(b.get("isLiveBet")), who=who, price=d.get("price", b.get("price")), points=d.get("points", b.get("points")),
+                        side=b.get("overUnder"), ref=f"{m.group(1)}:{m.group(2)}" if m else None))
     return out
 
 
@@ -78,16 +95,68 @@ def _last(name):
     return w[-1] if w else ""
 
 
-def check(saved, n, names=()):
-    """'' when the slip is right, else why it is not."""
+def _cents(p):
+    try:
+        v = int(float(str(p).replace("+", "")))
+        return v if v > 0 else 200 + v
+    except (TypeError, ValueError):
+        return None
+
+
+MOVE = 20        # a slip price more than this many cents off the ticket's price is refused
+
+
+def want(L):
+    """What the slip must hold for one ticket leg: name, fd ref, price, line."""
+    s = str(L.get("label") or "")
+    w = dict(name=L.get("name") or leg_name(L), ref=L.get("fd"), price=L.get("price"))
+    if w["price"] is None:
+        m = re.search(r"\s([+-]\d{3,4})(?:\s*\([^)]*\))?\s*$", s)
+        w["price"] = m.group(1) if m else None
+    m = re.search(r"(\d+(?:\.\d+)?)\+", s)
+    if m:
+        w["points"], w["side"] = float(m.group(1)) - 0.5, "over"
+    m = re.search(r"\b(over|under)\s+(\d+(?:\.\d+)?)", s, re.I)
+    if m:
+        w["points"], w["side"] = float(m.group(2)), m.group(1).lower()
+    return w
+
+
+def check(saved, legs):
+    """'' when the slip holds exactly these legs at these lines and prices, else
+    why not. legs: ticket legs or dicts from want(). Gambly snapshots FanDuel
+    when the slip is built (user, Dec 4: "Gambly is based on timing so check
+    thoroughly"): a slip built before a line was posted, on a moved line, or
+    after a price ran is refused, not posted."""
+    W = [L if "ref" in L and "name" in L else want(L) for L in legs]
+    n = len(W)
     wiz = (saved.get("bookSlipWizard") or {}).get(FANDUEL) or {}
     if not saved.get("sharedBetSlipId"):
         return "no share id"
     if wiz.get("requestedCount") != n or wiz.get("matchedCount") != n or not wiz.get("perfectMatch"):
         return f"FanDuel matched {wiz.get('matchedCount')} of {n}"
-    got = {x for w, _ in matched(saved) for x in re.findall(r"[a-z]+", w.lower())}
-    miss = [x for x in names if _last(x) not in got]
-    return ("not matched: " + ", ".join(miss)) if miss else ""
+    got = slip_legs(saved)
+    if len(got) != n:
+        return f"slip has {len(got)} legs, ticket {n}"
+    if any(g["live"] for g in got):
+        return "a game has started: the slip is live odds"
+    left = list(got)
+    bad = []
+    for w in W:
+        # the same FanDuel selection when the ticket knows it, else same player/team + line
+        hit = next((g for g in left if w.get("ref") and g["ref"] == w["ref"]), None)
+        if hit is None and not w.get("ref"):
+            hit = next((g for g in left if _last(w["name"]) in re.findall(r"[a-z]+", g["who"].lower())
+                        and (w.get("points") is None or (g["points"] is not None and abs(float(g["points"]) - w["points"]) < 0.01
+                                                         and (g["side"] or "").lower() == w["side"]))), None)
+        if hit is None:
+            bad.append(f"{w['name']}: not on the slip")
+            continue
+        left.remove(hit)
+        c0, c1 = _cents(w.get("price")), _cents(hit["price"])
+        if c0 is not None and c1 is not None and abs(c1 - c0) > MOVE:
+            bad.append(f"{w['name']}: price {w['price']} -> {int(hit['price']):+d}")
+    return "; ".join(bad)
 
 
 def share(ask, run=None):
@@ -105,64 +174,101 @@ def share(ask, run=None):
             return json.load(f)
 
 
-def link(ask, n, names=(), run=None, tries=2):
-    """(url, '') or (None, why)."""
+def link(ask, legs, run=None, tries=2):
+    """(url, '', saved) or (None, why, None)."""
     why = "no slip"
     for _ in range(tries):
         saved = share(ask, run)
         if not saved:
             continue
-        why = check(saved, n, names)
+        why = check(saved, legs)
         if not why:
-            return SHARE.format(saved["sharedBetSlipId"]), ""
-    return None, why
+            return SHARE.format(saved["sharedBetSlipId"]), "", saved
+    return None, why, None
+
+
+def _stamp(saved):
+    return str(saved.get("snapshotTimestamp") or dt.datetime.now(dt.timezone.utc).isoformat())[:16].replace("T", " ") + " UTC"
 
 
 def ticket(path, run=None):
+    """Build (or rebuild) the ticket's Gambly link. <ticket>.gambly holds the
+    link and when FanDuel was read for it; a rebuild that fails removes the old
+    link rather than leave a stale slip up."""
     with open(path) as f:
         legs = json.load(f)
-    texts = [leg_text(L) for L in legs]
-    url, why = link(ask_for(texts), len(legs), [leg_name(L) for L in legs], run)
+    url, why, saved = link(ask_for([leg_text(L) for L in legs]), legs, run)
+    side = path + ".gambly"
     if url:
-        with open(path + ".gambly", "w") as f:
-            f.write(url + "\n")
+        with open(side, "w") as f:
+            f.write(url + "\n" + _stamp(saved) + "\n")
+    elif os.path.exists(side):
+        os.remove(side)
     return url, why
 
 
-def opponent(event, name, card_path=UFC):
-    """The fighter's opponent on that card in data/ufc.json, or ''."""
+def refresh(folder, run=None, names=TICKETS):
+    """Rebuild every ticket's link in the folder (run again before the first
+    game: Gambly snapshots FanDuel when the slip is built)."""
+    out = {}
+    for n in names:
+        p = os.path.join(folder, n)
+        if os.path.exists(p):
+            out[n] = ticket(p, run)
+    return out
+
+
+def bout_side(event, name, card_path=UFC):
+    """(fighter dict, opponent name) for the fighter on that card in data/ufc.json."""
     import ufc_tab as U
     try:
         with open(card_path) as f:
             cards = json.load(f).get("cards") or []
     except (OSError, ValueError):
-        return ""
+        return {}, ""
     for c in cards:
         if str(c.get("id")) == str(event):
             for b in c.get("bouts") or []:
                 for me, them in (("a", "b"), ("b", "a")):
                     if U.same(b[me]["name"], name):
-                        return b[them]["name"]
-    return ""
+                        return b[me], b[them]["name"]
+    return {}, ""
+
+
+def opponent(event, name, card_path=UFC):
+    return bout_side(event, name, card_path)[1]
 
 
 def ufc(event, label, fighters, run=None, picks_path=PICKS, card_path=None):
     # "Adesanya to win vs Kopylov" -- Gambly dropped a bare "Israel Adesanya
     # moneyline" from a 2-leg UFC slip on Dec 4 and matched both this way
-    texts = []
+    texts, legs = [], []
     for f in fighters:
-        o = opponent(event, f, card_path or UFC)
+        me, o = bout_side(event, f, card_path or UFC)
         texts.append(f"{f} to win vs {o}" if o else f"{f} to win")
-    url, why = link(ask_for(texts), len(fighters), fighters, run)
+        legs.append(dict(name=f, ref=me.get("ref"), price=me.get("price")))
+    url, why, saved = link(ask_for(texts), legs, run)
+    P = {}
+    if os.path.exists(picks_path):
+        with open(picks_path) as fh:
+            P = json.load(fh)
+    card = P.setdefault(str(event), {})
+    card.setdefault("_link_legs", {})[label] = list(fighters)
     if url:
-        P = {}
-        if os.path.exists(picks_path):
-            with open(picks_path) as f:
-                P = json.load(f)
-        P.setdefault(str(event), {}).setdefault("_links", {})[label] = url
-        with open(picks_path, "w") as f:
-            json.dump(P, f, indent=1)
+        card.setdefault("_links", {})[label] = url
+        card.setdefault("_link_at", {})[label] = _stamp(saved)
+    else:
+        (card.get("_links") or {}).pop(label, None)       # never leave a stale slip up
+    with open(picks_path, "w") as fh:
+        json.dump(P, fh, indent=1)
     return url, why
+
+
+def ufc_refresh(event, run=None, picks_path=PICKS, card_path=None):
+    with open(picks_path) as fh:
+        P = json.load(fh)
+    return {k: ufc(event, k, v, run, picks_path, card_path)
+            for k, v in ((P.get(str(event)) or {}).get("_link_legs") or {}).items()}
 
 
 def main(argv):
@@ -174,8 +280,17 @@ def main(argv):
         url, why = ticket(argv[2])
     elif cmd == "ufc":
         url, why = ufc(argv[2], argv[3], argv[4:])
+    elif cmd == "refresh":
+        for k, (u, w) in refresh(argv[2]).items():
+            print(f"{k}: {u or 'no link: ' + w}")
+        return 0
+    elif cmd == "ufc-refresh":
+        for k, (u, w) in ufc_refresh(argv[2]).items():
+            print(f"{k}: {u or 'no link: ' + w}")
+        return 0
     elif cmd == "ask":
-        url, why = link(argv[2], int(argv[3]), argv[4:])
+        url, why, _ = link(argv[2], [dict(name=x, ref=None, price=None) for x in argv[4:]] or
+                           [dict(name="", ref=None, price=None)] * int(argv[3]))
     else:
         print(__doc__)
         return 2

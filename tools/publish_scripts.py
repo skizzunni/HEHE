@@ -340,13 +340,17 @@ def last_check(folder):
 
 
 def gambly(path):
-    """The ticket's checked Gambly share link (tools/gambly_link.py writes
-    <ticket>.gambly), or None. 2026-12-04, user: "have the links already on my site"."""
+    """(link, when FanDuel was read for it) from <ticket>.gambly
+    (tools/gambly_link.py), or (None, None). 2026-12-04, user: "have the links
+    already on my site"; "Gambly is based on timing so check thoroughly"."""
     try:
-        s = open(path + ".gambly").read().strip()
+        with open(path + ".gambly") as f:
+            lines = f.read().split("\n")
     except OSError:
-        return None
-    return s if re.fullmatch(r"https://gambly\.com/share-bet/[A-Za-z0-9_-]+", s) else None
+        return None, None
+    url = lines[0].strip()
+    at = lines[1].strip() if len(lines) > 1 and re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d UTC", lines[1].strip()) else None
+    return (url, at) if re.fullmatch(r"https://gambly\.com/share-bet/[A-Za-z0-9_-]+", url) else (None, None)
 
 
 def build(folder,get=None, run=None, now=None, grade=None, losses=None, note=None, status=None, prices=None):
@@ -363,9 +367,11 @@ def build(folder,get=None, run=None, now=None, grade=None, losses=None, note=Non
                 res = results(path, grade)
                 tickets.append(ticket(name, legs, get, res if any(r in ("won", "lost", "push") for r in res) else [],
                                       notes(path, note), price_now))
-                g = gambly(path)
+                g, at = gambly(path)
                 if g:
                     tickets[-1]["gambly"] = g
+                    if at:
+                        tickets[-1]["gambly_at"] = at
     built = when.strftime("%Y-%m-%d %H:%M UTC")
     flags = injury_check(tickets, status, f"{when.year}-{day}" if len(day) == 5 else None)
     near = near_misses(os.path.dirname(os.path.abspath(folder)), grade, note)

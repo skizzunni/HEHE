@@ -236,6 +236,7 @@ def build(today=None, n=2, fetch=None, prices=None, prev=None, picks=None, now=N
                  if re.fullmatch(r"https://gambly\.com/share-bet/[A-Za-z0-9_-]+", str(v))}
         if links:
             card["links"] = links
+            card["links_at"] = {k: str(v) for k, v in (P.get("_link_at") or {}).items() if k in links}
         for b in card["bouts"]:
             for s in ("a", "b"):
                 if b[s]["name"] in P:
