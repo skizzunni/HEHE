@@ -229,6 +229,34 @@ def changes(old_card, new_card, when):
     return out
 
 
+def ticket_legs(card, names):
+    """A Gambly ticket's legs as the site shows them: [{text, price}] and the payout.
+    names are gambly_link's: "Fighter" (to win) or "Fighter:distance" / "Fighter:no-distance"
+    (that bout's whole-fight distance bet). A leg not found on the card is shown without a price."""
+    legs, pay = [], 1.0
+    for n in names:
+        name, _, play = str(n).partition(":")
+        text, price = name + " to win", None
+        for b in card.get("bouts") or []:
+            for me, them in (("a", "b"), ("b", "a")):
+                if not same(b[me]["name"], name):
+                    continue
+                if play in ("distance", "no-distance"):
+                    row = "Yes" if play == "distance" else "No"
+                    hit = next((r for r in (b.get("markets") or {}).get("distance") or [] if r[0] == row), None)
+                    text = f'{b["a"]["name"]} vs {b["b"]["name"]}: ' + ("goes the distance" if row == "Yes" else "doesn't go the distance")
+                    price = hit[1] if hit else None
+                else:
+                    text, price = f'{b[me]["name"]} to win vs {b[them]["name"]}', b[me].get("price")
+        legs.append(dict(text=text, price=price))
+        try:
+            v = int(str(price).replace("+", ""))
+            pay = pay and pay * (1 + (v / 100 if v > 0 else 100 / -v))
+        except (TypeError, ValueError):
+            pay = None                          # one unpriced leg: no payout shown
+    return legs, (round(pay, 1) if pay else None)
+
+
 def build(today=None, n=2, fetch=None, prices=None, prev=None, picks=None, now=None, market_get=None):
     import ufc_card_research as R
     fetch = fetch or R.get
@@ -254,6 +282,12 @@ def build(today=None, n=2, fetch=None, prices=None, prev=None, picks=None, now=N
         if links:
             card["links"] = links
             card["links_at"] = {k: str(v) for k, v in (P.get("_link_at") or {}).items() if k in links}
+            # what is on each ticket and what it pays, so the link is not a blind click
+            card["link_legs"] = {}
+            for k, names in (P.get("_link_legs") or {}).items():
+                if k in links:
+                    legs, pay = ticket_legs(card, names)
+                    card["link_legs"][k] = dict(legs=legs, pays=pay)
         for b in card["bouts"]:
             for s in ("a", "b"):
                 if b[s]["name"] in P:

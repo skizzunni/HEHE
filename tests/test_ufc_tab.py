@@ -61,6 +61,20 @@ class UfcTabTest(unittest.TestCase):
                          {"grade": "Strong", "why": "wrestler vs a fighter with 40% TD defence"})
         self.assertEqual(U.split_pick("no grade given"), {"why": "no grade given"})
 
+    def test_ticket_legs_and_payout(self):
+        card = {"bouts": [
+            {"a": {"name": "Israel Adesanya", "price": "-188"}, "b": {"name": "Roman Kopylov", "price": "+152"},
+             "markets": {"distance": [["Yes", "+122", "1.1:1"], ["No", "-156", "1.1:2"]]}},
+            {"a": {"name": "Ion Cutelaba", "price": "+152"}, "b": {"name": "Magomed Tuchalov", "price": "-188"}}]}
+        legs, pays = U.ticket_legs(card, ["Magomed Tuchalov", "Roman Kopylov:no-distance"])
+        self.assertEqual(legs, [{"text": "Magomed Tuchalov to win vs Ion Cutelaba", "price": "-188"},
+                                {"text": "Israel Adesanya vs Roman Kopylov: doesn't go the distance", "price": "-156"}])
+        self.assertEqual(pays, 2.5)             # 1.532 * 1.641
+        # a leg off the card: shown, but no payout claimed
+        legs, pays = U.ticket_legs(card, ["Magomed Tuchalov", "Nobody Here"])
+        self.assertEqual(legs[1], {"text": "Nobody Here to win", "price": None})
+        self.assertIsNone(pays)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3831,7 +3831,12 @@ function drawUfc(){
       + (Object.keys(c.links || {}).length ? '<p class="note"><strong>Gambly:</strong> '
         + Object.keys(c.links).filter(k => /^https:\/\/gambly\.com\/share-bet\/[\w-]+$/.test(c.links[k]))
           .map(k => '<a href="' + esc(c.links[k]) + '" target="_blank" rel="noopener">' + esc(k) + '</a>'
-            + ((c.links_at || {})[k] ? ' (lines as of ' + esc(etTime(c.links_at[k])) + ')' : '')).join(" &middot; ") + '</p>' : '')
+            + ((c.links_at || {})[k] ? ' (lines as of ' + esc(etTime(c.links_at[k])) + ')' : '')
+            // what the slip holds and pays, so the link is not a blind click
+            + ((((c.link_legs || {})[k] || {}).legs || []).length
+              ? (c.link_legs[k].pays ? ' &middot; pays about ' + esc(c.link_legs[k].pays) + 'x' : '')
+                + '<br>' + c.link_legs[k].legs.map(L => esc(L.text) + (L.price ? ' ' + esc(L.price) : '')).join('<br>')
+              : '')).join("<br><br>") + '</p>' : '')
       + ((c.changes || []).length ? '<p class="note"><strong>Changes:</strong> '
         + c.changes.map(x => esc(x.what) + ' (' + esc(x.at) + ')').join("; ") + '</p>' : '')
       + (c.bouts || []).map((b, i, all) => ufcSegment(b, i, all) + '<table class="mk"><thead><tr><th>' + esc(b.wc || "Bout")
