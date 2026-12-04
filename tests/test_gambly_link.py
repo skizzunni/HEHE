@@ -9,13 +9,14 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import gambly_link as G  # noqa: E402
 
 
-def slip(legs, n=None, perfect=True, sid="abc123", extra=(), live=False):
+def slip(legs, n=None, perfect=True, sid="abc123", extra=(), live=False, start="2026-12-05T00:10:00Z"):
     """legs: [(who, price, points, side, ref)] as Gambly would put them on the FanDuel slip."""
     ab, det = [], []
     for i, (who, price, pts, side, ref) in enumerate(legs):
         m, s = (ref or "1.1:1").split(":")
         ab.append({"id": i + 1, "bookId": 2, "team": None, "player": {"firstName": who.split()[0], "lastName": who.split()[-1]},
                    "price": price, "points": pts, "overUnder": side, "isLiveBet": live,
+                   "event": {"eventStart": start},
                    "dl": f"https://account.sportsbook.fanduel.com/sportsbook/addToBetslip?marketId[0]={m}&selectionId[0]={s}&fdId[0]=7"})
         det.append({"id": i + 1, "price": price, "points": pts})
     # FanDuel's main line and another book ride along in betAbstracts, not on the slip
@@ -58,6 +59,9 @@ def _check():
     assert "Maxey: price -125 -> -170" in G.check(slip(ran), [MAXEY, WEMBY])
     # a game already started
     assert "started" in G.check(slip(GOOD, live=True), [MAXEY, WEMBY])
+    # the next meeting, not tonight's game (teams on back-to-backs)
+    assert "not within 30h" in G.check(slip(GOOD, start="2026-12-06T00:10:00Z"), [MAXEY, WEMBY])
+    assert "not within" in G.check(slip(GOOD, start="2026-12-04T10:00:00Z"), [MAXEY, WEMBY])
     # with FanDuel ids on the ticket, the slip must hold that exact selection
     a = dict(MAXEY, fd="42.1:7")
     assert G.check(slip([("Tyrese Maxey", -125.0, 24.5, "over", "42.1:7"), GOOD[1]]), [a, WEMBY]) == ""

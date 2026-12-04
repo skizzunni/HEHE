@@ -84,7 +84,7 @@ def slip_legs(saved):
         m = re.search(r"marketId\[0\]=([\d.]+)&selectionId\[0\]=(\d+)", str(b.get("dl") or ""))
         if b.get("isLiveBet"):
             who += " (live)"
-        out.append(dict(live=bool(b.get("isLiveBet")), who=who, price=d.get("price", b.get("price")), points=d.get("points", b.get("points")),
+        out.append(dict(start=(b.get("event") or {}).get("eventStart"), live=bool(b.get("isLiveBet")), who=who, price=d.get("price", b.get("price")), points=d.get("points", b.get("points")),
                         side=b.get("overUnder"), ref=f"{m.group(1)}:{m.group(2)}" if m else None))
     return out
 
@@ -100,6 +100,17 @@ def _cents(p):
         v = int(float(str(p).replace("+", "")))
         return v if v > 0 else 200 + v
     except (TypeError, ValueError):
+        return None
+
+
+WITHIN_H = 30    # a slip leg's game must start within this many hours of the slip
+
+
+def _when(s):
+    try:
+        t = dt.datetime.fromisoformat(re.sub(r"\.\d+", "", str(s)).replace("Z", "+00:00"))
+        return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+    except ValueError:
         return None
 
 
@@ -140,6 +151,13 @@ def check(saved, legs):
         return f"slip has {len(got)} legs, ticket {n}"
     if any(g["live"] for g in got):
         return "a game has started: the slip is live odds"
+    # tonight's game, not the next meeting: half of a slate can be on a back-to-back,
+    # and a slip that matched tomorrow's game would carry the wrong night's line
+    at = _when(saved.get("snapshotTimestamp"))
+    for g in got:
+        t = _when(g.get("start"))
+        if at and t and not (dt.timedelta(minutes=-5) <= t - at <= dt.timedelta(hours=WITHIN_H)):
+            return f"{g['who']}: game starts {g['start'][:16]}, not within {WITHIN_H}h of the slip"
     left = list(got)
     bad = []
     for w in W:
