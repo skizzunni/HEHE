@@ -66,6 +66,16 @@ def _check():
     a = dict(MAXEY, fd="42.1:7")
     assert G.check(slip([("Tyrese Maxey", -125.0, 24.5, "over", "42.1:7"), GOOD[1]]), [a, WEMBY]) == ""
     assert "not on the slip" in G.check(slip([("Tyrese Maxey", -125.0, 24.5, "over", "42.1:8"), GOOD[1]]), [a, WEMBY])
+    # Gambly's link carries another market id for the same selection (Dec 4): the
+    # selection id, the name and the line must still agree
+    ml = {"label": "Buffalo Sabres ML -210", "kind": "ml", "fd": "736.200719950:25597"}
+    tot = {"label": "Chicago Blackhawks @ St. Louis Blues Under 6.5 -134", "kind": "under", "fd": "736.200719897:7017912"}
+    ok = [("Buffalo Sabres", -210.0, None, "n/a", "42.630870794:25597"), ("St. Louis Blues", -134.0, 6.5, "under", "42.630870697:7017912")]
+    assert G.check(slip(ok), [ml, tot]) == ""
+    wrong_line = [ok[0], ("St. Louis Blues", -110.0, 5.5, "under", "42.630870697:7017912")]
+    assert "not on the slip" in G.check(slip(wrong_line), [ml, tot])
+    wrong_game = [ok[0], ("Seattle Kraken", -134.0, 6.5, "under", "42.630870660:7017912")]
+    assert "not on the slip" in G.check(slip(wrong_game), [ml, tot])
 
 
 def _ticket(tmp_path):

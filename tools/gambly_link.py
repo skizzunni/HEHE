@@ -160,13 +160,30 @@ def check(saved, legs):
             return f"{g['who']}: game starts {g['start'][:16]}, not within {WITHIN_H}h of the slip"
     left = list(got)
     bad = []
+
+    def line_ok(w, g):
+        return w.get("points") is None or (g["points"] is not None and abs(float(g["points"]) - w["points"]) < 0.01
+                                           and (g["side"] or "").lower() == w["side"])
+
+    def named(w, g):
+        # a player/team leg: its last name is in the slip's name; a game total
+        # ("CHI @ STL Under 6.5"): the slip names one of the two teams
+        gw, nw = re.findall(r"[a-z]+", g["who"].lower()), re.findall(r"[a-z]+", str(w["name"]).lower())
+        return _last(w["name"]) in gw or bool(gw and gw[-1] in nw)
+
     for w in W:
-        # the same FanDuel selection when the ticket knows it, else same player/team + line
+        # the same FanDuel selection when the ticket knows it, else same player/team + line.
+        # Gambly's add-to-slip link carries a different market id (42.x) for the same
+        # FanDuel selection as the sportsbook API (736.x) (seen Dec 4), so a ref that
+        # differs only there counts when the selection id, the name and the line agree
         hit = next((g for g in left if w.get("ref") and g["ref"] == w["ref"]), None)
+        if hit is None and w.get("ref"):
+            sel = str(w["ref"]).rsplit(":", 1)[-1]
+            hit = next((g for g in left if str(g["ref"] or "").rsplit(":", 1)[-1] == sel
+                        and named(w, g) and line_ok(w, g)), None)
         if hit is None and not w.get("ref"):
             hit = next((g for g in left if _last(w["name"]) in re.findall(r"[a-z]+", g["who"].lower())
-                        and (w.get("points") is None or (g["points"] is not None and abs(float(g["points"]) - w["points"]) < 0.01
-                                                         and (g["side"] or "").lower() == w["side"]))), None)
+                        and line_ok(w, g)), None)
         if hit is None:
             bad.append(f"{w['name']}: not on the slip")
             continue
