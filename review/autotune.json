@@ -1,7 +1,5 @@
 {
- "benched": [
-  "soccer"
- ],
+ "benched": [],
  "evidence": {
   "changed": false,
   "current": {
@@ -17,7 +15,7 @@
    "second": {
     "hit": 85.8,
     "n": 218,
-    "roi": -2.39
+    "roi": -2.44
    }
   },
   "dates": [
@@ -56,7 +54,7 @@
     "second": {
      "hit": 75.9,
      "n": 191,
-     "roi": -1.85
+     "roi": -1.86
     }
    },
    {
@@ -72,7 +70,7 @@
     "second": {
      "hit": 85.8,
      "n": 218,
-     "roi": -2.39
+     "roi": -2.44
     }
    },
    {
@@ -88,7 +86,7 @@
     "second": {
      "hit": 77.9,
      "n": 217,
-     "roi": -3.49
+     "roi": -3.54
     }
    },
    {
@@ -104,7 +102,7 @@
     "second": {
      "hit": 88.1,
      "n": 219,
-     "roi": -1.1
+     "roi": -1.2
     }
    },
    {
@@ -120,7 +118,7 @@
     "second": {
      "hit": 80.3,
      "n": 218,
-     "roi": -1.68
+     "roi": -1.78
     }
    },
    {
@@ -134,9 +132,9 @@
      "per_sport": null
     },
     "second": {
-     "hit": 89.0,
-     "n": 219,
-     "roi": -0.63
+     "hit": 89.1,
+     "n": 221,
+     "roi": -0.4
     }
    },
    {
@@ -150,9 +148,9 @@
      "per_sport": null
     },
     "second": {
-     "hit": 82.6,
-     "n": 218,
-     "roi": 0.87
+     "hit": 82.7,
+     "n": 220,
+     "roi": 1.08
     }
    }
   ]
@@ -204,13 +202,13 @@
    "won": 86
   },
   "soccer": {
-   "benched": true,
-   "hit": 75.3,
+   "benched": false,
+   "hit": 75.4,
    "implied": 78.8,
-   "n": 543,
-   "roi": -4.3,
+   "n": 545,
+   "roi": -4.2,
    "upper95": 78.8,
-   "won": 409
+   "won": 411
   }
  },
  "log": [
@@ -269,6 +267,20 @@
    },
    "group": "soccer",
    "what": "benched"
+  },
+  {
+   "day": "2026-12-04",
+   "evidence": {
+    "benched": false,
+    "hit": 75.4,
+    "implied": 78.8,
+    "n": 545,
+    "roi": -4.2,
+    "upper95": 78.8,
+    "won": 411
+   },
+   "group": "soccer",
+   "what": "reinstated"
   }
  ],
  "rule": {
