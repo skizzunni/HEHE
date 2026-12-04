@@ -3896,9 +3896,14 @@ setInterval(() => {
 }, 60000);
 // "Copy legs": one leg per line with its price, to paste into the sportsbook
 // slip or a note (2026-12-03). Copies the current price when it moved.
+// 2026-12-04: the copy also carries the payout and the ticket's checked Gambly
+// slip, so a pasted note can be opened as a bet slip in one tap
 function scriptText(t){
   return t.name + (t.game ? " (" + t.game + ")" : "") + "\n"
-    + (t.legs || []).map(L => L.label + " " + (L.now || L.price)).join("\n");
+    + (t.legs || []).map(L => L.label + " " + (L.now || L.price)).join("\n")
+    + (t.pays_now || t.pays ? "\nPays about " + (t.pays_now || t.pays) + "x" : "")
+    + (/^https:\/\/gambly\.com\/share-bet\/[\w-]+$/.test(t.gambly || "") ? "\nGambly slip: " + t.gambly
+      + (t.gambly_at ? " (lines as of " + etTime(t.gambly_at) + ")" : "") : "");
 }
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest(".copylegs");
