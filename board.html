@@ -3803,6 +3803,16 @@ function ufcFighter(f, pick){
     + (fdOne(f.ref) ? '<br><a class="note" href="' + esc(fdOne(f.ref)) + '" target="_blank" rel="noopener">Add on FanDuel</a>' : '')
     + '</td>';
 }
+// "Main card -- starts Sat 1:00 PM ET" above each block of bouts that share a
+// start (ESPN gives each segment's start): when to have the picks in and when
+// a Gambly slip has to be rebuilt by (2026-12-04, "Gambly is based on timing")
+function ufcSegment(b, i, all){
+  if(i > 0 && all[i - 1].start === b.start) return "";
+  const starts = [...new Set(all.map(x => x.start))].sort().reverse();
+  const k = starts.indexOf(b.start);
+  const name = k === 0 ? "Main card" : k === 1 ? "Prelims" : "Early prelims";
+  return '<h3>' + name + (b.start ? ' &mdash; starts ' + esc(etTime(String(b.start).replace("T", " ").replace("Z", " UTC"))) : '') + '</h3>';
+}
 function drawUfc(){
   if(UFC === null && UFCERR === null){
     panel.innerHTML = '<p class="empty">Loading the UFC cards&hellip;</p>';
@@ -3824,7 +3834,7 @@ function drawUfc(){
             + ((c.links_at || {})[k] ? ' (lines as of ' + esc(etTime(c.links_at[k])) + ')' : '')).join(" &middot; ") + '</p>' : '')
       + ((c.changes || []).length ? '<p class="note"><strong>Changes:</strong> '
         + c.changes.map(x => esc(x.what) + ' (' + esc(x.at) + ')').join("; ") + '</p>' : '')
-      + (c.bouts || []).map(b => '<table class="mk"><thead><tr><th>' + esc(b.wc || "Bout")
+      + (c.bouts || []).map((b, i, all) => ufcSegment(b, i, all) + '<table class="mk"><thead><tr><th>' + esc(b.wc || "Bout")
         + (b.winner ? ' &middot; won by ' + esc(b.winner) : '')
         + '</th><th class="num">FanDuel</th></tr></thead><tbody><tr>' + ufcFighter(b.a, b.pick) + '</tr><tr>'
         + ufcFighter(b.b, b.pick) + '</tr>'
