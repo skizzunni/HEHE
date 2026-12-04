@@ -62,6 +62,8 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertEqual(P.live_note(" -- had 0", pre), "")
         self.assertEqual(P.live_note(" -- had 3", {}), "")
         self.assertEqual(P.live_note("", live), "")
+        self.assertEqual(P.live_note("", live, prop=True), "so far: not in the box score yet")
+        self.assertEqual(P.live_note("", pre, prop=True), "")
         t = P.ticket("ticket_script.json", [{"label": "A: 225+ Passing Yards", "price": "-190", "lg": "nfl", "id": "1"},
                                             {"label": "B: 40+ Receiving Yards", "price": "-150", "lg": "nfl", "id": "1"}],
                      get=lambda u: 1 / 0, why=["so far: had 112", ""])

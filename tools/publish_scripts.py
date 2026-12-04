@@ -82,7 +82,7 @@ def notes(path, note=None):
                 scores, done, d = G.final(p["lg"], p["id"], get, raw=True)
                 if done:
                     return G.detail(p, scores, d)
-                return live_note(G.detail(p, scores, d), d)
+                return live_note(G.detail(p, scores, d), d, prop=p.get("kind") == "prop")
             picks = G.load(path)
         else:
             picks = json.load(open(path))
@@ -92,7 +92,7 @@ def notes(path, note=None):
         return []
 
 
-def live_note(det, summary):
+def live_note(det, summary, prop=False):
     """'so far: had 112 in ...' while the game is being played (ESPN state
     'in'); '' before it starts or when unreadable. 2026-12-04: the Scripts
     tab sat on 'open' all game -- the user follows the legs live."""
@@ -101,7 +101,13 @@ def live_note(det, summary):
     except (KeyError, IndexError, TypeError):
         return ""
     det = str(det or "").removeprefix(" -- ").split(" (final")[0].strip()
-    return "so far: " + det if state == "in" and det else ""
+    if state != "in":
+        return ""
+    if det:
+        return "so far: " + det
+    # 2026-12-04: Mumpfield, Rice and Downs had no line while Kelce read 'had 0'
+    # -- a player with no catch yet has no box-score row; say so, not nothing
+    return "so far: not in the box score yet" if prop else ""
 
 
 def short_by(label, note):
