@@ -11389,6 +11389,45 @@
    "tip": "11:30 PM",
    "venue": "Kalshi"
   },
+  "ncaab:401909745|home|Kalshi": {
+   "dec": 1.5957,
+   "ev": 0.0599,
+   "fair": 0.6642,
+   "fair_source": "DraftKings (Shin)",
+   "id": "ncaab:401909745",
+   "kind": "suspect",
+   "league": "ncaab",
+   "match": "ARIZ @ SJU",
+   "price": "-168",
+   "seen": "2026-12-04T06:44:17+00:00",
+   "side": "home",
+   "start": "2026-12-05T17:00Z",
+   "team": "St. John's Red Storm",
+   "tip": "12:00 PM",
+   "venue": "Kalshi"
+  },
+  "ncaab:401909745|sure": {
+   "id": "ncaab:401909745",
+   "kind": "sure",
+   "league": "ncaab",
+   "legs": [
+    {
+     "price": "+180",
+     "stake_share": 0.363,
+     "team": "Arizona Wildcats",
+     "venue": "DraftKings"
+    },
+    {
+     "price": "-168",
+     "stake_share": 0.637,
+     "team": "St. John's Red Storm",
+     "venue": "Kalshi"
+    }
+   ],
+   "match": "ARIZ @ SJU",
+   "profit": 0.0164,
+   "seen": "2026-12-04T06:44:17+00:00"
+  },
   "ncaab:401909745|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Arizona Wildcats\"}|Kalshi": {
    "dec": 2.0101,
    "dk": "-114",
