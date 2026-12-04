@@ -87,6 +87,27 @@ ROSTER = "https://site.api.espn.com/apis/site/v2/sports/{}/teams/{}/roster"
 
 
 def slate_roster(rows, get=None):
+    return set(slate_teams(rows, get))
+
+
+def team_split(legs, teams):
+    """'Legs per team: LAR 4, KC 5' from {normalised name: team}; '' when no leg's
+    team is known. 2026-12-03: KC 17 LAR 10 -- three of the four misses (Stafford,
+    Mumpfield, Corum TD) needed the same Rams offense; the build says how many legs
+    ride on each side (README: script legs vs the game total, caution)."""
+    import props_ledger as PL
+    count = {}
+    for p in legs or []:
+        name = p.get("player") or str(p.get("label", "")).split(":")[0]
+        team = teams.get(PL.norm_name(name))
+        if team:
+            count[team] = count.get(team, 0) + 1
+    if not count:
+        return ""
+    return "Legs per team: " + ", ".join(f"{k} {v}" for k, v in sorted(count.items(), key=lambda kv: -kv[1]))
+
+
+def slate_teams(rows, get=None):
     """{normalised name} of every player on the current ESPN roster of each team
     on the slate; empty when nothing could be read (then no one is dropped).
     2026-12-03, user: "dont bs the picks" -- a leg on a player who was traded or
@@ -96,7 +117,7 @@ def slate_roster(rows, get=None):
     import props_ledger as PL
     import urllib.request
     fetch = get or (lambda u: json.load(urllib.request.urlopen(u, timeout=30)))
-    out = set()
+    out = {}
     for r in rows:
         try:
             lg, gid = r["lg"], str(r["id"]).split(":")[-1]
@@ -105,7 +126,8 @@ def slate_roster(rows, get=None):
                 ro = fetch(ROSTER.format(G.SPORT[lg], c["team"]["id"]))
                 groups = ro.get("athletes") or []
                 items = [a for g in groups for a in (g.get("items") or [])] if groups and isinstance(groups[0], dict) and "items" in groups[0] else groups
-                out.update(PL.norm_name(a["displayName"]) for a in items if a.get("displayName"))
+                abbr = c["team"].get("abbreviation") or c["team"].get("displayName") or "?"
+                out.update({PL.norm_name(a["displayName"]): abbr for a in items if a.get("displayName")})
         except Exception:
             continue
     return out
@@ -317,7 +339,8 @@ def main(argv):
     except Exception as ex:                       # the ticket still builds, and says so
         status_fn = None
         print(f"(injury report unavailable: {type(ex).__name__} -- check every player before betting)")
-    roster = slate_roster(rows)
+    teams = slate_teams(rows)
+    roster = set(teams)
     if not roster:
         print("(team rosters unavailable -- check every player is still on his team before betting)")
     status_fn = with_roster(status_fn, roster)
@@ -343,6 +366,9 @@ def main(argv):
         except Exception as ex:                   # the yards legs still print
             print(f"(anytime-TD legs unavailable: {type(ex).__name__})")
     print(text(t))
+    split = team_split(list(t["legs"]) + list(t.get("td") or []), teams)
+    if split:
+        print(split)
     # 2026-12-01, user: "I need tickets like these everyday" -- their CAR @ TB combo paid 111x;
     # the same game and players one rung higher on each ladder (nearest -110) pays in that range
     big = dict(t, legs=bump_to(game, t["legs"], BIG))

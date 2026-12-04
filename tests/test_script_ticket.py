@@ -92,6 +92,18 @@ class RosterTest(unittest.TestCase):
         self.assertEqual(T.slate_roster([{"lg": "nfl", "id": "9"}], get=lambda u: 1 / 0), set())
         self.assertIsNone(T.with_roster(None, set()))
 
+    def test_legs_per_team(self):
+        pages = {"summary": {"header": {"competitions": [{"competitors": [{"team": {"id": "1", "abbreviation": "KC"}},
+                                                                          {"team": {"id": "2", "abbreviation": "LAR"}}]}]}},
+                 "/1/roster": {"athletes": [{"items": [{"displayName": "Patrick Mahomes"}]}]},
+                 "/2/roster": {"athletes": [{"displayName": "Matthew Stafford"}, {"displayName": "Blake Corum"}]}}
+        get = lambda u: next(v for k, v in pages.items() if k in u)
+        teams = T.slate_teams([{"lg": "nfl", "id": "nfl:9"}], get=get)
+        legs = [{"player": "Matthew Stafford"}, {"label": "Blake Corum: anytime TD -115 (43%)"},
+                {"player": "Patrick Mahomes"}, {"player": "Nobody Known"}]
+        self.assertEqual(T.team_split(legs, teams), "Legs per team: LAR 2, KC 1")
+        self.assertEqual(T.team_split(legs, {}), "")
+
 
 class SpreadTest(unittest.TestCase):
     @staticmethod
