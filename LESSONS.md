@@ -30,6 +30,11 @@ halves) before the board's own pick code changes; until then it guides the hand-
    are the top loss reasons over 14 days. A favourite of -250 or more on a back-to-back,
    long road trip or cold run is not an anchor: take the total, a prop, or skip.
    (Dec 4: no SA -355 on a road back-to-back, no STL -280 after two home losses.)
+   Tested Dec 4 on 407 NHL games this season: -200 or heavier favourites won 73.0% vs
+   68.1% no-vig then 69.0% vs 69.4% -- they lose as often as priced, no more. "Favourite
+   lost" in the tally is mostly that ~1-in-3, not the book overrating them; heavy favs on
+   a back-to-back (3) or after two losses (9) were too few to judge. The real risk is
+   stacking: four -200 legs all win only about a quarter of the time.
 3. **One-game scripts live and die with pace.** Script record: 12-01 game went under by
    3.5, 4 of 6 legs missed; 12-03 under by 16.5, 4 of 9 missed; 12-02 went over by 21.5
    and still missed 2. When the game goes under, most of the ticket goes with it.
