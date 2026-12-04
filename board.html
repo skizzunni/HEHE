@@ -3848,6 +3848,16 @@ function legReached(L){
   // "" before any leg settles, "open" once another leg on the ticket has
   return (!L.result || L.result === "open") && /line reached|scored, this leg is in/.test(L.note || "");
 }
+// live tally under a script heading: "5 of 9 legs in, 0 lost, 4 to go"
+// (2026-12-04: the user followed KC @ LAR leg by leg; the count reads at a glance)
+function legTally(t){
+  const legs = t.legs || [];
+  const won = legs.filter(L => L.result === "won" || legReached(L)).length;
+  const lost = legs.filter(L => L.result === "lost").length;
+  if(!won && !lost) return '';
+  return '<p class="note"><b>' + won + ' of ' + legs.length + ' legs in, ' + lost + ' lost'
+    + (legs.length - won - lost ? ', ' + (legs.length - won - lost) + ' to go' : '') + '</b></p>';
+}
 function drawScripts(){
   if(SCR === null && SCRERR === null){
     panel.innerHTML = '<p class="empty">Loading the script tickets&hellip;</p>';
@@ -3877,6 +3887,7 @@ function drawScripts(){
     + SCR.tickets.map(t => '<div class="sect"><h2>' + esc(t.name) + '</h2>'
       + (t.game ? '<p class="note">' + esc(t.game) + '<span class="startsin" data-i="' + SCR.tickets.indexOf(t) + '">'
         + esc(startsIn(t)) + '</span></p>' : '')
+      + legTally(t)
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'
       + (t.legs || []).map(L => '<tr><td>' + esc(L.label)
         + (L.note ? '<br><small class="note">' + esc(L.note) + '</small>' : '') + '</td><td class="num">' + esc(L.price)
