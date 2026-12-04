@@ -80,7 +80,9 @@ def notes(path, note=None):
 
             def note(p):
                 scores, done, d = G.final(p["lg"], p["id"], get, raw=True)
-                return G.detail(p, scores, d) if done else ""
+                if done:
+                    return G.detail(p, scores, d)
+                return live_note(G.detail(p, scores, d), d)
             picks = G.load(path)
         else:
             picks = json.load(open(path))
@@ -88,6 +90,18 @@ def notes(path, note=None):
         return [str(note(p) or "").removeprefix(" -- ").split(" (final")[0] for p in picks]
     except Exception:
         return []
+
+
+def live_note(det, summary):
+    """'so far: had 112 in ...' while the game is being played (ESPN state
+    'in'); '' before it starts or when unreadable. 2026-12-04: the Scripts
+    tab sat on 'open' all game -- the user follows the legs live."""
+    try:
+        state = summary["header"]["competitions"][0]["status"]["type"]["state"]
+    except (KeyError, IndexError, TypeError):
+        return ""
+    det = str(det or "").removeprefix(" -- ").split(" (final")[0].strip()
+    return "so far: " + det if state == "in" and det else ""
 
 
 def short_by(label, note):
@@ -143,7 +157,8 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
     out = dict(name=NAMES.get(name, name), game=game, pays=f"{pays:.1f}" if pays else "?",
                 legs=[dict(label=clean_label(L),
                            price=str(L.get("price") or ""), result=res[i] if i < len(res) else "",
-                           note=why[i] if i < len(why) and i < len(res) and res[i] in ("won", "lost", "push") else "")
+                           note=why[i] if i < len(why) and (i < len(res) and res[i] in ("won", "lost", "push")
+                                                            or str(why[i]).startswith("so far: ")) else "")
                       for i, L in enumerate(legs)],
                 result=("cashed" if res and all(r in ("won", "push") for r in res) else
                         "lost" if "lost" in res else "open"))

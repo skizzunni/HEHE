@@ -55,6 +55,19 @@ class PublishScriptsTest(unittest.TestCase):
         open(os.path.join(d, "brief_1900.txt"), "w").write("garbled")
         self.assertIsNone(P.last_check(d))
 
+    def test_live_leg_shows_its_stat_so_far(self):
+        live = {"header": {"competitions": [{"status": {"type": {"state": "in"}}}]}}
+        pre = {"header": {"competitions": [{"status": {"type": {"state": "pre"}}}]}}
+        self.assertEqual(P.live_note(" -- had 112 in 2 quarters", live), "so far: had 112 in 2 quarters")
+        self.assertEqual(P.live_note(" -- had 0", pre), "")
+        self.assertEqual(P.live_note(" -- had 3", {}), "")
+        self.assertEqual(P.live_note("", live), "")
+        t = P.ticket("ticket_script.json", [{"label": "A: 225+ Passing Yards", "price": "-190", "lg": "nfl", "id": "1"},
+                                            {"label": "B: 40+ Receiving Yards", "price": "-150", "lg": "nfl", "id": "1"}],
+                     get=lambda u: 1 / 0, why=["so far: had 112", ""])
+        self.assertEqual([L["note"] for L in t["legs"]], ["so far: had 112", ""])
+        self.assertEqual(t["result"], "open")
+
     def test_price_move_direction(self):
         self.assertEqual(P.moved("-130", "-150"), "shorter")
         self.assertEqual(P.moved("-130", "-110"), "longer")
