@@ -61,11 +61,11 @@ Yesterday (2026-12-02): board 2-0, clean sweep.
 Locks 4/11 won, 4 open; Best play top 2 (60%) open; lost: Detroit Red Wings over 1.5 goals (Colorado Avalanche at Detroit Red Wings) Colorado Avalanche 4 - Detroit Red Wings 0; Calgary Flames +2.5 (Buffalo Sabres at Calgary Flames) Buffalo Sabres 4 - Calgary Flames 0; Under 243.5 points (Washington Wizards at Miami Heat) Washington Wizards 121 - Miami Heat 125.
 Safe Locks 9/11 won, 1 open; Winners parlay top 2 (86%) open; Best play top 8 (52%) lost; lost: Detroit Red Wings over 0.5 goals (Colorado Avalanche at Detroit Red Wings) Colorado Avalanche 4 - Detroit Red Wings 0.
 Lottery 100: lost (1/7 legs won, killed by Over 6.5 goals, Ottawa Senators -1.5, Over 228.5 points)
-Lottery 10k: lost (1/8 legs won, killed by Over 6.5 goals, Washington Capitals -2.5, Ottawa Senators -1.5, Over 8.5 goals)
+Lottery 10k: lost (1/8 legs won, killed by Kansas City Chiefs -9.5, Over 6.5 goals, Washington Capitals -2.5, Ottawa Senators -1.5, Over 8.5 goals)
 Lottery 10k: lost (2/7 legs won, killed by Over 8.5 goals, San Jose Sharks over 4.5 goals, Chicago Blackhawks +1.5)
-Lottery 10k+25: lost (0/7 legs won, killed by Over 6.5 goals, Washington Capitals -2.5, Ottawa Senators -1.5, Over 8.5 goals)
-Lottery 10k+50: lost (0/7 legs won, killed by Over 6.5 goals, Washington Capitals -2.5, Ottawa Senators -1.5)
-Lottery 10k+100: lost (0/7 legs won, killed by Over 6.5 goals, Washington Capitals -2.5, Ottawa Senators -1.5, Detroit Red Wings over 3.5 goals)
+Lottery 10k+25: lost (0/7 legs won, killed by Kansas City Chiefs -9.5, Over 6.5 goals, Washington Capitals -2.5, Ottawa Senators -1.5, Over 8.5 goals)
+Lottery 10k+50: lost (0/7 legs won, killed by Kansas City Chiefs -9.5, Over 6.5 goals, Washington Capitals -2.5, Ottawa Senators -1.5)
+Lottery 10k+100: lost (0/7 legs won, killed by Kansas City Chiefs -9.5, Over 6.5 goals, Washington Capitals -2.5, Ottawa Senators -1.5, Detroit Red Wings over 3.5 goals)
 Ladder-consistency props (all time): 3286/3966 won (82.9%) vs 86.4% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 Props 69/88 vs 82.4% claimed.
 
