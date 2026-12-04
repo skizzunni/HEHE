@@ -22275,6 +22275,532 @@
    "tip": "8:00 PM",
    "venue": "Kalshi"
   },
+  "nhl:401892860|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Montreal Canadiens\"}|FanDuel": {
+   "dec": 3.25,
+   "dk": "+200",
+   "ev": 0.0127,
+   "fair": 0.3116,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892860",
+   "kind": "single",
+   "league": "nhl",
+   "market": "spread",
+   "match": "FLA @ MTL",
+   "price": "+225",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Montreal Canadiens\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Montreal Canadiens"
+   },
+   "start": "2026-12-05T18:00Z",
+   "team": "Montreal Canadiens -1.5",
+   "tip": "1:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892861|home|FanDuel": {
+   "dec": 1.9259,
+   "ev": 0.0712,
+   "fair": 0.5562,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892861",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "CBJ @ NSH",
+   "price": "-108",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "home",
+   "start": "2026-12-05T19:00Z",
+   "team": "Nashville Predators",
+   "tip": "2:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892861|sure": {
+   "id": "nhl:401892861",
+   "kind": "sure",
+   "league": "nhl",
+   "legs": [
+    {
+     "price": "+114",
+     "stake_share": 0.4737,
+     "team": "Columbus Blue Jackets",
+     "venue": "DraftKings"
+    },
+    {
+     "price": "-108",
+     "stake_share": 0.5263,
+     "team": "Nashville Predators",
+     "venue": "FanDuel"
+    }
+   ],
+   "match": "CBJ @ NSH",
+   "profit": 0.0137,
+   "seen": "2026-12-04T17:35:12+00:00"
+  },
+  "nhl:401892861|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Nashville Predators\"}|FanDuel": {
+   "dec": 3.35,
+   "dk": "+180",
+   "ev": 0.1249,
+   "fair": 0.3358,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892861",
+   "kind": "suspect",
+   "league": "nhl",
+   "market": "spread",
+   "match": "CBJ @ NSH",
+   "price": "+235",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Nashville Predators\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Nashville Predators"
+   },
+   "start": "2026-12-05T19:00Z",
+   "team": "Nashville Predators -1.5",
+   "tip": "2:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892863|away|FanDuel": {
+   "dec": 1.9009,
+   "ev": 0.1165,
+   "fair": 0.5874,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892863",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "WSH @ CGY",
+   "price": "-111",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "away",
+   "start": "2026-12-05T20:30Z",
+   "team": "Washington Capitals",
+   "tip": "3:30 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892863|sure": {
+   "id": "nhl:401892863",
+   "kind": "sure",
+   "league": "nhl",
+   "legs": [
+    {
+     "price": "-111",
+     "stake_share": 0.5475,
+     "team": "Washington Capitals",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "+130",
+     "stake_share": 0.4525,
+     "team": "Calgary Flames",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "WSH @ CGY",
+   "profit": 0.0407,
+   "seen": "2026-12-04T17:35:12+00:00"
+  },
+  "nhl:401892864|home|FanDuel": {
+   "dec": 1.9259,
+   "ev": 0.0283,
+   "fair": 0.534,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892864",
+   "kind": "value",
+   "league": "nhl",
+   "match": "TB @ OTT",
+   "price": "-108",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "home",
+   "start": "2026-12-06T00:00Z",
+   "team": "Ottawa Senators",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892864|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Ottawa Senators\"}|FanDuel": {
+   "dec": 3.35,
+   "dk": "+190",
+   "ev": 0.0852,
+   "fair": 0.3239,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892864",
+   "kind": "suspect",
+   "league": "nhl",
+   "market": "spread",
+   "match": "TB @ OTT",
+   "price": "+235",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Ottawa Senators\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Ottawa Senators"
+   },
+   "start": "2026-12-06T00:00Z",
+   "team": "Ottawa Senators -1.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892865|away|FanDuel": {
+   "dec": 1.9009,
+   "ev": 0.048,
+   "fair": 0.5513,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892865",
+   "kind": "value",
+   "league": "nhl",
+   "match": "COL @ NYR",
+   "price": "-111",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "away",
+   "start": "2026-12-06T00:00Z",
+   "team": "Colorado Avalanche",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892865|sure": {
+   "id": "nhl:401892865",
+   "kind": "sure",
+   "league": "nhl",
+   "legs": [
+    {
+     "price": "-111",
+     "stake_share": 0.5296,
+     "team": "Colorado Avalanche",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "+114",
+     "stake_share": 0.4704,
+     "team": "New York Rangers",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "COL @ NYR",
+   "profit": 0.0067,
+   "seen": "2026-12-04T17:35:12+00:00"
+  },
+  "nhl:401892866|away|Kalshi": {
+   "dec": 3.399,
+   "ev": 0.319,
+   "fair": 0.3881,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892866",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "TOR @ CAR",
+   "price": "+240",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "away",
+   "start": "2026-12-06T00:00Z",
+   "team": "Toronto Maple Leafs",
+   "tip": "7:00 PM",
+   "venue": "Kalshi"
+  },
+  "nhl:401892866|home|FanDuel": {
+   "dec": 1.9259,
+   "ev": 0.399,
+   "fair": 0.7264,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892866",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "TOR @ CAR",
+   "price": "-108",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "home",
+   "start": "2026-12-06T00:00Z",
+   "team": "Carolina Hurricanes",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892866|sure": {
+   "id": "nhl:401892866",
+   "kind": "sure",
+   "league": "nhl",
+   "legs": [
+    {
+     "price": "+240",
+     "stake_share": 0.3616,
+     "team": "Toronto Maple Leafs",
+     "venue": "DraftKings"
+    },
+    {
+     "price": "-108",
+     "stake_share": 0.6384,
+     "team": "Carolina Hurricanes",
+     "venue": "FanDuel"
+    }
+   ],
+   "match": "TOR @ CAR",
+   "profit": 0.2295,
+   "seen": "2026-12-04T17:35:12+00:00"
+  },
+  "nhl:401892866|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Carolina Hurricanes\"}|FanDuel": {
+   "dec": 3.35,
+   "dk": "-125",
+   "ev": 0.7885,
+   "fair": 0.5339,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892866",
+   "kind": "suspect",
+   "league": "nhl",
+   "market": "spread",
+   "match": "TOR @ CAR",
+   "price": "+235",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Carolina Hurricanes\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Carolina Hurricanes"
+   },
+   "start": "2026-12-06T00:00Z",
+   "team": "Carolina Hurricanes -1.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892867|away|Kalshi": {
+   "dec": 2.3992,
+   "ev": 0.0668,
+   "fair": 0.4446,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892867",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "WPG @ VGK",
+   "price": "+140",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "away",
+   "start": "2026-12-06T00:00Z",
+   "team": "Winnipeg Jets",
+   "tip": "7:00 PM",
+   "venue": "Kalshi"
+  },
+  "nhl:401892867|home|FanDuel": {
+   "dec": 1.9259,
+   "ev": 0.1804,
+   "fair": 0.6129,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892867",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "WPG @ VGK",
+   "price": "-108",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "home",
+   "start": "2026-12-06T00:00Z",
+   "team": "Vegas Golden Knights",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892867|sure": {
+   "id": "nhl:401892867",
+   "kind": "sure",
+   "league": "nhl",
+   "legs": [
+    {
+     "price": "+145",
+     "stake_share": 0.4401,
+     "team": "Winnipeg Jets",
+     "venue": "DraftKings"
+    },
+    {
+     "price": "-108",
+     "stake_share": 0.5599,
+     "team": "Vegas Golden Knights",
+     "venue": "FanDuel"
+    }
+   ],
+   "match": "WPG @ VGK",
+   "profit": 0.0783,
+   "seen": "2026-12-04T17:35:12+00:00"
+  },
+  "nhl:401892867|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Vegas Golden Knights\"}|FanDuel": {
+   "dec": 3.35,
+   "dk": "+145",
+   "ev": 0.2928,
+   "fair": 0.3859,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892867",
+   "kind": "suspect",
+   "league": "nhl",
+   "market": "spread",
+   "match": "WPG @ VGK",
+   "price": "+235",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Vegas Golden Knights\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Vegas Golden Knights"
+   },
+   "start": "2026-12-06T00:00Z",
+   "team": "Vegas Golden Knights -1.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892868|away|Kalshi": {
+   "dec": 2.8944,
+   "ev": 0.1973,
+   "fair": 0.4136,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892868",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "PHI @ MIN",
+   "price": "+189",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "away",
+   "start": "2026-12-06T01:00Z",
+   "team": "Philadelphia Flyers",
+   "tip": "8:00 PM",
+   "venue": "Kalshi"
+  },
+  "nhl:401892868|home|FanDuel": {
+   "dec": 1.9259,
+   "ev": 0.3025,
+   "fair": 0.6763,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892868",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "PHI @ MIN",
+   "price": "-108",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "home",
+   "start": "2026-12-06T01:00Z",
+   "team": "Minnesota Wild",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892868|sure": {
+   "id": "nhl:401892868",
+   "kind": "sure",
+   "league": "nhl",
+   "legs": [
+    {
+     "price": "+190",
+     "stake_share": 0.3991,
+     "team": "Philadelphia Flyers",
+     "venue": "DraftKings"
+    },
+    {
+     "price": "-108",
+     "stake_share": 0.6009,
+     "team": "Minnesota Wild",
+     "venue": "FanDuel"
+    }
+   ],
+   "match": "PHI @ MIN",
+   "profit": 0.1573,
+   "seen": "2026-12-04T17:35:12+00:00"
+  },
+  "nhl:401892868|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Minnesota Wild\"}|FanDuel": {
+   "dec": 3.35,
+   "dk": "+100",
+   "ev": 0.5989,
+   "fair": 0.4773,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892868",
+   "kind": "suspect",
+   "league": "nhl",
+   "market": "spread",
+   "match": "PHI @ MIN",
+   "price": "+235",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Minnesota Wild\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Minnesota Wild"
+   },
+   "start": "2026-12-06T01:00Z",
+   "team": "Minnesota Wild -1.5",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892869|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Los Angeles Kings\"}|FanDuel": {
+   "dec": 3.35,
+   "dk": "+195",
+   "ev": 0.0634,
+   "fair": 0.3174,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892869",
+   "kind": "suspect",
+   "league": "nhl",
+   "market": "spread",
+   "match": "UTA @ LA",
+   "price": "+235",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Los Angeles Kings\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Los Angeles Kings"
+   },
+   "start": "2026-12-06T03:00Z",
+   "team": "Los Angeles Kings -1.5",
+   "tip": "10:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892870|away|FanDuel": {
+   "dec": 1.9009,
+   "ev": 0.4148,
+   "fair": 0.7443,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892870",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "DAL @ VAN",
+   "price": "-111",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "away",
+   "start": "2026-12-06T03:00Z",
+   "team": "Dallas Stars",
+   "tip": "10:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892870|home|Kalshi": {
+   "dec": 3.6563,
+   "ev": 0.3768,
+   "fair": 0.3765,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892870",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "DAL @ VAN",
+   "price": "+266",
+   "seen": "2026-12-04T17:35:12+00:00",
+   "side": "home",
+   "start": "2026-12-06T03:00Z",
+   "team": "Vancouver Canucks",
+   "tip": "10:00 PM",
+   "venue": "Kalshi"
+  },
+  "nhl:401892870|sure": {
+   "id": "nhl:401892870",
+   "kind": "sure",
+   "league": "nhl",
+   "legs": [
+    {
+     "price": "-111",
+     "stake_share": 0.6579,
+     "team": "Dallas Stars",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "+266",
+     "stake_share": 0.3421,
+     "team": "Vancouver Canucks",
+     "venue": "Kalshi"
+    }
+   ],
+   "match": "DAL @ VAN",
+   "profit": 0.2507,
+   "seen": "2026-12-04T17:35:12+00:00"
+  },
   "nor:401843366|away|FanDuel": {
    "dec": 3.0,
    "ev": 0.0126,
