@@ -24032,6 +24032,7 @@
    "cost": 0.5244,
    "edge": 0.0015,
    "fair": 0.5252,
+   "fill": "strict",
    "id": "nfl:401873096",
    "label": "Kansas City Chiefs",
    "league": "nfl",
@@ -24044,8 +24045,9 @@
     "team": "Kansas City Chiefs"
    },
    "start": "2026-12-04T01:15Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC03KCLAR-KC"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC03KCLAR-KC",
+   "won": 1
   },
   "KXNFLGAME-26DEC03KCLAR-LAR|YES": {
    "ask": 0.51,
@@ -24053,6 +24055,7 @@
    "cost": 0.5044,
    "edge": 0.014,
    "fair": 0.5115,
+   "fill": "touch",
    "id": "nfl:401873096",
    "label": "Los Angeles Rams",
    "league": "nfl",
@@ -24065,8 +24068,9 @@
     "team": "Los Angeles Rams"
    },
    "start": "2026-12-04T01:15Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC03KCLAR-LAR"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC03KCLAR-LAR",
+   "won": 0
   },
   "KXNFLGAME-26NOV01ARIDAL-DAL|YES": {
    "ask": 0.75,
@@ -25585,6 +25589,7 @@
    "cost": 0.5044,
    "edge": 0.0183,
    "fair": 0.5136,
+   "fill": "touch",
    "id": "nfl:401873096",
    "label": "Los Angeles Rams +1.5",
    "league": "nfl",
@@ -25598,8 +25603,9 @@
     "team": "Los Angeles Rams"
    },
    "start": "2026-12-04T01:15Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC03KCLAR-KC2"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC03KCLAR-KC2",
+   "won": 0
   },
   "KXNFLSPREAD-26DEC03KCLAR-LAR2|NO": {
    "ask": 0.53,
@@ -25607,6 +25613,7 @@
    "cost": 0.5244,
    "edge": 0.0074,
    "fair": 0.5283,
+   "fill": "strict",
    "id": "nfl:401873096",
    "label": "Kansas City Chiefs +1.5",
    "league": "nfl",
@@ -25620,8 +25627,9 @@
     "team": "Kansas City Chiefs"
    },
    "start": "2026-12-04T01:15Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC03KCLAR-LAR2"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC03KCLAR-LAR2",
+   "won": 1
   },
   "KXNFLSPREAD-26NOV01ATLTB-TB3|NO": {
    "ask": 0.51,
@@ -26923,6 +26931,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "touch",
    "id": "nfl:401873096",
    "label": "over 42.5",
    "league": "nfl",
@@ -26935,8 +26944,9 @@
     "t": "over"
    },
    "start": "2026-12-04T01:15Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC03KCLAR-43"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC03KCLAR-43",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC03KCLAR-44|NO": {
    "ask": 0.52,
@@ -26944,6 +26954,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "strict",
    "id": "nfl:401873096",
    "label": "under 43.5",
    "league": "nfl",
@@ -26956,8 +26967,9 @@
     "t": "under"
    },
    "start": "2026-12-04T01:15Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC03KCLAR-44"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC03KCLAR-44",
+   "won": 1
   },
   "KXNFLTOTAL-26NOV01ARIDAL-55|NO": {
    "ask": 0.51,
