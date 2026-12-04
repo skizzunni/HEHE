@@ -43,8 +43,10 @@ halves) before the board's own pick code changes; until then it guides the hand-
 9. **Anytime-TD legs in a game totalled under 45: at most one** (Dec 3: one TD per team,
    field goals instead). Guides the hand-built script; the board's TD model is unchanged.
 10. **Watch: a big's points-only leg vs Pts + Reb** (Dec 3: Davis 19 points, 14 rebounds).
-   Prefer the combined line for a big when the price is close. Not yet backed by the
-   record; check it on the saved tickets before it becomes a rule.
+   Checked Dec 4 on 386 graded NBA overs priced -120 to -300 (data/both_sides.json,
+   Nov 27-Dec 3): Points 45/84 (53.6% vs 52.4% no-vig) then 44/98 (44.9% vs 52.3%, z -1.46);
+   Pts + Reb 51/98 (52.0% vs 52.1%) then 53/106 (50.0% vs 52.0%). Points ran short in the
+   second half only -- not a rule. Re-check as the log grows; until then no preference.
 
 ## Post-mortems
 
