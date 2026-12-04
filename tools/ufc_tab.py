@@ -77,7 +77,32 @@ def fd_prices(get=None):
         px = {r.get("runnerName"): F._odds(r) for r in m.get("runners") or [] if r.get("runnerName")}
         if len(px) == 2:
             a, b = list(px)
+            px["_event"] = str(m.get("eventId"))
+            # FanDuel add-to-slip ids (New York), one per fighter (user, Dec 4: "have links ready on the website")
+            px["_ref"] = {r.get("runnerName"): f'{m.get("marketId")}:{r.get("selectionId")}' for r in m.get("runners") or []}
             out.append((a, b, px))
+    return out
+
+
+# 2026-12-04, user: "If the fight is close. There is like other options for example
+# like ko, decision" -- FanDuel's method / distance / rounds markets per fight
+SIDE = {"HOW_FIGHT_WILL_END": "ends", "METHOD_OF_VICTORY": "method",
+        "WILL_THE_FIGHT_GO_THE_DISTANCE?": "distance", "TOTAL_ROUNDS": "rounds"}
+
+
+def fd_markets(event_id, get=None):
+    """{ends|method|distance|rounds: [[runner, price]]} for one FanDuel fight; {} when unread."""
+    import fanduel as F
+    fetch = get or F._get
+    out = {}
+    for tab in ("popular", "method-of-victory", "round-props"):
+        d = fetch(f"{F.BASE}/event-page?_ak={F.AK}&eventId={event_id}&tab={tab}") or {}
+        for m in ((d.get("attachments") or {}).get("markets") or {}).values():
+            k = SIDE.get(m.get("marketType"))
+            if k and k not in out:
+                hc = lambda r: (f" {r['handicap']:g}" if isinstance(r.get("handicap"), (int, float)) and r.get("handicap") else "")
+                out[k] = [[r.get("runnerName", "") + hc(r), F._odds(r), f'{m.get("marketId")}:{r.get("selectionId")}']
+                          for r in m.get("runners") or [] if r.get("runnerName")]
     return out
 
 
@@ -86,6 +111,21 @@ def price_for(name, opp, prices):
         for me, them in ((a, b), (b, a)):
             if same(me, name) and same(them, opp):
                 return px.get(me)
+    return None
+
+
+def ref_for(name, opp, prices):
+    for a, b, px in prices:
+        for me, them in ((a, b), (b, a)):
+            if same(me, name) and same(them, opp):
+                return (px.get("_ref") or {}).get(me)
+    return None
+
+
+def event_for(name, opp, prices):
+    for a, b, px in prices:
+        if (same(a, name) and same(b, opp)) or (same(b, name) and same(a, opp)):
+            return px.get("_event")
     return None
 
 
@@ -109,7 +149,7 @@ def fighter(aid, today, fetch):
     return s
 
 
-def bout(c, today, fetch, prices):
+def bout(c, today, fetch, prices, market_get=None):
     import ufc_card_research as R
     cs = c.get("competitors") or []
     names = [(x.get("athlete") or {}).get("displayName") for x in cs]
@@ -126,10 +166,16 @@ def bout(c, today, fetch, prices):
         if "error" not in side[me]:
             side[me]["flags"] = R.flags(side[me], side[them] if "error" not in side[them] else None)
         side[me]["price"] = price_for(names[me], names[them], prices)
+        side[me]["ref"] = ref_for(names[me], names[them], prices)
+    eid = event_for(names[0], names[1], prices)
+    try:
+        markets = fd_markets(eid, market_get) if eid else {}
+    except Exception:
+        markets = {}
     st = (c.get("status") or {}).get("type") or {}
     winner = next((x.get("athlete", {}).get("displayName") for x in cs if x.get("winner")), None)
     return dict(id=str(c.get("id")), wc=(c.get("type") or {}).get("abbreviation", ""), start=c.get("date") or c.get("startDate"),
-                state=st.get("state"), winner=winner, a=side[0], b=side[1])
+                state=st.get("state"), winner=winner, a=side[0], b=side[1], markets=markets)
 
 
 def _cents(p):
@@ -166,7 +212,7 @@ def changes(old_card, new_card, when):
     return out
 
 
-def build(today=None, n=2, fetch=None, prices=None, prev=None, picks=None, now=None):
+def build(today=None, n=2, fetch=None, prices=None, prev=None, picks=None, now=None, market_get=None):
     import ufc_card_research as R
     fetch = fetch or R.get
     today = today or dt.date.today()
@@ -182,9 +228,14 @@ def build(today=None, n=2, fetch=None, prices=None, prev=None, picks=None, now=N
         place = ", ".join(x for x in ((venue.get("address") or {}).get("city"), (venue.get("address") or {}).get("country")) if x)
         card = dict(id=str(e.get("id")), name=e.get("name"), date=e.get("date"),
                     venue=", ".join(x for x in (venue.get("fullName"), place) if x),
-                    bouts=[bout(c, today, fetch, prices) for c in comps if len(c.get("competitors") or []) == 2])
+                    bouts=[bout(c, today, fetch, prices, market_get) for c in comps if len(c.get("competitors") or []) == 2])
         card["bouts"].reverse()                 # ESPN lists prelims first; main event on top
         P = picks.get(card["id"]) or {}
+        # checked Gambly share links (tools/gambly_link.py ufc ...): label -> url
+        links = {str(k): v for k, v in (P.get("_links") or {}).items()
+                 if re.fullmatch(r"https://gambly\.com/share-bet/[A-Za-z0-9_-]+", str(v))}
+        if links:
+            card["links"] = links
         for b in card["bouts"]:
             for s in ("a", "b"):
                 if b[s]["name"] in P:

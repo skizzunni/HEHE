@@ -86,6 +86,10 @@ class PublishScriptsTest(unittest.TestCase):
         t = P.ticket("ticket_script.json", legs, get=lambda u: 1 / 0)
         self.assertEqual(t["legs"][0]["why"], "SJ lost 10-3 last night and plays again tonight")
         self.assertNotIn("why", t["legs"][1])
+        legs[0]["fd"], legs[1]["fd"] = "736.123:456", "javascript:alert(1)"
+        t = P.ticket("ticket_script.json", legs, get=lambda u: 1 / 0)
+        self.assertEqual(t["legs"][0]["fd"], "736.123:456")
+        self.assertNotIn("fd", t["legs"][1])
 
     def test_legs_per_team_split(self):
         legs = [{"label": "A: 225+ Passing Yards", "price": "-190", "lg": "nfl", "id": "1", "team": "KC"},

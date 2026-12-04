@@ -259,7 +259,8 @@ def spread_saved(legs):
     import build_ticket
     return [dict(label=f"{p['label']} {p['price']}", id=str(r["id"]).split(":")[-1], lg=r["lg"], kind="prop",
                  player=p["name"], stat=build_ticket.STAT.get(p["market"], p["market"]), market=p["market"],
-                 line_text=str(p["line"]), line=_num(p["line"]), price=p["price"]) for r, p in legs]
+                 line_text=str(p["line"]), line=_num(p["line"]), price=p["price"], **({"fd": p["fd"]} if p.get("fd") else {}))
+            for r, p in legs]
 
 
 def _dec(price):
@@ -315,7 +316,8 @@ def saved_legs(t, gid):
     import build_ticket
     return list(t.get("td") or []) + [dict(label=f"{p['label']} {p['price']}", id=str(gid).split(":")[-1], lg=t["lg"], kind="prop",
                  player=p["name"], stat=build_ticket.STAT.get(p["market"], p["market"]), market=p["market"],
-                 line_text=str(p["line"]), line=_num(p["line"]), price=p["price"]) for p in t["legs"]]
+                 line_text=str(p["line"]), line=_num(p["line"]), price=p["price"], **({"fd": p["fd"]} if p.get("fd") else {}))
+            for p in t["legs"]]
 
 
 def record_text(run=None):

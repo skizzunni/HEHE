@@ -24,6 +24,23 @@ class UfcTabTest(unittest.TestCase):
         self.assertEqual(U.price_for("Roman Kopylov", "Israel Adesanya", prices), "+152")
         self.assertIsNone(U.price_for("Roman Kopylov", "Someone Else", prices))
 
+    def test_fight_markets_read(self):
+        page = {"attachments": {"markets": {
+            "1": {"marketType": "METHOD_OF_VICTORY", "runners": [{"runnerName": "A by KO/TKO", "winRunnerOdds": {}}]},
+            "2": {"marketType": "TOTAL_ROUNDS", "runners": [{"runnerName": "Over", "handicap": 2.5}]},
+            "3": {"marketType": "MATCH_BETTING", "runners": []}}}}
+        import fanduel
+        real = fanduel._odds
+        fanduel._odds = lambda r: "+150"
+        try:
+            m = U.fd_markets("9", get=lambda u: page)
+        finally:
+            fanduel._odds = real
+        self.assertEqual(m, {"method": [["A by KO/TKO", "+150", "None:None"]], "rounds": [["Over 2.5", "+150", "None:None"]]})
+        prices = [("A", "B", {"A": "-150", "B": "+130", "_event": "9", "_ref": {"B": "736.1:2"}})]
+        self.assertEqual(U.event_for("B", "A", prices), "9")
+        self.assertEqual(U.ref_for("B", "A", prices), "736.1:2")
+
     def test_swaps_and_price_moves_logged(self):
         bout = lambda a, pa, b, pb: dict(a=dict(name=a, price=pa), b=dict(name=b, price=pb))
         old = dict(bouts=[bout("Israel Adesanya", "-190", "Shara Magomedov", "+160"),

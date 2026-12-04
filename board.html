@@ -3799,7 +3799,9 @@ function ufcFighter(f, pick){
       + ((f.flags || []).length ? '<br><strong>Flags:</strong> ' + esc(f.flags.join("; ")) : '')
       + ((f.news || []).length ? '<br>News: ' + f.news.map(x => esc(x.h) + ' (' + esc(x.d) + ')').join(" &middot; ") : '')
       + '</small>')
-    + '</td><td class="num">' + esc(f.price || "") + '</td>';
+    + '</td><td class="num">' + esc(f.price || "")
+    + (fdOne(f.ref) ? '<br><a class="note" href="' + esc(fdOne(f.ref)) + '" target="_blank" rel="noopener">Add on FanDuel</a>' : '')
+    + '</td>';
 }
 function drawUfc(){
   if(UFC === null && UFCERR === null){
@@ -3815,12 +3817,23 @@ function drawUfc(){
     + 'Picks are posted on fight day, with the reason.</p>'
     + UFC.cards.map(c => '<div class="sect"><h2>' + esc(c.name) + '</h2>'
       + '<p class="note">' + esc(c.venue || "") + (c.date ? ' &middot; ' + esc(etTime(String(c.date).replace("T", " ").replace("Z", " UTC"))) : '') + '</p>'
+      // checked Gambly share slips for the picks (2026-12-04, user: "have the links already on my site")
+      + (Object.keys(c.links || {}).length ? '<p class="note"><strong>Gambly:</strong> '
+        + Object.keys(c.links).filter(k => /^https:\/\/gambly\.com\/share-bet\/[\w-]+$/.test(c.links[k]))
+          .map(k => '<a href="' + esc(c.links[k]) + '" target="_blank" rel="noopener">' + esc(k) + '</a>').join(" &middot; ") + '</p>' : '')
       + ((c.changes || []).length ? '<p class="note"><strong>Changes:</strong> '
         + c.changes.map(x => esc(x.what) + ' (' + esc(x.at) + ')').join("; ") + '</p>' : '')
       + (c.bouts || []).map(b => '<table class="mk"><thead><tr><th>' + esc(b.wc || "Bout")
         + (b.winner ? ' &middot; won by ' + esc(b.winner) : '')
         + '</th><th class="num">FanDuel</th></tr></thead><tbody><tr>' + ufcFighter(b.a, b.pick) + '</tr><tr>'
         + ufcFighter(b.b, b.pick) + '</tr>'
+        + (Object.keys(b.markets || {}).length ? '<tr><td colspan="2"><small class="note">'
+          + [["ends", "How it ends"], ["method", "Method of victory"], ["distance", "Goes the distance"], ["rounds", "Total rounds"]]
+            .filter(k => (b.markets[k[0]] || []).length)
+            .map(k => '<b>' + k[1] + ':</b> ' + b.markets[k[0]].map(r => (fdOne(r[2])
+              ? '<a href="' + esc(fdOne(r[2])) + '" target="_blank" rel="noopener">' + esc(r[0]) + ' ' + esc(r[1]) + '</a>'
+              : esc(r[0]) + ' ' + esc(r[1]))).join(", ")).join("<br>")
+          + '</small></td></tr>' : '')
         + (b.pick ? '<tr><td colspan="2"><small class="note"><b>Pick: ' + esc(b.pick) + '</b>'
           + (b.why ? ' &mdash; ' + esc(b.why) : '')
           + (b.winner ? (b.winner === b.pick ? ' &middot; <span class="edge pos">won</span>' : ' &middot; <span class="edge neg">lost</span>') : '')
@@ -3952,11 +3965,15 @@ function drawScripts(){
       + (t.game ? '<p class="note">' + esc(t.game) + '<span class="startsin" data-i="' + SCR.tickets.indexOf(t) + '">'
         + esc(startsIn(t)) + '</span></p>' : '')
       + legTally(t)
+      // the whole ticket as a checked Gambly share slip (2026-12-04)
+      + (/^https:\/\/gambly\.com\/share-bet\/[\w-]+$/.test(t.gambly || "") ? '<p class="note"><a href="' + esc(t.gambly)
+        + '" target="_blank" rel="noopener"><strong>Open this ticket on Gambly</strong></a></p>' : '')
       // legs per team (2026-12-04): a ticket leaning on one offense says so
       + (t.split ? '<p class="note">Legs per team: ' + esc(t.split) + '</p>' : '')
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'
       + (t.legs || []).map(L => '<tr><td>' + esc(L.label)
         + (L.why ? '<br><small class="note">Why: ' + esc(L.why) + '</small>' : '')
+        + (fdOne(L.fd) ? '<br><a class="note" href="' + esc(fdOne(L.fd)) + '" target="_blank" rel="noopener">Add on FanDuel</a>' : '')
         + (L.note ? '<br><small class="note">' + esc(L.note) + '</small>' : '') + '</td><td class="num">' + esc(L.price)
         + (L.now ? '<br><small class="note">now ' + esc(L.now)
           // which way FanDuel moved since the build: toward the leg or away

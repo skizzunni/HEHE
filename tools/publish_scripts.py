@@ -181,6 +181,10 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
     for L, src in zip(out["legs"], legs):
         if src.get("why"):
             L["why"] = str(src["why"])
+        # FanDuel add-to-slip id (New York) for the leg's button on the tab
+        # (user, Dec 4: "have links ready on the website")
+        if re.fullmatch(r"\d+\.\d+:\d+", str(src.get("fd") or "")):
+            L["fd"] = src["fd"]
     # 2026-12-04: how many legs ride on each team (KC 17 LAR 10: three of the four
     # misses needed the Rams offense); saved by script_ticket from Dec 4 on
     split = {}
@@ -335,7 +339,17 @@ def last_check(folder):
         return None
 
 
-def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None, status=None, prices=None):
+def gambly(path):
+    """The ticket's checked Gambly share link (tools/gambly_link.py writes
+    <ticket>.gambly), or None. 2026-12-04, user: "have the links already on my site"."""
+    try:
+        s = open(path + ".gambly").read().strip()
+    except OSError:
+        return None
+    return s if re.fullmatch(r"https://gambly\.com/share-bet/[A-Za-z0-9_-]+", s) else None
+
+
+def build(folder,get=None, run=None, now=None, grade=None, losses=None, note=None, status=None, prices=None):
     tickets = []
     import forward_check as F
     day = F.day_of(folder) or os.path.basename(folder)
@@ -349,6 +363,9 @@ def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=No
                 res = results(path, grade)
                 tickets.append(ticket(name, legs, get, res if any(r in ("won", "lost", "push") for r in res) else [],
                                       notes(path, note), price_now))
+                g = gambly(path)
+                if g:
+                    tickets[-1]["gambly"] = g
     built = when.strftime("%Y-%m-%d %H:%M UTC")
     flags = injury_check(tickets, status, f"{when.year}-{day}" if len(day) == 5 else None)
     near = near_misses(os.path.dirname(os.path.abspath(folder)), grade, note)
