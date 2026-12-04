@@ -119977,11 +119977,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "J.T. Miller",
   "p": 0.8488,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892846|n:mika zibanejad|Shots on Goal|1+": {
   "aid": null,
@@ -119992,11 +119994,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mika Zibanejad",
   "p": 0.8739,
   "price": "-2000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892846|n:mika zibanejad|Shots on Goal|2+": {
   "aid": null,
@@ -120008,11 +120012,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mika Zibanejad",
   "p": 0.688,
   "p_fair": null,
   "price": "-280",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892846|n:tye kartye|Shots on Goal|1+": {
   "aid": null,
@@ -120024,11 +120030,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tye Kartye",
   "p": 0.8354,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892846|n:will cuylle|Shots on Goal|1+": {
   "aid": null,
@@ -120040,11 +120048,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Will Cuylle",
   "p": 0.8525,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892846|n:will smith|Shots on Goal|1+": {
   "aid": null,
@@ -120056,11 +120066,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Will Smith",
   "p": 0.8619,
   "p_fair": null,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892847|n:bo horvat|Shots on Goal|2+": {
   "aid": null,
@@ -120787,6 +120799,22 @@
   "p": 0.8354,
   "p_fair": null,
   "price": "-850",
+  "status": "open"
+ },
+ "nhl:401892853|n:mitchell marner|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-03",
+  "edge": null,
+  "gid": "nhl:401892853",
+  "imp": 0.9286,
+  "label": "Mitchell Marner: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Mitchell Marner",
+  "p": 0.8662,
+  "p_fair": null,
+  "price": "-1300",
   "status": "open"
  },
  "nhl:401892853|n:vincent trocheck|Shots on Goal|1+": {
