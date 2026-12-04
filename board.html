@@ -1013,7 +1013,7 @@ const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g,
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 function buildTabs(){
-  if(slot === "scripts" || slot === "calls" || slot === "results" || slot === "card" || slot === "stacks" || slot === "markets" || slot === "props" || slot === "shared" || slot === "bot" || slot === "locks" || slot === "lottery" || slot === "targets"){
+  if(slot === "scripts" || slot === "ufc" || slot === "calls" || slot === "results" || slot === "card" || slot === "stacks" || slot === "markets" || slot === "props" || slot === "shared" || slot === "bot" || slot === "locks" || slot === "lottery" || slot === "targets"){
     tabs.innerHTML = ""; tabs.hidden = true; return;
   }
   tabs.innerHTML = "";
@@ -1099,6 +1099,10 @@ function renderView(){
   if(slot === "scripts"){
     tabs.hidden = true; how.hidden = true;
     return drawScripts();
+  }
+  if(slot === "ufc"){
+    tabs.hidden = true; how.hidden = true;
+    return drawUfc();
   }
   if(slot === "locks"){
     tabs.hidden = true; how.hidden = true;
@@ -3674,6 +3678,7 @@ const ICON = {
   stacks: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
   markets: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   scripts: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/>',
+  ufc: '<path d="M7 10V6a2 2 0 0 1 4 0v4M11 9V5a2 2 0 0 1 4 0v5M15 9a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-3a2 2 0 0 1 2-2h3"/>',
   bot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>',
   more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'
 };
@@ -3687,7 +3692,7 @@ function showMore(){
   const t = document.getElementById("moreToggle");
   if(t){ t.classList.toggle("active", MORE.includes(slot)); t.setAttribute("aria-expanded", String(moreOpen)); [...t.childNodes].filter(n => n.nodeType === 3)[0].textContent = moreOpen ? "Less" : "More"; }
 }
-["scripts","calls","locks","targets","results","|"].concat(MORE).forEach(s => {
+["scripts","ufc","calls","locks","targets","results","|"].concat(MORE).forEach(s => {
   if(s === "|"){
     const d = document.createElement("button");
     d.type = "button"; d.id = "moreToggle"; d.className = "moretoggle";
@@ -3718,6 +3723,8 @@ function showMore(){
     b.innerHTML = "Bot" + '<span class="dnum">Kalshi</span>';
   } else if(s === "scripts"){
     b.innerHTML = "Scripts" + '<span class="dnum">daily tickets</span>';
+  } else if(s === "ufc"){
+    b.innerHTML = "UFC" + '<span class="dnum">every fight</span>';
   } else if(s === "props"){
     const P = D.props || {};
     const n = ["today", "tomorrow"].reduce((a, d) => a + ((P[d] || {}).games || [])
@@ -3764,6 +3771,63 @@ function showMore(){
   days.appendChild(b);
 });
 showMore();
+
+// ------------------------------------------------------------ ufc view
+// ufc.json is every bout on the next UFC cards, researched daily
+// (tools/ufc_tab.py): records, streaks, striking and grappling, layoffs,
+// headlines, FanDuel's price, late swaps, and the hand-written pick with why.
+// 2026-12-04, user: "Make a separate tab just for ufc".
+let UFC = null, UFCERR = null;
+function loadUfc(){
+  fetch("ufc.json?" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => { UFC = j; UFCERR = null; })
+    .catch(e => { UFCERR = e; })
+    .then(() => { if(slot === "ufc") render(); });
+}
+function ufcFighter(f, pick){
+  const n = x => x == null ? "-" : (typeof x === "number" ? (Math.round(x * 10) / 10) : x);
+  const res = (f.results || []).join(" ");
+  return '<td><b>' + esc(f.name) + '</b>' + (pick === f.name ? ' <span class="edge pos">PICK</span>' : '')
+    + (f.error ? '<br><small class="note">research unavailable</small>' :
+      '<br><small class="note">' + esc(f.rec || "") + (f.age ? ', age ' + esc(f.age) : '') + (f.reach ? ', reach ' + esc(f.reach) : '')
+      + '<br>KO W-L ' + esc(f.ko || "-") + ', Sub W-L ' + esc(f.sub || "-")
+      + '<br>last ' + esc(f.n) + ': ' + esc(n(f.ssl)) + ' sig strikes/fight at ' + esc(n(f.acc)) + '%, takedowns '
+      + esc(n(f.td)) + '/' + esc(n(f.tda)) + ', knockdowns ' + esc(n(f.kd))
+      + '<br>recent (newest first): ' + esc(res || "-") + (f.streak ? ' &middot; streak ' + esc(f.streak) : '')
+      + (f.days_off != null ? '<br>' + esc(f.days_off) + ' days since last fight' : '')
+      + ((f.flags || []).length ? '<br><strong>Flags:</strong> ' + esc(f.flags.join("; ")) : '')
+      + ((f.news || []).length ? '<br>News: ' + f.news.map(x => esc(x.h) + ' (' + esc(x.d) + ')').join(" &middot; ") : '')
+      + '</small>')
+    + '</td><td class="num">' + esc(f.price || "") + '</td>';
+}
+function drawUfc(){
+  if(UFC === null && UFCERR === null){
+    panel.innerHTML = '<p class="empty">Loading the UFC cards&hellip;</p>';
+    return loadUfc();
+  }
+  if(UFCERR !== null || !(UFC.cards || []).length){
+    panel.innerHTML = '<p class="empty">No UFC cards posted yet.</p>';
+    return;
+  }
+  panel.innerHTML = '<p class="note">Every bout on the next UFC cards, researched every day (updated '
+    + esc(etTime(UFC.built)) + '). Late swaps and big price moves are listed under each card. '
+    + 'Picks are posted on fight day, with the reason.</p>'
+    + UFC.cards.map(c => '<div class="sect"><h2>' + esc(c.name) + '</h2>'
+      + '<p class="note">' + esc(c.venue || "") + (c.date ? ' &middot; ' + esc(etTime(String(c.date).replace("T", " ").replace("Z", " UTC"))) : '') + '</p>'
+      + ((c.changes || []).length ? '<p class="note"><strong>Changes:</strong> '
+        + c.changes.map(x => esc(x.what) + ' (' + esc(x.at) + ')').join("; ") + '</p>' : '')
+      + (c.bouts || []).map(b => '<table class="mk"><thead><tr><th>' + esc(b.wc || "Bout")
+        + (b.winner ? ' &middot; won by ' + esc(b.winner) : '')
+        + '</th><th class="num">FanDuel</th></tr></thead><tbody><tr>' + ufcFighter(b.a, b.pick) + '</tr><tr>'
+        + ufcFighter(b.b, b.pick) + '</tr>'
+        + (b.pick ? '<tr><td colspan="2"><small class="note"><b>Pick: ' + esc(b.pick) + '</b>'
+          + (b.why ? ' &mdash; ' + esc(b.why) : '')
+          + (b.winner ? (b.winner === b.pick ? ' &middot; <span class="edge pos">won</span>' : ' &middot; <span class="edge neg">lost</span>') : '')
+          + '</small></td></tr>' : '')
+        + '</tbody></table>').join("")
+      + '</div>').join("");
+}
 
 // ------------------------------------------------------------ scripts view
 // scripts.json is the day's saved script tickets (tools/publish_scripts.py),

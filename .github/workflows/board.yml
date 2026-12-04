@@ -158,6 +158,8 @@ jobs:
           cp ledger.json site/ledger.json
           # the day's script tickets (tools/publish_scripts.py); the page fetches it
           cp data/scripts.json site/scripts.json 2>/dev/null || true
+          # every bout on the next UFC cards, researched daily (tools/ufc_tab.py)
+          cp data/ufc.json site/ufc.json 2>/dev/null || true
           # Today's Kalshi-ready tickets, for the bot on the Mac (bot/mac). It
           # cannot run here: Kalshi refuses sports trading from GitHub's
           # servers' locations (403 "not currently allowed in Washington").

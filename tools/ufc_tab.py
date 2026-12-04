@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""The UFC tab: every bout on the next UFC cards, researched every day.
+
+2026-12-04, user: "prepare and research every ufc matches ... fighters might be
+injured leading up to fight and make last minute swaps so I need u to research
+it every day leading up to the fights. Once its fight day, send winners ...
+track how they train, they methods, win streaks, etc. ... Make a separate tab
+just for ufc".
+
+    python3 tools/ufc_tab.py              # next 2 cards -> data/ufc.json
+    python3 tools/ufc_tab.py --cards 3
+
+Per bout: both fighters' record, age, reach, KO / submission wins and losses,
+last-5 striking and grappling numbers, knockdowns, layoff, last 5 results and
+current streak, latest headlines, warning flags (ufc_card_research), and
+FanDuel's fight price. Each run is compared with the last one: a fighter who
+leaves a card, a new bout, or a price that moves a lot is logged under the
+card's changes with the date -- the late swaps the user asked to catch.
+
+Picks are written by hand after the research (data/ufc_picks.json:
+{"<ESPN event id>": {"<fighter name>": "why"}}), never by this script; the tab
+shows each pick with its reason next to the research.
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+import unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+sys.path.insert(0, ROOT)
+OUT = os.path.join(ROOT, "data", "ufc.json")
+PICKS = os.path.join(ROOT, "data", "ufc_picks.json")
+SB_RANGE = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates={}-{}"
+MOVE = 40          # a price that moves this many cents (American) since the last run is logged
+
+
+def norm(name):
+    s = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z ]", "", s).split()
+
+
+def same(a, b):
+    """Same fighter across ESPN and FanDuel spellings ('JunYong Park' / 'Junyong
+    Park', 'Matthieu Letho Duclos' / 'Matthieu Duclos'): same last name and
+    first initial."""
+    A, B = norm(a), norm(b)
+    return bool(A and B) and A[-1] == B[-1] and A[0][0] == B[0][0]
+
+
+def streak(results):
+    """'W3' / 'L2' from the newest-first results list; '' when empty."""
+    if not results:
+        return ""
+    first = results[0]
+    n = next((i for i, r in enumerate(results) if r != first), len(results))
+    return f"{first}{n}"
+
+
+def fd_prices(get=None):
+    """[(fighter a, fighter b, {name: American price})] from FanDuel's MMA page
+    (MATCH_BETTING market); [] when it cannot be read."""
+    import fanduel as F
+    fetch = get or F._get
+    d = fetch(f"{F.BASE}/content-managed-page?page=SPORT&eventTypeId=26420387&_ak={F.AK}"
+              f"&timezone=America%2FNew_York") or {}
+    att = d.get("attachments") or {}
+    ev = att.get("events") or {}
+    out = []
+    for m in (att.get("markets") or {}).values():
+        if m.get("marketType") != "MATCH_BETTING":
+            continue
+        e = ev.get(str(m.get("eventId"))) or {}
+        px = {r.get("runnerName"): F._odds(r) for r in m.get("runners") or [] if r.get("runnerName")}
+        if len(px) == 2:
+            a, b = list(px)
+            out.append((a, b, px))
+    return out
+
+
+def price_for(name, opp, prices):
+    for a, b, px in prices:
+        for me, them in ((a, b), (b, a)):
+            if same(me, name) and same(them, opp):
+                return px.get(me)
+    return None
+
+
+def cards(today, n, fetch):
+    end = today + dt.timedelta(days=60)
+    d = fetch(SB_RANGE.format(today.strftime("%Y%m%d"), end.strftime("%Y%m%d"))) or {}
+    evs = sorted(d.get("events") or [], key=lambda e: e.get("date") or "")
+    return [e for e in evs if (e.get("status") or {}).get("type", {}).get("state") != "post"][:n]
+
+
+def fighter(aid, today, fetch):
+    import ufc_card_research as R
+    p = fetch(R.ATH + str(aid))
+    s = R.summarize(p, fetch(R.ATH + str(aid) + "/stats"), today=today)
+    try:
+        news = (fetch(R.ATH + str(aid) + "/overview").get("news") or [])[:3]
+    except Exception:
+        news = []
+    s["news"] = [dict(h=x.get("headline"), d=(x.get("lastModified") or "")[:10]) for x in news if x.get("headline")]
+    s["streak"] = streak(s.get("results"))
+    return s
+
+
+def bout(c, today, fetch, prices):
+    import ufc_card_research as R
+    cs = c.get("competitors") or []
+    names = [(x.get("athlete") or {}).get("displayName") for x in cs]
+    side = []
+    for x, nm in zip(cs, names):
+        aid = x.get("id") or (x.get("athlete") or {}).get("id")
+        try:
+            s = fighter(aid, today, fetch)
+        except Exception as ex:
+            s = dict(name=nm, error=type(ex).__name__)
+        s["name"] = s.get("name") or nm
+        side.append(s)
+    for me, them in ((0, 1), (1, 0)):
+        if "error" not in side[me]:
+            side[me]["flags"] = R.flags(side[me], side[them] if "error" not in side[them] else None)
+        side[me]["price"] = price_for(names[me], names[them], prices)
+    st = (c.get("status") or {}).get("type") or {}
+    winner = next((x.get("athlete", {}).get("displayName") for x in cs if x.get("winner")), None)
+    return dict(id=str(c.get("id")), wc=(c.get("type") or {}).get("abbreviation", ""), start=c.get("date") or c.get("startDate"),
+                state=st.get("state"), winner=winner, a=side[0], b=side[1])
+
+
+def _cents(p):
+    try:
+        v = int(str(p).replace("+", ""))
+        return v if v > 0 else 200 + v       # +150 -> 150, -150 -> 50: one scale through even money
+    except (TypeError, ValueError):
+        return None
+
+
+def changes(old_card, new_card, when):
+    """Swaps and big price moves between two runs of the same card."""
+    if not old_card:
+        return []
+    out = []
+    key = lambda b: frozenset((b["a"]["name"], b["b"]["name"]))
+    old = {key(b): b for b in old_card.get("bouts", [])}
+    new = {key(b): b for b in new_card.get("bouts", [])}
+    old_names = {n for k in old for n in k}
+    new_names = {n for k in new for n in k}
+    for n in sorted(old_names - new_names):
+        out.append(dict(at=when, what=f"{n} is off the card"))
+    for k in new:
+        if k not in old:
+            out.append(dict(at=when, what="new bout: " + " vs ".join(sorted(k))))
+    for k, b in new.items():
+        if k in old:
+            for s in ("a", "b"):
+                nm = b[s]["name"]
+                was = next((o.get("price") for o in (old[k]["a"], old[k]["b"]) if o["name"] == nm), None)
+                c0, c1 = _cents(was), _cents(b[s].get("price"))
+                if c0 is not None and c1 is not None and abs(c1 - c0) >= MOVE:
+                    out.append(dict(at=when, what=f"{nm} price {was} -> {b[s]['price']}"))
+    return out
+
+
+def build(today=None, n=2, fetch=None, prices=None, prev=None, picks=None, now=None):
+    import ufc_card_research as R
+    fetch = fetch or R.get
+    today = today or dt.date.today()
+    prices = fd_prices() if prices is None else prices
+    prev = prev or {}
+    picks = picks or {}
+    when = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d %H:%M UTC")
+    old = {c["id"]: c for c in prev.get("cards", [])}
+    out = []
+    for e in cards(today, n, fetch):
+        comps = e.get("competitions") or []
+        venue = (comps[0].get("venue") or {}) if comps else {}
+        place = ", ".join(x for x in ((venue.get("address") or {}).get("city"), (venue.get("address") or {}).get("country")) if x)
+        card = dict(id=str(e.get("id")), name=e.get("name"), date=e.get("date"),
+                    venue=", ".join(x for x in (venue.get("fullName"), place) if x),
+                    bouts=[bout(c, today, fetch, prices) for c in comps if len(c.get("competitors") or []) == 2])
+        card["bouts"].reverse()                 # ESPN lists prelims first; main event on top
+        P = picks.get(card["id"]) or {}
+        for b in card["bouts"]:
+            for s in ("a", "b"):
+                if b[s]["name"] in P:
+                    b["pick"], b["why"] = b[s]["name"], P[b[s]["name"]]
+        card["changes"] = (old.get(card["id"], {}).get("changes") or []) + changes(old.get(card["id"]), card, when)
+        out.append(card)
+    return dict(built=when, cards=out)
+
+
+def main(argv):
+    n = int(argv[argv.index("--cards") + 1]) if "--cards" in argv else 2
+    prev = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    picks = json.load(open(PICKS)) if os.path.exists(PICKS) else {}
+    d = build(n=n, prev=prev, picks=picks)
+    json.dump(d, open(OUT, "w"), indent=1)
+    for c in d["cards"]:
+        print(f"{c['name']} ({c['date']}, {c['venue']}): {len(c['bouts'])} bouts, "
+              f"{sum(1 for b in c['bouts'] if b['a'].get('price'))} priced, {sum(1 for b in c['bouts'] if b.get('pick'))} picked")
+        for ch in c["changes"]:
+            if ch["at"] == d["built"]:
+                print("  CHANGE: " + ch["what"])
+    print(f"wrote {OUT}")
+    return d
+
+
+if __name__ == "__main__":
+    main(sys.argv)
