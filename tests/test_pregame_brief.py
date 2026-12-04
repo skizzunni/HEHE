@@ -77,6 +77,17 @@ class TicketSectionTest(unittest.TestCase):
         with patch.object(key_absences, "main", return_value=rows[1:]):
             self.assertIn("No NBA team is missing", P._key_absences("2026-11-28"))
 
+    def test_script_moves_section(self):
+        import price_moves
+        from unittest.mock import patch
+        self.assertIn(("Script legs' price moves", P._script_moves), P.SECTIONS)
+        with patch.object(price_moves, "now_prices", return_value={}), \
+                patch.object(price_moves, "report", return_value=["ticket_script.json: X ML -150: -150 -> -185 (-35 cents)"]) as r:
+            self.assertIn("-35 cents", P._script_moves("2026-12-04"))
+        self.assertTrue(r.call_args[0][0].endswith("slate_dec04") and r.call_args[1]["least"] == 20)
+        with patch.object(price_moves, "now_prices", return_value={}), patch.object(price_moves, "report", return_value=[]):
+            self.assertEqual(P._script_moves("2026-12-04"), "No script leg moved 20+ cents.")
+
     def test_weather_section_listed(self):
         self.assertIn(("NFL kickoff weather", P._weather), P.SECTIONS)
         self.assertIn(("Other side (NFL underdogs getting 7.5-14)", P._other), P.SECTIONS)

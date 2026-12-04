@@ -18,6 +18,7 @@ dead feed prints a one-line note, the rest still prints):
      tools/other_side.py       -- the NFL 7.5-14 underdog card at the current line
   5. tools/recheck_ticket.py   -- the day's saved tickets (ticket.json and, when saved,
                                   ticket_safe.json) against the latest news and FanDuel prices
+  6. tools/price_moves.py       -- script legs whose FanDuel price moved 20+ cents since saved
 """
 import datetime as dt
 import os
@@ -148,13 +149,25 @@ def _weather(day):
     return "\n".join(nfl_weather.lines(slate_sheet.main(day))) or "No NFL games."
 
 
+def _script_moves(day):
+    """Script legs whose FanDuel price moved 20+ cents since saved (tools/price_moves.py),
+    by each leg's own selection. 2026-12-04: the pregame run tells the user of these and
+    rebuilds the Gambly links, which snapshot FanDuel when built."""
+    import fd_props
+    import price_moves
+    folder = os.path.dirname(ticket_path(day))
+    lines = price_moves.report(folder, price_moves.now_prices(props=fd_props.for_game), least=price_moves.WARN)
+    return "\n".join(lines) or f"No script leg moved {price_moves.WARN}+ cents."
+
+
 SECTIONS = (("Our number first, then the line", _slate),
             ("Official NBA injury report", _injuries),
             ("NBA key players out or in doubt", _key_absences),
             ("NHL starting goalies", _goalies),
             ("NFL kickoff weather", _weather),
             ("Other side (NFL underdogs getting 7.5-14)", _other),
-            ("Your saved ticket, re-checked", _ticket))
+            ("Your saved ticket, re-checked", _ticket),
+            ("Script legs' price moves", _script_moves))
 
 
 def brief(day, sections=SECTIONS):

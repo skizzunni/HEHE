@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
-from gambly_link import TICKETS, _cents  # noqa: E402
+from gambly_link import MOVE as WARN, TICKETS, _cents  # noqa: E402,F401  (20 cents: Gambly's own limit)
 
 
 def now_prices(book=None, props=None, leagues=("nba", "nhl", "nfl", "ncaaf", "ncaab")):
@@ -69,7 +69,7 @@ def main(argv):
     if len(argv) < 2:
         print(__doc__)
         return 2
-    least = int(argv[argv.index("--min") + 1]) if "--min" in argv else 0
+    least = int(argv[argv.index("--min") + 1]) if "--min" in argv else 0   # --min 20 = the pregame warning (WARN)
     import fd_props
     for line in report(argv[1], now_prices(props=fd_props.for_game), least) or ["no moves"]:
         print(line)
