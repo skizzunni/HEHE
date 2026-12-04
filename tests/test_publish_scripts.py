@@ -79,6 +79,14 @@ class PublishScriptsTest(unittest.TestCase):
                      get=lambda u: 1 / 0, why=["so far: had 1"])
         self.assertEqual(t["legs"][0]["note"], "so far: had 1 -- scored, this leg is in")
 
+    def test_why_line_kept(self):
+        legs = [{"label": "New York Islanders moneyline -180", "price": "-180", "lg": "nhl", "id": "1", "kind": "ml",
+                 "team": "NYI", "why": "SJ lost 10-3 last night and plays again tonight"},
+                {"label": "B: 20+ Points", "price": "-150", "lg": "nba", "id": "2"}]
+        t = P.ticket("ticket_script.json", legs, get=lambda u: 1 / 0)
+        self.assertEqual(t["legs"][0]["why"], "SJ lost 10-3 last night and plays again tonight")
+        self.assertNotIn("why", t["legs"][1])
+
     def test_legs_per_team_split(self):
         legs = [{"label": "A: 225+ Passing Yards", "price": "-190", "lg": "nfl", "id": "1", "team": "KC"},
                 {"label": "B: 200+ Passing Yards", "price": "-170", "lg": "nfl", "id": "1", "team": "LAR"},
@@ -181,6 +189,7 @@ class CommittedScriptsTest(unittest.TestCase):
                 self.assertIn(L.get("moved", ""), ("", "shorter", "longer"))
                 if L.get("moved"):
                     self.assertTrue(L.get("now"))
+                self.assertIsInstance(L.get("why", ""), str)   # the handicapped script's reason line
             if "starts" in t:                    # ESPN start, read by the countdown and last-check line
                 self.assertRegex(t["starts"], r"^\d{4}-\d\d-\d\dT\d\d:\d\dZ$")
         self.assertIsInstance(d["record"], list)

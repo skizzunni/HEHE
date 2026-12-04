@@ -176,6 +176,11 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
                         "lost" if "lost" in res else "open"))
     if starts:
         out["starts"] = starts
+    # 2026-12-04: the handicapped script carries one line of why on every leg
+    # (user: "Need u to predict and analyze") -- shown under the leg on the tab
+    for L, src in zip(out["legs"], legs):
+        if src.get("why"):
+            L["why"] = str(src["why"])
     # 2026-12-04: how many legs ride on each team (KC 17 LAR 10: three of the four
     # misses needed the Rams offense); saved by script_ticket from Dec 4 on
     split = {}

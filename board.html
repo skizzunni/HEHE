@@ -3892,6 +3892,7 @@ function drawScripts(){
       + (t.split ? '<p class="note">Legs per team: ' + esc(t.split) + '</p>' : '')
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'
       + (t.legs || []).map(L => '<tr><td>' + esc(L.label)
+        + (L.why ? '<br><small class="note">Why: ' + esc(L.why) + '</small>' : '')
         + (L.note ? '<br><small class="note">' + esc(L.note) + '</small>' : '') + '</td><td class="num">' + esc(L.price)
         + (L.now ? '<br><small class="note">now ' + esc(L.now)
           // which way FanDuel moved since the build: toward the leg or away
