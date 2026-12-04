@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Watch a day's lineups until something the slip depends on changes.
+
+User, Dec 4: "Try and confirm lineup earlier bc lineups will probably change
+significantly. We shouldn't risk that. Send when lines r perfect." Every 10
+minutes: NHL starting goalies (tools/nhl_goalies.py via pregame_brief) and the
+ESPN injury list for every player on the day's script tickets plus any named
+with --players. Prints one line and exits on the first of:
+
+  GOALIE CHANGE      a different goalie named for a game (a status moving from
+                     unconfirmed to likely/confirmed for the same goalie is not one)
+  ON INJURY REPORT   a watched player listed (any status)
+  ALL CONFIRMED      every goalie in the watched games confirmed and no watched player listed
+  DEADLINE           the --until time passed with nothing to report
+
+    python3 tools/lineup_watch.py 2026-12-04 --until 23:50 --players "Joel Embiid,Tyrese Maxey"
+"""
+import datetime as dt
+import glob
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+
+STATUS = re.compile(r" \((Confirmed|Likely|Unconfirmed|Projected)[^)]*\)")
+SPORT = {"nba": "basketball/nba", "nfl": "football/nfl", "ncaaf": "football/college-football",
+         "ncaab": "basketball/mens-college-basketball"}
+
+
+def slip(folder, extra=()):
+    """(players, {(lg, id)}, nhl_teams) from the folder's script tickets plus extra names."""
+    players, games, teams = set(extra), set(), set()
+    for p in sorted(glob.glob(os.path.join(folder, "ticket_script*.json"))):
+        try:
+            with open(p) as f:
+                legs = json.load(f)
+        except (OSError, ValueError):
+            continue
+        for L in legs:
+            if L.get("player") or (L.get("kind") == "prop" and ":" in str(L.get("label"))):
+                players.add(L.get("player") or str(L["label"]).split(":")[0].strip())
+            if L.get("lg") in SPORT and L.get("id"):
+                games.add((L["lg"], str(L["id"])))
+            if L.get("lg") == "nhl":
+                label = str(L.get("label"))
+                # team nicknames/cities from the label; short or shared words ("New", "St") match other games
+                teams.update(w for w in re.findall(r"[A-Z][a-z]+", label) if len(w) > 3 and w not in ("Under", "Over"))
+    return players, games, teams
+
+
+def goalie_lines(text, teams=None):
+    """The goalie lines for the watched games (all games when teams is empty)."""
+    out = [l.strip() for l in str(text).splitlines() if " @ " in l]
+    return sorted(l for l in out if not teams or any(t in l for t in teams))
+
+
+def names_only(lines):
+    """A goalie line without its confirmation status or time: what must not change."""
+    return [re.sub(r",? ?\d{1,2}:\d{2} [AP]M ET", "", STATUS.sub("", l)) for l in lines]
+
+
+def verdict(base, now, listed):
+    """'' (keep watching) or the line to print. base/now: goalie lines; listed: watched players on an injury list."""
+    if listed:
+        return "ON INJURY REPORT " + "; ".join(listed)
+    if names_only(now) != names_only(base):
+        return "GOALIE CHANGE was " + " | ".join(base) + " -> now " + " | ".join(now)
+    if now and all(l.count("(Confirmed") == l.count(" vs ") + 1 for l in now):
+        return "ALL CONFIRMED " + " | ".join(now)
+    return ""
+
+
+def injuries(games, players, get=None):
+    """'Name Status' for each watched player on an ESPN injury list of the watched games."""
+    def fetch(url):
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return json.load(r)
+    get = get or fetch
+    out = set()
+    for lg, gid in games:
+        d = get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORT[lg]}/summary?event={gid}")
+        for t in d.get("injuries") or []:
+            for i in t.get("injuries") or []:
+                n = (i.get("athlete") or {}).get("displayName")
+                if n in players:
+                    out.add(f"{n} {i.get('status')}")
+    return sorted(out)
+
+
+def main(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    import pregame_brief as P
+    day = argv[1]
+    extra = [x.strip() for x in argv[argv.index("--players") + 1].split(",")] if "--players" in argv else []
+    every = int(argv[argv.index("--every") + 1]) if "--every" in argv else 600
+    hh, mm = (argv[argv.index("--until") + 1] if "--until" in argv else "23:50").split(":")
+    until = dt.datetime.combine(dt.date.fromisoformat(day), dt.time(int(hh), int(mm)), tzinfo=dt.timezone.utc)
+    folder = os.path.dirname(P.ticket_path(day))
+    players, games, teams = slip(folder, extra)
+    print(f"watching {len(players)} players in {len(games)} games, goalies for {sorted(teams) or 'every game'}", flush=True)
+    base = None
+    while dt.datetime.now(dt.timezone.utc) < until:
+        try:
+            now, listed = goalie_lines(P._goalies(day), teams), injuries(games, players)
+        except Exception as e:                    # one dead feed: try again next round
+            print(f"check failed ({type(e).__name__})", flush=True)
+            time.sleep(every)
+            continue
+        base = now if base is None else base
+        v = verdict(base, now, listed)
+        if v:
+            print(v, flush=True)
+            return 0
+        time.sleep(every)
+    print("DEADLINE nothing changed: " + " | ".join(base or []), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
