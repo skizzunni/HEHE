@@ -12631,33 +12631,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-04T02:28:08+00:00",
+      "checked_at": "2026-12-04T02:30:57+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (9 listed)"
       },
       "id": "nba:401910089",
       "league": "nba",
       "match": "UTAH @ POR",
       "pick": "Portland Trail Blazers",
       "price": "-423",
-      "price_at": "2026-12-04T02:18:59+00:00",
+      "price_at": "2026-12-04T02:30:37+00:00",
       "price_market": "moneyline",
       "price_ref": "35122503:0ML87504103_1",
-      "prob_at": "2026-12-04T02:18:59+00:00",
+      "prob_at": "2026-12-04T02:30:37+00:00",
       "rank": 2,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-04T03:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "312e0ae8138f",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (9 listed)"
      },
      "id": "nba:401910089",
      "league": "nba",
@@ -12711,10 +12711,15 @@
        "event": "news",
        "t": "2026-12-04T02:28:08+00:00",
        "what": "injury report not fetched or game summary unverifiable"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-04T02:30:57+00:00",
+       "what": "injury report checked (9 listed)"
       }
      ],
      "match": "UTAH @ POR",
-     "news_at": "2026-12-04T02:28:08+00:00",
+     "news_at": "2026-12-04T02:30:57+00:00",
      "pick": "Portland Trail Blazers",
      "price": "-406",
      "price_at": "2026-12-03T13:00:22+00:00",
@@ -12992,7 +12997,7 @@
    ],
    "candidate_news": {
     "epl": "2026-12-03T19:07:10+00:00",
-    "nba": "2026-12-04T02:28:08+00:00"
+    "nba": "2026-12-04T02:30:57+00:00"
    },
    "candidate_observations": {
     "nba:401910089": {
@@ -13003,48 +13008,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-04T02:28:08+00:00",
+      "checked_at": "2026-12-04T02:30:57+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (9 listed)"
       },
       "id": "nba:401910089",
       "league": "nba",
       "match": "UTAH @ POR",
       "pick": "Portland Trail Blazers",
       "price": "-423",
-      "price_at": "2026-12-04T02:18:59+00:00",
+      "price_at": "2026-12-04T02:30:37+00:00",
       "price_market": "moneyline",
       "price_ref": "35122503:0ML87504103_1",
-      "prob_at": "2026-12-04T02:18:59+00:00",
+      "prob_at": "2026-12-04T02:30:37+00:00",
       "rank": null,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-04T03:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "312e0ae8138f",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (9 listed)"
      },
      "id": "nba:401910089",
      "league": "nba",
      "log": [
       {
        "event": "news",
-       "t": "2026-12-04T02:28:08+00:00",
-       "what": "injury report not fetched or game summary unverifiable"
+       "t": "2026-12-04T02:30:57+00:00",
+       "what": "injury report checked (9 listed)"
       }
      ],
      "match": "UTAH @ POR",
-     "news_at": "2026-12-04T02:28:08+00:00",
+     "news_at": "2026-12-04T02:30:57+00:00",
      "pick": "Portland Trail Blazers",
      "price": "-423",
-     "price_at": "2026-12-04T02:18:59+00:00",
+     "price_at": "2026-12-04T02:30:37+00:00",
      "price_market": "moneyline",
      "price_ref": "35122503:0ML87504103_1",
      "side": "home",
@@ -13057,19 +13062,19 @@
     "nfl"
    ],
    "news": {
-    "nba": "2026-12-04T02:28:08+00:00",
+    "nba": "2026-12-04T02:30:57+00:00",
     "nfl": "2026-12-04T00:14:28+00:00",
     "nhl": "2026-12-03T23:51:26+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-04T00:14:28+00:00",
     "best_ceiling": 1.529,
-    "checks": 158,
-    "last": "2026-12-04T02:28:08+00:00",
+    "checks": 159,
+    "last": "2026-12-04T02:30:57+00:00",
     "max_ready": 3,
     "reasons": {
      "awaiting confirmed XIs": 127,
-     "awaiting this game's price after its lineup/news change": 13,
+     "awaiting this game's price after its lineup/news change": 14,
      "injury report not fetched or game summary unverifiable": 9
     }
    }
