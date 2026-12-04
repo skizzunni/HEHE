@@ -54,6 +54,13 @@ class UfcTabTest(unittest.TestCase):
         self.assertIn("Jafel Filho price -140 -> -240", what)
         self.assertEqual(U.changes(None, new, "t"), [])
 
+    def test_pick_split_into_grade_why_and_play(self):
+        self.assertEqual(U.split_pick("Lean: close fight, both chins hold | Play: Goes the distance -150"),
+                         {"grade": "Lean", "why": "close fight, both chins hold", "play": "Goes the distance -150"})
+        self.assertEqual(U.split_pick("Strong: wrestler vs a fighter with 40% TD defence"),
+                         {"grade": "Strong", "why": "wrestler vs a fighter with 40% TD defence"})
+        self.assertEqual(U.split_pick("no grade given"), {"why": "no grade given"})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3836,7 +3836,10 @@ function drawUfc(){
               : esc(r[0]) + ' ' + esc(r[1]))).join(", ")).join("<br>")
           + '</small></td></tr>' : '')
         + (b.pick ? '<tr><td colspan="2"><small class="note"><b>Pick: ' + esc(b.pick) + '</b>'
+          + (b.grade ? ' <span class="edge ' + (b.grade === "Strong" ? 'pos' : 'none') + '">' + esc(b.grade) + '</span>' : '')
           + (b.why ? ' &mdash; ' + esc(b.why) : '')
+          // a close fight's method / distance play (2026-12-04: "Need something for all fights")
+          + (b.play ? '<br><b>Play:</b> ' + esc(b.play) : '')
           + (b.winner ? (b.winner === b.pick ? ' &middot; <span class="edge pos">won</span>' : ' &middot; <span class="edge neg">lost</span>') : '')
           + '</small></td></tr>' : '')
         + '</tbody></table>').join("")

@@ -178,6 +178,23 @@ def bout(c, today, fetch, prices, market_get=None):
                 state=st.get("state"), winner=winner, a=side[0], b=side[1], markets=markets)
 
 
+def split_pick(text):
+    """'Lean: close fight, both chins hold | Play: Goes the distance -150' ->
+    {grade: 'Lean', why: 'close fight, both chins hold', play: 'Goes the distance -150'}.
+    2026-12-04, user: "If the fight is close. There is like other options for
+    example like ko, decision ... Need something for all fights tho" -- the tab
+    shows the play for a close fight on its own line, not buried in the reason."""
+    out = {}
+    m = re.match(r"\s*(Strong|Lean)\s*:\s*(.*)$", text, re.S)
+    if m:
+        out["grade"], text = m.group(1), m.group(2)
+    why, _, play = text.partition("| Play:")
+    out["why"] = why.strip()
+    if play.strip():
+        out["play"] = play.strip()
+    return out
+
+
 def _cents(p):
     try:
         v = int(str(p).replace("+", ""))
@@ -240,7 +257,8 @@ def build(today=None, n=2, fetch=None, prices=None, prev=None, picks=None, now=N
         for b in card["bouts"]:
             for s in ("a", "b"):
                 if b[s]["name"] in P:
-                    b["pick"], b["why"] = b[s]["name"], P[b[s]["name"]]
+                    b["pick"], b["why"] = b[s]["name"], str(P[b[s]["name"]])
+                    b.update(split_pick(b["why"]))
         card["changes"] = (old.get(card["id"], {}).get("changes") or []) + changes(old.get(card["id"]), card, when)
         out.append(card)
     return dict(built=when, cards=out)
