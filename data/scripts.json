@@ -1,6 +1,6 @@
 {
  "day": "12-03",
- "built": "2026-12-04 03:01 UTC",
+ "built": "2026-12-04 03:19 UTC",
  "tickets": [
   {
    "name": "Script ticket",
@@ -23,19 +23,19 @@
      "label": "Patrick Mahomes: 225+ Passing Yards",
      "price": "-188",
      "result": "",
-     "note": "so far: had 218 -- needs 7 more"
+     "note": "so far: had 233 -- line reached, settles at the final"
     },
     {
      "label": "Matthew Stafford: 200+ Passing Yards",
      "price": "-174",
      "result": "",
-     "note": "so far: had 82 -- needs 118 more"
+     "note": "so far: had 101 -- needs 99 more"
     },
     {
      "label": "Blake Corum: 70+ Rushing Yards",
      "price": "-114",
      "result": "",
-     "note": "so far: had 82 -- line reached, settles at the final"
+     "note": "so far: had 81 -- line reached, settles at the final"
     },
     {
      "label": "Travis Kelce: 40+ Receiving Yards",
@@ -59,7 +59,7 @@
      "label": "Josh Downs: 30+ Receiving Yards",
      "price": "-180",
      "result": "",
-     "note": "so far: had 64 -- line reached, settles at the final"
+     "note": "so far: had 73 -- line reached, settles at the final"
     }
    ],
    "result": "open",
@@ -86,19 +86,19 @@
      "label": "Patrick Mahomes: 250+ Passing Yards",
      "price": "+100",
      "result": "",
-     "note": "so far: had 218 -- needs 32 more"
+     "note": "so far: had 233 -- needs 17 more"
     },
     {
      "label": "Matthew Stafford: 225+ Passing Yards",
      "price": "+114",
      "result": "",
-     "note": "so far: had 82 -- needs 143 more"
+     "note": "so far: had 101 -- needs 124 more"
     },
     {
      "label": "Blake Corum: 70+ Rushing Yards",
      "price": "-114",
      "result": "",
-     "note": "so far: had 82 -- line reached, settles at the final"
+     "note": "so far: had 81 -- line reached, settles at the final"
     },
     {
      "label": "Travis Kelce: 50+ Receiving Yards",
@@ -122,7 +122,7 @@
      "label": "Josh Downs: 40+ Receiving Yards",
      "price": "+110",
      "result": "",
-     "note": "so far: had 64 -- line reached, settles at the final"
+     "note": "so far: had 73 -- line reached, settles at the final"
     }
    ],
    "result": "open",
@@ -136,29 +136,29 @@
     {
      "label": "Patrick Mahomes: 225+ Passing Yards",
      "price": "-188",
-     "result": "",
-     "note": "so far: had 218 -- needs 7 more"
+     "result": "open",
+     "note": "so far: had 233 -- line reached, settles at the final"
     },
     {
      "label": "Donovan Mitchell: 25+ Points",
      "price": "-230",
-     "result": "",
-     "note": "so far: had 22 in 30 min -- needs 3 more"
+     "result": "open",
+     "note": "so far: had 22 in 34 min -- needs 3 more"
     },
     {
      "label": "Anthony Davis: 20+ Points",
      "price": "-230",
-     "result": "",
-     "note": "so far: had 19 in 37 min -- needs 1 more"
+     "result": "lost",
+     "note": "had 19 in 37 min -- short by 1"
     },
     {
      "label": "Keyonte George: 20+ Points",
      "price": "-162",
-     "result": "",
-     "note": ""
+     "result": "open",
+     "note": "so far: had 3 in 4 min -- needs 17 more"
     }
    ],
-   "result": "open",
+   "result": "lost",
    "starts": "2026-12-04T00:30Z"
   }
  ],
@@ -173,10 +173,10 @@
  ],
  "injuries": [],
  "misses": [
-  "85 lost legs:",
-  "by market: nhl Shots on Goal 20, nba Points 14, nba Assists 8, nba Pts + Reb + Ast 7, nba Pts + Ast 6, nba Reb + Ast 6, nba Rebounds 5, nfl Receiving Yards 5, nba ml 4, nfl Receptions 3, nba Pts + Reb 2, nfl Passing Yards 2, nba Threes Made 1, nfl Rushing Yards 1, nfl ml 1",
-  "games those legs were in went: under 51, over 34",
-  "Script legs lost: 12 -- by 1-2: 4, by 3-5: 3, by 6+: 5"
+  "87 lost legs:",
+  "by market: nhl Shots on Goal 21, nba Points 15, nba Assists 8, nba Pts + Reb + Ast 7, nba Pts + Ast 6, nba Reb + Ast 6, nba Rebounds 5, nfl Receiving Yards 5, nba ml 4, nfl Receptions 3, nba Pts + Reb 2, nfl Passing Yards 2, nba Threes Made 1, nfl Rushing Yards 1, nfl ml 1",
+  "games those legs were in went: under 52, over 35",
+  "Script legs lost: 13 -- by 1-2: 5, by 3-5: 3, by 6+: 5"
  ],
  "last_check": {
   "at": "6:45 PM ET",
