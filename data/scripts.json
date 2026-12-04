@@ -1,6 +1,6 @@
 {
  "day": "12-04",
- "built": "2026-12-04 13:13 UTC",
+ "built": "2026-12-04 23:51 UTC",
  "tickets": [
   {
    "name": "Script ticket",
@@ -43,8 +43,10 @@
    "result": "open",
    "starts": "2026-12-05T00:00Z",
    "split": "PHI 1, NYI 1, BUF 1",
-   "gambly": "https://gambly.com/share-bet/UM3K6HptKkWg9qLCtCwy2Q",
-   "gambly_at": "2026-12-04 13:12 UTC"
+   "gambly_off": {
+    "at": "2026-12-04 23:49 UTC",
+    "why": "New York Islanders: price -178 -> -156"
+   }
   },
   {
    "name": "Script ticket, big",
@@ -95,8 +97,10 @@
    "result": "open",
    "starts": "2026-12-05T00:00Z",
    "split": "PHI 1, NYI 1, BUF 1",
-   "gambly": "https://gambly.com/share-bet/yDQ3WP4OgEugQmUiLlLmDw",
-   "gambly_at": "2026-12-04 13:13 UTC"
+   "gambly_off": {
+    "at": "2026-12-04 23:49 UTC",
+    "why": "New York Islanders: price -178 -> -156"
+   }
   },
   {
    "name": "One-game script",
@@ -117,7 +121,8 @@
      "result": "",
      "note": "",
      "fd": "736.200612965:23316221",
-     "now": ""
+     "now": "-122",
+     "moved": "longer"
     },
     {
      "label": "Joel Embiid: 20+ Points",
@@ -125,7 +130,8 @@
      "result": "",
      "note": "",
      "fd": "736.200612965:8520903",
-     "now": ""
+     "now": "-340",
+     "moved": "shorter"
     },
     {
      "label": "Jalen Johnson: 20+ Points",
@@ -133,7 +139,8 @@
      "result": "",
      "note": "",
      "fd": "736.200612965:36981627",
-     "now": ""
+     "now": "-260",
+     "moved": "shorter"
     },
     {
      "label": "LeBron James: 20+ Points",
@@ -141,7 +148,8 @@
      "result": "",
      "note": "",
      "fd": "736.200612965:4551513",
-     "now": ""
+     "now": "+132",
+     "moved": "longer"
     },
     {
      "label": "Onyeka Okongwu: 15+ Points",
@@ -149,7 +157,8 @@
      "result": "",
      "note": "",
      "fd": "736.200612953:28305698",
-     "now": ""
+     "now": "-106",
+     "moved": "longer"
     },
     {
      "label": "VJ Edgecombe: 15+ Points",
@@ -157,14 +166,18 @@
      "result": "",
      "note": "",
      "fd": "736.200612953:75784931",
-     "now": ""
+     "now": "+126",
+     "moved": "longer"
     }
    ],
    "result": "open",
    "starts": "2026-12-05T00:00Z",
    "split": "PHI 4, ATL 3",
-   "gambly": "https://gambly.com/share-bet/rt4dA4mT40i3_Jl3SnSdqw",
-   "gambly_at": "2026-12-04 13:13 UTC"
+   "pays_now": "59.8",
+   "gambly_off": {
+    "at": "2026-12-04 23:50 UTC",
+    "why": "Nickeil Alexander-Walker: not on the slip; Joel Embiid: price -290 -> -340; Onyeka Okongwu: not on the slip"
+   }
   },
   {
    "name": "One-game script, big",
@@ -185,7 +198,8 @@
      "result": "",
      "note": "",
      "fd": "736.200612965:23316221",
-     "now": ""
+     "now": "-122",
+     "moved": "longer"
     },
     {
      "label": "Joel Embiid: 25+ Points",
@@ -193,7 +207,8 @@
      "result": "",
      "note": "",
      "fd": "736.200612982:8520903",
-     "now": ""
+     "now": "-104",
+     "moved": "shorter"
     },
     {
      "label": "Jalen Johnson: 25+ Points",
@@ -201,7 +216,8 @@
      "result": "",
      "note": "",
      "fd": "736.200612982:36981627",
-     "now": ""
+     "now": "+128",
+     "moved": "shorter"
     },
     {
      "label": "LeBron James: 20+ Points",
@@ -209,7 +225,8 @@
      "result": "",
      "note": "",
      "fd": "736.200612965:4551513",
-     "now": ""
+     "now": "+132",
+     "moved": "longer"
     },
     {
      "label": "Onyeka Okongwu: 15+ Points",
@@ -217,7 +234,8 @@
      "result": "",
      "note": "",
      "fd": "736.200612953:28305698",
-     "now": ""
+     "now": "-106",
+     "moved": "longer"
     },
     {
      "label": "VJ Edgecombe: 15+ Points",
@@ -225,14 +243,18 @@
      "result": "",
      "note": "",
      "fd": "736.200612953:75784931",
-     "now": ""
+     "now": "+126",
+     "moved": "longer"
     }
    ],
    "result": "open",
    "starts": "2026-12-05T00:00Z",
    "split": "PHI 4, ATL 3",
-   "gambly": "https://gambly.com/share-bet/RVy_tyO1nkOkpLrFzevXDQ",
-   "gambly_at": "2026-12-04 13:13 UTC"
+   "pays_now": "149.3",
+   "gambly_off": {
+    "at": "2026-12-04 23:50 UTC",
+    "why": "Nickeil Alexander-Walker: not on the slip; Onyeka Okongwu: not on the slip"
+   }
   },
   {
    "name": "Script ticket, all games (points)",
@@ -253,12 +275,14 @@
      "result": "",
      "note": "",
      "fd": "736.200595206:51589519",
-     "now": ""
+     "now": "-102",
+     "moved": "longer"
     }
    ],
    "result": "open",
    "starts": "2026-12-05T00:00Z",
-   "split": "PHI 1, SA 1"
+   "split": "PHI 1, SA 1",
+   "pays_now": "3.6"
   }
  ],
  "record": [
