@@ -3844,6 +3844,9 @@ function lastCheck(tickets, now){
   return '<p class="note">Last check before betting: about ' + esc(at) + ' ET, 15 minutes before the first game '
     + '(injuries and prices re-checked; any swap is posted here).</p>';
 }
+function legReached(L){
+  return !L.result && /line reached/.test(L.note || "");
+}
 function drawScripts(){
   if(SCR === null && SCRERR === null){
     panel.innerHTML = '<p class="empty">Loading the script tickets&hellip;</p>';
@@ -3879,8 +3882,10 @@ function drawScripts(){
         + (L.now ? '<br><small class="note">now ' + esc(L.now)
           // which way FanDuel moved since the build: toward the leg or away
           + (L.moved === "shorter" ? ', moved toward it' : L.moved === "longer" ? ', drifted away' : '') + '</small>' : '') + '</td><td class="num'
-        + (L.result === "won" ? ' edge pos' : L.result === "lost" ? ' edge neg' : ' none') + '">'
-        + esc(L.result || "open") + '</td></tr>').join("")
+        // a live leg already over its line reads "reached" (green) until the final
+        // settles it (2026-12-04: Rice and Downs were past 40 but showed "open")
+        + (L.result === "won" || legReached(L) ? ' edge pos' : L.result === "lost" ? ' edge neg' : ' none') + '">'
+        + esc(legReached(L) ? "reached" : (L.result || "open")) + '</td></tr>').join("")
       + '</tbody></table><p class="note">' + (t.legs || []).length + ' legs'
       + legTally(t.legs || []) + ', pays about '
       + esc(t.pays) + 'x as one ticket'
