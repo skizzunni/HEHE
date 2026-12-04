@@ -93,6 +93,15 @@ def injuries(games, players, get=None):
     return sorted(out)
 
 
+def deadline(day, hhmm):
+    """--until as a UTC datetime. An ET evening slate runs past midnight UTC, so a time
+    before noon UTC is the next calendar day (Dec 4: '01:05' read as the morning of the
+    slate's own date ended the watch at once)."""
+    hh, mm = (int(x) for x in hhmm.split(":"))
+    d = dt.date.fromisoformat(day) + dt.timedelta(days=1 if hh < 12 else 0)
+    return dt.datetime.combine(d, dt.time(hh, mm), tzinfo=dt.timezone.utc)
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
@@ -101,8 +110,7 @@ def main(argv):
     day = argv[1]
     extra = [x.strip() for x in argv[argv.index("--players") + 1].split(",")] if "--players" in argv else []
     every = int(argv[argv.index("--every") + 1]) if "--every" in argv else 600
-    hh, mm = (argv[argv.index("--until") + 1] if "--until" in argv else "23:50").split(":")
-    until = dt.datetime.combine(dt.date.fromisoformat(day), dt.time(int(hh), int(mm)), tzinfo=dt.timezone.utc)
+    until = deadline(day, argv[argv.index("--until") + 1] if "--until" in argv else "23:50")
     folder = os.path.dirname(P.ticket_path(day))
     players, games, teams = slip(folder, extra)
     print(f"watching {len(players)} players in {len(games)} games, goalies for {sorted(teams) or 'every game'}", flush=True)

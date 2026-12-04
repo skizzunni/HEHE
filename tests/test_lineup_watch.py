@@ -40,6 +40,10 @@ class LineupWatch(unittest.TestCase):
         self.assertIn("Islanders", teams)
         self.assertEqual(W.goalie_lines(NYI + "\n" + VAN + "\nNo other line", {"Islanders"}), [NYI])
 
+    def test_deadline_rolls_past_midnight_utc(self):
+        self.assertEqual(W.deadline("2026-12-04", "01:05").isoformat(), "2026-12-05T01:05:00+00:00")
+        self.assertEqual(W.deadline("2026-12-04", "23:50").isoformat(), "2026-12-04T23:50:00+00:00")
+
     def test_injuries_only_watched_players(self):
         get = lambda url: {"injuries": [{"injuries": [{"athlete": {"displayName": "Joel Embiid"}, "status": "Questionable"},
                                                       {"athlete": {"displayName": "Someone Else"}, "status": "Out"}]}]}
