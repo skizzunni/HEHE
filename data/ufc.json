@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04 13:57 UTC",
+ "built": "2026-12-04 16:15 UTC",
  "cards": [
   {
    "id": "600062700",
@@ -703,7 +703,7 @@
      "pick": "Islam Dulatov",
      "why": "both are knockout fighters (Dulatov 8 KOs, Chokheli 12) and neither wrestles",
      "grade": "Lean",
-     "play": "Ends by KO/TKO -290"
+     "play": "Fight doesn't go the distance -530 (Ends by KO/TKO -290 on FanDuel)"
     },
     {
      "id": "401933599",
@@ -874,7 +874,11 @@
         "736.200502042:8348388"
        ]
       ]
-     }
+     },
+     "pick": "Akbar Abdullaev",
+     "why": "14-0 with 13 knockouts; Santos hasn't fought in a year",
+     "grade": "Lean",
+     "play": "Fight doesn't go the distance -230"
     },
     {
      "id": "401933600",
@@ -1617,7 +1621,7 @@
       "flags": [
        "opponent on 5-fight win streak"
       ],
-      "price": "-130",
+      "price": "-128",
       "ref": "736.198978486:73068452"
      },
      "b": {
@@ -1659,10 +1663,93 @@
       "flags": [
        "opponent on 5-fight win streak"
       ],
-      "price": "+106",
+      "price": "+104",
       "ref": "736.198978486:102282961"
      },
-     "markets": {}
+     "markets": {
+      "ends": [
+       [
+        "KO/TKO",
+        "-290",
+        "736.200885320:7156228"
+       ],
+       [
+        "Submission",
+        "+1000",
+        "736.200885320:7156230"
+       ],
+       [
+        "Points",
+        "+310",
+        "736.200885320:12351129"
+       ]
+      ],
+      "distance": [
+       [
+        "Yes",
+        "+320",
+        "736.200885312:7156226"
+       ],
+       [
+        "No",
+        "-460",
+        "736.200885312:7675406"
+       ]
+      ],
+      "rounds": [
+       [
+        "Over 1.5",
+        "+170",
+        "736.200885313:10968684"
+       ],
+       [
+        "Under 1.5",
+        "-210",
+        "736.200885313:10968685"
+       ]
+      ],
+      "method": [
+       [
+        "Matthieu Duclos by KO/TKO",
+        "+145",
+        "736.200885318:105838059"
+       ],
+       [
+        "Modestino Rodrigues by KO/TKO",
+        "+170",
+        "736.200885318:102347142"
+       ],
+       [
+        "Matthieu Duclos by Points",
+        "+600",
+        "736.200885318:105838068"
+       ],
+       [
+        "Modestino Rodrigues by Points",
+        "+800",
+        "736.200885318:102347153"
+       ],
+       [
+        "Modestino Rodrigues by Submission",
+        "+1700",
+        "736.200885318:102347152"
+       ],
+       [
+        "Matthieu Duclos by Submission",
+        "+1700",
+        "736.200885318:105838069"
+       ],
+       [
+        "Draw",
+        "+5000",
+        "736.200885318:8348388"
+       ]
+      ]
+     },
+     "pick": "Matthieu Letho Duclos",
+     "why": "Rodrigues won all 8 of his fights by knockout and Letho Duclos has 9 KOs, both strikers",
+     "grade": "Lean",
+     "play": "Fight doesn't go the distance -460"
     },
     {
      "id": "401933601",
@@ -1710,7 +1797,7 @@
        "lost last fight",
        "lost 4 of last 5"
       ],
-      "price": "+112",
+      "price": "+116",
       "ref": "736.198978451:24526253"
      },
      "b": {
@@ -1752,10 +1839,89 @@
       "flags": [
        "lost last fight"
       ],
-      "price": "-138",
+      "price": "-142",
       "ref": "736.198978451:48636990"
      },
-     "markets": {},
+     "markets": {
+      "method": [
+       [
+        "Jafel Filho by Points",
+        "+260",
+        "736.200885620:53752109"
+       ],
+       [
+        "Jafel Filho by Submission",
+        "+290",
+        "736.200885620:53752110"
+       ],
+       [
+        "Bruno Silva by Points",
+        "+330",
+        "736.200885620:26335896"
+       ],
+       [
+        "Bruno Silva by KO/TKO",
+        "+500",
+        "736.200885620:26335897"
+       ],
+       [
+        "Bruno Silva by Submission",
+        "+750",
+        "736.200885620:26335898"
+       ],
+       [
+        "Jafel Filho by KO/TKO",
+        "+900",
+        "736.200885620:53752112"
+       ],
+       [
+        "Draw",
+        "+5000",
+        "736.200885620:8348388"
+       ]
+      ],
+      "distance": [
+       [
+        "Yes",
+        "+104",
+        "736.200885630:7156226"
+       ],
+       [
+        "No",
+        "-132",
+        "736.200885630:7675406"
+       ]
+      ],
+      "rounds": [
+       [
+        "Over 2.5",
+        "-118",
+        "736.200885632:10968684"
+       ],
+       [
+        "Under 2.5",
+        "-102",
+        "736.200885632:10968685"
+       ]
+      ],
+      "ends": [
+       [
+        "KO/TKO",
+        "+310",
+        "736.200885624:7156228"
+       ],
+       [
+        "Submission",
+        "+180",
+        "736.200885624:7156230"
+       ],
+       [
+        "Points",
+        "-105",
+        "736.200885624:12351129"
+       ]
+      ]
+     },
      "pick": "Jafel Filho",
      "why": "11 submission wins; Bruno Silva is 36 and lost 4 of his last 5",
      "grade": "Strong"
@@ -1806,7 +1972,7 @@
        "lost last fight",
        "opponent on 5-fight win streak"
       ],
-      "price": "+112",
+      "price": "+114",
       "ref": "736.198978472:103027671"
      },
      "b": {
@@ -1848,10 +2014,89 @@
       "flags": [
        "gives up 5\" of reach"
       ],
-      "price": "-138",
+      "price": "-134",
       "ref": "736.198978472:102380177"
      },
-     "markets": {},
+     "markets": {
+      "ends": [
+       [
+        "KO/TKO",
+        "+190",
+        "736.200886167:7156228"
+       ],
+       [
+        "Submission",
+        "+460",
+        "736.200886167:7156230"
+       ],
+       [
+        "Points",
+        "-140",
+        "736.200886167:12351129"
+       ]
+      ],
+      "distance": [
+       [
+        "Yes",
+        "-128",
+        "736.200886162:7156226"
+       ],
+       [
+        "No",
+        "+100",
+        "736.200886162:7675406"
+       ]
+      ],
+      "method": [
+       [
+        "Pavel Andrusca by Points",
+        "+210",
+        "736.200886175:102465921"
+       ],
+       [
+        "Mehemmedeli Osmanli by Points",
+        "+300",
+        "736.200886175:103142085"
+       ],
+       [
+        "Pavel Andrusca by KO/TKO",
+        "+300",
+        "736.200886175:102465908"
+       ],
+       [
+        "Mehemmedeli Osmanli by Submission",
+        "+550",
+        "736.200886175:103142098"
+       ],
+       [
+        "Mehemmedeli Osmanli by KO/TKO",
+        "+750",
+        "736.200886175:103142099"
+       ],
+       [
+        "Pavel Andrusca by Submission",
+        "+2000",
+        "736.200886175:102465906"
+       ],
+       [
+        "Draw",
+        "+5000",
+        "736.200886175:8348388"
+       ]
+      ],
+      "rounds": [
+       [
+        "Over 2.5",
+        "-152",
+        "736.200886174:10968684"
+       ],
+       [
+        "Under 2.5",
+        "+124",
+        "736.200886174:10968685"
+       ]
+      ]
+     },
      "pick": "Pavel Andrusca",
      "why": "9-0 and takes it down 4 times a fight; Osmanli is 22 and coming off a loss",
      "grade": "Strong"
@@ -1902,7 +2147,7 @@
        "405 days since last fight",
        "lost last fight"
       ],
-      "price": "+142",
+      "price": "+154",
       "ref": "736.198978454:71293282"
      },
      "b": {
@@ -1944,10 +2189,89 @@
       "flags": [
        "lost last fight"
       ],
-      "price": "-176",
+      "price": "-184",
       "ref": "736.198978454:59920268"
      },
-     "markets": {},
+     "markets": {
+      "method": [
+       [
+        "Marco Tulio by KO/TKO",
+        "+170",
+        "736.200886653:59930294"
+       ],
+       [
+        "Marco Tulio by Points",
+        "+260",
+        "736.200886653:59930267"
+       ],
+       [
+        "Junyong Park by Points",
+        "+310",
+        "736.200886653:71663824"
+       ],
+       [
+        "Junyong Park by Submission",
+        "+700",
+        "736.200886653:71663839"
+       ],
+       [
+        "Junyong Park by KO/TKO",
+        "+1200",
+        "736.200886653:71663838"
+       ],
+       [
+        "Marco Tulio by Submission",
+        "+1800",
+        "736.200886653:59930282"
+       ],
+       [
+        "Draw",
+        "+5000",
+        "736.200886653:8348388"
+       ]
+      ],
+      "ends": [
+       [
+        "KO/TKO",
+        "+130",
+        "736.200886656:7156228"
+       ],
+       [
+        "Submission",
+        "+550",
+        "736.200886656:7156230"
+       ],
+       [
+        "Points",
+        "-110",
+        "736.200886656:12351129"
+       ]
+      ],
+      "distance": [
+       [
+        "Yes",
+        "+102",
+        "736.200886658:7156226"
+       ],
+       [
+        "No",
+        "-130",
+        "736.200886658:7675406"
+       ]
+      ],
+      "rounds": [
+       [
+        "Over 2.5",
+        "-128",
+        "736.200886657:10968684"
+       ],
+       [
+        "Under 2.5",
+        "+106",
+        "736.200886657:10968685"
+       ]
+      ]
+     },
      "pick": "Marco Tulio",
      "why": "5 knockdowns in his last 5 and 10 KO wins; Park is 35, off a loss and out over a year",
      "grade": "Strong"
@@ -1999,7 +2323,7 @@
        "lost 3 of last 5",
        "opponent on 5-fight win streak"
       ],
-      "price": "+210",
+      "price": "+235",
       "ref": "736.200364777:64754686"
      },
      "b": {
@@ -2041,17 +2365,100 @@
       "flags": [
        "1085 days since last fight"
       ],
-      "price": "-265",
+      "price": "-290",
       "ref": "736.200364777:105760492"
      },
-     "markets": {}
+     "markets": {
+      "ends": [
+       [
+        "KO/TKO",
+        "-170",
+        "736.200887520:7156228"
+       ],
+       [
+        "Submission",
+        "+1100",
+        "736.200887520:7156230"
+       ],
+       [
+        "Points",
+        "+160",
+        "736.200887520:12351129"
+       ]
+      ],
+      "rounds": [
+       [
+        "Over 2.5",
+        "+128",
+        "736.200887513:10968684"
+       ],
+       [
+        "Under 2.5",
+        "-156",
+        "736.200887513:10968685"
+       ]
+      ],
+      "method": [
+       [
+        "Anvarbek Daniyalbekov by KO/TKO",
+        "+125",
+        "736.200887515:105811107"
+       ],
+       [
+        "Anvarbek Daniyalbekov by Points",
+        "+260",
+        "736.200887515:105811109"
+       ],
+       [
+        "Robert Bryczek by KO/TKO",
+        "+400",
+        "736.200887515:65816059"
+       ],
+       [
+        "Robert Bryczek by Points",
+        "+800",
+        "736.200887515:65816045"
+       ],
+       [
+        "Anvarbek Daniyalbekov by Submission",
+        "+1300",
+        "736.200887515:105811111"
+       ],
+       [
+        "Robert Bryczek by Submission",
+        "+2700",
+        "736.200887515:65816053"
+       ],
+       [
+        "Draw",
+        "+5000",
+        "736.200887515:8348388"
+       ]
+      ],
+      "distance": [
+       [
+        "Yes",
+        "+172",
+        "736.200887519:7156226"
+       ],
+       [
+        "No",
+        "-225",
+        "736.200887519:7675406"
+       ]
+      ]
+     },
+     "pick": "Anvarbek Daniyalbekov",
+     "why": "8-0, all by knockout; Bryczek has 12 KO wins and is 36",
+     "grade": "Lean",
+     "play": "Fight doesn't go the distance -225"
     }
    ],
    "links": {
-    "Ticket": "https://gambly.com/share-bet/guacAEr6RU6YfF5GrNLDEg"
+    "Ticket": "https://gambly.com/share-bet/qQBr_MhvTEqfZ_MIDcPOiQ"
    },
    "links_at": {
-    "Ticket": "2026-12-04 13:34 UTC"
+    "Ticket": "2026-12-04 16:15 UTC"
    },
    "link_legs": {
     "Ticket": {
@@ -2062,15 +2469,15 @@
       },
       {
        "text": "Marco Tulio to win vs JunYong Park",
-       "price": "-176"
+       "price": "-184"
       },
       {
        "text": "Jafel Filho to win vs Bruno Silva",
-       "price": "-138"
+       "price": "-142"
       },
       {
        "text": "Pavel Andrusca to win vs Mehemmedeli Osmanli",
-       "price": "-138"
+       "price": "-134"
       },
       {
        "text": "Israel Adesanya vs Roman Kopylov: doesn't go the distance",
@@ -2079,9 +2486,41 @@
       {
        "text": "Yaroslav Amosov vs Ian Machado Garry: goes the distance",
        "price": "-188"
+      },
+      {
+       "text": "Gabriel Santos vs Luke Riley: doesn't go the distance",
+       "price": "-174"
+      },
+      {
+       "text": "Levan Chokheli vs Islam Dulatov: doesn't go the distance",
+       "price": "-530"
+      },
+      {
+       "text": "Mairon Santos vs Akbar Abdullaev: doesn't go the distance",
+       "price": "-230"
+      },
+      {
+       "text": "Uran Satybaldiev vs Ivan Gnizditskiy: doesn't go the distance",
+       "price": "-310"
+      },
+      {
+       "text": "Abdul Hussein to win vs Hecher Sosa",
+       "price": "-188"
+      },
+      {
+       "text": "Mateusz R\u0119becki to win vs Elves Brener",
+       "price": "-134"
+      },
+      {
+       "text": "Matthieu Letho Duclos vs Modestino Rodrigues: doesn't go the distance",
+       "price": "-460"
+      },
+      {
+       "text": "Robert Bryczek vs Anvarbek Daniyalbekov: doesn't go the distance",
+       "price": "-225"
       }
      ],
-     "pays": 18.0
+     "pays": 295.6
     }
    },
    "changes": []
