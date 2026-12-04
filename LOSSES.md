@@ -3,7 +3,7 @@
 Written by `tools/forward_check.py --losses --save LOSSES.md` after each night's grading.
 
 ```
-82 lost legs:
+102 lost legs:
   11-24 [wide] Jamal Murray: 4+ Assists -1000, game went under by 13.5
   11-25 [wide] Alexis Lafreniere: 1+ Shots on Goal -1500, game went under by 0.5
   11-25 [wide] Brandon Miller: 2+ Assists -900, game went under by 5.5
@@ -86,6 +86,26 @@ Written by `tools/forward_check.py --losses --save LOSSES.md` after each night's
   12-02 [script + script, core 4] Zion Williamson: 20+ Points -194, game went over by 21.5
   12-02 [script, big] Zion Williamson: 25+ Points +154, game went over by 21.5
   12-02 [script, Pts + Reb + Ast] Zion Williamson: 30+ Pts + Reb + Ast -170, game went over by 21.5
-by market: nhl Shots on Goal 17, nba Points 14, nba Assists 8, nba Pts + Reb + Ast 7, nba Pts + Ast 6, nba Reb + Ast 6, nba Rebounds 5, nfl Receiving Yards 5, nba ml 4, nfl Receptions 3, nba Pts + Reb 2, nfl Passing Yards 2, nba Threes Made 1, nfl Rushing Yards 1, nfl ml 1
-games those legs were in went: under 50, over 32
+  12-03 [script, all games] Anthony Davis: 20+ Points -230, game went over by 14.5
+  12-03 [script + script, big] Blake Corum: anytime TD -115, game went under by 16.5
+  12-03 [safest + wide] Carter Verhaeghe: 1+ Shots on Goal -1600, game went under by 3.5
+  12-03 [script, all games] Donovan Mitchell: 25+ Points -230, game went under by 16.5
+  12-03 [safest + wide] Dylan Cozens: 1+ Shots on Goal -1600, game went over by 0.5
+  12-03 [safest] Evan Bouchard: 1+ Shots on Goal -2200, game went under by 0.5
+  12-03 [wide] Josh Giddey: 6+ Assists -1400, game went under by 16.5
+  12-03 [script, all games] Keyonte George: 20+ Points -162, game went over by 0.5
+  12-03 [script] Konata Mumpfield: 40+ Receiving Yards -154, game went under by 16.5
+  12-03 [script, big] Konata Mumpfield: 50+ Receiving Yards +114, game went under by 16.5
+  12-03 [safest + wide] Luke Evangelista: 1+ Shots on Goal -1500, game went over by 0.5
+  12-03 [wide] Mathew Barzal: 1+ Shots on Goal -1300, game went under by 0.5
+  12-03 [wide] Matthew Stafford: 150+ Passing Yards -750, game went under by 16.5
+  12-03 [script] Matthew Stafford: 200+ Passing Yards -174, game went under by 16.5
+  12-03 [script, big] Matthew Stafford: 225+ Passing Yards +114, game went under by 16.5
+  12-03 [safest + wide] Rasmus Dahlin: 1+ Shots on Goal -2200, game went under by 2.5
+  12-03 [safest] Travis Kelce: 15+ Receiving Yards -1600, game went under by 16.5
+  12-03 [wide] Travis Kelce: 20+ Receiving Yards -850, game went under by 16.5
+  12-03 [script] Travis Kelce: 40+ Receiving Yards -182, game went under by 16.5
+  12-03 [script, big] Travis Kelce: 50+ Receiving Yards -102, game went under by 16.5
+by market: nhl Shots on Goal 23, nba Points 17, nfl Receiving Yards 11, nba Assists 9, nba Pts + Reb + Ast 7, nba Pts + Ast 6, nba Reb + Ast 6, nba Rebounds 5, nfl Passing Yards 5, nba ml 4, nfl Receptions 3, nba Pts + Reb 2, nba Threes Made 1, nfl Anytime Touchdown Scorer 1, nfl Rushing Yards 1, nfl ml 1
+games those legs were in went: under 66, over 36
 ```
