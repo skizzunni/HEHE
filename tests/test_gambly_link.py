@@ -79,6 +79,12 @@ def _ticket(tmp_path):
     # a rebuild that fails takes the stale link down
     url, why = G.refresh(str(tmp_path), run=lambda a: slip(GOOD[:1] + [("Victor Wembanyama", -1800.0, 29.5, "over", None)]))["ticket_script.json"]
     assert url is None and "Wembanyama" in why and not os.path.exists(str(p) + ".gambly")
+    import publish_scripts as P
+    off = P.gambly_off(str(p))
+    assert off and "Wembanyama" in off["why"] and off["at"].endswith(" UTC")
+    # a later good build clears it
+    G.ticket(str(p), run=lambda a: slip(GOOD))
+    assert P.gambly_off(str(p)) is None and os.path.exists(str(p) + ".gambly")
 
 
 def _ufc(tmp_path):

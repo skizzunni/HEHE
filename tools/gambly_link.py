@@ -217,11 +217,19 @@ def ticket(path, run=None):
         legs = json.load(f)
     url, why, saved = link(ask_for([leg_text(L) for L in legs]), legs, run)
     side = path + ".gambly"
+    off = path + ".gambly_off"
     if url:
         with open(side, "w") as f:
             f.write(url + "\n" + _stamp(saved) + "\n")
-    elif os.path.exists(side):
-        os.remove(side)
+        if os.path.exists(off):
+            os.remove(off)
+    else:
+        if os.path.exists(side):
+            os.remove(side)
+        # why there is no link, and since when: the Scripts tab says so instead of
+        # leaving the user to wonder where the link went (price ran, line pulled)
+        with open(off, "w") as f:
+            f.write(dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC") + "\n" + why[:200] + "\n")
     return url, why
 
 

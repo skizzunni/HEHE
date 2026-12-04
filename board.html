@@ -3988,7 +3988,10 @@ function drawScripts(){
       + (/^https:\/\/gambly\.com\/share-bet\/[\w-]+$/.test(t.gambly || "") ? '<p class="note"><a href="' + esc(t.gambly)
         + '" target="_blank" rel="noopener"><strong>Open this ticket on Gambly</strong></a>'
         // Gambly snapshots FanDuel when the slip is built: say when, so a moved line is no surprise
-        + (t.gambly_at ? ' (lines as of ' + esc(etTime(t.gambly_at)) + ')' : '') + '</p>' : '')
+        + (t.gambly_at ? ' (lines as of ' + esc(etTime(t.gambly_at)) + ')' : '') + '</p>'
+        // the slip did not match the ticket at the last build: say why, never a stale link
+        : t.gambly_off ? '<p class="note">No Gambly slip since ' + esc(etTime(t.gambly_off.at)) + ': '
+          + esc(t.gambly_off.why) + '. Use the FanDuel buttons below.</p>' : '')
       // legs per team (2026-12-04): a ticket leaning on one offense says so
       + (t.split ? '<p class="note">Legs per team: ' + esc(t.split) + '</p>' : '')
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'

@@ -353,7 +353,21 @@ def gambly(path):
     return (url, at) if re.fullmatch(r"https://gambly\.com/share-bet/[A-Za-z0-9_-]+", url) else (None, None)
 
 
-def build(folder,get=None, run=None, now=None, grade=None, losses=None, note=None, status=None, prices=None):
+def gambly_off(path):
+    """{at, why} when the last Gambly link build or rebuild for this ticket failed
+    (tools/gambly_link.py writes <ticket>.gambly_off), else None."""
+    try:
+        with open(path + ".gambly_off") as f:
+            at, _, why = f.read().partition("\n")
+    except OSError:
+        return None
+    at, why = at.strip(), why.strip()
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d UTC", at):
+        return None
+    return dict(at=at, why=why[:200])
+
+
+def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None, status=None, prices=None):
     tickets = []
     import forward_check as F
     day = F.day_of(folder) or os.path.basename(folder)
@@ -372,6 +386,10 @@ def build(folder,get=None, run=None, now=None, grade=None, losses=None, note=Non
                     tickets[-1]["gambly"] = g
                     if at:
                         tickets[-1]["gambly_at"] = at
+                else:
+                    off = gambly_off(path)
+                    if off:
+                        tickets[-1]["gambly_off"] = off
     built = when.strftime("%Y-%m-%d %H:%M UTC")
     flags = injury_check(tickets, status, f"{when.year}-{day}" if len(day) == 5 else None)
     near = near_misses(os.path.dirname(os.path.abspath(folder)), grade, note)
