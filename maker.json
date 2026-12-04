@@ -147,6 +147,27 @@
    "status": "open",
    "ticker": "KXNCAAFGAME-26DEC05TEXUGA-UGA"
   },
+  "KXNCAAFGAME-26DEC05TOLBUFF-TOL|YES": {
+   "ask": 0.73,
+   "bid": 0.72,
+   "cost": 0.7236,
+   "edge": 0.0111,
+   "fair": 0.7316,
+   "id": "ncaaf:401869536",
+   "label": "Toledo Rockets",
+   "league": "ncaaf",
+   "match": "TOL @ BUFF",
+   "posted": "2026-12-04T20:53:08+00:00",
+   "queue": 32606.05,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Toledo Rockets"
+   },
+   "start": "2026-12-05T17:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-26DEC05TOLBUFF-TOL"
+  },
   "KXNCAAFGAME-26DEC05UNTUTSA-UTSA|YES": {
    "ask": 0.64,
    "bid": 0.63,
@@ -14443,6 +14464,27 @@
    "start": "2026-12-05T01:00Z",
    "status": "open",
    "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62"
+  },
+  "KXNCAAFTOTAL-26DEC04UTAHTTU-63|NO": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0003,
+   "fair": 0.5045,
+   "id": "ncaaf:401869533",
+   "label": "under 62.5",
+   "league": "ncaaf",
+   "match": "TTU @ UTAH",
+   "posted": "2026-12-04T20:53:08+00:00",
+   "queue": 46185.0,
+   "side": "NO",
+   "spec": {
+    "line": 62.5,
+    "t": "under"
+   },
+   "start": "2026-12-05T01:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-63"
   },
   "KXNCAAFTOTAL-26DEC05INDUCLA-39|NO": {
    "ask": 0.51,
