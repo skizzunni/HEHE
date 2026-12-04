@@ -191,6 +191,9 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
                 L["note"] += f" -- needs {gap:g} more"
             elif re.search(r"\d\+", L["label"]):
                 L["note"] += " -- line reached, settles at the final"
+            elif re.search(r"anytime TD", L["label"]) and re.match(r"so far: had [1-9]", L["note"]):
+                # 2026-12-04: Walker scored mid-game; a TD can't be taken back
+                L["note"] += " -- scored, this leg is in"
     return out
 
 

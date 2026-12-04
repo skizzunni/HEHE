@@ -75,6 +75,9 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertEqual([L["note"] for L in t["legs"]], ["so far: had 52 -- line reached, settles at the final",
                                                          "so far: had 0", "so far: not in the box score yet"])
         self.assertEqual(t["result"], "open")
+        t = P.ticket("ticket_script.json", [{"label": "B: anytime TD", "price": "-130", "lg": "nfl", "id": "1"}],
+                     get=lambda u: 1 / 0, why=["so far: had 1"])
+        self.assertEqual(t["legs"][0]["note"], "so far: had 1 -- scored, this leg is in")
 
     def test_price_move_direction(self):
         self.assertEqual(P.moved("-130", "-150"), "shorter")

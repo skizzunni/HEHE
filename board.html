@@ -3846,7 +3846,7 @@ function lastCheck(tickets, now){
 }
 function legReached(L){
   // "" before any leg settles, "open" once another leg on the ticket has
-  return (!L.result || L.result === "open") && /line reached/.test(L.note || "");
+  return (!L.result || L.result === "open") && /line reached|scored, this leg is in/.test(L.note || "");
 }
 function drawScripts(){
   if(SCR === null && SCRERR === null){
