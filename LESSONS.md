@@ -22,6 +22,10 @@ halves) before the board's own pick code changes; until then it guides the hand-
 1. **Slow games kill legs.** Lost legs sat in games that went under their total 66 to 36.
    Don't stack overs or player-points legs into a game both teams play slow; if a game
    leg needs a high score, every other leg from that game is the same bet.
+   But "their last 5 went under" is NOT a reason by itself (tested Dec 4, 323 NHL games
+   this season): both teams 3+ of last 5 under, the next game went under 36.7% vs 49.8%
+   no-vig, then 55.3% vs 50.2% -- streaks don't carry. A total's "why" must be a cause
+   that holds tonight (who is out, who is in net, rest), not the streak.
 2. **Heavy favourites in one-score spots.** "Close game" (69) and "favourite lost" (63)
    are the top loss reasons over 14 days. A favourite of -250 or more on a back-to-back,
    long road trip or cold run is not an anchor: take the total, a prop, or skip.
