@@ -3845,7 +3845,8 @@ function lastCheck(tickets, now){
     + '(injuries and prices re-checked; any swap is posted here).</p>';
 }
 function legReached(L){
-  return !L.result && /line reached/.test(L.note || "");
+  // "" before any leg settles, "open" once another leg on the ticket has
+  return (!L.result || L.result === "open") && /line reached/.test(L.note || "");
 }
 function drawScripts(){
   if(SCR === null && SCRERR === null){
