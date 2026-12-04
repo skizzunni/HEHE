@@ -9,6 +9,7 @@ prices, payout, and the script record so far (forward_check --script).
 """
 import datetime as dt
 import json
+import re
 import os
 import subprocess
 import sys
@@ -183,6 +184,13 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
     for L in out["legs"]:
         if L["result"] == "lost" and short_by(L["label"], L["note"]):
             L["note"] += f" -- short by {short_by(L['label'], L['note']):g}"
+        elif L["note"].startswith("so far: had "):
+            # 2026-12-04: mid-game, how much is left says more than the raw stat
+            gap = short_by(L["label"], L["note"])
+            if gap:
+                L["note"] += f" -- needs {gap:g} more"
+            elif re.search(r"\d\+", L["label"]):
+                L["note"] += " -- line reached, settles at the final"
     return out
 
 
