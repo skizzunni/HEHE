@@ -107,6 +107,17 @@ def team_split(legs, teams):
     return "Legs per team: " + ", ".join(f"{k} {v}" for k, v in sorted(count.items(), key=lambda kv: -kv[1]))
 
 
+def tag_teams(legs, teams):
+    """Saved legs with each player's team added (publish_scripts shows the split
+    on the Scripts tab). Legs whose team is unknown are left as they are."""
+    import props_ledger as PL
+    for p in legs:
+        team = teams.get(PL.norm_name(p.get("player") or str(p.get("label", "")).split(":")[0]))
+        if team:
+            p["team"] = team
+    return legs
+
+
 def slate_teams(rows, get=None):
     """{normalised name} of every player on the current ESPN roster of each team
     on the slate; empty when nothing could be read (then no one is dropped).
@@ -383,7 +394,7 @@ def main(argv):
             if os.path.exists(path):
                 print(f"not saved: {path} already exists (saved tickets are never overwritten)")
             else:
-                json.dump(saved_legs(big, game.get("id", row["id"])), open(path, "w"), indent=1)
+                json.dump(tag_teams(saved_legs(big, game.get("id", row["id"])), teams), open(path, "w"), indent=1)
                 print(f"saved: {path}")
     if "--save" in argv and t["legs"]:
         path = argv[argv.index("--save") + 1]
@@ -391,7 +402,7 @@ def main(argv):
             print(f"not saved: {path} already exists (saved tickets are never overwritten)")
         else:
             os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-            json.dump(saved_legs(t, game.get("id", row["id"])), open(path, "w"), indent=1)
+            json.dump(tag_teams(saved_legs(t, game.get("id", row["id"])), teams), open(path, "w"), indent=1)
             print(f"saved: {path}")
     if "--all" in argv:
         sp, sp_pays = spread(priced_all, games, max(t["pays"], 1.0), status_fn)
@@ -401,7 +412,7 @@ def main(argv):
             if os.path.exists(path):
                 print(f"not saved: {path} already exists (saved tickets are never overwritten)")
             else:
-                json.dump(spread_saved(sp), open(path, "w"), indent=1)
+                json.dump(tag_teams(spread_saved(sp), teams), open(path, "w"), indent=1)
                 print(f"saved: {path}")
     rec = record_text() if "--no-record" not in argv else ""
     if rec:

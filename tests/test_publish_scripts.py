@@ -79,6 +79,13 @@ class PublishScriptsTest(unittest.TestCase):
                      get=lambda u: 1 / 0, why=["so far: had 1"])
         self.assertEqual(t["legs"][0]["note"], "so far: had 1 -- scored, this leg is in")
 
+    def test_legs_per_team_split(self):
+        legs = [{"label": "A: 225+ Passing Yards", "price": "-190", "lg": "nfl", "id": "1", "team": "KC"},
+                {"label": "B: 200+ Passing Yards", "price": "-170", "lg": "nfl", "id": "1", "team": "LAR"},
+                {"label": "C: 40+ Receiving Yards", "price": "-150", "lg": "nfl", "id": "1", "team": "LAR"}]
+        self.assertEqual(P.ticket("ticket_script.json", legs, get=lambda u: 1 / 0)["split"], "LAR 2, KC 1")
+        self.assertNotIn("split", P.ticket("ticket_script.json", [dict(L, team="") for L in legs], get=lambda u: 1 / 0))
+
     def test_price_move_direction(self):
         self.assertEqual(P.moved("-130", "-150"), "shorter")
         self.assertEqual(P.moved("-130", "-110"), "longer")

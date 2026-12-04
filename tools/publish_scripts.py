@@ -171,6 +171,14 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
                         "lost" if "lost" in res else "open"))
     if starts:
         out["starts"] = starts
+    # 2026-12-04: how many legs ride on each team (KC 17 LAR 10: three of the four
+    # misses needed the Rams offense); saved by script_ticket from Dec 4 on
+    split = {}
+    for L in legs:
+        if L.get("team"):
+            split[L["team"]] = split.get(L["team"], 0) + 1
+    if split:
+        out["split"] = ", ".join(f"{k} {v}" for k, v in sorted(split.items(), key=lambda kv: -kv[1]))
     if now and not res:                       # only before the game: a settled ticket keeps its saved prices
         cur = [now(L) for L in legs]
         if all(cur):

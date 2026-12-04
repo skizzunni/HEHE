@@ -3888,6 +3888,8 @@ function drawScripts(){
       + (t.game ? '<p class="note">' + esc(t.game) + '<span class="startsin" data-i="' + SCR.tickets.indexOf(t) + '">'
         + esc(startsIn(t)) + '</span></p>' : '')
       + legTally(t)
+      // legs per team (2026-12-04): a ticket leaning on one offense says so
+      + (t.split ? '<p class="note">Legs per team: ' + esc(t.split) + '</p>' : '')
       + '<table class="mk"><thead><tr><th>Leg</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>'
       + (t.legs || []).map(L => '<tr><td>' + esc(L.label)
         + (L.note ? '<br><small class="note">' + esc(L.note) + '</small>' : '') + '</td><td class="num">' + esc(L.price)

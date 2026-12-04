@@ -103,6 +103,8 @@ class RosterTest(unittest.TestCase):
                 {"player": "Patrick Mahomes"}, {"player": "Nobody Known"}]
         self.assertEqual(T.team_split(legs, teams), "Legs per team: LAR 2, KC 1")
         self.assertEqual(T.team_split(legs, {}), "")
+        tagged = T.tag_teams([{"player": "Matthew Stafford"}, {"label": "Nobody: 1+ x"}], teams)
+        self.assertEqual(tagged, [{"player": "Matthew Stafford", "team": "LAR"}, {"label": "Nobody: 1+ x"}])
 
 
 class SpreadTest(unittest.TestCase):
