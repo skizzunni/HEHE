@@ -32,7 +32,12 @@ halves) before the board's own pick code changes; until then it guides the hand-
 4. **A same-game moneyline inside a player-points parlay doubles the bet on one game.**
    (Dec 4 user slip: PHI ML plus 7 PHI/ATL points legs.)
 5. **Goalies on the second night of a back-to-back** start the backup. Check who is
-   confirmed before the price, not after.
+   confirmed. Tested Dec 4 on 407 NHL games this season (ESPN starters + DraftKings line):
+   a favourite starting its backup won 52.2% vs 56.5% no-vig then 58.5% vs 58.0% -- the
+   price already carries the backup, so a backup alone is no reason to drop a favourite
+   (or to back the dog). A *surprise* starter after the price was set is still worth a look.
+   Both regular starters: favourites 65.3% vs 58.5% then 62.0% vs 57.8% (z +1.51, +0.71) --
+   ahead both halves but not past the bar; on watch.
 6. **Coin flips are not picks** (user, Dec 4). When the two sides are close, find the
    play that doesn't need a winner: total, distance/finish (UFC), a prop.
 7. **Heavy props run short of their price** (NBA -2500 or shorter, NHL 1+ shots -1500

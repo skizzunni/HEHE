@@ -27,6 +27,7 @@ are in the dated notes below.
 | Back-to-back team vs a rested one | NHL | 3,843 | Short of its price every season, but betting it lost in 2023-24: **on watch** |
 | Underdogs by price band (home and road) | NBA, NHL | 7,538 | No band ahead every season; big NHL dogs lose 11-21% |
 | Overs / unders at the closing total | NBA, NHL, college, NFL | 11,600+ | Coin flip; NFL unders ahead 3 seasons then -12.6% |
+| Favourite starting its backup goalie (LESSONS rule 5) | NHL | 407 (2026-27 to Dec 3) | 52.2% vs 56.5% no-vig then 58.5% vs 58.0%: priced in, no fade; both regular starters 65.3%/62.0% vs 58.5%/57.8% (z +1.51/+0.71): ahead both halves, under the bar, on watch; totals with a backup over 57.9% then 48.6%: nothing (2026-12-04) |
 | Points-only vs Pts + Reb overs at -120 to -300 (Dec 3 post-mortem) | NBA props | 386 (Nov 27-Dec 3) | Points 53.6% vs 52.4% no-vig then 44.9% vs 52.3% (z -1.46); Pts + Reb on par both halves: short in one half only, rejected for now (2026-12-04, LESSONS.md rule 10) |
 | Underdogs by size of spread | college | 1,283 | Small dogs (0.5-3.5) barely ahead both seasons; re-run on 804 (2022-25): +0.9/+4.8/+4.0/-12.2%, z +1.91/-0.29: rejected (2026-11-23) |
 | Underdogs getting 7.5-14 | NFL | 81 | 53% and 61% covered: **supports the pre-registered test** (decides at 100 legs) |
