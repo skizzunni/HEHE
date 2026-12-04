@@ -119528,11 +119528,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Aleksander Barkov",
   "p": 0.8448,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892843|n:brad marchand|Shots on Goal|1+": {
   "aid": null,
@@ -119544,11 +119546,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brad Marchand",
   "p": 0.8525,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892843|n:brady tkachuk|Shots on Goal|2+": {
   "aid": null,
@@ -119560,11 +119564,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brady Tkachuk",
   "p": 0.8354,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892843|n:carter verhaeghe|Shots on Goal|1+": {
   "aid": null,
@@ -119575,11 +119581,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Carter Verhaeghe",
   "p": 0.8739,
   "price": "-1800",
   "prop_lock": true,
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892843|n:john tavares|Shots on Goal|1+": {
   "aid": null,
@@ -119591,11 +119599,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "John Tavares",
   "p": 0.8559,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892843|n:kirill marchenko|Shots on Goal|1+": {
   "aid": null,
@@ -119607,11 +119617,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kirill Marchenko",
   "p": 0.8735,
   "p_fair": null,
   "price": "-1450",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892843|n:matthew tkachuk|Shots on Goal|2+": {
   "aid": null,
@@ -119623,11 +119635,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matthew Tkachuk",
   "p": 0.7191,
   "p_fair": null,
   "price": "-335",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892843|n:sam reinhart|Shots on Goal|2+": {
   "aid": null,
@@ -119639,11 +119653,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Sam Reinhart",
   "p": 0.7239,
   "p_fair": null,
   "price": "-345",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892843|n:william nylander|Shots on Goal|1+": {
   "aid": null,
@@ -119655,11 +119671,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "William Nylander",
   "p": 0.8735,
   "p_fair": null,
   "price": "-1450",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892844|n:arseny gritsyuk|Shots on Goal|1+": {
   "aid": null,
@@ -120867,6 +120885,22 @@
   "p": 0.6669,
   "p_fair": null,
   "price": "-250",
+  "status": "open"
+ },
+ "nhl:401892854|n:quinn hughes|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-03",
+  "edge": null,
+  "gid": "nhl:401892854",
+  "imp": 0.9375,
+  "label": "Quinn Hughes: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Quinn Hughes",
+  "p": 0.8729,
+  "p_fair": null,
+  "price": "-1500",
   "status": "open"
  },
  "nhl:401892854|n:quinton byfield|Shots on Goal|1+": {
