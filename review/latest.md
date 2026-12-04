@@ -61,6 +61,10 @@ Yesterday (2026-12-03): board 19-4, sweep broken by nhl Ottawa Senators at 56%; 
 - LOST nhl Carolina Hurricanes at 71% (-290), Carolina Hurricanes 2 - Columbus Blue Jackets 3: margin 1 · the book had my side favoured too · called at 71% · favourite lost · close game; picks like it: 25 of 38 (66% vs 69% stated)
 - LOST nfl Los Angeles Rams at 52% (-118), Kansas City Chiefs 17 - Los Angeles Rams 10: margin 7 · the book had my side favoured too · called at 52% · coin flip · close game; picks like it: 10 of 16 (62% vs 54% stated)
 - LOST nhl Dallas Stars at 68% (-238), Dallas Stars 3 - Seattle Kraken 4: margin 1 · the book had my side favoured too · called at 68% · favourite lost · close game; picks like it: 42 of 58 (72% vs 66% stated)
+Lottery 10k: open (0/8 legs won)
+Lottery 10k+25: open (0/8 legs won)
+Lottery 10k+50: open (0/8 legs won)
+Lottery 10k+100: open (0/8 legs won)
 Ladder-consistency props (all time): 3310/3997 won (82.8%) vs 86.4% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
