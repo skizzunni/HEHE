@@ -12631,7 +12631,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-04T00:35:21+00:00",
+      "checked_at": "2026-12-04T00:40:46+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
@@ -12643,10 +12643,10 @@
       "match": "UTAH @ POR",
       "pick": "Portland Trail Blazers",
       "price": "-423",
-      "price_at": "2026-12-04T00:34:58+00:00",
+      "price_at": "2026-12-04T00:40:27+00:00",
       "price_market": "moneyline",
       "price_ref": "35122503:0ML87504103_1",
-      "prob_at": "2026-12-04T00:34:58+00:00",
+      "prob_at": "2026-12-04T00:40:27+00:00",
       "rank": 2,
       "ready": true,
       "side": "home",
@@ -12824,7 +12824,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-04T00:35:21+00:00",
+      "checked_at": "2026-12-04T00:40:46+00:00",
       "conf": 64,
       "dc": false,
       "gate": {
@@ -12836,10 +12836,10 @@
       "match": "CHI @ NSH",
       "pick": "Nashville Predators",
       "price": "-198",
-      "price_at": "2026-12-04T00:34:58+00:00",
+      "price_at": "2026-12-04T00:40:27+00:00",
       "price_market": "moneyline",
       "price_ref": "35124435:0ML87513609_1",
-      "prob_at": "2026-12-04T00:34:58+00:00",
+      "prob_at": "2026-12-04T00:40:27+00:00",
       "rank": 4,
       "ready": true,
       "side": "home",
@@ -12927,8 +12927,8 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-04T00:35:21+00:00",
-      "conf": 51,
+      "checked_at": "2026-12-04T00:40:46+00:00",
+      "conf": 49,
       "dc": false,
       "gate": {
        "ok": true,
@@ -12938,11 +12938,11 @@
       "league": "nfl",
       "match": "KC @ LAR",
       "pick": "Kansas City Chiefs",
-      "price": "-111",
-      "price_at": "2026-12-04T00:34:58+00:00",
+      "price": "-104",
+      "price_at": "2026-12-04T00:40:27+00:00",
       "price_market": "moneyline",
       "price_ref": "34118094:0ML84695527_3",
-      "prob_at": "2026-12-04T00:34:58+00:00",
+      "prob_at": "2026-12-04T00:40:27+00:00",
       "rank": 5,
       "ready": true,
       "side": "away",
@@ -13006,6 +13006,13 @@
        "event": "news",
        "t": "2026-12-04T00:14:28+00:00",
        "what": "no lineup gate for this league"
+      },
+      {
+       "event": "pulled",
+       "from_": 52,
+       "market": 48.9,
+       "t": "2026-12-04T00:40:46+00:00",
+       "why": "moved -3.1 pts; side no longer the favourite"
       }
      ],
      "match": "KC @ LAR",
@@ -13019,6 +13026,7 @@
      "set_at": "2026-12-03T13:00:41+00:00",
      "side": "away",
      "start": "2026-12-04T01:15Z",
+     "status": "pulled",
      "tip": "8:15 PM"
     }
    ],
@@ -13035,7 +13043,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-04T00:35:21+00:00",
+      "checked_at": "2026-12-04T00:40:46+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
@@ -13047,10 +13055,10 @@
       "match": "UTAH @ POR",
       "pick": "Portland Trail Blazers",
       "price": "-423",
-      "price_at": "2026-12-04T00:34:58+00:00",
+      "price_at": "2026-12-04T00:40:27+00:00",
       "price_market": "moneyline",
       "price_ref": "35122503:0ML87504103_1",
-      "prob_at": "2026-12-04T00:34:58+00:00",
+      "prob_at": "2026-12-04T00:40:27+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -13068,7 +13076,7 @@
      "news_at": "2026-12-03T22:15:25+00:00",
      "pick": "Portland Trail Blazers",
      "price": "-423",
-     "price_at": "2026-12-04T00:34:58+00:00",
+     "price_at": "2026-12-04T00:40:27+00:00",
      "price_market": "moneyline",
      "price_ref": "35122503:0ML87504103_1",
      "side": "home",
@@ -13085,8 +13093,8 @@
    "shadow_watch": {
     "best_at": "2026-12-04T00:14:28+00:00",
     "best_ceiling": 1.529,
-    "checks": 139,
-    "last": "2026-12-04T00:35:21+00:00",
+    "checks": 140,
+    "last": "2026-12-04T00:40:46+00:00",
     "max_ready": 3,
     "reasons": {
      "awaiting confirmed XIs": 127,
