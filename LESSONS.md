@@ -37,7 +37,39 @@ halves) before the board's own pick code changes; until then it guides the hand-
    play that doesn't need a winner: total, distance/finish (UFC), a prop.
 7. **Heavy props run short of their price** (NBA -2500 or shorter, NHL 1+ shots -1500
    or shorter, README 2026-11-29/30). Cautions, not cuts.
+8. **Check how a team actually plays before taking its passing legs** (Dec 3). A run-first
+   team's QB yards and its receivers are one bet on pass volume: look at its pass attempts
+   over the last 3 games; under about 30 a game, take its run game, not its passing.
+9. **Anytime-TD legs in a game totalled under 45: at most one** (Dec 3: one TD per team,
+   field goals instead). Guides the hand-built script; the board's TD model is unchanged.
+10. **Watch: a big's points-only leg vs Pts + Reb** (Dec 3: Davis 19 points, 14 rebounds).
+   Prefer the combined line for a big when the price is close. Not yet backed by the
+   record; check it on the saved tickets before it becomes a rule.
 
 ## Post-mortems
 
 (Newest first. One entry per lost leg on a ticket the user was sent.)
+
+### 2026-12-03, one-game script, Chiefs @ Rams (KC won 17-10; total 43.5, went under by 16.5): 5 of 9 legs, lost
+
+- **What we said**: the slate's highest total (43.5), so a 9-leg script on both offenses: two
+  anytime TDs (Walker, Corum), both QBs' yards (Mahomes 225+, Stafford 200+), Corum 70+ rush,
+  four receivers at 30-40+ (Kelce, Mumpfield, Rice, Downs).
+- **What happened**: KC moved the ball (399 yards, Mahomes 315, Downs 86, Rice 52) but went
+  1 for 4 in the red zone and kicked three field goals; Mahomes threw 2 interceptions. The Rams
+  ran a 52-play game built on Corum (19 carries, 107 yards): Stafford threw only 22 passes for
+  126 yards. Kelce had 14 yards on 7 targets. Corum got the yards but not the TD (the Rams' TD
+  went to a tight end, Max Klare).
+- **What broke**: the read that a 43.5 total meant two offenses throwing. The Rams were
+  run-first, so Stafford 200+ and Mumpfield 40+ were really one bet on Rams pass volume, and
+  that bet lost. The TD legs needed red-zone finishes in a game with one TD per team.
+- **What changes**: rules 8 and 9 below. Hit: Mahomes 225+, Corum 70+ rush, Rice, Downs,
+  Walker TD -- the yardage legs on the team that threw held up.
+
+### 2026-12-03, all-games script (Mahomes 225+, Mitchell 25+, Davis 20+, George 20+): 1 of 4, lost
+
+- **What happened**: Mitchell 22 (9 of 21 shooting, 36 minutes, CLE won by 12); Davis 19 points
+  with 14 rebounds; George 19 (5 of 13, 8 of 8 free throws, 40 minutes). Two missed by one point.
+- **What broke**: points-only milestones at about -230 sit near a player's normal night, so
+  an ordinary shooting night misses by 1-3 points. Minutes were all there; it was shooting.
+- **What changes**: rule 10 below (a watch, not yet backed by the record).
