@@ -81,6 +81,8 @@ def slip_legs(saved):
         # props carry firstName / lastName; UFC too ("Machado" / "Garry, Ian"); team bets carry team.name
         who = " ".join(str(x) for x in (pl.get("name"), pl.get("preferredName"), pl.get("firstName"),
                                          pl.get("lastName"), (b.get("team") or {}).get("name")) if x)
+        # a whole-fight bet (goes the distance) names no fighter, only the bout
+        who = who or str((b.get("event") or {}).get("name") or "")
         m = re.search(r"marketId\[0\]=([\d.]+)&selectionId\[0\]=(\d+)", str(b.get("dl") or ""))
         if b.get("isLiveBet"):
             who += " (live)"
@@ -104,6 +106,7 @@ def _cents(p):
 
 
 WITHIN_H = 30    # a slip leg's game must start within this many hours of the slip
+UFC_WITHIN_H = 48  # a fight card is built the day before; a bout has no next meeting to confuse
 
 
 def _when(s):
@@ -133,7 +136,7 @@ def want(L):
     return w
 
 
-def check(saved, legs):
+def check(saved, legs, within=WITHIN_H):
     """'' when the slip holds exactly these legs at these lines and prices, else
     why not. legs: ticket legs or dicts from want(). Gambly snapshots FanDuel
     when the slip is built (user, Dec 4: "Gambly is based on timing so check
@@ -156,8 +159,8 @@ def check(saved, legs):
     at = _when(saved.get("snapshotTimestamp"))
     for g in got:
         t = _when(g.get("start"))
-        if at and t and not (dt.timedelta(minutes=-5) <= t - at <= dt.timedelta(hours=WITHIN_H)):
-            return f"{g['who']}: game starts {g['start'][:16]}, not within {WITHIN_H}h of the slip"
+        if at and t and not (dt.timedelta(minutes=-5) <= t - at <= dt.timedelta(hours=within)):
+            return f"{g['who']}: game starts {g['start'][:16]}, not within {within}h of the slip"
     left = list(got)
     bad = []
 
@@ -209,14 +212,14 @@ def share(ask, run=None):
             return json.load(f)
 
 
-def link(ask, legs, run=None, tries=2):
+def link(ask, legs, run=None, tries=2, within=WITHIN_H):
     """(url, '', saved) or (None, why, None)."""
     why = "no slip"
     for _ in range(tries):
         saved = share(ask, run)
         if not saved:
             continue
-        why = check(saved, legs)
+        why = check(saved, legs, within)
         if not why:
             return SHARE.format(saved["sharedBetSlipId"]), "", saved
     return None, why, None
@@ -274,7 +277,7 @@ def bout_side(event, name, card_path=UFC):
             for b in c.get("bouts") or []:
                 for me, them in (("a", "b"), ("b", "a")):
                     if U.same(b[me]["name"], name):
-                        return b[me], b[them]["name"]
+                        return dict(b[me], _bout=b), b[them]["name"]
     return {}, ""
 
 
@@ -282,15 +285,28 @@ def opponent(event, name, card_path=UFC):
     return bout_side(event, name, card_path)[1]
 
 
+DISTANCE = {"distance": ("Yes", "goes the distance"), "no-distance": ("No", "does not go the distance")}
+
+
 def ufc(event, label, fighters, run=None, picks_path=PICKS, card_path=None):
     # "Adesanya to win vs Kopylov" -- Gambly dropped a bare "Israel Adesanya
     # moneyline" from a 2-leg UFC slip on Dec 4 and matched both this way
+    # "Fighter:distance" / "Fighter:no-distance" is the whole-fight distance bet
+    # for that fighter's bout (user, Dec 4: close fights get a method/distance play;
+    # Gambly builds FanDuel's distance market but not "fight ends by KO/TKO")
     texts, legs = [], []
     for f in fighters:
-        me, o = bout_side(event, f, card_path or UFC)
-        texts.append(f"{f} to win vs {o}" if o else f"{f} to win")
-        legs.append(dict(name=f, ref=me.get("ref"), price=me.get("price")))
-    url, why, saved = link(ask_for(texts), legs, run)
+        name, _, play = f.partition(":")
+        me, o = bout_side(event, name, card_path or UFC)
+        if play in DISTANCE:
+            row, words = DISTANCE[play]
+            hit = next((r for r in ((me.get("_bout") or {}).get("markets") or {}).get("distance") or [] if r[0] == row), None)
+            texts.append(f"{name} vs {o} fight {words}")
+            legs.append(dict(name=f"{name} vs {o}", ref=hit[2] if hit else None, price=hit[1] if hit else None))
+            continue
+        texts.append(f"{name} to win vs {o}" if o else f"{name} to win")
+        legs.append(dict(name=name, ref=me.get("ref"), price=me.get("price")))
+    url, why, saved = link(ask_for(texts), legs, run, within=UFC_WITHIN_H)
     P = {}
     if os.path.exists(picks_path):
         with open(picks_path) as fh:

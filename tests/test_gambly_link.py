@@ -62,6 +62,8 @@ def _check():
     # the next meeting, not tonight's game (teams on back-to-backs)
     assert "not within 30h" in G.check(slip(GOOD, start="2026-12-06T00:10:00Z"), [MAXEY, WEMBY])
     assert "not within" in G.check(slip(GOOD, start="2026-12-04T10:00:00Z"), [MAXEY, WEMBY])
+    # a UFC card built the day before (main card 31h after the slip)
+    assert G.check(slip(GOOD, start="2026-12-05T19:40:00Z"), [MAXEY, WEMBY], within=G.UFC_WITHIN_H) == ""
     # with FanDuel ids on the ticket, the slip must hold that exact selection
     a = dict(MAXEY, fd="42.1:7")
     assert G.check(slip([("Tyrese Maxey", -125.0, 24.5, "over", "42.1:7"), GOOD[1]]), [a, WEMBY]) == ""
@@ -110,6 +112,23 @@ def _ufc(tmp_path):
     d = json.loads(f.read_text())
     assert d["600"]["_links"]["Strong parlay"] == url and d["600"]["Israel Adesanya"] == "Strong: why"
     assert d["600"]["_link_at"]["Strong parlay"] == "2026-12-04 12:31 UTC"
+    # a whole-fight distance leg: the slip names the bout, not a fighter
+    card.write_text(json.dumps({"cards": [{"id": "600", "bouts": [
+        {"a": {"name": "Israel Adesanya", "price": "-188", "ref": "736.1:2"}, "b": {"name": "Roman Kopylov"},
+         "markets": {"distance": [["Yes", "+122", "736.5:7156226"], ["No", "-156", "736.5:7675406"]]}}]}]}))
+    def fight(sel):
+        s = slip([("Israel Adesanya", -156.0, None, "under", f"42.9:{sel}")])
+        s["betAbstracts"][0]["player"] = None
+        s["betAbstracts"][0]["event"]["name"] = "Israel Adesanya vs Roman Kopylov"
+        return s
+    asked.clear()
+    url2, why2 = G.ufc("600", "KO", ["Israel Adesanya:no-distance"], run=lambda a: asked.append(a) or fight(7675406),
+                       picks_path=str(f), card_path=str(card))
+    assert asked[0] == "Single bet on FanDuel: Israel Adesanya vs Roman Kopylov fight does not go the distance"
+    assert url2 and why2 == ""
+    url3, why3 = G.ufc("600", "KO", ["Israel Adesanya:no-distance"], run=lambda a: fight(7156226),
+                       picks_path=str(f), card_path=str(card))
+    assert url3 is None and "not on the slip" in why3
     # refresh with a different selection: link comes down
     run2 = lambda a: slip([("Israel Adesanya", -190.0, None, None, "736.1:3")])
     G.ufc_refresh("600", run=run2, picks_path=str(f), card_path=str(card))
