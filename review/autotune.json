@@ -1,5 +1,7 @@
 {
- "benched": [],
+ "benched": [
+  "soccer"
+ ],
  "evidence": {
   "changed": false,
   "current": {
@@ -202,12 +204,12 @@
    "won": 86
   },
   "soccer": {
-   "benched": false,
-   "hit": 75.4,
+   "benched": true,
+   "hit": 75.3,
    "implied": 78.8,
-   "n": 545,
-   "roi": -4.2,
-   "upper95": 78.8,
+   "n": 546,
+   "roi": -4.4,
+   "upper95": 78.7,
    "won": 411
   }
  },
@@ -281,6 +283,20 @@
    },
    "group": "soccer",
    "what": "reinstated"
+  },
+  {
+   "day": "2026-12-04",
+   "evidence": {
+    "benched": true,
+    "hit": 75.3,
+    "implied": 78.8,
+    "n": 546,
+    "roi": -4.4,
+    "upper95": 78.7,
+    "won": 411
+   },
+   "group": "soccer",
+   "what": "benched"
   }
  ],
  "rule": {
