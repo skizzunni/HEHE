@@ -75,6 +75,13 @@ halves) before the board's own pick code changes; until then it guides the hand-
 13. **At most 2 legs from one game on anything sent to the user** (Dec 4 user slip: 8 legs
    from PHI@ATL plus PHI ML; Maxey 11 points sank it). Hard cap, not a caution.
 
+14. **Build from the leg types the season says hit** (daily_review, Dec 5). Every game's safest
+   line at 92%+: 44/45 then 37/38 -- the best leg on the board. Locks by type, both halves:
+   spreads 90%/87%, totals 87%/88%, team totals 88%/85%; winners 87% then 77%, props 81% then 72%
+   (short both halves). Ladder winners 9/14. NHL Locks 88%/92%. So a long script leans on
+   alt spreads, alt totals and team totals at those bands; straight winners and player props go
+   on only with a specific edge (rules 10, 12), and each one has to earn its place.
+
 ## Post-mortems
 
 (Newest first. One entry per lost leg on a ticket the user was sent.)
