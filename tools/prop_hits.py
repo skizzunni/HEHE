@@ -9,6 +9,8 @@ Works for any ESPN league with a game log (nhl, nba, nfl, college).
     python3 tools/prop_hits.py nhl "Quinn Hughes" points 1 -210
     python3 tools/prop_hits.py nba "Jayson Tatum" points 25.5 -102 --under
     python3 tools/prop_hits.py nhl "Jason Robertson" shotsTotal 3 -215
+    python3 tools/prop_hits.py nba "Nikola Jokic" points+totalRebounds+assists 45.5 -120
+    python3 tools/prop_hits.py --ticket work/slate_dec05/ticket_script.json   # every prop leg
 
 The stat is an ESPN game-log name (points, goals, assists, shotsTotal for NHL;
 points, totalRebounds, assists, threePointFieldGoalsMade-... for NBA). A line
@@ -42,11 +44,26 @@ def find(lg, name, get=_get):
     return None
 
 
+MARKET = {
+    "nhl": {"Points": "points", "Goals": "goals", "Assists": "assists", "Shots on Goal": "shotsTotal"},
+    "nba": {"Points": "points", "Rebounds": "totalRebounds", "Assists": "assists",
+            "Pts + Reb + Ast": "points+totalRebounds+assists", "Pts + Ast": "points+assists",
+            "Pts + Reb": "points+totalRebounds", "Reb + Ast": "totalRebounds+assists",
+            "Threes Made": "threePointFieldGoalsMade-threePointFieldGoalsAttempted"},
+}
+
+
 def values(log, stat):
-    """[(date, value)] newest first for the regular season, from a gamelog payload."""
+    """[(date, value)] newest first for the regular season, from a gamelog payload.
+    stat may be a sum of game-log names: "points+totalRebounds+assists"."""
     names = log.get("names") or []
-    if stat not in names:
-        raise KeyError(f"{stat} not in {names}")
+    parts = stat.split("+")
+    for x in parts:
+        if x not in names:
+            raise KeyError(f"{x} not in {names}")
+    if len(parts) > 1:
+        cols = [values(log, x) for x in parts]
+        return [(c[0][0], sum(v for _, v in c)) for c in zip(*cols)]
     i = names.index(stat)
     ev = log.get("events") or {}
     out = []
@@ -94,7 +111,28 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
     return s
 
 
+def ticket(path, get=_get):
+    """report() for every player prop on a saved ticket (nhl/nba markets in MARKET)."""
+    with open(path) as f:
+        legs = json.load(f)
+    out = []
+    for L in legs:
+        stat = (MARKET.get(L.get("lg")) or {}).get(L.get("market"))
+        if L.get("kind") != "prop" or not stat or not L.get("player"):
+            continue
+        under = "under" in str(L.get("label")).lower()
+        try:
+            out.append(report(L["lg"], L["player"], stat, L["line"], L.get("price"), under, get))
+        except Exception as e:                    # one dead feed: say so, keep going
+            out.append(f"{L['player']}: check failed ({type(e).__name__})")
+    return out
+
+
 def main(argv):
+    if "--ticket" in argv:
+        for line in ticket(argv[argv.index("--ticket") + 1]):
+            print(line)
+        return 0
     args = [a for a in argv[1:] if not a.startswith("--")]
     if len(args) < 4:
         print(__doc__)

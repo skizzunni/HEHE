@@ -20,6 +20,24 @@ class PropHits(unittest.TestCase):
         with self.assertRaises(KeyError):
             H.values(LOG, "rebounds")
 
+    def test_combo_stat(self):
+        self.assertEqual(H.values(LOG, "points+shotsTotal")[0], ("2026-11-05", 6.0))
+
+    def test_ticket_mode(self):
+        import json, tempfile
+        def get(url):
+            if "search" in url:
+                return {"items": [{"id": "7", "displayName": "Quinn Hughes", "league": "nhl"}]}
+            return LOG
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump([{"lg": "nhl", "kind": "prop", "player": "Quinn Hughes", "market": "Shots on Goal",
+                        "line": 3.0, "price": "-150", "label": "Quinn Hughes: 3+ Shots -150"},
+                       {"lg": "nhl", "kind": "ml", "label": "X ML"}], f)
+        out = H.ticket(f.name, get)
+        os.unlink(f.name)
+        self.assertEqual(len(out), 1)
+        self.assertTrue(out[0].startswith("Quinn Hughes shotsTotal at least 3: season 2/3"))
+
     def test_whole_line_is_at_least_half_line_is_over(self):
         self.assertEqual(H.hits([2, 0, 1], 1), (2, 3))          # 1+ point
         self.assertEqual(H.hits([4, 2, 3], 2.5), (2, 3))        # over 2.5 shots
