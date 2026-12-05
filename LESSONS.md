@@ -111,7 +111,8 @@ halves) before the board's own pick code changes; until then it guides the hand-
    no-vig (n 46, 53; z -1.74, -0.89) -- the UNDER won 63% then 57%. Rebounds overs 45.8% then 45.9%
    (n 251, 294; z -1.06, -1.12). Short in both halves but under the bar (z 2), so not a rule: a
    star's points OVER or a rebounds OVER needs a specific reason tonight; the under side of a star's
-   points line is the lean when the matchup backs it (Dec 4: Maxey 25+ missed with 15).
+   points line is the lean when the matchup backs it (Dec 4: Maxey 25+ missed with 15). Every
+   prop gets `tools/prop_hits.py` first: season and last-10 hit rate at the exact line vs its price.
 
 ## Post-mortems
 

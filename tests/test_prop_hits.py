@@ -1,0 +1,40 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import prop_hits as H  # noqa: E402
+
+LOG = {"names": ["goals", "points", "shotsTotal"],
+       "events": {"1": {"gameDate": "2026-11-01T00:00Z"}, "2": {"gameDate": "2026-11-03T00:00Z"},
+                  "3": {"gameDate": "2026-11-05T00:00Z"}},
+       "seasonTypes": [{"displayName": "2026-27 Regular Season", "categories": [{"events": [
+           {"eventId": "3", "stats": ["1", "2", "4"]}, {"eventId": "2", "stats": ["0", "0", "2"]},
+           {"eventId": "1", "stats": ["0", "1", "3"]}]}]},
+                       {"displayName": "2026 Preseason", "categories": [{"events": [{"eventId": "9", "stats": ["5", "5", "9"]}]}]}]}
+
+
+class PropHits(unittest.TestCase):
+    def test_values_newest_first_regular_season_only(self):
+        self.assertEqual(H.values(LOG, "points"), [("2026-11-05", 2.0), ("2026-11-03", 0.0), ("2026-11-01", 1.0)])
+        with self.assertRaises(KeyError):
+            H.values(LOG, "rebounds")
+
+    def test_whole_line_is_at_least_half_line_is_over(self):
+        self.assertEqual(H.hits([2, 0, 1], 1), (2, 3))          # 1+ point
+        self.assertEqual(H.hits([4, 2, 3], 2.5), (2, 3))        # over 2.5 shots
+        self.assertEqual(H.hits([4, 2, 3], 2.5, under=True), (1, 3))
+        self.assertEqual(H.hits([2, 0, 1], 1, under=True), (1, 3))   # 0 points
+
+    def test_report(self):
+        def get(url):
+            if "search" in url:
+                return {"items": [{"id": "7", "displayName": "Quinn Hughes", "league": "nhl"}]}
+            self.assertIn("/athletes/7/gamelog", url)
+            return LOG
+        s = H.report("nhl", "Quinn Hughes", "points", "1", "-210", get=get)
+        self.assertEqual(s, "Quinn Hughes points at least 1: season 2/3 (67%), last 10 2/3 (67%), avg 1.0; price -210 implies 68%")
+
+
+if __name__ == "__main__":
+    unittest.main()
