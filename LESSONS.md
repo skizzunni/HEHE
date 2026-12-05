@@ -62,6 +62,15 @@ halves) before the board's own pick code changes; until then it guides the hand-
    Pts + Reb 51/98 (52.0% vs 52.1%) then 53/106 (50.0% vs 52.0%). Points ran short in the
    second half only -- not a rule. Re-check as the log grows; until then no preference.
 
+11. **A script leg the market moves against is off the ticket** (Dec 4: NYI -178 drifted to
+   -156/-162 with no injury news before puck drop; lost 2-4). At the pregame check, any leg
+   15+ cents worse than the build price with no news to explain it is dropped and the ticket
+   rebuilt before the user bets -- flagging it is not enough.
+12. **No moneyline under -150 on a script ticket** (Dec 4: PHI -118 lost 96-101). Rule 6 in
+   practice: that close, take the total, a spread with points, or a prop -- not the winner.
+13. **At most 2 legs from one game on anything sent to the user** (Dec 4 user slip: 8 legs
+   from PHI@ATL plus PHI ML; Maxey 11 points sank it). Hard cap, not a caution.
+
 ## Post-mortems
 
 (Newest first. One entry per lost leg on a ticket the user was sent.)
