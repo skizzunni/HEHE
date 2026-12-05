@@ -14,7 +14,7 @@ Soccer or-draw picks by side: home 75% vs 74% stated on 548 (halves 79%, 71%); a
 NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Vancouver Canucks (home, played yesterday) v Dallas Stars (rested) -- the board has the rested side. Board record so far: picks on the tired side 6/13 vs 57% stated; against the tired side 21/35 vs 62% stated.
 Soccer draws on the board: 22% of 1765 games; most in AUS 42% of 26, EFL3 41% of 37, URU 32% of 44, UECL 30% of 33, MEX 29% of 62 -- where a straight win most often loses to a draw.
 Locks by bet type, by half: win 87% then 77% (vs 83%, 78%); spread 90% then 87% (vs 84%, 85%); total 87% then 88% (vs 84%, 85%); team total 88% then 85% (vs 86%, 84%); prop 81% then 72% (vs 84%, 78%). Short in both halves: prop.
-Locks by league, by half: NBA 85% then 84% (vs 83%, 84%); NHL 88% then 92% (vs 87%, 87%); NCAAF 87% then 75% (vs 82%, 78%); NFL 82% then 75% (vs 83%, 81%). Short in both halves: NFL.
+Locks by league, by half: NBA 85% then 84% (vs 83%, 84%); NHL 88% then 92% (vs 87%, 87%); NCAAF 87% then 76% (vs 82%, 78%); NFL 82% then 75% (vs 83%, 81%). Short in both halves: NFL.
 Locks by league and bet type, short in both halves: NFL prop 75% then 65% (vs 85%, 79%; 37 legs) -- of 10 pairs; information only.
 Locks props by market, by half: NBA Assists 17/23 then 18/21 (vs 87%, 78%); NFL Receiving Yards 12/14 then 11/19 (vs 88%, 79%). Short in both halves: NFL Receiving Yards.
 Every game's safest line by bet type, by half: win 91% then 76% (vs 84%, 85%); spread 91% then 93% (vs 90%, 90%); total 96% then 94% (vs 92%, 92%); team total 94% then 94% (vs 90%, 90%). Ahead in both halves: spread, total, team total.
