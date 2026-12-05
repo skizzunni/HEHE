@@ -73,6 +73,7 @@
    "cost": 0.8622,
    "edge": 0.0062,
    "fair": 0.8675,
+   "fill": "touch",
    "id": "ncaaf:401869542",
    "label": "Boise State Broncos",
    "league": "ncaaf",
@@ -85,8 +86,9 @@
     "team": "Boise State Broncos"
    },
    "start": "2026-12-05T01:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC04SDSUBSU-BSU"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC04SDSUBSU-BSU",
+   "won": 1
   },
   "KXNCAAFGAME-26DEC04UTAHTTU-UTAH|YES": {
    "ask": 0.56,
@@ -5947,6 +5949,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "strict",
    "id": "ncaaf:401869542",
    "label": "San Diego State Aztecs +17.5",
    "league": "ncaaf",
@@ -5960,8 +5963,9 @@
     "team": "San Diego State Aztecs"
    },
    "start": "2026-12-05T01:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC04SDSUBSU-BSU18"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC04SDSUBSU-BSU18",
+   "won": 1
   },
   "KXNCAAFSPREAD-26DEC04UTAHTTU-UTAH2|NO": {
    "ask": 0.51,
@@ -14531,6 +14535,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "touch",
    "id": "ncaaf:401869542",
    "label": "under 56.5",
    "league": "ncaaf",
@@ -14543,8 +14548,9 @@
     "t": "under"
    },
    "start": "2026-12-05T01:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC04SDSUBSU-57"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC04SDSUBSU-57",
+   "won": 1
   },
   "KXNCAAFTOTAL-26DEC04UTAHTTU-62|YES": {
    "ask": 0.51,
