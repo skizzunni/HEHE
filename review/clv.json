@@ -2,15 +2,15 @@
  "beats_close": true,
  "enough": true,
  "last": {
-  "beat_close_pct": 59.3,
-  "brier_close": 0.206,
-  "brier_published": 0.2059,
+  "beat_close_pct": 59.7,
+  "brier_close": 0.2061,
+  "brier_published": 0.206,
   "dates": [
    "2026-11-21",
    "2026-12-05"
   ],
-  "logloss_close": 0.6016,
-  "logloss_published": 0.6012,
+  "logloss_close": 0.6021,
+  "logloss_published": 0.6017,
   "mean_clv_pts": 0.33,
   "n": 300
  },
@@ -31946,6 +31946,24 @@
    "record_excluded": "unpriced_or_unverifiable",
    "won": 0
   },
+  "rsa:401901995": {
+   "call": false,
+   "close": 0.7739,
+   "clv": 0.39,
+   "day": "2026-12-05",
+   "league": "rsa",
+   "published": 0.77,
+   "won": 1
+  },
+  "rsa:401901999": {
+   "call": false,
+   "close": 0.7681,
+   "clv": 0.81,
+   "day": "2026-12-05",
+   "league": "rsa",
+   "published": 0.76,
+   "won": 1
+  },
   "rsa:401902000": {
    "call": false,
    "close": 0.7201,
@@ -35505,5 +35523,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-05T15:21+00:00"
+ "updated": "2026-12-05T15:28+00:00"
 }
