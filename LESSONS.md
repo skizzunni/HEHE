@@ -124,6 +124,19 @@ halves) before the board's own pick code changes; until then it guides the hand-
 
 ## Post-mortems
 
+### 2026-12-05, UFC Full card (14 legs, placed by the user): dead after the first two fights
+- **Daniyalbekov fight doesn't go the distance -225.** What we said: he finishes people, Bryczek gets
+  stopped. What happened: Daniyalbekov won every round (30-27, 30-26, 30-27), no finish. What broke: we
+  priced the winner's power, not the loser's durability -- a fighter who wins clearly can still go 15
+  minutes with someone who survives. What changes: a "doesn't go the distance" leg needs the OPPONENT's
+  record of being finished (how often he has been stopped, recent stoppage losses), not the favourite's
+  finish rate alone; otherwise take the winner or leave the fight off.
+- **Tulio to win -184.** What we said: Tulio wins. What happened: split decision loss to Park (29-28,
+  29-28, 28-29). What broke: a -184 favourite who wins on points is a coin flip on the cards; rule 12's
+  -150 floor let him through. What changes: a UFC "to win" leg needs a finishing path or a clear
+  striking/grappling gap in the last 3 fights; a decision-dependent favourite gets the distance leg or
+  nothing.
+
 (Newest first. One entry per lost leg on a ticket the user was sent.)
 
 ### 2026-12-04, script ticket leg: Islanders ML -178 vs Sharks (lost 2-3)
