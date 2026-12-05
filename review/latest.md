@@ -8,13 +8,13 @@ Running cold (last 7 days, all saved lines at 70-95%): NBA over 410/547 (75% vs 
 Pre-registered test, college + NFL spreads getting 7-13.5 points: 546/667 (82% vs 81% stated) -- by game, one line each: 76/89 (85% vs 84%); fine -- the caution on this band is off (locks.apply_prereg). History at the main closing spread: dogs getting 7.5-14 covered 53% then 61% in the NFL (2023, 2024; n 30, 51) and 49% then 56% in college (n 105, 208).
 Pre-registered tests also running: NFL spreads getting 14+ points (legs from 2026-11-14): 162/209 (78% vs 84% stated) -- by game, one line each: 22/27 (81% vs 83%); short on legs, but only 27 games -- too few to act on yet; college football team-total unders (legs from 2026-11-15): 873/1028 (85% vs 82% stated) -- by game, one line each: 47/58 (81% vs 82%); fine -- the caution on this band is off; NBA game overs (legs from 2026-11-24): 45/61 (74% vs 84% stated) -- by game, one line each: 3/4 (75% vs 82%); waiting for 150 legs.
 Pre-registered test, home-side value bets (finds from 2026-11-15, needs 60): 25/55 (45% vs 54.2% fair); away finds the same days 20/46 (43% vs 40% fair); 5 more to decide.
-Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 8/15 covered vs 8.0 expected (z +0.01, ROI -1.8%); 135 more to decide (about Mar 4, 2027 at the current pace).
+Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 8/16 covered vs 8.5 expected (z -0.24, ROI -7.9%); 134 more to decide (about Feb 26, 2027 at the current pace).
 Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 76% (76% / 78%); 80-85% 85%, 85% (83% / 84%); 85-90% 86%, 82% (88% / 85%); 90%+ 85%, 85% (93% / 85%).
 Soccer or-draw picks by side: home 75% vs 74% stated on 548 (halves 79%, 71%); away 72% vs 73% stated on 279 (halves 74%, 71%). Short in both halves: 60-65% (60%, then 50%). Straight wins: 68% vs 67% stated on 334; 65 of 106 losses were draws. With full price history: 82% vs 73% stated on 179 (halves 81% vs 72%, 84% vs 75%); older picks without it: 52% vs 59% on 155.
 NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Chicago Blackhawks (away, played yesterday) v St. Louis Blues (rested) -- the board has the rested side; Buffalo Sabres (away, played yesterday) v Vancouver Canucks (rested) -- the board has the tired side; Seattle Kraken (away, played yesterday) v Anaheim Ducks (rested) -- the board has the rested side. Board record so far: picks on the tired side 5/12 vs 56% stated; against the tired side 19/33 vs 61% stated.
 Soccer draws on the board: 22% of 1764 games; most in AUS 42% of 26, EFL3 41% of 37, URU 32% of 44, UECL 30% of 33, MEX 29% of 62 -- where a straight win most often loses to a draw.
-Locks by bet type, by half: win 87% then 77% (vs 83%, 78%); spread 90% then 86% (vs 84%, 85%); total 87% then 87% (vs 84%, 85%); team total 88% then 85% (vs 86%, 85%); prop 81% then 71% (vs 84%, 78%). Short in both halves: prop.
-Locks by league, by half: NBA 85% then 84% (vs 83%, 84%); NHL 88% then 92% (vs 87%, 87%); NCAAF 87% then 73% (vs 82%, 77%); NFL 82% then 75% (vs 83%, 81%). Short in both halves: NFL.
+Locks by bet type, by half: win 87% then 77% (vs 83%, 78%); spread 90% then 87% (vs 84%, 85%); total 87% then 87% (vs 84%, 85%); team total 88% then 85% (vs 86%, 84%); prop 81% then 71% (vs 84%, 78%). Short in both halves: prop.
+Locks by league, by half: NBA 85% then 84% (vs 83%, 84%); NHL 88% then 93% (vs 87%, 87%); NCAAF 87% then 73% (vs 82%, 77%); NFL 82% then 75% (vs 83%, 81%). Short in both halves: NFL.
 Locks by league and bet type, short in both halves: NFL prop 75% then 65% (vs 85%, 79%; 37 legs) -- of 10 pairs; information only.
 Locks props by market, by half: NBA Assists 17/23 then 18/21 (vs 87%, 78%); NFL Receiving Yards 12/14 then 11/19 (vs 88%, 79%). Short in both halves: NFL Receiving Yards.
 Every game's safest line by bet type, by half: win 91% then 78% (vs 84%, 85%); spread 91% then 95% (vs 90%, 90%); total 96% then 94% (vs 92%, 92%); team total 94% then 96% (vs 90%, 90%). Ahead in both halves: spread, total, team total.
@@ -67,13 +67,13 @@ Yesterday (2026-12-03): board 19-4, sweep broken by nhl Ottawa Senators at 56%; 
 - LOST nfl Los Angeles Rams at 52% (-118), Kansas City Chiefs 17 - Los Angeles Rams 10: margin 7 · the book had my side favoured too · called at 52% · coin flip · close game; picks like it: 10 of 16 (62% vs 54% stated)
 - LOST nhl Dallas Stars at 68% (-238), Dallas Stars 3 - Seattle Kraken 4: margin 1 · the book had my side favoured too · called at 68% · favourite lost · close game; picks like it: 42 of 58 (72% vs 66% stated)
 LEAK ncaab: 70.0% hit vs 79.2% claimed on 20 calls (14 days)
-Locks 2/11 won, 8 open; Best play top 2 (57%) lost; lost: Over 214.5 points (Philadelphia 76ers at Atlanta Hawks) Philadelphia 76ers 98 - Atlanta Hawks 107.
-Safe Locks 3/11 won, 8 open; Winners parlay top 2 (86%) open; Best play top 7 (54%) open.
-Lottery 10k: lost (0/8 legs won, killed by Over 54.5 points, New York Islanders over 5.5 goals)
-Lottery 10k+25: lost (0/8 legs won, killed by Over 54.5 points)
-Lottery 10k+50: lost (0/8 legs won, killed by Over 54.5 points)
-Lottery 10k+100: lost (0/8 legs won, killed by Over 54.5 points)
-Lottery 100: lost (0/5 legs won, killed by Over 54.5 points)
+Locks 3/11 won, 7 open; Best play top 2 (57%) lost; lost: Over 214.5 points (Philadelphia 76ers at Atlanta Hawks) Philadelphia 76ers 98 - Atlanta Hawks 107.
+Safe Locks 4/11 won, 7 open; Winners parlay top 2 (86%) open; Best play top 7 (54%) open.
+Lottery 10k: lost (1/8 legs won, killed by Over 54.5 points, New York Islanders over 5.5 goals)
+Lottery 10k+25: lost (1/8 legs won, killed by Over 54.5 points)
+Lottery 10k+50: lost (1/8 legs won, killed by Over 54.5 points)
+Lottery 10k+100: lost (1/8 legs won, killed by Over 54.5 points)
+Lottery 100: lost (1/5 legs won, killed by Over 54.5 points)
 Ladder-consistency props (all time): 3317/4007 won (82.8%) vs 86.4% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 Props 22/25 vs 83.2% claimed.
 
