@@ -8,6 +8,7 @@ tickets instead of by hand. One line per leg (deduplicated across tickets):
   over/under  total so far vs the line (an under that is already past it is LOST)
   player prop points / rebounds / assists / threes (and combos like PTS+REB+AST)
               and minutes so far vs the milestone
+  spread     margin with the points vs 0; WON / LOST / PUSH once final
   team total one team's own score vs the line (team_over / team_under)
   under prop  line_text "u25.5": room left under the line, LOST once he passes it
   NHL prop   points (goals + assists) / goals / assists / shots on goal and time on ice
@@ -159,6 +160,14 @@ def leg_state(leg, summ):
         else:
             word = "WON" if tot > line else "LOST" if final else f"needs {line - tot + 0.5:g} more"
         return f"{word}: total {tot} vs {line:g}{pace(tot, share)} ({status})"
+    if kind == "spread":
+        me = leg.get("team")
+        opp = [v for t, v in scores.items() if t != me]
+        if me not in scores or not opp:
+            return f"? ({status})"
+        m = scores[me] - opp[0] + float(leg["line"])
+        word = ("WON" if m > 0 else "LOST" if m < 0 else "PUSH") if final else ("covering" if m > 0 else "not covering")
+        return f"{word} by {abs(m):g}: {me} {scores[me]}-{opp[0]} with {float(leg['line']):+g} ({status})"
     if kind in ("team_over", "team_under"):
         me, line = scores.get(leg.get("team")), float(leg["line"])
         if me is None:

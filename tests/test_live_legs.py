@@ -101,6 +101,10 @@ class TeamTotalsAndUnders(unittest.TestCase):
                                                      "athletes": [{"athlete": {"displayName": "Jayson Tatum"},
                                                                    "stats": ["30", "18"]}]}]}]}}
 
+    def test_spread(self):
+        s = L.leg_state({"lg": "ncaaf", "kind": "spread", "team": "UCLA", "line": 17.5}, self.SUMM)
+        self.assertTrue(s.startswith("covering by 3.5: UCLA 3-17 with +17.5"), s)
+
     def test_team_under(self):
         s = L.leg_state({"lg": "ncaaf", "kind": "team_under", "team": "IU", "line": 27.5}, self.SUMM)
         self.assertTrue(s.startswith("10.5 to spare: IU has 17 vs 27.5"), s)

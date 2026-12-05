@@ -147,6 +147,12 @@ halves) before the board's own pick code changes; until then it guides the hand-
 - **What changes:** rule 11 covers the player's OWN team's goalie too: if the build's game script relied on
   his team controlling the game, a backup in his own net takes the leg off. And a 1+ point leg must be on a
   player whose line produced FLA's goals in his last 5 (he must be on the scoring line, not just "a star").
+- **Kent Johnson 1+ point -148 (big, big v2, $5-to-$1k): CBJ won 2-1 at NSH, Nichushkin scored both.**
+  What we said: a point in 20 of 26 and 8 of 10. What happened: 19:05, 2:58 on the power play, 2 shots, no
+  point; CBJ scored twice, both from the Nichushkin line. What broke: the same as Tkachuk -- a 1+ point leg in
+  a game we ourselves called low-event (Saros, NSH's 90% penalty kill, the CBJ@NSH under) needs him on the
+  line that scores; we paired it with the Under knowing "both ride on CBJ scoring". What changes: no 1+ point
+  leg on a team we expect to score 2 or fewer; in a low-total game, take the under, not the point.
 
 ### 2026-12-05, UFC Full card (14 legs, placed by the user): dead after the first two fights
 - **Daniyalbekov fight doesn't go the distance -225.** What we said: he finishes people, Bryczek gets
