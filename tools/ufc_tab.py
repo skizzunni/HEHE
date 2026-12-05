@@ -232,7 +232,7 @@ def changes(old_card, new_card, when):
 def ticket_legs(card, names):
     """A Gambly ticket's legs as the site shows them: [{text, price}] and the payout.
     names are gambly_link's: "Fighter" (to win) or "Fighter:distance" / "Fighter:no-distance"
-    (that bout's whole-fight distance bet). A leg not found on the card is shown without a price."""
+    (that bout's whole-fight distance bet) or "Fighter:under-1.5" / "Fighter:over-2.5" (total rounds). A leg not found on the card is shown without a price."""
     legs, pay = [], 1.0
     for n in names:
         name, _, play = str(n).partition(":")
@@ -245,6 +245,12 @@ def ticket_legs(card, names):
                     row = "Yes" if play == "distance" else "No"
                     hit = next((r for r in (b.get("markets") or {}).get("distance") or [] if r[0] == row), None)
                     text = f'{b["a"]["name"]} vs {b["b"]["name"]}: ' + ("goes the distance" if row == "Yes" else "doesn't go the distance")
+                    price = hit[1] if hit else None
+                elif play.startswith(("under-", "over-")):
+                    side, _, num = play.partition("-")
+                    row = f"{side.title()} {num}"
+                    hit = next((r for r in (b.get("markets") or {}).get("rounds") or [] if r[0] == row), None)
+                    text = f'{b["a"]["name"]} vs {b["b"]["name"]}: {side} {num} rounds'
                     price = hit[1] if hit else None
                 else:
                     text, price = f'{b[me]["name"]} to win vs {b[them]["name"]}', b[me].get("price")

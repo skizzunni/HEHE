@@ -74,6 +74,10 @@ class UfcTabTest(unittest.TestCase):
         legs, pays = U.ticket_legs(card, ["Magomed Tuchalov", "Nobody Here"])
         self.assertEqual(legs[1], {"text": "Nobody Here to win", "price": None})
         self.assertIsNone(pays)
+        # total rounds: "Fighter:under-1.5"
+        card["bouts"][0]["markets"]["rounds"] = [["Over 1.5", "+128", "2.2:1"], ["Under 1.5", "-156", "2.2:2"]]
+        legs, _ = U.ticket_legs(card, ["Roman Kopylov:under-1.5"])
+        self.assertEqual(legs, [{"text": "Israel Adesanya vs Roman Kopylov: under 1.5 rounds", "price": "-156"}])
 
 
 if __name__ == "__main__":

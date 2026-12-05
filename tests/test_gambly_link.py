@@ -129,6 +129,15 @@ def _ufc(tmp_path):
     url3, why3 = G.ufc("600", "KO", ["Israel Adesanya:no-distance"], run=lambda a: fight(7156226),
                        picks_path=str(f), card_path=str(card))
     assert url3 is None and "not on the slip" in why3
+    # total rounds: "Fighter:under-1.5" asks for the bout's rounds market
+    c = json.loads(card.read_text())
+    c["cards"][0]["bouts"][0]["markets"]["rounds"] = [["Over 1.5", "+128", "736.6:10968684"], ["Under 1.5", "-156", "736.6:10968685"]]
+    card.write_text(json.dumps(c))
+    asked.clear()
+    url4, why4 = G.ufc("600", "R", ["Israel Adesanya:under-1.5"], run=lambda a: asked.append(a) or fight(10968685),
+                       picks_path=str(f), card_path=str(card))
+    assert asked[0] == "Single bet on FanDuel: Israel Adesanya vs Roman Kopylov fight total rounds under 1.5"
+    assert url4 and why4 == ""
     # refresh with a different selection: link comes down
     run2 = lambda a: slip([("Israel Adesanya", -190.0, None, None, "736.1:3")])
     G.ufc_refresh("600", run=run2, picks_path=str(f), card_path=str(card))

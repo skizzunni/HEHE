@@ -304,6 +304,15 @@ def ufc(event, label, fighters, run=None, picks_path=PICKS, card_path=None):
             texts.append(f"{name} vs {o} fight {words}")
             legs.append(dict(name=f"{name} vs {o}", ref=hit[2] if hit else None, price=hit[1] if hit else None))
             continue
+        if play.startswith(("under-", "over-")):
+            # "Fighter:under-1.5" -- the bout's total rounds (user, Dec 5: no -500 "doesn't go
+            # the distance" filler; two strikers get "under 1.5 rounds" at a real price)
+            side, _, n = play.partition("-")
+            row = f"{side.title()} {n}"
+            hit = next((r for r in ((me.get("_bout") or {}).get("markets") or {}).get("rounds") or [] if r[0] == row), None)
+            texts.append(f"{name} vs {o} fight total rounds {side} {n}")
+            legs.append(dict(name=f"{name} vs {o}", ref=hit[2] if hit else None, price=hit[1] if hit else None))
+            continue
         texts.append(f"{name} to win vs {o}" if o else f"{name} to win")
         legs.append(dict(name=name, ref=me.get("ref"), price=me.get("price")))
     url, why, saved = link(ask_for(texts), legs, run, within=UFC_WITHIN_H)
