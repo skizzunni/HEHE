@@ -43,6 +43,18 @@ class UfcRules(unittest.TestCase):
         self.assertEqual(R.ufc_broken(card),
                          ["rule 12: Core: close winner Pavel Andrusca to win vs Mehemmedeli Osmanli -134"])
 
+    def test_durability_watch(self):
+        card = {"bouts": [{"a": {"name": "A", "rec": "14-1-0", "ko": "12-0", "sub": "0-0"},
+                           "b": {"name": "B", "rec": "18-8-0", "ko": "12-1", "sub": "1-1"}},
+                          {"a": {"name": "C", "rec": "11-3-0", "ko": "9-2", "sub": "0-1"},
+                           "b": {"name": "D", "rec": "8-1-0", "ko": "8-1", "sub": "0-0"}}],
+                "link_legs": {"T": {"legs": [{"text": "B vs A: doesn't go the distance"},
+                                             {"text": "C vs D: under 1.5 rounds"}]}}}
+        w = R.ufc_durability(card)
+        self.assertEqual(len(w), 1)
+        self.assertIn("B vs A", w[0])
+        self.assertIn("B 8%", w[0])
+
     def test_ufc_check_skips_finished_cards(self):
         legs = {"T": {"legs": [{"text": "X to win vs Y", "price": "-120"}]}}
         with tempfile.TemporaryDirectory() as d:

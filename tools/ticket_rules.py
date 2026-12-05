@@ -84,6 +84,42 @@ def ufc_broken(card, placed=()):
     return out
 
 
+DURABLE = 0.10   # stopped in under 10% of pro fights
+
+
+def stopped_share(f):
+    """Share of a fighter's pro fights lost by KO/TKO or submission, from ufc.json's
+    "ko"/"sub" ("wins-losses") and "rec" ("W-L-D"); None when unread."""
+    try:
+        n = sum(int(x) for x in str(f.get("rec")).split("-")[:3])
+        lost = sum(int(str(f.get(k) or "0-0").split("-")[1]) for k in ("ko", "sub"))
+    except (ValueError, IndexError):
+        return None
+    return lost / n if n else None
+
+
+def ufc_durability(card):
+    """['watch: ...'] for finish legs ("doesn't go the distance", "under N rounds") where BOTH
+    fighters have been stopped in under 10% of their fights. Dec 5 post-mortem: Daniyalbekov won
+    every round but Bryczek (stopped 2 of 26) lasted 15 minutes -- a finish leg needs someone who
+    gets finished, not only someone who finishes. Unvalidated: shown, never blocks a ticket."""
+    bouts = {frozenset((b["a"]["name"], b["b"]["name"])): b for b in card.get("bouts") or []
+             if b.get("a") and b.get("b")}
+    out = []
+    for label, t in sorted((card.get("link_legs") or {}).items()):
+        for L in t.get("legs") or []:
+            txt = str(L.get("text"))
+            if " vs " not in txt or not ("doesn't go the distance" in txt or ": under " in txt):
+                continue
+            a, b = txt.split(":")[0].split(" vs ")
+            bout = bouts.get(frozenset((a.strip(), b.strip())))
+            sh = [stopped_share(bout[k]) for k in "ab"] if bout else [None]
+            if None not in sh and max(sh) < DURABLE:
+                out.append(f"watch: {label}: {txt} -- both rarely stopped "
+                           f"({bout['a']['name']} {sh[0]:.0%}, {bout['b']['name']} {sh[1]:.0%})")
+    return out
+
+
 def ufc_check(path, picks_path=None):
     """{card name: [broken]} for every card in data/ufc.json with a pre-fight bout. Tickets the
     user already placed (data/ufc_picks.json "_placed") are skipped: the check gates what is sent."""
@@ -111,7 +147,16 @@ def main(argv):
         print(__doc__)
         return 2
     res = check(argv[1])
-    res.update(ufc_check(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "ufc.json")))
+    ufc = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "ufc.json")
+    res.update(ufc_check(ufc))
+    try:
+        with open(ufc) as f:
+            for c in json.load(f).get("cards") or []:
+                if any(b.get("state") == "pre" for b in c.get("bouts") or []):
+                    for x in ufc_durability(c):
+                        print(f"{c.get('name', '?')}: {x}")
+    except (OSError, ValueError):
+        pass
     for name, b in res.items():
         for x in b:
             print(f"{name}: {x}")

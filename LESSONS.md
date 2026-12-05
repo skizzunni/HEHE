@@ -136,6 +136,14 @@ halves) before the board's own pick code changes; until then it guides the hand-
   -150 floor let him through. What changes: a UFC "to win" leg needs a finishing path or a clear
   striking/grappling gap in the last 3 fights; a decision-dependent favourite gets the distance leg or
   nothing.
+- **Duclos vs Rodrigues under 1.5 rounds -210 (Core, Core big).** What we said: two strikers with 17
+  KO wins between them and Duclos stopped in 3 of 14, so it ends early. What happened: it went into round 3
+  and turned into grappling (submission attempts). What broke: an "under 1.5" needs the finish in the first
+  7:30 -- KO records say a finish comes eventually, not that it comes early, and nobody checked how early
+  their past finishes came. What changes: an under-rounds leg needs both fighters' recent finishes to have
+  come in round 1 (or the opponent's stoppage losses to be early); otherwise take "doesn't go the distance".
+  Since Dec 5, ticket_rules.py also prints a "watch" line on any finish leg where both fighters have been
+  stopped in under 10% of their fights (unvalidated: shown, never blocks).
 
 (Newest first. One entry per lost leg on a ticket the user was sent.)
 
