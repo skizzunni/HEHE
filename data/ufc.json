@@ -1,5 +1,5 @@
 {
- "built": "2026-12-05 05:11 UTC",
+ "built": "2026-12-05 07:18 UTC",
  "cards": [
   {
    "id": "600062700",
@@ -1496,12 +1496,12 @@
       "distance": [
        [
         "Yes",
-        "+108",
+        "+100",
         "736.200515320:7156226"
        ],
        [
         "No",
-        "-138",
+        "-128",
         "736.200515320:7675406"
        ]
       ],
@@ -1513,19 +1513,19 @@
        ],
        [
         "Submission",
-        "+260",
+        "+290",
         "736.200515319:7156230"
        ],
        [
         "Points",
-        "+100",
+        "-110",
         "736.200515319:12351129"
        ]
       ],
       "method": [
        [
         "Mateusz Rebecki by Points",
-        "+240",
+        "+220",
         "736.200515328:51637349"
        ],
        [
@@ -1539,14 +1539,14 @@
         "736.200515328:62486088"
        ],
        [
-        "Mateusz Rebecki by Submission",
-        "+490",
-        "736.200515328:51637346"
+        "Mateusz Rebecki by KO/TKO",
+        "+480",
+        "736.200515328:51637355"
        ],
        [
-        "Mateusz Rebecki by KO/TKO",
-        "+490",
-        "736.200515328:51637355"
+        "Mateusz Rebecki by Submission",
+        "+550",
+        "736.200515328:51637346"
        ],
        [
         "Elves Brener by Submission",
@@ -1562,12 +1562,12 @@
       "rounds": [
        [
         "Over 2.5",
-        "-116",
+        "-122",
         "736.200515323:10968684"
        ],
        [
         "Under 2.5",
-        "-106",
+        "+100",
         "736.200515323:10968685"
        ]
       ]
@@ -2454,12 +2454,14 @@
    "links": {
     "Ticket": "https://gambly.com/share-bet/qQBr_MhvTEqfZ_MIDcPOiQ",
     "Core": "https://gambly.com/share-bet/GgITGtptbU6BlaithGWn5A",
-    "Core big": "https://gambly.com/share-bet/azG9_BTva0OozDFXCrRt5Q"
+    "Core big": "https://gambly.com/share-bet/azG9_BTva0OozDFXCrRt5Q",
+    "Full card": "https://gambly.com/share-bet/XEg2ffourUKqMEo2NWpDQw"
    },
    "links_at": {
     "Ticket": "2026-12-04 16:15 UTC",
     "Core": "2026-12-05 05:11 UTC",
-    "Core big": "2026-12-05 05:11 UTC"
+    "Core big": "2026-12-05 05:11 UTC",
+    "Full card": "2026-12-05 07:18 UTC"
    },
    "link_legs": {
     "Ticket": {
@@ -2572,6 +2574,67 @@
       }
      ],
      "pays": 7.1
+    },
+    "Full card": {
+     "legs": [
+      {
+       "text": "Israel Adesanya vs Roman Kopylov: doesn't go the distance",
+       "price": "-158"
+      },
+      {
+       "text": "Yaroslav Amosov vs Ian Machado Garry: goes the distance",
+       "price": "-186"
+      },
+      {
+       "text": "Gabriel Santos vs Luke Riley: doesn't go the distance",
+       "price": "-174"
+      },
+      {
+       "text": "Levan Chokheli vs Islam Dulatov: doesn't go the distance",
+       "price": "-500"
+      },
+      {
+       "text": "Mairon Santos vs Akbar Abdullaev: doesn't go the distance",
+       "price": "-186"
+      },
+      {
+       "text": "Magomed Tuchalov to win vs Ion Cutelaba",
+       "price": "-178"
+      },
+      {
+       "text": "Uran Satybaldiev vs Ivan Gnizditskiy: doesn't go the distance",
+       "price": "-330"
+      },
+      {
+       "text": "Abdul Hussein to win vs Hecher Sosa",
+       "price": "-196"
+      },
+      {
+       "text": "Mateusz R\u0119becki vs Elves Brener: doesn't go the distance",
+       "price": "-128"
+      },
+      {
+       "text": "Matthieu Letho Duclos vs Modestino Rodrigues: doesn't go the distance",
+       "price": "-460"
+      },
+      {
+       "text": "Bruno Silva vs Jafel Filho: doesn't go the distance",
+       "price": "-132"
+      },
+      {
+       "text": "Mehemmedeli Osmanli vs Pavel Andrusca: goes the distance",
+       "price": "-128"
+      },
+      {
+       "text": "Marco Tulio to win vs JunYong Park",
+       "price": "-184"
+      },
+      {
+       "text": "Robert Bryczek vs Anvarbek Daniyalbekov: doesn't go the distance",
+       "price": "-225"
+      }
+     ],
+     "pays": 339.4
     }
    },
    "changes": []
