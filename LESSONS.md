@@ -88,6 +88,19 @@ halves) before the board's own pick code changes; until then it guides the hand-
    merits. Payout comes from right picks at real prices, not from stacking near-certainties.
    tools/ticket_rules.py flags it.
 
+16. **Play every leg to the final whistle before it goes on** (user, Dec 5: "even the losing teams
+   can make a comeback in the 4th quarter ... be on top of every game"). For each leg write down
+   how it LOSES, then check that path against tonight's game:
+   - a trailing team's comeback (bench depth, a closer who takes the last shot, a team that has come
+     back from 10+ this season; PHI Dec 4 led by 8 at half and lost by 9 with a 1-for-11 bench);
+   - garbage time (starters sitting in a blowout kill player overs; benches pad the total);
+   - fouling / free throws late (pushes a close NBA or college under over the number);
+   - overtime and empty nets (NHL: an empty-net goal turns 3-2 into 4-2 -- a 6.5 under or a -1.5
+     puck line lives on it; NFL: late field goals);
+   - weather, rest, travel, a goalie or QB change after the build.
+   If the losing path is live tonight, take the leg that survives it (the alt line, the other side,
+   the team total) or leave the game off.
+
 ## Post-mortems
 
 (Newest first. One entry per lost leg on a ticket the user was sent.)
