@@ -8,6 +8,7 @@ tickets instead of by hand. One line per leg (deduplicated across tickets):
   over/under  total so far vs the line (an under that is already past it is LOST)
   player prop points / rebounds / assists / threes (and combos like PTS+REB+AST)
               and minutes so far vs the milestone
+  NHL prop   points (goals + assists) / goals / assists / shots on goal and time on ice
   (over/under and props add 'on pace for N' once a fifth of regulation is played)
 
     python3 tools/live_legs.py work/slate_dec04
@@ -64,6 +65,31 @@ def pace(now, share):
 
 KEYS = {"PTS": "points", "REB": "rebounds", "AST": "assists",
         "3PM": "threePointFieldGoalsMade-threePointFieldGoalsAttempted"}
+
+
+NHL_KEYS = {"PTS": ["goals", "assists"], "G": ["goals"], "A": ["assists"], "SOG": ["shotsTotal"]}
+NHL_MARKET = {"Points": "PTS", "Goals": "G", "Assists": "A", "Shots on Goal": "SOG"}
+
+
+def nhl_stat(summ, name, stat):
+    """(total, time on ice) for a skater's stat ("PTS" = goals + assists, "G", "A", "SOG")
+    from an NHL box score, or None if he is not listed."""
+    cols = NHL_KEYS.get(stat)
+    if not cols:
+        return None
+    for t in (summ.get("boxscore") or {}).get("players") or []:
+        for s in t.get("statistics") or []:
+            keys = s.get("keys") or []
+            if not all(c in keys for c in cols):
+                continue
+            for a in s.get("athletes") or []:
+                if (a.get("athlete") or {}).get("displayName") == name:
+                    st = a.get("stats") or []
+                    if not st:
+                        return 0, "DNP"
+                    toi = st[keys.index("timeOnIce")] if "timeOnIce" in keys else "?"
+                    return sum(_n(st[keys.index(c)]) for c in cols), toi
+    return None
 
 
 def _n(v):
@@ -131,6 +157,16 @@ def leg_state(leg, summ):
             word = "WON" if tot > line else "LOST" if final else f"needs {line - tot + 0.5:g} more"
         return f"{word}: total {tot} vs {line:g}{pace(tot, share)} ({status})"
     stat = str(leg.get("stat") or "")
+    if kind == "prop" and leg.get("lg") == "nhl":
+        st = stat if stat in NHL_KEYS else NHL_MARKET.get(leg.get("market"), "")
+        got = nhl_stat(summ, leg.get("player"), st)
+        if got is None:
+            return f"not in box score ({status})"
+        n, toi = got
+        need = float(leg["line"])
+        need = need if need == int(need) else int(need) + 1     # 2.5 shots = 3 or more
+        word = "HIT" if n >= need else "LOST" if final else f"needs {need - n:g}"
+        return f"{word}: {n} {st} in {toi} TOI{pace(n, share) if word.startswith('needs') else ''} ({status})"
     if kind == "prop" and stat and all(p in KEYS for p in stat.split("+")):
         got = player_stat(summ, leg.get("player"), stat)
         if got is None:

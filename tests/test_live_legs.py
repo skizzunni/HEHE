@@ -65,5 +65,20 @@ class LiveLegs(unittest.TestCase):
         self.assertTrue(L.leg_state(p, fin).startswith("HIT"))
 
 
+class NhlProps(unittest.TestCase):
+    SUMM = {"header": {"competitions": [{"status": {"period": 2, "displayClock": "10:00",
+                                                    "type": {"state": "in", "shortDetail": "10:00 - 2nd"}},
+                                         "competitors": []}]},
+            "boxscore": {"players": [{"statistics": [
+                {"keys": ["timeOnIce", "goals", "assists", "shotsTotal"],
+                 "athletes": [{"athlete": {"displayName": "Quinn Hughes"}, "stats": ["15:02", "0", "1", "2"]}]}]}]}}
+
+    def test_points_and_shots(self):
+        hit = L.leg_state({"lg": "nhl", "kind": "prop", "player": "Quinn Hughes", "market": "Points", "line": 1}, self.SUMM)
+        self.assertTrue(hit.startswith("HIT: 1 PTS in 15:02 TOI"), hit)
+        sog = L.leg_state({"lg": "nhl", "kind": "prop", "player": "Quinn Hughes", "stat": "SOG", "line": 2.5}, self.SUMM)
+        self.assertTrue(sog.startswith("needs 1: 2 SOG in 15:02 TOI (on pace for 4)"), sog)
+
+
 if __name__ == "__main__":
     unittest.main()
