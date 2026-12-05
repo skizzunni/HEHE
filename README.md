@@ -5429,6 +5429,13 @@ shows key absences as a caution and does not cut them. (tools/key_absences.py no
 game played; per team game it had missed Mobley, who had played 3 of 8.) Box-score absence is a slight
 look-ahead proxy for the injury report.
 
+**Re-checked, no cut: picks whose price moved against them (2026-12-05).** After the Dec 4
+Islanders loss (-178 drifted to about -160), tools/move_study.py on 2,368 graded board picks (halves
+split 2026-11-06): moved 3+ points against 67/104 (64% vs 68% stated) then 63/91 (69% vs 66%); the
+rest 841/1115 (75% vs 71%) then 777/1058 (73% vs 72%). Short in one half only. LESSONS rule 11 cuts
+a script leg only when the move comes with a lineup change after the build (a new goalie or a
+key player out), not for the move alone.
+
 **Checked, no cut: American-sports picks whose price moved against them (2026-11-24).** Graded board
 NBA / NHL / NFL / college picks with a first and a later logged price (1,034), by date half. Moved 3+
 points against the pick: 28/44 (64% vs 61% stated, z +0.36) then 32/49 (65% vs 62%, z +0.47); moved

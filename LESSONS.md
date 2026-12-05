@@ -62,10 +62,14 @@ halves) before the board's own pick code changes; until then it guides the hand-
    Pts + Reb 51/98 (52.0% vs 52.1%) then 53/106 (50.0% vs 52.0%). Points ran short in the
    second half only -- not a rule. Re-check as the log grows; until then no preference.
 
-11. **A script leg the market moves against is off the ticket** (Dec 4: NYI -178 drifted to
-   -156/-162 with no injury news before puck drop; lost 2-4). At the pregame check, any leg
-   15+ cents worse than the build price with no news to explain it is dropped and the ticket
-   rebuilt before the user bets -- flagging it is not enough.
+11. **A script leg whose lineup changed after the build comes off** (Dec 4: NYI ML -178 built at
+   8 AM; Varlamov, the backup, confirmed at noon; the price drifted to -156/-162; lost 2-3). At the
+   pregame check, a leg whose starting goalie or a key player changed since the build is dropped
+   and the ticket rebuilt before the user bets. The price move ALONE is not the trigger: re-tested
+   Dec 5 on 2,368 graded board picks (tools/move_study.py, halves split 2026-11-06), legs that moved
+   3+ points against won 67/104 (64% vs 68% stated) then 63/91 (69% vs 66%) -- no worse than their
+   price in the second half, same as the 2026-11-13 and 11-24 checks. A move with no news is shown,
+   not cut; a move WITH a lineup change is a cut.
 12. **No moneyline under -150 on a script ticket** (Dec 4: PHI -118 lost 96-101). Rule 6 in
    practice: that close, take the total, a spread with points, or a prop -- not the winner.
 13. **At most 2 legs from one game on anything sent to the user** (Dec 4 user slip: 8 legs
