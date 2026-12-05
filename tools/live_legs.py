@@ -6,7 +6,8 @@ tickets instead of by hand. One line per leg (deduplicated across tickets):
 
   moneyline   score and who leads; WON / LOST once final
   over/under  total so far vs the line (an under that is already past it is LOST)
-  points prop the player's points and minutes so far vs the milestone
+  player prop points / rebounds / assists / threes (and combos like PTS+REB+AST)
+              and minutes so far vs the milestone
   (over/under and props add 'on pace for N' once a fifth of regulation is played)
 
     python3 tools/live_legs.py work/slate_dec04
@@ -61,6 +62,36 @@ def pace(now, share):
     return f" (on pace for {now / share:.0f})" if share and share >= 0.2 else ""
 
 
+KEYS = {"PTS": "points", "REB": "rebounds", "AST": "assists",
+        "3PM": "threePointFieldGoalsMade-threePointFieldGoalsAttempted"}
+
+
+def _n(v):
+    """'5-7' (made-attempted) -> 5; '12' -> 12."""
+    return int(str(v or 0).split("-")[0] or 0)
+
+
+def player_stat(summ, name, stat="PTS"):
+    """(total, minutes) of a stat ("PTS", "REB+AST", "3PM" ...) for a player in an NBA/college
+    box score, or None if not listed or the stat is not a box-score column."""
+    parts = stat.split("+")
+    if not all(p in KEYS for p in parts):
+        return None
+    for t in (summ.get("boxscore") or {}).get("players") or []:
+        for s in t.get("statistics") or []:
+            keys = s.get("keys") or []
+            if not all(KEYS[p] in keys for p in parts):
+                continue
+            for a in s.get("athletes") or []:
+                if (a.get("athlete") or {}).get("displayName") == name:
+                    st = a.get("stats") or []
+                    if not st:
+                        return 0, "DNP"
+                    m = st[keys.index("minutes")] if "minutes" in keys else "?"
+                    return sum(_n(st[keys.index(KEYS[p])]) for p in parts), m
+    return None
+
+
 def player_points(summ, name):
     """(points, minutes) for a player in an NBA/college box score, or None if not listed."""
     for t in (summ.get("boxscore") or {}).get("players") or []:
@@ -99,14 +130,16 @@ def leg_state(leg, summ):
         else:
             word = "WON" if tot > line else "LOST" if final else f"needs {line - tot + 0.5:g} more"
         return f"{word}: total {tot} vs {line:g}{pace(tot, share)} ({status})"
-    if kind == "prop" and leg.get("stat") == "PTS":
-        got = player_points(summ, leg.get("player"))
+    stat = str(leg.get("stat") or "")
+    if kind == "prop" and stat and all(p in KEYS for p in stat.split("+")):
+        got = player_stat(summ, leg.get("player"), stat)
         if got is None:
             return f"not in box score ({status})"
         pts, mins = got
         need = float(leg["line"])
+        unit = "pts" if stat == "PTS" else stat
         word = "HIT" if pts >= need else "LOST" if final else f"needs {need - pts:g}"
-        return f"{word}: {pts} pts in {mins} min{pace(pts, share) if word.startswith('needs') else ''} ({status})"
+        return f"{word}: {pts} {unit} in {mins} min{pace(pts, share) if word.startswith('needs') else ''} ({status})"
     return f"not tracked ({status})"
 
 

@@ -29,6 +29,18 @@ class LiveLegs(unittest.TestCase):
         s["header"]["competitions"][0]["status"].update(period=4, displayClock="0:00")
         self.assertEqual(L.elapsed(s, "nhl"), 1.0)              # OT counts as full regulation
 
+    def test_other_stats_and_combos(self):
+        s = summ(50, 40)
+        s["boxscore"]["players"][0]["statistics"][0] = {
+            "keys": ["minutes", "points", "threePointFieldGoalsMade-threePointFieldGoalsAttempted", "rebounds", "assists"],
+            "athletes": [{"athlete": {"displayName": "A"}, "stats": ["30", "20", "3-7", "8", "5"]}]}
+        self.assertEqual(L.player_stat(s, "A", "PTS+REB+AST"), (33, "30"))
+        self.assertEqual(L.player_stat(s, "A", "3PM"), (3, "30"))
+        self.assertIsNone(L.player_stat(s, "A", "TD"))
+        leg = {"kind": "prop", "stat": "REB+AST", "player": "A", "line": 15.0}
+        self.assertTrue(L.leg_state(leg, s).startswith("needs 2: 13 REB+AST in 30 min"))
+        self.assertTrue(L.leg_state(dict(leg, stat="TD"), s).startswith("not tracked"))
+
     def test_moneyline(self):
         ml = {"kind": "ml", "team": "PHI"}
         self.assertTrue(L.leg_state(ml, summ(31, 30)).startswith("leading 31-30"))
