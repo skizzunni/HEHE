@@ -181,7 +181,8 @@
   "p": 0.8156,
   "p_fair": null,
   "price": "-1600",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "epl:401879215|234172|Goalkeeper Saves|2+": {
   "aid": "234172",
@@ -16783,6 +16784,22 @@
   "p": 0.8538,
   "p_fair": 0.8982,
   "price": "-850",
+  "status": "open"
+ },
+ "nba:401909452|n:payton pritchard|Pts + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-05",
+  "edge": 4.6,
+  "gid": "nba:401909452",
+  "imp": 0.8889,
+  "label": "Payton Pritchard: 10+ Pts + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Ast",
+  "name": "Payton Pritchard",
+  "p": 0.8522,
+  "p_fair": 0.9298,
+  "price": "-800",
   "status": "open"
  },
  "nba:401909452|n:payton pritchard|Threes Made|1+": {
