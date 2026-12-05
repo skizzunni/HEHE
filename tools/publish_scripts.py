@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 
 ORDER = ("ticket_script.json", "ticket_script_v2.json", "ticket_script_big.json", "ticket_script_big_v2.json",
-         "ticket_script_all.json",
+         "ticket_script_1k.json", "ticket_script_all.json",
          "ticket_script_pra.json", "ticket_script_core.json",
          # 2026-12-04: the main script is now one leg per game across the slate (handicapped);
          # the old single-game build is saved as ticket_script_game*.json
@@ -26,6 +26,7 @@ ORDER = ("ticket_script.json", "ticket_script_v2.json", "ticket_script_big.json"
 NAMES = {"ticket_script.json": "Script ticket", "ticket_script_big.json": "Script ticket, big",
          # a pregame rebuild (rule 11) or a leg a new rule takes off: saved beside the original, never over it
          "ticket_script_v2.json": "Script ticket, rebuilt", "ticket_script_big_v2.json": "Script ticket, big, rebuilt",
+         "ticket_script_1k.json": "Script ticket, $5 to $1k",
          "ticket_script_all.json": "Script ticket, all games", "ticket_script_pra.json": "Script ticket, Pts + Reb + Ast",
          "ticket_script_core.json": "Script ticket, core 4",
          "ticket_script_game.json": "One-game script", "ticket_script_game_big.json": "One-game script, big",
