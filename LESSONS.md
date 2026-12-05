@@ -144,6 +144,13 @@ halves) before the board's own pick code changes; until then it guides the hand-
   come in round 1 (or the opponent's stoppage losses to be early); otherwise take "doesn't go the distance".
   Since Dec 5, ticket_rules.py also prints a "watch" line on any finish leg where both fighters have been
   stopped in under 10% of their fights (unvalidated: shown, never blocks).
+- **Chokheli vs Dulatov under 1.5 rounds -156 (Full card, Core, Core big).** What we said: Dulatov (12-1,
+  every win a finish: 8 KO, 4 sub) ends it early. What happened: Chokheli won a split decision over 15 minutes
+  (29-28, 30-27, 28-29) -- Dulatov was outworked, not stopped. What broke: a perfect finish record against
+  regional opposition was read as "he finishes UFC opponents in round 1"; Chokheli (15-3, stopped twice in
+  18) was the more durable, more experienced man. What changes: an under-rounds leg on a fighter with no UFC
+  finishes yet needs the opponent's early stoppage losses, not his own record; and the main-card under legs
+  stack one assumption (early finishes) -- at most one under-rounds leg per ticket.
 
 (Newest first. One entry per lost leg on a ticket the user was sent.)
 
