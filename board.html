@@ -4037,6 +4037,9 @@ function loadBot(){
     .then(() => { if(slot === "bot") render(); });
 }
 setInterval(() => { if(slot === "bot") loadBot(); }, 60000);
+// 2026-12-05, user: "why is nothing updating on the site live" -- the UFC and Scripts
+// tabs only fetched when opened, so a page left open kept the old links and prices.
+setInterval(() => { if(slot === "ufc") loadUfc(); else if(slot === "scripts") loadScripts(); }, 60000);
 function money(v){
   if(v === null || v === undefined) return "&mdash;";
   return (v < 0 ? "&minus;$" : "$") + Math.abs(v).toFixed(2);
