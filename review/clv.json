@@ -3,15 +3,15 @@
  "enough": true,
  "last": {
   "beat_close_pct": 59.3,
-  "brier_close": 0.2055,
-  "brier_published": 0.2053,
+  "brier_close": 0.206,
+  "brier_published": 0.2059,
   "dates": [
    "2026-11-21",
    "2026-12-05"
   ],
-  "logloss_close": 0.6006,
-  "logloss_published": 0.5999,
-  "mean_clv_pts": 0.34,
+  "logloss_close": 0.6016,
+  "logloss_published": 0.6012,
+  "mean_clv_pts": 0.33,
   "n": 300
  },
  "market_is_model": false,
@@ -6496,6 +6496,15 @@
    "league": "esp2",
    "published": 0.674,
    "record_excluded": "unpriced_or_unverifiable",
+   "won": 0
+  },
+  "esp:401882780": {
+   "call": false,
+   "close": 0.666,
+   "clv": 0.6,
+   "day": "2026-12-05",
+   "league": "esp",
+   "published": 0.66,
    "won": 0
   },
   "esp:401882786": {
@@ -35496,5 +35505,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-05T14:52+00:00"
+ "updated": "2026-12-05T14:56+00:00"
 }
