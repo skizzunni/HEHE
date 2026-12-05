@@ -16513,6 +16513,22 @@
   "status": "won",
   "value": 3.0
  },
+ "nba:401909452|n:duncan robinson|Pts + Reb + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-05",
+  "edge": 4.6,
+  "gid": "nba:401909452",
+  "imp": 0.9167,
+  "label": "Duncan Robinson: 10+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Reb + Ast",
+  "name": "Duncan Robinson",
+  "p": 0.8575,
+  "p_fair": 0.9589,
+  "price": "-1100",
+  "status": "open"
+ },
  "nba:401909452|n:jayson tatum|Pts + Ast|25+": {
   "aid": null,
   "date": "2026-12-05",
@@ -122357,11 +122373,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Beckett Sennecke",
   "p": 0.7265,
   "p_fair": null,
   "price": "-355",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892858|n:brandon montour|Shots on Goal|1+": {
   "aid": null,
@@ -122373,12 +122391,14 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brandon Montour",
   "p": 0.8638,
   "p_fair": null,
   "price": "-1300",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892858|n:cutter gauthier|Shots on Goal|2+": {
   "aid": null,
@@ -122390,12 +122410,14 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Cutter Gauthier",
   "p": 0.8719,
   "p_fair": null,
   "price": "-1800",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nhl:401892858|n:cutter gauthier|Shots on Goal|3+": {
   "aid": null,
@@ -122407,11 +122429,13 @@
   "league": "nhl",
   "line": "3+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Cutter Gauthier",
   "p": 0.7265,
   "p_fair": null,
   "price": "-355",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nhl:401892858|n:jordan eberle|Shots on Goal|1+": {
   "aid": null,
@@ -122423,11 +122447,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Jordan Eberle",
   "p": 0.8465,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892858|n:leo carlsson|Shots on Goal|1+": {
   "aid": null,
@@ -122439,11 +122465,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Leo Carlsson",
   "p": 0.8719,
   "p_fair": null,
   "price": "-1600",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892858|n:leo carlsson|Shots on Goal|2+": {
   "aid": null,
@@ -122455,11 +122483,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Leo Carlsson",
   "p": 0.6645,
   "p_fair": null,
   "price": "-250",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892858|n:matty beniers|Shots on Goal|1+": {
   "aid": null,
@@ -122471,11 +122501,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matty Beniers",
   "p": 0.8501,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892858|n:mikael granlund|Shots on Goal|1+": {
   "aid": null,
@@ -122487,11 +122519,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mikael Granlund",
   "p": 0.8331,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892858|n:troy terry|Shots on Goal|1+": {
   "aid": null,
@@ -122503,11 +122537,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Troy Terry",
   "p": 0.8323,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892858|n:vince dunn|Shots on Goal|1+": {
   "aid": null,
@@ -122519,11 +122555,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Vince Dunn",
   "p": 0.8343,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892859|n:jj peterka|Shots on Goal|1+": {
   "aid": null,
@@ -122733,6 +122771,22 @@
   "price": "-870",
   "status": "open"
  },
+ "nhl:401892863|n:cole hutson|Shots on Goal|2+": {
+  "aid": null,
+  "date": "2026-12-05",
+  "edge": null,
+  "gid": "nhl:401892863",
+  "imp": 0.7753,
+  "label": "Cole Hutson: 2+ Shots on Goal",
+  "league": "nhl",
+  "line": "2+",
+  "market": "Shots on Goal",
+  "name": "Cole Hutson",
+  "p": 0.7212,
+  "p_fair": null,
+  "price": "-345",
+  "status": "open"
+ },
  "nhl:401892863|n:matt coronato|Shots on Goal|2+": {
   "aid": null,
   "date": "2026-12-05",
@@ -122779,6 +122833,22 @@
   "p": 0.733,
   "p_fair": null,
   "price": "-370",
+  "status": "open"
+ },
+ "nhl:401892864|n:shane pinto|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-05",
+  "edge": null,
+  "gid": "nhl:401892864",
+  "imp": 0.9167,
+  "label": "Shane Pinto: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Shane Pinto",
+  "p": 0.8527,
+  "p_fair": null,
+  "price": "-1100",
   "status": "open"
  },
  "nhl:401892865|n:cale makar|Shots on Goal|2+": {
@@ -122845,6 +122915,22 @@
   "price": "-1100",
   "status": "open"
  },
+ "nhl:401892866|n:kirill marchenko|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-05",
+  "edge": null,
+  "gid": "nhl:401892866",
+  "imp": 0.9375,
+  "label": "Kirill Marchenko: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Kirill Marchenko",
+  "p": 0.8721,
+  "p_fair": null,
+  "price": "-1500",
+  "status": "open"
+ },
  "nhl:401892866|n:sebastian aho car|Shots on Goal|2+": {
   "aid": null,
   "date": "2026-12-05",
@@ -122907,6 +122993,22 @@
   "p": 0.676,
   "p_fair": null,
   "price": "-265",
+  "status": "open"
+ },
+ "nhl:401892867|n:tomas hertl|Shots on Goal|2+": {
+  "aid": null,
+  "date": "2026-12-05",
+  "edge": null,
+  "gid": "nhl:401892867",
+  "imp": 0.7143,
+  "label": "Tomas Hertl: 2+ Shots on Goal",
+  "league": "nhl",
+  "line": "2+",
+  "market": "Shots on Goal",
+  "name": "Tomas Hertl",
+  "p": 0.6645,
+  "p_fair": null,
+  "price": "-250",
   "status": "open"
  },
  "nhl:401892868|n:matt boldy|Shots on Goal|3+": {
