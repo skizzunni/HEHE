@@ -13064,7 +13064,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-05T01:50:34+00:00",
+      "checked_at": "2026-12-05T01:55:46+00:00",
       "conf": 74,
       "dc": false,
       "gate": {
@@ -13075,14 +13075,13 @@
       "league": "nba",
       "match": "SA @ DAL",
       "pick": "San Antonio Spurs",
-      "price": "-327",
-      "price_at": "2026-12-05T01:50:12+00:00",
+      "price": "-338",
+      "price_at": "2026-12-05T01:55:23+00:00",
       "price_market": "moneyline",
       "price_ref": "35102503:0ML87455271_3",
-      "prob_at": "2026-12-05T01:50:12+00:00",
+      "prob_at": "2026-12-05T01:55:23+00:00",
       "rank": 3,
-      "ready": false,
-      "reason": "awaiting this game's price after its lineup/news change",
+      "ready": true,
       "side": "away",
       "start": "2026-12-05T02:30Z"
      },
@@ -13395,7 +13394,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-05T01:50:34+00:00",
+      "checked_at": "2026-12-05T01:55:46+00:00",
       "conf": 81,
       "dc": true,
       "gate": {
@@ -13407,10 +13406,10 @@
       "match": "KAN @ JEF",
       "pick": "Kashima Antlers or draw",
       "price": "-650",
-      "price_at": "2026-12-05T01:45:21+00:00",
+      "price_at": "2026-12-05T01:50:32+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199738479:21365058",
-      "prob_at": "2026-12-05T01:50:13+00:00",
+      "prob_at": "2026-12-05T01:55:24+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -13428,7 +13427,7 @@
      "match": "KAN @ JEF",
      "pick": "Kashima Antlers or draw",
      "price": "-650",
-     "price_at": "2026-12-05T01:45:21+00:00",
+     "price_at": "2026-12-05T01:50:32+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199738479:21365058",
      "side": "away",
@@ -13443,7 +13442,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-05T01:50:34+00:00",
+      "checked_at": "2026-12-05T01:55:46+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -13455,10 +13454,10 @@
       "match": "NDSU @ UNM",
       "pick": "New Mexico Lobos",
       "price": "-340",
-      "price_at": "2026-12-05T01:50:12+00:00",
+      "price_at": "2026-12-05T01:55:23+00:00",
       "price_market": "moneyline",
       "price_ref": "35111488:0ML87477264_1",
-      "prob_at": "2026-12-05T01:50:12+00:00",
+      "prob_at": "2026-12-05T01:55:23+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -13475,7 +13474,7 @@
      "match": "NDSU @ UNM",
      "pick": "New Mexico Lobos",
      "price": "-340",
-     "price_at": "2026-12-05T01:50:12+00:00",
+     "price_at": "2026-12-05T01:55:23+00:00",
      "price_market": "moneyline",
      "price_ref": "35111488:0ML87477264_1",
      "side": "home",
@@ -13483,9 +13482,7 @@
      "tip": "9:00 PM"
     }
    },
-   "frozen": [
-    "nba"
-   ],
+   "frozen": [],
    "news": {
     "nba": "2026-12-05T01:50:34+00:00",
     "nhl": "2026-12-05T00:59:10+00:00"
@@ -13493,11 +13490,11 @@
    "shadow_watch": {
     "best_at": "2026-12-04T19:25:17+00:00",
     "best_ceiling": 1.794,
-    "checks": 153,
-    "last": "2026-12-05T01:50:34+00:00",
+    "checks": 154,
+    "last": "2026-12-05T01:55:46+00:00",
     "max_ready": 6,
     "reasons": {
-     "awaiting confirmed XIs": 744,
+     "awaiting confirmed XIs": 745,
      "awaiting this game's price after its lineup/news change": 5
     }
    }
