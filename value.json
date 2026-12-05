@@ -16145,6 +16145,23 @@
    "tip": "4:00 PM",
    "venue": "Kalshi"
   },
+  "ncaaf:401874049|away|FanDuel": {
+   "dec": 4.1,
+   "ev": 0.0174,
+   "fair": 0.2482,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaaf:401874049",
+   "kind": "value",
+   "league": "ncaaf",
+   "match": "NDSU @ UNM",
+   "price": "+310",
+   "seen": "2026-12-05T00:45:20+00:00",
+   "side": "away",
+   "start": "2026-12-05T02:00Z",
+   "team": "North Dakota State Bison",
+   "tip": "9:00 PM",
+   "venue": "FanDuel"
+  },
   "nfl:401873009|home|Kalshi": {
    "dec": 2.9824,
    "ev": 0.0202,
@@ -22977,6 +22994,30 @@
    "profit": 0.2507,
    "seen": "2026-12-04T17:35:12+00:00"
   },
+  "nhl:401892870|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Dallas Stars\"}|FanDuel": {
+   "dec": 1.7246,
+   "dk": "-162",
+   "ev": 0.0301,
+   "fair": 0.5973,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892870",
+   "kind": "single",
+   "league": "nhl",
+   "market": "spread",
+   "match": "DAL @ VAN",
+   "price": "-138",
+   "seen": "2026-12-05T00:45:20+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Dallas Stars\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Dallas Stars"
+   },
+   "start": "2026-12-06T03:00Z",
+   "team": "Dallas Stars -1.5",
+   "tip": "10:00 PM",
+   "venue": "FanDuel"
+  },
   "nor:401843366|away|FanDuel": {
    "dec": 3.0,
    "ev": 0.0126,
@@ -26658,6 +26699,26 @@
    "prob": 0.3346,
    "seen": "2026-11-07T16:29:31+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|ncaaf:401874049:away": {
+   "ev": 0.0176,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0174,
+     "fair": 0.2482,
+     "id": "ncaaf:401874049",
+     "price": "+310",
+     "side": "away",
+     "spec": null,
+     "team": "North Dakota State Bison"
+    }
+   ],
+   "payout": 4.1,
+   "prob": 0.2482,
+   "seen": "2026-12-05T00:45:20+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
