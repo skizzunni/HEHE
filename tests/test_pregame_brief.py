@@ -88,6 +88,16 @@ class TicketSectionTest(unittest.TestCase):
         with patch.object(price_moves, "now_prices", return_value={}), patch.object(price_moves, "report", return_value=[]):
             self.assertEqual(P._script_moves("2026-12-04"), "No script leg moved 20+ cents.")
 
+    def test_ticket_rules_section(self):
+        import ticket_rules
+        from unittest.mock import patch
+        self.assertIn(("Script tickets vs LESSONS rules", P._ticket_rules), P.SECTIONS)
+        with patch.object(ticket_rules, "check", return_value={"ticket_script.json": ["rule 12: close moneyline X ML -118"]}) as c:
+            self.assertEqual(P._ticket_rules("2026-12-04"), "ticket_script.json: rule 12: close moneyline X ML -118")
+        self.assertTrue(c.call_args[0][0].endswith("slate_dec04"))
+        with patch.object(ticket_rules, "check", return_value={}):
+            self.assertEqual(P._ticket_rules("2026-12-04"), "Every script ticket passes rules 12-13.")
+
     def test_weather_section_listed(self):
         self.assertIn(("NFL kickoff weather", P._weather), P.SECTIONS)
         self.assertIn(("Other side (NFL underdogs getting 7.5-14)", P._other), P.SECTIONS)

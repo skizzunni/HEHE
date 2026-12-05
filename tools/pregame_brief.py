@@ -160,6 +160,14 @@ def _script_moves(day):
     return "\n".join(lines) or f"No script leg moved {price_moves.WARN}+ cents."
 
 
+def _ticket_rules(day):
+    """LESSONS rules 12-13 on the day's sendable script tickets (tools/ticket_rules.py).
+    Dec 4: PHI -118 went out on the script and lost; the check would have flagged it."""
+    import ticket_rules
+    res = ticket_rules.check(os.path.dirname(ticket_path(day)))
+    return "\n".join(f"{n}: {x}" for n, b in res.items() for x in b) or "Every script ticket passes rules 12-13."
+
+
 SECTIONS = (("Our number first, then the line", _slate),
             ("Official NBA injury report", _injuries),
             ("NBA key players out or in doubt", _key_absences),
@@ -167,7 +175,8 @@ SECTIONS = (("Our number first, then the line", _slate),
             ("NFL kickoff weather", _weather),
             ("Other side (NFL underdogs getting 7.5-14)", _other),
             ("Your saved ticket, re-checked", _ticket),
-            ("Script legs' price moves", _script_moves))
+            ("Script legs' price moves", _script_moves),
+            ("Script tickets vs LESSONS rules", _ticket_rules))
 
 
 def brief(day, sections=SECTIONS):
