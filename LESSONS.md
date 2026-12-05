@@ -98,6 +98,11 @@ halves) before the board's own pick code changes; until then it guides the hand-
    - overtime and empty nets (NHL: an empty-net goal turns 3-2 into 4-2 -- a 6.5 under or a -1.5
      puck line lives on it; NFL: late field goals);
    - weather, rest, travel, a goalie or QB change after the build.
+   This is every sport, not just NBA/NHL: college basketball (fouling and 1-and-1s late, a 20-point
+   spread with walk-ons in), NFL/college football (backdoor covers, garbage-time TDs, a kneel-down vs
+   a late FG on a total, a QB pulled in a blowout), soccer (late equalisers, stoppage time, a red
+   card, a side that parks the bus after scoring), UFC (a late finish in round 3, a fighter who
+   fades, a short-notice opponent), tennis/MMA/anything else on the card.
    If the losing path is live tonight, take the leg that survives it (the alt line, the other side,
    the team total) or leave the game off.
 
