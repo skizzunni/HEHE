@@ -114,6 +114,14 @@ halves) before the board's own pick code changes; until then it guides the hand-
    points line is the lean when the matchup backs it (Dec 4: Maxey 25+ missed with 15). Every
    prop gets `tools/prop_hits.py` first: season and last-10 hit rate at the exact line vs its price.
 
+18. **NHL shots-on-goal overs run short of their price -- in both halves** (Dec 5, props.json,
+   every settled FanDuel NHL shots line Oct 16-Dec 4, split at Nov 5). 2+ shots at -140 to -300:
+   37/62 (60%) then 38/59 (64%) vs 72-73% implied. 2+ shots at -300 to -1000: 174/238 (73%) then
+   177/239 (74%) vs 80% implied (z about -2.7 and -2.3). 3+ shots samples are small (7/7 then 8/12
+   at -140 to -300). The scripts' lost legs agree: shots on goal is the most-lost script market
+   (25 of 112). So a shots leg needs his LAST-10 rate at the exact line at least 10 points above
+   the price's implied (prop_hits.py), not just above it; otherwise use his points leg or leave it.
+
 ## Post-mortems
 
 (Newest first. One entry per lost leg on a ticket the user was sent.)

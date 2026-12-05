@@ -110,6 +110,8 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
         s += f"; price {price} implies {implied(price):.0%}"
         if h10 / n10 < implied(price):            # Dec 4: Maxey 4/10 at 56%, Okongwu 5/10 at 53% -- both lost
             s += " -- SHORT: last 10 below the price"
+        elif stat == "shotsTotal" and not under and h10 / n10 < implied(price) + 0.10:
+            s += " -- THIN: shots overs run short of their price (LESSONS rule 18), needs last 10 10+ points above it"
     return s
 
 

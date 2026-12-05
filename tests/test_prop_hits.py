@@ -38,6 +38,15 @@ class PropHits(unittest.TestCase):
         self.assertEqual(len(out), 1)
         self.assertTrue(out[0].startswith("Quinn Hughes shotsTotal at least 3: season 2/3"))
 
+    def test_shots_need_ten_points_of_room(self):
+        def get(url):
+            if "search" in url:
+                return {"items": [{"id": "7", "displayName": "Quinn Hughes", "league": "nhl"}]}
+            return LOG
+        # shots 3+: 2 of 3 (67%) vs -150 (60%) is above the price but inside rule 18's 10 points
+        self.assertIn("THIN", H.report("nhl", "Quinn Hughes", "shotsTotal", "3", "-150", get=get))
+        self.assertNotIn("THIN", H.report("nhl", "Quinn Hughes", "shotsTotal", "3", "-120", get=get))
+
     def test_whole_line_is_at_least_half_line_is_over(self):
         self.assertEqual(H.hits([2, 0, 1], 1), (2, 3))          # 1+ point
         self.assertEqual(H.hits([4, 2, 3], 2.5), (2, 3))        # over 2.5 shots
