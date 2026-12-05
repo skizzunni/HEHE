@@ -2,16 +2,16 @@
  "beats_close": false,
  "enough": true,
  "last": {
-  "beat_close_pct": 59.0,
-  "brier_close": 0.2101,
-  "brier_published": 0.2105,
+  "beat_close_pct": 58.7,
+  "brier_close": 0.2072,
+  "brier_published": 0.2076,
   "dates": [
    "2026-11-21",
    "2026-12-05"
   ],
-  "logloss_close": 0.6119,
-  "logloss_published": 0.6126,
-  "mean_clv_pts": 0.3,
+  "logloss_close": 0.6023,
+  "logloss_published": 0.6029,
+  "mean_clv_pts": 0.24,
   "n": 300
  },
  "market_is_model": true,
@@ -4365,6 +4365,24 @@
    "published": 0.7,
    "won": 1
   },
+  "efl1:401880117": {
+   "call": false,
+   "close": 0.7218,
+   "clv": 1.18,
+   "day": "2026-12-05",
+   "league": "efl1",
+   "published": 0.71,
+   "won": 1
+  },
+  "efl1:401880118": {
+   "call": false,
+   "close": 0.7718,
+   "clv": -1.82,
+   "day": "2026-12-05",
+   "league": "efl1",
+   "published": 0.79,
+   "won": 1
+  },
   "efl1:401880119": {
    "call": false,
    "close": 0.7459,
@@ -4373,6 +4391,24 @@
    "league": "efl1",
    "published": 0.76,
    "won": 0
+  },
+  "efl1:401880120": {
+   "call": false,
+   "close": 0.7359,
+   "clv": -2.41,
+   "day": "2026-12-05",
+   "league": "efl1",
+   "published": 0.76,
+   "won": 0
+  },
+  "efl1:401880121": {
+   "call": false,
+   "close": 0.7679,
+   "clv": -0.21,
+   "day": "2026-12-05",
+   "league": "efl1",
+   "published": 0.77,
+   "won": 1
   },
   "efl1:401880123": {
    "call": false,
@@ -6088,6 +6124,15 @@
    "record_excluded": "unpriced_or_unverifiable",
    "won": 1
   },
+  "epl:401879211": {
+   "call": false,
+   "close": 0.6696,
+   "clv": -18.04,
+   "day": "2026-12-05",
+   "league": "epl",
+   "published": 0.85,
+   "won": 1
+  },
   "epl:401879213": {
    "call": false,
    "close": 0.7146,
@@ -6095,6 +6140,24 @@
    "day": "2026-12-05",
    "league": "epl",
    "published": 0.71,
+   "won": 0
+  },
+  "epl:401879215": {
+   "call": false,
+   "close": 0.827,
+   "clv": 2.7,
+   "day": "2026-12-05",
+   "league": "epl",
+   "published": 0.8,
+   "won": 1
+  },
+  "epl:401879216": {
+   "call": false,
+   "close": 0.709,
+   "clv": 2.9,
+   "day": "2026-12-05",
+   "league": "epl",
+   "published": 0.68,
    "won": 0
   },
   "epl:401879232": {
@@ -35649,5 +35712,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-05T16:57+00:00"
+ "updated": "2026-12-05T17:00+00:00"
 }
