@@ -47,7 +47,7 @@ Home and away picks, by half: NBA home 69% vs 67% then 70% vs 71%, away 78% vs 6
 Injuries at tip-off (354 games, 23 days, early read): my side more out: 1st 38/57 67% vs 63% | 2nd 42/59 71% vs 64%; even: 1st 33/48 69% vs 63% | 2nd 31/55 56% vs 63%; their side more out: 1st 57/71 80% vs 66% | 2nd 42/64 66% vs 66%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 87% then 86% vs 93%, 93% stated (15+21).
 Teams backed most, furthest behind (10+ picks): NBA New York Knicks 10/19 vs 69% stated (10.5% by luck; about 6.9 of 66 teams expected this far behind by chance); NBA Oklahoma City Thunder 10/18 vs 71% stated (11.2% by luck; about 7.4 of 66 teams expected this far behind by chance); NHL Detroit Red Wings 3/10 vs 54% stated (11.7% by luck; about 7.7 of 66 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 30-11, 24 open; swept 4 of 43 past days (last 2026-12-02) | 80%+ today 8-0, 9 open; swept 13 of 41 past days (last 2026-12-02).
+High-chance sweep: 70%+ today 30-11, 23 open; swept 4 of 43 past days (last 2026-12-02) | 80%+ today 8-0, 9 open; swept 13 of 41 past days (last 2026-12-02).
 Back-to-backs, board record so far: NHL on the tired side 6/13 vs 57%, against it 21/35 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
 Next UFC card 2026-12-05 (12 fights priced, 8 close): Anvarbek Daniyalbekov 72%; Akbar Abdullaev 71%; Magomed Tuchalov 66%; Abdul Hussein 64%; Uran Satybaldiev 58% (close); Islam Dulatov 58% (close); Israel Adesanya 58% (close); Mateusz Rębecki 57% (close); Pavel Andrusca 56% (close); Ian Machado Garry 55% (close); Luke Riley 54% (close); Matthieu Letho Duclos 50% (close); favourites since 2021 by band: 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
 Props priced -2500 or shorter, by half: 176/192 (91.7% vs 87.4% stated, z +1.8) then 187/193 (96.9% vs 87.2% stated, z +4.0) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
@@ -96,7 +96,7 @@ Lottery 10k+25: lost (0/8 legs won, killed by Under 164.5 points)
 Lottery 10k+50: lost (0/8 legs won, killed by Under 164.5 points)
 Lottery 10k+100: lost (0/8 legs won, killed by Under 164.5 points)
 Ladder-consistency props (all time): 3334/4026 won (82.8%) vs 86.4% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
-Props 16/24 vs 72.7% claimed.
+Props 17/25 vs 71.9% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=267), ncaab 0.00 (n=110), ncaaf 0.00 (n=368), nfl 0.00 (n=84), nhl 0.00 (n=284)
