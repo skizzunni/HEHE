@@ -3,15 +3,15 @@
  "enough": true,
  "last": {
   "beat_close_pct": 57.7,
-  "brier_close": 0.2034,
-  "brier_published": 0.2051,
+  "brier_close": 0.2032,
+  "brier_published": 0.2048,
   "dates": [
    "2026-11-21",
    "2026-12-05"
   ],
-  "logloss_close": 0.5925,
-  "logloss_published": 0.5978,
-  "mean_clv_pts": 0.17,
+  "logloss_close": 0.5921,
+  "logloss_published": 0.5972,
+  "mean_clv_pts": 0.16,
   "n": 300
  },
  "market_is_model": true,
@@ -7177,6 +7177,15 @@
    "day": "2026-11-07",
    "league": "facup",
    "published": 0.79,
+   "won": 1
+  },
+  "facup:401933789": {
+   "call": false,
+   "close": 0.8024,
+   "clv": 0.24,
+   "day": "2026-12-05",
+   "league": "facup",
+   "published": 0.8,
    "won": 1
   },
   "facup:401933793": {
@@ -35820,5 +35829,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-05T19:06+00:00"
+ "updated": "2026-12-05T19:12+00:00"
 }
