@@ -1,6 +1,6 @@
 # Review 2026-12-05
 
-Picks 34-16 (68.0% vs 73.7% claimed, ROI -13.5%).
+Picks 35-16 (68.6% vs 73.4% claimed, ROI -12.0%).
 Ladder: run 18 ended (peak $1.00, lost on Motherwell or draw); the next ticket starts again at $1 with the 8 AM card (the top Locks paying 2x-5x, leg count 1-8 by the best chance of reaching $10,000); best ever $9.57.
 Ladder runs: 1) 2026-11-17, 1 day, peak $1.00, lost on San Antonio Spurs to win, Duke Blue Devils to win; 2) 2026-11-18, 1 day, peak $1.00, lost on Los Angeles Lakers to win, Under 235.5 points (237, missed by 1.5); 3) 2026-11-19, 1 day, peak $1.00, lost on Washington Capitals +1.5 (lost by 3, missed by 1.5); 4) 2026-11-20, 1 day, peak $1.00, lost on Over 226.5 points (192, missed by 34.5); 5) 2026-11-21, 1 day, peak $1.00, lost on Over 204.5 points (193, missed by 11.5), UTSA Roadrunners over 20.5 points (19, missed by 1.5); 6) 2026-11-22, 1 day, peak $1.00, lost on Elijah Higgins: 5+ Receiving Yards (4, missed by 1); 7) 2026-11-23, 1 day, peak $1.00, lost on Over 214.5 points (203, missed by 11.5); 8) 2026-12-03, 1 day, peak $1.00, lost on Kyren Williams: 10+ Receiving Yards (1, missed by 9), Under 243.5 points (246, missed by 2.5); 9) 2026-12-04, 1 day, peak $1.00, lost on Over 214.5 points (205, missed by 9.5); 10) 2026-12-05, 1 day, peak $1.00, lost on Motherwell or draw. Replayed on every saved card: as ranked 15/38 cashed at 2.2x, without props 15/39 at 2.26x.
 Cautions in force: NFL teamunder on all saved lines 293/378 vs 82% (27 games). Running ahead: NCAAF teamunder on all saved lines 1699/2002 vs 82% (113 games); NFL over on all saved lines 214/248 vs 81% (27 games); NFL teamover on all saved lines 287/339 vs 81% (27 games).
@@ -18,10 +18,10 @@ Locks by league, by half: NBA 85% then 85% (vs 83%, 84%); NHL 89% then 91% (vs 8
 Locks by league and bet type, short in both halves: NFL prop 75% then 65% (vs 85%, 79%; 37 legs) -- of 10 pairs; information only.
 Locks props by market, by half: NBA Assists 17/23 then 18/21 (vs 87%, 78%); NFL Receiving Yards 12/14 then 11/19 (vs 88%, 79%). Short in both halves: NFL Receiving Yards.
 Every game's safest line by bet type, by half: win 91% then 75% (vs 83%, 85%); spread 91% then 91% (vs 90%, 90%); total 97% then 93% (vs 92%, 92%); team total 94% then 94% (vs 90%, 90%). Ahead in both halves: spread, total, team total.
-Priced-era picks by league, by half (split 2026-11-09): soccer or-draw 76% vs 74% (z +1.5) then 69% vs 74% (z -2.1); soccer win 83% vs 73% (z +3.2) then 77% vs 73% (z +0.9); NCAAF 72% vs 71% (z +0.2) then 71% vs 72% (z -0.4); NBA 73% vs 66% (z +1.6) then 69% vs 69% (z +0.2); NHL 61% vs 58% (z +0.6) then 61% vs 58% (z +0.7); NCAAB 91% vs 90% (z +0.1) then 80% vs 83% (z -0.6); NFL 81% vs 66% (z +2.1) then 69% vs 69% (z +0.0). None past the 99.5% bar in both halves.
+Priced-era picks by league, by half (split 2026-11-09): soccer or-draw 76% vs 74% (z +1.5) then 69% vs 74% (z -2.1); soccer win 83% vs 73% (z +3.2) then 77% vs 73% (z +0.9); NCAAF 72% vs 71% (z +0.2) then 71% vs 72% (z -0.4); NBA 73% vs 66% (z +1.6) then 69% vs 69% (z +0.2); NHL 61% vs 58% (z +0.6) then 61% vs 58% (z +0.7); NCAAB 91% vs 90% (z +0.1) then 81% vs 83% (z -0.4); NFL 81% vs 66% (z +2.1) then 69% vs 69% (z +0.0). None past the 99.5% bar in both halves.
 National-team soccer: 55/63 (87% vs 76% stated), 2 of 8 losses draws (straight win 28/30 (93% vs 78% stated); or draw 27/33 (82% vs 75% stated)); club soccer 998/1393 (72% vs 71% stated).
 Coin flips (called under 60%), by half: all 116/195 (59% vs 55%) then 113/196 (58% vs 55%); price moved against 3+ 14/22 (64% vs 54%) then 14/24 (58% vs 54%); steady 87/138 (63% vs 54%) then 83/145 (57% vs 55%); moved toward 3+ 9/18 (50% vs 57%) then 16/27 (59% vs 57%).
-Board picks by price move after the call, by half: moved 6+ against 15/22 (z +0.3) then 17/23 (z +1.1); 3-6 against 52/81 (z -0.8) then 50/75 (z -0.0); steady 677/914 (z +2.3) then 645/892 (z +0.2); moved 3+ toward 159/194 (z +2.9) then 172/221 (z +1.7).
+Board picks by price move after the call, by half: moved 6+ against 15/22 (z +0.3) then 17/23 (z +1.1); 3-6 against 52/81 (z -0.8) then 51/76 (z +0.1); steady 677/914 (z +2.3) then 645/892 (z +0.2); moved 3+ toward 159/194 (z +2.9) then 172/221 (z +1.7).
 Pool game lines (one per game and bet type), every league, by half: 81.4% vs 82.3% (z -0.6) to 2026-11-19, then 83.2% vs 82.6% (z +0.4) on 1311 game lines.
 Daily 10-leg, replayed on every 8 AM card: cashed 9 of 13 days (69%) vs 45% stated, at about 1.63x.
 Ladder vs every-game ticket to 2x, same 13 days (the last 14 saved cards only; older days drop off): ladder 1/6 then 0/7; every-game 4/6 then 2/7; only the every-game cashed on 6 days, only the ladder on 1 -- a fair coin splits 6-1 or wider 12% of the time.
@@ -32,7 +32,7 @@ Win-or-draw picks whose price moved 3+ points against, by half: 16/31 vs 22.0 ex
 Picks that switched side before kick-off, by half: 52/77 vs 47.4 expected (z +1.1) then 52/78 vs 48.6 expected (z +0.8) -- information only.
 Win-or-draw picks by stated chance, by half: under 70% 86/125 (z +0.5) then 75/125 (z -1.6); 70-80% 166/208 (z +1.8) then 156/208 (z +0.2); 80%+ 81/98 (z +0.1) then 75/99 (z -1.8).
 Board picks by league, weakest first, by half: MLS 31/42 (z +0.2) then 13/22 (z -1.5); GER2 14/17 (z +1.0) then 14/23 (z -1.3); JPN 15/20 (z +0.3) then 17/26 (z -1.0) -- of 16 leagues; short in both halves: EPL, MEX, NCAAB, NCAAF.
-Board picks by stated chance, by half: 50-60% 113/191 (z +1.3) then 116/200 (z +0.9); 60-70% 254/366 (z +1.5) then 232/347 (z +0.5); 70-80% 315/400 (z +2.2) then 318/419 (z +0.7); 80-90% 160/189 (z +0.6) then 186/226 (z -0.5); 90%+ 34/37 (z -1.0) then 71/74 (z -0.0).
+Board picks by stated chance, by half: 50-60% 113/191 (z +1.3) then 116/200 (z +0.9); 60-70% 254/366 (z +1.5) then 233/348 (z +0.5); 70-80% 315/400 (z +2.2) then 318/419 (z +0.7); 80-90% 160/189 (z +0.6) then 186/226 (z -0.5); 90%+ 34/37 (z -1.0) then 71/74 (z -0.0).
 Soccer board picks by weekday, by half: Mon 36/42 (z +2.0) then 19/27 (z -0.6); Tue 42/49 (z +1.9) then 35/43 (z +1.1); Wed 36/47 (z +0.3) then 22/28 (z +0.4); Thu 42/51 (z +1.3) then 48/65 (z -0.1); Fri 43/56 (z +0.8) then 62/85 (z -0.2); Sat 168/218 (z +1.3) then 194/272 (z -0.9); Sun 140/174 (z +2.1) then 117/147 (z +1.5) -- none short in both halves.
 Soccer picks by kind, by half: to win 183/220 (z +3.5, 24 lost to draws) then 182/221 (z +2.8, 26 to draws); win or draw 332/431 (z +1.6) then 307/432 (z -1.4).
 Ladder legs so far: totals 27/35 (77% vs 75% stated); props 17/22 (77% vs 79% stated); winners 9/15 (60% vs 76% stated); team totals 6/8 (75% vs 76% stated); spreads 3/5 (60% vs 75% stated). Tickets cashed 6 of 24. Weak spot: winners -- too few legs to cut them yet.
@@ -53,8 +53,8 @@ Next UFC card 2026-12-05 (11 fights priced, 7 close): Anvarbek Daniyalbekov 72%;
 Props priced -2500 or shorter, by half: 176/192 (91.7% vs 87.4% stated, z +1.8) then 186/192 (96.9% vs 87.2% stated, z +4.0) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING locks nfl prop: 60.9% hit vs 79.3% stated on 23 (by half 7/12 then 7/11, 58% / 64% vs 80% / 79% stated; short in both halves); all 980 saved NFL prop lines 747/980 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
 TRAILING value bets: 40.4% hit vs 44.6% stated on 601 (by half 157/383 then 86/218, 41% / 39% vs 45% / 44% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 0/34 against 4.4 expected (README 2026-11-27, caution)
-Closing line value: +0.38 points on 50 picks; beat the close on 62.0%.
-Board sweep: 34-16, 54 open -- broken (first loss: jpn Kyoto Sanga or draw at 71%); 13.2 losses expected from the settled picks' chances, so 16 or more by now had a 22% chance; 0 of the 16 were near coin flips (called under 60%), 16 were real misses; losses by league: efl1 2 (2.4 expected), epl 2 (1.3 expected), ger2 2 (0.9 expected), ger 2 (1.4 expected), aut 1 (0.2 expected), esp 1 (0.6 expected), fra 1 (0.3 expected), ind 1 (0.2 expected), ita 1 (0.5 expected), jpn 1 (1.2 expected), ned 1 (0.2 expected), sco 1 (1.1 expected); all 16 losses are soccer -- nothing from the American games yet.
+Closing line value: +0.32 points on 51 picks; beat the close on 60.8%.
+Board sweep: 35-16, 53 open -- broken (first loss: jpn Kyoto Sanga or draw at 71%); 13.6 losses expected from the settled picks' chances, so 16 or more by now had a 26.2% chance; 0 of the 16 were near coin flips (called under 60%), 16 were real misses; losses by league: efl1 2 (2.4 expected), epl 2 (1.3 expected), ger2 2 (0.9 expected), ger 2 (1.4 expected), aut 1 (0.2 expected), esp 1 (0.6 expected), fra 1 (0.3 expected), ind 1 (0.2 expected), ita 1 (0.5 expected), jpn 1 (1.2 expected), ned 1 (0.2 expected), sco 1 (1.1 expected); all 16 losses are soccer -- nothing from the American games yet.
 - LOST jpn Kyoto Sanga or draw at 71% (-290), Kyoto Sanga 0 - Tokyo Verdy 1969 1: margin 1 · the book had my side favoured too · called at 71% · favourite lost · close game; picks like it: 19 of 29 (66% vs 71% stated)
 - LOST ger2 Karlsruher SC or draw at 64% (-220), Holstein Kiel 1 - Karlsruher SC 0: margin 1 · the book had my side favoured too · called at 64% · favourite lost · close game; picks like it: 8 of 12 (67% vs 67% stated)
 - LOST ger2 1. FC Nürnberg or draw at 71% (-330), 1. FC Nürnberg 1 - VfL Bochum 3: margin 2 · the book had my side favoured too · called at 71% · favourite lost; picks like it: 19 of 26 (73% vs 71% stated)
@@ -81,16 +81,16 @@ Yesterday (2026-12-04): board 23-6, sweep broken by ger2 VfL Osnabruck or draw a
 - LOST jpn Kashima Antlers or draw at 76% (-425), JEF United Ichihara-Chiba 3 - Kashima Antlers 2: margin 1 · the book had my side favoured too · called at 76% · upset · close game · price moved against it (5 pts); picks like it: 19 of 23 (83% vs 75% stated)
 Locks 0/11 won, 9 open; Best play top 2 (58%) lost; lost: Motherwell or draw (Kilmarnock at Motherwell) Kilmarnock 1 - Motherwell 0; Birmingham City or draw (Birmingham City at Charlton Athletic) Birmingham City 1 - Charlton Athletic 2.
 Safe Locks 0/11 won, 11 open; Winners parlay top 2 (86%) open; Best play top 8 (51%) open.
+Lottery 100: lost (0/6 legs won, killed by Under 164.5 points)
 Lottery 100: open (0/6 legs won)
 Lottery 100: open (0/6 legs won)
-Lottery 100: open (0/6 legs won)
+Lottery 10k: lost (0/9 legs won, killed by Under 164.5 points)
 Lottery 10k: open (0/9 legs won)
-Lottery 10k: open (0/9 legs won)
-Lottery 10k+25: open (0/8 legs won)
-Lottery 10k+50: open (0/8 legs won)
-Lottery 10k+100: open (0/8 legs won)
+Lottery 10k+25: lost (0/8 legs won, killed by Under 164.5 points)
+Lottery 10k+50: lost (0/8 legs won, killed by Under 164.5 points)
+Lottery 10k+100: lost (0/8 legs won, killed by Under 164.5 points)
 Ladder-consistency props (all time): 3334/4026 won (82.8%) vs 86.4% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 Props 14/19 vs 72.2% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
-Weights for tomorrow (model's share vs the price): nba 0.00 (n=267), ncaab 0.00 (n=107), ncaaf 0.00 (n=367), nfl 0.00 (n=84), nhl 0.00 (n=284)
+Weights for tomorrow (model's share vs the price): nba 0.00 (n=267), ncaab 0.00 (n=108), ncaaf 0.00 (n=367), nfl 0.00 (n=84), nhl 0.00 (n=284)
