@@ -132,6 +132,22 @@ halves) before the board's own pick code changes; until then it guides the hand-
 
 ## Post-mortems
 
+### 2026-12-05, every script ticket (main, big, big v2, $5-to-$1k): Matthew Tkachuk 1+ point -180 (FLA lost 2-4 at MTL)
+- **What we said:** point in 24 of 29 and 8 of 10; MTL had lost 5 straight, scored 1.4 a game, missing two
+  top-4 D -- FLA controls it, something like 3-1.
+- **What happened:** MTL won 4-2. FLA scored twice (Reinhart from Ekblad/Barkov at 1:17, Lundell at 24:43),
+  Tkachuk on neither: 16:59 TOI, 4:10 on the power play, 2 shots, -2, a minor penalty. FLA started its
+  backup (Schmid, .887) instead of Markstrom -- confirmed at 10:30 AM, after the build.
+- **What broke:** the leg assumed FLA scores 3+ with Tkachuk in on it, and leaned on MTL's slump. A slumping
+  team at home is not a defensive edge (rule 16: "the losing team can win"), and FLA's backup in net turned it
+  into a game FLA chased with two lines that weren't his. The backup-goalie change was seen at 12:50 and
+  waved through because it was "his own team's goalie" -- wrong: a weaker goalie behind him changes the
+  script (FLA trailing, the game opening up the other way), not his points directly, but it removed the
+  "FLA controls it" premise the leg was built on.
+- **What changes:** rule 11 covers the player's OWN team's goalie too: if the build's game script relied on
+  his team controlling the game, a backup in his own net takes the leg off. And a 1+ point leg must be on a
+  player whose line produced FLA's goals in his last 5 (he must be on the scoring line, not just "a star").
+
 ### 2026-12-05, UFC Full card (14 legs, placed by the user): dead after the first two fights
 - **Daniyalbekov fight doesn't go the distance -225.** What we said: he finishes people, Bryczek gets
   stopped. What happened: Daniyalbekov won every round (30-27, 30-26, 30-27), no finish. What broke: we
