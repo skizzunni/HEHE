@@ -65,6 +65,12 @@ class LiveLegs(unittest.TestCase):
         self.assertTrue(L.leg_state(p, fin).startswith("HIT"))
 
 
+class Pace(unittest.TestCase):
+    def test_no_pace_from_zero(self):
+        self.assertEqual(L.pace(0, 0.33), "")
+        self.assertEqual(L.pace(2, 0.5), " (on pace for 4)")
+
+
 class Tally(unittest.TestCase):
     def test_tally(self):
         self.assertEqual(L.tally(["HIT: 1", "WON: x", "needs 2", "not started (7 PM)"]), "2 in, 0 out, 2 to go")

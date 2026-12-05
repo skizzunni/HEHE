@@ -62,7 +62,8 @@ def elapsed(summ, lg):
 
 def pace(now, share):
     """' (on pace for N)' from a count so far and the share played; '' early or when unknown."""
-    return f" (on pace for {now / share:.0f})" if share and share >= 0.2 else ""
+    # nothing yet is "nothing yet", not "on pace for 0" (Dec 5: Tkachuk read "on pace for 0" after one period)
+    return f" (on pace for {now / share:.0f})" if share and share >= 0.2 and now else ""
 
 
 KEYS = {"PTS": "points", "REB": "rebounds", "AST": "assists",
