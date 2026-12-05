@@ -7,6 +7,7 @@ tickets instead of by hand. One line per leg (deduplicated across tickets):
   moneyline   score and who leads; WON / LOST once final
   over/under  total so far vs the line (an under that is already past it is LOST)
   points prop the player's points and minutes so far vs the milestone
+  (over/under and props add 'on pace for N' once a fifth of regulation is played)
 
     python3 tools/live_legs.py work/slate_dec04
 """
@@ -33,6 +34,33 @@ def game(summ):
     return st.get("shortDetail") or st.get("detail") or "", bool(st.get("completed")), scores, st.get("state")
 
 
+LENGTH = {"nba": (4, 12), "ncaab": (2, 20), "nhl": (3, 20), "nfl": (4, 15), "ncaaf": (4, 15)}
+
+
+def elapsed(summ, lg):
+    """Share of regulation played (0..1), or None before the start / when unknown."""
+    comp = ((summ.get("header") or {}).get("competitions") or [{}])[0]
+    st = comp.get("status") or {}
+    if (st.get("type") or {}).get("state") != "in" or lg not in LENGTH:
+        return None
+    periods, mins = LENGTH[lg]
+    try:
+        per = int(st.get("period") or 0)
+        mm, ss = (str(st.get("displayClock") or "0:00").split(":") + ["0"])[:2]
+        left = int(mm) + float(ss) / 60
+    except ValueError:
+        return None
+    if per < 1:
+        return None
+    done = (min(per, periods) - 1) * mins + (mins - left if per <= periods else mins)
+    return max(0.0, min(1.0, done / (periods * mins)))
+
+
+def pace(now, share):
+    """' (on pace for N)' from a count so far and the share played; '' early or when unknown."""
+    return f" (on pace for {now / share:.0f})" if share and share >= 0.2 else ""
+
+
 def player_points(summ, name):
     """(points, minutes) for a player in an NBA/college box score, or None if not listed."""
     for t in (summ.get("boxscore") or {}).get("players") or []:
@@ -52,6 +80,7 @@ def player_points(summ, name):
 
 def leg_state(leg, summ):
     status, final, scores, state = game(summ)
+    share = None if final else elapsed(summ, leg.get("lg"))
     if state == "pre":
         return f"not started ({status})"
     kind = leg.get("kind")
@@ -69,7 +98,7 @@ def leg_state(leg, summ):
             word = "LOST" if tot > line else "WON" if final else f"{line - tot:g} to spare"
         else:
             word = "WON" if tot > line else "LOST" if final else f"needs {line - tot + 0.5:g} more"
-        return f"{word}: total {tot} vs {line:g} ({status})"
+        return f"{word}: total {tot} vs {line:g}{pace(tot, share)} ({status})"
     if kind == "prop" and leg.get("stat") == "PTS":
         got = player_points(summ, leg.get("player"))
         if got is None:
@@ -77,7 +106,7 @@ def leg_state(leg, summ):
         pts, mins = got
         need = float(leg["line"])
         word = "HIT" if pts >= need else "LOST" if final else f"needs {need - pts:g}"
-        return f"{word}: {pts} pts in {mins} min ({status})"
+        return f"{word}: {pts} pts in {mins} min{pace(pts, share) if word.startswith('needs') else ''} ({status})"
     return f"not tracked ({status})"
 
 

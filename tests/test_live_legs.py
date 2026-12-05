@@ -17,6 +17,18 @@ def summ(h, a, state="in", done=False, detail="5:00 - 2nd", pts=None):
 
 
 class LiveLegs(unittest.TestCase):
+    def test_pace(self):
+        s = summ(60, 50, detail="0:00 - 2nd")
+        s["header"]["competitions"][0]["status"].update(period=2, displayClock="0:00")
+        self.assertAlmostEqual(L.elapsed(s, "nba"), 0.5)
+        o = {"kind": "over", "line": 214.5, "lg": "nba"}
+        self.assertIn("(on pace for 220)", L.leg_state(o, s))
+        s["header"]["competitions"][0]["status"].update(period=1, displayClock="6:00")
+        self.assertAlmostEqual(L.elapsed(s, "nba"), 0.125)
+        self.assertNotIn("on pace", L.leg_state(o, s))          # too early to project
+        s["header"]["competitions"][0]["status"].update(period=4, displayClock="0:00")
+        self.assertEqual(L.elapsed(s, "nhl"), 1.0)              # OT counts as full regulation
+
     def test_moneyline(self):
         ml = {"kind": "ml", "team": "PHI"}
         self.assertTrue(L.leg_state(ml, summ(31, 30)).startswith("leading 31-30"))
