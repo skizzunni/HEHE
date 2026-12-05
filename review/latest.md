@@ -8,10 +8,9 @@ Running cold (last 7 days, all saved lines at 70-95%): NBA over 383/515 (74% vs 
 Pre-registered test, college + NFL spreads getting 7-13.5 points: 540/663 (81% vs 81% stated) -- by game, one line each: 75/88 (85% vs 84%); fine -- the caution on this band is off (locks.apply_prereg). History at the main closing spread: dogs getting 7.5-14 covered 53% then 61% in the NFL (2023, 2024; n 30, 51) and 49% then 56% in college (n 105, 208).
 Pre-registered tests also running: NFL spreads getting 14+ points (legs from 2026-11-14): 162/209 (78% vs 84% stated) -- by game, one line each: 22/27 (81% vs 83%); short on legs, but only 27 games -- too few to act on yet; college football team-total unders (legs from 2026-11-15): 928/1094 (85% vs 82% stated) -- by game, one line each: 50/62 (81% vs 82%); fine -- the caution on this band is off; NBA game overs (legs from 2026-11-24): 60/76 (79% vs 84% stated) -- by game, one line each: 4/5 (80% vs 82%); waiting for 150 legs.
 Pre-registered test, home-side value bets (finds from 2026-11-15, needs 60): 26/57 (46% vs 53.4% fair); away finds the same days 20/48 (42% vs 40% fair); 3 more to decide.
-Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 8/17 covered vs 9.0 expected (z -0.50, ROI -13.3%); 133 more to decide (about Mar 2, 2027 at the current pace).
+Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): no games yet; decides at 150 (about Apr 16, 2027 at the current pace).
 Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 76% (76% / 78%); 80-85% 85%, 85% (83% / 84%); 85-90% 86%, 82% (88% / 85%); 90%+ 85%, 85% (93% / 85%).
 Soccer or-draw picks by side: home 75% vs 74% stated on 575 (halves 79%, 71%); away 72% vs 73% stated on 293 (halves 73%, 71%). Short in both halves: 60-65% (60%, then 47%). Straight wins: 68% vs 67% stated on 343; 67 of 110 losses were draws. With full price history: 81% vs 73% stated on 188 (halves 81% vs 73%, 80% vs 74%); older picks without it: 52% vs 59% on 155.
-NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Vancouver Canucks (home, played yesterday) v Dallas Stars (rested) -- the board has the rested side. Board record so far: picks on the tired side 6/13 vs 57% stated; against the tired side 21/35 vs 62% stated.
 Soccer draws on the board: 22% of 1819 games; most in AUS 41% of 27, EFL3 41% of 37, URU 32% of 44, JPN 31% of 85, UECL 30% of 33 -- where a straight win most often loses to a draw.
 Locks by bet type, by half: win 88% then 69% (vs 82%, 78%); spread 91% then 86% (vs 84%, 85%); total 87% then 88% (vs 84%, 85%); team total 88% then 85% (vs 86%, 84%); prop 81% then 72% (vs 84%, 78%). Short in both halves: prop.
 Locks by league, by half: NBA 85% then 85% (vs 83%, 84%); NHL 89% then 91% (vs 87%, 87%); NCAAF 86% then 77% (vs 82%, 78%); NFL 82% then 75% (vs 83%, 81%). Short in both halves: NFL.
@@ -49,8 +48,6 @@ Lessons from losses (short in both halves -- candidates to test, not rules): NCA
 Teams backed most, furthest behind (10+ picks): NBA New York Knicks 10/19 vs 69% stated (10.5% by luck; about 6.9 of 66 teams expected this far behind by chance); NBA Oklahoma City Thunder 10/18 vs 71% stated (11.2% by luck; about 7.4 of 66 teams expected this far behind by chance); NHL Detroit Red Wings 3/10 vs 54% stated (11.7% by luck; about 7.7 of 66 teams expected this far behind by chance).
 High-chance sweep: 70%+ today 31-12, 21 open; swept 4 of 43 past days (last 2026-12-02) | 80%+ today 8-0, 9 open; swept 13 of 41 past days (last 2026-12-02).
 Back-to-backs, board record so far: NHL on the tired side 6/13 vs 57%, against it 21/35 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
-Next UFC card 2026-12-05 (12 fights priced, 8 close): Anvarbek Daniyalbekov 72%; Akbar Abdullaev 71%; Magomed Tuchalov 66%; Abdul Hussein 64%; Uran Satybaldiev 58% (close); Islam Dulatov 58% (close); Israel Adesanya 58% (close); Mateusz Rębecki 57% (close); Pavel Andrusca 56% (close); Ian Machado Garry 55% (close); Luke Riley 54% (close); Matthieu Letho Duclos 50% (close); favourites since 2021 by band: 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
-STALE GRADER: no 'Grade the ledger' commit in the fetched history -- is the board workflow running?
 Props priced -2500 or shorter, by half: 176/192 (91.7% vs 87.4% stated, z +1.8) then 187/193 (96.9% vs 87.2% stated, z +4.0) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING props ufc Goes the distance: 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 60.9% hit vs 79.3% stated on 23 (by half 7/12 then 7/11, 58% / 64% vs 80% / 79% stated; short in both halves); all 980 saved NFL prop lines 747/980 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
@@ -98,7 +95,7 @@ Lottery 10k+25: lost (0/8 legs won, killed by Under 164.5 points, Montreal Canad
 Lottery 10k+50: lost (0/8 legs won, killed by Under 164.5 points)
 Lottery 10k+100: lost (0/8 legs won, killed by Under 164.5 points)
 Ladder-consistency props (all time): 3334/4026 won (82.8%) vs 86.4% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
-Props 26/37 vs 75.5% claimed.
+Props 27/39 vs 74.7% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=267), ncaab 0.00 (n=110), ncaaf 0.00 (n=369), nfl 0.00 (n=84), nhl 0.00 (n=286)
