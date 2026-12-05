@@ -168,6 +168,20 @@ def _ticket_rules(day):
     return "\n".join(f"{n}: {x}" for n, b in res.items() for x in b) or "Every script ticket passes rules 12-13."
 
 
+def _prop_form(day):
+    """Every prop leg on the day's script tickets vs the player's game log (tools/prop_hits.py),
+    SHORT when his last 10 clear the line less often than the price implies (LESSONS rule 17)."""
+    import glob
+    import prop_hits
+    seen, out = set(), []
+    for p in sorted(glob.glob(os.path.join(os.path.dirname(ticket_path(day)), "ticket_script*.json"))):
+        for line in prop_hits.ticket(p):
+            if line not in seen:
+                seen.add(line)
+                out.append(line)
+    return "\n".join(out) or "No NBA/NHL player props on the script tickets."
+
+
 SECTIONS = (("Our number first, then the line", _slate),
             ("Official NBA injury report", _injuries),
             ("NBA key players out or in doubt", _key_absences),
@@ -176,7 +190,8 @@ SECTIONS = (("Our number first, then the line", _slate),
             ("Other side (NFL underdogs getting 7.5-14)", _other),
             ("Your saved ticket, re-checked", _ticket),
             ("Script legs' price moves", _script_moves),
-            ("Script tickets vs LESSONS rules", _ticket_rules))
+            ("Script tickets vs LESSONS rules", _ticket_rules),
+            ("Script props vs the player's game log", _prop_form))
 
 
 def brief(day, sections=SECTIONS):

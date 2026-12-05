@@ -51,7 +51,8 @@ class PropHits(unittest.TestCase):
             self.assertIn("/athletes/7/gamelog", url)
             return LOG
         s = H.report("nhl", "Quinn Hughes", "points", "1", "-210", get=get)
-        self.assertEqual(s, "Quinn Hughes points at least 1: season 2/3 (67%), last 10 2/3 (67%), avg 1.0; price -210 implies 68%")
+        self.assertEqual(s, "Quinn Hughes points at least 1: season 2/3 (67%), last 10 2/3 (67%), avg 1.0; price -210 implies 68% -- SHORT: last 10 below the price")
+        self.assertNotIn("SHORT", H.report("nhl", "Quinn Hughes", "points", "1", "-150", get=get))
 
 
 if __name__ == "__main__":

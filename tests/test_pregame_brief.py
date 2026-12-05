@@ -33,6 +33,7 @@ class TicketSectionTest(unittest.TestCase):
         self.assertTrue(P.ticket_path("2026-11-24", "/r").endswith(os.path.join("work", "slate_nov24", "ticket.json")))
         self.assertTrue(P.ticket_path("2026-12-05", "/r").endswith(os.path.join("work", "slate_dec05", "ticket.json")))
         self.assertIn(("Your saved ticket, re-checked", P._ticket), P.SECTIONS)
+        self.assertIn(("Script props vs the player's game log", P._prop_form), P.SECTIONS)
 
 
     def test_ticket_section_runs_the_final_recheck(self):

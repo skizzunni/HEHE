@@ -108,6 +108,8 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
     s = f"{name} {stat} {side} {line:g}: season {h}/{n} ({h / n:.0%}), last 10 {h10}/{n10} ({h10 / n10:.0%}), avg {sum(vals) / n:.1f}"
     if price is not None:
         s += f"; price {price} implies {implied(price):.0%}"
+        if h10 / n10 < implied(price):            # Dec 4: Maxey 4/10 at 56%, Okongwu 5/10 at 53% -- both lost
+            s += " -- SHORT: last 10 below the price"
     return s
 
 
