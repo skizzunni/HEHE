@@ -1,0 +1,45 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import live_legs as L  # noqa: E402
+
+
+def summ(h, a, state="in", done=False, detail="5:00 - 2nd", pts=None):
+    comp = {"status": {"type": {"state": state, "completed": done, "shortDetail": detail}},
+            "competitors": [{"team": {"abbreviation": "PHI"}, "score": str(h)},
+                            {"team": {"abbreviation": "ATL"}, "score": str(a)}]}
+    box = {"players": [{"statistics": [{"keys": ["minutes", "points"],
+                                        "athletes": [{"athlete": {"displayName": n}, "stats": s}
+                                                     for n, s in (pts or {}).items()]}]}]}
+    return {"header": {"competitions": [comp]}, "boxscore": box}
+
+
+class LiveLegs(unittest.TestCase):
+    def test_moneyline(self):
+        ml = {"kind": "ml", "team": "PHI"}
+        self.assertTrue(L.leg_state(ml, summ(31, 30)).startswith("leading 31-30"))
+        self.assertTrue(L.leg_state(ml, summ(2, 3, "post", True, "Final")).startswith("LOST 2-3"))
+        self.assertTrue(L.leg_state(ml, summ(0, 0, "pre", detail="8:00 PM")).startswith("not started"))
+
+    def test_totals(self):
+        u = {"kind": "under", "line": 6.5}
+        self.assertTrue(L.leg_state(u, summ(4, 3)).startswith("LOST: total 7"))
+        self.assertTrue(L.leg_state(u, summ(2, 1)).startswith("3.5 to spare"))
+        o = {"kind": "over", "line": 214.5}
+        self.assertTrue(L.leg_state(o, summ(110, 100)).startswith("needs 5 more"))
+        self.assertTrue(L.leg_state(o, summ(120, 100)).startswith("WON"))
+
+    def test_points_prop(self):
+        p = {"kind": "prop", "stat": "PTS", "player": "Tyrese Maxey", "line": 25.0}
+        s = summ(50, 40, pts={"Tyrese Maxey": ["20", "18"], "Joel Embiid": []})
+        self.assertTrue(L.leg_state(p, s).startswith("needs 7: 18 pts in 20 min"))
+        self.assertTrue(L.leg_state(dict(p, player="Joel Embiid"), s).startswith("needs 25: 0 pts in DNP"))
+        self.assertTrue(L.leg_state(dict(p, player="Nobody"), s).startswith("not in box score"))
+        fin = summ(100, 90, "post", True, "Final", pts={"Tyrese Maxey": ["36", "26"]})
+        self.assertTrue(L.leg_state(p, fin).startswith("HIT"))
+
+
+if __name__ == "__main__":
+    unittest.main()
