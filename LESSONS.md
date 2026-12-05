@@ -82,6 +82,12 @@ halves) before the board's own pick code changes; until then it guides the hand-
    alt spreads, alt totals and team totals at those bands; straight winners and player props go
    on only with a specific edge (rules 10, 12), and each one has to earn its place.
 
+15. **No filler legs** (user, Dec 5: "not pick like curry gna hit 1 3 pointer. Shit like that is
+   obvious and u don't make shit off that ... normal fking picks"). Nothing shorter than -400 on a
+   script; every leg is a normal line (main or a modest alt, about -250 to +200) picked on its own
+   merits. Payout comes from right picks at real prices, not from stacking near-certainties.
+   tools/ticket_rules.py flags it.
+
 ## Post-mortems
 
 (Newest first. One entry per lost leg on a ticket the user was sent.)

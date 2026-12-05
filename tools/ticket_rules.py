@@ -3,6 +3,8 @@
 
   rule 12  no moneyline shorter than -150 (closer to even) on a script ticket
   rule 13  at most 2 legs from one game on anything sent to the user
+  rule 15  no filler: a leg priced shorter than -400 is not a pick (user, Dec 5:
+           "not pick like curry gna hit 1 3 pointer ... I'm talking ab normal fking picks")
 
 Rule 11 (a leg the market moved 15+ cents against) needs live prices: that is
 tools/price_moves.py, run by the pregame brief. One-game scripts (ticket_script_game*)
@@ -22,6 +24,7 @@ import sys
 
 PER_GAME = 2
 CLOSE_ML = -150
+FILLER = -400     # rule 15: no "Curry 1+ three" legs -- shorter than this is filler, not a pick
 
 
 def _price(p):
@@ -43,6 +46,8 @@ def broken(legs):
         p = _price(L.get("price"))
         if L.get("kind") == "ml" and p is not None and p > CLOSE_ML:
             out.append(f"rule 12: close moneyline {L.get('label')}")
+        if p is not None and p < FILLER:
+            out.append(f"rule 15: filler leg shorter than {FILLER} {L.get('label')}")
     return out
 
 

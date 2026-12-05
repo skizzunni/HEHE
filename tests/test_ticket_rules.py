@@ -15,6 +15,11 @@ class TicketRules(unittest.TestCase):
         self.assertEqual(b, ["rule 12: close moneyline Philadelphia 76ers ML -118"])
         self.assertTrue(R.broken([{"label": "Dog ML +120", "kind": "ml", "price": "+120", "id": "3"}]))
 
+    def test_filler_leg(self):
+        b = R.broken([{"label": "Stephen Curry: 1+ Made Threes -2500", "kind": "prop", "price": "-2500", "id": "5"},
+                      {"label": "Over 214.5 -110", "kind": "over", "price": "-110", "id": "6"}])
+        self.assertEqual(b, ["rule 15: filler leg shorter than -400 Stephen Curry: 1+ Made Threes -2500"])
+
     def test_per_game_cap(self):
         legs = [{"label": f"P{i}: 20+ Points", "kind": "prop", "id": "9", "lg": "nba"} for i in range(3)]
         self.assertEqual(len(R.broken(legs[:2])), 0)
