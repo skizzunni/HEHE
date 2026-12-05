@@ -10680,6 +10680,29 @@
    "tip": "10:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401937096|{\"line\": 219.5, \"t\": \"under\"}|Kalshi": {
+   "dec": 2.0513,
+   "dk": "-107",
+   "ev": 0.0117,
+   "fair": 0.4932,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401937096",
+   "kind": "single",
+   "league": "nba",
+   "market": "under",
+   "match": "PHX @ HOU",
+   "price": "+105",
+   "seen": "2026-12-05T21:31:32+00:00",
+   "side": "{\"line\": 219.5, \"t\": \"under\"}",
+   "spec": {
+    "line": 219.5,
+    "t": "under"
+   },
+   "start": "2026-12-06T20:30Z",
+   "team": "under 219.5",
+   "tip": "3:30 PM",
+   "venue": "Kalshi"
+  },
   "nba:401937097|away|FanDuel": {
    "dec": 2.34,
    "ev": 0.0136,
@@ -22784,6 +22807,7 @@
    "seen": "2026-12-05T18:45:51+00:00",
    "side": "away",
    "start": "2026-12-05T19:00Z",
+   "status": "won",
    "team": "Columbus Blue Jackets",
    "tip": "2:00 PM",
    "venue": "FanDuel"
@@ -22801,6 +22825,7 @@
    "seen": "2026-12-04T17:35:12+00:00",
    "side": "home",
    "start": "2026-12-05T19:00Z",
+   "status": "lost",
    "team": "Nashville Predators",
    "tip": "2:00 PM",
    "venue": "FanDuel"
@@ -22847,6 +22872,7 @@
     "team": "Nashville Predators"
    },
    "start": "2026-12-05T19:00Z",
+   "status": "lost",
    "team": "Nashville Predators -1.5",
    "tip": "2:00 PM",
    "venue": "FanDuel"
@@ -27638,6 +27664,7 @@
    "payout": 2.16,
    "prob": 0.4707,
    "seen": "2026-12-05T18:45:51+00:00",
+   "status": "won",
    "target": 2.0,
    "venue": "FanDuel"
   },
