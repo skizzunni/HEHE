@@ -54,6 +54,53 @@ def _goalies(day):
     return nhl_goalies.text(nhl_goalies.parse(nhl_goalies.fetch(day)), nhl_goalies.team_goalies())
 
 
+NHL_ABBR = {"ANA": "Ducks", "BOS": "Bruins", "BUF": "Sabres", "CGY": "Flames", "CAR": "Hurricanes",
+            "CHI": "Blackhawks", "COL": "Avalanche", "CBJ": "Blue Jackets", "DAL": "Stars", "DET": "Red Wings",
+            "EDM": "Oilers", "FLA": "Panthers", "LA": "Kings", "MIN": "Wild", "MTL": "Canadiens", "NSH": "Predators",
+            "NJ": "Devils", "NYI": "Islanders", "NYR": "Rangers", "OTT": "Senators", "PHI": "Flyers", "PIT": "Penguins",
+            "SJ": "Sharks", "SEA": "Kraken", "STL": "Blues", "TB": "Lightning", "TOR": "Maple Leafs", "UTA": "Mammoth",
+            "VAN": "Canucks", "VGK": "Golden Knights", "WSH": "Capitals", "WPG": "Jets"}
+
+
+def own_backups(legs, goalie_text):
+    """['<leg>: <team> starts a backup in its own net (...)'] for NHL legs whose OWN team's goalie
+    line says "not the usual starter". Dec 5: Tkachuk 1+ point lost 2-4 with Schmid (backup) in
+    Florida's net -- the leg was built on Florida controlling the game (LESSONS rule 11)."""
+    out = []
+    for L in legs:
+        nick = NHL_ABBR.get(L.get("team")) if L.get("lg") == "nhl" else None
+        if not nick:
+            continue
+        for line in goalie_text.splitlines():
+            if ":" not in line or nick not in line.split(":")[0]:
+                continue
+            teams, goalies = line.split(":", 1)
+            away, _, home = teams.partition(" @ ")
+            sides = goalies.split(" vs ", 1)
+            mine = sides[0] if nick in away else (sides[1] if len(sides) > 1 else "")
+            if "not the usual starter" in mine:
+                out.append(f"{L.get('label')}: {nick} start a backup in their own net ({mine.strip()})")
+    return out
+
+
+def _own_backup(day):
+    import glob
+    import json
+    import nhl_goalies
+    legs, seen = [], set()
+    for p in sorted(glob.glob(os.path.join(os.path.dirname(ticket_path(day)), "ticket_script*.json"))):
+        try:
+            with open(p) as f:
+                for L in json.load(f):
+                    if L.get("label") not in seen:
+                        seen.add(L.get("label"))
+                        legs.append(L)
+        except (OSError, ValueError):
+            continue
+    text = nhl_goalies.text(nhl_goalies.parse(nhl_goalies.fetch(day)), nhl_goalies.team_goalies())
+    return "\n".join(own_backups(legs, text)) or "No NHL script leg has a backup in its own team's net."
+
+
 def ticket_path(day, root=None):
     """work/slate_<mon><dd>/ticket.json for `day` (ISO), e.g. work/slate_nov24/ticket.json."""
     root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -191,7 +238,8 @@ SECTIONS = (("Our number first, then the line", _slate),
             ("Your saved ticket, re-checked", _ticket),
             ("Script legs' price moves", _script_moves),
             ("Script tickets vs LESSONS rules", _ticket_rules),
-            ("Script props vs the player's game log", _prop_form))
+            ("Script props vs the player's game log", _prop_form),
+            ("NHL legs with a backup in their own net (rule 11)", _own_backup))
 
 
 def brief(day, sections=SECTIONS):

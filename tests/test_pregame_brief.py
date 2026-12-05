@@ -35,6 +35,16 @@ class TicketSectionTest(unittest.TestCase):
         self.assertIn(("Your saved ticket, re-checked", P._ticket), P.SECTIONS)
         self.assertIn(("Script props vs the player's game log", P._prop_form), P.SECTIONS)
 
+    def test_own_backup(self):
+        text = ("Florida Panthers @ Montreal Canadiens: Akira Schmid (Confirmed) -- not the usual starter (11 starts) "
+                "vs Jacob Fowler (Confirmed)\nToronto Maple Leafs @ Carolina Hurricanes: A (Confirmed) vs B (Likely)")
+        legs = [{"lg": "nhl", "team": "FLA", "label": "Matthew Tkachuk: 1+ Points -180"},
+                {"lg": "nhl", "team": "MTL", "label": "Suzuki: 1+ Points"},
+                {"lg": "nhl", "team": "CAR", "label": "Jackson Blake: 1+ Points -250"}]
+        out = P.own_backups(legs, text)
+        self.assertEqual(len(out), 1)
+        self.assertTrue(out[0].startswith("Matthew Tkachuk: 1+ Points -180: Panthers start a backup"))
+
 
     def test_ticket_section_runs_the_final_recheck(self):
         import tempfile
