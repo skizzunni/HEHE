@@ -8,6 +8,8 @@ tickets instead of by hand. One line per leg (deduplicated across tickets):
   over/under  total so far vs the line (an under that is already past it is LOST)
   player prop points / rebounds / assists / threes (and combos like PTS+REB+AST)
               and minutes so far vs the milestone
+  team total one team's own score vs the line (team_over / team_under)
+  under prop  line_text "u25.5": room left under the line, LOST once he passes it
   NHL prop   points (goals + assists) / goals / assists / shots on goal and time on ice
   (over/under and props add 'on pace for N' once a fifth of regulation is played)
 
@@ -156,7 +158,17 @@ def leg_state(leg, summ):
         else:
             word = "WON" if tot > line else "LOST" if final else f"needs {line - tot + 0.5:g} more"
         return f"{word}: total {tot} vs {line:g}{pace(tot, share)} ({status})"
+    if kind in ("team_over", "team_under"):
+        me, line = scores.get(leg.get("team")), float(leg["line"])
+        if me is None:
+            return f"? ({status})"
+        if kind == "team_under":
+            word = "LOST" if me > line else "WON" if final else f"{line - me:g} to spare"
+        else:
+            word = "WON" if me > line else "LOST" if final else f"needs {line - me + 0.5:g} more"
+        return f"{word}: {leg['team']} has {me} vs {line:g}{pace(me, share)} ({status})"
     stat = str(leg.get("stat") or "")
+    under = str(leg.get("line_text") or "").strip().lower().startswith("u")
     if kind == "prop" and leg.get("lg") == "nhl":
         st = stat if stat in NHL_KEYS else NHL_MARKET.get(leg.get("market"), "")
         got = nhl_stat(summ, leg.get("player"), st)
@@ -174,6 +186,9 @@ def leg_state(leg, summ):
         pts, mins = got
         need = float(leg["line"])
         unit = "pts" if stat == "PTS" else stat
+        if under:
+            word = "LOST" if pts > need else "WON" if final else f"{need - pts:g} to spare"
+            return f"{word}: {pts} {unit} in {mins} min{pace(pts, share) if not final else ''} ({status})"
         word = "HIT" if pts >= need else "LOST" if final else f"needs {need - pts:g}"
         return f"{word}: {pts} {unit} in {mins} min{pace(pts, share) if word.startswith('needs') else ''} ({status})"
     return f"not tracked ({status})"

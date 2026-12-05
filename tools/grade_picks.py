@@ -11,7 +11,8 @@ The file is a list of picks:
     {"id": "401910040", "lg": "nba", "kind": "under", "line": 222.5, "price": -105}
     {"id": "401892773", "lg": "nhl", "kind": "ml", "team": "NJ", "price": -205}
     {"id": "401910045", "lg": "nba", "kind": "prop", "player": "Keegan Murray", "stat": "PTS", "line": 5, "price": -4500}
-kind is spread (team + line), ml (team), over or under (line), or prop: a
+kind is spread (team + line), ml (team), over or under (line), team_over or
+team_under (team + line: that team's own score), or prop: a
 player reaching `line` or more of `stat` (PTS, REB, AST, 3PM, STL, BLK, or a
 sum like PTS+AST) from the box score -- won as soon as he reaches it. Each pick is
 graded won / lost / push / open from ESPN's final score, and the file's
@@ -298,6 +299,8 @@ def grade(pick, scores, done, summary=None):
         return "push"
     if pick["kind"] == "prop" and pick.get("market"):
         r = board_prop(pick, summary)
+        if r == "won" and str(pick.get("line_text") or "").strip().lower().startswith("u") and not done:
+            return "open"                         # an under is only won at the final buzzer
         if r == "won":
             return "won"
         if r == "lost":
@@ -317,6 +320,11 @@ def grade(pick, scores, done, summary=None):
     kind = pick["kind"]
     if kind in ("over", "under"):
         d = (total - pick["line"]) * (1 if kind == "over" else -1)
+    elif kind in ("team_over", "team_under"):
+        me = scores.get(pick["team"])
+        if me is None:
+            return "open"
+        d = (me - pick["line"]) * (1 if kind == "team_over" else -1)
     else:
         me = scores.get(pick["team"])
         if me is None:

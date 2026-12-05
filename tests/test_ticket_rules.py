@@ -52,6 +52,16 @@ class UfcRules(unittest.TestCase):
                                      {"name": "next", "bouts": [{"state": "pre"}], "link_legs": legs}]}, f)
             self.assertEqual(list(R.ufc_check(p)), ["next"])
 
+    def test_placed_ticket_skipped(self):
+        legs = {"Old": {"legs": [{"text": "X to win vs Y", "price": "-120"}]}}
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "ufc.json")
+            with open(p, "w") as f:
+                json.dump({"cards": [{"id": "9", "name": "c", "bouts": [{"state": "pre"}], "link_legs": legs}]}, f)
+            with open(os.path.join(d, "ufc_picks.json"), "w") as f:
+                json.dump({"9": {"_placed": ["Old"]}}, f)
+            self.assertEqual(R.ufc_check(p), {})
+
 
 if __name__ == "__main__":
     unittest.main()

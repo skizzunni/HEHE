@@ -31,6 +31,21 @@ class GradeTest(unittest.TestCase):
         self.assertEqual((scores, done), ({"NJ": 4.0, "CBJ": 2.0}, True))
 
 
+class TeamTotalTest(unittest.TestCase):
+    def test_team_under_and_over(self):
+        sc = {"IU": 24, "UCLA": 13}
+        self.assertEqual(G.grade({"kind": "team_under", "team": "IU", "line": 27.5}, sc, True), "won")
+        self.assertEqual(G.grade({"kind": "team_over", "team": "IU", "line": 27.5}, sc, True), "lost")
+        self.assertEqual(G.grade({"kind": "team_under", "team": "IU", "line": 27.5}, sc, False), "open")
+
+    def test_under_prop_not_won_before_the_final(self):
+        import unittest.mock as m
+        pick = {"kind": "prop", "market": "Points", "line_text": "u25.5", "line": 25.5, "player": "X", "stat": "PTS"}
+        with m.patch.object(G, "board_prop", lambda p, s: "won"):
+            self.assertEqual(G.grade(pick, {"A": 1, "B": 2}, False, {}), "open")
+            self.assertEqual(G.grade(pick, {"A": 1, "B": 2}, True, {}), "won")
+
+
 class PostponedTest(unittest.TestCase):
     def test_postponed_game_settles_as_push(self):
         page = {"header": {"competitions": [{"status": {"type": {"completed": False, "name": "STATUS_POSTPONED"}},

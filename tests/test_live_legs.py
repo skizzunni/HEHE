@@ -80,5 +80,24 @@ class NhlProps(unittest.TestCase):
         self.assertTrue(sog.startswith("needs 1: 2 SOG in 15:02 TOI (on pace for 4)"), sog)
 
 
+class TeamTotalsAndUnders(unittest.TestCase):
+    SUMM = {"header": {"competitions": [{"status": {"period": 3, "displayClock": "15:00",
+                                                    "type": {"state": "in", "shortDetail": "15:00 - 3rd"}},
+                                         "competitors": [{"team": {"abbreviation": "IU"}, "score": "17"},
+                                                         {"team": {"abbreviation": "UCLA"}, "score": "3"}]}]},
+            "boxscore": {"players": [{"statistics": [{"keys": ["minutes", "points"],
+                                                     "athletes": [{"athlete": {"displayName": "Jayson Tatum"},
+                                                                   "stats": ["30", "18"]}]}]}]}}
+
+    def test_team_under(self):
+        s = L.leg_state({"lg": "ncaaf", "kind": "team_under", "team": "IU", "line": 27.5}, self.SUMM)
+        self.assertTrue(s.startswith("10.5 to spare: IU has 17 vs 27.5"), s)
+
+    def test_under_prop(self):
+        s = L.leg_state({"lg": "nba", "kind": "prop", "player": "Jayson Tatum", "stat": "PTS",
+                         "line_text": "u25.5", "line": 25.5}, self.SUMM)
+        self.assertTrue(s.startswith("7.5 to spare: 18 pts in 30 min"), s)
+
+
 if __name__ == "__main__":
     unittest.main()

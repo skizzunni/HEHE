@@ -1,292 +1,170 @@
 {
- "day": "12-04",
- "built": "2026-12-04 23:51 UTC",
+ "day": "12-05",
+ "built": "2026-12-05 13:16 UTC",
  "tickets": [
   {
    "name": "Script ticket",
-   "game": "4 games",
-   "pays": "7.4",
+   "game": "6 games",
+   "pays": "12.0",
    "legs": [
     {
-     "label": "Philadelphia 76ers ML",
-     "price": "-118",
+     "label": "Quinn Hughes: 1+ Points",
+     "price": "-260",
      "result": "",
      "note": "",
-     "why": "PHI 18-5 and 8-2 on the road; ATL lost its last 2 and is missing McCollum plus three bigs",
-     "fd": "736.199729116:40274538"
+     "why": "Point in 23 of 25 games and 10 straight; 25-28 min running the power play vs Woll (.837 his last 5)",
+     "fd": "736.200962979:23517980"
     },
     {
-     "label": "New York Islanders ML",
-     "price": "-178",
+     "label": "Matthew Tkachuk: 1+ Points",
+     "price": "-180",
      "result": "",
      "note": "",
-     "why": "SJ lost 4 of 5 giving up 31 goals, played last night and is on its 5th straight road game",
-     "fd": "736.200719880:136344"
+     "why": "Point in 24 of 29; MTL lost 5 straight, scores 1.4 a game and is without top-4 D Matheson and Guhle",
+     "fd": "736.200899397:12452414"
     },
     {
-     "label": "Chicago Blackhawks @ St. Louis Blues Under 6.5",
-     "price": "-134",
+     "label": "Jason Robertson: 3+ Shots on Goal",
+     "price": "-215",
      "result": "",
      "note": "",
-     "why": "CHI's last 5 all stayed under, it has no Bedard or Kane, and STL scored 1-2 in its last two home games",
-     "fd": "736.200719897:7017912"
+     "why": "3+ shots in 21 of 28 and 8 of his last 10; VAN is on a back-to-back and gives up 30.5 shots a game",
+     "fd": "736.200969631:38764242"
     },
     {
-     "label": "Buffalo Sabres ML",
-     "price": "-210",
+     "label": "Jackson Blake: 1+ Points",
+     "price": "-250",
      "result": "",
      "note": "",
-     "why": "VAN lost 5 straight scoring under 2 a game, without E. Pettersson or Chytil",
-     "fd": "736.200719950:25597"
+     "why": "Point in 23 of 28 and 9 of his last 10; CAR takes 34 shots a game vs a TOR team without Tanev",
+     "fd": "736.200976486:67592637"
+    },
+    {
+     "label": "Indiana Hoosiers team total Under 27.5",
+     "price": "-142",
+     "result": "",
+     "note": "",
+     "why": "IU scored 27 or fewer in 6 of 8 vs real defenses; UCLA held 10 of 12 to 24 or fewer and leads the country with 21 INTs",
+     "fd": "736.200129705:12197204"
+    },
+    {
+     "label": "Georgia Bulldogs team total Under 28.5",
+     "price": "-170",
+     "result": "",
+     "note": "",
+     "why": "Texas has not allowed more than 27 all season (12 games) and gets its sack leader Simmons back; UGA grinds clock",
+     "fd": "736.199960890:12194343"
     }
    ],
    "result": "open",
-   "starts": "2026-12-05T00:00Z",
-   "split": "PHI 1, NYI 1, BUF 1",
-   "gambly_off": {
-    "at": "2026-12-04 23:49 UTC",
-    "why": "New York Islanders: price -178 -> -156"
-   }
+   "starts": "2026-12-05T18:00Z",
+   "split": "MIN 1, FLA 1, DAL 1, CAR 1, IU 1, UGA 1",
+   "gambly": "https://gambly.com/share-bet/VvXnLHbZIUaGKV7hVeybcQ",
+   "gambly_at": "2026-12-05 13:14 UTC"
   },
   {
    "name": "Script ticket, big",
-   "game": "5 games",
-   "pays": "13.5",
+   "game": "10 games",
+   "pays": "177.9",
    "legs": [
     {
-     "label": "Philadelphia 76ers ML",
-     "price": "-118",
+     "label": "Quinn Hughes: 1+ Points",
+     "price": "-260",
      "result": "",
      "note": "",
-     "why": "PHI 18-5 and 8-2 on the road; ATL lost its last 2 and is missing McCollum plus three bigs",
-     "fd": "736.199729116:40274538"
+     "why": "Point in 23 of 25 games and 10 straight; 25-28 min running the power play vs Woll (.837 his last 5)",
+     "fd": "736.200962979:23517980"
     },
     {
-     "label": "New York Islanders ML",
-     "price": "-178",
+     "label": "Matthew Tkachuk: 1+ Points",
+     "price": "-180",
      "result": "",
      "note": "",
-     "why": "SJ lost 4 of 5 giving up 31 goals, played last night and is on its 5th straight road game",
-     "fd": "736.200719880:136344"
+     "why": "Point in 24 of 29; MTL lost 5 straight, scores 1.4 a game and is without top-4 D Matheson and Guhle",
+     "fd": "736.200899397:12452414"
     },
     {
-     "label": "Chicago Blackhawks @ St. Louis Blues Under 6.5",
-     "price": "-134",
+     "label": "Jason Robertson: 3+ Shots on Goal",
+     "price": "-215",
      "result": "",
      "note": "",
-     "why": "CHI's last 5 all stayed under, it has no Bedard or Kane, and STL scored 1-2 in its last two home games",
-     "fd": "736.200719897:7017912"
+     "why": "3+ shots in 21 of 28 and 8 of his last 10; VAN is on a back-to-back and gives up 30.5 shots a game",
+     "fd": "736.200969631:38764242"
     },
     {
-     "label": "Buffalo Sabres ML",
-     "price": "-210",
+     "label": "Jackson Blake: 1+ Points",
+     "price": "-250",
      "result": "",
      "note": "",
-     "why": "VAN lost 5 straight scoring under 2 a game, without E. Pettersson or Chytil",
-     "fd": "736.200719950:25597"
+     "why": "Point in 23 of 28 and 9 of his last 10; CAR takes 34 shots a game vs a TOR team without Tanev",
+     "fd": "736.200976486:67592637"
     },
     {
-     "label": "Seattle Kraken @ Anaheim Ducks Over 6.5",
-     "price": "-122",
+     "label": "Indiana Hoosiers team total Under 27.5",
+     "price": "-142",
      "result": "",
      "note": "",
-     "why": "ANA gave up 5 in each of its last 3 and SEA is on a back-to-back without Grubauer, so a backup likely starts",
-     "fd": "736.200719869:7017911"
+     "why": "IU scored 27 or fewer in 6 of 8 vs real defenses; UCLA held 10 of 12 to 24 or fewer and leads the country with 21 INTs",
+     "fd": "736.200129705:12197204"
+    },
+    {
+     "label": "Georgia Bulldogs team total Under 28.5",
+     "price": "-170",
+     "result": "",
+     "note": "",
+     "why": "Texas has not allowed more than 27 all season (12 games) and gets its sack leader Simmons back; UGA grinds clock",
+     "fd": "736.199960890:12194343"
+    },
+    {
+     "label": "Jayson Tatum: Under 25.5 Points",
+     "price": "-114",
+     "result": "",
+     "note": "",
+     "why": "Under 25.5 in 9 of his last 12 (median 23.5), 1-for-6ish from three lately; DET's defense has allowed 86-108 without Cade, Ausar Thompson on him",
+     "fd": "736.200594340:15552474"
+    },
+    {
+     "label": "Ty Jerome: Under 20.5 Points",
+     "price": "-112",
+     "result": "",
+     "note": "",
+     "why": "Last 5 all under (15.0 avg) in 27-28 min and 7 of his last 10 under 20.5; Camara guards him",
+     "fd": "736.200590576:23651198"
+    },
+    {
+     "label": "Logan Cooley: 1+ Points",
+     "price": "-186",
+     "result": "",
+     "note": "",
+     "why": "Point in 8 of his last 10; UTA's 28.9% power play vs LA's 70.7% penalty kill, Kuemper .889",
+     "fd": "736.200961124:44992511"
+    },
+    {
+     "label": "Kent Johnson: 1+ Points",
+     "price": "-148",
+     "result": "",
+     "note": "",
+     "why": "Point in 20 of 26 and 8 of his last 10; price implies far less than he does",
+     "fd": "736.200919110:40258481"
+    },
+    {
+     "label": "Joel Eriksson Ek: 3+ Shots on Goal",
+     "price": "-160",
+     "result": "",
+     "note": "",
+     "why": "3+ shots in 21 of 31 and 7 of his last 10; PHI's Woll is .837 over his last 5 and MIN controls play",
+     "fd": "736.200955371:26341087"
     }
    ],
    "result": "open",
-   "starts": "2026-12-05T00:00Z",
-   "split": "PHI 1, NYI 1, BUF 1",
-   "gambly_off": {
-    "at": "2026-12-04 23:49 UTC",
-    "why": "New York Islanders: price -178 -> -156"
-   }
-  },
-  {
-   "name": "One-game script",
-   "game": "PHI @ ATL, Fri 7:00 PM ET",
-   "pays": "46.5",
-   "legs": [
-    {
-     "label": "Tyrese Maxey: 25+ Points",
-     "price": "-125",
-     "result": "",
-     "note": "",
-     "fd": "736.200612982:26799192",
-     "now": ""
-    },
-    {
-     "label": "Nickeil Alexander-Walker: 20+ Points",
-     "price": "-156",
-     "result": "",
-     "note": "",
-     "fd": "736.200612965:23316221",
-     "now": "-122",
-     "moved": "longer"
-    },
-    {
-     "label": "Joel Embiid: 20+ Points",
-     "price": "-290",
-     "result": "",
-     "note": "",
-     "fd": "736.200612965:8520903",
-     "now": "-340",
-     "moved": "shorter"
-    },
-    {
-     "label": "Jalen Johnson: 20+ Points",
-     "price": "-245",
-     "result": "",
-     "note": "",
-     "fd": "736.200612965:36981627",
-     "now": "-260",
-     "moved": "shorter"
-    },
-    {
-     "label": "LeBron James: 20+ Points",
-     "price": "+114",
-     "result": "",
-     "note": "",
-     "fd": "736.200612965:4551513",
-     "now": "+132",
-     "moved": "longer"
-    },
-    {
-     "label": "Onyeka Okongwu: 15+ Points",
-     "price": "-113",
-     "result": "",
-     "note": "",
-     "fd": "736.200612953:28305698",
-     "now": "-106",
-     "moved": "longer"
-    },
-    {
-     "label": "VJ Edgecombe: 15+ Points",
-     "price": "+106",
-     "result": "",
-     "note": "",
-     "fd": "736.200612953:75784931",
-     "now": "+126",
-     "moved": "longer"
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-05T00:00Z",
-   "split": "PHI 4, ATL 3",
-   "pays_now": "59.8",
-   "gambly_off": {
-    "at": "2026-12-04 23:50 UTC",
-    "why": "Nickeil Alexander-Walker: not on the slip; Joel Embiid: price -290 -> -340; Onyeka Okongwu: not on the slip"
-   }
-  },
-  {
-   "name": "One-game script, big",
-   "game": "PHI @ ATL, Fri 7:00 PM ET",
-   "pays": "124.0",
-   "legs": [
-    {
-     "label": "Tyrese Maxey: 25+ Points",
-     "price": "-125",
-     "result": "",
-     "note": "",
-     "fd": "736.200612982:26799192",
-     "now": ""
-    },
-    {
-     "label": "Nickeil Alexander-Walker: 20+ Points",
-     "price": "-156",
-     "result": "",
-     "note": "",
-     "fd": "736.200612965:23316221",
-     "now": "-122",
-     "moved": "longer"
-    },
-    {
-     "label": "Joel Embiid: 25+ Points",
-     "price": "+114",
-     "result": "",
-     "note": "",
-     "fd": "736.200612982:8520903",
-     "now": "-104",
-     "moved": "shorter"
-    },
-    {
-     "label": "Jalen Johnson: 25+ Points",
-     "price": "+136",
-     "result": "",
-     "note": "",
-     "fd": "736.200612982:36981627",
-     "now": "+128",
-     "moved": "shorter"
-    },
-    {
-     "label": "LeBron James: 20+ Points",
-     "price": "+114",
-     "result": "",
-     "note": "",
-     "fd": "736.200612965:4551513",
-     "now": "+132",
-     "moved": "longer"
-    },
-    {
-     "label": "Onyeka Okongwu: 15+ Points",
-     "price": "-113",
-     "result": "",
-     "note": "",
-     "fd": "736.200612953:28305698",
-     "now": "-106",
-     "moved": "longer"
-    },
-    {
-     "label": "VJ Edgecombe: 15+ Points",
-     "price": "+106",
-     "result": "",
-     "note": "",
-     "fd": "736.200612953:75784931",
-     "now": "+126",
-     "moved": "longer"
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-05T00:00Z",
-   "split": "PHI 4, ATL 3",
-   "pays_now": "149.3",
-   "gambly_off": {
-    "at": "2026-12-04 23:50 UTC",
-    "why": "Nickeil Alexander-Walker: not on the slip; Onyeka Okongwu: not on the slip"
-   }
-  },
-  {
-   "name": "Script ticket, all games (points)",
-   "game": "PHI @ ATL, Fri 7:00 PM ET, SA @ DAL, Fri 9:30 PM ET",
-   "pays": "3.2",
-   "legs": [
-    {
-     "label": "Tyrese Maxey: 25+ Points",
-     "price": "-125",
-     "result": "",
-     "note": "",
-     "fd": "736.200612982:26799192",
-     "now": ""
-    },
-    {
-     "label": "Victor Wembanyama: 30+ Points",
-     "price": "-128",
-     "result": "",
-     "note": "",
-     "fd": "736.200595206:51589519",
-     "now": "-102",
-     "moved": "longer"
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-05T00:00Z",
-   "split": "PHI 1, SA 1",
-   "pays_now": "3.6"
+   "starts": "2026-12-05T18:00Z",
+   "split": "MIN 2, FLA 1, DAL 1, CAR 1, IU 1, UGA 1, BOS 1, MEM 1, UTA 1, CBJ 1",
+   "gambly": "https://gambly.com/share-bet/oTbEb7MryUuPbJDEcMmaUQ",
+   "gambly_at": "2026-12-05 13:14 UTC"
   }
  ],
  "record": [
-  "script tickets cashed: 0 of 9 settled",
+  "script tickets cashed: 0 of 14 settled",
   "12-01 script: 2/6 legs, would have paid about 34x, game went under by 3.5; missed: Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-01 script, big: 1/6 legs, would have paid about 55x, game went under by 3.5; missed: Mitchell 30+ Points, Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-02 script: 5/7 legs, would have paid about 36x, game went over by 21.5; missed: Reaves 20+ Points, Williamson 20+ Points",
@@ -295,13 +173,18 @@
   "12-02 script, core 4: 3/4 legs, would have paid about 6x, game went over by 21.5; missed: Williamson 20+ Points",
   "12-03 script: 5/9 legs, would have paid about 103x, game went under by 16.5; missed: Corum 1+ Anytime Touchdown Scorer, Stafford 200+ Passing Yards, Kelce 40+ Receiving Yards, Mumpfield 40+ Receiving Yards",
   "12-03 script, big: 5/9 legs, would have paid about 408x, game went under by 16.5; missed: Corum 1+ Anytime Touchdown Scorer, Stafford 225+ Passing Yards, Kelce 50+ Receiving Yards, Mumpfield 50+ Receiving Yards",
-  "12-03 script, all games: 1/4 legs, would have paid about 5x; missed: Mitchell 25+ Points, Davis 20+ Points, George 20+ Points"
+  "12-03 script, all games: 1/4 legs, would have paid about 5x; missed: Mitchell 25+ Points, Davis 20+ Points, George 20+ Points",
+  "12-04 script: 2/4 legs, would have paid about 7x; missed: Philadelphia 76ers ML -118, New York Islanders ML -178",
+  "12-04 script, big: 3/5 legs, would have paid about 14x; missed: Philadelphia 76ers ML -118, New York Islanders ML -178",
+  "12-04 one-game script: 5/7 legs, would have paid about 46x, game went under by 21.5; missed: Maxey 25+ Points, Okongwu 15+ Points",
+  "12-04 one-game script, big: 3/7 legs, would have paid about 124x, game went under by 21.5; missed: Maxey 25+ Points, Embiid 25+ Points, Johnson 25+ Points, Okongwu 15+ Points",
+  "12-04 script, all games (points): 1/2 legs, would have paid about 3x; missed: Maxey 25+ Points"
  ],
  "injuries": [],
  "misses": [
-  "104 lost legs:",
-  "by market: nhl Shots on Goal 25, nba Points 17, nfl Receiving Yards 11, nba Assists 9, nba Pts + Reb + Ast 7, nba Pts + Ast 6, nba Reb + Ast 6, nba Rebounds 5, nfl Passing Yards 5, nba ml 4, nfl Receptions 3, nba Pts + Reb 2, nba Threes Made 1, nfl Anytime Touchdown Scorer 1, nfl Rushing Yards 1, nfl ml 1",
-  "games those legs were in went: under 66, over 38",
-  "Script legs lost: 21 -- by 1-2: 6, by 3-5: 4, by 6+: 11"
+  "112 lost legs:",
+  "by market: nhl Shots on Goal 25, nba Points 21, nfl Receiving Yards 11, nba Assists 10, nba Pts + Reb + Ast 7, nba Pts + Ast 6, nba Reb + Ast 6, nba Rebounds 6, nba ml 5, nfl Passing Yards 5, nfl Receptions 3, nba Pts + Reb 2, nba Threes Made 1, nfl Anytime Touchdown Scorer 1, nfl Rushing Yards 1, nfl ml 1, nhl ml 1",
+  "games those legs were in went: under 73, over 39",
+  "Script legs lost: 25 -- by 1-2: 8, by 3-5: 5, by 6+: 12"
  ]
 }

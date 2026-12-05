@@ -69,12 +69,14 @@ def check(folder):
     return res
 
 
-def ufc_broken(card):
+def ufc_broken(card, placed=()):
     """['rule 12: ...'] for a UFC card's linked tickets (data/ufc.json card's link_legs):
     a "to win" leg closer than -150. User, Dec 5: "if u can't pick winners pick smth else"
     -- a close fight gets the distance/finish leg, not the winner."""
     out = []
     for label, t in sorted((card.get("link_legs") or {}).items()):
+        if label in placed:                       # already bet by the user: nothing left to rebuild
+            continue
         for L in t.get("legs") or []:
             p = _price(L.get("price"))
             if " to win" in str(L.get("text")) and p is not None and p > CLOSE_ML:
@@ -82,17 +84,23 @@ def ufc_broken(card):
     return out
 
 
-def ufc_check(path):
-    """{card name: [broken]} for every card in data/ufc.json with a pre-fight bout."""
+def ufc_check(path, picks_path=None):
+    """{card name: [broken]} for every card in data/ufc.json with a pre-fight bout. Tickets the
+    user already placed (data/ufc_picks.json "_placed") are skipped: the check gates what is sent."""
     try:
         with open(path) as f:
             cards = json.load(f).get("cards") or []
     except (OSError, ValueError):
         return {}
+    try:
+        with open(picks_path or os.path.join(os.path.dirname(path), "ufc_picks.json")) as f:
+            picks = json.load(f)
+    except (OSError, ValueError):
+        picks = {}
     res = {}
     for c in cards:
         if any(b.get("state") == "pre" for b in c.get("bouts") or []):
-            b = ufc_broken(c)
+            b = ufc_broken(c, (picks.get(str(c.get("id"))) or {}).get("_placed") or ())
             if b:
                 res[c.get("name", "?")] = b
     return res
