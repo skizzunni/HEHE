@@ -102,7 +102,7 @@ Lottery 10k+25: lost (0/8 legs won, killed by Under 164.5 points, Montreal Canad
 Lottery 10k+50: lost (0/8 legs won, killed by Under 164.5 points)
 Lottery 10k+100: lost (0/8 legs won, killed by Under 164.5 points)
 Ladder-consistency props (all time): 3334/4026 won (82.8%) vs 86.4% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
-Props 39/52 vs 76.5% claimed.
+Props 39/53 vs 76.2% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=267), ncaab 0.00 (n=112), ncaaf 0.00 (n=369), nfl 0.00 (n=84), nhl 0.00 (n=287)
