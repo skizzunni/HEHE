@@ -13061,30 +13061,7 @@
      "close": true,
      "conf": 74,
      "conf_first": 74,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-05T02:25:21+00:00",
-      "conf": 74,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (7 listed)"
-      },
-      "id": "nba:401909451",
-      "league": "nba",
-      "match": "SA @ DAL",
-      "pick": "San Antonio Spurs",
-      "price": "-327",
-      "price_at": "2026-12-05T02:25:02+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35102503:0ML87455271_3",
-      "prob_at": "2026-12-05T02:25:02+00:00",
-      "rank": 3,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-05T02:30Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "d32930920167",
      "gate": {
@@ -13394,7 +13371,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-05T02:25:21+00:00",
+      "checked_at": "2026-12-05T02:30:31+00:00",
       "conf": 79,
       "dc": true,
       "gate": {
@@ -13406,10 +13383,10 @@
       "match": "KAN @ JEF",
       "pick": "Kashima Antlers or draw",
       "price": "-500",
-      "price_at": "2026-12-05T02:20:20+00:00",
+      "price_at": "2026-12-05T02:21:13+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199738479:21365058",
-      "prob_at": "2026-12-05T02:25:03+00:00",
+      "prob_at": "2026-12-05T02:30:10+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -13427,7 +13404,7 @@
      "match": "KAN @ JEF",
      "pick": "Kashima Antlers or draw",
      "price": "-500",
-     "price_at": "2026-12-05T02:20:20+00:00",
+     "price_at": "2026-12-05T02:21:13+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199738479:21365058",
      "side": "away",
@@ -13435,7 +13412,9 @@
      "tip": "11:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nba"
+   ],
    "news": {
     "nba": "2026-12-05T01:50:34+00:00",
     "nhl": "2026-12-05T00:59:10+00:00"
@@ -13443,11 +13422,11 @@
    "shadow_watch": {
     "best_at": "2026-12-04T19:25:17+00:00",
     "best_ceiling": 1.794,
-    "checks": 160,
-    "last": "2026-12-05T02:25:21+00:00",
+    "checks": 161,
+    "last": "2026-12-05T02:30:31+00:00",
     "max_ready": 6,
     "reasons": {
-     "awaiting confirmed XIs": 751,
+     "awaiting confirmed XIs": 752,
      "awaiting this game's price after its lineup/news change": 5
     }
    }
