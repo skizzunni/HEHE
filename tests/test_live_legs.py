@@ -65,6 +65,12 @@ class LiveLegs(unittest.TestCase):
         self.assertTrue(L.leg_state(p, fin).startswith("HIT"))
 
 
+class Tally(unittest.TestCase):
+    def test_tally(self):
+        self.assertEqual(L.tally(["HIT: 1", "WON: x", "needs 2", "not started (7 PM)"]), "2 in, 0 out, 2 to go")
+        self.assertEqual(L.tally(["LOST: 0", "HIT: 1"]), "1 in, 1 out, 0 to go -- ticket is dead")
+
+
 class NhlProps(unittest.TestCase):
     SUMM = {"header": {"competitions": [{"status": {"period": 2, "displayClock": "10:00",
                                                     "type": {"state": "in", "shortDetail": "10:00 - 2nd"}},

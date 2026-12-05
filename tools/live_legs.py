@@ -216,11 +216,32 @@ def legs(folder):
     return out
 
 
+def tally(states):
+    """'3 in, 1 out, 7 to go' from leg_state lines: WON/HIT count in, LOST out."""
+    won = sum(s.startswith(("WON", "HIT")) for s in states)
+    lost = sum(s.startswith("LOST") for s in states)
+    return f"{won} in, {lost} out, {len(states) - won - lost} to go" + (" -- ticket is dead" if lost else "")
+
+
+def ticket_lines(folder, state_of):
+    """One line per saved script ticket: its name and tally()."""
+    out = []
+    for p in sorted(glob.glob(os.path.join(folder, "ticket_script*.json"))):
+        try:
+            with open(p) as f:
+                rows = json.load(f)
+        except (OSError, ValueError):
+            continue
+        st = [state_of.get((L.get("label") or "").rsplit(" ", 1)[0], "") for L in rows]
+        out.append(f"{os.path.basename(p)}: {tally(st)}")
+    return out
+
+
 def main(argv, get=fetch):
     if len(argv) < 2:
         print(__doc__)
         return 2
-    cache = {}
+    cache, state_of = {}, {}
     for L in legs(argv[1]):
         k = (L["lg"], str(L["id"]))
         try:
@@ -228,7 +249,11 @@ def main(argv, get=fetch):
             s = leg_state(L, cache[k])
         except Exception as e:                    # one dead feed: say so, keep going
             s = f"feed failed ({type(e).__name__})"
+        state_of[(L.get("label") or "").rsplit(" ", 1)[0]] = s
         print(f"{L['label']}: {s}")
+    print()
+    for line in ticket_lines(argv[1], state_of):
+        print(line)
     return 0
 
 
