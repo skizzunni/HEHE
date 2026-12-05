@@ -5429,6 +5429,12 @@ shows key absences as a caution and does not cut them. (tools/key_absences.py no
 game played; per team game it had missed Mobley, who had played 3 of 8.) Box-score absence is a slight
 look-ahead proxy for the injury report.
 
+**Watch, no rule: NBA star points overs and rebound overs (2026-12-05).** FanDuel main NBA prop
+lines in data/both_sides.json (Nov 27-Dec 3, halves split Nov 30). Points lines 20+: over 17/46
+(37.0% vs 49.8% no-vig, z -1.74) then 23/53 (43.4% vs 49.5%, z -0.89). Rebounds overs 115/251
+(45.8% vs 49.1%) then 135/294 (45.9% vs 49.2%). Short in both halves, below the z 2 bar; LESSONS rule 17
+asks the hand-built script for a specific reason before a star points over or a rebounds over.
+
 **Re-checked, no cut: picks whose price moved against them (2026-12-05).** After the Dec 4
 Islanders loss (-178 drifted to about -160), tools/move_study.py on 2,368 graded board picks (halves
 split 2026-11-06): moved 3+ points against 67/104 (64% vs 68% stated) then 63/91 (69% vs 66%); the

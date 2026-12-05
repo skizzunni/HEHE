@@ -106,6 +106,13 @@ halves) before the board's own pick code changes; until then it guides the hand-
    If the losing path is live tonight, take the leg that survives it (the alt line, the other side,
    the team total) or leave the game off.
 
+17. **Watch: star points overs and rebound overs run short** (Dec 5, data/both_sides.json, FanDuel
+   main NBA lines Nov 27-Dec 3, split at Nov 30). Points lines 20+: over 37.0% then 43.4% vs ~50%
+   no-vig (n 46, 53; z -1.74, -0.89) -- the UNDER won 63% then 57%. Rebounds overs 45.8% then 45.9%
+   (n 251, 294; z -1.06, -1.12). Short in both halves but under the bar (z 2), so not a rule: a
+   star's points OVER or a rebounds OVER needs a specific reason tonight; the under side of a star's
+   points line is the lean when the matchup backs it (Dec 4: Maxey 25+ missed with 15).
+
 ## Post-mortems
 
 (Newest first. One entry per lost leg on a ticket the user was sent.)
