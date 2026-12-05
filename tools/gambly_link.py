@@ -35,6 +35,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pregame_brief import NHL_ABBR  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PICKS = os.path.join(ROOT, "data", "ufc_picks.json")
@@ -173,6 +176,10 @@ def check(saved, legs, within=WITHIN_H):
         # a player/team leg: its last name is in the slip's name; a game total
         # ("CHI @ STL Under 6.5"): the slip names one of the two teams
         gw, nw = re.findall(r"[a-z]+", g["who"].lower()), re.findall(r"[a-z]+", str(w["name"]).lower())
+        # "WPG @ VGK Over 6.5": an NHL abbreviation stands for the nickname on the slip
+        # (Dec 5: two totals written this way were refused as "not on the slip")
+        nw += [x for t in re.findall(r"\b[A-Z]{2,3}\b", str(w["name"])) if t in NHL_ABBR
+               for x in re.findall(r"[a-z]+", NHL_ABBR[t].lower())]
         return _last(w["name"]) in gw or bool(gw and gw[-1] in nw)
 
     for w in W:

@@ -78,6 +78,10 @@ def _check():
     assert "not on the slip" in G.check(slip(wrong_line), [ml, tot])
     wrong_game = [ok[0], ("Seattle Kraken", -134.0, 6.5, "under", "42.630870660:7017912")]
     assert "not on the slip" in G.check(slip(wrong_game), [ml, tot])
+    # a total written with NHL abbreviations matches the slip's team name (Dec 5)
+    ab = {"label": "WPG @ VGK Over 6.5 +100", "kind": "over", "fd": "736.200882560:7017911"}
+    assert G.check(slip([("Vegas Golden Knights", 100.0, 6.5, "over", "42.1:7017911")]), [ab]) == ""
+    assert "not on the slip" in G.check(slip([("Seattle Kraken", 100.0, 6.5, "over", "42.1:7017911")]), [ab])
 
 
 def _ticket(tmp_path):
