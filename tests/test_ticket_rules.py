@@ -55,6 +55,23 @@ class UfcRules(unittest.TestCase):
         self.assertIn("B vs A", w[0])
         self.assertIn("B 8%", w[0])
 
+    def test_distance_watch(self):
+        dur = {"rec": "20-1-0", "ko": "9-0", "sub": "5-0"}
+        card = {"bouts": [{"a": dict(dur, name="A"), "b": dict(dur, name="B"),
+                           "markets": {"rounds": [["Over 4.5", "-190"], ["Under 4.5", "+156"]]}},
+                          {"a": dict(dur, name="C"), "b": dict(dur, name="D"),
+                           "markets": {"rounds": [["Over 2.5", "-150"], ["Under 2.5", "+120"]]}},
+                          {"a": dict(dur, name="E"), "b": {"name": "F", "rec": "10-5-0", "ko": "5-3", "sub": "2-1"},
+                           "markets": {"rounds": [["Over 1.5", "-150"]]}}],
+                "link_legs": {"T": {"legs": [{"text": "A vs B: goes the distance"},
+                                             {"text": "C vs D: goes the distance"},
+                                             {"text": "E vs F: goes the distance"}]}}}
+        w = R.ufc_distance(card)
+        self.assertEqual(len(w), 2)
+        self.assertIn("A vs B", w[0])
+        self.assertIn("5-round", w[0])
+        self.assertIn("F 27%", w[1])
+
     def test_rule19_blocks_unplaced_finish_leg(self):
         card = {"id": "9", "name": "c", "bouts": [{"state": "pre", "a": {"name": "A", "rec": "14-1-0", "ko": "12-0", "sub": "0-0"},
                                                    "b": {"name": "B", "rec": "18-8-0", "ko": "12-1", "sub": "1-1"}}],

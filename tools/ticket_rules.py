@@ -122,6 +122,44 @@ def ufc_durability(card):
     return out
 
 
+def five_rounds(bout):
+    """True when the bout's FanDuel rounds market has a line of 3.5 or more (a 5-round fight)."""
+    for name, *_ in (bout.get("markets") or {}).get("rounds") or []:
+        try:
+            if float(str(name).split()[-1]) >= 3.5:
+                return True
+        except ValueError:
+            pass
+    return False
+
+
+def ufc_distance(card):
+    """['watch: ...'] for "goes the distance" legs in a 5-round fight, or where either fighter has
+    been stopped in 10%+ of his fights. Dec 5 post-mortem: Garry-Amosov goes the distance -180 lost
+    to a round-4 stoppage. Validated Dec 5 on ESPN UFC results 2022-26 (LESSONS rule 20, split at
+    Jul 13 2025): 3-round fights between two men stopped under 10% went the distance 70% then 65%,
+    vs 48% then 45% when one had been stopped 20%+; 5-round fights went the distance 47% then 40%."""
+    bouts = {frozenset((b["a"]["name"], b["b"]["name"])): b for b in card.get("bouts") or []
+             if b.get("a") and b.get("b")}
+    out = []
+    for label, t in sorted((card.get("link_legs") or {}).items()):
+        for L in t.get("legs") or []:
+            txt = str(L.get("text"))
+            if " vs " not in txt or not txt.endswith(": goes the distance"):
+                continue
+            a, b = txt.split(":")[0].split(" vs ")
+            bout = bouts.get(frozenset((a.strip(), b.strip())))
+            if not bout:
+                continue
+            sh = [stopped_share(bout[k]) for k in "ab"]
+            if five_rounds(bout):
+                out.append(f"watch: {label}: {txt} -- 5-round fight")
+            elif None not in sh and max(sh) >= DURABLE:
+                out.append(f"watch: {label}: {txt} -- one gets stopped "
+                           f"({bout['a']['name']} {sh[0]:.0%}, {bout['b']['name']} {sh[1]:.0%})")
+    return out
+
+
 def ufc_check(path, picks_path=None):
     """{card name: [broken]} for every card in data/ufc.json with a pre-fight bout. Tickets the
     user already placed (data/ufc_picks.json "_placed") are skipped: the check gates what is sent."""
@@ -140,8 +178,9 @@ def ufc_check(path, picks_path=None):
         if any(b.get("state") == "pre" for b in c.get("bouts") or []):
             placed = (picks.get(str(c.get("id"))) or {}).get("_placed") or ()
             b = ufc_broken(c, placed)
-            b += [x.replace("watch:", "rule 19:", 1) for x in ufc_durability(
-                dict(c, link_legs={k: v for k, v in (c.get("link_legs") or {}).items() if k not in placed}))]
+            open_c = dict(c, link_legs={k: v for k, v in (c.get("link_legs") or {}).items() if k not in placed})
+            b += [x.replace("watch:", "rule 19:", 1) for x in ufc_durability(open_c)]
+            b += [x.replace("watch:", "rule 20:", 1) for x in ufc_distance(open_c)]
             if b:
                 res[c.get("name", "?")] = b
     return res
@@ -158,7 +197,7 @@ def main(argv):
         with open(ufc) as f:
             for c in json.load(f).get("cards") or []:
                 if any(b.get("state") == "pre" for b in c.get("bouts") or []):
-                    for x in ufc_durability(c):
+                    for x in ufc_durability(c) + ufc_distance(c):
                         print(f"{c.get('name', '?')}: {x}")
     except (OSError, ValueError):
         pass

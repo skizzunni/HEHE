@@ -130,6 +130,12 @@ halves) before the board's own pick code changes; until then it guides the hand-
    stopped in under 10% of their pro fights (tools/ticket_rules.py blocks it); take the distance, the
    winner, or nothing. Today's Daniyalbekov (Bryczek 8%) and Dulatov (Chokheli 11%) legs both lost this way.
 
+20. **UFC "goes the distance" only in 3-round fights between two durable men** (Dec 5, same data and split).
+   3-round fights, both men stopped under 10%: went the distance 70% then 65%; one stopped 20%+: 48% then 45%.
+   5-round fights went the distance 47% then 40% (both durable: 74% then 47%, too few and unsteady). A
+   distance leg at -180 claims 64%. So no distance leg in a 5-round fight, nor when either man has been
+   stopped in 10%+ of his fights (tools/ticket_rules.py blocks it). Garry-Amosov (-180, 5 rounds) lost this way.
+
 ## Post-mortems
 
 ### 2026-12-05, every script ticket (main, big, big v2, $5-to-$1k): Matthew Tkachuk 1+ point -180 (FLA lost 2-4 at MTL)
@@ -181,6 +187,23 @@ halves) before the board's own pick code changes; until then it guides the hand-
   18) was the more durable, more experienced man. What changes: an under-rounds leg on a fighter with no UFC
   finishes yet needs the opponent's early stoppage losses, not his own record; and the main-card under legs
   stack one assumption (early finishes) -- at most one under-rounds leg per ticket.
+- **Riley vs Santos doesn't go the distance -174 (Full card).** What we said: Riley is 14-0 with 10 KOs and
+  Santos had been out 665 days. What happened: Riley won a 15-minute decision. What broke: the same as
+  Daniyalbekov -- Santos had been stopped in 1 of 14 (7%), Riley never; layoff rust is not a chin. What
+  changes: rule 19 already blocks this leg now (both under 10% stopped); it was built before rule 19 existed.
+- **Amosov vs Machado Garry goes the distance -180 (Full card, Core, Core big).** What we said: two durable
+  men (Amosov 30-1, stopped once; Garry never) over 5 rounds. What happened: Garry stopped Amosov at 3:48 of
+  round 4. What broke: we treated "durable" as safe over 25 minutes; a 5-round fight is 10 more minutes to
+  get caught, and Amosov was 33 and coming off a layoff. In ESPN results 2022-26, 5-round fights went the
+  distance only 47% then 40%. What changes: new rule 20 -- no "goes the distance" leg in a 5-round fight, and
+  in 3-round fights only when both men have been stopped in under 10% of their fights.
+- **Adesanya vs Kopylov doesn't go the distance -158 (Full card).** What we said: Kopylov has 13 KO wins,
+  Adesanya (37) was finished in most of his recent losses. What happened: 25 minutes, Kopylov won on the
+  cards. What broke: Adesanya's recent stoppages came against elite strikers at 185; Kopylov lands
+  single shots and got out-volumed into a decision. Adesanya's career number (stopped 4 of 30, 13%) only
+  just cleared rule 19's 10% bar. What changes: a finish leg in a 5-round fight is a near-fair price at best
+  (they ended early 53% then 60% against -158's 61%), so it needs a fighter stopped in 20%+ of his fights,
+  not just over 10%; otherwise take the winner or leave it off.
 
 (Newest first. One entry per lost leg on a ticket the user was sent.)
 
