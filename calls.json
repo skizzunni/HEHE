@@ -13064,7 +13064,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-05T01:45:22+00:00",
+      "checked_at": "2026-12-05T01:50:34+00:00",
       "conf": 74,
       "dc": false,
       "gate": {
@@ -13076,17 +13076,18 @@
       "match": "SA @ DAL",
       "pick": "San Antonio Spurs",
       "price": "-327",
-      "price_at": "2026-12-05T01:45:01+00:00",
+      "price_at": "2026-12-05T01:50:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35102503:0ML87455271_3",
-      "prob_at": "2026-12-05T01:45:01+00:00",
+      "prob_at": "2026-12-05T01:50:12+00:00",
       "rank": 3,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-05T02:30Z"
      },
      "dc": false,
-     "fp": "a6f34af58673",
+     "fp": "d32930920167",
      "gate": {
       "ok": true,
       "what": "injury report checked (7 listed)"
@@ -13103,10 +13104,15 @@
        "event": "news",
        "t": "2026-12-04T13:58:31+00:00",
        "what": "injury report checked (7 listed)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-05T01:50:34+00:00",
+       "what": "injury report checked (7 listed)"
       }
      ],
      "match": "SA @ DAL",
-     "news_at": "2026-12-04T13:58:31+00:00",
+     "news_at": "2026-12-05T01:50:34+00:00",
      "pick": "San Antonio Spurs",
      "price": "-337",
      "price_at": "2026-12-04T13:03:57+00:00",
@@ -13389,7 +13395,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-05T01:45:22+00:00",
+      "checked_at": "2026-12-05T01:50:34+00:00",
       "conf": 81,
       "dc": true,
       "gate": {
@@ -13401,10 +13407,10 @@
       "match": "KAN @ JEF",
       "pick": "Kashima Antlers or draw",
       "price": "-650",
-      "price_at": "2026-12-05T01:36:25+00:00",
+      "price_at": "2026-12-05T01:45:21+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199738479:21365058",
-      "prob_at": "2026-12-05T01:45:02+00:00",
+      "prob_at": "2026-12-05T01:50:13+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -13422,7 +13428,7 @@
      "match": "KAN @ JEF",
      "pick": "Kashima Antlers or draw",
      "price": "-650",
-     "price_at": "2026-12-05T01:36:25+00:00",
+     "price_at": "2026-12-05T01:45:21+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199738479:21365058",
      "side": "away",
@@ -13437,7 +13443,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-05T01:45:22+00:00",
+      "checked_at": "2026-12-05T01:50:34+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -13449,10 +13455,10 @@
       "match": "NDSU @ UNM",
       "pick": "New Mexico Lobos",
       "price": "-340",
-      "price_at": "2026-12-05T01:45:01+00:00",
+      "price_at": "2026-12-05T01:50:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35111488:0ML87477264_1",
-      "prob_at": "2026-12-05T01:45:01+00:00",
+      "prob_at": "2026-12-05T01:50:12+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -13469,7 +13475,7 @@
      "match": "NDSU @ UNM",
      "pick": "New Mexico Lobos",
      "price": "-340",
-     "price_at": "2026-12-05T01:45:01+00:00",
+     "price_at": "2026-12-05T01:50:12+00:00",
      "price_market": "moneyline",
      "price_ref": "35111488:0ML87477264_1",
      "side": "home",
@@ -13477,19 +13483,21 @@
      "tip": "9:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nba"
+   ],
    "news": {
-    "nba": "2026-12-04T13:58:31+00:00",
+    "nba": "2026-12-05T01:50:34+00:00",
     "nhl": "2026-12-05T00:59:10+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-04T19:25:17+00:00",
     "best_ceiling": 1.794,
-    "checks": 152,
-    "last": "2026-12-05T01:45:22+00:00",
+    "checks": 153,
+    "last": "2026-12-05T01:50:34+00:00",
     "max_ready": 6,
     "reasons": {
-     "awaiting confirmed XIs": 743,
+     "awaiting confirmed XIs": 744,
      "awaiting this game's price after its lineup/news change": 5
     }
    }
