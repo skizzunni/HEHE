@@ -13362,56 +13362,7 @@
     "ger": "2026-12-04T18:46:32+00:00",
     "ita": "2026-12-04T19:09:51+00:00"
    },
-   "candidate_observations": {
-    "jpn:401877514": {
-     "book": "FanDuel",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 76,
-     "current": {
-      "book": "FanDuel",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-05T03:58:55+00:00",
-      "conf": 76,
-      "dc": true,
-      "gate": {
-       "ok": false,
-       "what": "awaiting confirmed XIs"
-      },
-      "id": "jpn:401877514",
-      "league": "jpn",
-      "match": "KAN @ JEF",
-      "pick": "Kashima Antlers or draw",
-      "price": "-425",
-      "price_at": "2026-12-05T03:58:55+00:00",
-      "price_market": "double_chance",
-      "price_ref": "736.199738479:21365058",
-      "prob_at": "2026-12-05T03:58:34+00:00",
-      "rank": null,
-      "ready": false,
-      "reason": "awaiting confirmed XIs",
-      "side": "away",
-      "start": "2026-12-05T04:00Z"
-     },
-     "dc": true,
-     "fp": "6acf459eb5a7",
-     "gate": {
-      "ok": false,
-      "what": "awaiting confirmed XIs"
-     },
-     "id": "jpn:401877514",
-     "league": "jpn",
-     "match": "KAN @ JEF",
-     "pick": "Kashima Antlers or draw",
-     "price": "-425",
-     "price_at": "2026-12-05T03:58:55+00:00",
-     "price_market": "double_chance",
-     "price_ref": "736.199738479:21365058",
-     "side": "away",
-     "start": "2026-12-05T04:00Z",
-     "tip": "11:00 PM"
-    }
-   },
+   "candidate_observations": {},
    "frozen": [
     "nba",
     "nhl"
@@ -13423,8 +13374,8 @@
    "shadow_watch": {
     "best_at": "2026-12-04T19:25:17+00:00",
     "best_ceiling": 1.794,
-    "checks": 179,
-    "last": "2026-12-05T03:58:55+00:00",
+    "checks": 180,
+    "last": "2026-12-05T04:04:01+00:00",
     "max_ready": 6,
     "reasons": {
      "awaiting confirmed XIs": 770,
