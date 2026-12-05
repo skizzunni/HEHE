@@ -29,5 +29,24 @@ class TicketRules(unittest.TestCase):
             self.assertEqual(list(R.check(d)), ["ticket_script.json"])
 
 
+class UfcRules(unittest.TestCase):
+    def test_close_winner_flagged_distance_not(self):
+        card = {"link_legs": {"Core": {"legs": [
+            {"text": "A vs B: doesn't go the distance", "price": "-500"},
+            {"text": "Akbar Abdullaev to win vs Mairon Santos", "price": "-320"},
+            {"text": "Pavel Andrusca to win vs Mehemmedeli Osmanli", "price": "-134"}]}}}
+        self.assertEqual(R.ufc_broken(card),
+                         ["rule 12: Core: close winner Pavel Andrusca to win vs Mehemmedeli Osmanli -134"])
+
+    def test_ufc_check_skips_finished_cards(self):
+        legs = {"T": {"legs": [{"text": "X to win vs Y", "price": "-120"}]}}
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "ufc.json")
+            with open(p, "w") as f:
+                json.dump({"cards": [{"name": "done", "bouts": [{"state": "post"}], "link_legs": legs},
+                                     {"name": "next", "bouts": [{"state": "pre"}], "link_legs": legs}]}, f)
+            self.assertEqual(list(R.ufc_check(p)), ["next"])
+
+
 if __name__ == "__main__":
     unittest.main()

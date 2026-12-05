@@ -9,6 +9,9 @@ tools/price_moves.py, run by the pregame brief. One-game scripts (ticket_script_
 are by design all one game and are named, not blocked, by rule 13: they go out only
 as the labelled one-game script, never as the main ticket.
 
+UFC tickets on data/ufc.json (cards with a fight still to come) get rule 12 too: no
+"to win" leg closer than -150.
+
     python3 tools/ticket_rules.py work/slate_dec05        # exits 1 when a ticket breaks a rule
 """
 import collections
@@ -61,11 +64,41 @@ def check(folder):
     return res
 
 
+def ufc_broken(card):
+    """['rule 12: ...'] for a UFC card's linked tickets (data/ufc.json card's link_legs):
+    a "to win" leg closer than -150. User, Dec 5: "if u can't pick winners pick smth else"
+    -- a close fight gets the distance/finish leg, not the winner."""
+    out = []
+    for label, t in sorted((card.get("link_legs") or {}).items()):
+        for L in t.get("legs") or []:
+            p = _price(L.get("price"))
+            if " to win" in str(L.get("text")) and p is not None and p > CLOSE_ML:
+                out.append(f"rule 12: {label}: close winner {L.get('text')} {L.get('price')}")
+    return out
+
+
+def ufc_check(path):
+    """{card name: [broken]} for every card in data/ufc.json with a pre-fight bout."""
+    try:
+        with open(path) as f:
+            cards = json.load(f).get("cards") or []
+    except (OSError, ValueError):
+        return {}
+    res = {}
+    for c in cards:
+        if any(b.get("state") == "pre" for b in c.get("bouts") or []):
+            b = ufc_broken(c)
+            if b:
+                res[c.get("name", "?")] = b
+    return res
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
         return 2
     res = check(argv[1])
+    res.update(ufc_check(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "ufc.json")))
     for name, b in res.items():
         for x in b:
             print(f"{name}: {x}")
