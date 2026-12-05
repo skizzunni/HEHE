@@ -122,6 +122,14 @@ halves) before the board's own pick code changes; until then it guides the hand-
    (25 of 112). So a shots leg needs his LAST-10 rate at the exact line at least 10 points above
    the price's implied (prop_hits.py), not just above it; otherwise use his points leg or leave it.
 
+19. **UFC finish legs need a fighter who gets finished** (Dec 5, ESPN UFC results 2022-Dec 2026, 895 fights
+   where both men had 3+ earlier UFC fights in the data, split at Jul 13 2025). Neither fighter ever stopped
+   before: the fight ended early 29% then 40% (round 1: 12%, 12%). One fighter stopped in 20%+ of his
+   fights: 54% then 56% (round 1: 30%, 34%). A "doesn't go the distance" at -150 to -330 claims 60-77%; with
+   two durable men it is closer to a third. So no finish or under-rounds leg when both fighters have been
+   stopped in under 10% of their pro fights (tools/ticket_rules.py blocks it); take the distance, the
+   winner, or nothing. Today's Daniyalbekov (Bryczek 8%) and Dulatov (Chokheli 11%) legs both lost this way.
+
 ## Post-mortems
 
 ### 2026-12-05, UFC Full card (14 legs, placed by the user): dead after the first two fights

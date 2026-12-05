@@ -55,6 +55,21 @@ class UfcRules(unittest.TestCase):
         self.assertIn("B vs A", w[0])
         self.assertIn("B 8%", w[0])
 
+    def test_rule19_blocks_unplaced_finish_leg(self):
+        card = {"id": "9", "name": "c", "bouts": [{"state": "pre", "a": {"name": "A", "rec": "14-1-0", "ko": "12-0", "sub": "0-0"},
+                                                   "b": {"name": "B", "rec": "18-8-0", "ko": "12-1", "sub": "1-1"}}],
+                "link_legs": {"T": {"legs": [{"text": "B vs A: doesn't go the distance"}]},
+                              "Placed": {"legs": [{"text": "B vs A: doesn't go the distance"}]}}}
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "ufc.json")
+            with open(p, "w") as f:
+                json.dump({"cards": [card]}, f)
+            with open(os.path.join(d, "ufc_picks.json"), "w") as f:
+                json.dump({"9": {"_placed": ["Placed"]}}, f)
+            got = R.ufc_check(p)["c"]
+        self.assertEqual(len(got), 1)
+        self.assertTrue(got[0].startswith("rule 19: T: B vs A"))
+
     def test_ufc_check_skips_finished_cards(self):
         legs = {"T": {"legs": [{"text": "X to win vs Y", "price": "-120"}]}}
         with tempfile.TemporaryDirectory() as d:

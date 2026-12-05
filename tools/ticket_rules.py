@@ -102,7 +102,9 @@ def ufc_durability(card):
     """['watch: ...'] for finish legs ("doesn't go the distance", "under N rounds") where BOTH
     fighters have been stopped in under 10% of their fights. Dec 5 post-mortem: Daniyalbekov won
     every round but Bryczek (stopped 2 of 26) lasted 15 minutes -- a finish leg needs someone who
-    gets finished, not only someone who finishes. Unvalidated: shown, never blocks a ticket."""
+    gets finished, not only someone who finishes. Validated Dec 5 on 895 UFC fights 2022-26 (LESSONS
+    rule 19): when neither fighter had been stopped, 29% then 40% ended early vs 54-56% when one had
+    been stopped in 20%+ of his fights -- so ufc_check blocks these legs on unplaced tickets."""
     bouts = {frozenset((b["a"]["name"], b["b"]["name"])): b for b in card.get("bouts") or []
              if b.get("a") and b.get("b")}
     out = []
@@ -136,7 +138,10 @@ def ufc_check(path, picks_path=None):
     res = {}
     for c in cards:
         if any(b.get("state") == "pre" for b in c.get("bouts") or []):
-            b = ufc_broken(c, (picks.get(str(c.get("id"))) or {}).get("_placed") or ())
+            placed = (picks.get(str(c.get("id"))) or {}).get("_placed") or ()
+            b = ufc_broken(c, placed)
+            b += [x.replace("watch:", "rule 19:", 1) for x in ufc_durability(
+                dict(c, link_legs={k: v for k, v in (c.get("link_legs") or {}).items() if k not in placed}))]
             if b:
                 res[c.get("name", "?")] = b
     return res
