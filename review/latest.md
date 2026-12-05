@@ -84,11 +84,11 @@ Yesterday (2026-12-04): board 23-6, sweep broken by ger2 VfL Osnabruck or draw a
 LEAK ncaab: 65.0% hit vs 75.6% claimed on 20 calls (14 days)
 Locks 0/11 won, 9 open; Best play top 2 (58%) lost; lost: Motherwell or draw (Kilmarnock at Motherwell) Kilmarnock 1 - Motherwell 0; Birmingham City or draw (Birmingham City at Charlton Athletic) Birmingham City 1 - Charlton Athletic 2.
 Safe Locks 0/11 won, 11 open; Winners parlay top 2 (86%) open; Best play top 8 (51%) open.
-Lottery 100: lost (0/6 legs won, killed by Under 164.5 points)
+Lottery 100: lost (1/6 legs won, killed by Under 164.5 points)
 Lottery 100: open (0/6 legs won)
 Lottery 100: open (0/6 legs won)
 Lottery 10k: lost (0/9 legs won, killed by Under 164.5 points)
-Lottery 10k: open (0/9 legs won)
+Lottery 10k: open (1/9 legs won)
 Lottery 10k+25: lost (0/8 legs won, killed by Under 164.5 points)
 Lottery 10k+50: lost (0/8 legs won, killed by Under 164.5 points)
 Lottery 10k+100: lost (0/8 legs won, killed by Under 164.5 points)
