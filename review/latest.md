@@ -90,7 +90,7 @@ Lottery 10k+25: open (0/8 legs won)
 Lottery 10k+50: open (0/8 legs won)
 Lottery 10k+100: open (0/8 legs won)
 Ladder-consistency props (all time): 3334/4026 won (82.8%) vs 86.4% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
-Props 10/14 vs 69.9% claimed.
+Props 11/15 vs 69.4% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=267), ncaab 0.00 (n=107), ncaaf 0.00 (n=367), nfl 0.00 (n=84), nhl 0.00 (n=284)

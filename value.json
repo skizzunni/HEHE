@@ -22712,6 +22712,23 @@
    "tip": "1:00 PM",
    "venue": "FanDuel"
   },
+  "nhl:401892861|away|FanDuel": {
+   "dec": 2.16,
+   "ev": 0.0166,
+   "fair": 0.4707,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892861",
+   "kind": "value",
+   "league": "nhl",
+   "match": "CBJ @ NSH",
+   "price": "+116",
+   "seen": "2026-12-05T18:45:51+00:00",
+   "side": "away",
+   "start": "2026-12-05T19:00Z",
+   "team": "Columbus Blue Jackets",
+   "tip": "2:00 PM",
+   "venue": "FanDuel"
+  },
   "nhl:401892861|home|FanDuel": {
    "dec": 1.9259,
    "ev": 0.0712,
@@ -27542,6 +27559,26 @@
    "prob": 0.4956,
    "seen": "2026-11-22T15:12:19+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nhl:401892861:away": {
+   "ev": 0.0167,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0166,
+     "fair": 0.4707,
+     "id": "nhl:401892861",
+     "price": "+116",
+     "side": "away",
+     "spec": null,
+     "team": "Columbus Blue Jackets"
+    }
+   ],
+   "payout": 2.16,
+   "prob": 0.4707,
+   "seen": "2026-12-05T18:45:51+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
