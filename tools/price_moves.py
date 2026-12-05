@@ -49,6 +49,15 @@ def moves(legs, px):
     return out
 
 
+def read_market(ref, px):
+    """Was the leg's FanDuel market read at all? A ref is "marketId:selectionId"; when no
+    read price shares the market id, the market (NHL points, college team totals, alt
+    lines) is simply not one this tool loads -- not proof the line is gone. Dec 5: eight
+    live legs were reported "no longer on FanDuel" while Gambly placed every one of them."""
+    m = str(ref).split(":")[0]
+    return any(str(k).split(":")[0] == m for k in px)
+
+
 def report(folder, px, least=0):
     lines = []
     for name in TICKETS:
@@ -57,7 +66,10 @@ def report(folder, px, least=0):
             continue
         with open(p) as f:
             legs = json.load(f)
+        refs = {L.get("label"): L.get("fd") for L in legs}
         for label, was, now, c in moves(legs, px):
+            if now is None and not read_market(refs.get(label), px):
+                continue                          # market not loaded here; the Gambly link check covers it
             if now is None:
                 lines.append(f"{name}: {label}: no longer on FanDuel at that line")
             elif c is not None and abs(c) >= least:

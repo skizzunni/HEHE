@@ -10,7 +10,7 @@ import price_moves as M  # noqa: E402
 BOOK = {"nhl": [{"px": {"1.1:1": "-210", "1.3:2": "-160", "1.9:9": None}}], "nba": [{"px": {"2.1:1": "-118"}}]}
 LEGS = [{"label": "Buffalo Sabres ML -210", "price": "-210", "fd": "1.1:1"},
         {"label": "CHI @ STL Under 6.5 -134", "price": "-134", "fd": "1.3:2"},
-        {"label": "Gone leg", "price": "-150", "fd": "1.4:4"},
+        {"label": "Gone leg", "price": "-150", "fd": "1.3:9"},
         {"label": "no ref", "price": "-110"}]
 
 
@@ -33,6 +33,17 @@ class PriceMoves(unittest.TestCase):
             lines = M.report(d, px, least=20)
         self.assertEqual(lines, ["ticket_script.json: CHI @ STL Under 6.5 -134: -134 -> -160 (-26 cents)",
                                  "ticket_script.json: Gone leg: no longer on FanDuel at that line"])
+
+
+class UnreadMarket(unittest.TestCase):
+    def test_unread_market_not_reported_gone(self):
+        import json, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "ticket_script.json"), "w") as f:
+                json.dump([{"label": "Quinn Hughes: 1+ Points -260", "fd": "736.1:5", "price": "-260"},
+                           {"label": "Tatum: Under 25.5 Points -114", "fd": "736.2:7", "price": "-114"}], f)
+            lines = M.report(d, {"736.2:8": "-110"})
+        self.assertEqual(lines, ["ticket_script.json: Tatum: Under 25.5 Points -114: no longer on FanDuel at that line"])
 
 
 if __name__ == "__main__":
