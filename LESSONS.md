@@ -75,6 +75,37 @@ halves) before the board's own pick code changes; until then it guides the hand-
 
 (Newest first. One entry per lost leg on a ticket the user was sent.)
 
+### 2026-12-04, script ticket leg: Islanders ML -178 vs Sharks (lost 2-3)
+
+- **What we said**: SJ had lost 4 of 5 giving up 31 goals, played the night before, 5th straight road game.
+- **What happened**: Shots 31-29 SJ. Varlamov (the backup: 8 starts, .893; Sorokin has 20) in net for
+  NYI, 28 of 31. Askarov 27 of 29. Marchment scored twice in the 2nd, Celebrini once; SJ blocked 22
+  shots to NYI's 6. The price drifted from -178 to about -160 before puck drop with no injury news.
+- **What broke**: "tired, losing road team" was the whole case; the Islanders started their backup and
+  the market moved toward SJ all day. Both were on our own pregame report and we left the leg on.
+- **What changes**: rule 11 (a leg the market moves 15+ cents against with no news comes off). Rule 5
+  says a backup alone is priced in -- but a backup *plus* a move against us is two signals, not one.
+
+### 2026-12-04, script ticket leg: 76ers ML -118 at Hawks (lost 98-107); also the ladder's Over 214.5 (205)
+
+- **What we said**: PHI as the near-even side in the slate's best NBA game.
+- **What happened**: Tied 28-28 after one, PHI up 59-51 at the half, then outscored 56-39 after it
+  (16 points in the 4th). PHI shot 39% (Maxey 5 of 21, 0 of 6 from three); the bench went 1 of 11
+  (Simons 0 of 4, Caldwell-Pope 1 of 7). ATL out-rebounded PHI 49-32 and shot 52%.
+- **What broke**: a -118 moneyline is a coin flip -- we picked a winner where rule 6 says not to.
+  The total leaned the same way: a game that dies in the 4th misses the over too.
+- **What changes**: rule 12 (no moneyline shorter than -150 on a script ticket).
+
+### 2026-12-04, user's 11-leg slip (PHI ML, 7 PHI/ATL points legs, NYI ML, CHI/STL U6.5, BUF ML): lost
+
+- **What happened**: Hit: LeBron 28 (20+), Embiid 24 (20+), Jalen Johnson 23 (20+), Alexander-Walker 21
+  (20+), Edgecombe 15 (15+). Missed: Maxey 15 (25+; 5 of 21 in 40 minutes -- the minutes were there,
+  the shot wasn't), Okongwu 10 (15+; 28 minutes, 4 fouls, 0 of 4 from three), PHI ML, NYI ML.
+- **What broke**: eight legs from one game. Five of seven props hit, but the slip needed all of them
+  plus the same game's winner; one bad shooting night (Maxey) was enough.
+- **What changes**: rule 13 (at most 2 legs from one game on anything sent). Big-game props near a
+  player's average (Maxey -125 for 25+) fail on an ordinary cold night -- same lesson as rule 10.
+
 ### 2026-12-03, one-game script, Chiefs @ Rams (KC won 17-10; total 43.5, went under by 16.5): 5 of 9 legs, lost
 
 - **What we said**: the slate's highest total (43.5), so a 9-leg script on both offenses: two
