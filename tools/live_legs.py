@@ -145,6 +145,8 @@ def leg_state(leg, summ):
     if state == "pre":
         return f"not started ({status})"
     kind = leg.get("kind")
+    if kind == "total" and leg.get("side") in ("over", "under"):
+        kind = leg["side"]          # a game total saved as kind "total" + side (Dec 5)
     if kind == "ml":
         me = leg.get("team")
         opp = [s for t, s in scores.items() if t != me]

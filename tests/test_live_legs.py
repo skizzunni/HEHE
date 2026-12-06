@@ -54,6 +54,8 @@ class LiveLegs(unittest.TestCase):
         o = {"kind": "over", "line": 214.5}
         self.assertTrue(L.leg_state(o, summ(110, 100)).startswith("needs 5 more"))
         self.assertTrue(L.leg_state(o, summ(120, 100)).startswith("WON"))
+        t = {"kind": "total", "side": "over", "line": 6.5}
+        self.assertTrue(L.leg_state(t, summ(2, 1)).startswith("needs 4 more"))
 
     def test_points_prop(self):
         p = {"kind": "prop", "stat": "PTS", "player": "Tyrese Maxey", "line": 25.0}

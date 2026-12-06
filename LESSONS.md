@@ -138,6 +138,23 @@ halves) before the board's own pick code changes; until then it guides the hand-
 
 ## Post-mortems
 
+### 2026-12-05, main / big / $5-to-$1k scripts: Georgia team total Under 28.5 -170 and Texas +13.5 -194 (UGA won 34-17)
+- **Georgia team total Under 28.5.** What we said: Texas's defence had not allowed more than 27 all season and the game
+  total was 43.5, so Georgia lands in the 20s. What happened: Georgia scored 34. Ten points came without a sustained
+  drive against the defence: a 56-yard punt-return touchdown in the 1st quarter, and a touchdown 46 seconds after the
+  previous one in the 2nd (a short field, most likely off one of Texas's 2 turnovers). The last 10 came in the
+  final 5 minutes with Georgia protecting a lead (field goal, then a 9-yard run at 1:45). What broke: a team-total under
+  priced on the defence alone ignores points the defence never faces -- return scores, turnovers on a short field, and
+  late scoring when the leader keeps the ball (Georgia held it 38 minutes). What changes: a favourite's team-total
+  under needs a cushion against one non-offensive score -- its line has to sit at least a touchdown above the favourite's
+  expected points (the game total and spread give UGA about 25.5 here, only 3 under 28.5), otherwise leave it off.
+- **Texas +13.5.** What we said: a 7.5-point game in a low-total rivalry, Texas's defence keeps it inside two scores.
+  What happened: Texas got within 17-24 with 10:49 left, then gave up a field goal and a late touchdown (34-17, lost by
+  3.5). What broke: the same 10 non-offensive points; and taking the underdog with points AND the favourite's team-total
+  under on one ticket stacked one assumption (Georgia's offence is held) -- when it fails both legs go. What changes:
+  rule 1 already caps two legs per game on the same script; from here an underdog spread and the favourite's team-total
+  under count as the same script, so only one of them per ticket.
+
 ### 2026-12-05, every script ticket (main, big, big v2, $5-to-$1k): Matthew Tkachuk 1+ point -180 (FLA lost 2-4 at MTL)
 - **What we said:** point in 24 of 29 and 8 of 10; MTL had lost 5 straight, scored 1.4 a game, missing two
   top-4 D -- FLA controls it, something like 3-1.
