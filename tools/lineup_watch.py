@@ -10,6 +10,7 @@ with --players. Prints one line and exits on the first of:
   GOALIE CHANGE      a different goalie named for a game (a status moving from
                      unconfirmed to likely/confirmed for the same goalie is not one)
   ON INJURY REPORT   a watched player listed (any status)
+  BACKUP STARTS      every goalie confirmed, but a game has a backup in net (rule 21)
   ALL CONFIRMED      every goalie in the watched games confirmed and no watched player listed
   DEADLINE           the --until time passed with nothing to report
 
@@ -85,6 +86,11 @@ def verdict(base, now, listed):
     if names_only(now) != names_only(base):
         return "GOALIE CHANGE was " + " | ".join(base) + " -> now " + " | ".join(now)
     if now and all(l.count("(Confirmed") == l.count(" vs ") + 1 for l in now):
+        # rule 21 (Dec 5): a confirmed backup is not "all clear" -- Winnipeg's Daws was printed
+        # under ALL CONFIRMED at 6:39 PM and the Over 6.5 built on Skinner stayed on the slip
+        backups = [l for l in now if "not the usual starter" in l]
+        if backups:
+            return "BACKUP STARTS (rule 21: recheck every leg in these games) " + " | ".join(backups)
         return "ALL CONFIRMED " + " | ".join(now)
     return ""
 

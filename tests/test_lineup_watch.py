@@ -26,8 +26,12 @@ class LineupWatch(unittest.TestCase):
     def test_all_confirmed(self):
         done = [NYI.replace("Askarov (Unconfirmed)", "Askarov (Confirmed)"),
                 VAN.replace("(Unconfirmed)", "(Confirmed)")]
-        self.assertTrue(W.verdict(done, done, []).startswith("ALL CONFIRMED"))
+        self.assertTrue(W.verdict(done, done, []).startswith("BACKUP STARTS"))   # Varlamov is a backup
+        clean = [done[0].replace(" -- not the usual starter", ""), done[1]]
+        self.assertTrue(W.verdict(clean, clean, []).startswith("ALL CONFIRMED"))
         self.assertEqual(W.verdict([NYI], [NYI], []), "")     # one side still open
+        bk = [done[0] + " -- not the usual starter (5 starts, .912; Stuart Skinner has 21)", done[1]]
+        self.assertTrue(W.verdict(bk, bk, []).startswith("BACKUP STARTS"))
 
     def test_slip_reads_script_tickets(self):
         with tempfile.TemporaryDirectory() as d:
