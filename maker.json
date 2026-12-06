@@ -28413,6 +28413,7 @@
    "cost": 0.5144,
    "edge": 0.0053,
    "fair": 0.5171,
+   "fill": "strict",
    "id": "nfl:401873102",
    "label": "over 42.5",
    "league": "nfl",
@@ -28425,8 +28426,9 @@
     "t": "over"
    },
    "start": "2026-12-06T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC06WASTEN-43"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC06WASTEN-43",
+   "won": 1
   },
   "KXNFLTOTAL-26NOV01ARIDAL-55|NO": {
    "ask": 0.51,
