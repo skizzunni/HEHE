@@ -162,6 +162,21 @@ halves) before the board's own pick code changes; until then it guides the hand-
 
 ## Post-mortems
 
+### 2026-12-05, the user's placed SGP+ (already dead) -- 10 PM legs: Portland ML -172, Cooley 1+ point -186, Utah @ LA Over 6.5 +104
+- **Portland ML -172 (MEM won 102-88).** What we said (when the user asked for "all winning teams"): Memphis on a 3rd straight
+  road game with 5 out. What happened: Memphis out-rebounded Portland 59-44 and Portland shot 15-47 from three on the 2nd
+  night of a back-to-back. What broke: the morning research had already written "Vulnerable favourite: POR -164 on a
+  back-to-back. No POR spread or moneyline" -- and I picked it anyway because the user asked for a winner in every game.
+  What changes: a game the research marks "vulnerable favourite / no ML" is never sent as a winner; when the user asks for
+  a winner in every game, that game gets the leg the research does back (here Clingan rebounds or Jerome under -- Jerome's
+  under won, 15 points) or is called a coin flip in plain words.
+- **Cooley 1+ point and Utah @ LA Over 6.5 (LA won 4-1).** What we said: Utah's 28.9% power play against LA's 70.7% penalty
+  kill, and LA's backup Forsberg in net. What happened: Utah went 0 for 3 on the power play and scored once on 24 shots;
+  LA had 35 shots. What broke: both legs needed the same thing -- Utah scoring -- and Utah missing 3 regular defencemen
+  (used as a reason for the over) actually meant LA controlled play. What changes: checklist item 6 (same script) puts
+  a player point leg and the game over in the same game as one bet; "the other team is missing defencemen" supports
+  the OPPONENT's scoring, not this team's.
+
 ### 2026-12-05, night tickets (user added by hand): Indiana team total Under 27.5 -128/-142 (IU beat UCLA 31-21)
 - **What we said:** a 40.5 total and UCLA's defence keep Indiana in the 20s. **What happened:** Indiana scored 31: a
   27-yard fumble-return touchdown in the 2nd quarter (non-offensive), and a 43-yard touchdown pass at 2:57 of the 4th to
