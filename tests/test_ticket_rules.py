@@ -71,6 +71,10 @@ class TicketRules(unittest.TestCase):
                 with open(os.path.join(d, n), "w") as f:
                     json.dump(three, f)
             self.assertEqual(list(R.check(d)), ["ticket_script.json"])
+            for n in ("ticket_combined.json", "ticket.json", "ticket_user_fd1.json", "ticket_safe.json"):
+                with open(os.path.join(d, n), "w") as f:
+                    json.dump(three, f)
+            self.assertEqual(list(R.check(d)), ["ticket_combined.json", "ticket_script.json"])
 
 
 class UfcRules(unittest.TestCase):

@@ -94,12 +94,19 @@ def broken(legs):
     return out
 
 
+# the bot's own board tickets (ticket.json, ticket_2x, ticket_safe*, ticket_ladder) and the user's placed
+# slips (ticket_user_*) are not built by hand and are not checked here
+NOT_SENT_BY_HAND = ("ticket.json", "ticket_2x.json", "ticket_safe.json", "ticket_safe_2x.json", "ticket_ladder.json")
+
+
 def check(folder):
-    """{ticket file: [broken rules]} for the folder's sendable tickets (one-game scripts skipped)."""
+    """{ticket file: [broken rules]} for every hand-built ticket in the folder (one-game scripts skipped).
+    Dec 6: was ticket_script* only -- a combined or window ticket saved under any other name (the Dec 6
+    build adds window and combined tickets) would have gone out unchecked."""
     res = {}
-    for p in sorted(glob.glob(os.path.join(folder, "ticket_script*.json"))):
+    for p in sorted(glob.glob(os.path.join(folder, "ticket_*.json"))):
         name = os.path.basename(p)
-        if name.startswith("ticket_script_game"):
+        if name.startswith(("ticket_script_game", "ticket_user")) or name in NOT_SENT_BY_HAND:
             continue
         try:
             with open(p) as f:
