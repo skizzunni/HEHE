@@ -125880,11 +125880,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brock Boeser",
   "p": 0.8465,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892870|n:jake debrusk|Shots on Goal|1+": {
   "aid": null,
@@ -125900,7 +125902,9 @@
   "p": 0.8702,
   "p_fair": null,
   "price": "-1450",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401892870|n:mikko rantanen|Shots on Goal|1+": {
   "aid": null,
@@ -125911,11 +125915,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mikko Rantanen",
   "p": 0.8721,
   "price": "-1500",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nhl:401892870|n:miro heiskanen|Shots on Goal|1+": {
   "aid": null,
@@ -125927,11 +125933,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Miro Heiskanen",
   "p": 0.8323,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892870|n:roope hintz|Shots on Goal|1+": {
   "aid": null,
@@ -125943,11 +125951,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Roope Hintz",
   "p": 0.838,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892870|n:wyatt johnston|Shots on Goal|2+": {
   "aid": null,
@@ -125959,11 +125969,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Wyatt Johnston",
   "p": 0.7012,
   "p_fair": null,
   "price": "-305",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nhl:401892871|n:rickard rakell|Shots on Goal|2+": {
   "aid": null,
