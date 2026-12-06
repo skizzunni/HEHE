@@ -227,7 +227,7 @@ def _prop_form(day):
             if line not in seen:
                 seen.add(line)
                 out.append(line)
-    return "\n".join(out) or "No NBA/NHL player props on the script tickets."
+    return "\n".join(out) or "No NBA/NHL/NFL player props on the script tickets."
 
 
 def rested(games_today, games_yesterday):

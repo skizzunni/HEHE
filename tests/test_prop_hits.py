@@ -1,4 +1,6 @@
+import json
 import os
+import tempfile
 import sys
 import unittest
 
@@ -57,6 +59,22 @@ class PropHits(unittest.TestCase):
         self.assertIn("rule 27", H.report("nba", "A Guard", "assists", "1", "-150", get=get))
         self.assertNotIn("rule 27", H.report("nba", "A Guard", "assists", "1", "-120", get=get))
         self.assertNotIn("rule 27", H.report("nhl", "A Guard", "assists", "1", "-150", get=get))
+
+    def test_nfl_receiving_yards_from_ticket(self):
+        log = dict(LOG, names=["receptions", "receivingYards", "rushingYards"])
+        def get(url):
+            if "search" in url:
+                return {"items": [{"id": "7", "displayName": "A Receiver", "league": "nfl"}]}
+            return log
+        # receiving yards 2, 0, 1 (newest first): 1+ is 2 of 3
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump([{"lg": "nfl", "kind": "prop", "player": "A Receiver", "market": "Receiving Yards",
+                        "line": "1", "price": "-150", "label": "A Receiver: 1+ Receiving Yards -150"}], f)
+        out = H.ticket(f.name, get)
+        os.unlink(f.name)
+        self.assertEqual(len(out), 1)
+        self.assertIn("receivingYards at least 1: season 2/3", out[0])
+        self.assertIn("rule 27", out[0])
 
     def test_under_below_season_average_is_flagged(self):
         def get(url):

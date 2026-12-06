@@ -50,6 +50,12 @@ MARKET = {
             "Pts + Reb + Ast": "points+totalRebounds+assists", "Pts + Ast": "points+assists",
             "Pts + Reb": "points+totalRebounds", "Reb + Ast": "totalRebounds+assists",
             "Threes Made": "threePointFieldGoalsMade-threePointFieldGoalsAttempted"},
+    # Dec 6 audit C: 12 NFL games on the slate and NFL props were checked by hand only -- the ESPN
+    # NFL game log carries these columns (receivers lack the passing ones: a QB line reads passing)
+    "nfl": {"Passing Yards": "passingYards", "Passing Touchdowns": "passingTouchdowns",
+            "Rushing Yards": "rushingYards", "Rushing Attempts": "rushingAttempts",
+            "Receiving Yards": "receivingYards", "Receptions": "receptions",
+            "Rushing + Receiving Yards": "rushingYards+receivingYards"},
 }
 
 
@@ -115,6 +121,9 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
         elif lg == "nba" and stat == "points" and not under and h10 / n10 < implied(price) + 0.10:
             # rule 24 (Dec 6): 9 of the scripts' 16 NBA points-over losses missed by 3 or fewer
             s += " -- THIN: NBA points overs need last 10 10+ points above the price (LESSONS rule 24)"
+        elif lg == "nfl" and stat == "receivingYards" and not under and h10 / n10 < implied(price) + 0.10:
+            # rule 27: NFL receiving-yards overs at -150 to -400 ran short of their price in both halves
+            s += " -- THIN: NFL receiving-yards overs run short of their price (LESSONS rule 27), needs last 10 10+ points above it"
         elif lg == "nba" and stat == "assists" and not under and h10 / n10 < implied(price) + 0.10:
             # rule 27 (Dec 6 board audit): NBA assists overs priced -150 to -400 hit 71% then 71%
             # against 77% then 78% implied, short in both date halves
@@ -130,7 +139,7 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
 
 
 def ticket(path, get=_get):
-    """report() for every player prop on a saved ticket (nhl/nba markets in MARKET)."""
+    """report() for every player prop on a saved ticket (nhl/nba/nfl markets in MARKET)."""
     with open(path) as f:
         legs = json.load(f)
     out = []
