@@ -4,6 +4,13 @@ User, Dec 4: "Failures happens but I need u to actually learn from it ... Don't 
 lost." And Dec 4 early morning: "U track live scores day after day. Hour after hour. And yet
 u do not learn nothing on how the games go ... it's ur job to differentiate and call better."
 
+**BUILD CHECKLIST CORRECTIONS (audit 2026-12-06 01:25 -- these override the build prompt's checklist):**
+item 10 weather and item 19 home/road splits are INFORMATION ONLY (priced studies in README found no edge; only
+25+ mph sustained wind or heavy snow takes a passing/kicking leg off); item 12 back-to-back road teams applies to the
+NHL only (NBA back-to-backs are priced in, 3,695 games). Item 17 adds: a game the research marks "vulnerable
+favourite / no ML" is never sent as a winner. Pregame brief now lists back-to-backs; scratchpad dec06_hcap.md has
+the Dec 6 pre-work.
+
 Every build reads this file before picking. Every lost script/ticket leg gets an entry the
 morning after it is graded, from the box score, not just the final:
 
