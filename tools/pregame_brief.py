@@ -240,6 +240,32 @@ def _prop_form(day):
     return "\n".join(out) or "No NBA/NHL/NFL player props on the script tickets."
 
 
+def _nfl_qbs(day):
+    """Every NFL leg on the day's hand-built tickets whose game has a QB Out / Doubtful /
+    Questionable (recheck_ticket.nfl_qb_flags; checklist item 13)."""
+    import glob
+    import urllib.request
+    import recheck_ticket
+    import ticket_rules
+    folder = os.path.dirname(ticket_path(day))
+    legs, seen = [], set()
+    for p in sorted(glob.glob(os.path.join(folder, "ticket_*.json"))):
+        name = os.path.basename(p)
+        if name.startswith("ticket_user") or name in ticket_rules.NOT_SENT_BY_HAND:
+            continue
+        for L in json.load(open(p)):
+            if L.get("label") not in seen:
+                seen.add(L.get("label"))
+                legs.append(L)
+
+    def summary(gid):
+        with urllib.request.urlopen(
+                f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={gid}", timeout=30) as r:
+            return json.load(r)
+    out = recheck_ticket.nfl_qb_flags(legs, summary)
+    return "\n".join(f"{lab}: {note}" for lab, note in out) or "No QB on the injury report in any NFL game on the tickets."
+
+
 def rested(games_today, games_yesterday):
     """['NSH (road) on the 2nd night of a back-to-back vs a rested STL', ...] from (away, home)
     pairs. Checklist item 12 (Dec 6 audit): an NHL road team on a back-to-back vs a rested home
@@ -280,6 +306,7 @@ SECTIONS = (("Our number first, then the line", _slate),
             ("Your saved ticket, re-checked", _ticket),
             ("Script legs' price moves", _script_moves),
             ("Script tickets vs LESSONS rules", _ticket_rules),
+            ("NFL quarterbacks on the injury report (checklist item 13)", _nfl_qbs),
             ("Script props vs the player's game log", _prop_form),
             ("NHL legs with a backup in their own net (rule 11)", _own_backup))
 

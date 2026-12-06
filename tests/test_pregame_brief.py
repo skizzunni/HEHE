@@ -124,6 +124,17 @@ class TicketSectionTest(unittest.TestCase):
                 P._prop_form("2026-12-06")
         self.assertEqual([os.path.basename(c.args[0]) for c in t.call_args_list], ["ticket_combined.json"])
 
+    def test_nfl_qbs_section(self):
+        from unittest.mock import patch
+        import recheck_ticket
+        self.assertIn(("NFL quarterbacks on the injury report (checklist item 13)", P._nfl_qbs), P.SECTIONS)
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "ticket_script_1pm.json"), "w").write('[{"label": "CIN ML", "lg": "nfl", "id": "9"}]')
+            open(os.path.join(d, "ticket.json"), "w").write('[{"label": "board leg", "lg": "nfl", "id": "8"}]')
+            with patch.object(P, "ticket_path", return_value=os.path.join(d, "ticket.json")), \
+                    patch.object(recheck_ticket, "nfl_qb_flags", side_effect=lambda legs, s: [(L["label"], "QB x") for L in legs]):
+                self.assertEqual(P._nfl_qbs("2026-12-06"), "CIN ML: QB x")
+
     def test_ticket_rules_section(self):
         import ticket_rules
         from unittest.mock import patch
