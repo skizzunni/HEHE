@@ -47,6 +47,17 @@ class PropHits(unittest.TestCase):
         self.assertIn("THIN", H.report("nhl", "Quinn Hughes", "shotsTotal", "3", "-150", get=get))
         self.assertNotIn("THIN", H.report("nhl", "Quinn Hughes", "shotsTotal", "3", "-120", get=get))
 
+    def test_nba_assists_need_ten_points_of_room(self):
+        log = dict(LOG, names=["goals", "assists", "shotsTotal"])
+        def get(url):
+            if "search" in url:
+                return {"items": [{"id": "7", "displayName": "A Guard", "league": "nba"}]}
+            return log
+        # assists 2, 0, 1: 1+ is 2 of 3 (67%), above -150 (60%) but inside rule 27's 10 points
+        self.assertIn("rule 27", H.report("nba", "A Guard", "assists", "1", "-150", get=get))
+        self.assertNotIn("rule 27", H.report("nba", "A Guard", "assists", "1", "-120", get=get))
+        self.assertNotIn("rule 27", H.report("nhl", "A Guard", "assists", "1", "-150", get=get))
+
     def test_under_below_season_average_is_flagged(self):
         def get(url):
             if "search" in url:

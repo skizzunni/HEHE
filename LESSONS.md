@@ -166,6 +166,12 @@ halves) before the board's own pick code changes; until then it guides the hand-
    unless he is his team's first or second scoring option (Embiid, Wembanyama).
 26. **Heavy-chalk props are overpriced** (board, 776 NBA points props): at 85%+ implied they hit 86% then 90% against
    95% then 94% implied, short in both halves. A -600 or shorter prop is not a free leg; rule 15's -400 filler cap stays.
+27. **NBA assists overs and NFL receiving-yards overs at -150 to -400 run short of their price** (Dec 6 board audit,
+   props.json, every settled line priced under 80% implied, split at Nov 6). NBA assists: 32/45 (71%) then 46/65 (71%)
+   vs 77% then 78% implied. NFL receiving yards: 30/41 (73%) then 25/36 (69%) vs 78% then 79%. Short in both halves,
+   samples modest, so this is a room requirement, not a ban: the last 10 must clear the price by 10+ points
+   (prop_hits flags "THIN ... rule 27" for NBA assists; NFL receiving yards are checked by hand against the last 5).
+   Checked and NOT adopted: NBA threes and rebounds at 85%+ (short both halves, but rule 15 already removes them).
 
 ## Post-mortems
 
@@ -357,3 +363,4 @@ halves) before the board's own pick code changes; until then it guides the hand-
 
 - 2026-12-06 00:25, D tool reliability: live_legs.py could not track ANY NFL player prop (passing/rushing/receiving yards, receptions, anytime TD all "not tracked") -- 14 of the 21 ungraded script legs; tomorrow has 12 NFL games. Shipped NFL/college prop tracking from the box score + test; re-graded Dec 3 NFL legs (9 of 14 hit; Kelce 40+/50+ and Mumpfield 40+/50+ lost, the step-up lines again -- rule 23). Also found: Harden 20+ (Dec 1) never appeared in the box score (did not play, not on the injury list) -- checklist item 3 covers it at tip.
 - 2026-12-06 01:25, E checklist gaps (and over-reach): three of the 19 build checklist items contradicted priced studies in README -- item 10 weather (117 outdoor NFL games: props in rain/wind 83.9%/85.7% vs calm 82.1%/79.4%, no penalty), item 12 back-to-back road teams for the NBA (3,695 priced games: priced in; my 37-game unpriced result was too thin), item 19 home/road splits (no value in NFL/NBA/NHL). Cutting legs on them would drop fair legs for no reason. Shipped: items 10 and 19 become information only (extreme weather -- 25+ mph wind or snow on a passing leg -- still comes off), item 12 kept for the NHL only (priced study short every season, on watch); README row corrected. Also wrote dec06_hcap.md pre-work for the build.
+- 2026-12-06 02:25, B board ledger: props.json 7,003 settled props, split at Nov 6, legs under 80% implied. NHL shots 2+ short both halves (already rule 18). New: NBA assists overs 71%/71% vs 77%/78% implied and NFL receiving-yards overs 73%/69% vs 78%/79%, short in both halves. Shipped rule 27 + prop_hits THIN flag for NBA assists + test. Rejected NBA threes/rebounds 85%+ (rule 15 already removes them).
