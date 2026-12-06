@@ -88,6 +88,41 @@ def values(log, stat):
     return sorted(out, reverse=True)
 
 
+THREES = "threePointFieldGoalsMade-threePointFieldGoalsAttempted"
+THREES_NOTE = "his last-10 attempts at his season 3P%"
+
+
+def attempt_model(log, line, last=10):
+    """Chance of at least `line` threes from his last-10 attempt counts at his season 3P% (binomial per
+    game, averaged), or None. Dec 6 post-mortem: VanVleet 2+ threes -330 read "9/10" in the log, but on
+    ~6 attempts at 40% the model gave 77%, the price exactly -- no room; he went 1 for 6. Information
+    only until a board study validates it as a gate."""
+    from math import comb
+    names = log.get("names") or []
+    if THREES not in names:
+        return None
+    i = names.index(THREES)
+    rows = []
+    for st in log.get("seasonTypes") or []:
+        if "Regular" not in str(st.get("displayName")):
+            continue
+        for c in st.get("categories") or []:
+            for e in c.get("events") or []:
+                try:
+                    mk, at = (int(x) for x in str((e.get("stats") or [])[i]).split("-"))
+                    rows.append((((log.get("events") or {}).get(e["eventId"]) or {}).get("gameDate", ""), mk, at))
+                except (ValueError, IndexError, TypeError):
+                    pass
+    rows.sort(reverse=True)
+    made, att = sum(r[1] for r in rows), sum(r[2] for r in rows)
+    if not rows or not att:
+        return None
+    p, k = made / att, int(-(-float(line) // 1))
+    probs = [1 - sum(comb(n, j) * p ** j * (1 - p) ** (n - j) for j in range(min(k, n + 1))) if n >= k else 0.0
+             for _, _, n in rows[:last]]
+    return sum(probs) / len(probs)
+
+
 def implied(price):
     p = float(str(price).replace("+", ""))
     return 100 / (p + 100) if p > 0 else -p / (-p + 100)
@@ -106,7 +141,8 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
     pid = find(lg, name, get)
     if not pid:
         return f"{name}: not found in ESPN {lg}"
-    vals = [v for _, v in values(get(f"https://site.web.api.espn.com/apis/common/v3/sports/{SPORT[lg]}/athletes/{pid}/gamelog"), stat)]
+    log = get(f"https://site.web.api.espn.com/apis/common/v3/sports/{SPORT[lg]}/athletes/{pid}/gamelog")
+    vals = [v for _, v in values(log, stat)]
     if not vals:
         return f"{name}: no games this season"
     line = float(line)
@@ -133,6 +169,10 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
     if price is not None and n < SMALL:
         # rule 29 (Dec 6: McCarthy U1.5 TDs "7/7" at -265 threw 2): a short log can't show room over the price
         s += f" -- SMALL SAMPLE: {n} games in his log, a check needs {SMALL}+ (LESSONS rule 29)"
+    if stat == THREES and not under and price is not None:
+        m = attempt_model(log, line)
+        if m is not None:
+            s += f"; shot model {m:.0%} ({THREES_NOTE})"
     if not under and line != int(line) and sum(vals) / n < line:
         # the mirror of the under check: an over above his own season average leans on a hot streak
         s += " -- AVG BELOW LINE: his season average is under this over's line"

@@ -185,6 +185,17 @@ halves) before the board's own pick code changes; until then it guides the hand-
    "SMALL SAMPLE" (exit 1 with --ticket).
 ## Post-mortems
 
+### 2026-12-06, afternoon window ticket -- Fred VanVleet 2+ threes -330 (lost: 1 for 6 in 24 minutes; HOU won 121-110)
+- **What we said:** 2+ threes in 17 of 18 and 10 straight (avg 2.8). He replaced Sengun, whom Gambly wouldn't take.
+- **What happened:** VanVleet shot 1 for 6 from three in 24 minutes, below his usual 26-34. His 6 attempts were normal
+  (5-9 in his last 10); the shots didn't fall. Sheppard went 4 for 6 off the bench in the same 24 minutes, and Sengun had
+  35 points. Houston led all game and won by 11.
+- **What broke:** the game log made the leg look stronger than it was. "9/10" counts results; the shots behind them were
+  about 6 a game at about 40%. On those numbers 2+ makes comes in about 77% of the time, which is exactly what -330 says.
+  No room, so a normal cold night beats it.
+- **What changes:** prop_hits now prints a shot model on every threes leg: his last-10 attempt counts at his season 3P%. It's
+  information, not a gate, until a board study validates it (README to-do). For tonight, da Silva 2+ at -390 reads 87% on
+  the model against 80% for the price.
 ### 2026-12-06, 8 AM 1 PM window ticket (and the user's slip) -- Cincinnati Bengals ML -355 (lost 10-27 at CLE; pulled at 11:40)
 - **What we said:** CIN 8-3, CLE lost 3 of 5; built "only if Burrow is active" (item 13).
 - **What happened:** Burrow played on his sprained ankle and was sacked 5 times; he went 24 of 46 for 306, no TDs, one

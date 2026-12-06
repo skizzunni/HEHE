@@ -123,6 +123,14 @@ class PropHits(unittest.TestCase):
         self.assertEqual(H.hits([4, 2, 3], 2.5, under=True), (1, 3))
         self.assertEqual(H.hits([2, 0, 1], 1, under=True), (1, 3))   # 0 points
 
+    def test_threes_shot_model(self):
+        log = {"names": [H.THREES], "events": {str(i): {"gameDate": f"2026-11-{10 + i}"} for i in range(10)},
+               "seasonTypes": [{"displayName": "2026-27 Regular Season", "categories": [
+                   {"events": [{"eventId": str(i), "stats": ["2-5"]} for i in range(10)]}]}]}
+        # 40% on 5 attempts: P(2+) = 1 - .6^5 - 5(.4)(.6^4) = 0.66304
+        self.assertAlmostEqual(H.attempt_model(log, "2"), 0.66304, places=4)
+        self.assertIsNone(H.attempt_model({"names": ["points"]}, "2"))
+
     def test_report(self):
         def get(url):
             if "search" in url:
