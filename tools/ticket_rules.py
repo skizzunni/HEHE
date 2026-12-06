@@ -48,6 +48,13 @@ def broken(legs):
     for name, n in sorted(players.items()):
         if n > 1:
             out.append(f"rule 23: {n} lines on one player ({name}) -- keep only the lower one")
+    # checklist item 6 (Dec 5: Cooley 1+ point and Utah-LA Over 6.5 both needed Utah to score, and
+    # lost together): a game over plus a player over in the same game is one bet
+    for (lg, gid), n in sorted(by_game.items()):
+        g = [L for L in legs if (L.get("lg"), str(L.get("id"))) == (lg, gid)]
+        if any(L.get("kind") == "over" for L in g) and any(
+                L.get("kind") == "prop" and not str(L.get("line_text") or "").lower().startswith("u") for L in g):
+            out.append(f"same script: a game over and a player over in one {lg} game ({g[0].get('label', '?')} ...)")
     for L in legs:
         p = _price(L.get("price"))
         if L.get("kind") == "ml" and p is not None and p > CLOSE_ML:

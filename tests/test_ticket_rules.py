@@ -20,6 +20,14 @@ class TicketRules(unittest.TestCase):
                       {"label": "Over 214.5 -110", "kind": "over", "price": "-110", "id": "6"}])
         self.assertEqual(b, ["rule 15: filler leg shorter than -400 Stephen Curry: 1+ Made Threes -2500"])
 
+    def test_game_over_and_player_over_are_one_bet(self):
+        over = {"label": "Utah Mammoth @ Los Angeles Kings Over 6.5 +104", "kind": "over", "id": "9", "lg": "nhl", "price": "+104"}
+        pts = {"label": "Logan Cooley: 1+ Points -186", "kind": "prop", "player": "Logan Cooley", "line_text": "1+", "id": "9", "lg": "nhl", "price": "-186"}
+        self.assertTrue(any(x.startswith("same script") for x in R.broken([over, pts])))
+        under = dict(pts, line_text="u0.5")
+        self.assertFalse(any(x.startswith("same script") for x in R.broken([over, under])))
+        self.assertFalse(any(x.startswith("same script") for x in R.broken([over, dict(pts, id="8")])))
+
     def test_one_line_per_player(self):
         legs = [{"label": "Joel Embiid: 20+ Points -290", "player": "Joel Embiid", "id": "1", "lg": "nba", "price": "-290"},
                 {"label": "Joel Embiid: 25+ Points +114", "player": "Joel Embiid", "id": "1", "lg": "nba", "price": "+114"}]
