@@ -162,5 +162,11 @@ class TicketOrder(unittest.TestCase):
                                "ticket_script_1pm.json (replaced): 1 in, 0 out, 0 to go"])
 
 
+class ComboCodes(unittest.TestCase):
+    def test_pa_and_pra_expand(self):
+        self.assertEqual(L.COMBO["PA"], "PTS+AST")
+        self.assertTrue(all(p in L.KEYS for p in L.COMBO["PRA"].split("+")))
+
+
 if __name__ == "__main__":
     unittest.main()

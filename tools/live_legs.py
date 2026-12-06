@@ -67,6 +67,8 @@ def pace(now, share):
     return f" (on pace for {now / share:.0f})" if share and share >= 0.2 and now else ""
 
 
+# build_ticket's combo codes (Dec 6: AD 20+ Pts + Ast and Sabonis 25+ PRA read "not tracked" live)
+COMBO = {"PA": "PTS+AST", "PR": "PTS+REB", "RA": "REB+AST", "PRA": "PTS+REB+AST"}
 KEYS = {"PTS": "points", "REB": "rebounds", "AST": "assists",
         "3PM": "threePointFieldGoalsMade-threePointFieldGoalsAttempted"}
 
@@ -231,6 +233,7 @@ def leg_state(leg, summ):
             word = "WON" if me > line else "LOST" if final else f"needs {line - me + 0.5:g} more"
         return f"{word}: {leg['team']} has {me} vs {line:g}{pace(me, share)} ({status})"
     stat = str(leg.get("stat") or "")
+    stat = COMBO.get(stat, stat)
     under = str(leg.get("line_text") or "").strip().lower().startswith("u")
     if kind == "prop" and leg.get("lg") == "nhl":
         st = stat if stat in NHL_KEYS else NHL_MARKET.get(leg.get("market"), "")

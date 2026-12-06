@@ -1,6 +1,6 @@
 {
  "day": "12-06",
- "built": "2026-12-06 21:43 UTC",
+ "built": "2026-12-06 23:37 UTC",
  "tickets": [
   {
    "name": "Window ticket, 1 PM NFL, rebuilt",
@@ -70,53 +70,53 @@
     {
      "label": "San Jose Sharks +1.5",
      "price": "-220",
-     "result": "",
-     "note": "so far: PIT 1, SJ 2",
+     "result": "won",
+     "note": "PIT 3, SJ 2",
      "why": "PIT 10-17-2 on the 2nd night of a back-to-back with backup Murashov projected; two bottom teams -- within a goal or SJ wins",
      "fd": "736.200941467:25615"
     },
     {
      "label": "Fred VanVleet: 2+ Threes Made",
      "price": "-330",
-     "result": "",
-     "note": "so far: had 1 in 16 min -- needs 1 more",
+     "result": "lost",
+     "note": "had 1 in 24 min -- short by 1",
      "why": "2+ threes in 17 of 18 and 10 straight (avg 2.8)",
      "fd": "736.201017874:17703580"
     },
     {
      "label": "Caleb Douglas: 25+ Receiving Yards",
      "price": "-270",
-     "result": "",
-     "note": "so far: had 39 -- line reached, settles at the final",
+     "result": "open",
+     "note": "so far: had 54 -- line reached, settles at the final",
      "why": "25+ receiving yards in 7 of 8 (avg 55.8); MIA trails DEN by 16.5 and throws all day",
      "fd": "736.200549478:59995021"
     },
     {
      "label": "Trey McBride: 5+ Receptions",
      "price": "-330",
-     "result": "",
-     "note": "so far: had 1 -- needs 4 more",
+     "result": "open",
+     "note": "so far: had 2 -- needs 3 more",
      "why": "5+ catches in all 12 games and 10 straight (avg 7.8); ARI's backup QB leans on him",
      "fd": "736.200737532:62213699"
     },
     {
      "label": "James Cook: 70+ Rushing Yards",
      "price": "-290",
-     "result": "",
-     "note": "so far: had 6 -- needs 64 more",
+     "result": "open",
+     "note": "so far: had 29 -- needs 41 more",
      "why": "70+ rushing yards in 10 of 11 and 10 straight (avg 107); BUF -9.5 runs the clock",
      "fd": "736.200387102:42291310"
     },
     {
      "label": "Bryce Young: 1+ Passing Touchdowns",
      "price": "-280",
-     "result": "",
+     "result": "open",
      "note": "so far: had 0 -- needs 1 more",
      "why": "TD pass in 10 of 11 and 9 of 10 (avg 1.8)",
      "fd": "736.200363295:60297912"
     }
    ],
-   "result": "open",
+   "result": "lost",
    "starts": "2026-12-06T20:00Z",
    "split": "SJ 1, HOU 1, MIA 1, ARI 1, BUF 1, CAR 1",
    "gambly": "https://gambly.com/share-bet/-0gDGIrP9UGP4G1Z_Jq-CA",
@@ -143,7 +143,7 @@
      "note": "",
      "why": "2+ shots in 22 of 31 and 8 of 10 -- GOALIES CONFIRMED FIRST",
      "fd": "736.201080200:12449347",
-     "now": "-165",
+     "now": "-164",
      "moved": "longer"
     },
     {
@@ -160,8 +160,10 @@
    "starts": "2026-12-07T00:00Z",
    "split": "MTL 1, WPG 1, BUF 1",
    "pays_now": "3.0",
-   "gambly": "https://gambly.com/share-bet/5ZGjQbWBT0qJeaQzDwNwAg",
-   "gambly_at": "2026-12-06 21:43 UTC"
+   "gambly_off": {
+    "at": "2026-12-06 23:37 UTC",
+    "why": "Suzuki came off at 6:35 PM (rule 21: Ottawa started backup Ersson); Scheifele and Quinn wait on goalies -- a new late ticket comes at ~7:50"
+   }
   },
   {
    "name": "Script ticket, big, rebuilt (v6)",
@@ -219,8 +221,8 @@
     {
      "label": "San Jose Sharks +1.5",
      "price": "-220",
-     "result": "open",
-     "note": "so far: PIT 1, SJ 2",
+     "result": "won",
+     "note": "PIT 3, SJ 2",
      "why": "PIT 10-17-2 on the 2nd night of a back-to-back with backup Murashov projected; two bottom teams -- within a goal or SJ wins",
      "fd": "736.200941467:25615"
     },
@@ -228,7 +230,7 @@
      "label": "Caleb Douglas: 25+ Receiving Yards",
      "price": "-270",
      "result": "open",
-     "note": "so far: had 39 -- line reached, settles at the final",
+     "note": "so far: had 54 -- line reached, settles at the final",
      "why": "25+ receiving yards in 7 of 8 (avg 55.8); MIA trails DEN by 16.5 and throws all day",
      "fd": "736.200549478:59995021"
     },
@@ -236,7 +238,7 @@
      "label": "Trey McBride: 5+ Receptions",
      "price": "-330",
      "result": "open",
-     "note": "so far: had 1 -- needs 4 more",
+     "note": "so far: had 2 -- needs 3 more",
      "why": "5+ catches in all 12 games and 10 straight (avg 7.8); ARI's backup QB leans on him",
      "fd": "736.200737532:62213699"
     },
@@ -244,7 +246,7 @@
      "label": "James Cook: 70+ Rushing Yards",
      "price": "-290",
      "result": "open",
-     "note": "so far: had 6 -- needs 64 more",
+     "note": "so far: had 29 -- needs 41 more",
      "why": "70+ rushing yards in 10 of 11 and 10 straight (avg 107); BUF -9.5 runs the clock",
      "fd": "736.200387102:42291310"
     },
@@ -260,7 +262,7 @@
      "label": "St. Louis Blues moneyline",
      "price": "-162",
      "result": "open",
-     "note": "",
+     "note": "so far: STL 3, NSH 2",
      "why": "NSH on the road on a back-to-back with backup Annunen projected; STL rested at home",
      "fd": "736.200941418:25595"
     },
@@ -268,7 +270,7 @@
      "label": "Tristan da Silva: 2+ Threes Made",
      "price": "-360",
      "result": "open",
-     "note": "",
+     "note": "so far: had 1 in 5 min -- needs 1 more",
      "why": "2+ threes in 17 of 18 and 10 straight (avg 3.6); Banchero out, more shots for him",
      "fd": "736.201012299:50426351"
     },
@@ -276,7 +278,7 @@
      "label": "Anthony Davis: 20+ Pts + Ast",
      "price": "-320",
      "result": "open",
-     "note": "",
+     "note": "so far: had 13 in 10 min -- needs 7 more",
      "why": "20+ points+assists in 17 of 19 and 9 of 10 (avg 27.3); WSH +10.5 plays from behind, his volume stays",
      "fd": "736.201066686:7582800"
     },
@@ -347,8 +349,8 @@
     {
      "label": "Fred VanVleet: 2+ Threes Made",
      "price": "-330",
-     "result": "open",
-     "note": "so far: had 1 in 16 min -- needs 1 more",
+     "result": "lost",
+     "note": "had 1 in 24 min -- short by 1",
      "why": "2+ threes in 17 of 18 and 10 straight (avg 2.8)",
      "fd": "736.201017874:17703580"
     },
@@ -356,7 +358,7 @@
      "label": "Khalil Shakir: 25+ Receiving Yards",
      "price": "-310",
      "result": "open",
-     "note": "so far: had 61 -- line reached, settles at the final",
+     "note": "so far: had 80 -- line reached, settles at the final",
      "why": "25+ receiving yards in 10 of 11 and 9 of 10 (avg 52.0)",
      "fd": "736.200387100:51729172"
     },
@@ -384,7 +386,7 @@
      "label": "Tristan da Silva: 2+ Threes Made",
      "price": "-390",
      "result": "",
-     "note": "",
+     "note": "so far: had 1 in 5 min -- needs 1 more",
      "why": "2+ threes in 17 of 18 and 10 straight (avg 3.6); Banchero out, more shots for him",
      "fd": "736.201012299:50426351"
     },
@@ -392,7 +394,7 @@
      "label": "Anthony Davis: 20+ Pts + Ast",
      "price": "-320",
      "result": "",
-     "note": "",
+     "note": "so far: had 13 in 10 min -- needs 7 more",
      "why": "20+ points+assists in 17 of 19 and 9 of 10 (avg 27.3); WSH +10.5 plays from behind, his volume stays",
      "fd": "736.201066686:7582800"
     },
@@ -475,16 +477,16 @@
     {
      "label": "San Jose Sharks +1.5",
      "price": "-220",
-     "result": "open",
-     "note": "so far: PIT 1, SJ 2",
+     "result": "won",
+     "note": "PIT 3, SJ 2",
      "why": "PIT 10-17-2 on the 2nd night of a back-to-back with backup Murashov projected; two bottom teams -- within a goal or SJ wins",
      "fd": "736.200941467:25615"
     },
     {
      "label": "Fred VanVleet: 2+ Threes Made",
      "price": "-330",
-     "result": "open",
-     "note": "so far: had 1 in 16 min -- needs 1 more",
+     "result": "lost",
+     "note": "had 1 in 24 min -- short by 1",
      "why": "2+ threes in 17 of 18 and 10 straight (avg 2.8)",
      "fd": "736.201017874:17703580"
     },
@@ -492,7 +494,7 @@
      "label": "Caleb Douglas: 25+ Receiving Yards",
      "price": "-270",
      "result": "open",
-     "note": "so far: had 39 -- line reached, settles at the final",
+     "note": "so far: had 54 -- line reached, settles at the final",
      "why": "25+ receiving yards in 7 of 8 (avg 55.8); MIA trails DEN by 16.5 and throws all day",
      "fd": "736.200549478:59995021"
     },
@@ -500,7 +502,7 @@
      "label": "Trey McBride: 5+ Receptions",
      "price": "-330",
      "result": "open",
-     "note": "so far: had 1 -- needs 4 more",
+     "note": "so far: had 2 -- needs 3 more",
      "why": "5+ catches in all 12 games and 10 straight (avg 7.8); ARI's backup QB leans on him",
      "fd": "736.200737532:62213699"
     },
@@ -508,7 +510,7 @@
      "label": "James Cook: 70+ Rushing Yards",
      "price": "-290",
      "result": "open",
-     "note": "so far: had 6 -- needs 64 more",
+     "note": "so far: had 29 -- needs 41 more",
      "why": "70+ rushing yards in 10 of 11 and 10 straight (avg 107); BUF -9.5 runs the clock",
      "fd": "736.200387102:42291310"
     },
@@ -524,7 +526,7 @@
      "label": "St. Louis Blues moneyline",
      "price": "-162",
      "result": "open",
-     "note": "",
+     "note": "so far: STL 3, NSH 2",
      "why": "NSH on the road on a back-to-back with backup Annunen projected; STL rested at home",
      "fd": "736.200941418:25595"
     },
@@ -532,7 +534,7 @@
      "label": "Tristan da Silva: 2+ Threes Made",
      "price": "-360",
      "result": "open",
-     "note": "",
+     "note": "so far: had 1 in 5 min -- needs 1 more",
      "why": "2+ threes in 17 of 18 and 10 straight (avg 3.6); Banchero out, more shots for him",
      "fd": "736.201012299:50426351"
     },
@@ -540,7 +542,7 @@
      "label": "Anthony Davis: 20+ Pts + Ast",
      "price": "-320",
      "result": "open",
-     "note": "",
+     "note": "so far: had 13 in 10 min -- needs 7 more",
      "why": "20+ points+assists in 17 of 19 and 9 of 10 (avg 27.3); WSH +10.5 plays from behind, his volume stays",
      "fd": "736.201066686:7582800"
     },
@@ -602,6 +604,6 @@
   "126 lost legs:",
   "by market: nhl Shots on Goal 27, nba Points 22, nfl Receiving Yards 12, nba Assists 10, nba Pts + Reb + Ast 7, nfl Passing Yards 7, nba Pts + Ast 6, nba Reb + Ast 6, nba Rebounds 6, nba ml 5, nfl Receptions 5, nhl Points 3, nba Pts + Reb 2, ncaaf team_under 2, nfl ml 2, nba Threes Made 1, nfl Anytime Touchdown Scorer 1, nfl Rushing Yards 1, nhl ml 1",
   "games those legs were in went: under 81, over 43, unknown 2",
-  "Script legs lost: 29 -- by 1-2: 12, by 3-5: 5, by 6+: 12"
+  "Script legs lost: 30 -- by 1-2: 13, by 3-5: 5, by 6+: 12"
  ]
 }
