@@ -112,6 +112,9 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
             s += " -- SHORT: last 10 below the price"
         elif stat == "shotsTotal" and not under and h10 / n10 < implied(price) + 0.10:
             s += " -- THIN: shots overs run short of their price (LESSONS rule 18), needs last 10 10+ points above it"
+        elif lg == "nba" and stat == "points" and not under and h10 / n10 < implied(price) + 0.10:
+            # rule 24 (Dec 6): 9 of the scripts' 16 NBA points-over losses missed by 3 or fewer
+            s += " -- THIN: NBA points overs need last 10 10+ points above the price (LESSONS rule 24)"
     if not under and line != int(line) and sum(vals) / n < line:
         # the mirror of the under check: an over above his own season average leans on a hot streak
         s += " -- AVG BELOW LINE: his season average is under this over's line"

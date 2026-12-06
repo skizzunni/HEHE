@@ -42,6 +42,12 @@ def broken(legs):
         if n > PER_GAME:
             names = [L.get("label", "?") for L in legs if str(L.get("id")) == gid]
             out.append(f"rule 13: {n} legs from one {lg} game ({names[0]} ...)")
+    # rule 23 (Dec 6 trend study): the higher of two lines on one player ("Embiid 20+" and
+    # "Embiid 25+") lost 5 of 6 on the scripts; one line per player per ticket
+    players = collections.Counter(L.get("player") for L in legs if L.get("player"))
+    for name, n in sorted(players.items()):
+        if n > 1:
+            out.append(f"rule 23: {n} lines on one player ({name}) -- keep only the lower one")
     for L in legs:
         p = _price(L.get("price"))
         if L.get("kind") == "ml" and p is not None and p > CLOSE_ML:

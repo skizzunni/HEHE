@@ -58,6 +58,15 @@ class PropHits(unittest.TestCase):
         self.assertIn("AVG BELOW LINE", H.report("nhl", "Quinn Hughes", "shotsTotal", "3.5", get=get))
         self.assertNotIn("AVG BELOW LINE", H.report("nhl", "Quinn Hughes", "shotsTotal", "2.5", get=get))
 
+    def test_nba_points_need_ten_points_of_room(self):
+        def get(url):
+            if "search" in url:
+                return {"items": [{"id": "7", "displayName": "Joel Embiid", "league": "nba"}]}
+            return LOG
+        # points 1+: 2 of 3 (67%) vs -150 (60%): above the price but inside rule 24's 10 points
+        self.assertIn("rule 24", H.report("nba", "Joel Embiid", "points", "1", "-150", get=get))
+        self.assertNotIn("rule 24", H.report("nba", "Joel Embiid", "points", "1", "-120", get=get))
+
     def test_whole_line_is_at_least_half_line_is_over(self):
         self.assertEqual(H.hits([2, 0, 1], 1), (2, 3))          # 1+ point
         self.assertEqual(H.hits([4, 2, 3], 2.5), (2, 3))        # over 2.5 shots

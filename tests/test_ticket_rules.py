@@ -20,6 +20,12 @@ class TicketRules(unittest.TestCase):
                       {"label": "Over 214.5 -110", "kind": "over", "price": "-110", "id": "6"}])
         self.assertEqual(b, ["rule 15: filler leg shorter than -400 Stephen Curry: 1+ Made Threes -2500"])
 
+    def test_one_line_per_player(self):
+        legs = [{"label": "Joel Embiid: 20+ Points -290", "player": "Joel Embiid", "id": "1", "lg": "nba", "price": "-290"},
+                {"label": "Joel Embiid: 25+ Points +114", "player": "Joel Embiid", "id": "1", "lg": "nba", "price": "+114"}]
+        self.assertTrue(any(x.startswith("rule 23") for x in R.broken(legs)))
+        self.assertFalse(any(x.startswith("rule 23") for x in R.broken(legs[:1])))
+
     def test_per_game_cap(self):
         legs = [{"label": f"P{i}: 20+ Points", "kind": "prop", "id": "9", "lg": "nba"} for i in range(3)]
         self.assertEqual(len(R.broken(legs[:2])), 0)

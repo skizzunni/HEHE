@@ -145,6 +145,21 @@ halves) before the board's own pick code changes; until then it guides the hand-
    each with a non-offensive touchdown). The line must be at least 7 points above the team's implied points
    ((total + spread) / 2 for the favourite); otherwise take the game under or leave it off.
 
+23. **One line per player per ticket** (Dec 6 trend study of every script leg graded Dec 1-5, 55 legs). When the
+   scripts stacked a second, higher line on a player already on the ticket ("Embiid 20+" plus "Embiid 25+"), the higher
+   line lost 5 of 6 (Mitchell 30+, Reaves 25+, Zion 25+, Embiid 25+, Jalen Johnson 25+; only Doncic 35+ hit). On the
+   board's 776 graded NBA points props the higher of two lines on one player ran short in both halves (89% then 84% vs
+   92% implied). Keep only the lower line (tools/ticket_rules.py blocks it).
+24. **NBA points overs need room, not a median** (same study). The scripts' NBA points overs went 14 of 30, and 9 of
+   the 16 losses missed by 3 points or fewer (Reaves 19 vs 20, Davis 19 vs 20, George 19 vs 20, Embiid 24 vs 25, ...):
+   the line sat at the player's typical night. A points over needs his last 10 at the line 10+ points above the price's
+   implied, like NHL shots (prop_hits.py prints THIN ... rule 24).
+25. **No points over on a center as a scorer** (same study): Jarrett Allen 15+, Ivica Zubac 15+ and Onyeka Okongwu 15+
+   all lost (9, 5, 10 points); a big's points depend on touches he doesn't control. Use his rebounds or leave him off,
+   unless he is his team's first or second scoring option (Embiid, Wembanyama).
+26. **Heavy-chalk props are overpriced** (board, 776 NBA points props): at 85%+ implied they hit 86% then 90% against
+   95% then 94% implied, short in both halves. A -600 or shorter prop is not a free leg; rule 15's -400 filler cap stays.
+
 ## Post-mortems
 
 ### 2026-12-05, night tickets (user added by hand): Indiana team total Under 27.5 -128/-142 (IU beat UCLA 31-21)
