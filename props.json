@@ -541,7 +541,8 @@
   "p": 0.8539,
   "p_fair": null,
   "price": "-1400",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "esp:401882786|200910|Goalkeeper Saves|1+": {
   "aid": "200910",
@@ -90262,6 +90263,22 @@
   "prop_lock": true,
   "status": "open"
  },
+ "nfl:401873100|n:josh cameron|Receiving Yards|15+": {
+  "aid": null,
+  "date": "2026-12-06",
+  "edge": -6.2,
+  "gid": "nfl:401873100",
+  "imp": 0.875,
+  "label": "Josh Cameron: 15+ Receiving Yards",
+  "league": "nfl",
+  "line": "15+",
+  "market": "Receiving Yards",
+  "name": "Josh Cameron",
+  "p": 0.8503,
+  "p_fair": 0.8205,
+  "price": "-700",
+  "status": "open"
+ },
  "nfl:401873100|n:josh cameron|Receptions|2+": {
   "aid": null,
   "date": "2026-12-06",
@@ -90324,6 +90341,22 @@
   "p": 0.8503,
   "p_fair": 0.8067,
   "price": "-700",
+  "status": "open"
+ },
+ "nfl:401873100|n:rome odunze|Receiving Yards|25+": {
+  "aid": null,
+  "date": "2026-12-06",
+  "edge": -6.9,
+  "gid": "nfl:401873100",
+  "imp": 0.8,
+  "label": "Rome Odunze: 25+ Receiving Yards",
+  "league": "nfl",
+  "line": "25+",
+  "market": "Receiving Yards",
+  "name": "Rome Odunze",
+  "p": 0.7775,
+  "p_fair": 0.7452,
+  "price": "-400",
   "status": "open"
  },
  "nfl:401873100|n:rome odunze|Receptions|2+": {
