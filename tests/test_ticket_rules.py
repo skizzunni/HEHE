@@ -28,6 +28,14 @@ class TicketRules(unittest.TestCase):
         self.assertFalse(any(x.startswith("same script") for x in R.broken([over, under])))
         self.assertFalse(any(x.startswith("same script") for x in R.broken([over, dict(pts, id="8")])))
 
+    def test_plus_money_leg(self):
+        b = R.broken([{"label": "Jalen Johnson: 25+ Points +136", "kind": "prop", "price": "+136", "id": "1", "lg": "nba"},
+                      {"label": "Utah @ LA Over 6.5 +104", "kind": "over", "price": "+104", "id": "2", "lg": "nhl"},
+                      {"label": "Bey: 15+ Points -105", "kind": "prop", "price": "-105", "id": "3", "lg": "nba"}])
+        self.assertEqual([x.split(" -- ")[0] for x in b],
+                         ["rule 28: plus-money leg Jalen Johnson: 25+ Points +136",
+                          "rule 28: plus-money leg Utah @ LA Over 6.5 +104"])
+
     def test_one_line_per_player(self):
         legs = [{"label": "Joel Embiid: 20+ Points -290", "player": "Joel Embiid", "id": "1", "lg": "nba", "price": "-290"},
                 {"label": "Joel Embiid: 25+ Points +114", "player": "Joel Embiid", "id": "1", "lg": "nba", "price": "+114"}]

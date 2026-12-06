@@ -5,6 +5,8 @@
   rule 13  at most 2 legs from one game on anything sent to the user
   rule 15  no filler: a leg priced shorter than -400 is not a pick (user, Dec 5:
            "not pick like curry gna hit 1 3 pointer ... I'm talking ab normal fking picks")
+  rule 28  no leg at plus money (+100 or longer) on a script: the user asked for "the script
+           that is most likely", and a plus price means the book has the leg less likely than not
 
 Rule 11 (a leg the market moved 15+ cents against) needs live prices: that is
 tools/price_moves.py, run by the pregame brief. One-game scripts (ticket_script_game*)
@@ -59,6 +61,8 @@ def broken(legs):
         p = _price(L.get("price"))
         if L.get("kind") == "ml" and p is not None and p > CLOSE_ML:
             out.append(f"rule 12: close moneyline {L.get('label')}")
+        if L.get("kind") != "ml" and p is not None and p >= 100:
+            out.append(f"rule 28: plus-money leg {L.get('label')} -- not the most likely side")
         if p is not None and p < FILLER:
             out.append(f"rule 15: filler leg shorter than {FILLER} {L.get('label')}")
     return out
