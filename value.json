@@ -10783,6 +10783,23 @@
    "tip": "5:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401937098|away|FanDuel": {
+   "dec": 2.14,
+   "ev": 0.0115,
+   "fair": 0.4727,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401937098",
+   "kind": "value",
+   "league": "nba",
+   "match": "ORL @ CLE",
+   "price": "+114",
+   "seen": "2026-12-06T12:53:39+00:00",
+   "side": "away",
+   "start": "2026-12-06T23:00Z",
+   "team": "Orlando Magic",
+   "tip": "6:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401937099|away|FanDuel": {
    "dec": 5.1,
    "ev": 0.0338,
@@ -26599,6 +26616,26 @@
    "prob": 0.3602,
    "seen": "2026-11-23T18:24:47+00:00",
    "status": "won",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401937098:away": {
+   "ev": 0.0116,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0115,
+     "fair": 0.4727,
+     "id": "nba:401937098",
+     "price": "+114",
+     "side": "away",
+     "spec": null,
+     "team": "Orlando Magic"
+    }
+   ],
+   "payout": 2.14,
+   "prob": 0.4727,
+   "seen": "2026-12-06T12:53:39+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
