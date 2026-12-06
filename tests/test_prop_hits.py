@@ -55,6 +55,8 @@ class PropHits(unittest.TestCase):
         # shots 4, 2, 3: average 3.0
         self.assertIn("AVG ABOVE LINE", H.report("nhl", "Quinn Hughes", "shotsTotal", "2.5", under=True, get=get))
         self.assertNotIn("AVG ABOVE LINE", H.report("nhl", "Quinn Hughes", "shotsTotal", "3.5", under=True, get=get))
+        self.assertIn("AVG BELOW LINE", H.report("nhl", "Quinn Hughes", "shotsTotal", "3.5", get=get))
+        self.assertNotIn("AVG BELOW LINE", H.report("nhl", "Quinn Hughes", "shotsTotal", "2.5", get=get))
 
     def test_whole_line_is_at_least_half_line_is_over(self):
         self.assertEqual(H.hits([2, 0, 1], 1), (2, 3))          # 1+ point
