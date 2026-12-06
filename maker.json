@@ -28298,6 +28298,7 @@
    "cost": 0.5144,
    "edge": 0.0008,
    "fair": 0.5148,
+   "fill": "touch",
    "id": "nfl:401873104",
    "label": "over 37.5",
    "league": "nfl",
@@ -28310,8 +28311,9 @@
     "t": "over"
    },
    "start": "2026-12-06T21:05Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC06PHIARI-38"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC06PHIARI-38",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC06PHIARI-39|NO": {
    "ask": 0.51,
@@ -28319,6 +28321,7 @@
    "cost": 0.5044,
    "edge": 0.0071,
    "fair": 0.508,
+   "fill": "touch",
    "id": "nfl:401873104",
    "label": "under 38.5",
    "league": "nfl",
@@ -28331,8 +28334,9 @@
     "t": "under"
    },
    "start": "2026-12-06T21:05Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC06PHIARI-39"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC06PHIARI-39",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC06SFNYG-46|YES": {
    "ask": 0.51,
