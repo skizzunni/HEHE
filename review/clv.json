@@ -2,16 +2,16 @@
  "beats_close": false,
  "enough": true,
  "last": {
-  "beat_close_pct": 57.7,
-  "brier_close": 0.1938,
+  "beat_close_pct": 57.3,
+  "brier_close": 0.1937,
   "brier_published": 0.1981,
   "dates": [
    "2026-11-22",
    "2026-12-06"
   ],
-  "logloss_close": 0.5711,
-  "logloss_published": 0.5831,
-  "mean_clv_pts": 0.26,
+  "logloss_close": 0.571,
+  "logloss_published": 0.5832,
+  "mean_clv_pts": 0.24,
   "n": 300
  },
  "market_is_model": true,
@@ -2919,6 +2919,15 @@
    "day": "2026-12-06",
    "league": "chi",
    "published": 0.77,
+   "won": 1
+  },
+  "chi:401850712": {
+   "call": false,
+   "close": 0.8115,
+   "clv": 3.15,
+   "day": "2026-12-06",
+   "league": "chi",
+   "published": 0.78,
    "won": 1
   },
   "chi:401850713": {
@@ -14990,6 +14999,15 @@
    "league": "mls",
    "published": 0.68,
    "won": 1
+  },
+  "mls:401937600": {
+   "call": false,
+   "close": 0.7354,
+   "clv": -1.46,
+   "day": "2026-12-06",
+   "league": "mls",
+   "published": 0.75,
+   "won": 0
   },
   "mls:401937601": {
    "call": false,
@@ -36810,5 +36828,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-06T22:55+00:00"
+ "updated": "2026-12-06T22:58+00:00"
 }
