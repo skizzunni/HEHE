@@ -48,7 +48,12 @@ def slip(folder, extra=()):
             if L.get("lg") in SPORT and L.get("id"):
                 games.add((L["lg"], str(L["id"])))
             if L.get("lg") == "nhl":
-                teams.add(str(L.get("label")))
+                # a player leg ("Jason Robertson: 3+ Shots on Goal") names no team: add the
+                # nickname of his team so his game's goalies are watched (Dec 5: Robertson's
+                # and Hughes's games were missed and ALL CONFIRMED fired without them)
+                from pregame_brief import NHL_ABBR
+                nick = NHL_ABBR.get(str(L.get("team") or "").upper(), "")
+                teams.add((str(L.get("label")) + " " + nick).strip())
     return players, games, teams
 
 

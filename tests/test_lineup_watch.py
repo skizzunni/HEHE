@@ -48,6 +48,15 @@ class LineupWatch(unittest.TestCase):
         self.assertEqual(W.goalie_lines(text, {"Blackhawks @ Blues Under 6.5 -134"}), [stl])
         self.assertEqual(len(W.goalie_lines(text)), 4)
 
+    def test_player_leg_watches_his_team(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "ticket_script.json"), "w") as f:
+                json.dump([{"label": "Jason Robertson: 3+ Shots on Goal -215", "lg": "nhl", "id": "7",
+                            "kind": "prop", "player": "Jason Robertson", "team": "DAL"}], f)
+            _, _, teams = W.slip(d)
+        dal = "Dallas Stars @ Vancouver Canucks: Jake Oettinger (Confirmed) vs Kevin Lankinen (Likely)"
+        self.assertEqual(W.goalie_lines(NYI + "\n" + dal, teams), [dal])
+
     def test_deadline_rolls_past_midnight_utc(self):
         self.assertEqual(W.deadline("2026-12-04", "01:05").isoformat(), "2026-12-05T01:05:00+00:00")
         self.assertEqual(W.deadline("2026-12-04", "23:50").isoformat(), "2026-12-04T23:50:00+00:00")
