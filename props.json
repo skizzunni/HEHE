@@ -70480,6 +70480,22 @@
   "price": "-1000",
   "status": "open"
  },
+ "nba:401937098|n:wendell carter|Pts + Reb + Ast|15+": {
+  "aid": null,
+  "date": "2026-12-06",
+  "edge": 0.1,
+  "gid": "nba:401937098",
+  "imp": 0.9091,
+  "label": "Wendell Carter Jr.: 15+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "15+",
+  "market": "Pts + Reb + Ast",
+  "name": "Wendell Carter Jr.",
+  "p": 0.852,
+  "p_fair": 0.9104,
+  "price": "-1000",
+  "status": "open"
+ },
  "nba:401937099|n:aj dybantsa|Points|10+": {
   "aid": null,
   "date": "2026-12-06",
@@ -125753,11 +125769,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Adrian Kempe",
   "p": 0.7423,
   "p_fair": null,
   "price": "-395",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892869|n:anders lee|Shots on Goal|1+": {
   "aid": null,
@@ -125769,11 +125787,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Anders Lee",
   "p": 0.8535,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892869|n:artemi panarin|Shots on Goal|2+": {
   "aid": null,
@@ -125785,11 +125805,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Artemi Panarin",
   "p": 0.7384,
   "p_fair": null,
   "price": "-385",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892869|n:clayton keller|Shots on Goal|1+": {
   "aid": null,
@@ -125800,11 +125822,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Clayton Keller",
   "p": 0.8722,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892869|n:dylan guenther|Shots on Goal|2+": {
   "aid": null,
@@ -125816,11 +125840,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Dylan Guenther",
   "p": 0.7219,
   "p_fair": null,
   "price": "-345",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892869|n:kevin fiala|Shots on Goal|1+": {
   "aid": null,
@@ -125832,11 +125858,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kevin Fiala",
   "p": 0.8343,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892869|n:quinton byfield|Shots on Goal|1+": {
   "aid": null,
@@ -125848,11 +125876,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Quinton Byfield",
   "p": 0.8424,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892869|n:vincent trocheck|Shots on Goal|1+": {
   "aid": null,
@@ -125864,11 +125894,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Vincent Trocheck",
   "p": 0.8501,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892870|n:brock boeser|Shots on Goal|1+": {
   "aid": null,
@@ -125902,6 +125934,7 @@
   "p": 0.8702,
   "p_fair": null,
   "price": "-1450",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
