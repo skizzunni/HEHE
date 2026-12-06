@@ -440,5 +440,19 @@ class PropChanceTest(unittest.TestCase):
         L = dict(kind="prop", lg="nba", price="-3000")
         self.assertEqual(R.prop_chance(L, "-3000", {}), B.PROP_CAP)
 
+class NflQb(unittest.TestCase):
+    def test_qb_questionable_flags_both_sides(self):
+        S = {"injuries": [{"team": {"abbreviation": "CIN"}, "injuries": [
+                {"athlete": {"displayName": "Joe Burrow", "position": {"abbreviation": "QB"}}, "status": "Questionable"},
+                {"athlete": {"displayName": "Tee Higgins", "position": {"abbreviation": "WR"}}, "status": "Questionable"}]}]}
+        legs = [{"label": "Cincinnati Bengals moneyline -355", "lg": "nfl", "kind": "ml", "team": "CIN", "id": "9"},
+                {"label": "Browns +7", "lg": "nfl", "kind": "spread", "team": "CLE", "id": "9"},
+                {"label": "Other game", "lg": "nfl", "kind": "ml", "team": "DET", "id": "8"}]
+        out = R.nfl_qb_flags(legs, lambda gid: S if gid == "9" else {})
+        self.assertEqual([x[0] for x in out], ["Cincinnati Bengals moneyline -355", "Browns +7"])
+        self.assertIn("its own QB Joe Burrow (CIN) is Questionable", out[0][1])
+        self.assertIn("the other side's QB", out[1][1])
+
+
 if __name__ == "__main__":
     unittest.main()

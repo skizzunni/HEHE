@@ -342,6 +342,31 @@ def text(flags, asof=None, pending=()):
     return "\n".join([head] + wait + lines)
 
 
+def nfl_qb_flags(legs, summary):
+    """[(leg label, note)] for every NFL leg whose game has a QB listed Out / Doubtful /
+    Questionable (checklist item 13: a QB change kills every leg on that team). summary(game
+    id) -> ESPN summary JSON. Dec 6: CIN ML -355 went on the 8 AM build with Burrow
+    questionable and only a note in the reason; recheck flagged nothing for team legs."""
+    out, cache = [], {}
+    for L in legs:
+        if L.get("lg") != "nfl" or not L.get("id"):
+            continue
+        gid = str(L["id"])
+        if gid not in cache:
+            try:
+                s = summary(gid)
+                cache[gid] = [(t["team"]["abbreviation"], i["athlete"]["displayName"], i.get("status"))
+                              for t in s.get("injuries") or [] for i in t.get("injuries") or []
+                              if ((i.get("athlete") or {}).get("position") or {}).get("abbreviation") == "QB"
+                              and i.get("status") in BAD]
+            except Exception:
+                cache[gid] = []
+        for team, name, st in cache[gid]:
+            whose = "its own" if team == L.get("team") else "the other side's"
+            out.append((L.get("label"), f"{whose} QB {name} ({team}) is {st} -- wait for the inactive list"))
+    return out
+
+
 def main(path, day, final=False):
     import datetime as dt
     import key_absences as K
@@ -387,7 +412,10 @@ def main(path, day, final=False):
     except Exception:
         prices, rows, snap, prices_ok = [], [], None, False
     inj = espn_nhl_injured() if any(L.get("lg") == "nhl" for L in legs) else None
-    allf = flags + recheck_nhl(legs, lineups, inj) + prices
+    def nfl_summary(gid):
+        return json.load(urllib.request.urlopen(
+            f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={gid}", timeout=30))
+    allf = flags + recheck_nhl(legs, lineups, inj) + prices + nfl_qb_flags(legs, nfl_summary)
     pending = unsubmitted(rep, mmdd, legs, rows)
     news = game_news(legs, rows, team_out, rep.get("rows"), mmdd)
     if final:
