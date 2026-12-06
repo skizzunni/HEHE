@@ -86,7 +86,7 @@ def slip_legs(saved):
         who = " ".join(str(x) for x in (pl.get("name"), pl.get("preferredName"), pl.get("firstName"),
                                          pl.get("lastName"), (b.get("team") or {}).get("name")) if x)
         # a whole-fight bet (goes the distance) names no fighter, only the bout
-        who = who or str((b.get("event") or {}).get("name") or "")
+        who = _fold(who or str((b.get("event") or {}).get("name") or ""))
         m = re.search(r"marketId\[0\]=([\d.]+)&selectionId\[0\]=(\d+)", str(b.get("dl") or ""))
         if b.get("isLiveBet"):
             who += " (live)"
@@ -95,8 +95,15 @@ def slip_legs(saved):
     return out
 
 
+def _fold(s):
+    """'Luka Dončić' -> 'Luka Doncic'. Dec 6: Sengun's and Doncic's legs were refused as "not on
+    the slip" -- [a-z]+ split 'dončić' into 'don' + 'i', so the last names never matched."""
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", str(s)) if not unicodedata.combining(c))
+
+
 def _last(name):
-    w = re.sub(r"\b(jr|sr|ii|iii|iv)\b\.?", "", str(name).lower())
+    w = re.sub(r"\b(jr|sr|ii|iii|iv)\b\.?", "", _fold(name).lower())
     w = re.findall(r"[a-z]+", w)
     return w[-1] if w else ""
 

@@ -49,6 +49,10 @@ def _text():
 
 def _check():
     assert G.check(slip(GOOD), [MAXEY, WEMBY]) == ""
+    # Dec 6: FanDuel spells the name with accents; the ticket without them is the same player
+    luka = {"label": "Luka Doncic: 35+ Pts + Ast -360", "kind": "prop"}
+    assert G.check(slip([("Luka Dončić", -360.0, 34.5, "over", None)]), [luka]) == ""
+    assert G._last("Alperen Şengün") == "sengun"
     assert "matched 1 of 2" in G.check(slip(GOOD, n=1), [MAXEY, WEMBY])
     assert "matched" in G.check(slip(GOOD, perfect=False), [MAXEY, WEMBY])
     # wrong line: Gambly put Maxey over 25.5 on the slip, the ticket says 25+ (24.5)
