@@ -24387,9 +24387,9 @@
     "against_market": false,
     "league": "efl1",
     "like": {
-     "n": 33,
+     "n": 34,
      "said": 74,
-     "won": 25
+     "won": 26
     },
     "match": "BIR @ CHA",
     "pick": "Birmingham City or draw",
@@ -24454,10 +24454,10 @@
     "against_market": false,
     "league": "aut",
     "like": {
-     "n": 436,
+     "n": 437,
      "said": 77,
      "scope": "soccer",
-     "won": 349
+     "won": 350
     },
     "match": "GRA @ HAR",
     "pick": "TSV Hartberg or draw",
@@ -26006,9 +26006,9 @@
   ],
   "b2b": "Back-to-backs, board record so far: NHL on the tired side 6/13 vs 57%, against it 22/36 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.",
   "big_files": [],
-  "board_bands": "Board picks by stated chance, by half: 50-60% 116/197 (z +1.2) then 120/203 (z +1.2); 60-70% 264/384 (z +1.3) then 238/352 (z +0.8); 70-80% 330/418 (z +2.3) then 317/419 (z +0.6); 80-90% 169/201 (z +0.4) then 181/218 (z -0.2); 90%+ 40/43 (z -0.8) then 70/73 (z -0.0).",
+  "board_bands": "Board picks by stated chance, by half: 50-60% 116/197 (z +1.2) then 120/203 (z +1.2); 60-70% 264/384 (z +1.3) then 238/352 (z +0.8); 70-80% 330/418 (z +2.3) then 318/420 (z +0.6); 80-90% 169/201 (z +0.4) then 181/218 (z -0.2); 90%+ 40/43 (z -0.8) then 70/73 (z -0.0).",
   "board_leagues": "Board picks by league, weakest first, by half: FRA 16/19 (z +1.3) then 13/24 (z -2.1); MLS 31/42 (z +0.2) then 14/23 (z -1.3); GER 10/17 (z -1.2) then 18/23 (z +0.4) -- of 18 leagues; short in both halves: EPL, NCAAB, MEX, NCAAF.",
-  "board_roi": "Money at the taken price, $1 a pick, by date half: soccer win-or-draw -2.3% then -8.9% (n 886); NBA +5.2% then -2.8% (n 269); NHL -5.3% then +8.0% (n 306); NFL +0.8% then +5.8% (n 85); college football -1.1% then -4.4% (n 375) -- winning often is not winning money.",
+  "board_roi": "Money at the taken price, $1 a pick, by date half: soccer win-or-draw -2.3% then -8.8% (n 887); NBA +5.2% then -2.8% (n 269); NHL -5.3% then +8.0% (n 306); NFL +0.8% then +5.8% (n 85); college football -1.1% then -4.4% (n 375) -- winning often is not winning money.",
   "both_sides": "Both sides of FanDuel's main prop lines: over 2189/4504 (49%, return -8.5%), under 2315/4504 (51%, return -4.7%); widest gap: nfl Passing Touchdowns, under 20/32 (+12.6%) vs over 12/32 (-31.5%) -- information only until a side holds in both date halves (tools/both_sides.py report).",
   "calls": {
    "nba": {
@@ -26081,23 +26081,23 @@
   "card_missing": null,
   "cautions": "Cautions in force: NFL teamunder on all saved lines 293/378 vs 82% (27 games). Running ahead: NFL over on all saved lines 214/248 vs 81% (27 games); NFL teamover on all saved lines 287/339 vs 81% (27 games).",
   "clv": {
-   "avg": 0.75,
-   "beat": 50.0,
-   "n": 6
+   "avg": 0.64,
+   "beat": 42.9,
+   "n": 7
   },
   "coin_flips": "Coin flips (called under 60%), by half: all 118/200 (59% vs 55%) then 118/200 (59% vs 55%); price moved against 3+ 15/23 (65% vs 54%) then 14/24 (58% vs 54%); steady 87/140 (62% vs 54%) then 88/149 (59% vs 55%); moved toward 3+ 10/20 (50% vs 57%) then 16/27 (59% vs 57%).",
   "cold": "Running cold (last 7 days, all saved lines at 70-95%): NBA over 396/544 (73% vs 84%); NFL under 108/143 (76% vs 82%). Walk-forward: legs of a type running cold won 83.7% the next day vs 82.9% for the rest (1620 and 6321 legs), so a cold week is noise, not a signal.",
   "day": "2026-12-06",
-  "dc_bands": "Win-or-draw picks by stated chance, by half: under 70% 88/129 (z +0.4) then 80/129 (z -1.1); 70-80% 172/214 (z +2.1) then 160/215 (z +0.1); 80%+ 81/99 (z -0.1) then 77/100 (z -1.5).",
+  "dc_bands": "Win-or-draw picks by stated chance, by half: under 70% 88/129 (z +0.4) then 80/129 (z -1.1); 70-80% 172/215 (z +1.9) then 161/215 (z +0.2); 80%+ 81/99 (z -0.1) then 77/100 (z -1.5).",
   "dc_moves": "Win-or-draw picks whose price moved 3+ points against, by half: 17/32 vs 22.8 expected (z -2.3) then 21/32 vs 22.9 expected (z -0.7) -- information only.",
-  "dc_side": "Soccer or-draw picks by side: home 75% vs 74% stated on 589 (halves 79%, 71%); away 72% vs 73% stated on 297 (halves 73%, 72%). Short in both halves: 60-65% (60%, then 44%). Straight wins: 68% vs 67% stated on 349; 68 of 113 losses were draws. With full price history: 80% vs 73% stated on 194 (halves 81% vs 73%, 79% vs 74%); older picks without it: 52% vs 59% on 155.",
-  "draws": "Soccer draws on the board: 23% of 1843 games; most in AUS 41% of 29, EFL3 41% of 37, URU 32% of 44, JPN 31% of 89, UECL 30% of 33 -- where a straight win most often loses to a draw.",
+  "dc_side": "Soccer or-draw picks by side: home 75% vs 74% stated on 590 (halves 79%, 71%); away 72% vs 73% stated on 297 (halves 73%, 72%). Short in both halves: 60-65% (60%, then 44%). Straight wins: 68% vs 67% stated on 349; 68 of 113 losses were draws. With full price history: 80% vs 73% stated on 194 (halves 81% vs 73%, 79% vs 74%); older picks without it: 52% vs 59% on 155.",
+  "draws": "Soccer draws on the board: 23% of 1844 games; most in AUS 41% of 29, EFL3 41% of 37, URU 32% of 44, JPN 31% of 89, UECL 30% of 33 -- where a straight win most often loses to a draw.",
   "eg_bands": "Every game's safest line by chance, halves split 2026-11-20: 92%+ 39/40 (98% vs 93%) then 35/37 (95% vs 93%); 85-92% 114/122 (93% vs 90%) then 138/157 (88% vs 90%); under 85% 16/19 (84% vs 81%) then 26/35 (74% vs 82%).",
   "every_game_types": "Every game's safest line by bet type, by half: win 79% then 78% (vs 83%, 85%); spread 91% then 92% (vs 90%, 90%); total 97% then 89% (vs 92%, 92%); team total 94% then 94% (vs 90%, 91%). Short in both halves: win. Ahead in both halves: spread, team total.",
-  "grader_preview": "Not yet graded by the board, from ESPN: Would settle 1: 1 won, 0 lost (preview only, nothing saved); by day played: 2026-12-06 1-0",
-  "grader_stale": "STALE GRADER: no 'Grade the ledger' commit in the fetched history -- is the board workflow running?",
+  "grader_preview": null,
+  "grader_stale": null,
   "heavy_props": "Props priced -2500 or shorter, by half: 177/193 (91.7% vs 87.4% stated, z +1.8) then 188/194 (96.9% vs 87.2% stated, z +4.0) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.",
-  "hi_sweep": "High-chance sweep: 70%+ today 2-1, 44 open; swept 4 of 44 past days (last 2026-12-02) | 80%+ today 1-0, 12 open; swept 14 of 42 past days (last 2026-12-05).",
+  "hi_sweep": "High-chance sweep: 70%+ today 3-1, 44 open; swept 4 of 44 past days (last 2026-12-02) | 80%+ today 1-0, 12 open; swept 14 of 42 past days (last 2026-12-05).",
   "home_away": "Home and away picks, by half: NBA home 69% vs 67% then 69% vs 71%, away 78% vs 66% then 69% vs 66%; NHL home 65% vs 60% then 56% vs 59%, away 56% vs 57% then 78% vs 58%; NCAAF home 81% vs 73% then 69% vs 74%, away 61% vs 70% then 72% vs 67%; NFL home 73% vs 67% then 71% vs 69%, away 94% vs 64% then 67% vs 69%.",
   "inj_study": "Injuries at tip-off (368 games, 24 days, early read): my side more out: 1st 38/57 67% vs 63% | 2nd 47/64 73% vs 64%; even: 1st 33/48 69% vs 63% | 2nd 32/58 55% vs 63%; their side more out: 1st 57/71 80% vs 66% | 2nd 48/70 69% vs 65%.",
   "injury": null,
@@ -26226,16 +26226,16 @@
     "won": 0
    }
   ],
-  "national": "National-team soccer: 55/63 (87% vs 76% stated), 2 of 8 losses draws (straight win 28/30 (93% vs 78% stated); or draw 27/33 (82% vs 75% stated)); club soccer 1020/1423 (72% vs 71% stated).",
+  "national": "National-team soccer: 55/63 (87% vs 76% stated), 2 of 8 losses draws (straight win 28/30 (93% vs 78% stated); or draw 27/33 (82% vs 75% stated)); club soccer 1021/1424 (72% vs 71% stated).",
   "nhl_b2b": "NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Pittsburgh Penguins (home, played yesterday) v San Jose Sharks (rested) -- the board has the tired side; Nashville Predators (away, played yesterday) v St. Louis Blues (rested) -- the board has the rested side; Winnipeg Jets (away, played yesterday) v Anaheim Ducks (rested) -- the board has the rested side. Board record so far: picks on the tired side 6/13 vs 57% stated; against the tired side 22/36 vs 62% stated.",
   "nhl_dog_prereg": "Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 9/19 covered vs 10.0 expected (z -0.44, ROI -12.5%); 131 more to decide (about Feb 27, 2027 at the current pace).",
   "picks": {
-   "hit": 83.3,
+   "hit": 85.7,
    "lost": 1,
-   "n": 6,
-   "roi": 10.7,
-   "said": 71.5,
-   "won": 5
+   "n": 7,
+   "roi": 12.0,
+   "said": 72.6,
+   "won": 6
   },
   "picks_by_league": {
    "aus": {
@@ -26244,6 +26244,14 @@
     "n": 1,
     "roi": 40.0,
     "said": 66.0,
+    "won": 1
+   },
+   "efl1": {
+    "hit": 100.0,
+    "lost": 0,
+    "n": 1,
+    "roi": 20.0,
+    "said": 79.0,
     "won": 1
    },
    "ita": {
@@ -26266,7 +26274,7 @@
   "pool_overall": "Pool game lines (one per game and bet type), every league, by half: 81.1% vs 82.3% (z -0.8) to 2026-11-20, then 84.3% vs 82.6% (z +1.1) on 1347 game lines.",
   "prereg": "Pre-registered test, college + NFL spreads getting 7-13.5 points: 537/657 (82% vs 81% stated) -- by game, one line each: 75/87 (86% vs 84%); fine -- the caution on this band is off (locks.apply_prereg). History at the main closing spread: dogs getting 7.5-14 covered 53% then 61% in the NFL (2023, 2024; n 30, 51) and 49% then 56% in college (n 105, 208).",
   "prereg_more": "Pre-registered tests also running: NFL spreads getting 14+ points (legs from 2026-11-14): 162/209 (78% vs 84% stated) -- by game, one line each: 22/27 (81% vs 83%); short on legs, but only 27 games -- too few to act on yet; college football team-total unders (legs from 2026-11-15): 967/1147 (84% vs 82% stated) -- by game, one line each: 52/65 (80% vs 82%); fine -- the caution on this band is off; NBA game overs (legs from 2026-11-24): 73/105 (70% vs 84% stated) -- by game, one line each: 5/7 (71% vs 82%); waiting for 150 legs.",
-  "price_moves": "Board picks by price move after the call, by half: moved 6+ against 15/22 (z +0.3) then 17/23 (z +1.1); 3-6 against 52/82 (z -1.0) then 55/80 (z +0.4); steady 697/937 (z +2.5) then 659/914 (z +0.1); moved 3+ toward 163/199 (z +3.0) then 175/224 (z +1.9).",
+  "price_moves": "Board picks by price move after the call, by half: moved 6+ against 15/22 (z +0.3) then 17/23 (z +1.1); 3-6 against 52/82 (z -1.0) then 55/80 (z +0.4); steady 697/937 (z +2.5) then 660/915 (z +0.1); moved 3+ toward 163/200 (z +2.8) then 175/223 (z +2.0).",
   "priced_calibration": "Priced-era picks by league, by half (split 2026-11-09): soccer or-draw 76% vs 74% (z +1.5) then 70% vs 74% (z -1.7); soccer win 83% vs 73% (z +3.2) then 75% vs 73% (z +0.4); NCAAF 72% vs 71% (z +0.2) then 71% vs 72% (z -0.3); NBA 73% vs 66% (z +1.6) then 69% vs 69% (z +0.1); NHL 61% vs 58% (z +0.6) then 64% vs 58% (z +1.4); NCAAB 91% vs 90% (z +0.1) then 80% vs 82% (z -0.5); NFL 81% vs 66% (z +2.1) then 69% vs 69% (z +0.0). None past the 99.5% bar in both halves.",
   "prop_fair": "Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 76% (76% / 78%); 80-85% 85%, 85% (83% / 84%); 85-90% 85%, 82% (88% / 85%); 90%+ 84%, 86% (93% / 85%).",
   "props": {
@@ -26302,27 +26310,27 @@
    },
    "won": 0
   },
-  "soccer_sides": "Soccer picks by kind, by half: to win 187/224 (z +3.7, 24 lost to draws) then 181/224 (z +2.3, 28 to draws); win or draw 340/443 (z +1.4) then 318/443 (z -1.0).",
-  "soccer_weekdays": "Soccer board picks by weekday, by half: Mon 36/42 (z +2.0) then 19/27 (z -0.6); Tue 42/49 (z +1.9) then 35/43 (z +1.1); Wed 51/68 (z -0.0) then 7/7 (z +1.6); Thu 42/51 (z +1.3) then 48/65 (z -0.1); Fri 43/56 (z +0.8) then 62/85 (z -0.2); Sat 168/218 (z +1.3) then 211/296 (z -0.9); Sun 140/174 (z +2.1) then 122/153 (z +1.6) -- none short in both halves.",
+  "soccer_sides": "Soccer picks by kind, by half: to win 187/224 (z +3.7, 24 lost to draws) then 181/224 (z +2.3, 28 to draws); win or draw 340/443 (z +1.4) then 319/444 (z -1.0).",
+  "soccer_weekdays": "Soccer board picks by weekday, by half: Mon 36/42 (z +2.0) then 19/27 (z -0.6); Tue 42/49 (z +1.9) then 35/43 (z +1.1); Wed 51/68 (z -0.0) then 7/7 (z +1.6); Thu 42/51 (z +1.3) then 48/65 (z -0.1); Fri 43/56 (z +0.8) then 62/85 (z -0.2); Sat 168/218 (z +1.3) then 211/296 (z -0.9); Sun 140/174 (z +2.1) then 123/154 (z +1.6) -- none short in both halves.",
   "strong": {
    "n": 0
   },
   "stuck": [],
   "sweep": {
-   "as_bad_pct": 86.9,
-   "as_good_pct": 45.2,
+   "as_bad_pct": 89.6,
+   "as_good_pct": 38.4,
    "broke_on": "jpn Sanfrecce Hiroshima or draw at 73%",
    "coin_flips": 0,
    "expected_by_league": {
     "jpn": 1.1
    },
-   "expected_losses": 1.7,
+   "expected_losses": 1.9,
    "lost": 1,
    "lost_by_league": {
     "jpn": 1
    },
-   "open": 71,
-   "won": 5
+   "open": 72,
+   "won": 6
   },
   "switched": "Picks that switched side before kick-off, by half: 53/79 vs 48.7 expected (z +1.0) then 53/80 vs 50.0 expected (z +0.7) -- information only.",
   "td_calibration": "Anytime touchdown chances, by half: 179/1281 scored vs 149.9 stated (z +2.7) to 2026-11-08, then 171/1282 scored vs 149.0 stated (z +2.1); 2+ touchdowns graded so far: 9 of 440 players.",
@@ -26330,7 +26338,7 @@
   "ten_leg": "Daily 10-leg, replayed on every 8 AM card: cashed 8 of 13 days (62%) vs 45% stated, at about 1.63x.",
   "ticket_sizes": "Ticket size, replayed on every 8 AM card: 6 legs 8/13 at 1.34x; 8 legs 8/13 at 1.48x; 10 legs 8/13 at 1.63x; 12 legs 7/13 at 1.82x; 15 legs 5/12 at 2.17x.",
   "ufc": "UFC 2026-12-05: picks (the price favourite) 8-4; close fights (under 60%) 5 of 8; lost: Mateusz R\u0119becki (57%) lost to Elves Brener, Akbar Abdullaev (71%) lost to Mairon Santos, Islam Dulatov (58%) lost to Levan Chokheli, Israel Adesanya (59%) lost to Roman Kopylov.",
-  "ufc_next": "Next UFC card 2026-12-12 (8 fights priced, 2 close): Quentin Pasley 75%; Cody Haddon 73%; Ethyn Ewing 71%; Chris Padilla 68%; Sergei Pavlovich 66%; Brandon Moreno 64%; Michelle Montague 58% (close); Charles Oliveira 56% (close); favourites since 2021 by band: 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).",
+  "ufc_next": "Next UFC card 2026-12-12 (8 fights priced, 2 close): Quentin Pasley 75%; Cody Haddon 73%; Ethyn Ewing 71%; Chris Padilla 68%; Brandon Moreno 67%; Sergei Pavlovich 66%; Michelle Montague 58% (close); Charles Oliveira 56% (close); favourites since 2021 by band: 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).",
   "user_tickets": null,
   "value_bands": "Value bets by fair chance, by half: 0-30% 11/63 (z -0.1) then 15/87 (z -0.1); 30-45% 18/43 (z +0.6) then 12/48 (z -1.8); 45-60% 63/152 (z -2.2) then 49/108 (z -1.2); 60-100% 37/48 (z +1.4) then 45/64 (z -0.8).",
   "value_edges": "Value bets by stated edge, by half: under 2% 66/148 (z -0.6) then 79/168 (z -0.9); 2-4% 52/123 (z -0.1) then 37/113 (z -1.3); 4%+ 11/35 (z -1.4) then 5/26 (z -2.0).",
@@ -26341,12 +26349,12 @@
     "n": 0
    },
    "agree": {
-    "hit": 72.7,
+    "hit": 72.8,
     "lost": 87,
-    "n": 319,
+    "n": 320,
     "roi": -2.3,
     "said": 71.4,
-    "won": 232
+    "won": 233
    }
   },
   "weights": {
@@ -26647,9 +26655,9 @@
      "against_market": false,
      "league": "efl1",
      "like": {
-      "n": 33,
+      "n": 34,
       "said": 74,
-      "won": 25
+      "won": 26
      },
      "match": "BIR @ CHA",
      "pick": "Birmingham City or draw",
@@ -26714,10 +26722,10 @@
      "against_market": false,
      "league": "aut",
      "like": {
-      "n": 436,
+      "n": 437,
       "said": 77,
       "scope": "soccer",
-      "won": 349
+      "won": 350
      },
      "match": "GRA @ HAR",
      "pick": "TSV Hartberg or draw",
