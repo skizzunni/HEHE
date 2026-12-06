@@ -113,6 +113,17 @@ class TicketSectionTest(unittest.TestCase):
         self.assertEqual(out[:2], ["1 prop leg(s) flagged -- swap or drop before sending:", bad])
         self.assertEqual(out[-1], ok)
 
+    def test_prop_form_reads_combined_ticket_not_board_ticket(self):
+        from unittest.mock import patch
+        import prop_hits
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("ticket_combined.json", "ticket.json", "ticket_user_x.json"):
+                open(os.path.join(d, n), "w").write("[]")
+            with patch.object(P, "ticket_path", return_value=os.path.join(d, "ticket.json")), \
+                    patch.object(prop_hits, "ticket", side_effect=lambda p: [os.path.basename(p)]) as t:
+                P._prop_form("2026-12-06")
+        self.assertEqual([os.path.basename(c.args[0]) for c in t.call_args_list], ["ticket_combined.json"])
+
     def test_ticket_rules_section(self):
         import ticket_rules
         from unittest.mock import patch

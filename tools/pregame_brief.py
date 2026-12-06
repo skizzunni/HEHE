@@ -222,7 +222,13 @@ def _prop_form(day):
     import glob
     import prop_hits
     seen, out = set(), []
-    for p in sorted(glob.glob(os.path.join(os.path.dirname(ticket_path(day)), "ticket_script*.json"))):
+    import ticket_rules
+    folder = os.path.dirname(ticket_path(day))
+    # Dec 6: was ticket_script* only; window and combined tickets are checked like any hand-built ticket
+    for p in sorted(glob.glob(os.path.join(folder, "ticket_*.json"))):
+        name = os.path.basename(p)
+        if name.startswith("ticket_user") or name in ticket_rules.NOT_SENT_BY_HAND:
+            continue
         for line in prop_hits.ticket(p):
             if line not in seen:
                 seen.add(line)
