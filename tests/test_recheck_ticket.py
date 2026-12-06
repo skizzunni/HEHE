@@ -454,5 +454,24 @@ class NflQb(unittest.TestCase):
         self.assertIn("the other side's QB", out[1][1])
 
 
+class RuleBreaks(unittest.TestCase):
+    def test_a_prop_moved_past_minus_400_comes_off(self):
+        legs = [dict(kind="prop", label="SGA 25+ -400", player="SGA", market="Points", line_text="25+", price="-400")]
+        out = R.price_check(legs, {("SGA", "Points", "25+"): "-430"})
+        self.assertIn("now breaks rule 15", out[0][1])
+
+    def test_a_small_move_names_no_rule(self):
+        legs = [dict(kind="prop", label="AD 20+ -350", player="AD", market="P+A", line_text="20+", price="-350")]
+        self.assertNotIn("rule", R.price_check(legs, {("AD", "P+A", "20+"): "-320"})[0][1])
+
+    def test_a_moneyline_drifted_closer_than_minus_150(self):
+        self.assertIn("rule 12", R.rule_breaks("x", "ml", -140))
+        self.assertEqual(R.rule_breaks("x", "ml", -200), "")
+        self.assertIn("rule 28", R.rule_breaks("x", "prop", 105))
+
+    def test_saved_past_the_line_is_not_news(self):
+        self.assertEqual(R.rule_breaks("x", "ml", -600, "-500"), "")
+
+
 if __name__ == "__main__":
     unittest.main()

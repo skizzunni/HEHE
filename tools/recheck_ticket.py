@@ -115,7 +115,8 @@ def price_check(legs, current, starts=None, now=None):
         except (TypeError, ValueError):
             moved = False
         if moved:
-            out.append((L.get("label"), f"FanDuel now {now} (was {was}){_direction(was, now)}"))
+            out.append((L.get("label"), f"FanDuel now {now} (was {was}){_direction(was, now)}"
+                                         f"{rule_breaks(L.get('label'), 'prop', now, was)}"))
     return out
 
 
@@ -150,6 +151,26 @@ def _direction(was, now):
     return f", the market rates it {word} likely ({100 * a:.1f}% -> {100 * b:.1f}%)"
 
 
+def rule_breaks(label, kind, now, was=None):
+    """' -- now breaks rule 15 ...: take it off' when the CURRENT price breaks a coded price rule
+    (Dec 6: SGA 25+ points was -400 at the build, -430 at noon -- ticket_rules passed the saved
+    file, Gambly's price check caught it; a re-check must name the rule, not just the move)."""
+    import ticket_rules as T
+    try:
+        p = float(str(now).replace("+", ""))
+    except (TypeError, ValueError):
+        return ""
+    if was is not None and rule_breaks(label, kind, was):
+        return ""   # it broke the rule when saved (a board ticket, not a hand-built one): the move is not news
+    if p < T.FILLER:
+        return f" -- now breaks rule 15 (shorter than {T.FILLER} is filler): take it off"
+    if kind == "ml" and p > T.CLOSE_ML:
+        return f" -- now breaks rule 12 (moneyline closer than {T.CLOSE_ML}): take it off"
+    if kind != "ml" and p >= 100:
+        return " -- now breaks rule 28 (plus money): take it off"
+    return ""
+
+
 def ml_check(legs, rows):
     """[(label, note)] for moneyline legs whose DraftKings price (ESPN) has
     moved since the ticket, with the no-vig chance now. rows: slate_sheet rows."""
@@ -170,7 +191,8 @@ def ml_check(legs, rows):
         if moved:
             mh = r.get("market_home")
             p = "" if mh is None else f", {round(100 * (mh if home else 1 - mh))}% no-vig"
-            out.append((L.get("label"), f"DraftKings now {int(now):+d} (was {L.get('price')}){p}{_direction(L.get('price'), now)}"))
+            out.append((L.get("label"), f"DraftKings now {int(now):+d} (was {L.get('price')}){p}"
+                                         f"{_direction(L.get('price'), now)}{rule_breaks(L.get('label'), 'ml', now, L.get('price'))}"))
     return out
 
 
