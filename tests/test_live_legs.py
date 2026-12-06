@@ -149,5 +149,18 @@ class NameMatch(unittest.TestCase):
         self.assertEqual(L.nfl_stat(summ, "J.J McCarthy", "Passing Touchdowns"), 0)
 
 
+class TicketOrder(unittest.TestCase):
+    def test_newest_first_and_replaced_marked(self):
+        import json as _j
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("ticket_script_1pm.json", "ticket_script_1pm_v2.json"):
+                with open(os.path.join(d, n), "w") as f:
+                    _j.dump([{"label": "A ML -300"}], f)
+            out = L.ticket_lines(d, {"A ML": "WON 3-1"})
+        self.assertEqual(out, ["ticket_script_1pm_v2.json: 1 in, 0 out, 0 to go",
+                               "ticket_script_1pm.json (replaced): 1 in, 0 out, 0 to go"])
+
+
 if __name__ == "__main__":
     unittest.main()

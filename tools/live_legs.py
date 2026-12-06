@@ -299,16 +299,22 @@ def tally(states):
 
 
 def ticket_lines(folder, state_of):
-    """One line per saved script ticket: its name and tally()."""
+    """One line per saved script ticket: its name and tally(). The newest version of each ticket comes
+    first; a ticket a later _vN replaced is marked "(replaced)" and listed after (Dec 6: seven files for
+    four tickets, the old 1 PM and combined tickets read like live ones; the user may still hold one)."""
+    import publish_scripts as P
+    now = P.current(folder)
+    rest = [os.path.basename(p) for p in sorted(glob.glob(os.path.join(folder, "ticket_script*.json")))]
     out = []
-    for p in sorted(glob.glob(os.path.join(folder, "ticket_script*.json"))):
+    for name in now + [n for n in rest if n not in now]:
+        p = os.path.join(folder, name)
         try:
             with open(p) as f:
                 rows = json.load(f)
         except (OSError, ValueError):
             continue
         st = [state_of.get((L.get("label") or "").rsplit(" ", 1)[0], "") for L in rows]
-        out.append(f"{os.path.basename(p)}: {tally(st)}")
+        out.append(f"{name}{'' if name in now else ' (replaced)'}: {tally(st)}")
     return out
 
 
