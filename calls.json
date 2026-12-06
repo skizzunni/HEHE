@@ -13502,7 +13502,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-06T02:53:55+00:00",
+      "checked_at": "2026-12-06T02:57:52+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -13780,7 +13780,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-06T02:53:55+00:00",
+      "checked_at": "2026-12-06T02:57:52+00:00",
       "conf": 77,
       "dc": true,
       "gate": {
@@ -13828,7 +13828,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-06T02:53:55+00:00",
+      "checked_at": "2026-12-06T02:57:52+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -13858,13 +13858,6 @@
      },
      "id": "nhl:401892870",
      "league": "nhl",
-     "log": [
-      {
-       "event": "news",
-       "t": "2026-12-06T02:53:55+00:00",
-       "what": "awaiting confirmed goalies (1 of 2)"
-      }
-     ],
      "match": "DAL @ VAN",
      "news_at": "2026-12-06T02:53:55+00:00",
      "pick": "Dallas Stars",
@@ -13886,13 +13879,13 @@
    "shadow_watch": {
     "best_at": "2026-12-05T19:35:02+00:00",
     "best_ceiling": 1.883,
-    "checks": 165,
-    "last": "2026-12-06T02:53:55+00:00",
+    "checks": 166,
+    "last": "2026-12-06T02:57:52+00:00",
     "max_ready": 11,
     "reasons": {
-     "awaiting confirmed XIs": 832,
+     "awaiting confirmed XIs": 833,
      "awaiting confirmed goalies (0 of 2)": 84,
-     "awaiting confirmed goalies (1 of 2)": 81,
+     "awaiting confirmed goalies (1 of 2)": 82,
      "awaiting this game's price after its lineup/news change": 14
     }
    }
