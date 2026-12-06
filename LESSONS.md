@@ -136,7 +136,21 @@ halves) before the board's own pick code changes; until then it guides the hand-
    distance leg at -180 claims 64%. So no distance leg in a 5-round fight, nor when either man has been
    stopped in 10%+ of his fights (tools/ticket_rules.py blocks it). Garry-Amosov (-180, 5 rounds) lost this way.
 
+21. **Goalie at bet time** (Dec 5). Any NHL leg -- total, team leg or player leg -- whose reason names a goalie, or whose
+   own team or opponent turns out to start a backup, comes off the moment the confirmed starter is not the one in the
+   reason. The final goalie check runs within 20 minutes of each puck drop, and the user hears it before they bet; a
+   "confirmed" line is read against each leg's reason, not just as a status.
+
 ## Post-mortems
+
+### 2026-12-05, the user's placed 9-leg FanDuel SGP+ ($10 at +7639): Winnipeg @ Vegas Over 6.5 +100 (VGK won 3-2)
+- **What we said:** Vegas's 28.7% power play against Winnipeg's 75% penalty kill, and Skinner (.888) in Winnipeg's net.
+  **What happened:** Winnipeg started backup Nico Daws (confirmed 6:39 PM ET, before the user placed the slip); he stopped
+  30 of 33. Vegas went 1 for 4 on the power play; 3-2, five goals. **What broke:** the leg's reason named a goalie who did
+  not play, and no check ran between the 6:39 confirmation and the 7:10 puck drop; the lineup watcher had printed the swap
+  as "ALL CONFIRMED" and it was not read as a change to the reason. Minnesota also started backup Gustavsson under the
+  Hughes leg (Hughes still hit) because the watcher skipped player legs' games (fixed in lineup_watch.py the same night).
+  **What changes:** rule 21 below.
 
 ### 2026-12-05, main / big / $5-to-$1k scripts: Georgia team total Under 28.5 -170 and Texas +13.5 -194 (UGA won 34-17)
 - **Georgia team total Under 28.5.** What we said: Texas's defence had not allowed more than 27 all season and the game
