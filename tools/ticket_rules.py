@@ -7,6 +7,10 @@
            "not pick like curry gna hit 1 3 pointer ... I'm talking ab normal fking picks")
   rule 28  no leg at plus money (+100 or longer) on a script: the user asked for "the script
            that is most likely", and a plus price means the book has the leg less likely than not
+  rule 23  one line per player per ticket (the higher of two lines lost 5 of 6)
+  same script / opposite script (checklist item 6, Dec 5 post-mortems): a game over with a player
+           over in one game; a game under with a player over; an underdog spread with the other
+           side's team-total under
 
 Rule 11 (a leg the market moved 15+ cents against) needs live prices: that is
 tools/price_moves.py, run by the pregame brief. One-game scripts (ticket_script_game*)
@@ -254,7 +258,7 @@ def main(argv):
     for name, b in res.items():
         for x in b:
             print(f"{name}: {x}")
-    print("tickets OK by rules 12-13" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
+    print("tickets OK by every coded rule (12, 13, 15, 23, 28, same/opposite script, UFC 12/19/20)" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
     return 1 if res else 0
 
 

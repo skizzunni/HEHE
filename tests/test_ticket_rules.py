@@ -77,6 +77,19 @@ class TicketRules(unittest.TestCase):
             self.assertEqual(list(R.check(d)), ["ticket_combined.json", "ticket_script.json"])
 
 
+class MainOutput(unittest.TestCase):
+    def test_clean_folder_names_every_rule(self):
+        import contextlib
+        import io
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf), patch.object(R, "ufc_check", return_value={}):
+                code = R.main(["ticket_rules.py", d])
+        self.assertEqual(code, 0)
+        self.assertIn("tickets OK by every coded rule", buf.getvalue().splitlines()[-1])
+
+
 class UfcRules(unittest.TestCase):
     def test_close_winner_flagged_distance_not(self):
         card = {"link_legs": {"Core": {"legs": [
