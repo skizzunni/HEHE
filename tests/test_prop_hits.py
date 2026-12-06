@@ -130,8 +130,25 @@ class PropHits(unittest.TestCase):
             self.assertIn("/athletes/7/gamelog", url)
             return LOG
         s = H.report("nhl", "Quinn Hughes", "points", "1", "-210", get=get)
-        self.assertEqual(s, "Quinn Hughes points at least 1: season 2/3 (67%), last 10 2/3 (67%), avg 1.0; price -210 implies 68% -- SHORT: last 10 below the price")
+        self.assertEqual(s, "Quinn Hughes points at least 1: season 2/3 (67%), last 10 2/3 (67%), avg 1.0; price -210 implies 68% -- SHORT: last 10 below the price"
+                            " -- SMALL SAMPLE: 3 games in his log, a check needs 8+ (LESSONS rule 29)")
         self.assertNotIn("SHORT", H.report("nhl", "Quinn Hughes", "points", "1", "-150", get=get))
+
+    def test_small_sample_flags_a_short_log_only(self):
+        """rule 29: McCarthy's 7/7 at -265 was no check; 8+ games is."""
+        def mk(n):
+            return lambda url: ({"items": [{"id": "7", "displayName": "Quinn Hughes", "league": "nhl"}]}
+                                if "search" in url else LOG)
+        s = H.report("nhl", "Quinn Hughes", "points", "1", "-150", get=mk(3))
+        self.assertIn("SMALL SAMPLE: 3 games", s)
+        self.assertTrue(H.flagged([s]))
+        self.assertNotIn("SMALL SAMPLE", H.report("nhl", "Quinn Hughes", "points", "1", get=mk(3)))
+        orig = H.values
+        try:
+            H.values = lambda log, stat: [("d", 2)] * 8
+            self.assertNotIn("SMALL SAMPLE", H.report("nhl", "Quinn Hughes", "points", "1", "-150", get=mk(8)))
+        finally:
+            H.values = orig
 
 
 if __name__ == "__main__":

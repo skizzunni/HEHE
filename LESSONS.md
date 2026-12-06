@@ -178,8 +178,24 @@ halves) before the board's own pick code changes; until then it guides the hand-
    Dec 1-4 legs (Allen, Zubac, Mitchell 30+, Reaves 25+, Zion 25+, Embiid 25+, Jalen Johnson 25+ lost), and on Dec 3-5
    Stafford 225+ +114, Mumpfield 50+ +114, WPG-VGK Over 6.5 +100 and Utah-LA Over 6.5 +104 lost too. Take the shorter
    line on the same player or game instead. Coded: ticket_rules.py "rule 28" (moneylines stay under rule 12).
+29. **A prop's game log needs 8+ games before it counts as a check** (Dec 6: McCarthy Under 1.5 passing TDs -265
+   built on "7/7"; he threw 2). Seven straight hits at a 73% price happen 11% of the time by luck alone (0.73^7), so a
+   short log cannot show the leg has room over its price -- it only shows it hasn't missed yet. A prop leg whose season
+   log has fewer than 8 games comes off a script ticket or is swapped for a leg with a full log. Coded: prop_hits.py
+   "SMALL SAMPLE" (exit 1 with --ticket).
 ## Post-mortems
 
+### 2026-12-06, 1 PM window ticket (and the combined/big tickets) -- J.J. McCarthy Under 1.5 passing TDs -265 (lost, 2 TDs)
+- **What we said:** NYG's McCarthy had thrown 1 or fewer TDs in all 7 of his games (avg 0.6); prop_hits "clears its game
+  log". SF -7, total 47.5.
+- **What happened:** SF won 33-23 (late), Purdy threw 4 TDs. NYG trailed from the 2nd quarter; McCarthy threw 33 times, a
+  5-yard TD to Singletary before the half and a 7-yard TD to Likely with 8:09 left while chasing a 10-point deficit.
+- **What broke:** two things. (1) 7 games is not a record -- 7/7 at a 73% price happens 11% of the time by chance, so the
+  "check" proved nothing. (2) The under bet against the game's own script: a 7-point home dog in a 47.5 total trails and
+  throws, which is how passing TDs come. The leg needed NYG to stay close AND not score through the air -- opposite needs.
+- **What changes:** rule 29 (prop logs under 8 games are not a check; coded in prop_hits as SMALL SAMPLE). Tonight's
+  Tank Dell 15+ receiving yards (5 games) is flagged by it at the 4:40 check. The dog-QB-under script conflict is noted
+  as a watch, not a rule: one loss, not a record.
 ### 2026-12-05, the user's placed SGP+ (already dead) -- 10 PM legs: Portland ML -172, Cooley 1+ point -186, Utah @ LA Over 6.5 +104
 - **Portland ML -172 (MEM won 102-88).** What we said (when the user asked for "all winning teams"): Memphis on a 3rd straight
   road game with 5 out. What happened: Memphis out-rebounded Portland 59-44 and Portland shot 15-47 from three on the 2nd
