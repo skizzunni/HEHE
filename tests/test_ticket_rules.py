@@ -36,6 +36,23 @@ class TicketRules(unittest.TestCase):
                          ["rule 28: plus-money leg Jalen Johnson: 25+ Points +136",
                           "rule 28: plus-money leg Utah @ LA Over 6.5 +104"])
 
+    def test_game_under_and_player_over_contradict(self):
+        under = {"label": "CBJ @ NSH Under 5.5 -120", "kind": "under", "id": "7", "lg": "nhl", "price": "-120"}
+        pt = {"label": "Kent Johnson: 1+ Points -148", "kind": "prop", "player": "Kent Johnson", "line_text": "1+",
+              "id": "7", "lg": "nhl", "price": "-148"}
+        self.assertTrue(any(x.startswith("opposite script") for x in R.broken([under, pt])))
+        saved_as_total = dict(under, kind="total", side="under")
+        self.assertTrue(any(x.startswith("opposite script") for x in R.broken([saved_as_total, pt])))
+        self.assertFalse(any(x.startswith("opposite script") for x in R.broken([under, dict(pt, id="8")])))
+
+    def test_dog_spread_and_favourite_team_under_are_one_bet(self):
+        dog = {"label": "Texas Longhorns +13.5 -194", "kind": "spread", "team": "TEX", "id": "5", "lg": "ncaaf", "price": "-194"}
+        tu = {"label": "Georgia Bulldogs team total Under 28.5 -170", "kind": "team_under", "team": "UGA", "id": "5",
+              "lg": "ncaaf", "price": "-170"}
+        self.assertTrue(any("underdog spread" in x for x in R.broken([dog, tu])))
+        fav = dict(dog, label="Georgia Bulldogs -13.5 -110", team="UGA")
+        self.assertFalse(any("underdog spread" in x for x in R.broken([fav, dict(tu, team="TEX")])))
+
     def test_one_line_per_player(self):
         legs = [{"label": "Joel Embiid: 20+ Points -290", "player": "Joel Embiid", "id": "1", "lg": "nba", "price": "-290"},
                 {"label": "Joel Embiid: 25+ Points +114", "player": "Joel Embiid", "id": "1", "lg": "nba", "price": "+114"}]

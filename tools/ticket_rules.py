@@ -36,6 +36,19 @@ def _price(p):
         return None
 
 
+def _kind(L):
+    """over/under for a game total saved as kind "total" + side (Dec 5), else the leg's kind."""
+    k = L.get("kind")
+    return L["side"] if k == "total" and L.get("side") in ("over", "under") else k
+
+
+def _price_line(L):
+    """The spread's points from a label like "Texas Longhorns +13.5 -194" (first signed number)."""
+    import re
+    m = re.search(r"\s([+-]\d+(?:\.\d+)?)\s", f" {L.get('label', '')} ")
+    return float(m.group(1)) if m else None
+
+
 def broken(legs):
     """['rule N: ...'] for one ticket's legs."""
     out = []
@@ -54,9 +67,22 @@ def broken(legs):
     # lost together): a game over plus a player over in the same game is one bet
     for (lg, gid), n in sorted(by_game.items()):
         g = [L for L in legs if (L.get("lg"), str(L.get("id"))) == (lg, gid)]
-        if any(L.get("kind") == "over" for L in g) and any(
-                L.get("kind") == "prop" and not str(L.get("line_text") or "").lower().startswith("u") for L in g):
+        kinds = {_kind(L) for L in g}
+        player_over = any(L.get("kind") == "prop" and not str(L.get("line_text") or "").lower().startswith("u")
+                          and "under" not in str(L.get("label")).lower() for L in g)
+        if "over" in kinds and player_over:
             out.append(f"same script: a game over and a player over in one {lg} game ({g[0].get('label', '?')} ...)")
+        # Dec 5 post-mortem (Kent Johnson 1+ point with the CBJ@NSH under): a player over in a game we
+        # call low-event bets against our own read -- take the under, not the point
+        if "under" in kinds and player_over:
+            out.append(f"opposite script: a game under and a player over in one {lg} game ({g[0].get('label', '?')} ...)")
+        # Dec 5 post-mortem (Texas +13.5 with Georgia team total Under 28.5): the dog's points and the
+        # favourite's team-total under are one assumption -- one of them per ticket
+        dogs = {L.get("team") for L in g if _kind(L) == "spread" and (_price_line(L) or 0) > 0}
+        unders = {L.get("team") for L in g if _kind(L) == "team_under"}
+        if dogs and unders and any(u != d for u in unders for d in dogs):
+            out.append(f"same script: an underdog spread and the other side's team-total under in one {lg} game "
+                       f"({g[0].get('label', '?')} ...)")
     for L in legs:
         p = _price(L.get("price"))
         if L.get("kind") == "ml" and p is not None and p > CLOSE_ML:
