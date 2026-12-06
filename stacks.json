@@ -12722,11 +12722,12 @@
    "match": "TSV Eintracht Braunschweig at SV Darmstadt 98",
    "p": 0.9502,
    "p_model": 0.9446,
+   "score": "TSV Eintracht Braunschweig 0 - SV Darmstadt 98 1",
    "spec": {
     "line": 0.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "ger2:401885037|Over 0.5 goals": {
    "away": "1. FC Heidenheim 1846",
@@ -12754,12 +12755,13 @@
    "match": "1. FC Magdeburg at VfL Wolfsburg",
    "p": 0.9658,
    "p_model": 0.962,
+   "score": "1. FC Magdeburg 3 - VfL Wolfsburg 0",
    "spec": {
     "line": 2.5,
     "t": "nomargin",
     "team": "1. FC Magdeburg"
    },
-   "status": "open"
+   "status": "lost"
   },
   "ger2:401885038|No \u00b7 VfL Wolfsburg wins by over 3.5 goals": {
    "away": "1. FC Magdeburg",
@@ -12771,12 +12773,13 @@
    "match": "1. FC Magdeburg at VfL Wolfsburg",
    "p": 0.9417,
    "p_model": 0.9353,
+   "score": "1. FC Magdeburg 3 - VfL Wolfsburg 0",
    "spec": {
     "line": 3.5,
     "t": "nomargin",
     "team": "VfL Wolfsburg"
    },
-   "status": "open"
+   "status": "won"
   },
   "ger2:401885048|Over 0.5 goals": {
    "away": "Hertha Berlin",
