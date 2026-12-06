@@ -133,5 +133,21 @@ class TeamTotalsAndUnders(unittest.TestCase):
         self.assertTrue(s.startswith("7.5 to spare: 18 pts in 30 min"), s)
 
 
+class NameMatch(unittest.TestCase):
+    def test_dots_accents_and_suffixes_do_not_decide(self):
+        for a, b in (("J.J McCarthy", "J.J. McCarthy"), ("Deebo Samuel", "Deebo Samuel Sr."),
+                     ("Tristan da Silva", "Tristan da Silva"), ("Luka Doncic", "Luka Dončić"),
+                     ("James Cook", "James Cook III"), ("Amon-Ra St. Brown", "Amon-Ra St Brown")):
+            self.assertTrue(L._same(a, b), (a, b))
+        self.assertFalse(L._same("Josh Allen", "Josh Allen Jr Smith"))
+        self.assertFalse(L._same("", None))
+
+    def test_nfl_stat_finds_the_dotted_name(self):
+        summ = {"boxscore": {"players": [{"statistics": [{"name": "passing", "keys": ["completions/passingAttempts",
+                "passingYards", "passingTouchdowns"], "athletes": [{"athlete": {"displayName": "J.J. McCarthy"},
+                "stats": ["8/13", "95", "0"]}]}]}]}}
+        self.assertEqual(L.nfl_stat(summ, "J.J McCarthy", "Passing Touchdowns"), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

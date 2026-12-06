@@ -85,6 +85,22 @@ NFL_MARKET = {
 }
 
 
+def _key(name):
+    """'jj mccarthy' for 'J.J. McCarthy' and 'J.J McCarthy' -- dots, accents, apostrophes, hyphens and
+    Jr/Sr/II/III don't decide a match (Dec 6: the ticket's 'J.J McCarthy' read 'not in box score'
+    while ESPN listed 'J.J. McCarthy' at quarterback)."""
+    import re
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode().lower()
+    t = re.sub(r"[.'\u2019]", "", t).replace("-", " ")
+    words = [w for w in t.split() if w not in ("jr", "sr", "ii", "iii", "iv")]
+    return " ".join(words)
+
+
+def _same(a, b):
+    return bool(a) and bool(b) and _key(a) == _key(b)
+
+
 def nfl_stat(summ, name, market):
     """A player's total for an NFL prop market from the box score, or None if he is not listed."""
     cats = NFL_MARKET.get(market)
@@ -98,7 +114,7 @@ def nfl_stat(summ, name, market):
                 if s.get("name") != cat or key not in keys:
                     continue
                 for a in s.get("athletes") or []:
-                    if (a.get("athlete") or {}).get("displayName") == name:
+                    if _same((a.get("athlete") or {}).get("displayName"), name):
                         seen = True
                         st = a.get("stats") or []
                         if st:
@@ -122,7 +138,7 @@ def nhl_stat(summ, name, stat):
             if not all(c in keys for c in cols):
                 continue
             for a in s.get("athletes") or []:
-                if (a.get("athlete") or {}).get("displayName") == name:
+                if _same((a.get("athlete") or {}).get("displayName"), name):
                     st = a.get("stats") or []
                     if not st:
                         return 0, "DNP"
@@ -148,7 +164,7 @@ def player_stat(summ, name, stat="PTS"):
             if not all(KEYS[p] in keys for p in parts):
                 continue
             for a in s.get("athletes") or []:
-                if (a.get("athlete") or {}).get("displayName") == name:
+                if _same((a.get("athlete") or {}).get("displayName"), name):
                     st = a.get("stats") or []
                     if not st:
                         return 0, "DNP"
@@ -165,7 +181,7 @@ def player_points(summ, name):
             if "points" not in keys:
                 continue
             for a in s.get("athletes") or []:
-                if (a.get("athlete") or {}).get("displayName") == name:
+                if _same((a.get("athlete") or {}).get("displayName"), name):
                     st = a.get("stats") or []
                     if not st:
                         return 0, "DNP"
