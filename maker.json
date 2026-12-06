@@ -24767,6 +24767,7 @@
    "cost": 0.7434,
    "edge": 0.0005,
    "fair": 0.7437,
+   "fill": "strict",
    "id": "nfl:401873098",
    "label": "Detroit Lions",
    "league": "nfl",
@@ -24779,8 +24780,9 @@
     "team": "Detroit Lions"
    },
    "start": "2026-12-06T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC06DETATL-DET"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC06DETATL-DET",
+   "won": 1
   },
   "KXNFLGAME-26DEC06GBNO-GB|YES": {
    "ask": 0.73,
@@ -24788,6 +24790,7 @@
    "cost": 0.7236,
    "edge": 0.0049,
    "fair": 0.7271,
+   "fill": "touch",
    "id": "nfl:401873099",
    "label": "Green Bay Packers",
    "league": "nfl",
@@ -24800,8 +24803,9 @@
     "team": "Green Bay Packers"
    },
    "start": "2026-12-06T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC06GBNO-GB"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC06GBNO-GB",
+   "won": 1
   },
   "KXNFLGAME-26DEC06HOUPIT-HOU|YES": {
    "ask": 0.55,
@@ -24830,6 +24834,7 @@
    "cost": 0.6042,
    "edge": 0.0055,
    "fair": 0.6075,
+   "fill": "touch",
    "id": "nfl:401873100",
    "label": "Chicago Bears",
    "league": "nfl",
@@ -24842,8 +24847,9 @@
     "team": "Chicago Bears"
    },
    "start": "2026-12-06T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC06JACCHI-CHI"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC06JACCHI-CHI",
+   "won": 1
   },
   "KXNFLGAME-26DEC06LACTB-TB|YES": {
    "ask": 0.73,
@@ -26564,6 +26570,7 @@
    "cost": 0.5144,
    "edge": 0.0097,
    "fair": 0.5194,
+   "fill": "strict",
    "id": "nfl:401873098",
    "label": "Detroit Lions -6.5",
    "league": "nfl",
@@ -26577,8 +26584,9 @@
     "team": "Detroit Lions"
    },
    "start": "2026-12-06T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC06DETATL-DET7"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC06DETATL-DET7",
+   "won": 1
   },
   "KXNFLSPREAD-26DEC06GBNO-GB6|YES": {
    "ask": 0.53,
@@ -26586,6 +26594,7 @@
    "cost": 0.5244,
    "edge": 0.0054,
    "fair": 0.5273,
+   "fill": "strict",
    "id": "nfl:401873099",
    "label": "Green Bay Packers -5.5",
    "league": "nfl",
@@ -26599,8 +26608,9 @@
     "team": "Green Bay Packers"
    },
    "start": "2026-12-06T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC06GBNO-GB6"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC06GBNO-GB6",
+   "won": 1
   },
   "KXNFLSPREAD-26DEC06HOUPIT-HOU2|YES": {
    "ask": 0.52,
@@ -28146,6 +28156,7 @@
    "cost": 0.5144,
    "edge": 0.0118,
    "fair": 0.5204,
+   "fill": "touch",
    "id": "nfl:401873098",
    "label": "over 53.5",
    "league": "nfl",
@@ -28158,8 +28169,9 @@
     "t": "over"
    },
    "start": "2026-12-06T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC06DETATL-54"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC06DETATL-54",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC06GBNO-44|YES": {
    "ask": 0.52,
@@ -28213,6 +28225,7 @@
    "cost": 0.5044,
    "edge": 0.0116,
    "fair": 0.5103,
+   "fill": "touch",
    "id": "nfl:401873100",
    "label": "under 43.5",
    "league": "nfl",
@@ -28225,8 +28238,9 @@
     "t": "under"
    },
    "start": "2026-12-06T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC06JACCHI-44"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC06JACCHI-44",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC06JACCHI-44|YES": {
    "ask": 0.51,
@@ -28234,6 +28248,7 @@
    "cost": 0.5044,
    "edge": 0.0026,
    "fair": 0.5057,
+   "fill": "strict",
    "id": "nfl:401873100",
    "label": "over 43.5",
    "league": "nfl",
@@ -28246,8 +28261,9 @@
     "t": "over"
    },
    "start": "2026-12-06T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC06JACCHI-44"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC06JACCHI-44",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC06MIADEN-37|NO": {
    "ask": 0.51,
