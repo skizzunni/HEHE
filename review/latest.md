@@ -47,10 +47,11 @@ Home and away picks, by half: NBA home 69% vs 67% then 69% vs 71%, away 78% vs 6
 Injuries at tip-off (368 games, 24 days, early read): my side more out: 1st 38/57 67% vs 63% | 2nd 47/64 73% vs 64%; even: 1st 33/48 69% vs 63% | 2nd 32/58 55% vs 63%; their side more out: 1st 57/71 80% vs 66% | 2nd 48/70 69% vs 65%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 87% then 86% vs 93%, 93% stated (15+21).
 Teams backed most, furthest behind (10+ picks): NBA New York Knicks 10/19 vs 69% stated (10.5% by luck; about 6.9 of 66 teams expected this far behind by chance); NBA Oklahoma City Thunder 10/18 vs 71% stated (11.2% by luck; about 7.4 of 66 teams expected this far behind by chance); NHL Detroit Red Wings 3/10 vs 54% stated (11.7% by luck; about 7.7 of 66 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 1-1, 47 open; swept 4 of 44 past days (last 2026-12-02) | 80%+ today 1-0, 13 open; swept 14 of 42 past days (last 2026-12-05).
+High-chance sweep: 70%+ today 1-1, 46 open; swept 4 of 44 past days (last 2026-12-02) | 80%+ today 1-0, 13 open; swept 14 of 42 past days (last 2026-12-05).
 Back-to-backs, board record so far: NHL on the tired side 6/13 vs 57%, against it 22/36 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
 UFC 2026-12-05: picks (the price favourite) 8-4; close fights (under 60%) 5 of 8; lost: Mateusz Rębecki (57%) lost to Elves Brener, Akbar Abdullaev (71%) lost to Mairon Santos, Islam Dulatov (58%) lost to Levan Chokheli, Israel Adesanya (59%) lost to Roman Kopylov.
 Next UFC card 2026-12-12 (8 fights priced, 2 close): Quentin Pasley 75%; Cody Haddon 73%; Ethyn Ewing 71%; Chris Padilla 68%; Sergei Pavlovich 66%; Brandon Moreno 64%; Michelle Montague 58% (close); Charles Oliveira 56% (close); favourites since 2021 by band: 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
+STALE GRADER: no 'Grade the ledger' commit in the fetched history -- is the board workflow running?
 Props priced -2500 or shorter, by half: 177/193 (91.7% vs 87.4% stated, z +1.8) then 188/194 (96.9% vs 87.2% stated, z +4.0) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING props ufc Goes the distance: 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 60.9% hit vs 79.3% stated on 23 (by half 7/12 then 7/11, 58% / 64% vs 80% / 79% stated; short in both halves); all 980 saved NFL prop lines 747/980 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
@@ -87,6 +88,14 @@ Yesterday (2026-12-05): board 75-28, sweep broken by jpn Kyoto Sanga or draw at 
 - LOST ita Napoli at 71% (-320), Lecce 1 - Napoli 0: margin 1 · the book had my side favoured too · called at 71% · favourite lost · close game; soccer picks like it: 226 of 282 (80% vs 70% stated)
 - LOST chi Palestino or draw at 64% (-210), Everton CD 3 - Palestino 0: margin 3 · the book had my side favoured too · called at 64% · favourite lost · blowout; picks like it: 11 of 15 (73% vs 67% stated)
 - LOST nba Portland Trail Blazers at 60% (-170), Memphis Grizzlies 102 - Portland Trail Blazers 88: margin 14 · the book had my side favoured too · called at 60% · favourite lost · price moved against it (4 pts); picks like it: 59 of 89 (66% vs 60% stated)
+Lottery 100: open (0/6 legs won)
+Lottery 100: open (0/10 legs won)
+Lottery 100: open (0/6 legs won)
+Lottery 10k: open (0/11 legs won)
+Lottery 10k: open (0/9 legs won)
+Lottery 10k+25: open (0/11 legs won)
+Lottery 10k+50: open (0/11 legs won)
+Lottery 10k+100: open (0/10 legs won)
 Ladder-consistency props (all time): 3356/4054 won (82.8%) vs 86.4% fair, 87.6% price, 83.5% stated on the board (heavy props capped).
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
