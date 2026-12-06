@@ -10797,6 +10797,30 @@
    "tip": "6:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401937099|{\"line\": 11.5, \"t\": \"spread\", \"team\": \"Washington Wizards\"}|FanDuel": {
+   "dec": 1.9804,
+   "dk": "-115",
+   "ev": 0.0127,
+   "fair": 0.5113,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401937099",
+   "kind": "single",
+   "league": "nba",
+   "market": "spread",
+   "match": "WSH @ NY",
+   "price": "-102",
+   "seen": "2026-12-06T00:50:18+00:00",
+   "side": "{\"line\": 11.5, \"t\": \"spread\", \"team\": \"Washington Wizards\"}",
+   "spec": {
+    "line": 11.5,
+    "t": "spread",
+    "team": "Washington Wizards"
+   },
+   "start": "2026-12-06T23:00Z",
+   "team": "Washington Wizards +11.5",
+   "tip": "6:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401937100|away|Kalshi": {
    "dec": 3.6563,
    "ev": 0.1267,
@@ -16063,6 +16087,23 @@
    "side": "away",
    "start": "2026-12-06T01:00Z",
    "team": "UCLA Bruins",
+   "tip": "8:00 PM",
+   "venue": "Kalshi"
+  },
+  "ncaaf:401869534|home|Kalshi": {
+   "dec": 1.1906,
+   "ev": 0.0145,
+   "fair": 0.852,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaaf:401869534",
+   "kind": "value",
+   "league": "ncaaf",
+   "match": "UCLA @ IU",
+   "price": "-525",
+   "seen": "2026-12-06T00:50:18+00:00",
+   "side": "home",
+   "start": "2026-12-06T01:00Z",
+   "team": "Indiana Hoosiers",
    "tip": "8:00 PM",
    "venue": "Kalshi"
   },
