@@ -181,7 +181,7 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
     info = [game_info(lg, gid, get) for lg, gid in games]    # every game: the first one starts the clock
     game = ", ".join(n for n, _ in info if n) if len(games) <= 3 else f"{len(games)} games"
     starts = min((i for _, i in info if i), default="")
-    out = dict(name=NAMES.get(name, name), game=game, pays=f"{pays:.1f}" if pays else "?",
+    out = dict(name=name_of(name), game=game, pays=f"{pays:.1f}" if pays else "?",
                 legs=[dict(label=clean_label(L),
                            price=str(L.get("price") or ""), result=res[i] if i < len(res) else "",
                            note=why[i] if i < len(why) and (i < len(res) and res[i] in ("won", "lost", "push")
@@ -382,13 +382,43 @@ def gambly_off(path):
     return dict(at=at, why=why[:200])
 
 
+def _base(name):
+    """("ticket_script_1pm", 2) for ticket_script_1pm_v2.json; version 1 when there is no _vN."""
+    m = re.fullmatch(r"(.+?)(?:_v(\d+))?\.json", name)
+    return (m.group(1), int(m.group(2) or 1)) if m else (name, 1)
+
+
+def current(folder):
+    """The tickets to publish: ORDER, plus any later _vN rebuild on disk, and only the newest
+    version of each ticket (2026-12-06: the 1 PM, combined and night tickets were rebuilt at the
+    pregame check -- a superseded ticket and its old Gambly link left on the Scripts tab could be
+    bet by mistake)."""
+    names = list(ORDER)
+    on_disk = sorted(f for f in os.listdir(folder) if re.fullmatch(r"ticket_script\w*_v\d+\.json", f)) \
+        if os.path.isdir(folder) else []
+    names += [f for f in on_disk if f not in names]
+    top = {}
+    for n in names:
+        if os.path.exists(os.path.join(folder, n)):
+            b, v = _base(n)
+            top[b] = max(top.get(b, 0), v)
+    return [n for n in names if top.get(_base(n)[0]) == _base(n)[1]]
+
+
+def name_of(name):
+    if name in NAMES:
+        return NAMES[name]
+    b, v = _base(name)
+    return f"{NAMES.get(b + '.json', b)}, rebuilt (v{v})" if v > 1 else name
+
+
 def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None, status=None, prices=None):
     tickets = []
     import forward_check as F
     day = F.day_of(folder) or os.path.basename(folder)
     when = now or dt.datetime.now(dt.timezone.utc)
     price_now = prices if prices is not None else (current_prices(f"{when.year}-{day}") if len(day) == 5 else None)
-    for name in ORDER:
+    for name in current(folder):
         path = os.path.join(folder, name)
         if os.path.exists(path):
             legs = json.load(open(path))

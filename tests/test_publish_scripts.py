@@ -134,6 +134,21 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertEqual(P.ticket("ticket_script.json", [{"label": "A: 1+ X -200", "price": "-200"}], res=["won"])["result"], "cashed")
 
 
+class CurrentVersionTest(unittest.TestCase):
+    def test_only_the_newest_version_of_each_ticket(self):
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("ticket_script_1pm.json", "ticket_script_1pm_v2.json", "ticket_script_v2.json",
+                      "ticket_script_v5.json", "ticket_script_v4.json.rejected", "ticket_script_4pm.json",
+                      "ticket_script_big_v6.json", "ticket.json"):
+                open(os.path.join(d, n), "w").write("[]")
+            self.assertEqual(P.current(d), ["ticket_script_1pm_v2.json", "ticket_script_4pm.json",
+                                            "ticket_script_big_v6.json", "ticket_script_v5.json"])
+
+    def test_names_a_later_rebuild(self):
+        self.assertEqual(P.name_of("ticket_script_v5.json"), "Script ticket, rebuilt (v5)")
+        self.assertEqual(P.name_of("ticket_script_1pm_v2.json"), "Window ticket, 1 PM NFL, rebuilt")
+
+
 class PriceNowTest(unittest.TestCase):
     def test_open_ticket_shows_moved_prices_and_payout_now(self):
         legs = [{"label": "A: 225+ Passing Yards -188", "price": "-188", "player": "A", "market": "Passing Yards", "line_text": "225+", "id": "9"},
