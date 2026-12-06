@@ -3,15 +3,15 @@
  "enough": true,
  "last": {
   "beat_close_pct": 56.7,
-  "brier_close": 0.1988,
-  "brier_published": 0.2018,
+  "brier_close": 0.1982,
+  "brier_published": 0.2013,
   "dates": [
-   "2026-11-21",
+   "2026-11-22",
    "2026-12-05"
   ],
-  "logloss_close": 0.5807,
-  "logloss_published": 0.5895,
-  "mean_clv_pts": 0.11,
+  "logloss_close": 0.5796,
+  "logloss_published": 0.5886,
+  "mean_clv_pts": 0.12,
   "n": 300
  },
  "market_is_model": true,
@@ -14639,6 +14639,15 @@
    "league": "mls",
    "published": 0.8,
    "won": 0
+  },
+  "mls:401937601": {
+   "call": false,
+   "close": 0.6595,
+   "clv": -0.05,
+   "day": "2026-12-05",
+   "league": "mls",
+   "published": 0.66,
+   "won": 1
   },
   "mls:761770": {
    "call": false,
@@ -31269,6 +31278,24 @@
    "published": 0.58,
    "won": 1
   },
+  "nhl:401892865": {
+   "call": false,
+   "close": 0.6038,
+   "clv": 5.38,
+   "day": "2026-12-05",
+   "league": "nhl",
+   "published": 0.55,
+   "won": 1
+  },
+  "nhl:401892867": {
+   "call": false,
+   "close": 0.5934,
+   "clv": -1.66,
+   "day": "2026-12-05",
+   "league": "nhl",
+   "published": 0.61,
+   "won": 1
+  },
   "nor:401843366": {
    "call": false,
    "close": 0.6503,
@@ -36171,5 +36198,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-06T02:40+00:00"
+ "updated": "2026-12-06T02:46+00:00"
 }
