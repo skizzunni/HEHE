@@ -185,6 +185,18 @@ halves) before the board's own pick code changes; until then it guides the hand-
    "SMALL SAMPLE" (exit 1 with --ticket).
 ## Post-mortems
 
+### 2026-12-06, big ticket (and the user's 25-leg slip) -- Washington Commanders ML -210 (lost 20-27 at TEN)
+- **What we said:** TEN 1-10, lost 5 straight, 0-5 at home; WSH won 4 of 5.
+- **What happened:** TEN scored on its first play (Ward 83 yards to Tate) and led 13-3 at the half. TEN had the ball 37:59
+  to 22:01: Pollard ran 37 times, Ward went 19 of 25 for 285 with no turnovers, and TEN went 9 of 19 on third down to WSH's 3
+  of 9. Daniels went 0 for 4 and Mariota played the rest (14 of 24, 240; the reason was not in the box score or news I
+  could find). WSH tied it at 20 at 13:24 of the 4th and lost on Ayomanor's TD with 3:34 left.
+- **What broke:** the leg rested on records (1-10, 0-5 at home), not on the matchup. Nothing on the ticket looked at whether
+  WSH could get off the field: TEN kept the ball for 38 minutes, and a road favourite at -210 already loses about a third
+  of the time by its own price.
+- **What changes:** no new rule. One loss, the leg passed rules 12 and 17, and a QB change mid-game can't be checked
+  before kickoff. Item 17's finishing-path note now has to name a matchup edge (run defence, turnovers, third downs), not
+  only the standings, before an NFL road favourite goes on a script ticket.
 ### 2026-12-06, 1 PM window ticket (and the combined/big tickets) -- J.J. McCarthy Under 1.5 passing TDs -265 (lost, 2 TDs)
 - **What we said:** NYG's McCarthy had thrown 1 or fewer TDs in all 7 of his games (avg 0.6); prop_hits "clears its game
   log". SF -7, total 47.5.
