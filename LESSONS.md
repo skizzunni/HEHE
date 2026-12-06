@@ -143,6 +143,15 @@ halves) before the board's own pick code changes; until then it guides the hand-
 
 ## Post-mortems
 
+### 2026-12-05, night tickets and the user's placed SGP+: Jayson Tatum Under 25.5 points -114 (27 in BOS's 117-103 win)
+- **What we said:** under in 9 of his last 12 (median 23.5), cold from three lately, Ausar Thompson on him and a DET
+  defence holding teams to 86-108 without Cade. **What happened:** 37 minutes, 10-20 shooting, 4-6 from three, 27 points;
+  he had 12 at half and 25 with 6 minutes left, then 2 more. Thompson played well (18-13-10) but Boston was +10 with
+  Tatum on the floor, so he never sat. **What broke:** the line (25.5) was BELOW his season average (25.9) -- the under
+  leaned on a cold three-point stretch continuing, and a 4-6 night from three erases it. The season record at the line
+  was only 12 of 20. **What changes:** a points under needs the line at or above his season average, not just a good last
+  10; prop_hits.py now flags "AVG ABOVE LINE" on any under below the player's season average.
+
 ### 2026-12-05, the user's placed 9-leg FanDuel SGP+ ($10 at +7639): Winnipeg @ Vegas Over 6.5 +100 (VGK won 3-2)
 - **What we said:** Vegas's 28.7% power play against Winnipeg's 75% penalty kill, and Skinner (.888) in Winnipeg's net.
   **What happened:** Winnipeg started backup Nico Daws (confirmed 6:39 PM ET, before the user placed the slip); he stopped

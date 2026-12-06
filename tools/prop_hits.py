@@ -112,6 +112,10 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
             s += " -- SHORT: last 10 below the price"
         elif stat == "shotsTotal" and not under and h10 / n10 < implied(price) + 0.10:
             s += " -- THIN: shots overs run short of their price (LESSONS rule 18), needs last 10 10+ points above it"
+    if under and sum(vals) / n >= line:
+        # Dec 5: Tatum Under 25.5 (season avg 25.9) rode a cold-shooting stretch; he went 4-6 from
+        # three for 27. An under below his own average needs more than a slump
+        s += " -- AVG ABOVE LINE: his season average is over this under's line"
     return s
 
 
