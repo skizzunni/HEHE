@@ -18,7 +18,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 
 ORDER = ("ticket_script.json", "ticket_script_v2.json", "ticket_script_big.json", "ticket_script_big_v2.json",
-         "ticket_script_1k.json", "ticket_script_night.json", "ticket_script_night4.json",
+         "ticket_script_big_v3.json",
+         # 2026-12-06: window tickets, each bet ~20 min before its games start
+         "ticket_script_1pm.json", "ticket_script_1pm_v2.json", "ticket_script_4pm.json", "ticket_script_4pm_v2.json",
+         "ticket_script_1k.json", "ticket_script_night.json", "ticket_script_night_v2.json", "ticket_script_night4.json",
          "ticket_script_all.json",
          "ticket_script_pra.json", "ticket_script_core.json",
          # 2026-12-04: the main script is now one leg per game across the slate (handicapped);
@@ -28,7 +31,12 @@ NAMES = {"ticket_script.json": "Script ticket", "ticket_script_big.json": "Scrip
          # a pregame rebuild (rule 11) or a leg a new rule takes off: saved beside the original, never over it
          "ticket_script_v2.json": "Script ticket, rebuilt", "ticket_script_big_v2.json": "Script ticket, big, rebuilt",
          "ticket_script_1k.json": "Script ticket, $5 to $1k",
-         "ticket_script_night.json": "Script ticket, tonight (rebuilt after Tkachuk)",
+         "ticket_script_night.json": "Window ticket, tonight (NBA, NHL, SNF)",
+         "ticket_script_night_v2.json": "Window ticket, tonight, rebuilt",
+         "ticket_script_big_v3.json": "Script ticket, big, rebuilt again",
+         "ticket_script_1pm.json": "Window ticket, 1 PM NFL", "ticket_script_1pm_v2.json": "Window ticket, 1 PM NFL, rebuilt",
+         "ticket_script_4pm.json": "Window ticket, afternoon (3 PM NHL, 3:30 NBA, 4 PM NFL)",
+         "ticket_script_4pm_v2.json": "Window ticket, afternoon, rebuilt",
          "ticket_script_night4.json": "Script ticket, tonight, Gambly part (add Indiana U27.5 by hand)",
          "ticket_script_all.json": "Script ticket, all games", "ticket_script_pra.json": "Script ticket, Pts + Reb + Ast",
          "ticket_script_core.json": "Script ticket, core 4",
