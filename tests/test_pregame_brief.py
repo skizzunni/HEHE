@@ -165,5 +165,16 @@ class ShortenTest(unittest.TestCase):
         self.assertEqual(out.split("\n")[0], "header")
 
 
+
+
+class BackToBacks(unittest.TestCase):
+    def test_rested(self):
+        import pregame_brief as P
+        got = P.rested([("NSH", "STL"), ("OTT", "MTL"), ("EDM", "CHI")], [("CBJ", "NSH"), ("TB", "OTT"), ("FLA", "MTL")])
+        self.assertEqual(got, ["NSH (road) on the 2nd night of a back-to-back vs a rested STL",
+                               "OTT (road) on the 2nd night of a back-to-back vs MTL, also on a back-to-back",
+                               "MTL (home) on the 2nd night of a back-to-back vs OTT, also on a back-to-back"])
+
+
 if __name__ == "__main__":
     unittest.main()

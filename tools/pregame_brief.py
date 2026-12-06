@@ -21,6 +21,7 @@ dead feed prints a one-line note, the rest still prints):
   6. tools/price_moves.py       -- script legs whose FanDuel price moved 20+ cents since saved
 """
 import datetime as dt
+import json
 import os
 import re
 import sys
@@ -229,7 +230,38 @@ def _prop_form(day):
     return "\n".join(out) or "No NBA/NHL player props on the script tickets."
 
 
+def rested(games_today, games_yesterday):
+    """['NSH (road) on the 2nd night of a back-to-back vs a rested STL', ...] from (away, home)
+    pairs. Checklist item 12 (Dec 6 audit): an NHL road team on a back-to-back vs a rested home
+    team gets no ML or spread; for the NBA it is information only (priced in)."""
+    played = {t for g in games_yesterday for t in g}
+    out = []
+    for away, home in games_today:
+        for team, opp, side in ((away, home, "road"), (home, away, "home")):
+            if team in played:
+                rest = "a rested " + opp if opp not in played else opp + ", also on a back-to-back"
+                out.append(f"{team} ({side}) on the 2nd night of a back-to-back vs {rest}")
+    return out
+
+
+def _back_to_backs(day):
+    import urllib.request
+    d = dt.date.fromisoformat(day)
+    out = []
+    for lg, path in (("NBA", "basketball/nba"), ("NHL", "hockey/nhl")):
+        pairs = []
+        for dd in (d, d - dt.timedelta(days=1)):
+            url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={dd:%Y%m%d}"
+            with urllib.request.urlopen(url, timeout=30) as r:
+                ev = json.load(r).get("events") or []
+            pairs.append([tuple(c["team"]["abbreviation"] for c in sorted(
+                e["competitions"][0]["competitors"], key=lambda c: c.get("homeAway") != "away")) for e in ev])
+        out += [f"{lg} {x}" for x in rested(pairs[0], pairs[1])]
+    return "\n".join(out) or "No NBA or NHL team on a back-to-back."
+
+
 SECTIONS = (("Our number first, then the line", _slate),
+            ("Back-to-backs (checklist item 12: NHL road team -> no ML/spread)", _back_to_backs),
             ("Official NBA injury report", _injuries),
             ("NBA key players out or in doubt", _key_absences),
             ("NHL starting goalies", _goalies),
