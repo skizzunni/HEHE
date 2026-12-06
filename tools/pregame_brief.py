@@ -209,11 +209,11 @@ def _script_moves(day):
 
 
 def _ticket_rules(day):
-    """LESSONS rules 12-13 on the day's sendable script tickets (tools/ticket_rules.py).
+    """The coded LESSONS rules (12, 13, 15, 23, 28, same script) on the day's sendable script tickets (tools/ticket_rules.py).
     Dec 4: PHI -118 went out on the script and lost; the check would have flagged it."""
     import ticket_rules
     res = ticket_rules.check(os.path.dirname(ticket_path(day)))
-    return "\n".join(f"{n}: {x}" for n, b in res.items() for x in b) or "Every script ticket passes rules 12-13."
+    return "\n".join(f"{n}: {x}" for n, b in res.items() for x in b) or "Every script ticket passes the coded rules (12, 13, 15, 23, 28, same script)."
 
 
 def _prop_form(day):
@@ -227,6 +227,10 @@ def _prop_form(day):
             if line not in seen:
                 seen.add(line)
                 out.append(line)
+    bad = prop_hits.flagged(out)
+    if bad:                                       # flagged legs first: they are the ones to act on
+        out = [f"{len(bad)} prop leg(s) flagged -- swap or drop before sending:"] + bad + ["", "Cleared:"] + [
+            x for x in out if x not in bad]
     return "\n".join(out) or "No NBA/NHL/NFL player props on the script tickets."
 
 

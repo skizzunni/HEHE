@@ -1,5 +1,6 @@
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
@@ -99,6 +100,19 @@ class TicketSectionTest(unittest.TestCase):
         with patch.object(price_moves, "now_prices", return_value={}), patch.object(price_moves, "report", return_value=[]):
             self.assertEqual(P._script_moves("2026-12-04"), "No script leg moved 20+ cents.")
 
+    def test_prop_form_puts_flagged_legs_first(self):
+        from unittest.mock import patch
+        import prop_hits
+        ok = "A points at least 1: season 3/3 (100%), last 10 3/3 (100%), avg 2.0; price -150 implies 60%"
+        bad = "B points under 20.5: season 1/3 (33%) -- AVG ABOVE LINE: x"
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "ticket_script.json"), "w").write("[]")
+            with patch.object(P, "ticket_path", return_value=os.path.join(d, "ticket.json")), \
+                    patch.object(prop_hits, "ticket", return_value=[ok, bad]):
+                out = P._prop_form("2026-12-06").splitlines()
+        self.assertEqual(out[:2], ["1 prop leg(s) flagged -- swap or drop before sending:", bad])
+        self.assertEqual(out[-1], ok)
+
     def test_ticket_rules_section(self):
         import ticket_rules
         from unittest.mock import patch
@@ -107,7 +121,7 @@ class TicketSectionTest(unittest.TestCase):
             self.assertEqual(P._ticket_rules("2026-12-04"), "ticket_script.json: rule 12: close moneyline X ML -118")
         self.assertTrue(c.call_args[0][0].endswith("slate_dec04"))
         with patch.object(ticket_rules, "check", return_value={}):
-            self.assertEqual(P._ticket_rules("2026-12-04"), "Every script ticket passes rules 12-13.")
+            self.assertEqual(P._ticket_rules("2026-12-04"), "Every script ticket passes the coded rules (12, 13, 15, 23, 28, same script).")
 
     def test_weather_section_listed(self):
         self.assertIn(("NFL kickoff weather", P._weather), P.SECTIONS)
