@@ -328,3 +328,9 @@ halves) before the board's own pick code changes; until then it guides the hand-
 - **What broke**: points-only milestones at about -230 sit near a player's normal night, so
   an ordinary shooting night misses by 1-3 points. Minutes were all there; it was shooting.
 - **What changes**: rule 10 below (a watch, not yet backed by the record).
+
+## Audit log
+
+(One line per overnight audit pass: time ET, area, found, shipped.)
+
+- 2026-12-06 00:25, D tool reliability: live_legs.py could not track ANY NFL player prop (passing/rushing/receiving yards, receptions, anytime TD all "not tracked") -- 14 of the 21 ungraded script legs; tomorrow has 12 NFL games. Shipped NFL/college prop tracking from the box score + test; re-graded Dec 3 NFL legs (9 of 14 hit; Kelce 40+/50+ and Mumpfield 40+/50+ lost, the step-up lines again -- rule 23). Also found: Harden 20+ (Dec 1) never appeared in the box score (did not play, not on the injury list) -- checklist item 3 covers it at tip.

@@ -17,6 +17,22 @@ def summ(h, a, state="in", done=False, detail="5:00 - 2nd", pts=None):
 
 
 class LiveLegs(unittest.TestCase):
+    def test_nfl_props(self):
+        s = summ(21, 17, state="post", done=True, detail="Final")
+        s["boxscore"] = {"players": [{"statistics": [
+            {"name": "rushing", "keys": ["rushingAttempts", "rushingYards", "rushingTouchdowns"],
+             "athletes": [{"athlete": {"displayName": "Blake Corum"}, "stats": ["18", "107", "0"]}]},
+            {"name": "receiving", "keys": ["receptions", "receivingYards", "receivingTouchdowns"],
+             "athletes": [{"athlete": {"displayName": "Blake Corum"}, "stats": ["2", "11", "1"]}]}]}]}
+        rush = {"kind": "prop", "lg": "nfl", "player": "Blake Corum", "market": "Rushing Yards", "line": 70.0, "line_text": "70+"}
+        self.assertTrue(L.leg_state(rush, s).startswith("HIT: 107"))
+        td = {"kind": "prop", "lg": "nfl", "player": "Blake Corum", "market": "Anytime Touchdown Scorer", "line": 1.0}
+        self.assertTrue(L.leg_state(td, s).startswith("HIT: 1 TD"))
+        both = dict(rush, market="Rushing + Receiving Yards", line=120.0)
+        self.assertTrue(L.leg_state(both, s).startswith("LOST: 118"))
+        nobody = dict(rush, player="Nobody")
+        self.assertTrue(L.leg_state(nobody, s).startswith("not in box score"))
+
     def test_pace(self):
         s = summ(60, 50, detail="0:00 - 2nd")
         s["header"]["competitions"][0]["status"].update(period=2, displayClock="0:00")

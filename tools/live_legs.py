@@ -71,6 +71,41 @@ KEYS = {"PTS": "points", "REB": "rebounds", "AST": "assists",
         "3PM": "threePointFieldGoalsMade-threePointFieldGoalsAttempted"}
 
 
+# NFL box-score categories: market -> [(category, key)]; summed (Dec 6 audit: NFL props were "not tracked")
+NFL_MARKET = {
+    "Passing Yards": [("passing", "passingYards")],
+    "Passing Touchdowns": [("passing", "passingTouchdowns")],
+    "Rushing Yards": [("rushing", "rushingYards")],
+    "Rushing Attempts": [("rushing", "rushingAttempts")],
+    "Receiving Yards": [("receiving", "receivingYards")],
+    "Receptions": [("receiving", "receptions")],
+    "Rushing + Receiving Yards": [("rushing", "rushingYards"), ("receiving", "receivingYards")],
+    "Anytime Touchdown Scorer": [("rushing", "rushingTouchdowns"), ("receiving", "receivingTouchdowns"),
+                                 ("kickReturns", "kickReturnTouchdowns"), ("puntReturns", "puntReturnTouchdowns")],
+}
+
+
+def nfl_stat(summ, name, market):
+    """A player's total for an NFL prop market from the box score, or None if he is not listed."""
+    cats = NFL_MARKET.get(market)
+    if not cats:
+        return None
+    total, seen = 0, False
+    for t in (summ.get("boxscore") or {}).get("players") or []:
+        for s in t.get("statistics") or []:
+            keys = s.get("keys") or []
+            for cat, key in cats:
+                if s.get("name") != cat or key not in keys:
+                    continue
+                for a in s.get("athletes") or []:
+                    if (a.get("athlete") or {}).get("displayName") == name:
+                        seen = True
+                        st = a.get("stats") or []
+                        if st:
+                            total += _n(st[keys.index(key)])
+    return total if seen else None
+
+
 NHL_KEYS = {"PTS": ["goals", "assists"], "G": ["goals"], "A": ["assists"], "SOG": ["shotsTotal"]}
 NHL_MARKET = {"Points": "PTS", "Goals": "G", "Assists": "A", "Shots on Goal": "SOG"}
 
@@ -191,6 +226,18 @@ def leg_state(leg, summ):
         need = need if need == int(need) else int(need) + 1     # 2.5 shots = 3 or more
         word = "HIT" if n >= need else "LOST" if final else f"needs {need - n:g}"
         return f"{word}: {n} {st} in {toi} TOI{pace(n, share) if word.startswith('needs') else ''} ({status})"
+    if kind == "prop" and leg.get("lg") in ("nfl", "ncaaf") and leg.get("market") in NFL_MARKET:
+        n = nfl_stat(summ, leg.get("player"), leg.get("market"))
+        if n is None:
+            return f"not in box score ({status})" if final or state != "pre" else f"not started ({status})"
+        need = float(leg["line"])
+        unit = "TD" if leg.get("market") == "Anytime Touchdown Scorer" else leg.get("market").lower()
+        if under:
+            word = "LOST" if n > need else "WON" if final else f"{need - n:g} to spare"
+            return f"{word}: {n} {unit} ({status})"
+        need = need if need == int(need) else int(need) + 1
+        word = "HIT" if n >= need else "LOST" if final else f"needs {need - n:g}"
+        return f"{word}: {n} {unit}{pace(n, share) if word.startswith('needs') else ''} ({status})"
     if kind == "prop" and stat and all(p in KEYS for p in stat.split("+")):
         got = player_stat(summ, leg.get("player"), stat)
         if got is None:
