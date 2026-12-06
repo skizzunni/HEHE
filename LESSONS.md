@@ -141,7 +141,19 @@ halves) before the board's own pick code changes; until then it guides the hand-
    reason. The final goalie check runs within 20 minutes of each puck drop, and the user hears it before they bet; a
    "confirmed" line is read against each leg's reason, not just as a status.
 
+22. **Football team-total unders need a touchdown of room** (Dec 5: Georgia U28.5 scored 34, Indiana U27.5 scored 31,
+   each with a non-offensive touchdown). The line must be at least 7 points above the team's implied points
+   ((total + spread) / 2 for the favourite); otherwise take the game under or leave it off.
+
 ## Post-mortems
+
+### 2026-12-05, night tickets (user added by hand): Indiana team total Under 27.5 -128/-142 (IU beat UCLA 31-21)
+- **What we said:** a 40.5 total and UCLA's defence keep Indiana in the 20s. **What happened:** Indiana scored 31: a
+  27-yard fumble-return touchdown in the 2nd quarter (non-offensive), and a 43-yard touchdown pass at 2:57 of the 4th to
+  go up 10 in a one-score game. Indiana's offence had 303 yards. **What broke:** the same as Georgia hours earlier --
+  Indiana's implied points were 27.25 (40.5 total, -14), so the line sat on top of the expectation with no room for a
+  defensive or return score. **What changes:** rule 22 below makes the Georgia lesson a standing rule; this leg would
+  have been off under it.
 
 ### 2026-12-05, night tickets and the user's placed SGP+: Jayson Tatum Under 25.5 points -114 (27 in BOS's 117-103 win)
 - **What we said:** under in 9 of his last 12 (median 23.5), cold from three lately, Ausar Thompson on him and a DET
