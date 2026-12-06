@@ -26509,6 +26509,28 @@
    "ticker": "KXNFLSPREAD-26DEC03KCLAR-LAR2",
    "won": 1
   },
+  "KXNFLSPREAD-26DEC06DETATL-DET7|YES": {
+   "ask": 0.52,
+   "bid": 0.51,
+   "cost": 0.5144,
+   "edge": 0.0097,
+   "fair": 0.5194,
+   "id": "nfl:401873098",
+   "label": "Detroit Lions -6.5",
+   "league": "nfl",
+   "match": "DET @ ATL",
+   "posted": "2026-12-06T10:32:16+00:00",
+   "queue": 233913.45,
+   "side": "YES",
+   "spec": {
+    "line": -6.5,
+    "t": "spread",
+    "team": "Detroit Lions"
+   },
+   "start": "2026-12-06T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLSPREAD-26DEC06DETATL-DET7"
+  },
   "KXNFLSPREAD-26DEC06GBNO-GB6|YES": {
    "ask": 0.53,
    "bid": 0.52,
@@ -28022,6 +28044,27 @@
    "start": "2026-12-06T18:00Z",
    "status": "open",
    "ticker": "KXNFLTOTAL-26DEC06CINCLE-40"
+  },
+  "KXNFLTOTAL-26DEC06GBNO-44|YES": {
+   "ask": 0.52,
+   "bid": 0.51,
+   "cost": 0.5144,
+   "edge": 0.0073,
+   "fair": 0.5182,
+   "id": "nfl:401873099",
+   "label": "over 43.5",
+   "league": "nfl",
+   "match": "GB @ NO",
+   "posted": "2026-12-06T10:32:16+00:00",
+   "queue": 166118.73,
+   "side": "YES",
+   "spec": {
+    "line": 43.5,
+    "t": "over"
+   },
+   "start": "2026-12-06T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLTOTAL-26DEC06GBNO-44"
   },
   "KXNFLTOTAL-26DEC06JACCHI-44|NO": {
    "ask": 0.51,
