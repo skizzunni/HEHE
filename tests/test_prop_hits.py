@@ -76,6 +76,20 @@ class PropHits(unittest.TestCase):
         self.assertIn("receivingYards at least 1: season 2/3", out[0])
         self.assertIn("rule 27", out[0])
 
+    def test_nfl_anytime_td_sums_rushing_and_receiving(self):
+        log = dict(LOG, names=["rushingTouchdowns", "receivingTouchdowns", "rushingYards"])
+        def get(url):
+            if "search" in url:
+                return {"items": [{"id": "7", "displayName": "A Back", "league": "nfl"}]}
+            return log
+        # rushing TDs 1, 0, 0 + receiving TDs 2, 0, 1 (newest first): a TD in 2 of 3 games
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump([{"lg": "nfl", "kind": "prop", "player": "A Back", "market": "Anytime Touchdown Scorer",
+                        "line": 1.0, "price": "-115", "label": "A Back: anytime TD -115"}], f)
+        out = H.ticket(f.name, get)
+        os.unlink(f.name)
+        self.assertIn("rushingTouchdowns+receivingTouchdowns at least 1: season 2/3", out[0])
+
     def test_under_below_season_average_is_flagged(self):
         def get(url):
             if "search" in url:

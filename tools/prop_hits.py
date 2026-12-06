@@ -55,7 +55,9 @@ MARKET = {
     "nfl": {"Passing Yards": "passingYards", "Passing Touchdowns": "passingTouchdowns",
             "Rushing Yards": "rushingYards", "Rushing Attempts": "rushingAttempts",
             "Receiving Yards": "receivingYards", "Receptions": "receptions",
-            "Rushing + Receiving Yards": "rushingYards+receivingYards"},
+            "Rushing + Receiving Yards": "rushingYards+receivingYards",
+            # Dec 3: Corum anytime TD -115 lost with no game-log check behind it
+            "Anytime Touchdown Scorer": "rushingTouchdowns+receivingTouchdowns"},
 }
 
 
