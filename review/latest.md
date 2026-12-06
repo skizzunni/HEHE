@@ -35,7 +35,7 @@ Board picks by league, weakest first, by half: FRA 16/19 (z +1.3) then 13/24 (z 
 Board picks by stated chance, by half: 50-60% 116/197 (z +1.2) then 118/201 (z +1.1); 60-70% 264/384 (z +1.3) then 232/345 (z +0.7); 70-80% 330/418 (z +2.3) then 313/414 (z +0.6); 80-90% 169/201 (z +0.4) then 179/216 (z -0.2); 90%+ 40/43 (z -0.8) then 70/73 (z -0.0).
 Soccer board picks by weekday, by half: Mon 36/42 (z +2.0) then 19/27 (z -0.6); Tue 42/49 (z +1.9) then 35/43 (z +1.1); Wed 51/68 (z -0.0) then 7/7 (z +1.6); Thu 42/51 (z +1.3) then 48/65 (z -0.1); Fri 43/56 (z +0.8) then 62/85 (z -0.2); Sat 168/218 (z +1.3) then 209/294 (z -1.0); Sun 140/174 (z +2.1) then 117/147 (z +1.5) -- none short in both halves.
 Soccer picks by kind, by half: to win 186/223 (z +3.6, 24 lost to draws) then 181/224 (z +2.3, 28 to draws); win or draw 339/439 (z +1.7) then 313/440 (z -1.4).
-Ladder legs so far: totals 27/35 (77% vs 75% stated); props 17/22 (77% vs 79% stated); winners 9/15 (60% vs 76% stated); team totals 6/8 (75% vs 76% stated); spreads 3/5 (60% vs 75% stated). Tickets cashed 6 of 24. Weak spot: winners -- too few legs to cut them yet.
+Ladder legs so far: totals 28/36 (78% vs 75% stated); props 17/22 (77% vs 79% stated); winners 9/15 (60% vs 76% stated); team totals 6/8 (75% vs 76% stated); spreads 3/5 (60% vs 75% stated). Tickets cashed 6 of 24. Weak spot: winners -- too few legs to cut them yet.
 Ladder runs lost: 6 of 10 died on a single leg, 2 of those by 2 or less (1, 1.5); 4 on two or more.
 Every game's safest line by chance, halves split 2026-11-20: 92%+ 47/48 (98% vs 93%) then 34/35 (97% vs 93%); 85-92% 121/129 (94% vs 90%) then 133/152 (88% vs 90%); under 85% 20/23 (87% vs 82%) then 26/35 (74% vs 82%).
 Ticket size, replayed on every 8 AM card: 6 legs 9/13 at 1.34x; 8 legs 9/13 at 1.48x; 10 legs 9/13 at 1.63x; 12 legs 8/13 at 1.82x; 15 legs 6/12 at 2.17x.
@@ -49,7 +49,7 @@ Lessons from losses (short in both halves -- candidates to test, not rules): NCA
 Teams backed most, furthest behind (10+ picks): NBA New York Knicks 10/19 vs 69% stated (10.5% by luck; about 6.9 of 66 teams expected this far behind by chance); NBA Oklahoma City Thunder 10/18 vs 71% stated (11.2% by luck; about 7.4 of 66 teams expected this far behind by chance); NHL Detroit Red Wings 3/10 vs 54% stated (11.7% by luck; about 7.7 of 66 teams expected this far behind by chance).
 High-chance sweep: 70%+ today 44-14, 4 open; swept 4 of 43 past days (last 2026-12-02) | 80%+ today 15-0, 1 open; swept 13 of 41 past days (last 2026-12-02).
 Back-to-backs, board record so far: NHL on the tired side 6/13 vs 57%, against it 21/35 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
-Next UFC card 2026-12-05 (12 fights priced, 8 close): Anvarbek Daniyalbekov 72%; Akbar Abdullaev 71%; Magomed Tuchalov 66%; Abdul Hussein 64%; Israel Adesanya 59% (close); Uran Satybaldiev 58% (close); Islam Dulatov 58% (close); Mateusz Rębecki 57% (close); Pavel Andrusca 56% (close); Ian Machado Garry 55% (close); Luke Riley 54% (close); Matthieu Letho Duclos 50% (close); favourites since 2021 by band: 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
+Next UFC card 2026-12-12 (8 fights priced, 2 close): Quentin Pasley 75%; Cody Haddon 73%; Ethyn Ewing 71%; Chris Padilla 68%; Sergei Pavlovich 66%; Brandon Moreno 64%; Michelle Montague 58% (close); Charles Oliveira 56% (close); favourites since 2021 by band: 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
 Props priced -2500 or shorter, by half: 177/193 (91.7% vs 87.4% stated, z +1.8) then 187/193 (96.9% vs 87.2% stated, z +4.0) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING props ufc Goes the distance: 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 60.9% hit vs 79.3% stated on 23 (by half 7/12 then 7/11, 58% / 64% vs 80% / 79% stated; short in both halves); all 980 saved NFL prop lines 747/980 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
@@ -91,11 +91,11 @@ Yesterday (2026-12-04): board 23-6, sweep broken by ger2 VfL Osnabruck or draw a
 - LOST nhl New York Islanders at 58% (-155), New York Islanders 2 - San Jose Sharks 3: margin 1 · the book had my side favoured too · called at 58% · coin flip · close game · price moved against it (4 pts); picks like it: 111 of 184 (60% vs 57% stated)
 - LOST jpn Kashima Antlers or draw at 76% (-425), JEF United Ichihara-Chiba 3 - Kashima Antlers 2: margin 1 · the book had my side favoured too · called at 76% · upset · close game · price moved against it (5 pts); picks like it: 19 of 23 (83% vs 75% stated)
 LEAK ncaab: 70.4% hit vs 78.6% claimed on 27 calls (14 days)
-Locks 4/11 won, 5 open; Best play top 2 (58%) lost; lost: Motherwell or draw (Kilmarnock at Motherwell) Kilmarnock 1 - Motherwell 0; Birmingham City or draw (Birmingham City at Charlton Athletic) Birmingham City 1 - Charlton Athletic 2.
+Locks 5/11 won, 4 open; Best play top 2 (58%) lost; lost: Motherwell or draw (Kilmarnock at Motherwell) Kilmarnock 1 - Motherwell 0; Birmingham City or draw (Birmingham City at Charlton Athletic) Birmingham City 1 - Charlton Athletic 2.
 Safe Locks 7/11 won, 3 open; Winners parlay top 2 (86%) open; Best play top 8 (51%) lost; lost: Under 10.5 goals (New Jersey Devils at Pittsburgh Penguins) New Jersey Devils 7 - Pittsburgh Penguins 4.
 Lottery 100: lost (3/6 legs won, killed by Under 164.5 points)
 Lottery 100: open (2/6 legs won)
-Lottery 100: lost (0/6 legs won, killed by Over 6.5 goals, Over 135.5 points, Detroit Red Wings to win, Calgary Flames +1.5)
+Lottery 100: lost (0/6 legs won, killed by Over 6.5 goals, Over 135.5 points, Detroit Red Wings to win, Under 200.5 points, Calgary Flames +1.5)
 Lottery 10k: lost (1/9 legs won, killed by Georgia Bulldogs -20.5, Under 164.5 points, Over 8.5 goals, Montreal Canadiens -2.5)
 Lottery 10k: lost (4/9 legs won, killed by Over 7.5 goals, Over 135.5 points)
 Lottery 10k+25: lost (1/8 legs won, killed by Georgia Bulldogs -20.5, Under 164.5 points, Over 8.5 goals, Montreal Canadiens -2.5)
