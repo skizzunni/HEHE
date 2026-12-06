@@ -24916,6 +24916,7 @@
    "cost": 0.7137,
    "edge": 0.0209,
    "fair": 0.7286,
+   "fill": null,
    "id": "nfl:401873095",
    "label": "San Francisco 49ers",
    "league": "nfl",
@@ -24928,8 +24929,9 @@
     "team": "San Francisco 49ers"
    },
    "start": "2026-12-06T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC06SFNYG-SF"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC06SFNYG-SF",
+   "won": 1
   },
   "KXNFLGAME-26DEC06WASTEN-WAS|YES": {
    "ask": 0.66,
@@ -26672,6 +26674,7 @@
    "cost": 0.5044,
    "edge": 0.0161,
    "fair": 0.5125,
+   "fill": "touch",
    "id": "nfl:401873095",
    "label": "New York Giants +7.5",
    "league": "nfl",
@@ -26685,8 +26688,9 @@
     "team": "New York Giants"
    },
    "start": "2026-12-06T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC06SFNYG-SF8"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC06SFNYG-SF8",
+   "won": 0
   },
   "KXNFLSPREAD-26DEC06WASTEN-WAS4|YES": {
    "ask": 0.51,
