@@ -473,5 +473,22 @@ class RuleBreaks(unittest.TestCase):
         self.assertEqual(R.rule_breaks("x", "ml", -600, "-500"), "")
 
 
+class NflInactive(unittest.TestCase):
+    def test_game_day_inactive_on_own_team(self):
+        S = {"injuries": [{"team": {"abbreviation": "CIN"}, "injuries": [
+            {"athlete": {"displayName": "Tee Higgins", "position": {"abbreviation": "WR"}}, "status": "Out",
+             "details": {"fantasyStatus": {"description": "INACTIVE"}}},
+            {"athlete": {"displayName": "Known Out", "position": {"abbreviation": "WR"}}, "status": "Out",
+             "details": {"fantasyStatus": {"description": "OUT"}}}]},
+            {"team": {"abbreviation": "CLE"}, "injuries": [
+            {"athlete": {"displayName": "Taylen Green", "position": {"abbreviation": "QB"}}, "status": "Out",
+             "details": {"fantasyStatus": {"description": "INACTIVE"}}}]}]}
+        legs = [dict(lg="nfl", id="9", team="CIN", label="CIN ML -355"), dict(lg="nba", id="9", team="CIN", label="x")]
+        out = R.nfl_inactive_flags(legs, lambda gid: S)
+        self.assertEqual(len(out), 1)
+        self.assertIn("Tee Higgins", out[0][1])
+        self.assertIn("rule 11", out[0][1])
+
+
 if __name__ == "__main__":
     unittest.main()

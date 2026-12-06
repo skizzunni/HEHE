@@ -185,6 +185,17 @@ halves) before the board's own pick code changes; until then it guides the hand-
    "SMALL SAMPLE" (exit 1 with --ticket).
 ## Post-mortems
 
+### 2026-12-06, 8 AM 1 PM window ticket (and the user's slip) -- Cincinnati Bengals ML -355 (lost 10-27 at CLE; pulled at 11:40)
+- **What we said:** CIN 8-3, CLE lost 3 of 5; built "only if Burrow is active" (item 13).
+- **What happened:** Burrow played on his sprained ankle and was sacked 5 times; he went 24 of 46 for 306, no TDs, one
+  interception, with a 44.5 QBR. With Higgins inactive, Chase drew 23 targets (12 for 172) and no one else had more than 6.
+  CLE ran for 170 and Shedeur Sanders threw 2 TDs on 21 passes. CIN didn't score after halftime.
+- **What broke:** the leg hung on Burrow alone, and the 11:40 check found the real break: Higgins, a surprise game-day
+  inactive, after a full Friday practice. Without him the offence was Chase or nothing. Rule 11 pulled the leg from every
+  rebuilt ticket (1pm_v2, v5, big_v6) before kickoff. The user's slip had been built from the 8 AM ticket and still had it.
+- **What changes:** the game-day inactive check is now coded: recheck_ticket's nfl_inactive_flags names every
+  QB/RB/WR/TE on a leg's own team who was ruled out on game day, not by Friday, and cites rule 11. A slip built before the
+  11:40 check has to be compared against the rebuilt ticket before it's placed; the 11:40 message says so.
 ### 2026-12-06, big ticket (and the user's 25-leg slip) -- Washington Commanders ML -210 (lost 20-27 at TEN)
 - **What we said:** TEN 1-10, lost 5 straight, 0-5 at home; WSH won 4 of 5.
 - **What happened:** TEN scored on its first play (Ward 83 yards to Tate) and led 13-3 at the half. TEN had the ball 37:59
