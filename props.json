@@ -90644,11 +90644,13 @@
   "league": "nfl",
   "line": "150+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Baker Mayfield",
   "p": 0.7984,
   "p_fair": 0.7717,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 234.0
  },
  "nfl:401873101|n:baker mayfield|Passing Yards|175+": {
   "aid": null,
@@ -90660,11 +90662,13 @@
   "league": "nfl",
   "line": "175+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Baker Mayfield",
   "p": 0.6585,
   "p_fair": 0.6283,
   "price": "-194",
-  "status": "open"
+  "status": "won",
+  "value": 234.0
  },
  "nfl:401873101|n:baker mayfield|Rushing Yards|5+": {
   "aid": null,
@@ -90676,11 +90680,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Baker Mayfield",
   "p": 0.7512,
   "p_fair": 0.8777,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 20.0
  },
  "nfl:401873101|n:bucky irving|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -90692,11 +90698,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Bucky Irving",
   "p": 0.5646,
   "p_fair": null,
   "price": "-220",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873101|n:bucky irving|Receiving Yards|5+": {
   "aid": null,
@@ -90708,11 +90716,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Bucky Irving",
   "p": 0.8575,
   "p_fair": 0.8602,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 33.0
  },
  "nfl:401873101|n:emeka egbuka|Receiving Yards|25+": {
   "aid": null,
@@ -90724,11 +90734,13 @@
   "league": "nfl",
   "line": "25+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Emeka Egbuka",
   "p": 0.7559,
   "p_fair": 0.7208,
   "price": "-350",
-  "status": "open"
+  "status": "won",
+  "value": 57.0
  },
  "nfl:401873101|n:omarion hampton|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -90740,11 +90752,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Omarion Hampton",
   "p": 0.3802,
   "p_fair": null,
   "price": "+105",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873102|n:calvin ridley|Receiving Yards|5+": {
   "aid": null,
@@ -90760,7 +90774,9 @@
   "p": 0.7735,
   "p_fair": 0.8447,
   "price": "-390",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nfl:401873102|n:cam ward|Passing Yards|150+": {
   "aid": null,
@@ -90772,11 +90788,13 @@
   "league": "nfl",
   "line": "150+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Cam Ward",
   "p": 0.7129,
   "p_fair": 0.7059,
   "price": "-250",
-  "status": "open"
+  "status": "won",
+  "value": 285.0
  },
  "nfl:401873102|n:carnell tate|Receiving Yards|30+": {
   "aid": null,
@@ -90788,11 +90806,13 @@
   "league": "nfl",
   "line": "30+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Carnell Tate",
   "p": 0.7775,
   "p_fair": 0.7343,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 187.0
  },
  "nfl:401873102|n:chigoziem okonkwo|Receiving Yards|15+": {
   "aid": null,
@@ -90804,11 +90824,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "fuzzy",
   "name": "Chigoziem Okonkwo",
   "p": 0.8503,
   "p_fair": 0.8054,
   "price": "-700",
-  "status": "open"
+  "status": "lost",
+  "value": 12.0
  },
  "nfl:401873102|n:daniel bellinger|Receptions|1+": {
   "aid": null,
@@ -90820,11 +90842,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Daniel Bellinger",
   "p": 0.7663,
   "p_fair": 0.7651,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nfl:401873102|n:jacory croskey merritt|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -90836,11 +90860,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Jacory Croskey-Merritt",
   "p": 0.4378,
   "p_fair": null,
   "price": "-115",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873102|n:jayden daniels|Passing Yards|100+": {
   "aid": null,
@@ -90851,11 +90877,13 @@
   "league": "nfl",
   "line": "100+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Jayden Daniels",
   "p": 0.8732,
   "price": "-1800",
   "prop_lock": true,
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nfl:401873102|n:tony pollard|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -90867,11 +90895,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Tony Pollard",
   "p": 0.4277,
   "p_fair": null,
   "price": "-110",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873102|n:tony pollard|Receiving Yards|5+": {
   "aid": null,
@@ -90883,11 +90913,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Tony Pollard",
   "p": 0.8503,
   "p_fair": 0.8557,
   "price": "-700",
-  "status": "open"
+  "status": "lost",
+  "value": 2.0
  },
  "nfl:401873102|n:treylon burks|Receiving Yards|10+": {
   "aid": null,
@@ -90899,11 +90931,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Treylon Burks",
   "p": 0.7694,
   "p_fair": 0.8026,
   "price": "-380",
-  "status": "open"
+  "status": "won",
+  "value": 76.0
  },
  "nfl:401873102|n:treylon burks|Receiving Yards|5+": {
   "aid": null,
@@ -90915,11 +90949,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Treylon Burks",
   "p": 0.8503,
   "p_fair": 0.876,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 76.0
  },
  "nfl:401873103|n:bo nix|Passing Yards|175+": {
   "aid": null,
@@ -91449,6 +91485,22 @@
   "price": "-400",
   "status": "open"
  },
+ "nfl:401873105|n:rhamondre stevenson|Receptions|2+": {
+  "aid": null,
+  "date": "2026-12-06",
+  "edge": -2.6,
+  "gid": "nfl:401873105",
+  "imp": 0.8824,
+  "label": "Rhamondre Stevenson: 2+ Receptions",
+  "league": "nfl",
+  "line": "2+",
+  "market": "Receptions",
+  "name": "Rhamondre Stevenson",
+  "p": 0.846,
+  "p_fair": 0.8596,
+  "price": "-750",
+  "status": "open"
+ },
  "nfl:401873105|n:ty johnson|Receiving Yards|5+": {
   "aid": null,
   "date": "2026-12-06",
@@ -91703,6 +91755,22 @@
   "p": 0.8381,
   "p_fair": 0.8448,
   "price": "-700",
+  "status": "open"
+ },
+ "nfl:401873107|n:rico dowdle|Receptions|1+": {
+  "aid": null,
+  "date": "2026-12-06",
+  "edge": -4.1,
+  "gid": "nfl:401873107",
+  "imp": 0.8824,
+  "label": "Rico Dowdle: 1+ Receptions",
+  "league": "nfl",
+  "line": "1+",
+  "market": "Receptions",
+  "name": "Rico Dowdle",
+  "p": 0.846,
+  "p_fair": 0.8463,
+  "price": "-750",
   "status": "open"
  },
  "nfl:401873107|n:rico dowdle|Rushing Yards|15+": {
