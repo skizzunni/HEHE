@@ -157,11 +157,24 @@ def ticket(path, get=_get):
     return out
 
 
+FLAGS = (" -- SHORT", " -- THIN", " -- AVG ", ": check failed", ": not found", ": no games")
+
+
+def flagged(lines):
+    """The report lines that should stop a leg: a flag, or a player the log could not be read for."""
+    return [x for x in lines if any(f in x for f in FLAGS)]
+
+
 def main(argv):
     if "--ticket" in argv:
-        for line in ticket(argv[argv.index("--ticket") + 1]):
+        lines = ticket(argv[argv.index("--ticket") + 1])
+        for line in lines:
             print(line)
-        return 0
+        bad = flagged(lines)
+        # Dec 6 audit D: the flags were text only and the command exited 0 either way, so a
+        # build gating on the exit code passed Tatum's and Jerome's AVG ABOVE LINE unders
+        print(f"{len(bad)} prop leg(s) flagged -- swap or drop before sending" if bad else "every prop leg clears its game log")
+        return 1 if bad else 0
     args = [a for a in argv[1:] if not a.startswith("--")]
     if len(args) < 4:
         print(__doc__)

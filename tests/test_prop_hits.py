@@ -90,6 +90,13 @@ class PropHits(unittest.TestCase):
         os.unlink(f.name)
         self.assertIn("rushingTouchdowns+receivingTouchdowns at least 1: season 2/3", out[0])
 
+    def test_flagged_lines_gate_the_ticket(self):
+        ok = "A points at least 1: season 3/3 (100%), last 10 3/3 (100%), avg 2.0; price -150 implies 60%"
+        self.assertEqual(H.flagged([ok]), [])
+        for bad in (ok + " -- SHORT: last 10 below the price", ok + " -- AVG ABOVE LINE: x",
+                    "B: check failed (URLError)", "C: not found in ESPN nfl"):
+            self.assertEqual(H.flagged([ok, bad]), [bad])
+
     def test_under_below_season_average_is_flagged(self):
         def get(url):
             if "search" in url:
