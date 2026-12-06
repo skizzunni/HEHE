@@ -13502,7 +13502,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-06T02:33:23+00:00",
+      "checked_at": "2026-12-06T02:38:38+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -13514,10 +13514,10 @@
       "match": "DAL @ VAN",
       "pick": "Dallas Stars",
       "price": "-395",
-      "price_at": "2026-12-06T02:33:04+00:00",
+      "price_at": "2026-12-06T02:38:15+00:00",
       "price_market": "moneyline",
       "price_ref": "35130447:0ML87527026_3",
-      "prob_at": "2026-12-06T02:33:04+00:00",
+      "prob_at": "2026-12-06T02:38:15+00:00",
       "rank": 5,
       "ready": false,
       "reason": "awaiting confirmed goalies (1 of 2)",
@@ -13775,7 +13775,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-06T02:33:23+00:00",
+      "checked_at": "2026-12-06T02:38:38+00:00",
       "conf": 78,
       "dc": true,
       "gate": {
@@ -13787,10 +13787,10 @@
       "match": "TOL @ CAZ",
       "pick": "Cruz Azul or draw",
       "price": "-450",
-      "price_at": "2026-12-06T02:28:23+00:00",
+      "price_at": "2026-12-06T02:38:36+00:00",
       "price_market": "double_chance",
       "price_ref": "736.200669070:13736698",
-      "prob_at": "2026-12-06T02:33:04+00:00",
+      "prob_at": "2026-12-06T02:38:15+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -13808,7 +13808,7 @@
      "match": "TOL @ CAZ",
      "pick": "Cruz Azul or draw",
      "price": "-450",
-     "price_at": "2026-12-06T02:28:23+00:00",
+     "price_at": "2026-12-06T02:38:36+00:00",
      "price_market": "double_chance",
      "price_ref": "736.200669070:13736698",
      "side": "home",
@@ -13823,7 +13823,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-06T02:33:23+00:00",
+      "checked_at": "2026-12-06T02:38:38+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -13835,10 +13835,10 @@
       "match": "DAL @ VAN",
       "pick": "Dallas Stars",
       "price": "-395",
-      "price_at": "2026-12-06T02:33:04+00:00",
+      "price_at": "2026-12-06T02:38:15+00:00",
       "price_market": "moneyline",
       "price_ref": "35130447:0ML87527026_3",
-      "prob_at": "2026-12-06T02:33:04+00:00",
+      "prob_at": "2026-12-06T02:38:15+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed goalies (1 of 2)",
@@ -13853,18 +13853,11 @@
      },
      "id": "nhl:401892870",
      "league": "nhl",
-     "log": [
-      {
-       "event": "news",
-       "t": "2026-12-06T02:33:23+00:00",
-       "what": "awaiting confirmed goalies (1 of 2)"
-      }
-     ],
      "match": "DAL @ VAN",
      "news_at": "2026-12-06T02:33:23+00:00",
      "pick": "Dallas Stars",
      "price": "-395",
-     "price_at": "2026-12-06T02:33:04+00:00",
+     "price_at": "2026-12-06T02:38:15+00:00",
      "price_market": "moneyline",
      "price_ref": "35130447:0ML87527026_3",
      "side": "away",
@@ -13872,22 +13865,20 @@
      "tip": "10:00 PM"
     }
    },
-   "frozen": [
-    "nhl"
-   ],
+   "frozen": [],
    "news": {
     "nhl": "2026-12-06T02:33:23+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-05T19:35:02+00:00",
     "best_ceiling": 1.883,
-    "checks": 161,
-    "last": "2026-12-06T02:33:23+00:00",
+    "checks": 162,
+    "last": "2026-12-06T02:38:38+00:00",
     "max_ready": 11,
     "reasons": {
-     "awaiting confirmed XIs": 828,
+     "awaiting confirmed XIs": 829,
      "awaiting confirmed goalies (0 of 2)": 84,
-     "awaiting confirmed goalies (1 of 2)": 77,
+     "awaiting confirmed goalies (1 of 2)": 78,
      "awaiting this game's price after its lineup/news change": 14
     }
    }
