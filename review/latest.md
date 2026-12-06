@@ -94,13 +94,13 @@ LEAK ncaab: 70.4% hit vs 78.6% claimed on 27 calls (14 days)
 Locks 5/11 won, 4 open; Best play top 2 (58%) lost; lost: Motherwell or draw (Kilmarnock at Motherwell) Kilmarnock 1 - Motherwell 0; Birmingham City or draw (Birmingham City at Charlton Athletic) Birmingham City 1 - Charlton Athletic 2.
 Safe Locks 8/11 won, 2 open; Winners parlay top 2 (86%) open; Best play top 8 (51%) lost; lost: Under 10.5 goals (New Jersey Devils at Pittsburgh Penguins) New Jersey Devils 7 - Pittsburgh Penguins 4.
 Lottery 100: lost (3/6 legs won, killed by Under 164.5 points)
-Lottery 100: open (3/6 legs won)
+Lottery 100: lost (3/6 legs won, killed by Indiana Hoosiers -20.5)
 Lottery 100: lost (0/6 legs won, killed by Over 6.5 goals, Over 135.5 points, Detroit Red Wings to win, Under 200.5 points, Calgary Flames +1.5)
-Lottery 10k: lost (1/9 legs won, killed by Georgia Bulldogs -20.5, Under 164.5 points, Over 8.5 goals, Montreal Canadiens -2.5, Under 210.5 points)
+Lottery 10k: lost (1/9 legs won, killed by Georgia Bulldogs -20.5, UCLA Bruins +3.5, Under 164.5 points, Over 8.5 goals, Montreal Canadiens -2.5, Under 210.5 points)
 Lottery 10k: lost (5/9 legs won, killed by Over 7.5 goals, Over 135.5 points)
-Lottery 10k+25: lost (1/8 legs won, killed by Georgia Bulldogs -20.5, Under 164.5 points, Over 8.5 goals, Montreal Canadiens -2.5)
-Lottery 10k+50: lost (1/8 legs won, killed by Georgia Bulldogs -20.5, Under 164.5 points, Over 8.5 goals)
-Lottery 10k+100: lost (1/8 legs won, killed by Georgia Bulldogs -20.5, Under 164.5 points, Over 8.5 goals)
+Lottery 10k+25: lost (1/8 legs won, killed by Georgia Bulldogs -20.5, UCLA Bruins +3.5, Under 164.5 points, Over 8.5 goals, Montreal Canadiens -2.5)
+Lottery 10k+50: lost (1/8 legs won, killed by Georgia Bulldogs -20.5, UCLA Bruins +3.5, Under 164.5 points, Over 8.5 goals)
+Lottery 10k+100: lost (1/8 legs won, killed by Georgia Bulldogs -20.5, UCLA Bruins +3.5, Under 164.5 points, Over 8.5 goals)
 Ladder-consistency props (all time): 3344/4038 won (82.8%) vs 86.4% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 Props 101/128 vs 79.7% claimed.
 
