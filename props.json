@@ -71010,6 +71010,22 @@
   "price": "-1100",
   "status": "open"
  },
+ "nba:401937099|n:josh hart|Pts + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-06",
+  "edge": 1.0,
+  "gid": "nba:401937099",
+  "imp": 0.8889,
+  "label": "Josh Hart: 10+ Pts + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Ast",
+  "name": "Josh Hart",
+  "p": 0.8522,
+  "p_fair": 0.8982,
+  "price": "-800",
+  "status": "open"
+ },
  "nba:401937099|n:kyshawn george|Threes Made|1+": {
   "aid": null,
   "date": "2026-12-06",
@@ -89337,11 +89353,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Passing Touchdowns",
+  "matched": "name",
   "name": "Brock Purdy",
   "p": 0.8551,
   "p_fair": 0.8599,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nfl:401873095|n:brock purdy|Passing Yards|200+": {
   "aid": null,
@@ -89353,11 +89371,13 @@
   "league": "nfl",
   "line": "200+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Brock Purdy",
   "p": 0.7984,
   "p_fair": 0.7479,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 308.0
  },
  "nfl:401873095|n:christian mccaffrey|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -89369,11 +89389,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Christian McCaffrey",
   "p": 0.5794,
   "p_fair": null,
   "price": "-230",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873095|n:devin singletary|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -89385,11 +89407,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Devin Singletary",
   "p": 0.3389,
   "p_fair": null,
   "price": "+130",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873095|n:george kittle|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -89401,11 +89425,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "George Kittle",
   "p": 0.3293,
   "p_fair": null,
   "price": "+135",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873095|n:isaiah likely|Receiving Yards|20+": {
   "aid": null,
@@ -89417,11 +89443,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Isaiah Likely",
   "p": 0.8575,
   "p_fair": 0.8001,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 57.0
  },
  "nfl:401873095|n:isaiah likely|Receiving Yards|30+": {
   "aid": null,
@@ -89433,11 +89461,13 @@
   "league": "nfl",
   "line": "30+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Isaiah Likely",
   "p": 0.7775,
   "p_fair": 0.7238,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 57.0
  },
  "nfl:401873095|n:isaiah likely|Receptions|3+": {
   "aid": null,
@@ -89449,11 +89479,13 @@
   "league": "nfl",
   "line": "3+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Isaiah Likely",
   "p": 0.8514,
   "p_fair": 0.8749,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nfl:401873095|n:jordan watkins|Receiving Yards|5+": {
   "aid": null,
@@ -89465,11 +89497,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Jordan Watkins",
   "p": 0.7606,
   "p_fair": 0.8707,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 30.0
  },
  "nfl:401873095|n:jordan watkins|Receptions|1+": {
   "aid": null,
@@ -89481,11 +89515,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Jordan Watkins",
   "p": 0.7663,
   "p_fair": 0.7749,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nfl:401873095|n:malachi fields|Receiving Yards|15+": {
   "aid": null,
@@ -89497,11 +89533,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Malachi Fields",
   "p": 0.8503,
   "p_fair": 0.8295,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nfl:401873095|n:malik nabers|Receiving Yards|30+": {
   "aid": null,
@@ -89513,11 +89551,13 @@
   "league": "nfl",
   "line": "30+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Malik Nabers",
   "p": 0.8456,
   "p_fair": 0.7679,
   "price": "-670",
-  "status": "open"
+  "status": "lost",
+  "value": 27.0
  },
  "nfl:401873096|n:blake corum|Anytime Touchdown Scorer|1+": {
   "aid": null,
