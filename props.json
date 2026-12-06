@@ -475,7 +475,8 @@
   "p": 0.8611,
   "p_fair": null,
   "price": "-1600",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "esp:401882783|297362|Goalkeeper Saves|1+": {
   "aid": "297362",
@@ -90271,6 +90272,22 @@
   "price": "-400",
   "status": "open"
  },
+ "nfl:401873104|n:harrison wallace|Receiving Yards|10+": {
+  "aid": null,
+  "date": "2026-12-06",
+  "edge": 1.1,
+  "gid": "nfl:401873104",
+  "imp": 0.8,
+  "label": "Harrison Wallace III: 10+ Receiving Yards",
+  "league": "nfl",
+  "line": "10+",
+  "market": "Receiving Yards",
+  "name": "Harrison Wallace III",
+  "p": 0.7775,
+  "p_fair": 0.8091,
+  "price": "-400",
+  "status": "open"
+ },
  "nfl:401873104|n:kedon slovis|Passing Yards|150+": {
   "aid": null,
   "date": "2026-12-06",
@@ -90349,6 +90366,22 @@
   "p": 0.4075,
   "p_fair": null,
   "price": "+100",
+  "status": "open"
+ },
+ "nfl:401873104|n:will shipley|Rushing Yards|5+": {
+  "aid": null,
+  "date": "2026-12-06",
+  "edge": 1.1,
+  "gid": "nfl:401873104",
+  "imp": 0.9091,
+  "label": "Will Shipley: 5+ Rushing Yards",
+  "league": "nfl",
+  "line": "5+",
+  "market": "Rushing Yards",
+  "name": "Will Shipley",
+  "p": 0.8536,
+  "p_fair": 0.919,
+  "price": "-1000",
   "status": "open"
  },
  "nfl:401873105|n:dalton kincaid|Receiving Yards|15+": {
