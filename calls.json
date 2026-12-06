@@ -13502,7 +13502,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-06T02:14:40+00:00",
+      "checked_at": "2026-12-06T02:18:04+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -13765,7 +13765,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-06T02:14:40+00:00",
+      "checked_at": "2026-12-06T02:18:04+00:00",
       "conf": 81,
       "dc": true,
       "gate": {
@@ -13777,7 +13777,7 @@
       "match": "TOL @ CAZ",
       "pick": "Cruz Azul or draw",
       "price": "-650",
-      "price_at": "2026-12-06T02:05:02+00:00",
+      "price_at": "2026-12-06T02:15:07+00:00",
       "price_market": "double_chance",
       "price_ref": "736.200669070:13736698",
       "prob_at": "2026-12-06T02:14:21+00:00",
@@ -13798,7 +13798,7 @@
      "match": "TOL @ CAZ",
      "pick": "Cruz Azul or draw",
      "price": "-650",
-     "price_at": "2026-12-06T02:05:02+00:00",
+     "price_at": "2026-12-06T02:15:07+00:00",
      "price_market": "double_chance",
      "price_ref": "736.200669070:13736698",
      "side": "home",
@@ -13813,7 +13813,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-06T02:14:40+00:00",
+      "checked_at": "2026-12-06T02:18:04+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -13843,13 +13843,6 @@
      },
      "id": "nhl:401892870",
      "league": "nhl",
-     "log": [
-      {
-       "event": "news",
-       "t": "2026-12-06T02:14:40+00:00",
-       "what": "awaiting confirmed goalies (1 of 2)"
-      }
-     ],
      "match": "DAL @ VAN",
      "news_at": "2026-12-06T02:14:40+00:00",
      "pick": "Dallas Stars",
@@ -13871,13 +13864,13 @@
    "shadow_watch": {
     "best_at": "2026-12-05T19:35:02+00:00",
     "best_ceiling": 1.883,
-    "checks": 157,
-    "last": "2026-12-06T02:14:40+00:00",
+    "checks": 158,
+    "last": "2026-12-06T02:18:04+00:00",
     "max_ready": 11,
     "reasons": {
-     "awaiting confirmed XIs": 824,
+     "awaiting confirmed XIs": 825,
      "awaiting confirmed goalies (0 of 2)": 84,
-     "awaiting confirmed goalies (1 of 2)": 73,
+     "awaiting confirmed goalies (1 of 2)": 74,
      "awaiting this game's price after its lineup/news change": 14
     }
    }
