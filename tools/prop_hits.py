@@ -173,6 +173,10 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
         m = attempt_model(log, line)
         if m is not None:
             s += f"; shot model {m:.0%} ({THREES_NOTE})"
+            if m <= implied(price):
+                # build check (e), Dec 6 post-mortem: VanVleet 2+ -330 read 9/10 in the log but the model
+                # said 77% against 77% implied -- no room -- and he went 1 for 6
+                s += " -- NO MODEL ROOM: the shot model is not above the price (build check e)"
     if not under and line != int(line) and sum(vals) / n < line:
         # the mirror of the under check: an over above his own season average leans on a hot streak
         s += " -- AVG BELOW LINE: his season average is under this over's line"
@@ -201,7 +205,7 @@ def ticket(path, get=_get):
 
 
 SMALL = 8          # rule 29: fewer games than this is not a check
-FLAGS = (" -- SHORT", " -- SMALL SAMPLE", " -- THIN", " -- AVG ", ": check failed", ": not found", ": no games")
+FLAGS = (" -- SHORT", " -- NO MODEL ROOM", " -- SMALL SAMPLE", " -- THIN", " -- AVG ", ": check failed", ": not found", ": no games")
 
 
 def flagged(lines):

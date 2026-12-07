@@ -131,6 +131,19 @@ class PropHits(unittest.TestCase):
         self.assertAlmostEqual(H.attempt_model(log, "2"), 0.66304, places=4)
         self.assertIsNone(H.attempt_model({"names": ["points"]}, "2"))
 
+    def test_threes_without_model_room_is_flagged(self):
+        """build check (e): VanVleet 2+ -330, model 77% vs 77% implied, lost."""
+        log = {"names": [H.THREES], "events": {str(i): {"gameDate": f"2026-11-{10 + i}"} for i in range(10)},
+               "seasonTypes": [{"displayName": "2026-27 Regular Season", "categories": [
+                   {"events": [{"eventId": str(i), "stats": ["2-5"]} for i in range(10)]}]}]}
+        get = lambda url: {"items": [{"id": "7", "displayName": "X", "league": "nba"}]} if "search" in url else log  # noqa: E731
+        no_room = H.report("nba", "X", H.THREES, 2, "-250", get=get)      # model 66% vs 71% implied
+        self.assertIn("NO MODEL ROOM", no_room)
+        self.assertTrue(H.flagged([no_room]))
+        room = H.report("nba", "X", H.THREES, 2, "-150", get=get)         # model 66% vs 60% implied
+        self.assertIn("shot model 66%", room)
+        self.assertNotIn("NO MODEL ROOM", room)
+
     def test_report(self):
         def get(url):
             if "search" in url:
