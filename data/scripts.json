@@ -1,558 +1,82 @@
 {
- "day": "12-06",
- "built": "2026-12-07 02:02 UTC",
+ "day": "12-07",
+ "built": "2026-12-07 12:59 UTC",
  "tickets": [
   {
-   "name": "Window ticket, 1 PM NFL, rebuilt",
-   "game": "6 games",
-   "pays": "5.5",
+   "name": "Script ticket, rebuilt",
+   "game": "5 games",
+   "pays": "13.5",
    "legs": [
     {
-     "label": "Detroit Lions moneyline",
-     "price": "-320",
-     "result": "won",
-     "note": "ATL 12, DET 20",
-     "why": "DET 8-3, won 4 of 5; ATL 3-8, lost 4 straight, QB Penix questionable",
-     "fd": "736.199155194:50193"
-    },
-    {
-     "label": "D'Andre Swift: 30+ Rushing Yards",
-     "price": "-340",
-     "result": "won",
-     "note": "had 35",
-     "why": "30+ rushing yards in all 11 games (avg 62.9); rain at Soldier Field keeps it on the ground",
-     "fd": "736.200159113:73445034"
-    },
-    {
-     "label": "Stefon Diggs: 30+ Receiving Yards",
-     "price": "-310",
-     "result": "won",
-     "note": "had 30",
-     "why": "30+ receiving yards in all 10 games (avg 49.7) vs TEN, 1-10 and 0-5 at home",
-     "fd": "736.200664148:73565848"
-    },
-    {
-     "label": "Green Bay Packers moneyline",
-     "price": "-295",
-     "result": "won",
-     "note": "NO 20, GB 33",
-     "why": "NO 3-8 with starting QB Shough out; GB beat them on talent at every level",
-     "fd": "736.199155373:50192"
-    },
-    {
-     "label": "J.J McCarthy: Under 1.5 Passing Touchdowns",
-     "price": "-265",
-     "result": "lost",
-     "note": "had 2",
-     "why": "Under 1.5 TD passes in all 7 of his games (avg 0.6) vs SF, 10-1",
-     "fd": "736.200543466:103924290"
-    },
-    {
-     "label": "Tampa Bay Buccaneers moneyline",
-     "price": "-295",
-     "result": "won",
-     "note": "TB 20, LAC 12",
-     "why": "LAC 1-10, lost 4 of 5, Herbert questionable; TB at home",
-     "fd": "736.199155191:50190"
-    }
-   ],
-   "result": "lost",
-   "starts": "2026-12-06T18:00Z",
-   "split": "DET 1, CHI 1, WSH 1, GB 1, NYG 1, TB 1",
-   "gambly": "https://gambly.com/share-bet/-Mt1E1Snl0y_6MvJ9vRobQ",
-   "gambly_at": "2026-12-06 16:43 UTC"
-  },
-  {
-   "name": "Window ticket, afternoon, rebuilt",
-   "game": "6 games",
-   "pays": "6.2",
-   "legs": [
-    {
-     "label": "San Jose Sharks +1.5",
-     "price": "-220",
-     "result": "won",
-     "note": "PIT 3, SJ 2",
-     "why": "PIT 10-17-2 on the 2nd night of a back-to-back with backup Murashov projected; two bottom teams -- within a goal or SJ wins",
-     "fd": "736.200941467:25615"
-    },
-    {
-     "label": "Fred VanVleet: 2+ Threes Made",
-     "price": "-330",
-     "result": "lost",
-     "note": "had 1 in 24 min -- short by 1",
-     "why": "2+ threes in 17 of 18 and 10 straight (avg 2.8)",
-     "fd": "736.201017874:17703580"
-    },
-    {
-     "label": "Caleb Douglas: 25+ Receiving Yards",
-     "price": "-270",
-     "result": "won",
-     "note": "had 70",
-     "why": "25+ receiving yards in 7 of 8 (avg 55.8); MIA trails DEN by 16.5 and throws all day",
-     "fd": "736.200549478:59995021"
-    },
-    {
-     "label": "Trey McBride: 5+ Receptions",
-     "price": "-330",
-     "result": "lost",
-     "note": "had 3 -- short by 2",
-     "why": "5+ catches in all 12 games and 10 straight (avg 7.8); ARI's backup QB leans on him",
-     "fd": "736.200737532:62213699"
-    },
-    {
-     "label": "James Cook: 70+ Rushing Yards",
-     "price": "-290",
-     "result": "lost",
-     "note": "had 53 -- short by 17",
-     "why": "70+ rushing yards in 10 of 11 and 10 straight (avg 107); BUF -9.5 runs the clock",
-     "fd": "736.200387102:42291310"
-    },
-    {
-     "label": "Bryce Young: 1+ Passing Touchdowns",
-     "price": "-280",
-     "result": "won",
-     "note": "had 2",
-     "why": "TD pass in 10 of 11 and 9 of 10 (avg 1.8)",
-     "fd": "736.200363295:60297912"
-    }
-   ],
-   "result": "lost",
-   "starts": "2026-12-06T20:00Z",
-   "split": "SJ 1, HOU 1, MIA 1, ARI 1, BUF 1, CAR 1",
-   "gambly": "https://gambly.com/share-bet/-0gDGIrP9UGP4G1Z_Jq-CA",
-   "gambly_at": "2026-12-06 19:37 UTC"
-  },
-  {
-   "name": "Script ticket, big, rebuilt (v6)",
-   "game": "21 games",
-   "pays": "2277.5",
-   "legs": [
-    {
-     "label": "Detroit Lions moneyline",
-     "price": "-320",
-     "result": "won",
-     "note": "ATL 12, DET 20",
-     "why": "DET 8-3, won 4 of 5; ATL 3-8, lost 4 straight, QB Penix questionable",
-     "fd": "736.199155194:50193"
-    },
-    {
-     "label": "D'Andre Swift: 30+ Rushing Yards",
-     "price": "-340",
-     "result": "won",
-     "note": "had 35",
-     "why": "30+ rushing yards in all 11 games (avg 62.9); rain at Soldier Field keeps it on the ground",
-     "fd": "736.200159113:73445034"
-    },
-    {
-     "label": "Stefon Diggs: 30+ Receiving Yards",
-     "price": "-310",
-     "result": "won",
-     "note": "had 30",
-     "why": "30+ receiving yards in all 10 games (avg 49.7) vs TEN, 1-10 and 0-5 at home",
-     "fd": "736.200664148:73565848"
-    },
-    {
-     "label": "Green Bay Packers moneyline",
-     "price": "-295",
-     "result": "won",
-     "note": "NO 20, GB 33",
-     "why": "NO 3-8 with starting QB Shough out; GB beat them on talent at every level",
-     "fd": "736.199155373:50192"
-    },
-    {
-     "label": "J.J McCarthy: Under 1.5 Passing Touchdowns",
-     "price": "-265",
-     "result": "lost",
-     "note": "had 2",
-     "why": "Under 1.5 TD passes in all 7 of his games (avg 0.6) vs SF, 10-1",
-     "fd": "736.200543466:103924290"
-    },
-    {
-     "label": "Tampa Bay Buccaneers moneyline",
-     "price": "-295",
-     "result": "won",
-     "note": "TB 20, LAC 12",
-     "why": "LAC 1-10, lost 4 of 5, Herbert questionable; TB at home",
-     "fd": "736.199155191:50190"
-    },
-    {
-     "label": "San Jose Sharks +1.5",
-     "price": "-220",
-     "result": "won",
-     "note": "PIT 3, SJ 2",
-     "why": "PIT 10-17-2 on the 2nd night of a back-to-back with backup Murashov projected; two bottom teams -- within a goal or SJ wins",
-     "fd": "736.200941467:25615"
-    },
-    {
-     "label": "Caleb Douglas: 25+ Receiving Yards",
-     "price": "-270",
-     "result": "won",
-     "note": "had 70",
-     "why": "25+ receiving yards in 7 of 8 (avg 55.8); MIA trails DEN by 16.5 and throws all day",
-     "fd": "736.200549478:59995021"
-    },
-    {
-     "label": "Trey McBride: 5+ Receptions",
-     "price": "-330",
-     "result": "lost",
-     "note": "had 3 -- short by 2",
-     "why": "5+ catches in all 12 games and 10 straight (avg 7.8); ARI's backup QB leans on him",
-     "fd": "736.200737532:62213699"
-    },
-    {
-     "label": "James Cook: 70+ Rushing Yards",
-     "price": "-290",
-     "result": "lost",
-     "note": "had 53 -- short by 17",
-     "why": "70+ rushing yards in 10 of 11 and 10 straight (avg 107); BUF -9.5 runs the clock",
-     "fd": "736.200387102:42291310"
-    },
-    {
-     "label": "Bryce Young: 1+ Passing Touchdowns",
-     "price": "-280",
-     "result": "won",
-     "note": "had 2",
-     "why": "TD pass in 10 of 11 and 9 of 10 (avg 1.8)",
-     "fd": "736.200363295:60297912"
-    },
-    {
-     "label": "St. Louis Blues moneyline",
-     "price": "-162",
-     "result": "won",
-     "note": "STL 5, NSH 4",
-     "why": "NSH on the road on a back-to-back with backup Annunen projected; STL rested at home",
-     "fd": "736.200941418:25595"
-    },
-    {
-     "label": "Tristan da Silva: 2+ Threes Made",
+     "label": "Danny Wolf: 1+ Threes Made",
      "price": "-360",
-     "result": "won",
-     "note": "had 4 in 30 min",
-     "why": "2+ threes in 17 of 18 and 10 straight (avg 3.6); Banchero out, more shots for him",
-     "fd": "736.201012299:50426351"
-    },
-    {
-     "label": "Anthony Davis: 20+ Pts + Ast",
-     "price": "-320",
-     "result": "won",
-     "note": "had 41 in 40 min",
-     "why": "20+ points+assists in 17 of 19 and 9 of 10 (avg 27.3); WSH +10.5 plays from behind, his volume stays",
-     "fd": "736.201066686:7582800"
-    },
-    {
-     "label": "Edmonton Oilers moneyline",
-     "price": "-220",
-     "result": "open",
-     "note": "so far: CHI 2, EDM 3",
-     "why": "EDM 20-7-4 and 11-2-2 on the road vs CHI 12-16-2",
-     "fd": "736.200941393:25603"
-    },
-    {
-     "label": "Nick Suzuki: 2+ Shots on Goal",
-     "price": "-215",
-     "result": "open",
-     "note": "so far: had 5 in 14:33 of ice time -- line reached, settles at the final",
-     "why": "2+ shots in 19 of 24 and 8 of 10 (avg 2.6); OTT on a back-to-back with backup Ersson projected -- GOALIES CONFIRMED FIRST",
-     "fd": "736.201101169:20852694"
-    },
-    {
-     "label": "Mark Scheifele: 2+ Shots on Goal",
-     "price": "-170",
-     "result": "open",
-     "note": "so far: had 0 in 8:06 of ice time -- needs 2 more",
-     "why": "2+ shots in 22 of 31 and 8 of 10 -- GOALIES CONFIRMED FIRST",
-     "fd": "736.201080200:12449347"
-    },
-    {
-     "label": "Jack Quinn: 2+ Shots on Goal",
-     "price": "-345",
-     "result": "open",
-     "note": "so far: had 0 in 5:36 of ice time -- needs 2 more",
-     "why": "2+ shots in 24 of 29 and 9 of 10 (avg 2.9) -- GOALIES CONFIRMED FIRST",
-     "fd": "736.201117995:36305293"
-    },
-    {
-     "label": "Domantas Sabonis: 25+ Pts + Reb + Ast",
-     "price": "-370",
-     "result": "open",
-     "note": "",
-     "why": "25+ PRA in 17 of 20 and 9 of 10 (avg 33.4); LaVine out, SAC +13.5 plays from behind",
-     "fd": "736.201025523:11855335"
-    },
-    {
-     "label": "Tank Dell: 15+ Receiving Yards",
-     "price": "-360",
-     "result": "open",
-     "note": "so far: had 0 -- needs 15 more",
-     "why": "15+ receiving yards in all 5 games back (avg 52.0)",
-     "fd": "736.200390405:73619080"
-    },
-    {
-     "label": "Washington Commanders moneyline",
-     "price": "-205",
-     "result": "lost",
-     "note": "TEN 27, WSH 20",
-     "why": "TEN 1-10, lost 5 straight, 0-5 at home; WSH won 4 of 5",
-     "fd": "736.199155189:42568622"
-    },
-    {
-     "label": "Rome Odunze: 30+ Receiving Yards",
-     "price": "-320",
-     "result": "won",
-     "note": "had 129",
-     "why": "30+ receiving yards in all 11 games (avg 60.0)",
-     "fd": "736.200159067:73445031"
-    },
-    {
-     "label": "Fred VanVleet: 2+ Threes Made",
-     "price": "-330",
-     "result": "lost",
-     "note": "had 1 in 24 min -- short by 1",
-     "why": "2+ threes in 17 of 18 and 10 straight (avg 2.8)",
-     "fd": "736.201017874:17703580"
-    },
-    {
-     "label": "Khalil Shakir: 25+ Receiving Yards",
-     "price": "-310",
-     "result": "won",
-     "note": "had 90",
-     "why": "25+ receiving yards in 10 of 11 and 9 of 10 (avg 52.0)",
-     "fd": "736.200387100:51729172"
-    },
-    {
-     "label": "Dylan Larkin: 2+ Shots on Goal",
-     "price": "-295",
-     "result": "open",
-     "note": "so far: had 6 in 11:44 of ice time -- line reached, settles at the final",
-     "why": "2+ shots in 13 of 16 and 9 of 10 (avg 2.9) -- GOALIES CONFIRMED FIRST",
-     "fd": "736.201101169:11133529"
-    }
-   ],
-   "result": "lost",
-   "starts": "2026-12-06T18:00Z",
-   "split": "WSH 3, BUF 3, CHI 2, MTL 2, HOU 2, DET 1, GB 1, NYG 1, TB 1, SJ 1, MIA 1, ARI 1, CAR 1, STL 1, ORL 1, EDM 1, WPG 1, SAC 1",
-   "gambly": "https://gambly.com/share-bet/yiyUeu-EX0KsK5D27Shwmg",
-   "gambly_at": "2026-12-06 16:50 UTC"
-  },
-  {
-   "name": "Late ticket, NHL shots (bet once goalies are confirmed), rebuilt (v3)",
-   "game": "WPG @ ANA, Sun 8:00 PM ET",
-   "pays": "1.6",
-   "legs": [
-    {
-     "label": "Mark Scheifele: 2+ Shots on Goal",
-     "price": "-170",
      "result": "",
-     "note": "so far: had 0 in 8:06 of ice time -- needs 2 more",
-     "why": "2+ shots in 22 of 31 and 8 of 10 -- GOALIES CONFIRMED FIRST",
-     "fd": "736.201080200:12449347"
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-07T01:00Z",
-   "split": "WPG 1",
-   "gambly": "https://gambly.com/share-bet/yqe1V6Gei0KUOLHLJmEXiQ",
-   "gambly_at": "2026-12-07 00:47 UTC"
-  },
-  {
-   "name": "Window ticket, tonight (NBA, NHL, SNF), rebuilt (v4)",
-   "game": "4 games",
-   "pays": "3.0",
-   "legs": [
-    {
-     "label": "Tristan da Silva: 2+ Threes Made",
-     "price": "-390",
-     "result": "won",
-     "note": "had 4 in 30 min",
-     "why": "2+ threes in 17 of 18 and 10 straight (avg 3.6); Banchero out, more shots for him",
-     "fd": "736.201012299:50426351"
-    },
-    {
-     "label": "Anthony Davis: 20+ Pts + Ast",
-     "price": "-320",
-     "result": "won",
-     "note": "had 41 in 40 min",
-     "why": "20+ points+assists in 17 of 19 and 9 of 10 (avg 27.3); WSH +10.5 plays from behind, his volume stays",
-     "fd": "736.201066686:7582800"
-    },
-    {
-     "label": "Edmonton Oilers moneyline",
-     "price": "-220",
-     "result": "open",
-     "note": "so far: CHI 2, EDM 3",
-     "why": "EDM 20-7-4 and 11-2-2 on the road vs CHI 12-16-2",
-     "fd": "736.200941393:25603"
-    },
-    {
-     "label": "Domantas Sabonis: 25+ Pts + Reb + Ast",
-     "price": "-390",
-     "result": "open",
      "note": "",
-     "why": "25+ PRA in 17 of 20 and 9 of 10 (avg 33.4); LaVine out, SAC +13.5 plays from behind",
-     "fd": "736.201025523:11855335"
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-06T23:00Z",
-   "split": "ORL 1, WSH 1, EDM 1, SAC 1",
-   "gambly": "https://gambly.com/share-bet/_QxavDQw-0acjD3OqSJeag",
-   "gambly_at": "2026-12-06 21:43 UTC"
-  },
-  {
-   "name": "Script ticket, rebuilt (v5)",
-   "game": "18 games",
-   "pays": "219.4",
-   "legs": [
-    {
-     "label": "Detroit Lions moneyline",
-     "price": "-320",
-     "result": "won",
-     "note": "ATL 12, DET 20",
-     "why": "DET 8-3, won 4 of 5; ATL 3-8, lost 4 straight, QB Penix questionable",
-     "fd": "736.199155194:50193"
+     "why": "1+ three in all 16 games (avg 1.9); BKN without C Moritz Wagner, more minutes for Wolf",
+     "now": ""
     },
     {
-     "label": "D'Andre Swift: 30+ Rushing Yards",
-     "price": "-340",
-     "result": "won",
-     "note": "had 35",
-     "why": "30+ rushing yards in all 11 games (avg 62.9); rain at Soldier Field keeps it on the ground",
-     "fd": "736.200159113:73445034"
+     "label": "Jaxon Smith-Njigba: 100+ Receiving Yards",
+     "price": "-188",
+     "result": "",
+     "note": "",
+     "why": "100+ in 9 of 11 (avg 122); DAL secondary, SEA run game thin with RB Price out",
+     "now": ""
     },
     {
-     "label": "Stefon Diggs: 30+ Receiving Yards",
-     "price": "-310",
-     "result": "won",
-     "note": "had 30",
-     "why": "30+ receiving yards in all 10 games (avg 49.7) vs TEN, 1-10 and 0-5 at home",
-     "fd": "736.200664148:73565848"
+     "label": "Ryan Flournoy: 20+ Receiving Yards",
+     "price": "-188",
+     "result": "",
+     "note": "",
+     "why": "20+ in 10 of 12 (avg 40); DAL without WR Mingo and TE Ferguson, +6.5 dog throwing",
+     "now": ""
     },
     {
-     "label": "Green Bay Packers moneyline",
-     "price": "-295",
-     "result": "won",
-     "note": "NO 20, GB 33",
-     "why": "NO 3-8 with starting QB Shough out; GB beat them on talent at every level",
-     "fd": "736.199155373:50192"
-    },
-    {
-     "label": "J.J McCarthy: Under 1.5 Passing Touchdowns",
-     "price": "-265",
-     "result": "lost",
-     "note": "had 2",
-     "why": "Under 1.5 TD passes in all 7 of his games (avg 0.6) vs SF, 10-1",
-     "fd": "736.200543466:103924290"
-    },
-    {
-     "label": "Tampa Bay Buccaneers moneyline",
-     "price": "-295",
-     "result": "won",
-     "note": "TB 20, LAC 12",
-     "why": "LAC 1-10, lost 4 of 5, Herbert questionable; TB at home",
-     "fd": "736.199155191:50190"
-    },
-    {
-     "label": "San Jose Sharks +1.5",
-     "price": "-220",
-     "result": "won",
-     "note": "PIT 3, SJ 2",
-     "why": "PIT 10-17-2 on the 2nd night of a back-to-back with backup Murashov projected; two bottom teams -- within a goal or SJ wins",
-     "fd": "736.200941467:25615"
-    },
-    {
-     "label": "Fred VanVleet: 2+ Threes Made",
-     "price": "-330",
-     "result": "lost",
-     "note": "had 1 in 24 min -- short by 1",
-     "why": "2+ threes in 17 of 18 and 10 straight (avg 2.8)",
-     "fd": "736.201017874:17703580"
-    },
-    {
-     "label": "Caleb Douglas: 25+ Receiving Yards",
-     "price": "-270",
-     "result": "won",
-     "note": "had 70",
-     "why": "25+ receiving yards in 7 of 8 (avg 55.8); MIA trails DEN by 16.5 and throws all day",
-     "fd": "736.200549478:59995021"
-    },
-    {
-     "label": "Trey McBride: 5+ Receptions",
-     "price": "-330",
-     "result": "lost",
-     "note": "had 3 -- short by 2",
-     "why": "5+ catches in all 12 games and 10 straight (avg 7.8); ARI's backup QB leans on him",
-     "fd": "736.200737532:62213699"
-    },
-    {
-     "label": "James Cook: 70+ Rushing Yards",
+     "label": "Davion Mitchell: 20+ Pts + Ast",
      "price": "-290",
-     "result": "lost",
-     "note": "had 53 -- short by 17",
-     "why": "70+ rushing yards in 10 of 11 and 10 straight (avg 107); BUF -9.5 runs the clock",
-     "fd": "736.200387102:42291310"
-    },
-    {
-     "label": "Bryce Young: 1+ Passing Touchdowns",
-     "price": "-280",
-     "result": "won",
-     "note": "had 2",
-     "why": "TD pass in 10 of 11 and 9 of 10 (avg 1.8)",
-     "fd": "736.200363295:60297912"
-    },
-    {
-     "label": "St. Louis Blues moneyline",
-     "price": "-162",
-     "result": "won",
-     "note": "STL 5, NSH 4",
-     "why": "NSH on the road on a back-to-back with backup Annunen projected; STL rested at home",
-     "fd": "736.200941418:25595"
-    },
-    {
-     "label": "Tristan da Silva: 2+ Threes Made",
-     "price": "-360",
-     "result": "won",
-     "note": "had 4 in 30 min",
-     "why": "2+ threes in 17 of 18 and 10 straight (avg 3.6); Banchero out, more shots for him",
-     "fd": "736.201012299:50426351"
-    },
-    {
-     "label": "Anthony Davis: 20+ Pts + Ast",
-     "price": "-320",
-     "result": "won",
-     "note": "had 41 in 40 min",
-     "why": "20+ points+assists in 17 of 19 and 9 of 10 (avg 27.3); WSH +10.5 plays from behind, his volume stays",
-     "fd": "736.201066686:7582800"
-    },
-    {
-     "label": "Edmonton Oilers moneyline",
-     "price": "-220",
-     "result": "open",
-     "note": "so far: CHI 2, EDM 3",
-     "why": "EDM 20-7-4 and 11-2-2 on the road vs CHI 12-16-2",
-     "fd": "736.200941393:25603"
-    },
-    {
-     "label": "Domantas Sabonis: 25+ Pts + Reb + Ast",
-     "price": "-370",
-     "result": "open",
+     "result": "",
      "note": "",
-     "why": "25+ PRA in 17 of 20 and 9 of 10 (avg 33.4); LaVine out, SAC +13.5 plays from behind",
-     "fd": "736.201025523:11855335"
+     "why": "20+ P+A in 20 of 21 (avg 25.6); IND missing three guards (Furphy, Jackson, Sheppard)",
+     "now": ""
     },
     {
-     "label": "Tank Dell: 15+ Receiving Yards",
-     "price": "-360",
-     "result": "open",
-     "note": "so far: had 0 -- needs 15 more",
-     "why": "15+ receiving yards in all 5 games back (avg 52.0)",
-     "fd": "736.200390405:73619080"
+     "label": "Zion Williamson: 25+ Pts + Reb + Ast",
+     "price": "-350",
+     "result": "",
+     "note": "",
+     "why": "25+ PRA in 18 of 20 (avg 31.2); GS without Porzingis and Butler inside",
+     "now": ""
+    },
+    {
+     "label": "Derik Queen: 10+ Pts + Ast",
+     "price": "-270",
+     "result": "",
+     "note": "",
+     "why": "10+ P+A in 20 of 23 (avg 14.2); GS frontcourt down Porzingis and Butler",
+     "now": ""
+    },
+    {
+     "label": "Scottie Barnes: 20+ Points",
+     "price": "-390",
+     "result": "",
+     "note": "",
+     "why": "20+ in 13 of 15 (avg 27.5); TOR without Kawhi (Out), CHA without 6 incl. Knueppel",
+     "now": ""
+    },
+    {
+     "label": "Immanuel Quickley: 6+ Assists",
+     "price": "-196",
+     "result": "",
+     "note": "",
+     "why": "6+ assists in 14 of 18 (avg 7.1); TOR without Kawhi (Out), CHA down 6 players",
+     "now": ""
     }
    ],
-   "result": "lost",
-   "starts": "2026-12-06T18:00Z",
-   "split": "WSH 2, HOU 2, DET 1, CHI 1, GB 1, NYG 1, TB 1, SJ 1, MIA 1, ARI 1, BUF 1, CAR 1, STL 1, ORL 1, EDM 1, SAC 1",
-   "gambly": "https://gambly.com/share-bet/3y9a_7XUGU-1MhBwrNminw",
-   "gambly_at": "2026-12-06 16:49 UTC"
+   "result": "open",
+   "starts": "2026-12-08T00:00Z",
+   "split": "NO 2, TOR 2, BKN 1, SEA 1, DAL 1, MIA 1",
+   "gambly": "https://gambly.com/share-bet/wrzWtSrAzU2hyJRo1n7RKg",
+   "gambly_at": "2026-12-07 12:41 UTC"
   }
  ],
  "record": [
@@ -576,9 +100,9 @@
  ],
  "injuries": [],
  "misses": [
-  "129 lost legs:",
-  "by market: nhl Shots on Goal 27, nba Points 23, nfl Receiving Yards 12, nba Assists 10, nba Pts + Reb + Ast 7, nfl Passing Yards 7, nba Pts + Ast 6, nba Reb + Ast 6, nba Rebounds 6, nba ml 6, nfl Receptions 5, nfl ml 3, nhl Points 3, nba Pts + Reb 2, ncaaf team_under 2, nba Threes Made 1, nfl Anytime Touchdown Scorer 1, nfl Rushing Yards 1, nhl ml 1",
-  "games those legs were in went: under 81, over 46, unknown 2",
-  "Script legs lost: 32 -- by 1-2: 14, by 3-5: 5, by 6+: 13"
+  "132 lost legs:",
+  "by market: nhl Shots on Goal 27, nba Points 23, nfl Receiving Yards 13, nba Assists 11, nba Pts + Reb + Ast 7, nfl Passing Yards 7, nba Pts + Ast 6, nba Reb + Ast 6, nba Rebounds 6, nba ml 6, nfl Receptions 5, nfl ml 3, nhl Points 3, nba Pts + Reb 2, ncaaf team_under 2, nfl Rushing Yards 2, nba Threes Made 1, nfl Anytime Touchdown Scorer 1, nhl ml 1",
+  "games those legs were in went: under 83, over 47, unknown 2",
+  "Script legs lost: 34 -- by 1-2: 16, by 3-5: 5, by 6+: 13"
  ]
 }
