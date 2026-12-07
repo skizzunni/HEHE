@@ -14049,56 +14049,7 @@
     "nba": "2026-12-06T21:33:35+00:00",
     "nfl": "2026-12-06T20:18:23+00:00"
    },
-   "candidate_observations": {
-    "mex:401931987": {
-     "book": "FanDuel",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 77,
-     "current": {
-      "book": "FanDuel",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T02:02:44+00:00",
-      "conf": 77,
-      "dc": true,
-      "gate": {
-       "ok": false,
-       "what": "awaiting confirmed XIs"
-      },
-      "id": "mex:401931987",
-      "league": "mex",
-      "match": "MTY @ GDL",
-      "pick": "Guadalajara or draw",
-      "price": "-450",
-      "price_at": "2026-12-07T02:02:43+00:00",
-      "price_market": "double_chance",
-      "price_ref": "736.200136118:14552128",
-      "prob_at": "2026-12-07T02:02:21+00:00",
-      "rank": null,
-      "ready": false,
-      "reason": "awaiting confirmed XIs",
-      "side": "home",
-      "start": "2026-12-07T02:07Z"
-     },
-     "dc": true,
-     "fp": "6acf459eb5a7",
-     "gate": {
-      "ok": false,
-      "what": "awaiting confirmed XIs"
-     },
-     "id": "mex:401931987",
-     "league": "mex",
-     "match": "MTY @ GDL",
-     "pick": "Guadalajara or draw",
-     "price": "-450",
-     "price_at": "2026-12-07T02:02:43+00:00",
-     "price_market": "double_chance",
-     "price_ref": "736.200136118:14552128",
-     "side": "home",
-     "start": "2026-12-07T02:07Z",
-     "tip": "9:07 PM"
-    }
-   },
+   "candidate_observations": {},
    "frozen": [
     "nba",
     "nfl"
