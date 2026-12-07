@@ -364,6 +364,9 @@ def text(flags, asof=None, pending=()):
     return "\n".join([head] + wait + lines)
 
 
+CATCH_MARKETS = ("Receptions", "Receiving Yards", "Rush + Rec Yards")
+
+
 def nfl_qb_flags(legs, summary):
     """[(leg label, note)] for every NFL leg whose game has a QB listed Out / Doubtful /
     Questionable (checklist item 13: a QB change kills every leg on that team). summary(game
@@ -385,6 +388,13 @@ def nfl_qb_flags(legs, summary):
                 cache[gid] = []
         for team, name, st in cache[gid]:
             whose = "its own" if team == L.get("team") else "the other side's"
+            if (whose == "its own" and L.get("kind") == "prop" and st in ("Out", "Doubtful")
+                    and str(L.get("market") or "") in CATCH_MARKETS):
+                # Dec 6 post-mortem: McBride 5+ catches was 12/12 with Beck throwing; with the backup he saw 4
+                # targets. A pass-catcher's log was built with another QB -- the leg is off
+                out.append((L.get("label"), f"its own QB {name} ({team}) is {st} -- his catch numbers came with "
+                                            f"another QB throwing: take it off"))
+                continue
             out.append((L.get("label"), f"{whose} QB {name} ({team}) is {st} -- wait for the inactive list"))
     return out
 

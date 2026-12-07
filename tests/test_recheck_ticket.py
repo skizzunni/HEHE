@@ -507,5 +507,16 @@ class ScriptFlags(unittest.TestCase):
         self.assertNotIn("CMC 60+", out)
 
 
+class CatchQb(unittest.TestCase):
+    def test_receiver_with_his_qb_out_comes_off(self):
+        S = {"injuries": [{"team": {"abbreviation": "ARI"}, "injuries": [
+            {"athlete": {"displayName": "Carson Beck", "position": {"abbreviation": "QB"}}, "status": "Out"}]}]}
+        legs = [dict(lg="nfl", id="9", team="ARI", kind="prop", market="Receptions", label="McBride 5+"),
+                dict(lg="nfl", id="9", team="PHI", kind="prop", market="Receptions", label="Brown 5+")]
+        out = dict(R.nfl_qb_flags(legs, lambda gid: S))
+        self.assertIn("take it off", out["McBride 5+"])
+        self.assertIn("wait for the inactive list", out["Brown 5+"])
+
+
 if __name__ == "__main__":
     unittest.main()
