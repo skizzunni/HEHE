@@ -14,6 +14,27 @@ GOOD = {"label": "St. Louis Blues moneyline -212", "kind": "ml", "price": "-212"
 SOG = {"label": "Mark Scheifele: 2+ Shots on Goal -170", "kind": "prop", "lg": "nhl", "id": "3",
        "market": "Shots on Goal", "line_text": "2+", "price": "-170", "player": "Mark Scheifele", "line": 2.0}
 
+NOINJ = lambda lg, gid: {}  # noqa: E731
+
+
+class StatusTest(unittest.TestCase):
+    def test_out_and_questionable(self):
+        S = {"injuries": [{"injuries": [{"athlete": {"displayName": "Stephen Curry"}, "status": "Out"},
+                                        {"athlete": {"displayName": "Giannis Antetokounmpo"}, "status": "Day-To-Day"}]}]}
+        legs = [{"label": "Stephen Curry: 25+ Pts + Reb + Ast -265", "player": "Stephen Curry", "lg": "nba", "id": "1"},
+                {"label": "Giannis Antetokounmpo: 40+ PRA -330", "player": "Giannis Antetokounmpo", "lg": "nba", "id": "2"},
+                {"label": "Zion Williamson: 25+ PRA -360", "player": "Zion Williamson", "lg": "nba", "id": "1"}]
+        f = G.status_flags(legs, lambda lg, gid: S)
+        self.assertEqual(len(f), 2)
+        self.assertIn("is Out: off the ticket", f[0])
+        self.assertIn("is Day-To-Day: not on a ticket sent now", f[1])
+
+    def test_dead_feed_is_a_flag(self):
+        def boom(lg, gid):
+            raise OSError("down")
+        f = G.status_flags([{"label": "X 10+ -200", "player": "X", "lg": "nba", "id": "1"}], boom)
+        self.assertIn("not readable", f[0])
+
 
 class WhyTest(unittest.TestCase):
     def test_record_only_flagged(self):
@@ -37,16 +58,16 @@ class GateTest(unittest.TestCase):
             json.dump([REC, SOG], open(bad, "w"))
             json.dump([GOOD], open(ok, "w"))
             logs = lambda p: ["Mark Scheifele shotsTotal at least 2: ... -- THIN: shots"] if p == bad else []  # noqa: E731
-            flags = G.gate(bad, logs)
+            flags = G.gate(bad, logs, NOINJ)
             self.assertTrue(any(x.startswith("rule 31") for x in flags))
             self.assertTrue(any(x.startswith("log: ") for x in flags))
             self.assertTrue(any(x.startswith("why: ") for x in flags))
-            self.assertEqual(G.gate(ok, logs), [])
+            self.assertEqual(G.gate(ok, logs, NOINJ), [])
             import contextlib
             import io
             with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(G.main(["send_gate.py", ok], logs), 0)
-                self.assertEqual(G.main(["send_gate.py", bad, ok], logs), 1)
+                self.assertEqual(G.main(["send_gate.py", ok], logs, NOINJ), 0)
+                self.assertEqual(G.main(["send_gate.py", bad, ok], logs, NOINJ), 1)
 
     def test_folder_uses_current_tickets_only(self):
         with tempfile.TemporaryDirectory() as d:

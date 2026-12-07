@@ -9,6 +9,10 @@ miss. This runs on the CURRENT tickets only (publish_scripts.current), or the fi
 
   rules     ticket_rules.broken: 12, 13, 15, 23, 28, 31, 32 and the same/opposite-script checks
   logs      prop_hits: SHORT / THIN / SMALL SAMPLE / AVG ABOVE LINE / log not readable
+  status    ESPN's injury list for the game (summary "injuries"): a player leg whose player is Out or
+            Doubtful comes off; Questionable / Day-To-Day waits -- it can't go on a ticket sent once,
+            final (Dec 7 pre-work: FanDuel still listed Curry and RJ Barrett props with both Out,
+            and every other check passed them)
   why       a moneyline needs a matchup reason, not just a record (daily build check (f)): its
             "why" must name something about the game -- run game, turnovers, third downs, the
             goalie, rest, a player out -- and a "why" that is only records and numbers fails
@@ -50,6 +54,44 @@ def why_flags(legs):
     return out
 
 
+OFF = ("out", "doubtful", "suspended", "inactive")
+WAIT = ("questionable", "day-to-day", "game-time decision")
+
+
+def _summary(lg, gid):
+    import live_legs
+    return live_legs.fetch(lg, gid)
+
+
+def status_flags(legs, summary=_summary):
+    """Player legs whose player is on the game's injury list (Out/Doubtful = off, Questionable = wait)."""
+    import live_legs
+    out, cache = [], {}
+    for L in legs:
+        name = L.get("player")
+        if not name or not L.get("id") or not L.get("lg"):
+            continue
+        k = (L["lg"], str(L["id"]).split(":")[-1])
+        try:
+            if k not in cache:
+                cache[k] = summary(*k)
+        except Exception as e:                    # a dead feed is a flag, not a pass
+            out.append(f"status: {L.get('label')} -- injury list not readable ({type(e).__name__}); check by hand")
+            cache[k] = {}
+            continue
+        for t in cache[k].get("injuries") or []:
+            for i in t.get("injuries") or []:
+                if not live_legs._same((i.get("athlete") or {}).get("displayName", ""), name):
+                    continue
+                st = str(i.get("status") or "").lower()
+                if st in OFF:
+                    out.append(f"status: {L.get('label')} -- {name} is {i.get('status')}: off the ticket")
+                elif st in WAIT:
+                    out.append(f"status: {L.get('label')} -- {name} is {i.get('status')}: not on a ticket sent "
+                               "now; a later ticket once his status is final")
+    return out
+
+
 def targets(args):
     files = []
     for a in args:
@@ -61,24 +103,25 @@ def targets(args):
     return files
 
 
-def gate(path, logs=prop_hits.ticket):
+def gate(path, logs=prop_hits.ticket, summary=_summary):
     """[flag lines] for one ticket file."""
     with open(path) as f:
         legs = json.load(f)
     out = list(ticket_rules.broken(legs))
     out += [f"log: {x}" for x in prop_hits.flagged(logs(path))]
+    out += status_flags(legs, summary)
     out += why_flags(legs)
     return out
 
 
-def main(argv, logs=prop_hits.ticket):
+def main(argv, logs=prop_hits.ticket, summary=_summary):
     files = targets(argv[1:])
     if not files:
         print(__doc__)
         return 2
     bad = 0
     for p in files:
-        flags = gate(p, logs)
+        flags = gate(p, logs, summary)
         name = os.path.basename(p)
         if flags:
             bad += 1
