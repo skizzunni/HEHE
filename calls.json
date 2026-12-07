@@ -14317,7 +14317,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T18:45:42+00:00",
+      "checked_at": "2026-12-07T18:48:51+00:00",
       "conf": 98,
       "dc": false,
       "gate": {
@@ -14329,10 +14329,10 @@
       "match": "W&M @ MISS",
       "pick": "Ole Miss Rebels",
       "price": "-6500",
-      "price_at": "2026-12-07T18:37:00+00:00",
+      "price_at": "2026-12-07T18:48:32+00:00",
       "price_market": "moneyline",
       "price_ref": "35153442:0ML87583312_1",
-      "prob_at": "2026-12-07T18:37:00+00:00",
+      "prob_at": "2026-12-07T18:48:32+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -14367,8 +14367,8 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T18:45:42+00:00",
-      "conf": 71,
+      "checked_at": "2026-12-07T18:48:51+00:00",
+      "conf": 70,
       "dc": false,
       "gate": {
        "ok": true,
@@ -14378,11 +14378,11 @@
       "league": "nfl",
       "match": "DAL @ SEA",
       "pick": "Seattle Seahawks",
-      "price": "-277",
-      "price_at": "2026-12-07T18:37:00+00:00",
+      "price": "-272",
+      "price_at": "2026-12-07T18:48:32+00:00",
       "price_market": "moneyline",
       "price_ref": "34118020:0ML84695453_1",
-      "prob_at": "2026-12-07T18:37:00+00:00",
+      "prob_at": "2026-12-07T18:48:32+00:00",
       "rank": 2,
       "ready": false,
       "reason": "awaiting this game's price after its lineup/news change",
@@ -14390,7 +14390,7 @@
       "start": "2026-12-08T01:15Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "9ed07457c16e",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
@@ -14412,10 +14412,15 @@
        "event": "news",
        "t": "2026-12-07T18:45:42+00:00",
        "what": "no lineup gate for this league"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-07T18:48:51+00:00",
+       "what": "no lineup gate for this league"
       }
      ],
      "match": "DAL @ SEA",
-     "news_at": "2026-12-07T18:45:42+00:00",
+     "news_at": "2026-12-07T18:48:51+00:00",
      "pick": "Seattle Seahawks",
      "price": "-289",
      "price_at": "2026-12-07T13:04:09+00:00",
@@ -14436,7 +14441,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T18:45:42+00:00",
+      "checked_at": "2026-12-07T18:48:51+00:00",
       "conf": 71,
       "dc": false,
       "gate": {
@@ -14448,10 +14453,10 @@
       "match": "WSH @ VAN",
       "pick": "Washington Capitals",
       "price": "-285",
-      "price_at": "2026-12-07T18:37:00+00:00",
+      "price_at": "2026-12-07T18:48:32+00:00",
       "price_market": "moneyline",
       "price_ref": "35142806:0ML87558314_3",
-      "prob_at": "2026-12-07T18:37:00+00:00",
+      "prob_at": "2026-12-07T18:48:32+00:00",
       "rank": 3,
       "ready": false,
       "reason": "awaiting confirmed goalies (1 of 2)",
@@ -14459,7 +14464,7 @@
       "start": "2026-12-08T02:00Z"
      },
      "dc": false,
-     "fp": "44629ece461e",
+     "fp": "93eeb6488f05",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed goalies (1 of 2)"
@@ -14576,10 +14581,15 @@
        "event": "news",
        "t": "2026-12-07T18:45:42+00:00",
        "what": "awaiting confirmed goalies (1 of 2)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-07T18:48:51+00:00",
+       "what": "awaiting confirmed goalies (1 of 2)"
       }
      ],
      "match": "WSH @ VAN",
-     "news_at": "2026-12-07T18:45:42+00:00",
+     "news_at": "2026-12-07T18:48:51+00:00",
      "pick": "Washington Capitals",
      "price": "-285",
      "price_at": "2026-12-07T13:04:09+00:00",
@@ -14600,33 +14610,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T18:45:42+00:00",
+      "checked_at": "2026-12-07T18:48:51+00:00",
       "conf": 68,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (5 listed)"
       },
       "id": "nba:401937104",
       "league": "nba",
       "match": "CHA @ TOR",
       "pick": "Toronto Raptors",
       "price": "-237",
-      "price_at": "2026-12-07T18:37:00+00:00",
+      "price_at": "2026-12-07T18:48:32+00:00",
       "price_market": "moneyline",
       "price_ref": "35145312:0ML87563448_1",
-      "prob_at": "2026-12-07T18:37:00+00:00",
+      "prob_at": "2026-12-07T18:48:32+00:00",
       "rank": 4,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-08T00:30Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "472227d744fd",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (5 listed)"
      },
      "id": "nba:401937104",
      "league": "nba",
@@ -14645,10 +14655,15 @@
        "event": "news",
        "t": "2026-12-07T18:45:42+00:00",
        "what": "injury report not fetched or game summary unverifiable"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-07T18:48:51+00:00",
+       "what": "injury report checked (5 listed)"
       }
      ],
      "match": "CHA @ TOR",
-     "news_at": "2026-12-07T18:45:42+00:00",
+     "news_at": "2026-12-07T18:48:51+00:00",
      "pick": "Toronto Raptors",
      "price": "-237",
      "price_at": "2026-12-07T13:04:09+00:00",
@@ -14669,33 +14684,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T18:45:42+00:00",
+      "checked_at": "2026-12-07T18:48:51+00:00",
       "conf": 57,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (4 listed)"
       },
       "id": "nba:401937105",
       "league": "nba",
       "match": "BKN @ CHI",
       "pick": "Chicago Bulls",
       "price": "-148",
-      "price_at": "2026-12-07T18:37:00+00:00",
+      "price_at": "2026-12-07T18:48:32+00:00",
       "price_market": "moneyline",
       "price_ref": "35145441:0ML87564089_1",
-      "prob_at": "2026-12-07T18:37:00+00:00",
+      "prob_at": "2026-12-07T18:48:32+00:00",
       "rank": 5,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-08T01:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "9021b5c1ea41",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (4 listed)"
      },
      "id": "nba:401937105",
      "league": "nba",
@@ -14719,10 +14734,15 @@
        "event": "news",
        "t": "2026-12-07T18:45:42+00:00",
        "what": "injury report not fetched or game summary unverifiable"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-07T18:48:51+00:00",
+       "what": "injury report checked (4 listed)"
       }
      ],
      "match": "BKN @ CHI",
-     "news_at": "2026-12-07T18:45:42+00:00",
+     "news_at": "2026-12-07T18:48:51+00:00",
      "pick": "Chicago Bulls",
      "price": "-161",
      "price_at": "2026-12-07T13:04:09+00:00",
@@ -14736,7 +14756,7 @@
     }
    ],
    "candidate_news": {
-    "ita": "2026-12-07T18:45:42+00:00"
+    "ita": "2026-12-07T18:48:51+00:00"
    },
    "candidate_observations": {
     "ita:401875107": {
@@ -14747,7 +14767,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T18:45:42+00:00",
+      "checked_at": "2026-12-07T18:48:51+00:00",
       "conf": 81,
       "dc": true,
       "gate": {
@@ -14759,10 +14779,10 @@
       "match": "CAG @ FIO",
       "pick": "Fiorentina or draw",
       "price": "-600",
-      "price_at": "2026-12-07T18:37:20+00:00",
+      "price_at": "2026-12-07T18:45:41+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199032911:13731095",
-      "prob_at": "2026-12-07T18:37:01+00:00",
+      "prob_at": "2026-12-07T18:48:32+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -14770,7 +14790,7 @@
       "start": "2026-12-07T19:45Z"
      },
      "dc": true,
-     "fp": "6acf459eb5a7",
+     "fp": "4fcac47c2ac3",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed XIs"
@@ -14780,15 +14800,15 @@
      "log": [
       {
        "event": "news",
-       "t": "2026-12-07T18:45:42+00:00",
+       "t": "2026-12-07T18:48:51+00:00",
        "what": "awaiting confirmed XIs"
       }
      ],
      "match": "CAG @ FIO",
-     "news_at": "2026-12-07T18:45:42+00:00",
+     "news_at": "2026-12-07T18:48:51+00:00",
      "pick": "Fiorentina or draw",
      "price": "-600",
-     "price_at": "2026-12-07T18:37:20+00:00",
+     "price_at": "2026-12-07T18:45:41+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199032911:13731095",
      "side": "home",
@@ -14803,7 +14823,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T18:45:42+00:00",
+      "checked_at": "2026-12-07T18:48:51+00:00",
       "conf": 98,
       "dc": false,
       "gate": {
@@ -14815,10 +14835,10 @@
       "match": "W&M @ MISS",
       "pick": "Ole Miss Rebels",
       "price": "-6500",
-      "price_at": "2026-12-07T18:37:00+00:00",
+      "price_at": "2026-12-07T18:48:32+00:00",
       "price_market": "moneyline",
       "price_ref": "35153442:0ML87583312_1",
-      "prob_at": "2026-12-07T18:37:00+00:00",
+      "prob_at": "2026-12-07T18:48:32+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -14835,7 +14855,7 @@
      "match": "W&M @ MISS",
      "pick": "Ole Miss Rebels",
      "price": "-6500",
-     "price_at": "2026-12-07T18:37:00+00:00",
+     "price_at": "2026-12-07T18:48:32+00:00",
      "price_market": "moneyline",
      "price_ref": "35153442:0ML87583312_1",
      "side": "home",
@@ -14850,7 +14870,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T18:45:42+00:00",
+      "checked_at": "2026-12-07T18:48:51+00:00",
       "conf": 82,
       "dc": true,
       "gate": {
@@ -14862,10 +14882,10 @@
       "match": "RAN @ HIBS",
       "pick": "Rangers or draw",
       "price": "-700",
-      "price_at": "2026-12-07T18:37:20+00:00",
+      "price_at": "2026-12-07T18:45:41+00:00",
       "price_market": "double_chance",
       "price_ref": "736.200109402:13441352",
-      "prob_at": "2026-12-07T18:37:01+00:00",
+      "prob_at": "2026-12-07T18:48:32+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -14883,7 +14903,7 @@
      "match": "RAN @ HIBS",
      "pick": "Rangers or draw",
      "price": "-700",
-     "price_at": "2026-12-07T18:37:20+00:00",
+     "price_at": "2026-12-07T18:45:41+00:00",
      "price_market": "double_chance",
      "price_ref": "736.200109402:13441352",
      "side": "away",
@@ -14897,17 +14917,17 @@
     "nhl"
    ],
    "news": {
-    "nba": "2026-12-07T18:45:42+00:00",
-    "nfl": "2026-12-07T18:45:42+00:00",
-    "nhl": "2026-12-07T18:45:42+00:00"
+    "nba": "2026-12-07T18:48:51+00:00",
+    "nfl": "2026-12-07T18:48:51+00:00",
+    "nhl": "2026-12-07T18:48:51+00:00"
    },
    "shadow_watch": {
     "best_ceiling": null,
-    "checks": 68,
-    "last": "2026-12-07T18:45:42+00:00",
+    "checks": 69,
+    "last": "2026-12-07T18:48:51+00:00",
     "max_ready": 1,
     "reasons": {
-     "awaiting confirmed XIs": 144
+     "awaiting confirmed XIs": 146
     }
    }
   }
