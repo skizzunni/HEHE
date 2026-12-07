@@ -182,7 +182,7 @@ def size_note(n):
     """' -- LONG SHOT (18 legs)' past SHORT_LEGS legs, else ''. Dec 6, user: "stop selling me" -- a
     -300 leg still loses about 1 in 4, so a long ticket loses most days with every leg sound (Dec 6:
     about 15 legs won, 3 lost, every long ticket dead). The size is said on the ticket itself."""
-    return f" -- LONG SHOT ({n} legs)" if n > SHORT_LEGS else ""
+    return ""   # Dec 6, user: the leg count is his call -- no size label (rule 30)
 
 
 def ticket(name, legs, get=None, res=None, why=None, now=None):

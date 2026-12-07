@@ -150,9 +150,9 @@ class CurrentVersionTest(unittest.TestCase):
 
 
 class SizeNoteTest(unittest.TestCase):
-    def test_long_tickets_say_so(self):
-        self.assertEqual(P.size_note(3), "")
-        self.assertEqual(P.size_note(18), " -- LONG SHOT (18 legs)")
+    def test_no_size_label(self):
+        """rule 30 (Dec 6, user): the leg count is his call"""
+        self.assertEqual(P.size_note(18), "")
 
 
 class PriceNowTest(unittest.TestCase):
