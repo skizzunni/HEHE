@@ -8,6 +8,8 @@ send gate would let through on price, game log and injury list.
   status   the player is not on the game's ESPN injury list (Out/Doubtful off, Questionable waits)
   roster   the player is on tonight's ESPN roster for one of the two teams (a traded or released player
            is dead before tip), and the leg is saved with his team
+  goalie   NHL rule 21 (send_gate.goalie_flags): a game with a confirmed backup lists nothing; a game whose
+           starters are not both confirmed lists its candidates marked "WAITS for goalies"
   blowout  NBA checklist item 4 (send_gate.blowout_flags): no over on a 10+ favourite, no under on a 10+ dog
 
 A candidate is NOT a pick: each one still needs the build's checklist (matchup reason, same script,
@@ -90,12 +92,29 @@ def games(day):
     return out
 
 
-def main(argv, games_fn=games, report=H.report, summary=G._summary):
+def goalie_state(g, day, goalies):
+    """(blocked, note) for an NHL game: blocked when a confirmed backup starts (rule 21)."""
+    flags = goalies([dict(lg="nhl", id=str(g["id"]).split(":")[-1], label=g.get("match"))], day)
+    if any("off the ticket" in f for f in flags):
+        return True, "; ".join(f.split(" -- ", 1)[-1] for f in flags if "off the ticket" in f)
+    if flags:
+        return False, " (WAITS for goalies: " + "; ".join(f.split(" -- ", 1)[-1] for f in flags) + ")"
+    return False, ""
+
+
+def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None):
     import build_ticket as B
     day = B.resolve_day(argv[1] if len(argv) > 1 else None)
+    goalies = goalies or (lambda legs, d: G.goalie_flags(legs, d, summary))
     n = ok = 0
     for g in games_fn(day):
         lg = str(g["id"]).split(":")[0]
+        note = ""
+        if lg == "nhl" and any(in_window(lg, p) for p in g.get("props") or []):
+            blocked, note = goalie_state(g, day, goalies)
+            if blocked:
+                print(f"## {g.get('match')} ({lg}): 0 candidate(s) -- {note}")
+                continue
         passed = []
         for p in g.get("props") or []:
             if not in_window(lg, p):
@@ -109,7 +128,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary):
                 if team:
                     L["team"] = team
             if not check(L, report, summary):
-                passed.append(L["label"])
+                passed.append(L["label"] + note)
         ok += len(passed)
         print(f"## {g.get('match')} ({lg}): {len(passed)} candidate(s)")
         for x in passed:

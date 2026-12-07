@@ -57,5 +57,29 @@ class RosterTest(unittest.TestCase):
         self.assertIn("1 of 3 props", out)
 
 
+class GoalieTest(unittest.TestCase):
+    G = [{"id": "nhl:9", "match": "COL @ NYI",
+          "props": [{"name": "Mathew Barzal", "market": "Points", "line": "1+", "price": "-200"}]}]
+
+    def run_(self, flags):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            C.main(["candidates.py", "2026-12-07"], lambda d: self.G, lambda *a: "ok", lambda lg, gid: {},
+                   lambda legs, day: flags)
+        return buf.getvalue()
+
+    def test_backup_blocks_the_game(self):
+        out = self.run_(["goalie: COL @ NYI -- Colorado Avalanche starts Scott Wedgewood -- not the usual starter: rule 21, off the ticket"])
+        self.assertIn("0 candidate(s) -- Colorado Avalanche starts Scott Wedgewood", out)
+        self.assertNotIn("Barzal", out)
+
+    def test_unconfirmed_marks_waits(self):
+        out = self.run_(["goalie: COL @ NYI -- New York Islanders goalie Ilya Sorokin is Unconfirmed: waits for the confirmed starter"])
+        self.assertIn("Mathew Barzal: 1+ Points -200 (WAITS for goalies:", out)
+
+    def test_confirmed_starters_clean(self):
+        self.assertIn("Mathew Barzal: 1+ Points -200\n", self.run_([]))
+
+
 if __name__ == "__main__":
     unittest.main()
