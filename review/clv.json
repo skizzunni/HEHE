@@ -3,15 +3,15 @@
  "enough": true,
  "last": {
   "beat_close_pct": 55.0,
-  "brier_close": 0.1922,
-  "brier_published": 0.1973,
+  "brier_close": 0.19,
+  "brier_published": 0.1955,
   "dates": [
    "2026-11-23",
    "2026-12-06"
   ],
-  "logloss_close": 0.5675,
-  "logloss_published": 0.5812,
-  "mean_clv_pts": 0.06,
+  "logloss_close": 0.5622,
+  "logloss_published": 0.5772,
+  "mean_clv_pts": 0.04,
   "n": 300
  },
  "market_is_model": true,
@@ -15036,6 +15036,15 @@
    "published": 0.8,
    "won": 0
   },
+  "mls:401937447": {
+   "call": false,
+   "close": 0.6835,
+   "clv": 1.35,
+   "day": "2026-12-06",
+   "league": "mls",
+   "published": 0.67,
+   "won": 1
+  },
   "mls:401937455": {
    "call": false,
    "close": 0.6621,
@@ -18640,6 +18649,15 @@
    "day": "2026-12-06",
    "league": "nba",
    "published": 0.57,
+   "won": 0
+  },
+  "nba:401937099": {
+   "call": true,
+   "close": 0.7616,
+   "clv": -4.84,
+   "day": "2026-12-06",
+   "league": "nba",
+   "published": 0.81,
    "won": 0
   },
   "ncaab:401902276": {
@@ -36954,5 +36972,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-07T01:40+00:00"
+ "updated": "2026-12-07T01:46+00:00"
 }

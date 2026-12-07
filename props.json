@@ -71171,11 +71171,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.8509,
   "p_fair": 0.8596,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401937099|n:aj dybantsa|Points|10+": {
   "aid": null,
@@ -71187,11 +71189,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.8543,
   "p_fair": 0.9132,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 22.0
  },
  "nba:401937099|n:alex sarr|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -71203,11 +71207,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Alex Sarr",
   "p": 0.852,
   "p_fair": 0.9551,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 9.0
  },
  "nba:401937099|n:josh hart|Points|5+": {
   "aid": null,
@@ -71219,11 +71225,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Josh Hart",
   "p": 0.8587,
   "p_fair": 0.9587,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 15.0
  },
  "nba:401937099|n:josh hart|Pts + Ast|10+": {
   "aid": null,
@@ -71235,11 +71243,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Josh Hart",
   "p": 0.8522,
   "p_fair": 0.8982,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 19.0
  },
  "nba:401937099|n:karl anthony towns|Pts + Reb + Ast|30+": {
   "aid": null,
@@ -71251,11 +71261,13 @@
   "league": "nba",
   "line": "30+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Karl-Anthony Towns",
   "p": 0.8435,
   "p_fair": 0.8444,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 35.0
  },
  "nba:401937099|n:kyshawn george|Threes Made|1+": {
   "aid": null,
@@ -71267,11 +71279,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Kyshawn George",
   "p": 0.8539,
   "p_fair": 0.8991,
   "price": "-1400",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401937099|n:landry shamet|Threes Made|1+": {
   "aid": null,
@@ -71283,11 +71297,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Landry Shamet",
   "p": 0.8445,
   "p_fair": 0.8892,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nba:401937099|n:mikal bridges|Pts + Ast|10+": {
   "aid": null,
@@ -71299,11 +71315,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Mikal Bridges",
   "p": 0.8522,
   "p_fair": 0.9073,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 19.0
  },
  "nba:401937099|n:og anunoby|Points|10+": {
   "aid": null,
@@ -71319,7 +71337,9 @@
   "p": 0.8527,
   "p_fair": 0.9109,
   "price": "-1100",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401937099|n:trae young|Points|5+": {
   "aid": null,
@@ -71330,11 +71350,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8732,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 15.0
  },
  "nba:401937099|n:trae young|Threes Made|1+": {
   "aid": null,
@@ -71346,11 +71368,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8387,
   "p_fair": 0.8867,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401937101|n:aday mara|Rebounds|4+": {
   "aid": null,
