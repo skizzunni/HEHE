@@ -473,6 +473,9 @@ class RuleBreaks(unittest.TestCase):
         legs = [dict(kind="prop", label="Maxey 25+ -200", player="Maxey", market="Points", line_text="25+", price="-200")]
         self.assertIn("now breaks rule 32", R.price_check(legs, {("Maxey", "Points", "25+"): "-175"})[0][1])
         self.assertIn("rule 32", R.rule_breaks("x", "ml", -170))
+        self.assertIn('candidates.py <date> --player "Ryan Flournoy"',
+                      R.rule_breaks("Ryan Flournoy: 20+ Receiving Yards -188", "prop", -182))
+        self.assertNotIn("candidates.py", R.rule_breaks("x", "ml", -170))
         self.assertEqual(R.rule_breaks("x", "prop", -186), "")
         self.assertEqual(R.rule_breaks("x", "prop", -170, "-160"), "")   # saved there already: not news
 

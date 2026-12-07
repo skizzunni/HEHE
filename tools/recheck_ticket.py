@@ -162,15 +162,18 @@ def rule_breaks(label, kind, now, was=None):
         return ""
     if was is not None and rule_breaks(label, kind, was):
         return ""   # it broke the rule when saved (a board ticket, not a hand-built one): the move is not news
+    # Dec 7 1:30 PM: Flournoy 20+ drifted to -182; his other lines were found by hand
+    alt = (f' (his other lines: candidates.py <date> --player "{str(label).split(":")[0].strip()}")'
+           if kind == "prop" and ":" in str(label) else "")
     if p < T.FILLER:
-        return f" -- now breaks rule 15 (shorter than {T.FILLER} is filler): take it off"
+        return f" -- now breaks rule 15 (shorter than {T.FILLER} is filler): take it off" + alt
     if kind == "ml" and p > T.CLOSE_ML:
         return f" -- now breaks rule 12 (moneyline closer than {T.CLOSE_ML}): take it off"
     if kind != "ml" and p >= 100:
         return " -- now breaks rule 28 (plus money): take it off"
     if T.MID < p < 100:
         # Dec 7: rule 32 -- the scripts' legs longer than -186 ran short of their price in both halves
-        return f" -- now breaks rule 32 (longer than {T.MID}): take it off or take a shorter line"
+        return f" -- now breaks rule 32 (longer than {T.MID}): take it off or take a shorter line" + alt
     return ""
 
 
