@@ -91406,11 +91406,13 @@
   "league": "nfl",
   "line": "175+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Bo Nix",
   "p": 0.6956,
   "p_fair": 0.6619,
   "price": "-230",
-  "status": "open"
+  "status": "won",
+  "value": 258.0
  },
  "nfl:401873103|n:caleb douglas|Receiving Yards|15+": {
   "aid": null,
@@ -91422,11 +91424,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Caleb Douglas",
   "p": 0.8422,
   "p_fair": 0.8134,
   "price": "-650",
-  "status": "open"
+  "status": "won",
+  "value": 70.0
  },
  "nfl:401873103|n:caleb douglas|Receiving Yards|20+": {
   "aid": null,
@@ -91438,11 +91442,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Caleb Douglas",
   "p": 0.7775,
   "p_fair": 0.7596,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 70.0
  },
  "nfl:401873103|n:courtland sutton|Receiving Yards|10+": {
   "aid": null,
@@ -91458,7 +91464,9 @@
   "p": 0.7775,
   "p_fair": 0.7954,
   "price": "-400",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nfl:401873103|n:jaylen waddle|Receiving Yards|15+": {
   "aid": null,
@@ -91470,11 +91478,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Jaylen Waddle",
   "p": 0.8503,
   "p_fair": 0.817,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 44.0
  },
  "nfl:401873103|n:jaylen waddle|Receptions|2+": {
   "aid": null,
@@ -91486,11 +91496,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Jaylen Waddle",
   "p": 0.8514,
   "p_fair": 0.8531,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873103|n:jonah coleman|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -91502,11 +91514,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Jonah Coleman",
   "p": 0.5973,
   "p_fair": null,
   "price": "-240",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873103|n:kyle mccord|Passing Yards|100+": {
   "aid": null,
@@ -91518,11 +91532,13 @@
   "league": "nfl",
   "line": "100+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Kyle McCord",
   "p": 0.8445,
   "p_fair": 0.8466,
   "price": "-550",
-  "status": "open"
+  "status": "won",
+  "value": 162.0
  },
  "nfl:401873103|n:ollie gordon|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -91534,11 +91550,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Ollie Gordon II",
   "p": 0.2513,
   "p_fair": null,
   "price": "+210",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873104|n:darius cooper|Receiving Yards|10+": {
   "aid": null,

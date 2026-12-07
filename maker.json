@@ -24882,6 +24882,7 @@
    "cost": 0.9115,
    "edge": 0.0082,
    "fair": 0.919,
+   "fill": "queue",
    "id": "nfl:401873103",
    "label": "Denver Broncos",
    "league": "nfl",
@@ -24894,8 +24895,9 @@
     "team": "Denver Broncos"
    },
    "start": "2026-12-06T21:05Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC06MIADEN-DEN"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC06MIADEN-DEN",
+   "won": 1
   },
   "KXNFLGAME-26DEC06PHIARI-PHI|YES": {
    "ask": 0.66,
@@ -28074,6 +28076,7 @@
    "cost": 0.5144,
    "edge": 0.0053,
    "fair": 0.5171,
+   "fill": "strict",
    "id": "nfl:401873105",
    "label": "under 44.5",
    "league": "nfl",
@@ -28086,8 +28089,9 @@
     "t": "under"
    },
    "start": "2026-12-06T21:25Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC06BUFNE-45"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC06BUFNE-45",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC06CARMIN-45|YES": {
    "ask": 0.51,
