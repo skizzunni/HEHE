@@ -15,7 +15,10 @@ send gate would let through on price, game log and injury list.
 
 Each game's candidates print best first, by room: the lower of the season and last-10 hit rates minus
 the price's implied chance (the ranking Dec 7's ticket was built from by hand). Room is a sort order, not
-a reason: the build still needs a matchup reason for every leg.
+a reason: the build still needs a matchup reason for every leg. Tested Dec 7 on 260 graded props at -186 to
+-400 (the Dec 1-6 ticket legs and the board's priced lines, logs cut at the game date): room +0.10 or more
+won 6/8 then 15/25 vs 5.3 / 17.6 priced, room 0 to 0.10 23/31 then 21/33 vs 20.7 / 20.8, room under 0
+64/91 then 46/72 vs 61.4 / 44.6 -- a high room did NOT beat the price (README 2026-12-07).
 
 A candidate is NOT a pick: each one still needs the build's checklist (matchup reason, same script,
 goalie for NHL, blowout minutes). Dec 7 pre-work did this by hand for 251 props (107 passed, and two

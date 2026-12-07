@@ -1831,6 +1831,15 @@ under 70% 68/98 then 58/98 (z +0.5 / -1.6), 70-80% 127/161 then 136/161
 short in both halves; nothing changes. The review prints it daily
 (dc_band_line).
 
+**Checked, not adopted: "room" (lower of season / last-10 hit rate minus the price) as a pick signal (2026-12-07).**
+260 graded props at -186 to -400: the Dec 1-6 ticket legs and the board's priced FanDuel lines, each
+player's log cut at the game date, split at Dec 1. Room +0.10 or more 6/8 then 15/25 vs 5.3 / 17.6
+priced (z +0.5 / -1.2); 0 to 0.10 23/31 then 21/33 vs 20.7 / 20.8 (z +0.9 / +0.1); under 0 64/91 then
+46/72 vs 61.4 / 44.6 (z +0.6 / +0.3). On the ticket legs alone the top band went 0/4 then 12/18 vs 2.3 /
+13.2. A log that clears the line more often than the price says does not, by itself, beat the price --
+FanDuel prices the log already. candidates.py keeps room as a sort order only; a leg still needs a reason
+about the game (minutes, matchup, role) that the price may not carry.
+
 **Checked, not adopted: home vs away side on board picks (2026-12-07, build checklist item 19).**
 1,175 graded board picks with a market chance, split at Nov 7, won vs the market's chance for our side.
 Away 122/186 then 180/253 vs 120.4 / 164.6 (z +0.3 / +2.1); home 255/356 then 267/380 vs 245.1 / 272.3
