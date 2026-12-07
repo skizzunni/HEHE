@@ -75,6 +75,28 @@ class GoalieTest(unittest.TestCase):
         self.assertTrue(G._day("work/slate_dec07/ticket_script.json").endswith("-12-07"))
 
 
+class BlowoutTest(unittest.TestCase):
+    S = {"pickcenter": [{"details": "OKC -12.5"}]}
+
+    def test_over_on_big_favourite_and_under_on_big_dog(self):
+        legs = [{"label": "SGA: 25+ Points -300", "lg": "nba", "id": "1", "player": "SGA", "team": "OKC", "line_text": "25+"},
+                {"label": "Sabonis: Under 20.5 Points -250", "lg": "nba", "id": "1", "player": "Sabonis", "team": "SAC",
+                 "line_text": "U20.5"},
+                {"label": "Holmgren: Under 15.5 Points -250", "lg": "nba", "id": "1", "player": "Holmgren", "team": "OKC",
+                 "line_text": "U15.5"},
+                {"label": "Murray: 20+ Points -250", "lg": "nba", "id": "1", "player": "Murray", "team": "SAC", "line_text": "20+"}]
+        f = G.blowout_flags(legs, lambda lg, gid: self.S)
+        self.assertEqual(len(f), 2)
+        self.assertIn("SGA", f[0])
+        self.assertIn("Sabonis", f[1])
+
+    def test_small_spread_and_unparsed(self):
+        leg = [{"label": "X: 20+ -250", "lg": "nba", "id": "1", "player": "X", "team": "GS"}]
+        self.assertEqual(G.blowout_flags(leg, lambda lg, gid: {"pickcenter": [{"details": "GS -3.5"}]}), [])
+        self.assertEqual(G.blowout_flags(leg, lambda lg, gid: {"pickcenter": [{"details": "EVEN"}]}), [])
+        self.assertEqual(G.spread_of({"pickcenter": [{"details": "GS -3.5"}]}), ("GS", 3.5))
+
+
 class WhyTest(unittest.TestCase):
     def test_record_only_flagged(self):
         f = G.why_flags([REC, GOOD])

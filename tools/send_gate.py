@@ -16,6 +16,8 @@ miss. This runs on the CURRENT tickets only (publish_scripts.current), or the fi
   goalie    rule 21 / build check (g): every NHL leg needs both starters Confirmed on DailyFaceoff
             (otherwise it waits for a later ticket), and comes off when either team starts a goalie who
             is not its usual starter -- the lineup watcher knew this, the send step did not
+  blowout   build checklist item 4 (NBA): no player over on a team favoured by 10+ and no player under on a
+            10+ underdog -- the starters sit the fourth quarter of a rout (spread from ESPN's pickcenter)
   why       a moneyline needs a matchup reason, not just a record (daily build check (f)): its
             "why" must name something about the game -- run game, turnovers, third downs, the
             goalie, rest, a player out -- and a "why" that is only records and numbers fails
@@ -151,6 +153,42 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
     return out
 
 
+BLOWOUT = 10
+
+
+def spread_of(summary):
+    """(favourite abbreviation, points) from ESPN's pickcenter 'GS -3.5', or (None, None)."""
+    for p in summary.get("pickcenter") or []:
+        m = re.match(r"\s*([A-Z]{2,4})\s+-(\d+(?:\.\d+)?)\s*$", str(p.get("details") or ""))
+        if m:
+            return m.group(1), float(m.group(2))
+    return None, None
+
+
+def blowout_flags(legs, summary=_summary):
+    """Checklist item 4 on NBA player legs saved with their team."""
+    out, cache = [], {}
+    for L in legs:
+        if L.get("lg") != "nba" or not L.get("player") or not L.get("team") or not L.get("id"):
+            continue
+        gid = str(L["id"]).split(":")[-1]
+        try:
+            if gid not in cache:
+                cache[gid] = spread_of(summary("nba", gid))
+        except Exception:
+            cache[gid] = (None, None)
+        fav, pts = cache[gid]
+        if not fav or pts < BLOWOUT:
+            continue
+        under = "under" in str(L.get("label")).lower() or str(L.get("line_text") or "").lower().startswith("u")
+        mine = str(L["team"]).upper() == fav
+        if mine and not under:
+            out.append(f"blowout: {L.get('label')} -- {fav} is favoured by {pts:g}: no player over on a 10+ favourite (item 4)")
+        elif not mine and under:
+            out.append(f"blowout: {L.get('label')} -- his team is a {pts:g}-point underdog: no player under on a 10+ dog (item 4)")
+    return out
+
+
 def targets(args):
     files = []
     for a in args:
@@ -178,6 +216,7 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     out = list(ticket_rules.broken(legs))
     out += [f"log: {x}" for x in prop_hits.flagged(logs(path))]
     out += status_flags(legs, summary)
+    out += blowout_flags(legs, summary)
     out += (goalies or (lambda legs, day: goalie_flags(legs, day, summary)))(legs, _day(path))
     out += why_flags(legs)
     return out
