@@ -46,6 +46,17 @@ class TicketRules(unittest.TestCase):
                          ["rule 28: plus-money leg Jalen Johnson: 25+ Points +136",
                           "rule 28: plus-money leg Utah @ LA Over 6.5 +104"])
 
+    def test_soccer_away_or_draw(self):
+        away = {"label": "Wolfsburg or draw -300", "kind": "dc", "lg": "ger2", "id": "1", "price": "-300", "side": "away"}
+        home = dict(away, label="Newcastle or draw -300", side="home", id="2")
+        bare = dict(away, label="Getafe or draw -280", id="3")
+        del bare["side"]
+        b = R.broken([away, home, bare])
+        self.assertEqual([x.split(" -- ")[0] for x in b if x.startswith("rule 33")],
+                         ["rule 33: away 'or draw' favourite Wolfsburg or draw -300",
+                          "rule 33: soccer leg Getafe or draw -280 has no side saved"])
+        self.assertFalse(R.broken([{"label": "Boston Celtics or draw?", "lg": "nba", "id": "4", "price": "-250"}]))
+
     def test_mid_price_leg(self):
         b = R.broken([{"label": "Tyrese Maxey: 25+ Points -125", "kind": "prop", "price": "-125", "id": "1", "lg": "nba"},
                       {"label": "New York Islanders ML -178", "kind": "ml", "price": "-178", "id": "2", "lg": "nhl"},

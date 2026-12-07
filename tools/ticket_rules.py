@@ -10,6 +10,8 @@
   rule 23  one line per player per ticket (the higher of two lines lost 5 of 6)
   rule 32  no leg priced longer than -186 (under 65% implied): the scripts' -100 to -186 legs went 13/24
            then 7/18 against 14.2 and 10.4 implied (Dec 1-3 / Dec 4-6); -186 to -400 went 27/38 vs 27.6
+  rule 33  no soccer away "or draw" favourite (board, -250 to -400: 35/52 then 84/116 vs 76% implied,
+           short in both halves); a soccer leg must carry side "home"/"away" or it is flagged
   rule 31  no NHL shots-on-goal over: 2+ shots at -150 to -400 hit 68% then 71% against 77%
            implied (547 settled lines), and the last-10 room check of rule 18 did not save it
   same script / opposite script (checklist item 6, Dec 5 post-mortems): a game over with a player
@@ -34,6 +36,7 @@ import sys
 
 PER_GAME = 2
 CLOSE_ML = -150
+CORE = ("nba", "nfl", "nhl", "mlb", "ncaab", "ncaaf", "wnba", "ufc", "atp", "wta", "golf", None)
 MID = -186      # rule 32: a leg longer than this (under 65% implied) is off a script
 FILLER = -400     # rule 15: no "Curry 1+ three" legs -- shorter than this is filler, not a pick
 
@@ -109,6 +112,12 @@ def broken(legs):
         if p is not None and MID < p < 100 and not (L.get("kind") == "ml" and p > CLOSE_ML):
             out.append(f"rule 32: {L.get('label')} is priced longer than {MID} -- the scripts' legs there ran "
                        "short of their price in both halves; take a shorter line")
+        if L.get("lg") not in CORE and "or draw" in str(L.get("label")).lower():
+            side = L.get("side") or L.get("myside")
+            if side == "away":
+                out.append(f"rule 33: away 'or draw' favourite {L.get('label')} -- short of its price in both halves")
+            elif side != "home":
+                out.append(f"rule 33: soccer leg {L.get('label')} has no side saved -- save side home/away")
         if p is not None and p < FILLER:
             out.append(f"rule 15: filler leg shorter than {FILLER} {L.get('label')}")
     return out
@@ -274,7 +283,7 @@ def main(argv):
     for name, b in res.items():
         for x in b:
             print(f"{name}: {x}")
-    print("tickets OK by every coded rule (12, 13, 15, 23, 28, 31, 32, same/opposite script, UFC 12/19/20)" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
+    print("tickets OK by every coded rule (12, 13, 15, 23, 28, 31, 32, 33, same/opposite script, UFC 12/19/20)" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
     return 1 if res else 0
 
 

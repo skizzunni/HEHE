@@ -216,6 +216,14 @@ have picked it, you shouldn't have added it."
    legs (rule 30: as many as it takes; rule 15 still bars shorter than -400). Coded: ticket_rules.py "rule 32"
    (moneylines closer than -150 stay under rule 12, plus money under rule 28); recheck_ticket.py names a leg that
    drifts past -186 by bet time ("now breaks rule 32").
+33. **Soccer: no away "or draw" favourite; moneyline favourites at -250 to -400 are allowed** (Dec 7 audit B,
+   ledger.json, every settled soccer board pick by its price, split at Oct 31). Away "or draw" at -250 to -400: 35/52
+   (67%) then 84/116 (72%) against 76% implied -- short in both halves, so build checklist item 11's away-or-draw ban is
+   now backed by the record and coded (ticket_rules.py "rule 33"; a soccer leg must be saved with side "home" or
+   "away"). Item 11's other half -- no soccer moneyline favourite at -250 or shorter -- was never studied and the record
+   runs the other way: soccer moneylines at -250 to -400 went 72/85 (85%) then 99/127 (78%) against 75% implied, ahead
+   in both halves (away 25/28 and 20/23). That ban is lifted: such a leg is judged like any other (matchup reason, rule
+   32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
 ### 2026-12-06, late ticket -- Mark Scheifele 2+ shots on goal -170 (lost)
@@ -478,3 +486,4 @@ have picked it, you shouldn't have added it."
 - 2026-12-07 01:25, C slate pre-work: pulled every FanDuel prop in the -186 to -400 window on today's 9 NBA/NFL/NHL games (251) and ran the log checks: 107 pass, 144 flagged (dec07_propcheck.txt, dec07_hcap.md). Found: Curry, RJ Barrett and Kawhi are Out and FanDuel still prices their props -- Curry 25+ PRA -265 and Barrett 20+ PRA -295 passed every gate check, because send_gate had no injury check. Shipped: send_gate.py reads the game's ESPN injury list -- Out/Doubtful = off, Questionable/Day-To-Day = not on a ticket sent now, an unreadable feed = flag; tests; verified live (flags Curry, passes Zion).
 - 2026-12-07 02:25, D tool reliability: ran send_gate, live_legs and the publish step on Dec 6. Gap: rule 21 (goalies) lived only in lineup_watch.py, a background watcher -- the send step and publish never checked a starter, the way Suzuki nearly went out against OTT's backup Ersson on Dec 6. Shipped: send_gate.py goalie check on every NHL leg (both DailyFaceoff starters Confirmed or the leg waits; a confirmed non-usual starter = off; unreadable feed or missing game = flag); tests; run live on Dec 7 (all 8 starters Unconfirmed at 02:25, every NHL leg waits).
 - 2026-12-07 03:25, E checklist gaps: ran ticket_rules + the moneyline reason check over every lost leg Dec 1-6; after rules 31-32, 10 losses still pass every coded check. Two were build checks written but not coded: McCarthy U1.5 TDs (rule 29 -- prop_hits SMALL SAMPLE already catches it) and VanVleet 2+ threes -330 (check (e): shot model 77% vs 77% implied was printed as information and blocked nothing). Shipped: prop_hits "NO MODEL ROOM" flag (threes over with the shot model at or under the price's implied) in FLAGS, so --ticket, send_gate and candidates.py all stop it; test. Checked and NOT adopted: a matchup-reason requirement on props -- props with a log-only reason went 9-2 (7.7 implied) vs 10-7 (12.1) with a matchup reason, so streak reasons are not the problem. McBride/Cook/Mitchell/AD 20-25+ remain uncaught by code; their post-mortems stand.
+- 2026-12-07 04:25, B board ledger: soccer, since 3 of yesterday's sweep losses were soccer favourites. By market price, split at Oct 31: away "or draw" at -250 to -400 short in both halves (67%/72% vs 76%) -- shipped rule 33 in ticket_rules.py + test (also flags a soccer leg saved without a side). Moneyline favourites at -250 to -400 AHEAD in both halves (85%/78% vs 75%), so build checklist item 11's untested ban on them is lifted in LESSONS rule 33. Home "or draw" level: no rule.
