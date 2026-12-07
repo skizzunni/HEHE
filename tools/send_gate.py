@@ -13,6 +13,9 @@ miss. This runs on the CURRENT tickets only (publish_scripts.current), or the fi
             Doubtful comes off; Questionable / Day-To-Day waits -- it can't go on a ticket sent once,
             final (Dec 7 pre-work: FanDuel still listed Curry and RJ Barrett props with both Out,
             and every other check passed them)
+  goalie    rule 21 / build check (g): every NHL leg needs both starters Confirmed on DailyFaceoff
+            (otherwise it waits for a later ticket), and comes off when either team starts a goalie who
+            is not its usual starter -- the lineup watcher knew this, the send step did not
   why       a moneyline needs a matchup reason, not just a record (daily build check (f)): its
             "why" must name something about the game -- run game, turnovers, third downs, the
             goalie, rest, a player out -- and a "why" that is only records and numbers fails
@@ -92,6 +95,62 @@ def status_flags(legs, summary=_summary):
     return out
 
 
+def _goalie_rows(day):
+    import nhl_goalies
+    return nhl_goalies.parse(nhl_goalies.fetch(day))
+
+
+def _rosters():
+    import nhl_goalies
+    return nhl_goalies.team_goalies()
+
+
+def _teams(summary):
+    comp = ((summary.get("header") or {}).get("competitions") or [{}])[0]
+    return [(c.get("team") or {}).get("displayName") for c in comp.get("competitors") or []]
+
+
+def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_rosters, flag_fn=None):
+    """Rule 21 on every NHL leg: both starters Confirmed and neither a backup."""
+    import nhl_goalies as NG
+    nhl = [L for L in legs if L.get("lg") == "nhl" and L.get("id")]
+    if not nhl:
+        return []
+    try:
+        rows, rosters = rows_fn(day), rosters_fn()
+    except Exception as e:
+        return [f"goalie: starters not readable ({type(e).__name__}) -- every NHL leg waits for a by-hand check"]
+    flag_fn = flag_fn or NG.flag
+    out, seen = [], {}
+    for L in nhl:
+        gid = str(L["id"]).split(":")[-1]
+        if gid not in seen:
+            try:
+                teams = _teams(summary("nhl", gid))
+            except Exception:
+                teams = []
+            notes = []
+            row = next((r for r in rows if {NG.slug(r.get("away")), NG.slug(r.get("home"))}
+                        == {NG.slug(t) for t in teams if t}), None) if teams else None
+            if not row:
+                notes.append("no DailyFaceoff starters for this game: waits for a by-hand goalie check")
+            else:
+                for side in ("away", "home"):
+                    g, st = row.get(side + "_goalie"), row.get(side + "_status") or "Unconfirmed"
+                    if st != "Confirmed":
+                        notes.append(f"{row.get(side)} goalie {g or '?'} is {st}: waits for the confirmed starter")
+                        continue
+                    try:
+                        f = flag_fn(g, rosters.get(row.get(side)))
+                    except Exception:
+                        f = ""
+                    if "not the usual starter" in f or "NOT among" in f:
+                        notes.append(f"{row.get(side)} starts {g}{f}: rule 21, off the ticket")
+            seen[gid] = notes
+        out += [f"goalie: {L.get('label')} -- {n}" for n in seen[gid]]
+    return out
+
+
 def targets(args):
     files = []
     for a in args:
@@ -103,25 +162,35 @@ def targets(args):
     return files
 
 
-def gate(path, logs=prop_hits.ticket, summary=_summary):
+def _day(path):
+    import datetime as dt
+    m = re.search(r"slate_([a-z]{3})(\d{2})", path)
+    if not m:
+        return dt.date.today().isoformat()
+    mon = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].index(m.group(1)) + 1
+    return f"{dt.date.today().year}-{mon:02d}-{m.group(2)}"
+
+
+def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     """[flag lines] for one ticket file."""
     with open(path) as f:
         legs = json.load(f)
     out = list(ticket_rules.broken(legs))
     out += [f"log: {x}" for x in prop_hits.flagged(logs(path))]
     out += status_flags(legs, summary)
+    out += (goalies or (lambda legs, day: goalie_flags(legs, day, summary)))(legs, _day(path))
     out += why_flags(legs)
     return out
 
 
-def main(argv, logs=prop_hits.ticket, summary=_summary):
+def main(argv, logs=prop_hits.ticket, summary=_summary, goalies=None):
     files = targets(argv[1:])
     if not files:
         print(__doc__)
         return 2
     bad = 0
     for p in files:
-        flags = gate(p, logs, summary)
+        flags = gate(p, logs, summary, goalies)
         name = os.path.basename(p)
         if flags:
             bad += 1

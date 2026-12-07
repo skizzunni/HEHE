@@ -15,6 +15,7 @@ SOG = {"label": "Mark Scheifele: 2+ Shots on Goal -170", "kind": "prop", "lg": "
        "market": "Shots on Goal", "line_text": "2+", "price": "-170", "player": "Mark Scheifele", "line": 2.0}
 
 NOINJ = lambda lg, gid: {}  # noqa: E731
+NOG = lambda legs, day: []  # noqa: E731
 
 
 class StatusTest(unittest.TestCase):
@@ -34,6 +35,44 @@ class StatusTest(unittest.TestCase):
             raise OSError("down")
         f = G.status_flags([{"label": "X 10+ -200", "player": "X", "lg": "nba", "id": "1"}], boom)
         self.assertIn("not readable", f[0])
+
+
+class GoalieTest(unittest.TestCase):
+    SUM = {"header": {"competitions": [{"competitors": [{"team": {"displayName": "Winnipeg Jets"}},
+                                                         {"team": {"displayName": "Anaheim Ducks"}}]}]}}
+    LEG = {"label": "Kyle Connor: 1+ Points -250", "lg": "nhl", "id": "401892875", "kind": "prop"}
+
+    def rows(self, away_st="Confirmed", home_st="Confirmed"):
+        return lambda day: [dict(away="Winnipeg Jets", home="Anaheim Ducks", away_goalie="Eric Comrie",
+                                 away_status=away_st, home_goalie="Lukas Dostal", home_status=home_st)]
+
+    def run_(self, rows, flag=lambda g, r: ""):
+        return G.goalie_flags([self.LEG], "2026-12-06", lambda lg, gid: self.SUM, rows, lambda: {}, flag)
+
+    def test_unconfirmed_waits(self):
+        f = self.run_(self.rows(home_st="Likely"))
+        self.assertEqual(len(f), 1)
+        self.assertIn("Anaheim Ducks goalie Lukas Dostal is Likely: waits", f[0])
+
+    def test_confirmed_backup_is_off(self):
+        f = self.run_(self.rows(), lambda g, r: " -- not the usual starter (3 starts; X has 20)" if g == "Eric Comrie" else "")
+        self.assertEqual(len(f), 1)
+        self.assertIn("Winnipeg Jets starts Eric Comrie", f[0])
+        self.assertIn("rule 21, off the ticket", f[0])
+
+    def test_both_usual_and_confirmed_pass(self):
+        self.assertEqual(self.run_(self.rows()), [])
+
+    def test_missing_game_and_dead_feed(self):
+        self.assertIn("no DailyFaceoff starters", self.run_(lambda day: [])[0])
+
+        def boom(day):
+            raise OSError("down")
+        self.assertIn("starters not readable", self.run_(boom)[0])
+        self.assertEqual(G.goalie_flags([{"lg": "nba", "id": "1"}], "d", rows_fn=boom), [])
+
+    def test_day_from_folder(self):
+        self.assertTrue(G._day("work/slate_dec07/ticket_script.json").endswith("-12-07"))
 
 
 class WhyTest(unittest.TestCase):
@@ -58,16 +97,16 @@ class GateTest(unittest.TestCase):
             json.dump([REC, SOG], open(bad, "w"))
             json.dump([GOOD], open(ok, "w"))
             logs = lambda p: ["Mark Scheifele shotsTotal at least 2: ... -- THIN: shots"] if p == bad else []  # noqa: E731
-            flags = G.gate(bad, logs, NOINJ)
+            flags = G.gate(bad, logs, NOINJ, NOG)
             self.assertTrue(any(x.startswith("rule 31") for x in flags))
             self.assertTrue(any(x.startswith("log: ") for x in flags))
             self.assertTrue(any(x.startswith("why: ") for x in flags))
-            self.assertEqual(G.gate(ok, logs, NOINJ), [])
+            self.assertEqual(G.gate(ok, logs, NOINJ, NOG), [])
             import contextlib
             import io
             with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(G.main(["send_gate.py", ok], logs, NOINJ), 0)
-                self.assertEqual(G.main(["send_gate.py", bad, ok], logs, NOINJ), 1)
+                self.assertEqual(G.main(["send_gate.py", ok], logs, NOINJ, NOG), 0)
+                self.assertEqual(G.main(["send_gate.py", bad, ok], logs, NOINJ, NOG), 1)
 
     def test_folder_uses_current_tickets_only(self):
         with tempfile.TemporaryDirectory() as d:
