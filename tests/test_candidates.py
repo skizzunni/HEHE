@@ -40,5 +40,22 @@ class MainTest(unittest.TestCase):
         self.assertIn("1 of 3 props", out)
 
 
+class RosterTest(unittest.TestCase):
+    def test_off_roster_and_blowout(self):
+        g = [{"id": "nba:1", "match": "SAC @ OKC", "teams": {"shai gilgeous-alexander": "OKC", "zach lavine": "SAC"},
+              "props": [{"name": "Shai Gilgeous-Alexander", "market": "Points", "line": "25+", "price": "-300"},
+                        {"name": "Zach LaVine", "market": "Points", "line": "20+", "price": "-250"},
+                        {"name": "Traded Guy", "market": "Points", "line": "10+", "price": "-250"}]}]
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            C.main(["candidates.py", "2026-12-07"], lambda d: g, lambda *a: "ok",
+                   lambda lg, gid: {"pickcenter": [{"details": "OKC -12.5"}]})
+        out = buf.getvalue()
+        self.assertIn("Zach LaVine", out)
+        self.assertNotIn("Gilgeous", out)      # over on a 12.5-point favourite
+        self.assertNotIn("Traded Guy", out)    # on neither roster
+        self.assertIn("1 of 3 props", out)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,9 @@ send gate would let through on price, game log and injury list.
   market   no NHL shots-on-goal over (rule 31)
   log      prop_hits: no SHORT / THIN / SMALL SAMPLE / AVG ABOVE LINE flag, log readable
   status   the player is not on the game's ESPN injury list (Out/Doubtful off, Questionable waits)
+  roster   the player is on tonight's ESPN roster for one of the two teams (a traded or released player
+           is dead before tip), and the leg is saved with his team
+  blowout  NBA checklist item 4 (send_gate.blowout_flags): no over on a 10+ favourite, no under on a 10+ dog
 
 A candidate is NOT a pick: each one still needs the build's checklist (matchup reason, same script,
 goalie for NHL, blowout minutes). Dec 7 pre-work did this by hand for 251 props (107 passed, and two
@@ -51,7 +54,9 @@ def leg(game, lg, prop):
 
 
 def check(L, report=H.report, summary=G._summary):
-    """'' when the leg passes log and status, else the first reason it does not."""
+    """'' when the leg passes roster, log, status and blowout, else the first reason it does not."""
+    if L.get("roster") is not None and not L.get("team"):
+        return "not on tonight's roster for either team"
     stat = (H.MARKET.get(L["lg"]) or {}).get(L["market"])
     if not stat:
         return "no game-log check for this market"
@@ -62,16 +67,27 @@ def check(L, report=H.report, summary=G._summary):
     bad = H.flagged([r])
     if bad:
         return bad[0]
-    st = G.status_flags([L], summary)
+    st = G.status_flags([L], summary) + G.blowout_flags([L], summary)
     return st[0] if st else ""
 
 
 def games(day):
+    """FanDuel props per game, each game with "teams": {normalised player name: team abbreviation}
+    from the two ESPN rosters ({} when they could not be read -- then no one is dropped for it)."""
     import both_sides
     import build_ticket as B
+    import script_ticket
     import slate_sheet
     rows = [r for r in both_sides.not_started(slate_sheet.main(day)) if r["lg"] in LEAGUES]
-    return B._fd_props(rows)
+    out = B._fd_props(rows)
+    by_id = {f"{r['lg']}:{r.get('id')}": r for r in rows}
+    for g in out:
+        r = by_id.get(g["id"])
+        try:
+            g["teams"] = script_ticket.slate_teams([r]) if r else {}
+        except Exception:
+            g["teams"] = {}
+    return out
 
 
 def main(argv, games_fn=games, report=H.report, summary=G._summary):
@@ -86,13 +102,19 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary):
                 continue
             n += 1
             L = leg(g, lg, p)
+            if g.get("teams"):
+                import props_ledger as PL
+                L["roster"] = True
+                team = g["teams"].get(PL.norm_name(L["player"]))
+                if team:
+                    L["team"] = team
             if not check(L, report, summary):
                 passed.append(L["label"])
         ok += len(passed)
         print(f"## {g.get('match')} ({lg}): {len(passed)} candidate(s)")
         for x in passed:
             print(f"   {x}")
-    print(f"{ok} of {n} props in the -186 to -400 window clear the log and injury checks -- candidates, not picks")
+    print(f"{ok} of {n} props in the -186 to -400 window clear the roster, log, injury and blowout checks -- candidates, not picks")
     return 0
 
 
