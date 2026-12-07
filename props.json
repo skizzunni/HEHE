@@ -2911,7 +2911,8 @@
   "p": 0.8699,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "ita:401875011|289560|Goalkeeper Saves|2+": {
   "aid": "289560",
@@ -2927,7 +2928,8 @@
   "p": 0.8152,
   "p_fair": null,
   "price": "-575",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "ita:401875023|181836|Goalkeeper Saves|1+": {
   "aid": "181836",
@@ -93719,6 +93721,22 @@
   "price": "-190",
   "status": "open"
  },
+ "nfl:401873108|n:zach charbonnet|Rushing Yards|40+": {
+  "aid": null,
+  "date": "2026-12-07",
+  "edge": -10.9,
+  "gid": "nfl:401873108",
+  "imp": 0.9091,
+  "label": "Zach Charbonnet: 40+ Rushing Yards",
+  "league": "nfl",
+  "line": "40+",
+  "market": "Rushing Yards",
+  "name": "Zach Charbonnet",
+  "p": 0.8488,
+  "p_fair": 0.8104,
+  "price": "-1000",
+  "status": "open"
+ },
  "nhl:401891807|n:chris kreider|Shots on Goal|1+": {
   "aid": null,
   "date": "2026-10-25",
@@ -130770,12 +130788,14 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Artturi Lehkonen",
   "p": 0.8724,
   "p_fair": null,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892877|n:bo horvat|Shots on Goal|2+": {
   "aid": null,
@@ -130787,11 +130807,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Bo Horvat",
   "p": 0.7444,
   "p_fair": null,
   "price": "-395",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892877|n:brock nelson|Shots on Goal|1+": {
   "aid": null,
@@ -130803,11 +130825,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brock Nelson",
   "p": 0.8724,
   "p_fair": null,
   "price": "-1800",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892877|n:cale makar|Shots on Goal|1+": {
   "aid": null,
@@ -130819,11 +130843,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Cale Makar",
   "p": 0.8724,
   "p_fair": null,
   "price": "-2200",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nhl:401892877|n:cale makar|Shots on Goal|2+": {
   "aid": null,
@@ -130835,11 +130861,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Cale Makar",
   "p": 0.73,
   "p_fair": null,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nhl:401892877|n:gabriel landeskog|Shots on Goal|1+": {
   "aid": null,
@@ -130851,11 +130879,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Gabriel Landeskog",
   "p": 0.8517,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892877|n:mathew barzal|Shots on Goal|1+": {
   "aid": null,
@@ -130867,11 +130897,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mathew Barzal",
   "p": 0.8662,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892877|n:nazem kadri|Shots on Goal|1+": {
   "aid": null,
@@ -130883,12 +130915,14 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Nazem Kadri",
   "p": 0.8724,
   "p_fair": null,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892877|n:tj hughes|Shots on Goal|1+": {
   "aid": null,
@@ -130900,11 +130934,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "T.J. Hughes",
   "p": 0.8611,
   "p_fair": null,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892878|n:adam fantilli|Shots on Goal|1+": {
   "aid": null,

@@ -7,52 +7,22 @@
    "baseline": "the pick as published (hand-set model weights in NFL/WNBA/MLB/tennis)",
    "proposal": "the same-time market favourite (tested weight 0)",
    "same": "one pick per game, same game, same price",
-   "untouched_from": "2026-10-15",
+   "untouched_from": "2026-10-16",
    "result": {
     "all": {
      "days": 46,
-     "picks": 1200,
-     "old_won": 835,
-     "new_won": 838,
-     "diff": 3,
+     "picks": 1186,
+     "old_won": 830,
+     "new_won": 829,
+     "diff": -1,
      "ci95_diff": [
       -3,
-      12
+      0
      ],
-     "new_won_old_missed": 6,
-     "old_won_new_missed": 3,
+     "new_won_old_missed": 1,
+     "old_won_new_missed": 2,
      "promote": false,
      "examples_new": [
-      {
-       "day": "2026-10-15",
-       "new": "opponent of Old Dominion Monarchs",
-       "game": "ncaaf:401869950",
-       "won": true
-      },
-      {
-       "day": "2026-10-15",
-       "new": "opponent of Philadelphia Flyers",
-       "game": "nhl:401892508",
-       "won": true
-      },
-      {
-       "day": "2026-10-15",
-       "new": "opponent of New York Rangers",
-       "game": "nhl:401892511",
-       "won": true
-      },
-      {
-       "day": "2026-10-15",
-       "new": "opponent of St. Louis Blues",
-       "game": "nhl:401892514",
-       "won": true
-      },
-      {
-       "day": "2026-10-15",
-       "new": "opponent of Edmonton Oilers",
-       "game": "nhl:401892515",
-       "won": true
-      },
       {
        "day": "2026-10-18",
        "new": "opponent of Atlanta Falcons",
@@ -61,12 +31,6 @@
       }
      ],
      "examples_old": [
-      {
-       "day": "2026-10-15",
-       "old": "Buffalo Sabres",
-       "game": "nhl:401892506",
-       "won": true
-      },
       {
        "day": "2026-10-17",
        "old": "Air Force Falcons",
@@ -110,22 +74,22 @@
      "promote": false
     },
     "ncaaf": {
-     "days": 32,
-     "picks": 375,
-     "old_won": 266,
-     "new_won": 266,
-     "diff": 0,
+     "days": 31,
+     "picks": 372,
+     "old_won": 265,
+     "new_won": 264,
+     "diff": -1,
      "ci95_diff": [
       -3,
-      3
+      0
      ],
-     "new_won_old_missed": 1,
+     "new_won_old_missed": 0,
      "old_won_new_missed": 1,
      "promote": false
     },
     "nfl": {
-     "days": 20,
-     "picks": 97,
+     "days": 19,
+     "picks": 96,
      "old_won": 68,
      "new_won": 68,
      "diff": 0,
@@ -139,16 +103,16 @@
     },
     "nhl": {
      "days": 44,
-     "picks": 312,
-     "old_won": 194,
-     "new_won": 197,
-     "diff": 3,
+     "picks": 302,
+     "old_won": 190,
+     "new_won": 190,
+     "diff": 0,
      "ci95_diff": [
       0,
-      9
+      0
      ],
-     "new_won_old_missed": 4,
-     "old_won_new_missed": 1,
+     "new_won_old_missed": 0,
+     "old_won_new_missed": 0,
      "promote": false
     },
     "ufc": {
