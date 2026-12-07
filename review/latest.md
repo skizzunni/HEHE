@@ -1,6 +1,6 @@
 # Review 2026-12-06
 
-Picks 56-19 (74.7% vs 72.5% claimed, ROI -2.0%).
+Picks 56-20 (73.7% vs 72.4% claimed, ROI -3.2%).
 Ladder: run 19 ended (peak $1.00, lost on Trevor Lawrence: 175+ Passing Yards (149, missed by 26)); the next ticket starts again at $1 with the 8 AM card (the top Locks paying 2x-5x, leg count 1-8 by the best chance of reaching $10,000); best ever $9.57.
 Ladder runs: 1) 2026-11-18, 1 day, peak $1.00, lost on Los Angeles Lakers to win, Under 235.5 points (237, missed by 1.5); 2) 2026-11-19, 1 day, peak $1.00, lost on Washington Capitals +1.5 (lost by 3, missed by 1.5); 3) 2026-11-20, 1 day, peak $1.00, lost on Over 226.5 points (192, missed by 34.5); 4) 2026-11-21, 1 day, peak $1.00, lost on Over 204.5 points (193, missed by 11.5), UTSA Roadrunners over 20.5 points (19, missed by 1.5); 5) 2026-11-22, 1 day, peak $1.00, lost on Elijah Higgins: 5+ Receiving Yards (4, missed by 1); 6) 2026-11-23, 1 day, peak $1.00, lost on Over 214.5 points (203, missed by 11.5); 7) 2026-12-03, 1 day, peak $1.00, lost on Kyren Williams: 10+ Receiving Yards (1, missed by 9), Under 243.5 points (246, missed by 2.5); 8) 2026-12-04, 1 day, peak $1.00, lost on Over 214.5 points (205, missed by 9.5); 9) 2026-12-05, 1 day, peak $1.00, lost on Motherwell or draw; 10) 2026-12-06, 1 day, peak $1.00, lost on Trevor Lawrence: 175+ Passing Yards (149, missed by 26). Replayed on every saved card: as ranked 15/39 cashed at 2.2x, without props 15/41 at 2.26x.
 Cautions in force: NFL teamunder on all saved lines 420/543 vs 82% (38 games). Running ahead: NFL over on all saved lines 300/346 vs 81% (38 games).
@@ -18,10 +18,10 @@ Locks by league, by half: NBA 85% then 84% (vs 83%, 84%); NHL 89% then 91% (vs 8
 Locks by league and bet type, short in both halves: NFL prop 75% then 65% (vs 85%, 79%; 40 legs) -- of 12 pairs; information only.
 Locks props by market, by half: NBA Assists 18/24 then 17/20 (vs 87%, 78%); NFL Receiving Yards 12/14 then 12/20 (vs 88%, 79%). Short in both halves: NFL Receiving Yards.
 Every game's safest line by bet type, by half: win 79% then 78% (vs 83%, 85%); spread 91% then 92% (vs 90%, 90%); total 97% then 91% (vs 92%, 92%); team total 94% then 93% (vs 90%, 91%). Short in both halves: win. Ahead in both halves: spread, team total.
-Priced-era picks by league, by half (split 2026-11-09): soccer or-draw 76% vs 74% (z +1.5) then 71% vs 74% (z -1.4); soccer win 83% vs 73% (z +3.2) then 75% vs 73% (z +0.4); NCAAF 72% vs 71% (z +0.2) then 71% vs 72% (z -0.3); NBA 73% vs 66% (z +1.6) then 69% vs 68% (z +0.0); NHL 61% vs 58% (z +0.6) then 65% vs 58% (z +1.5); NCAAB 91% vs 90% (z +0.1) then 81% vs 82% (z -0.4); NFL 81% vs 66% (z +2.1) then 68% vs 70% (z -0.3). None past the 99.5% bar in both halves.
+Priced-era picks by league, by half (split 2026-11-09): soccer or-draw 76% vs 74% (z +1.5) then 71% vs 74% (z -1.4); soccer win 83% vs 73% (z +3.2) then 75% vs 73% (z +0.4); NCAAF 72% vs 71% (z +0.2) then 71% vs 72% (z -0.3); NBA 73% vs 66% (z +1.6) then 69% vs 68% (z +0.0); NHL 61% vs 58% (z +0.6) then 65% vs 58% (z +1.5); NCAAB 91% vs 90% (z +0.1) then 79% vs 82% (z -0.6); NFL 81% vs 66% (z +2.1) then 68% vs 70% (z -0.3). None past the 99.5% bar in both halves.
 National-team soccer: 55/63 (87% vs 76% stated), 2 of 8 losses draws (straight win 28/30 (93% vs 78% stated); or draw 27/33 (82% vs 75% stated)); club soccer 1058/1473 (72% vs 71% stated).
 Coin flips (called under 60%), by half: all 119/202 (59% vs 55%) then 120/202 (59% vs 55%); price moved against 3+ 16/24 (67% vs 54%) then 13/23 (57% vs 54%); steady 87/140 (62% vs 54%) then 91/153 (59% vs 55%); moved toward 3+ 10/21 (48% vs 57%) then 16/26 (62% vs 57%).
-Board picks by price move after the call, by half: moved 6+ against 16/23 (z +0.5) then 16/23 (z +0.6); 3-6 against 54/84 (z -0.8) then 54/81 (z -0.1); steady 715/959 (z +2.6) then 685/948 (z +0.3); moved 3+ toward 170/209 (z +2.9) then 174/223 (z +1.8).
+Board picks by price move after the call, by half: moved 6+ against 16/23 (z +0.5) then 16/23 (z +0.6); 3-6 against 54/84 (z -0.8) then 54/81 (z -0.1); steady 715/959 (z +2.6) then 685/949 (z +0.2); moved 3+ toward 170/209 (z +2.9) then 174/223 (z +1.8).
 Pool game lines (one per game and bet type), every league, by half: 80.6% vs 82.3% (z -1.2) to 2026-11-21, then 85.0% vs 82.5% (z +1.7) on 1425 game lines.
 Daily 10-leg, replayed on every 8 AM card: cashed 8 of 13 days (62%) vs 45% stated, at about 1.63x.
 Ladder vs every-game ticket to 2x, same 13 days (the last 14 saved cards only; older days drop off): ladder 1/6 then 0/7; every-game 4/6 then 1/7; only the every-game cashed on 5 days, only the ladder on 1 -- a fair coin splits 5-1 or wider 22% of the time.
@@ -32,7 +32,7 @@ Win-or-draw picks whose price moved 3+ points against, by half: 17/33 vs 23.5 ex
 Picks that switched side before kick-off, by half: 54/80 vs 49.4 expected (z +1.1) then 54/81 vs 50.8 expected (z +0.7) -- information only.
 Win-or-draw picks by stated chance, by half: under 70% 90/134 (z +0.1) then 85/134 (z -0.8); 70-80% 181/224 (z +2.3) then 167/225 (z -0.0); 80%+ 86/104 (z +0.1) then 79/104 (z -1.8).
 Board picks by league, weakest first, by half: FRA 16/19 (z +1.3) then 16/27 (z -1.6); MLS 31/42 (z +0.2) then 16/26 (z -1.3); GER 10/17 (z -1.2) then 19/25 (z +0.2) -- of 19 leagues; short in both halves: EPL, NCAAB, MEX, NCAAF.
-Board picks by stated chance, by half: 50-60% 116/197 (z +1.2) then 123/207 (z +1.3); 60-70% 264/384 (z +1.3) then 251/371 (z +0.8); 70-80% 330/418 (z +2.3) then 342/453 (z +0.6); 80-90% 169/201 (z +0.4) then 190/229 (z -0.2); 90%+ 40/43 (z -0.8) then 71/74 (z +0.0).
+Board picks by stated chance, by half: 50-60% 116/197 (z +1.2) then 123/207 (z +1.3); 60-70% 264/384 (z +1.3) then 251/372 (z +0.8); 70-80% 330/418 (z +2.3) then 342/453 (z +0.6); 80-90% 169/201 (z +0.4) then 190/229 (z -0.2); 90%+ 40/43 (z -0.8) then 71/74 (z +0.0).
 Soccer board picks by weekday, by half: Mon 36/42 (z +2.0) then 19/27 (z -0.6); Tue 42/49 (z +1.9) then 35/43 (z +1.1); Wed 51/68 (z -0.0) then 7/7 (z +1.6); Thu 42/51 (z +1.3) then 48/65 (z -0.1); Fri 43/56 (z +0.8) then 62/85 (z -0.2); Sat 168/218 (z +1.3) then 211/296 (z -0.9); Sun 140/174 (z +2.1) then 161/204 (z +1.6) -- none short in both halves.
 Soccer picks by kind, by half: to win 192/230 (z +3.7, 25 lost to draws) then 185/230 (z +2.3, 29 to draws); win or draw 356/462 (z +1.6) then 332/463 (z -1.1).
 Ladder legs so far: totals 28/36 (78% vs 75% stated); props 18/24 (75% vs 79% stated); winners 10/16 (62% vs 76% stated); team totals 6/8 (75% vs 76% stated); spreads 3/5 (60% vs 75% stated). Tickets cashed 6 of 25. Weak spot: winners -- too few legs to cut them yet.
@@ -54,8 +54,8 @@ Next UFC card 2026-12-12 (8 fights priced, 2 close): Quentin Pasley 75%; Cody Ha
 Props priced -2500 or shorter, by half: 180/196 (91.8% vs 87.4% stated, z +1.9) then 190/196 (96.9% vs 87.2% stated, z +4.1) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING props ufc Goes the distance: 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 61.5% hit vs 79.2% stated on 26 (by half 7/12 then 9/14, 58% / 64% vs 80% / 79% stated; short in both halves); all 1102 saved NFL prop lines 840/1102 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
-Closing line value: +0.48 points on 75 picks; beat the close on 52.0%.
-Board sweep: 56-19, 12 open -- broken (first loss: jpn Sanfrecce Hiroshima or draw at 73%); 20.7 losses expected from the settled picks' chances, so 19 or more by now had a 71% chance; 1 of the 19 were near coin flips (called under 60%), 18 were real misses; losses by league: nfl 4 (3 expected), col 2 (0.5 expected), esp 2 (0.9 expected), nba 2 (1.4 expected), chi 1 (1.1 expected), den 1 (0.7 expected), epl 1 (0.7 expected), ger2 1 (0.8 expected), ger 1 (0.5 expected), jpn 1 (1.1 expected), mls 1 (0.9 expected), ned2 1 (0.5 expected), tur 1 (0.6 expected).
+Closing line value: +0.49 points on 76 picks; beat the close on 52.6%.
+Board sweep: 56-20, 11 open -- broken (first loss: jpn Sanfrecce Hiroshima or draw at 73%); 21 losses expected from the settled picks' chances, so 20 or more by now had a 64.5% chance; 1 of the 20 were near coin flips (called under 60%), 19 were real misses; losses by league: nfl 4 (3 expected), col 2 (0.5 expected), esp 2 (0.9 expected), nba 2 (1.4 expected), chi 1 (1.1 expected), den 1 (0.7 expected), epl 1 (0.7 expected), ger2 1 (0.8 expected), ger 1 (0.5 expected), jpn 1 (1.1 expected), mls 1 (0.9 expected), ncaab 1 (0.6 expected), ned2 1 (0.5 expected), tur 1 (0.6 expected).
 - LOST jpn Sanfrecce Hiroshima or draw at 73% (-360), Sanfrecce Hiroshima 0 - Vissel Kobe 1: margin 1 · the book had my side favoured too · called at 73% · favourite lost · close game; picks like it: 17 of 26 (65% vs 73% stated)
 - LOST ger2 VfL Wolfsburg or draw at 74% (-350), 1. FC Magdeburg 3 - VfL Wolfsburg 0: margin 3 · the book had my side favoured too · called at 74% · favourite lost · blowout · price moved against it (3 pts); picks like it: 17 of 24 (71% vs 73% stated)
 - LOST den FC Nordsjælland at 72% (-320), FC Nordsjælland 0 - Lyngby Boldklub 0: margin 0 · drawn -- a draw loses a moneyline side · the book had my side favoured too · called at 72% · favourite lost; soccer picks like it: 201 of 252 (80% vs 71% stated)
@@ -75,7 +75,8 @@ Board sweep: 56-19, 12 open -- broken (first loss: jpn Sanfrecce Hiroshima or dr
 - LOST nba Cleveland Cavaliers at 52% (-117), Cleveland Cavaliers 105 - Orlando Magic 118: margin 13 · the book had my side favoured too · called at 52% · coin flip; picks like it: 37 of 62 (60% vs 54% stated)
 - LOST nba New York Knicks at 76% (-382), New York Knicks 112 - Washington Wizards 115: margin 3 · the book had my side favoured too · called at 76% · upset · close game · price moved against it (5 pts); picks like it: 53 of 68 (78% vs 75% stated)
 - LOST col Once Caldas or draw at 77% (-450), Independiente Santa Fe 1 - Once Caldas 0: margin 1 · the book had my side favoured too · called at 77% · upset · close game; picks like it: 14 of 16 (88% vs 77% stated)
-Why picks lost (14 days): favourite lost 63, close game 53, upset 29, blowout 17, coin flip 13, drawn 12, price moved against it 9.
+- LOST ncaab Tennessee Volunteers at 67% (-218), NC State Wolfpack 79 - Tennessee Volunteers 78: margin 1 · the book had my side favoured too · called at 67% · favourite lost · close game; picks like it: 10 of 18 (56% vs 67% stated)
+Why picks lost (14 days): favourite lost 64, close game 54, upset 29, blowout 17, coin flip 13, drawn 12, price moved against it 9.
 Yesterday (2026-12-05): board 75-28, sweep broken by jpn Kyoto Sanga or draw at 71%; 29.1 losses expected, 28 came in (63.2% chance of that many or more); tickets: ladder lost, 10-leg lost, 2x every-game lost.
 - LOST jpn Kyoto Sanga or draw at 71% (-290), Kyoto Sanga 0 - Tokyo Verdy 1969 1: margin 1 · the book had my side favoured too · called at 71% · favourite lost · close game; picks like it: 20 of 31 (65% vs 71% stated)
 - LOST ger2 Karlsruher SC or draw at 64% (-220), Holstein Kiel 1 - Karlsruher SC 0: margin 1 · the book had my side favoured too · called at 64% · favourite lost · close game; picks like it: 9 of 13 (69% vs 67% stated)
@@ -93,7 +94,7 @@ Yesterday (2026-12-05): board 75-28, sweep broken by jpn Kyoto Sanga or draw at 
 - LOST ned Feyenoord Rotterdam at 79% (-525), Feyenoord Rotterdam 0 - Willem II 1: margin 1 · the book had my side favoured too · called at 79% · upset · close game; soccer picks like it: 133 of 155 (86% vs 79% stated)
 - LOST aut TSV Hartberg or draw at 77% (-425), Grazer AK 2 - TSV Hartberg 1: margin 1 · the book had my side favoured too · called at 77% · upset · close game; soccer picks like it: 366 of 459 (80% vs 77% stated)
 - LOST fra Lille at 69% (-255), AJ Auxerre 1 - Lille 1: margin 0 · drawn -- a draw loses a moneyline side · the book had my side favoured too · called at 69% · favourite lost; picks like it: 8 of 11 (73% vs 69% stated)
-- LOST ncaab Louisville Cardinals at 62% (-180), Louisville Cardinals 74 - Michigan Wolverines 91: margin 17 · the book had my side favoured too · called at 62% · favourite lost · blowout; picks like it: 13 of 20 (65% vs 62% stated)
+- LOST ncaab Louisville Cardinals at 62% (-180), Louisville Cardinals 74 - Michigan Wolverines 91: margin 17 · the book had my side favoured too · called at 62% · favourite lost · blowout; picks like it: 13 of 21 (62% vs 63% stated)
 - LOST ncaab Creighton Bluejays at 57% (-142), Creighton Bluejays 73 - Nebraska Cornhuskers 78: margin 5 · the book had my side favoured too · called at 57% · coin flip · close game; picks like it: 12 of 18 (67% vs 58% stated)
 - LOST por FC Porto at 65% (-220), FC Porto 2 - Santa Clara 2: margin 0 · drawn -- a draw loses a moneyline side · the book had my side favoured too · called at 65% · favourite lost; soccer picks like it: 149 of 196 (76% vs 67% stated)
 - LOST ncaaf Miami Hurricanes at 60% (-162), Miami Hurricanes 31 - Wake Forest Demon Deacons 34: margin 3 · the book had my side favoured too · called at 60% · favourite lost · close game; picks like it: 63 of 102 (62% vs 60% stated)
@@ -110,14 +111,14 @@ Locks 7/11 won, 2 open; Best play top 2 (62%) lost; lost: Trevor Lawrence: 175+ 
 Safe Locks 7/11 won, 4 open; Winners parlay top 3 (80%) open; Best play top 8 (52%) open.
 Lottery 100: lost (3/6 legs won, killed by Detroit Lions -9.5, New York Giants +3.5)
 Lottery 100: lost (6/10 legs won, killed by Milwaukee Bucks to win, Carolina Panthers +3.5, Spencer Rattler: 175+ Passing Yards)
-Lottery 100: open (0/6 legs won)
-Lottery 10k: lost (3/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
+Lottery 100: open (1/6 legs won)
+Lottery 10k: lost (4/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
 Lottery 10k: lost (2/9 legs won, killed by Miami Dolphins +15.5, Under 30.5 points, Over 54.5 points)
-Lottery 10k+25: lost (4/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
-Lottery 10k+50: lost (4/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
-Lottery 10k+100: lost (3/10 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Cincinnati Bengals -13.5)
+Lottery 10k+25: lost (5/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
+Lottery 10k+50: lost (5/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
+Lottery 10k+100: lost (4/10 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Cincinnati Bengals -13.5)
 Ladder-consistency props (all time): 3471/4186 won (82.9%) vs 86.3% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 Props 151/187 vs 76.4% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
-Weights for tomorrow (model's share vs the price): nba 0.00 (n=273), ncaab 0.00 (n=118), ncaaf 0.00 (n=372), nfl 0.00 (n=95), nhl 0.00 (n=298)
+Weights for tomorrow (model's share vs the price): nba 0.00 (n=273), ncaab 0.00 (n=119), ncaaf 0.00 (n=372), nfl 0.00 (n=95), nhl 0.00 (n=298)

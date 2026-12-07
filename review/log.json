@@ -24498,8 +24498,8 @@
     "against_market": false,
     "league": "ncaab",
     "like": {
-     "n": 20,
-     "said": 62,
+     "n": 21,
+     "said": 63,
      "won": 13
     },
     "match": "LOU @ MICH",
@@ -26022,7 +26022,7 @@
   ],
   "b2b": "Back-to-backs, board record so far: NHL on the tired side 7/14 vs 57%, against it 23/37 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.",
   "big_files": [],
-  "board_bands": "Board picks by stated chance, by half: 50-60% 116/197 (z +1.2) then 123/207 (z +1.3); 60-70% 264/384 (z +1.3) then 251/371 (z +0.8); 70-80% 330/418 (z +2.3) then 342/453 (z +0.6); 80-90% 169/201 (z +0.4) then 190/229 (z -0.2); 90%+ 40/43 (z -0.8) then 71/74 (z +0.0).",
+  "board_bands": "Board picks by stated chance, by half: 50-60% 116/197 (z +1.2) then 123/207 (z +1.3); 60-70% 264/384 (z +1.3) then 251/372 (z +0.8); 70-80% 330/418 (z +2.3) then 342/453 (z +0.6); 80-90% 169/201 (z +0.4) then 190/229 (z -0.2); 90%+ 40/43 (z -0.8) then 71/74 (z +0.0).",
   "board_leagues": "Board picks by league, weakest first, by half: FRA 16/19 (z +1.3) then 16/27 (z -1.6); MLS 31/42 (z +0.2) then 16/26 (z -1.3); GER 10/17 (z -1.2) then 19/25 (z +0.2) -- of 19 leagues; short in both halves: EPL, NCAAB, MEX, NCAAF.",
   "board_roi": "Money at the taken price, $1 a pick, by date half: soccer win-or-draw -1.9% then -9.0% (n 925); NBA +5.6% then -4.0% (n 273); NHL -5.9% then +9.5% (n 308); NFL +6.2% then -3.8% (n 96); college football -1.1% then -4.4% (n 375) -- winning often is not winning money.",
   "both_sides": "Both sides of FanDuel's main prop lines: over 2189/4504 (49%, return -8.5%), under 2315/4504 (51%, return -4.7%); widest gap: nfl Passing Touchdowns, under 20/32 (+12.6%) vs over 12/32 (-31.5%) -- information only until a side holds in both date halves (tools/both_sides.py report).",
@@ -26097,9 +26097,9 @@
   "card_missing": null,
   "cautions": "Cautions in force: NFL teamunder on all saved lines 420/543 vs 82% (38 games). Running ahead: NFL over on all saved lines 300/346 vs 81% (38 games).",
   "clv": {
-   "avg": 0.48,
-   "beat": 52.0,
-   "n": 75
+   "avg": 0.49,
+   "beat": 52.6,
+   "n": 76
   },
   "coin_flips": "Coin flips (called under 60%), by half: all 119/202 (59% vs 55%) then 120/202 (59% vs 55%); price moved against 3+ 16/24 (67% vs 54%) then 13/23 (57% vs 54%); steady 87/140 (62% vs 54%) then 91/153 (59% vs 55%); moved toward 3+ 10/21 (48% vs 57%) then 16/26 (62% vs 57%).",
   "cold": "Running cold (last 7 days, all saved lines at 70-95%): NBA over 350/467 (75% vs 84%). Walk-forward: legs of a type running cold won 84.2% the next day vs 82.9% for the rest (1790 and 7022 legs), so a cold week is noise, not a signal.",
@@ -26158,10 +26158,10 @@
   },
   "loss_reasons_14d": {
    "blowout": 17,
-   "close game": 53,
+   "close game": 54,
    "coin flip": 13,
    "drawn": 12,
-   "favourite lost": 63,
+   "favourite lost": 64,
    "price moved against it": 9,
    "upset": 29
   },
@@ -26586,6 +26586,28 @@
      "close game"
     ],
     "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 77% \u00b7 upset \u00b7 close game"
+   },
+   {
+    "against_market": false,
+    "league": "ncaab",
+    "like": {
+     "n": 18,
+     "said": 67,
+     "won": 10
+    },
+    "match": "NCSU @ TENN",
+    "pick": "Tennessee Volunteers",
+    "price": "-218",
+    "said": 67,
+    "score": {
+     "NC State Wolfpack": 79,
+     "Tennessee Volunteers": 78
+    },
+    "tags": [
+     "favourite lost",
+     "close game"
+    ],
+    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 67% \u00b7 favourite lost \u00b7 close game"
    }
   ],
   "lottery": [
@@ -26618,7 +26640,7 @@
     "lost": 0,
     "status": "open",
     "tier": "100",
-    "won": 0
+    "won": 1
    },
    {
     "killed_by": [
@@ -26632,7 +26654,7 @@
     "lost": 5,
     "status": "lost",
     "tier": "10k",
-    "won": 3
+    "won": 4
    },
    {
     "killed_by": [
@@ -26658,7 +26680,7 @@
     "lost": 5,
     "status": "lost",
     "tier": "10k+25",
-    "won": 4
+    "won": 5
    },
    {
     "killed_by": [
@@ -26672,7 +26694,7 @@
     "lost": 5,
     "status": "lost",
     "tier": "10k+50",
-    "won": 4
+    "won": 5
    },
    {
     "killed_by": [
@@ -26686,18 +26708,18 @@
     "lost": 5,
     "status": "lost",
     "tier": "10k+100",
-    "won": 3
+    "won": 4
    }
   ],
   "national": "National-team soccer: 55/63 (87% vs 76% stated), 2 of 8 losses draws (straight win 28/30 (93% vs 78% stated); or draw 27/33 (82% vs 75% stated)); club soccer 1058/1473 (72% vs 71% stated).",
   "nhl_b2b": "NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Pittsburgh Penguins (home, played yesterday) v San Jose Sharks (rested) -- the board has the tired side; Nashville Predators (away, played yesterday) v St. Louis Blues (rested) -- the board has the rested side; Winnipeg Jets (away, played yesterday) v Anaheim Ducks (rested) -- the board has the rested side. Board record so far: picks on the tired side 7/14 vs 57% stated; against the tired side 23/37 vs 62% stated.",
   "nhl_dog_prereg": "Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 9/19 covered vs 10.0 expected (z -0.44, ROI -12.5%); 131 more to decide (about Feb 27, 2027 at the current pace).",
   "picks": {
-   "hit": 74.7,
-   "lost": 19,
-   "n": 75,
-   "roi": -2.0,
-   "said": 72.5,
+   "hit": 73.7,
+   "lost": 20,
+   "n": 76,
+   "roi": -3.2,
+   "said": 72.4,
    "won": 56
   },
   "picks_by_league": {
@@ -26854,11 +26876,11 @@
     "won": 2
    },
    "ncaab": {
-    "hit": 100.0,
-    "lost": 0,
-    "n": 1,
-    "roi": 42.0,
-    "said": 69.0,
+    "hit": 50.0,
+    "lost": 1,
+    "n": 2,
+    "roi": -29.0,
+    "said": 68.0,
     "won": 1
    },
    "ned": {
@@ -26929,8 +26951,8 @@
   "pool_overall": "Pool game lines (one per game and bet type), every league, by half: 80.6% vs 82.3% (z -1.2) to 2026-11-21, then 85.0% vs 82.5% (z +1.7) on 1425 game lines.",
   "prereg": "Pre-registered test, college + NFL spreads getting 7-13.5 points: 567/692 (82% vs 81% stated) -- by game, one line each: 81/93 (87% vs 84%); fine -- the caution on this band is off (locks.apply_prereg). History at the main closing spread: dogs getting 7.5-14 covered 53% then 61% in the NFL (2023, 2024; n 30, 51) and 49% then 56% in college (n 105, 208).",
   "prereg_more": "Pre-registered tests also running: NFL spreads getting 14+ points (legs from 2026-11-14): 245/303 (81% vs 83% stated) -- by game, one line each: 31/38 (82% vs 83%); fine -- the caution on this band is off; college football team-total unders (legs from 2026-11-15): 967/1147 (84% vs 82% stated) -- by game, one line each: 52/65 (80% vs 82%); fine -- the caution on this band is off; NBA game overs (legs from 2026-11-24): 129/161 (80% vs 84% stated) -- by game, one line each: 9/11 (82% vs 82%); fine -- the caution on this band is off.",
-  "price_moves": "Board picks by price move after the call, by half: moved 6+ against 16/23 (z +0.5) then 16/23 (z +0.6); 3-6 against 54/84 (z -0.8) then 54/81 (z -0.1); steady 715/959 (z +2.6) then 685/948 (z +0.3); moved 3+ toward 170/209 (z +2.9) then 174/223 (z +1.8).",
-  "priced_calibration": "Priced-era picks by league, by half (split 2026-11-09): soccer or-draw 76% vs 74% (z +1.5) then 71% vs 74% (z -1.4); soccer win 83% vs 73% (z +3.2) then 75% vs 73% (z +0.4); NCAAF 72% vs 71% (z +0.2) then 71% vs 72% (z -0.3); NBA 73% vs 66% (z +1.6) then 69% vs 68% (z +0.0); NHL 61% vs 58% (z +0.6) then 65% vs 58% (z +1.5); NCAAB 91% vs 90% (z +0.1) then 81% vs 82% (z -0.4); NFL 81% vs 66% (z +2.1) then 68% vs 70% (z -0.3). None past the 99.5% bar in both halves.",
+  "price_moves": "Board picks by price move after the call, by half: moved 6+ against 16/23 (z +0.5) then 16/23 (z +0.6); 3-6 against 54/84 (z -0.8) then 54/81 (z -0.1); steady 715/959 (z +2.6) then 685/949 (z +0.2); moved 3+ toward 170/209 (z +2.9) then 174/223 (z +1.8).",
+  "priced_calibration": "Priced-era picks by league, by half (split 2026-11-09): soccer or-draw 76% vs 74% (z +1.5) then 71% vs 74% (z -1.4); soccer win 83% vs 73% (z +3.2) then 75% vs 73% (z +0.4); NCAAF 72% vs 71% (z +0.2) then 71% vs 72% (z -0.3); NBA 73% vs 66% (z +1.6) then 69% vs 68% (z +0.0); NHL 61% vs 58% (z +0.6) then 65% vs 58% (z +1.5); NCAAB 91% vs 90% (z +0.1) then 79% vs 82% (z -0.6); NFL 81% vs 66% (z +2.1) then 68% vs 70% (z -0.3). None past the 99.5% bar in both halves.",
   "prop_fair": "Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 76% (76% / 78%); 80-85% 85%, 85% (83% / 84%); 85-90% 85%, 83% (88% / 85%); 90%+ 84%, 86% (93% / 85%).",
   "props": {
    "fair": {
@@ -26972,8 +26994,8 @@
   },
   "stuck": [],
   "sweep": {
-   "as_bad_pct": 71.0,
-   "as_good_pct": 38.7,
+   "as_bad_pct": 64.5,
+   "as_good_pct": 45.7,
    "broke_on": "jpn Sanfrecce Hiroshima or draw at 73%",
    "coin_flips": 1,
    "expected_by_league": {
@@ -26987,12 +27009,13 @@
     "jpn": 1.1,
     "mls": 0.9,
     "nba": 1.4,
+    "ncaab": 0.6,
     "ned2": 0.5,
     "nfl": 3.0,
     "tur": 0.6
    },
-   "expected_losses": 20.7,
-   "lost": 19,
+   "expected_losses": 21.0,
+   "lost": 20,
    "lost_by_league": {
     "chi": 1,
     "col": 2,
@@ -27004,11 +27027,12 @@
     "jpn": 1,
     "mls": 1,
     "nba": 2,
+    "ncaab": 1,
     "ned2": 1,
     "nfl": 4,
     "tur": 1
    },
-   "open": 12,
+   "open": 11,
    "won": 56
   },
   "switched": "Picks that switched side before kick-off, by half: 54/80 vs 49.4 expected (z +1.1) then 54/81 vs 50.8 expected (z +0.7) -- information only.",
@@ -27028,10 +27052,10 @@
     "n": 0
    },
    "agree": {
-    "hit": 72.9,
-    "lost": 105,
-    "n": 388,
-    "roi": -2.5,
+    "hit": 72.8,
+    "lost": 106,
+    "n": 389,
+    "roi": -2.7,
     "said": 71.6,
     "won": 283
    }
@@ -27049,10 +27073,10 @@
    "ncaab": {
     "fitted": 0.0,
     "held_out": false,
-    "logloss": 0.2937,
-    "market_only": 0.2937,
-    "model_40": 0.3208,
-    "n": 118,
+    "logloss": 0.3005,
+    "market_only": 0.3005,
+    "model_40": 0.3284,
+    "n": 119,
     "weight": 0.0
    },
    "ncaaf": {
@@ -27445,8 +27469,8 @@
      "against_market": false,
      "league": "ncaab",
      "like": {
-      "n": 20,
-      "said": 62,
+      "n": 21,
+      "said": 63,
       "won": 13
      },
      "match": "LOU @ MICH",
