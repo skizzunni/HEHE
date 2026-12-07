@@ -141,14 +141,18 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
             else:
                 for side in ("away", "home"):
                     g, st = row.get(side + "_goalie"), row.get(side + "_status") or "Unconfirmed"
-                    if st != "Confirmed":
-                        notes.append(f"{row.get(side)} goalie {g or '?'} is {st}: waits for the confirmed starter")
-                        continue
                     try:
-                        f = flag_fn(g, rosters.get(row.get(side)))
+                        f = flag_fn(g, rosters.get(row.get(side))) if g else ""
                     except Exception:
                         f = ""
-                    if "not the usual starter" in f or "NOT among" in f:
+                    backup = "not the usual starter" in f or "NOT among" in f
+                    if st != "Confirmed":
+                        # Dec 7 audit D: Lankinen (VAN) was projected and not the usual starter, and the gate
+                        # said only "waits" -- the build should know the leg is likely to come off
+                        notes.append(f"{row.get(side)} goalie {g or '?'} is {st}: waits for the confirmed starter"
+                                     + (f" -- PROJECTED BACKUP{f}: rule 21 takes it off if confirmed" if backup else ""))
+                        continue
+                    if backup:
                         notes.append(f"{row.get(side)} starts {g}{f}: rule 21, off the ticket")
             seen[gid] = notes
         out += [f"goalie: {L.get('label')} -- {n}" for n in seen[gid]]

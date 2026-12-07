@@ -60,6 +60,12 @@ class GoalieTest(unittest.TestCase):
         self.assertIn("Winnipeg Jets starts Eric Comrie", f[0])
         self.assertIn("rule 21, off the ticket", f[0])
 
+    def test_projected_backup_is_named_while_waiting(self):
+        f = self.run_(self.rows(away_st="Likely"),
+                      lambda g, r: " -- not the usual starter (3 starts; X has 20)" if g == "Eric Comrie" else "")
+        self.assertEqual(len(f), 1)
+        self.assertIn("waits for the confirmed starter -- PROJECTED BACKUP", f[0])
+
     def test_both_usual_and_confirmed_pass(self):
         self.assertEqual(self.run_(self.rows()), [])
 
