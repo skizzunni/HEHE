@@ -278,6 +278,31 @@ class LiveTest(unittest.TestCase):
         self.assertEqual(r, ["lost", "open"])
 
 
+class LivePrevTest(unittest.TestCase):
+    """A failed ESPN read keeps the last build's settled legs; a ticket taken off stays off (same day only)."""
+    def _d(self, day="12-07"):
+        return LiveTest._d(LiveTest())
+
+    def test_failed_read_keeps_settled_leg(self):
+        prev = {"day": "12-07", "tickets": [{"name": "Script ticket", "legs": [{"label": "A: 20+ Points", "result": "won"},
+                                                                         {"label": "B: 10+ Points", "result": ""}]}]}
+        d = P.live(self._d(), lambda src: [None, None], lambda p: "", prev=prev)
+        self.assertEqual([L["result"] for L in d["tickets"][0]["legs"]], ["won", "open"])
+
+    def test_ticket_taken_off_stays_off(self):
+        prev = {"day": "12-07", "tickets": [], "off": ["Script ticket"]}
+        d = P.live(self._d(), lambda src: [None, None], lambda p: "", prev=prev)
+        self.assertEqual([t["name"] for t in d["tickets"]], ["Old"])
+        self.assertEqual(d["off"], ["Script ticket"])
+        d = P.live(self._d(), lambda src: ["won", "lost"], lambda p: "")
+        self.assertEqual(d["off"], ["Script ticket"])
+
+    def test_yesterdays_copy_is_ignored(self):
+        prev = {"day": "12-06", "tickets": [], "off": ["Script ticket"]}
+        d = P.live(self._d(), lambda src: ["open", "open"], lambda p: "", prev=prev)
+        self.assertEqual(len(d["tickets"]), 2)
+
+
 class UngradableTest(unittest.TestCase):
     def test_leg_without_grading_fields_is_named(self):
         ok = {"label": "A: 20+ Points", "lg": "nba", "id": "1", "kind": "prop", "player": "A", "market": "Points"}

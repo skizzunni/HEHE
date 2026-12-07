@@ -476,22 +476,32 @@ def live_results(picks, get=None):
                     and str(p.get("line_text") or "").strip().lower().startswith("u") and G.board_prop(p, d) == "lost"):
                 r = "lost"
         except Exception:
-            r = "open"
+            r = None                              # unreadable this run: live() keeps the last build's result
         out.append(r)
     return out
 
 
-def live(d, results_fn=live_results, notes_fn=None):
+def live(d, results_fn=live_results, notes_fn=None, prev=None):
     """Regrade the posted tickets in place from their saved legs ("src") and take off any ticket that has
     lost. The board build runs this every five minutes, so the Scripts tab follows the games without a
     publish. Dec 7, user: "as soon as it's over ... There's no point having it on the site if it's
     already lost." A ticket without "src" (posted before Dec 7) is left as it was."""
     import tempfile
+    # prev: the last deployed scripts.json. A leg it settled stays settled when ESPN can't be read this run,
+    # and a ticket it took off stays off -- one failed read must not bring a lost ticket back. Same day only.
+    same = bool(prev) and prev.get("day") == d.get("day")
+    off = set(prev.get("off") or []) if same else set()
+    was = {(t.get("name"), L.get("label")): L.get("result") for t in (prev.get("tickets") or [] if same else [])
+           for L in t.get("legs") or []}
     keep = []
     for t in d.get("tickets") or []:
         src = t.get("src")
+        if t.get("name") in off:
+            continue
         if src:
-            res = results_fn(src)
+            res = [r if r is not None else (was.get((t.get("name"), L.get("label")))
+                                             if was.get((t.get("name"), L.get("label"))) in ("won", "lost", "push") else "open")
+                   for r, L in zip(results_fn(src), t["legs"])]
             with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
                 json.dump(src, f)
             try:
@@ -505,7 +515,10 @@ def live(d, results_fn=live_results, notes_fn=None):
             t["result"] = nt["result"]
         if t.get("result") != "lost":
             keep.append(t)
+        else:
+            off.add(t.get("name"))
     d["tickets"] = keep
+    d["off"] = sorted(n for n in off if n)
     return d
 
 
@@ -547,7 +560,13 @@ def main(argv):
     if "--live" in argv:                       # the board build: python3 publish_scripts.py --live IN --out OUT
         src = argv[argv.index("--live") + 1]
         out = argv[argv.index("--out") + 1]
-        d = live(json.load(open(src)))
+        prev = None
+        if "--prev" in argv:
+            try:
+                prev = json.load(open(argv[argv.index("--prev") + 1]))
+            except (OSError, ValueError):
+                prev = None
+        d = live(json.load(open(src)), prev=prev)
         json.dump(d, open(out, "w"), indent=1)
         print(f"regraded {src} -> {out}: {len(d['tickets'])} open or cashed ticket(s)")
         return d
