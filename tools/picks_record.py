@@ -33,10 +33,29 @@ def outcome(state):
     return None
 
 
-def record(folder, get=L.fetch):
-    """[(label, price, 'won'|'lost')] for every settled leg on the slate's script tickets."""
+def final_keys(folder):
+    """Leg keys on the newest version of each ticket (publish_scripts.current). A leg found only on a
+    replaced version was pulled before betting time (Dec 6: CIN ML after Higgins, SGA at -430)."""
+    import json
+    import publish_scripts as PS
+    keys = set()
+    for name in PS.current(folder):
+        try:
+            with open(os.path.join(folder, name)) as f:
+                keys |= {(x.get("label") or "").rsplit(" ", 1)[0] for x in json.load(f)}
+        except (OSError, ValueError):
+            pass
+    return keys
+
+
+def record(folder, get=L.fetch, pulled=False):
+    """[(label, price, 'won'|'lost')] for every settled leg on the slate's final tickets; pulled=True
+    gives the legs that were only on replaced versions instead."""
     out, cache = [], {}
+    final = final_keys(folder)
     for leg in L.legs(folder):
+        if (((leg.get("label") or "").rsplit(" ", 1)[0] in final) == pulled) and final:
+            continue
         k = (leg["lg"], str(leg["id"]))
         try:
             cache.setdefault(k, get(*k))
@@ -72,6 +91,10 @@ def main(argv):
         for label, price, res in rows:
             if res == "lost":
                 print(f"   lost: {label}")
+        gone = record(folder, pulled=True)
+        if gone:
+            print(f"   pulled before betting (not in the record): "
+                  + "; ".join(f"{lb} -- {res}" for lb, _, res in gone))
     if len(argv) > 2:
         print(f"all: {summary(allrows)}")
     return 0

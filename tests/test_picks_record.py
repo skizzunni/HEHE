@@ -21,5 +21,23 @@ class PicksRecord(unittest.TestCase):
         self.assertEqual(P.summary([]), "no settled picks yet")
 
 
+class Pulled(unittest.TestCase):
+    def test_replaced_only_legs_are_kept_apart(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for name, legs in (("ticket_script_1pm.json", ["A ML -300", "B ML -300"]),
+                               ("ticket_script_1pm_v2.json", ["A ML -300"])):
+                with open(os.path.join(d, name), "w") as f:
+                    json.dump([{"label": x, "lg": "nfl", "id": "1", "price": "-300"} for x in legs], f)
+            orig = P.L.leg_state
+            try:
+                P.L.leg_state = lambda leg, s: "LOST 1-2" if leg["label"].startswith("B") else "WON 2-1"
+                self.assertEqual(P.record(d, get=lambda lg, gid: {}), [("A ML -300", "-300", "won")])
+                self.assertEqual(P.record(d, get=lambda lg, gid: {}, pulled=True), [("B ML -300", "-300", "lost")])
+            finally:
+                P.L.leg_state = orig
+
+
 if __name__ == "__main__":
     unittest.main()
