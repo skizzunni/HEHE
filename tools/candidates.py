@@ -25,6 +25,8 @@ goalie for NHL, blowout minutes). Dec 7 pre-work did this by hand for 251 props 
 "passes" were Curry and RJ Barrett, both Out); this makes it one command and adds the status check.
 
     python3 tools/candidates.py 2026-12-07 > work/slate_dec07/candidates.txt
+    python3 tools/candidates.py 2026-12-07 --player "Ryan Flournoy"   # every line of his in the window, and why
+                                                                    # each one fails (a leg's price drifted out)
 """
 import os
 import re
@@ -129,6 +131,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
     import build_ticket as B
     day = B.resolve_day(argv[1] if len(argv) > 1 else None)
     goalies = goalies or (lambda legs, d: G.goalie_flags(legs, d, summary))
+    who = argv[argv.index("--player") + 1].lower() if "--player" in argv else None
     n = ok = 0
     for g in games_fn(day):
         lg = str(g["id"]).split(":")[0]
@@ -140,7 +143,11 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                 continue
         passed = []
         for p in g.get("props") or []:
+            if who and str(p.get("name") or "").lower() != who:
+                continue
             if not in_window(lg, p):
+                if who:
+                    print(f"   out of window: {p.get('name')}: {p.get('line')} {p.get('market')} {p.get('price')}")
                 continue
             n += 1
             L = leg(g, lg, p)
@@ -150,8 +157,11 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                 team = g["teams"].get(PL.norm_name(L["player"]))
                 if team:
                     L["team"] = team
-            if not check(L, report, summary):
+            why = check(L, report, summary)
+            if not why:
                 passed.append((L.get("room"), L["label"] + note))
+            elif who:
+                print(f"   fails: {L['label']} -- {why}")
         passed.sort(key=lambda x: -999 if x[0] is None else -x[0])
         ok += len(passed)
         print(f"## {g.get('match')} ({lg}): {len(passed)} candidate(s)")

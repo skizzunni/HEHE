@@ -104,5 +104,24 @@ class RoomTest(unittest.TestCase):
         self.assertIn("+0.25 High Room", out)
 
 
+class PlayerTest(unittest.TestCase):
+    def test_player_lists_every_line_with_why(self):
+        g = [{"id": "nfl:1", "match": "DAL @ SEA", "props": [
+            {"name": "Ryan Flournoy", "market": "Receiving Yards", "line": "20+", "price": "-182"},
+            {"name": "Ryan Flournoy", "market": "Receiving Yards", "line": "15+", "price": "-275"},
+            {"name": "CeeDee Lamb", "market": "Receiving Yards", "line": "60+", "price": "-320"}]}]
+
+        def report(lg, name, stat, line, price, under):
+            return f"{name}: season 10/12 (83%), last 10 8/10 (80%) -- THIN: NFL receiving-yards overs run short"
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            C.main(["candidates.py", "2026-12-07", "--player", "Ryan Flournoy"], lambda d: g, report,
+                   lambda lg, gid: {"injuries": []})
+        out = buf.getvalue()
+        self.assertIn("out of window: Ryan Flournoy: 20+ Receiving Yards -182", out)
+        self.assertIn("fails: Ryan Flournoy: 15+ Receiving Yards -275 -- ", out)
+        self.assertNotIn("Lamb", out)
+
+
 if __name__ == "__main__":
     unittest.main()
