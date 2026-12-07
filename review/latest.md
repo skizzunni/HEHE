@@ -106,14 +106,14 @@ Yesterday (2026-12-05): board 75-28, sweep broken by jpn Kyoto Sanga or draw at 
 LEAK nfl: 62.5% hit vs 72.0% claimed on 24 calls (14 days)
 Locks 6/11 won, 3 open; Best play top 2 (62%) lost; lost: Trevor Lawrence: 175+ Passing Yards (JAX @ CHI) 149; Under 242.5 points (Milwaukee Bucks at Utah Jazz) Milwaukee Bucks 109 - Utah Jazz 136.
 Safe Locks 6/11 won, 5 open; Winners parlay top 3 (80%) open; Best play top 8 (52%) open.
-Lottery 100: lost (2/6 legs won, killed by Detroit Lions -9.5, New York Giants +3.5)
+Lottery 100: lost (3/6 legs won, killed by Detroit Lions -9.5, New York Giants +3.5)
 Lottery 100: lost (6/10 legs won, killed by Milwaukee Bucks to win, Carolina Panthers +3.5, Spencer Rattler: 175+ Passing Yards)
 Lottery 100: open (0/6 legs won)
-Lottery 10k: lost (2/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
+Lottery 10k: lost (3/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
 Lottery 10k: lost (2/9 legs won, killed by Miami Dolphins +15.5, Under 30.5 points, Over 54.5 points)
-Lottery 10k+25: lost (3/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
-Lottery 10k+50: lost (3/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
-Lottery 10k+100: lost (2/10 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Cincinnati Bengals -13.5)
+Lottery 10k+25: lost (4/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
+Lottery 10k+50: lost (4/11 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Los Angeles Chargers to win)
+Lottery 10k+100: lost (3/10 legs won, killed by Detroit Lions -9.5, New York Giants +3.5, Milwaukee Bucks to win, Carolina Panthers +3.5, Cincinnati Bengals -13.5)
 Ladder-consistency props (all time): 3462/4176 won (82.9%) vs 86.2% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 Props 141/176 vs 75.9% claimed.
 
