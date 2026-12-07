@@ -185,6 +185,17 @@ halves) before the board's own pick code changes; until then it guides the hand-
    "SMALL SAMPLE" (exit 1 with --ticket).
 ## Post-mortems
 
+### 2026-12-06, afternoon window ticket -- Trey McBride 5+ receptions -330 and James Cook 70+ rushing yards -290 (both lost)
+- **McBride (3 catches on 4 targets; ARI won 39-38).** What we said: 12/12 in his log; Arizona on its backup QB with Beck out.
+  What happened: a 39-38 shootout, and McBride saw 4 targets. He scored, had 64 yards, and lost a fumble. What broke: the
+  12/12 log came with Beck throwing. A backup QB changes who gets the ball, and the leg assumed the target share carried
+  over. What changes: an NFL catches or receiving leg whose team starts a different QB than the one in its log is off, the
+  same as rule 21 for goalies. It goes into checklist item 13.
+- **Cook (53 yards on 15 carries; BUF lost 24-26 at NE).** What we said: BUF -9.5, so the script agrees. What happened:
+  Buffalo trailed or played close all game and Cook got 15 carries for 3.5 a carry. What broke: a running back's yardage
+  over is a bet on his team leading, which is the same assumption as the spread. When the favourite doesn't control the
+  game, the carries go. What changes: no new rule. It's the "same script" link: a feature back's rushing over and his
+  team's ML or spread on one ticket count as one bet (watch; ticket_rules doesn't code it yet).
 ### 2026-12-06, afternoon window ticket -- Fred VanVleet 2+ threes -330 (lost: 1 for 6 in 24 minutes; HOU won 121-110)
 - **What we said:** 2+ threes in 17 of 18 and 10 straight (avg 2.8). He replaced Sengun, whom Gambly wouldn't take.
 - **What happened:** VanVleet shot 1 for 6 from three in 24 minutes, below his usual 26-34. His 6 attempts were normal
