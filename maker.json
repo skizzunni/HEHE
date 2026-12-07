@@ -26632,6 +26632,7 @@
    "cost": 0.5144,
    "edge": 0.0008,
    "fair": 0.5148,
+   "fill": "strict",
    "id": "nfl:401873107",
    "label": "Houston Texans -1.5",
    "league": "nfl",
@@ -26645,8 +26646,9 @@
     "team": "Houston Texans"
    },
    "start": "2026-12-07T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC06HOUPIT-HOU2"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC06HOUPIT-HOU2",
+   "won": 0
   },
   "KXNFLSPREAD-26DEC06HOUPIT-HOU3|NO": {
    "ask": 0.52,
@@ -26654,6 +26656,7 @@
    "cost": 0.5144,
    "edge": 0.0008,
    "fair": 0.5148,
+   "fill": "touch",
    "id": "nfl:401873107",
    "label": "Pittsburgh Steelers +2.5",
    "league": "nfl",
@@ -26667,8 +26670,9 @@
     "team": "Pittsburgh Steelers"
    },
    "start": "2026-12-07T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC06HOUPIT-HOU3"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC06HOUPIT-HOU3",
+   "won": 1
   },
   "KXNFLSPREAD-26DEC06MIADEN-DEN17|YES": {
    "ask": 0.53,
