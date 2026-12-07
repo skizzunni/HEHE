@@ -131,6 +131,21 @@ class PropHits(unittest.TestCase):
         self.assertAlmostEqual(H.attempt_model(log, "2"), 0.66304, places=4)
         self.assertIsNone(H.attempt_model({"names": ["points"]}, "2"))
 
+    def test_whole_line_over_checks_the_average_too(self):
+        def mk(_):
+            def get(url):
+                return {"items": [{"id": "7", "displayName": "X", "league": "nba"}]} if "search" in url else {}
+            return get
+        orig = H.values
+        try:
+            H.values = lambda log, stat: [("d", 23.0)] * 10
+            self.assertIn("AVG BELOW LINE", H.report("nba", "X", "points", 25, get=mk(0)))
+            H.values = lambda log, stat: [("d", 24.6)] * 10
+            self.assertNotIn("AVG BELOW LINE", H.report("nba", "X", "points", 25, get=mk(0)))   # 24.6 > 24.5
+            self.assertIn("AVG BELOW LINE", H.report("nba", "X", "points", 25.5, get=mk(0)))
+        finally:
+            H.values = orig
+
     def test_threes_without_model_room_is_flagged(self):
         """build check (e): VanVleet 2+ -330, model 77% vs 77% implied, lost."""
         log = {"names": [H.THREES], "events": {str(i): {"gameDate": f"2026-11-{10 + i}"} for i in range(10)},

@@ -177,7 +177,9 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
                 # build check (e), Dec 6 post-mortem: VanVleet 2+ -330 read 9/10 in the log but the model
                 # said 77% against 77% implied -- no room -- and he went 1 for 6
                 s += " -- NO MODEL ROOM: the shot model is not above the price (build check e)"
-    if not under and line != int(line) and sum(vals) / n < line:
+    # "at least X" is "over X - 0.5": Dec 7 audit A -- a whole-number line was never checked against his
+    # average (an "at least 25" from a 23-point scorer passed silently)
+    if not under and sum(vals) / n < (line if line != int(line) else line - 0.5):
         # the mirror of the under check: an over above his own season average leans on a hot streak
         s += " -- AVG BELOW LINE: his season average is under this over's line"
     if under and sum(vals) / n >= line:
