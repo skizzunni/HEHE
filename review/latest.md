@@ -50,6 +50,7 @@ High-chance sweep: 70%+ today 0-0, 7 open; swept 4 of 45 past days (last 2026-12
 Back-to-backs, board record so far: NHL on the tired side 7/14 vs 57%, against it 24/38 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
 UFC 2026-12-05: picks (the price favourite) 8-4; close fights (under 60%) 5 of 8; lost: Mateusz Rębecki (57%) lost to Elves Brener, Akbar Abdullaev (71%) lost to Mairon Santos, Islam Dulatov (58%) lost to Levan Chokheli, Israel Adesanya (59%) lost to Roman Kopylov.
 Next UFC card 2026-12-12 (8 fights priced, 2 close): Quentin Pasley 75%; Cody Haddon 74%; Ethyn Ewing 70%; Brandon Moreno 68%; Chris Padilla 66%; Sergei Pavlovich 66%; Michelle Montague 58% (close); Charles Oliveira 58% (close); favourites since 2021 by band: 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
+STALE GRADER: no 'Grade the ledger' commit in the fetched history -- is the board workflow running?
 Props priced -2500 or shorter, by half: 181/197 (91.9% vs 87.4% stated, z +1.9) then 191/197 (97.0% vs 87.2% stated, z +4.1) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING props ufc Goes the distance: 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 63.0% hit vs 79.2% stated on 27 (by half 7/12 then 10/15, 58% / 67% vs 80% / 79% stated; short in both halves); all 1119 saved NFL prop lines 851/1119 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
@@ -81,6 +82,11 @@ Yesterday (2026-12-06): board 62-25, sweep broken by jpn Sanfrecce Hiroshima or 
 - LOST arg Boca Juniors or draw at 74% (-360), Boca Juniors 0 - Rosario Central 2: margin 2 · the book had my side favoured too · called at 74% · favourite lost; picks like it: 17 of 24 (71% vs 75% stated)
 - LOST nhl Buffalo Sabres at 60% (-166), Buffalo Sabres 3 - Seattle Kraken 5: margin 2 · the book had my side favoured too · called at 60% · favourite lost; picks like it: 106 of 155 (68% vs 59% stated)
 - LOST nfl Houston Texans at 54% (-130), Houston Texans 10 - Pittsburgh Steelers 13: margin 3 · the book had my side favoured too · called at 54% · coin flip · close game; picks like it: 16 of 26 (62% vs 55% stated)
+Lottery 100: open (0/8 legs won)
+Lottery 10k: open (0/9 legs won)
+Lottery 10k+25: open (0/9 legs won)
+Lottery 10k+50: open (0/9 legs won)
+Lottery 10k+100: open (0/8 legs won)
 Ladder-consistency props (all time): 3499/4223 won (82.9%) vs 86.2% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
