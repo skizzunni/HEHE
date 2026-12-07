@@ -102,6 +102,7 @@ class RoomTest(unittest.TestCase):
         out = buf.getvalue()
         self.assertLess(out.index("High Room"), out.index("Low Room"))
         self.assertIn("+0.25 High Room", out)
+        self.assertIn("NOT a reason to take a leg", out.splitlines()[0])
 
 
 class PlayerTest(unittest.TestCase):

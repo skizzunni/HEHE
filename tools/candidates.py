@@ -133,6 +133,9 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
     goalies = goalies or (lambda legs, d: G.goalie_flags(legs, d, summary))
     who = argv[argv.index("--player") + 1].lower() if "--player" in argv else None
     n = ok = 0
+    # Dec 7 study (README): room did not beat the price on 260 props -- say so on every run
+    print("Ranked by room (lower of season / last-10 hit rate minus the price): a sort order, NOT a reason to "
+          "take a leg -- it did not beat the price on 260 graded props (README 2026-12-07)")
     for g in games_fn(day):
         lg = str(g["id"]).split(":")[0]
         note = ""
