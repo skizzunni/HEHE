@@ -91735,6 +91735,7 @@
   "p": 0.7663,
   "p_fair": 0.7731,
   "price": "-400",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -92203,6 +92204,22 @@
   "price": "-400",
   "status": "open"
  },
+ "nfl:401873107|n:germie bernard|Receptions|2+": {
+  "aid": null,
+  "date": "2026-12-06",
+  "edge": -3.6,
+  "gid": "nfl:401873107",
+  "imp": 0.7959,
+  "label": "Germie Bernard: 2+ Receptions",
+  "league": "nfl",
+  "line": "2+",
+  "market": "Receptions",
+  "name": "Germie Bernard",
+  "p": 0.7683,
+  "p_fair": 0.7672,
+  "price": "-390",
+  "status": "open"
+ },
  "nfl:401873107|n:jaylen warren|Anytime Touchdown Scorer|1+": {
   "aid": null,
   "date": "2026-12-06",
@@ -92217,6 +92234,22 @@
   "p": 0.3521,
   "p_fair": null,
   "price": "+130",
+  "status": "open"
+ },
+ "nfl:401873107|n:marvin harrison|Receiving Yards|5+": {
+  "aid": null,
+  "date": "2026-12-06",
+  "edge": 0.8,
+  "gid": "nfl:401873107",
+  "imp": 0.8667,
+  "label": "Marvin Harrison Jr.: 5+ Receiving Yards",
+  "league": "nfl",
+  "line": "5+",
+  "market": "Receiving Yards",
+  "name": "Marvin Harrison Jr.",
+  "p": 0.8422,
+  "p_fair": 0.8735,
+  "price": "-650",
   "status": "open"
  },
  "nfl:401873107|n:mason rudolph|Passing Yards|125+": {
