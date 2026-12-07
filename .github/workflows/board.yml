@@ -157,7 +157,9 @@ jobs:
           date -u +%Y-%m-%dT%H:%M:%SZ > site/build.txt
           cp ledger.json site/ledger.json
           # the day's script tickets (tools/publish_scripts.py); the page fetches it
-          cp data/scripts.json site/scripts.json 2>/dev/null || true
+          # regraded on every build: a leg settles as soon as it is decided, a lost ticket comes off
+          timeout 120 python3 tools/publish_scripts.py --live data/scripts.json --out site/scripts.json \
+            || cp data/scripts.json site/scripts.json 2>/dev/null || true
           # every bout on the next UFC cards, researched daily (tools/ufc_tab.py)
           cp data/ufc.json site/ufc.json 2>/dev/null || true
           # Today's Kalshi-ready tickets, for the bot on the Mac (bot/mac). It

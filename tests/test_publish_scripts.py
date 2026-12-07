@@ -30,7 +30,8 @@ class PublishScriptsTest(unittest.TestCase):
                       losses=lambda: "71 lost legs:\n  11-24 x\nby market: nhl Shots on Goal 17\ngames those legs were in went: under 49, over 22\n")
         self.assertEqual(out["day"], "12-02")
         self.assertEqual(out["built"], "2026-12-03 04:00 UTC")
-        t = out["tickets"][0]
+        self.assertEqual(out["tickets"], [])          # Dec 7, user: a lost ticket comes off the site
+        t = P.ticket("ticket_script.json", legs, lambda u: summary, ["won", "lost"], ["had 14 in 32 min"] * 2)
         self.assertEqual((t["name"], t["game"], t["pays"]), ("Script ticket", "LAL @ NO", "2.9"))
         self.assertEqual(t["legs"][0], {"label": "Luka Doncic: 30+ Points", "price": "-215", "result": "won",
                                         "note": "had 14 in 32 min"})
@@ -72,7 +73,7 @@ class PublishScriptsTest(unittest.TestCase):
                                             {"label": "B: anytime TD", "price": "-130", "lg": "nfl", "id": "1"},
                                             {"label": "C: 30+ Receiving Yards", "price": "-150", "lg": "nfl", "id": "1"}],
                      get=lambda u: 1 / 0, why=["so far: had 52", "so far: had 0", "so far: not in the box score yet"])
-        self.assertEqual([L["note"] for L in t["legs"]], ["so far: had 52 -- line reached, settles at the final",
+        self.assertEqual([L["note"] for L in t["legs"]], ["so far: had 52 -- line reached",
                                                          "so far: had 0", "so far: not in the box score yet"])
         self.assertEqual(t["result"], "open")
         t = P.ticket("ticket_script.json", [{"label": "B: anytime TD", "price": "-130", "lg": "nfl", "id": "1"}],
@@ -237,6 +238,44 @@ class CommittedScriptsTest(unittest.TestCase):
                 self.assertRegex(t["starts"], r"^\d{4}-\d\d-\d\dT\d\d:\d\dZ$")
         self.assertIsInstance(d["record"], list)
         self.assertIsInstance(d["misses"], list)
+
+
+class LiveTest(unittest.TestCase):
+    """Dec 7, user: a leg settles as soon as it's decided, and a lost ticket comes off the site."""
+    def _d(self):
+        src = [{"label": "A: 20+ Points", "price": "-300", "lg": "nba", "id": "1", "kind": "prop"},
+               {"label": "B: 10+ Points", "price": "-300", "lg": "nba", "id": "1", "kind": "prop"}]
+        legs = [{"label": "A: 20+ Points", "price": "-300", "result": "", "note": "", "now": ""},
+                {"label": "B: 10+ Points", "price": "-300", "result": "", "note": "", "now": ""}]
+        return {"day": "12-07", "tickets": [{"name": "Script ticket", "legs": legs, "result": "open", "src": src},
+                                            {"name": "Old", "legs": [], "result": "open"}]}
+
+    def test_reached_leg_reads_won_and_ticket_stays(self):
+        d = P.live(self._d(), lambda src: ["won", "open"], lambda p: "so far: had 22" if p["label"][0] == "A" else "")
+        t = d["tickets"][0]
+        self.assertEqual([L["result"] for L in t["legs"]], ["won", "open"])
+        self.assertEqual(t["legs"][0]["note"], "so far: had 22 -- line reached, this leg is in")
+        self.assertEqual(t["result"], "open")
+        self.assertEqual(len(d["tickets"]), 2)          # a ticket without src is left alone
+
+    def test_lost_ticket_comes_off(self):
+        d = P.live(self._d(), lambda src: ["won", "lost"], lambda p: "")
+        self.assertEqual([t["name"] for t in d["tickets"]], ["Old"])
+
+    def test_under_past_its_line_is_lost_mid_game(self):
+        import grade_picks as G
+        live = {"header": {"competitions": [{"status": {"type": {"state": "in"}}}]}}
+        orig = (G.final, G.grade, G.board_prop)
+        try:
+            G.final = lambda lg, gid, get, raw=False: ({}, False, live)
+            G.grade = lambda p, s, done, d: "open"
+            G.board_prop = lambda p, d: "lost"
+            r = P.live_results([{"lg": "nba", "id": "1", "kind": "prop", "market": "Points", "line_text": "u20.5"},
+                                {"lg": "nba", "id": "1", "kind": "prop", "market": "Points", "line_text": "20+"}],
+                               get=lambda u: {})
+        finally:
+            G.final, G.grade, G.board_prop = orig
+        self.assertEqual(r, ["lost", "open"])
 
 
 if __name__ == "__main__":

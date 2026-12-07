@@ -240,7 +240,7 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
             if gap:
                 L["note"] += f" -- needs {gap:g} more"
             elif re.search(r"\d\+", L["label"]):
-                L["note"] += " -- line reached, settles at the final"
+                L["note"] += " -- line reached, this leg is in" if L["result"] == "won" else " -- line reached"
             elif re.search(r"anytime TD", L["label"]) and re.match(r"so far: had [1-9]", L["note"]):
                 # 2026-12-04: Walker scored mid-game; a TD can't be taken back
                 L["note"] += " -- scored, this leg is in"
@@ -439,6 +439,7 @@ def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=No
                 res = results(path, grade)
                 tickets.append(ticket(name, legs, get, res if any(r in ("won", "lost", "push") for r in res) else [],
                                       notes(path, note), price_now))
+                tickets[-1]["src"] = legs          # the site build regrades from these (live())
                 g, at = gambly(path)
                 if g:
                     tickets[-1]["gambly"] = g
@@ -450,6 +451,7 @@ def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=No
                         tickets[-1]["gambly_off"] = off
     built = when.strftime("%Y-%m-%d %H:%M UTC")
     flags = injury_check(tickets, status, f"{when.year}-{day}" if len(day) == 5 else None)
+    tickets = [t for t in tickets if t.get("result") != "lost"]     # Dec 7, user: a lost ticket comes off
     near = near_misses(os.path.dirname(os.path.abspath(folder)), grade, note)
     out = dict(day=day, built=built, tickets=tickets, record=record(run), injuries=flags,
                misses=misses(losses) + ([near] if near else []))
@@ -457,6 +459,54 @@ def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=No
     if lc:
         out["last_check"] = lc
     return out
+
+
+def live_results(picks, get=None):
+    """Each leg's result as soon as it is decided: an over that has reached its line is won mid-game (a
+    count can't go back down), an under already past its line is lost mid-game; the rest settle at the
+    final. 'open' when the game can't be read. Dec 7, user: "Should be as soon as it's over"."""
+    import grade_picks as G
+    get = G._once(get)
+    out = []
+    for p in picks:
+        try:
+            scores, done, d = G.final(p["lg"], p["id"], get, raw=True)
+            r = G.grade(p, scores, done, d)
+            if (r == "open" and p.get("kind") == "prop" and p.get("market")
+                    and str(p.get("line_text") or "").strip().lower().startswith("u") and G.board_prop(p, d) == "lost"):
+                r = "lost"
+        except Exception:
+            r = "open"
+        out.append(r)
+    return out
+
+
+def live(d, results_fn=live_results, notes_fn=None):
+    """Regrade the posted tickets in place from their saved legs ("src") and take off any ticket that has
+    lost. The board build runs this every five minutes, so the Scripts tab follows the games without a
+    publish. Dec 7, user: "as soon as it's over ... There's no point having it on the site if it's
+    already lost." A ticket without "src" (posted before Dec 7) is left as it was."""
+    import tempfile
+    keep = []
+    for t in d.get("tickets") or []:
+        src = t.get("src")
+        if src:
+            res = results_fn(src)
+            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+                json.dump(src, f)
+            try:
+                why = notes(f.name, notes_fn)
+            finally:
+                os.unlink(f.name)
+            settled = any(r in ("won", "lost", "push") for r in res)
+            nt = ticket("x", src, lambda u: {}, res if settled else [], why)
+            for L, n in zip(t["legs"], nt["legs"]):
+                L["result"], L["note"] = n["result"], n["note"]
+            t["result"] = nt["result"]
+        if t.get("result") != "lost":
+            keep.append(t)
+    d["tickets"] = keep
+    return d
 
 
 def blocked(folder):
@@ -479,6 +529,13 @@ def blocked(folder):
 
 
 def main(argv):
+    if "--live" in argv:                       # the board build: python3 publish_scripts.py --live IN --out OUT
+        src = argv[argv.index("--live") + 1]
+        out = argv[argv.index("--out") + 1]
+        d = live(json.load(open(src)))
+        json.dump(d, open(out, "w"), indent=1)
+        print(f"regraded {src} -> {out}: {len(d['tickets'])} open or cashed ticket(s)")
+        return d
     folder = argv[1]
     out = argv[argv.index("--out") + 1] if "--out" in argv else os.path.join(os.path.dirname(HERE), "data", "scripts.json")
     bad = {} if "--force" in argv else blocked(folder)

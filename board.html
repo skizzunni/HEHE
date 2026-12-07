@@ -3965,7 +3965,7 @@ function drawScripts(){
     return loadScripts();
   }
   if(SCRERR !== null || !(SCR.tickets || []).length){
-    panel.innerHTML = '<p class="empty">No script tickets posted yet today.</p>';
+    panel.innerHTML = '<p class="empty">' + (SCRERR === null && SCR && SCR.day ? 'No open script tickets.' : 'No script tickets posted yet today.') + '</p>';
     return;
   }
   // today's month-day in New York, the scripts' day ("12-03"): an older day is
