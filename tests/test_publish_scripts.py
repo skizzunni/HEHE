@@ -257,6 +257,7 @@ class LiveTest(unittest.TestCase):
         self.assertEqual(t["legs"][0]["note"], "so far: had 22 -- line reached, this leg is in")
         self.assertEqual(t["result"], "open")
         self.assertEqual(len(d["tickets"]), 2)          # a ticket without src is left alone
+        self.assertRegex(d["graded"], r"^\d{4}-\d\d-\d\d \d\d:\d\d UTC$")
 
     def test_lost_ticket_comes_off(self):
         d = P.live(self._d(), lambda src: ["won", "lost"], lambda p: "")

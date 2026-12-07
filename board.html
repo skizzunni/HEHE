@@ -3977,7 +3977,7 @@ function drawScripts(){
   panel.innerHTML = (old ? '<p class="note"><strong>Today&rsquo;s script is not posted yet</strong> &mdash; it posts '
       + 'from about 8:30 AM ET and is final by 12 PM ET. Below: the last script tickets (' + esc(SCR.day) + ') and how they finished.</p>' : '')
     + '<p class="note">Script tickets for ' + esc(SCR.day) + ' (posted '
-    + esc(etTime(SCR.built)) + ').</p>'
+    + esc(etTime(SCR.built)) + (SCR.graded ? '; results updated ' + esc(etTime(SCR.graded)) : '') + ').</p>'
     // every script player checked against the injury report at that time:
     // all clear, or who is listed now (2026-12-03, user: "dont bs the picks")
     + (SCR.injuries == null ? '' : !SCR.injuries.length

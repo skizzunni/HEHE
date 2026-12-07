@@ -519,6 +519,8 @@ def live(d, results_fn=live_results, notes_fn=None, prev=None):
             off.add(t.get("name"))
     d["tickets"] = keep
     d["off"] = sorted(n for n in off if n)
+    # when this regrade ran, shown on the tab beside "posted": the results are this fresh
+    d["graded"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     return d
 
 
