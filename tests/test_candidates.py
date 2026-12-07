@@ -81,5 +81,28 @@ class GoalieTest(unittest.TestCase):
         self.assertIn("Mathew Barzal: 1+ Points -200\n", self.run_([]))
 
 
+
+class RoomTest(unittest.TestCase):
+    def test_room_is_lower_rate_minus_implied(self):
+        t = "X points at least 20: season 20/21 (95%), last 10 9/10 (90%), avg 25.6; price -300 implies 75%"
+        self.assertAlmostEqual(C.room(t, "-300"), 0.15)
+        self.assertIsNone(C.room("X: not found in ESPN nba", "-300"))
+
+    def test_candidates_print_best_room_first(self):
+        g = [{"id": "nba:1", "match": "GS @ NO", "props": [
+            {"name": "Low Room", "market": "Points", "line": "10+", "price": "-300"},
+            {"name": "High Room", "market": "Points", "line": "10+", "price": "-300"}]}]
+
+        def report(lg, name, stat, line, price, under):
+            r = "8/10" if name == "Low Room" else "10/10"
+            return f"{name}: season 20/20 (100%), last 10 {r} (x), avg 15"
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            C.main(["candidates.py", "2026-12-07"], lambda d: g, report, lambda lg, gid: {"injuries": []})
+        out = buf.getvalue()
+        self.assertLess(out.index("High Room"), out.index("Low Room"))
+        self.assertIn("+0.25 High Room", out)
+
+
 if __name__ == "__main__":
     unittest.main()

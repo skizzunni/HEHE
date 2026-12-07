@@ -13,6 +13,10 @@ send gate would let through on price, game log and injury list.
   nfl      a QB listed in the game (catches legs off on his own team, the rest wait) and game-day inactives
   blowout  NBA checklist item 4 (send_gate.blowout_flags): no over on a 10+ favourite, no under on a 10+ dog
 
+Each game's candidates print best first, by room: the lower of the season and last-10 hit rates minus
+the price's implied chance (the ranking Dec 7's ticket was built from by hand). Room is a sort order, not
+a reason: the build still needs a matchup reason for every leg.
+
 A candidate is NOT a pick: each one still needs the build's checklist (matchup reason, same script,
 goalie for NHL, blowout minutes). Dec 7 pre-work did this by hand for 251 props (107 passed, and two
 "passes" were Curry and RJ Barrett, both Out); this makes it one command and adds the status check.
@@ -20,6 +24,7 @@ goalie for NHL, blowout minutes). Dec 7 pre-work did this by hand for 251 props 
     python3 tools/candidates.py 2026-12-07 > work/slate_dec07/candidates.txt
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,6 +32,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import prop_hits as H  # noqa: E402
 import send_gate as G  # noqa: E402
 import ticket_rules as T  # noqa: E402
+
+RATE = re.compile(r"season (\d+)/(\d+) .*?last 10 (\d+)/(\d+)")
 
 LEAGUES = ("nba", "nfl", "nhl")
 
@@ -56,6 +63,17 @@ def leg(game, lg, prop):
                 label=f"{prop.get('name')}: {line} {prop.get('market')} {prop.get('price')}", under=under)
 
 
+def room(text, price):
+    """min(season, last 10) hit rate minus the price's implied chance, from a prop_hits report; None if unreadable."""
+    m = RATE.search(text or "")
+    if not m or price is None:
+        return None
+    h, n, h10, n10 = map(int, m.groups())
+    if not n or not n10:
+        return None
+    return min(h / n, h10 / n10) - H.implied(price)
+
+
 def check(L, report=H.report, summary=G._summary):
     """'' when the leg passes roster, log, status and blowout, else the first reason it does not."""
     if L.get("roster") is not None and not L.get("team"):
@@ -67,6 +85,7 @@ def check(L, report=H.report, summary=G._summary):
         r = report(L["lg"], L["player"], stat, L["line"], L["price"], L["under"])
     except Exception as e:
         return f"log check failed ({type(e).__name__})"
+    L["room"] = room(r, L["price"])
     bad = H.flagged([r])
     if bad:
         return bad[0]
@@ -129,11 +148,12 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                 if team:
                     L["team"] = team
             if not check(L, report, summary):
-                passed.append(L["label"] + note)
+                passed.append((L.get("room"), L["label"] + note))
+        passed.sort(key=lambda x: -999 if x[0] is None else -x[0])
         ok += len(passed)
         print(f"## {g.get('match')} ({lg}): {len(passed)} candidate(s)")
-        for x in passed:
-            print(f"   {x}")
+        for r, x in passed:
+            print(f"   {'  ?  ' if r is None else f'{r:+.2f}'} {x}")
     print(f"{ok} of {n} props in the -186 to -400 window clear the roster, log, injury and blowout checks -- candidates, not picks")
     return 0
 
