@@ -1831,6 +1831,14 @@ under 70% 68/98 then 58/98 (z +0.5 / -1.6), 70-80% 127/161 then 136/161
 short in both halves; nothing changes. The review prints it daily
 (dc_band_line).
 
+**On watch, not adopted: board picks where our model rates our side 5+ points above the market (2026-12-07).**
+All 1,175 graded board picks with both a model and a market chance, split at Nov 7. Measured against the
+market's own chance for our side: model 5+ above market 24/50 then 37/64 vs 29.7 / 39.5 (z -1.7 / -0.7);
+2-5 above 30/48 then 26/37 (z +0.3 / +1.3); within 2 42/65 then 57/85 (z +0.7 / +1.0); model below market
+281/379 then 327/447 (z +1.6 / +0.5). The picks where the model disagrees most with the market ran behind the
+market in both halves, but short of the 2.8 bar in both -- nothing changes. If it keeps up, the fix is to
+trust the market more on big model-vs-market gaps, not to drop the picks.
+
 **On watch: win-or-draw picks after the price moves against them (2026-11-19).**
 Deportivo Maldonado or draw (-350, 73%) lost 0-1 at home after its price
 slid 3 points. All 662 graded win-or-draw board picks by date half: moved 3+
