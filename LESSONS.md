@@ -36,6 +36,8 @@ have picked it, you shouldn't have added it."
 - The send step is gated: `python3 tools/send_gate.py work/slate_<day>` must exit 0 on the tickets going out (coded
   rules, prop logs, a matchup reason on every moneyline), then recheck_ticket.py for prices and injuries. On Dec 4-6
   the moneylines sent with only a record for a reason went 1-3 (NYI, CIN, WSH lost; EDM won).
+  publish_scripts.py refuses to publish (no Scripts tab, no link) while a current ticket breaks a coded rule or a
+  moneyline has no matchup reason; --force only for re-publishing a settled day's record.
 
 ## Standing rules (from the record so far)
 

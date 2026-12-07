@@ -459,9 +459,35 @@ def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=No
     return out
 
 
+def blocked(folder):
+    """{ticket: [flags]} from the offline send-gate checks (coded rules + a matchup reason on every
+    moneyline) on the tickets about to be published. Dec 7: publishing never ran the rules, so a
+    ticket that broke one could reach the Scripts tab and its Gambly link before the gate was run."""
+    import send_gate
+    import ticket_rules
+    res = {}
+    for n in current(folder):
+        try:
+            with open(os.path.join(folder, n)) as f:
+                legs = json.load(f)
+        except (OSError, ValueError):
+            continue
+        b = ticket_rules.broken(legs) + send_gate.why_flags(legs)
+        if b:
+            res[n] = b
+    return res
+
+
 def main(argv):
     folder = argv[1]
     out = argv[argv.index("--out") + 1] if "--out" in argv else os.path.join(os.path.dirname(HERE), "data", "scripts.json")
+    bad = {} if "--force" in argv else blocked(folder)
+    if bad:
+        for n, b in bad.items():
+            for x in b:
+                print(f"{n}: {x}")
+        print("NOT published: fix or rebuild these tickets (send_gate.py), or --force for a settled day's record")
+        return None
     d = build(folder)
     json.dump(d, open(out, "w"), indent=1)
     print(f"wrote {out}: {len(d['tickets'])} script tickets for {d['day']}")

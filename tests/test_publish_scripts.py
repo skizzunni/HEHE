@@ -134,6 +134,24 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertEqual(P.ticket("ticket_script.json", [{"label": "A: 1+ X -200", "price": "-200"}], res=["won"])["result"], "cashed")
 
 
+class PublishGateTest(unittest.TestCase):
+    def test_rule_breaking_ticket_is_not_published(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as d:
+            leg = {"label": "Mark Scheifele: 2+ Shots on Goal -250", "kind": "prop", "lg": "nhl", "id": "9",
+                   "market": "Shots on Goal", "line_text": "2+", "price": "-250", "player": "Mark Scheifele"}
+            json.dump([leg], open(os.path.join(d, "ticket_script.json"), "w"))
+            out = os.path.join(d, "scripts.json")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertIsNone(P.main(["publish_scripts.py", d, "--out", out]))
+            self.assertFalse(os.path.exists(out))
+            self.assertIn("rule 31", buf.getvalue())
+            self.assertIn("NOT published", buf.getvalue())
+            self.assertEqual(P.blocked(d)["ticket_script.json"][0][:7], "rule 31")
+
+
 class CurrentVersionTest(unittest.TestCase):
     def test_only_the_newest_version_of_each_ticket(self):
         with tempfile.TemporaryDirectory() as d:
