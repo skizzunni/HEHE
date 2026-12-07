@@ -97,6 +97,19 @@ class BlowoutTest(unittest.TestCase):
         self.assertEqual(G.spread_of({"pickcenter": [{"details": "GS -3.5"}]}), ("GS", 3.5))
 
 
+class NflTest(unittest.TestCase):
+    def test_own_qb_out_takes_a_catches_leg_off(self):
+        S = {"injuries": [{"team": {"abbreviation": "ARI"}, "injuries": [
+            {"athlete": {"displayName": "Jacoby Brissett", "position": {"abbreviation": "QB"}}, "status": "Out"}]}]}
+        legs = [{"label": "Trey McBride: 5+ Receptions -330", "lg": "nfl", "id": "7", "kind": "prop",
+                 "market": "Receptions", "team": "ARI", "player": "Trey McBride"},
+                {"label": "Jaxon Smith-Njigba: 80+ Receiving Yards -300", "lg": "nba", "id": "8"}]
+        f = G.nfl_flags(legs, lambda lg, gid: S)
+        self.assertEqual(len(f), 1)
+        self.assertIn("take it off", f[0])
+        self.assertEqual(G.nfl_flags([legs[1]], lambda lg, gid: S), [])
+
+
 class WhyTest(unittest.TestCase):
     def test_record_only_flagged(self):
         f = G.why_flags([REC, GOOD])

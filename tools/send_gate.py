@@ -18,6 +18,8 @@ miss. This runs on the CURRENT tickets only (publish_scripts.current), or the fi
             is not its usual starter -- the lineup watcher knew this, the send step did not
   blowout   build checklist item 4 (NBA): no player over on a team favoured by 10+ and no player under on a
             10+ underdog -- the starters sit the fourth quarter of a rout (spread from ESPN's pickcenter)
+  nfl       recheck_ticket's QB check (a QB Out/Doubtful/Questionable in the game: catches legs off on his
+            own team, everything else waits) and game-day inactives (rule 11), now at the send step too
   why       a moneyline needs a matchup reason, not just a record (daily build check (f)): its
             "why" must name something about the game -- run game, turnovers, third downs, the
             goalie, rest, a player out -- and a "why" that is only records and numbers fails
@@ -189,6 +191,18 @@ def blowout_flags(legs, summary=_summary):
     return out
 
 
+def nfl_flags(legs, summary=_summary):
+    """Checklist item 13 at the send step: recheck_ticket.nfl_qb_flags + nfl_inactive_flags."""
+    import recheck_ticket as RC
+    nfl = [L for L in legs if L.get("lg") == "nfl"]
+    if not nfl:
+        return []
+
+    def one(gid):
+        return summary("nfl", str(gid).split(":")[-1])
+    return [f"nfl: {lab} -- {note}" for lab, note in RC.nfl_qb_flags(nfl, one) + RC.nfl_inactive_flags(nfl, one)]
+
+
 def targets(args):
     files = []
     for a in args:
@@ -217,6 +231,7 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     out += [f"log: {x}" for x in prop_hits.flagged(logs(path))]
     out += status_flags(legs, summary)
     out += blowout_flags(legs, summary)
+    out += nfl_flags(legs, summary)
     out += (goalies or (lambda legs, day: goalie_flags(legs, day, summary)))(legs, _day(path))
     out += why_flags(legs)
     return out

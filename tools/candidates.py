@@ -10,6 +10,7 @@ send gate would let through on price, game log and injury list.
            is dead before tip), and the leg is saved with his team
   goalie   NHL rule 21 (send_gate.goalie_flags): a game with a confirmed backup lists nothing; a game whose
            starters are not both confirmed lists its candidates marked "WAITS for goalies"
+  nfl      a QB listed in the game (catches legs off on his own team, the rest wait) and game-day inactives
   blowout  NBA checklist item 4 (send_gate.blowout_flags): no over on a 10+ favourite, no under on a 10+ dog
 
 A candidate is NOT a pick: each one still needs the build's checklist (matchup reason, same script,
@@ -69,7 +70,7 @@ def check(L, report=H.report, summary=G._summary):
     bad = H.flagged([r])
     if bad:
         return bad[0]
-    st = G.status_flags([L], summary) + G.blowout_flags([L], summary)
+    st = G.status_flags([L], summary) + G.blowout_flags([L], summary) + G.nfl_flags([L], summary)
     return st[0] if st else ""
 
 
