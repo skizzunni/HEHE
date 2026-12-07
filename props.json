@@ -91994,6 +91994,7 @@
   "p": 0.0266,
   "p_fair": null,
   "price": "+3500",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -92080,11 +92081,13 @@
   "league": "nfl",
   "line": "175+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Bryce Young",
   "p": 0.8445,
   "p_fair": 0.7941,
   "price": "-550",
-  "status": "open"
+  "status": "won",
+  "value": 255.0
  },
  "nfl:401873106|n:chuba hubbard|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -92096,11 +92099,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Chuba Hubbard",
   "p": 0.4368,
   "p_fair": null,
   "price": "-135",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873106|n:darren waller|Receiving Yards|10+": {
   "aid": null,
@@ -92112,11 +92117,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Darren Waller",
   "p": 0.7735,
   "p_fair": 0.7954,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 31.0
  },
  "nfl:401873106|n:jalen coker|Receiving Yards|20+": {
   "aid": null,
@@ -92128,11 +92135,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Jalen Coker",
   "p": 0.8456,
   "p_fair": 0.8001,
   "price": "-670",
-  "status": "open"
+  "status": "lost",
+  "value": 10.0
  },
  "nfl:401873106|n:jordan addison|Receiving Yards|25+": {
   "aid": null,
@@ -92144,11 +92153,13 @@
   "league": "nfl",
   "line": "25+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Jordan Addison",
   "p": 0.7775,
   "p_fair": 0.7452,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 21.0
  },
  "nfl:401873106|n:justin jefferson|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -92160,11 +92171,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Justin Jefferson",
   "p": 0.3926,
   "p_fair": null,
   "price": "-110",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873106|n:kirk cousins|Passing Touchdowns|1+": {
   "aid": null,
@@ -92176,11 +92189,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Passing Touchdowns",
+  "matched": "name",
   "name": "Kirk Cousins",
   "p": 0.848,
   "p_fair": 0.8502,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nfl:401873106|n:kirk cousins|Passing Yards|200+": {
   "aid": null,
@@ -92192,11 +92207,13 @@
   "league": "nfl",
   "line": "200+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Kirk Cousins",
   "p": 0.7659,
   "p_fair": 0.7189,
   "price": "-330",
-  "status": "open"
+  "status": "won",
+  "value": 382.0
  },
  "nfl:401873106|n:tetairoa mcmillan|Receptions|3+": {
   "aid": null,
@@ -92208,11 +92225,13 @@
   "league": "nfl",
   "line": "3+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Tetairoa McMillan",
   "p": 0.8514,
   "p_fair": 0.8667,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873107|n:cj stroud|Passing Yards|175+": {
   "aid": null,
@@ -92324,6 +92343,22 @@
   "p": 0.7659,
   "p_fair": 0.7627,
   "price": "-330",
+  "status": "open"
+ },
+ "nfl:401873107|n:michael pittman|Receptions|1+": {
+  "aid": null,
+  "date": "2026-12-06",
+  "edge": -3.8,
+  "gid": "nfl:401873107",
+  "imp": 0.8701,
+  "label": "Michael Pittman Jr.: 1+ Receptions",
+  "league": "nfl",
+  "line": "1+",
+  "market": "Receptions",
+  "name": "Michael Pittman Jr.",
+  "p": 0.8448,
+  "p_fair": 0.8373,
+  "price": "-670",
   "status": "open"
  },
  "nfl:401873107|n:nico collins|Receiving Yards|25+": {

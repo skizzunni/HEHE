@@ -38413,6 +38413,7 @@
 "name": "Buffalo Defense",
 "p": 0.0997,
 "price": "+650",
+"rechecked": "void",
 "status": "void",
 "total": 45.5
 },
@@ -38511,6 +38512,7 @@
 "name": "Dee Alford",
 "p": 0.016,
 "price": "+4500",
+"rechecked": "void",
 "status": "void",
 "total": 45.5
 },
@@ -38543,6 +38545,7 @@
 "name": "Efton Chism III",
 "p": 0.0321,
 "price": "+2200",
+"rechecked": "void",
 "status": "void",
 "total": 45.5
 },
@@ -38641,6 +38644,7 @@
 "name": "Keon Coleman",
 "p": 0.1344,
 "price": "+440",
+"rechecked": "void",
 "status": "void",
 "total": 44.5
 },
@@ -38695,6 +38699,7 @@
 "name": "Maxwell Hairston",
 "p": 0.0205,
 "price": "+3500",
+"rechecked": "void",
 "status": "void",
 "total": 45.5
 },
@@ -38705,6 +38710,7 @@
 "name": "New England Defense",
 "p": 0.0784,
 "price": "+850",
+"rechecked": "void",
 "status": "void",
 "total": 45.5
 },
@@ -38726,6 +38732,7 @@
 "name": "Reggie Gilliam",
 "p": 0.0112,
 "price": "+6500",
+"rechecked": "void",
 "status": "void",
 "total": 45.5
 },
@@ -38813,7 +38820,8 @@
 "name": "Aaron Jones",
 "p": 0.3498,
 "price": "+125",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 44.5
 },
 "nfl:401873106|Andrew Van Ginkel": {
@@ -38823,7 +38831,7 @@
 "name": "Andrew Van Ginkel",
 "p": 0.0159,
 "price": "+4500",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873106|Anthony Tyus III": {
@@ -38833,7 +38841,8 @@
 "name": "Anthony Tyus III",
 "p": 0.0204,
 "price": "+3500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Ben Yurosek": {
@@ -38843,7 +38852,7 @@
 "name": "Ben Yurosek",
 "p": 0.0493,
 "price": "+1400",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873106|Bryce Young": {
@@ -38853,7 +38862,8 @@
 "name": "Bryce Young",
 "p": 0.0876,
 "price": "+750",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Brycen Tremayne": {
@@ -38863,7 +38873,8 @@
 "name": "Brycen Tremayne",
 "p": 0.0321,
 "price": "+2200",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Byron Murphy": {
@@ -38873,7 +38884,8 @@
 "name": "Byron Murphy",
 "p": 0.0263,
 "price": "+2700",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Carolina Defense": {
@@ -38883,7 +38895,7 @@
 "name": "Carolina Defense",
 "p": 0.0743,
 "price": "+900",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873106|Charles Demmings": {
@@ -38893,7 +38905,7 @@
 "name": "Charles Demmings",
 "p": 0.0131,
 "price": "+5500",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873106|Chuba Hubbard": {
@@ -38903,7 +38915,8 @@
 "name": "Chuba Hubbard",
 "p": 0.4734,
 "price": "-140",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Cody White": {
@@ -38913,7 +38926,8 @@
 "name": "Cody White",
 "p": 0.0388,
 "price": "+1800",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Dallas Turner": {
@@ -38923,7 +38937,8 @@
 "name": "Dallas Turner",
 "p": 0.0131,
 "price": "+5500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Darren Waller": {
@@ -38933,7 +38948,8 @@
 "name": "Darren Waller",
 "p": 0.1151,
 "price": "+550",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 44.5
 },
 "nfl:401873106|DeeJay Dallas": {
@@ -38943,7 +38959,8 @@
 "name": "DeeJay Dallas",
 "p": 0.0321,
 "price": "+2200",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Devin Lloyd": {
@@ -38953,7 +38970,8 @@
 "name": "Devin Lloyd",
 "p": 0.0144,
 "price": "+5000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Eric Wilson": {
@@ -38963,7 +38981,8 @@
 "name": "Eric Wilson",
 "p": 0.0144,
 "price": "+5000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Feleipe Franks": {
@@ -38973,7 +38992,7 @@
 "name": "Feleipe Franks",
 "p": 0.0073,
 "price": "+10000",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873106|Gavin Bartholomew": {
@@ -38983,7 +39002,8 @@
 "name": "Gavin Bartholomew",
 "p": 0.0617,
 "price": "+1100",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Harrison Smith": {
@@ -38993,7 +39013,8 @@
 "name": "Harrison Smith",
 "p": 0.0144,
 "price": "+5000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Ivan Pace Jr.": {
@@ -39003,7 +39024,8 @@
 "name": "Ivan Pace Jr.",
 "p": 0.012,
 "price": "+6000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Ja'Tavion Sanders": {
@@ -39013,7 +39035,7 @@
 "name": "Ja'Tavion Sanders",
 "p": 0.0305,
 "price": "+2200",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873106|Jalen Coker": {
@@ -39023,7 +39045,8 @@
 "name": "Jalen Coker",
 "p": 0.1721,
 "price": "+340",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|James Pierre": {
@@ -39033,7 +39056,8 @@
 "name": "James Pierre",
 "p": 0.0204,
 "price": "+3500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Jeshaun Jones": {
@@ -39043,7 +39067,7 @@
 "name": "Jeshaun Jones",
 "p": 0.0388,
 "price": "+1800",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873106|John Metchie III": {
@@ -39053,7 +39077,8 @@
 "name": "John Metchie III",
 "p": 0.0569,
 "price": "+1200",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Jonathon Brooks": {
@@ -39063,7 +39088,8 @@
 "name": "Jonathon Brooks",
 "p": 0.0783,
 "price": "+850",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Jordan Addison": {
@@ -39073,7 +39099,8 @@
 "name": "Jordan Addison",
 "p": 0.2569,
 "price": "+200",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Jordan Mason": {
@@ -39083,7 +39110,8 @@
 "name": "Jordan Mason",
 "p": 0.3056,
 "price": "+155",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 44.5
 },
 "nfl:401873106|Justin Jefferson": {
@@ -39093,7 +39121,8 @@
 "name": "Justin Jefferson",
 "p": 0.4089,
 "price": "-105",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 44.5
 },
 "nfl:401873106|Kirk Cousins": {
@@ -39103,7 +39132,8 @@
 "name": "Kirk Cousins",
 "p": 0.0617,
 "price": "+1100",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Max Bredeson": {
@@ -39113,7 +39143,7 @@
 "name": "Max Bredeson",
 "p": 0.0238,
 "price": "+3000",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873106|Michael Jackson Sr.": {
@@ -39123,7 +39153,8 @@
 "name": "Michael Jackson Sr.",
 "p": 0.0159,
 "price": "+4500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Minnesota Defense": {
@@ -39133,7 +39164,7 @@
 "name": "Minnesota Defense",
 "p": 0.1151,
 "price": "+550",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873106|Mitchell Evans": {
@@ -39143,7 +39174,8 @@
 "name": "Mitchell Evans",
 "p": 0.0783,
 "price": "+850",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Myles Price": {
@@ -39153,7 +39185,7 @@
 "name": "Myles Price",
 "p": 0.15,
 "price": "+380",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873106|T.J. Hockenson": {
@@ -39163,7 +39195,8 @@
 "name": "T.J. Hockenson",
 "p": 0.2663,
 "price": "+190",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Tai Felton": {
@@ -39173,7 +39206,8 @@
 "name": "Tai Felton",
 "p": 0.1448,
 "price": "+420",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Tetairoa McMillan": {
@@ -39183,7 +39217,8 @@
 "name": "Tetairoa McMillan",
 "p": 0.2121,
 "price": "+260",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 44.5
 },
 "nfl:401873106|Tommy Tremble": {
@@ -39193,7 +39228,8 @@
 "name": "Tommy Tremble",
 "p": 0.1151,
 "price": "+550",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873106|Trevor Etienne": {
@@ -39203,7 +39239,8 @@
 "name": "Trevor Etienne",
 "p": 0.0388,
 "price": "+1800",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873107|Brevin Jordan": {
