@@ -9,7 +9,7 @@ import send_gate as G  # noqa: E402
 
 REC = {"label": "Edmonton Oilers moneyline -220", "kind": "ml", "price": "-220", "id": "1", "lg": "nhl",
        "why": "EDM 20-7-4 and 11-2-2 on the road vs CHI 12-16-2"}
-GOOD = {"label": "St. Louis Blues moneyline -162", "kind": "ml", "price": "-162", "id": "2", "lg": "nhl",
+GOOD = {"label": "St. Louis Blues moneyline -212", "kind": "ml", "price": "-212", "id": "2", "lg": "nhl",
         "why": "NSH on a back-to-back with backup Annunen projected; STL rested at home"}
 SOG = {"label": "Mark Scheifele: 2+ Shots on Goal -170", "kind": "prop", "lg": "nhl", "id": "3",
        "market": "Shots on Goal", "line_text": "2+", "price": "-170", "player": "Mark Scheifele", "line": 2.0}

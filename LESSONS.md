@@ -205,6 +205,14 @@ have picked it, you shouldn't have added it."
    in all; z about -4.0 overall). Rule 18's room check (last 10 at least 10 points over the
    price) let Scheifele through at 8/10 against 63%, and he took 0 shots. The market is short of its price however it is
    filtered here, so it comes off: use the player's points leg or leave the game. Coded: ticket_rules.py "rule 31".
+32. **No script leg priced longer than -186 (under 65% implied)** (Dec 7 audit A, every graded leg on the final tickets
+   Dec 1-6). Legs at -100 to -186 went 13/24 (Dec 1-3) then 7/18 (Dec 4-6) against 14.2 and 10.4 implied -- short in
+   both halves; legs at -186 to -400 went 27/38 against 27.6, level with their price. The board in the same band is on
+   par (47/83 then 39/70 vs 57%/58%), so the market is fair there and the scripts' picks are not beating it. Form does
+   not rescue the band: the band's props with a last 10 at least 10 points over the price went 2/10 (5.8 implied), and
+   the rest 15/24 (14.2) -- a hot streak at these prices is already in the price. Build the payout with -186 to -400
+   legs (rule 30: as many as it takes; rule 15 still bars shorter than -400). Coded: ticket_rules.py "rule 32"
+   (moneylines closer than -150 stay under rule 12, plus money under rule 28).
 ## Post-mortems
 
 ### 2026-12-06, late ticket -- Mark Scheifele 2+ shots on goal -170 (lost)
@@ -463,4 +471,4 @@ have picked it, you shouldn't have added it."
 - 2026-12-06 05:25, D tool reliability: ran ticket_rules, prop_hits --ticket on every Dec 5 ticket. ticket_rules now catches the redeem ticket's same-script Cooley/Utah-LA pair and both +100/+104 NHL overs (rules 6, 28) -- would have stopped them. Gap: prop_hits printed "AVG ABOVE LINE" on Tatum U25.5 and Jerome U19.5 (both on the user's slip) but exited 0, so anything gating on the exit code passed them. Shipped: prop_hits --ticket exits 1 and prints a count when any leg is SHORT/THIN/AVG-flagged or its log can't be read; test. The build must treat a non-zero exit as "swap or drop the flagged legs".
 - 2026-12-06 06:25, E checklist gaps: of the Dec 5 losses, two post-mortem "What changes" lines were written but never coded, so nothing would stop them tomorrow: (1) an underdog spread with the favourite's team-total under on one ticket (Texas +13.5 with Georgia U28.5 -- both lost together), (2) a player over in a game we play under (Kent Johnson 1+ point next to the CBJ@NSH under). Also the same-script check missed game totals saved as kind "total" + side. Shipped both checks in ticket_rules.py (run on Dec 5 it now flags the $5-to-$1k ticket's Texas/Georgia pair) + tests.
 - 2026-12-06 07:25, B board ledger: looked for a price check on NHL "1+ point" legs (the scripts' most-used NHL leg; 3 lost Dec 5) -- props.json has NONE: the board saves NHL shots lines only (2,049), so those legs have never been checked against their price. Recorded in README as a gap; NHL point legs lean on prop_hits' last 10 and the Dec 5 rules until the board saves them. Also fixed the gap left at 06:55: the brief's prop-form check read ticket_script* only, so a combined/window ticket's props went unchecked; it now reads every hand-built ticket; test.
-
+- 2026-12-07 00:25, A graded legs: re-graded every leg on the final tickets Dec 1-6 (95 settled) by league, market, price band and side. The -100 to -186 band was short in both halves (13/24 then 7/18 vs 14.2/10.4 implied) while -186 to -400 was level (27/38 vs 27.6); the board in that band is on par, so the miss is the scripts' picks. A last-10 room check made the band worse (kept 2/10 vs 5.8 implied). Shipped rule 32 (no script leg longer than -186) in ticket_rules.py, so send_gate.py enforces it; test.

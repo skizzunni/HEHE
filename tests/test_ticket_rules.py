@@ -17,7 +17,7 @@ class TicketRules(unittest.TestCase):
 
     def test_filler_leg(self):
         b = R.broken([{"label": "Stephen Curry: 1+ Made Threes -2500", "kind": "prop", "price": "-2500", "id": "5"},
-                      {"label": "Over 214.5 -110", "kind": "over", "price": "-110", "id": "6"}])
+                      {"label": "Over 214.5 -210", "kind": "over", "price": "-210", "id": "6"}])
         self.assertEqual(b, ["rule 15: filler leg shorter than -400 Stephen Curry: 1+ Made Threes -2500"])
 
     def test_game_over_and_player_over_are_one_bet(self):
@@ -30,21 +30,31 @@ class TicketRules(unittest.TestCase):
 
     def test_nhl_shots_over_off(self):
         b = R.broken([{"label": "Mark Scheifele: 2+ Shots on Goal -170", "kind": "prop", "lg": "nhl", "id": "9",
-                       "market": "Shots on Goal", "stat": "SOG", "line_text": "2+", "price": "-170"}])
+                       "market": "Shots on Goal", "stat": "SOG", "line_text": "2+", "price": "-250"}])
         self.assertEqual(len(b), 1)
         self.assertTrue(b[0].startswith("rule 31: NHL shots-on-goal over Mark Scheifele"))
-        self.assertEqual(R.broken([{"label": "Kyle Connor: 1+ Points -150", "kind": "prop", "lg": "nhl", "id": "9",
-                                    "market": "Points", "line_text": "1+", "price": "-150"},
+        self.assertEqual(R.broken([{"label": "Kyle Connor: 1+ Points -250", "kind": "prop", "lg": "nhl", "id": "9",
+                                    "market": "Points", "line_text": "1+", "price": "-250"},
                                    {"label": "X: Under 2.5 Shots on Goal -150", "kind": "prop", "lg": "nhl", "id": "8",
-                                    "market": "Shots on Goal", "line_text": "U2.5", "price": "-150"}]), [])
+                                    "market": "Shots on Goal", "line_text": "U2.5", "price": "-250"}]), [])
 
     def test_plus_money_leg(self):
         b = R.broken([{"label": "Jalen Johnson: 25+ Points +136", "kind": "prop", "price": "+136", "id": "1", "lg": "nba"},
                       {"label": "Utah @ LA Over 6.5 +104", "kind": "over", "price": "+104", "id": "2", "lg": "nhl"},
-                      {"label": "Bey: 15+ Points -105", "kind": "prop", "price": "-105", "id": "3", "lg": "nba"}])
+                      {"label": "Bey: 15+ Points -205", "kind": "prop", "price": "-205", "id": "3", "lg": "nba"}])
         self.assertEqual([x.split(" -- ")[0] for x in b],
                          ["rule 28: plus-money leg Jalen Johnson: 25+ Points +136",
                           "rule 28: plus-money leg Utah @ LA Over 6.5 +104"])
+
+    def test_mid_price_leg(self):
+        b = R.broken([{"label": "Tyrese Maxey: 25+ Points -125", "kind": "prop", "price": "-125", "id": "1", "lg": "nba"},
+                      {"label": "New York Islanders ML -178", "kind": "ml", "price": "-178", "id": "2", "lg": "nhl"},
+                      {"label": "Philadelphia 76ers ML -118", "kind": "ml", "price": "-118", "id": "3", "lg": "nba"},
+                      {"label": "Donovan Mitchell: 20+ Points -186", "kind": "prop", "price": "-186", "id": "4", "lg": "nba"},
+                      {"label": "Buffalo Sabres ML -210", "kind": "ml", "price": "-210", "id": "5", "lg": "nhl"}])
+        self.assertEqual([x.split(" is priced")[0] for x in b if x.startswith("rule 32")],
+                         ["rule 32: Tyrese Maxey: 25+ Points -125", "rule 32: New York Islanders ML -178"])
+        self.assertEqual([x for x in b if not x.startswith("rule 32")], ["rule 12: close moneyline Philadelphia 76ers ML -118"])
 
     def test_game_under_and_player_over_contradict(self):
         under = {"label": "CBJ @ NSH Under 5.5 -120", "kind": "under", "id": "7", "lg": "nhl", "price": "-120"}

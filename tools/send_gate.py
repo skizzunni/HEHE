@@ -7,7 +7,7 @@ separate tools, and ticket_rules.py read every ticket in the folder, so its outp
 8 broken tickets -- most of them old, replaced versions -- and the one that mattered was easy to
 miss. This runs on the CURRENT tickets only (publish_scripts.current), or the files given:
 
-  rules     ticket_rules.broken: 12, 13, 15, 23, 28, 31 and the same/opposite-script checks
+  rules     ticket_rules.broken: 12, 13, 15, 23, 28, 31, 32 and the same/opposite-script checks
   logs      prop_hits: SHORT / THIN / SMALL SAMPLE / AVG ABOVE LINE / log not readable
   why       a moneyline needs a matchup reason, not just a record (daily build check (f)): its
             "why" must name something about the game -- run game, turnovers, third downs, the

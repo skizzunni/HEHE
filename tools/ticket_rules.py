@@ -8,6 +8,8 @@
   rule 28  no leg at plus money (+100 or longer) on a script: the user asked for "the script
            that is most likely", and a plus price means the book has the leg less likely than not
   rule 23  one line per player per ticket (the higher of two lines lost 5 of 6)
+  rule 32  no leg priced longer than -186 (under 65% implied): the scripts' -100 to -186 legs went 13/24
+           then 7/18 against 14.2 and 10.4 implied (Dec 1-3 / Dec 4-6); -186 to -400 went 27/38 vs 27.6
   rule 31  no NHL shots-on-goal over: 2+ shots at -150 to -400 hit 68% then 71% against 77%
            implied (547 settled lines), and the last-10 room check of rule 18 did not save it
   same script / opposite script (checklist item 6, Dec 5 post-mortems): a game over with a player
@@ -32,6 +34,7 @@ import sys
 
 PER_GAME = 2
 CLOSE_ML = -150
+MID = -186      # rule 32: a leg longer than this (under 65% implied) is off a script
 FILLER = -400     # rule 15: no "Curry 1+ three" legs -- shorter than this is filler, not a pick
 
 
@@ -102,6 +105,10 @@ def broken(legs):
                 and "under" not in str(L.get("label")).lower()):
             # rule 31 (Dec 6 post-mortem, Scheifele 2+ -170: 8/10 cleared rule 18's room check, 0 shots)
             out.append(f"rule 31: NHL shots-on-goal over {L.get('label')} -- off the ticket; use his points leg or leave it")
+        # rule 32 (Dec 7 audit A): plus money is rule 28 and moneylines closer than -150 are rule 12
+        if p is not None and MID < p < 100 and not (L.get("kind") == "ml" and p > CLOSE_ML):
+            out.append(f"rule 32: {L.get('label')} is priced longer than {MID} -- the scripts' legs there ran "
+                       "short of their price in both halves; take a shorter line")
         if p is not None and p < FILLER:
             out.append(f"rule 15: filler leg shorter than {FILLER} {L.get('label')}")
     return out
@@ -267,7 +274,7 @@ def main(argv):
     for name, b in res.items():
         for x in b:
             print(f"{name}: {x}")
-    print("tickets OK by every coded rule (12, 13, 15, 23, 28, 31, same/opposite script, UFC 12/19/20)" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
+    print("tickets OK by every coded rule (12, 13, 15, 23, 28, 31, 32, same/opposite script, UFC 12/19/20)" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
     return 1 if res else 0
 
 
