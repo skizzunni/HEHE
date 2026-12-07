@@ -33,6 +33,9 @@ have picked it, you shouldn't have added it."
 - No "coin flip", "variance" or "should have" in chat. Losses get a post-mortem in this file (the rules still learn);
   chat gets the result, not reasons.
 - Picks are sent once, final, when ready: pick, price, link.
+- The send step is gated: `python3 tools/send_gate.py work/slate_<day>` must exit 0 on the tickets going out (coded
+  rules, prop logs, a matchup reason on every moneyline), then recheck_ticket.py for prices and injuries. On Dec 4-6
+  the moneylines sent with only a record for a reason went 1-3 (NYI, CIN, WSH lost; EDM won).
 
 ## Standing rules (from the record so far)
 
