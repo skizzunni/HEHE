@@ -419,6 +419,37 @@ def nfl_inactive_flags(legs, summary):
 SKILL = ("QB", "RB", "WR", "TE")
 
 
+DOG_ML = 150      # a team at +150 or longer is expected to trail
+FAV_ML = -150     # a team shorter than -150 is expected to lead
+
+
+def script_flags(legs, rows):
+    """[(leg label, note)] for NFL props whose game script works against them (Dec 6 post-mortems):
+    a QB passing under on a team expected to trail (McCarthy U1.5 TDs, NYG +260, threw 2 chasing), and
+    a rushing over on a team not clearly favoured (Cook 70+ needed BUF to lead; BUF lost). rows:
+    slate_sheet rows with home/away and home_ml/away_ml."""
+    by = {str(r.get("id")): r for r in rows or []}
+    out = []
+    for L in legs:
+        if L.get("lg") != "nfl" or L.get("kind") != "prop" or not L.get("team"):
+            continue
+        r = by.get(str(L.get("id")))
+        if not r or r.get("home_ml") is None or r.get("away_ml") is None:
+            continue
+        ml = r["home_ml"] if L.get("team") == r.get("home") else r["away_ml"] if L.get("team") == r.get("away") else None
+        if ml is None:
+            continue
+        mk = str(L.get("market") or "")
+        under = str(L.get("line_text") or "").lower().startswith("u") or "under" in str(L.get("label")).lower()
+        if under and mk.startswith("Passing") and float(ml) >= DOG_ML:
+            out.append((L.get("label"), f"game script against it: {L['team']} is {int(float(ml)):+d} and expected to "
+                                        f"trail -- a trailing team throws (Dec 6: McCarthy U1.5 TDs): take it off"))
+        if not under and mk in ("Rushing Yards", "Rushing Attempts") and float(ml) > FAV_ML:
+            out.append((L.get("label"), f"game script not set: {L['team']} is {int(float(ml)):+d}, not a clear "
+                                        f"favourite -- a rushing over needs his team leading (Dec 6: Cook 70+): take it off"))
+    return out
+
+
 def main(path, day, final=False):
     import datetime as dt
     import key_absences as K
@@ -454,7 +485,7 @@ def main(path, day, final=False):
         pg = B._fd_props(rows)
         current = {(p["name"], p.get("market"), str(p.get("line"))): p.get("price") for g in pg for p in g["props"]}
         starts = {str(r.get("id")): r.get("start") for r in rows}
-        prices = (price_check(legs, current, starts) if current else []) + ml_check(legs, rows)
+        prices = (price_check(legs, current, starts) if current else []) + ml_check(legs, rows) + script_flags(legs, rows)
         snap = snapshot(legs, current, rows)
         try:
             log_prices(path, legs, current, rows)

@@ -490,5 +490,22 @@ class NflInactive(unittest.TestCase):
         self.assertIn("rule 11", out[0][1])
 
 
+class ScriptFlags(unittest.TestCase):
+    ROWS = [dict(id="9", home="NYG", away="SF", home_ml=260, away_ml=-330),
+            dict(id="8", home="NE", away="BUF", home_ml=-120, away_ml=100)]
+
+    def test_dog_qb_under_and_rush_over_without_a_lead(self):
+        legs = [dict(lg="nfl", kind="prop", id="9", team="NYG", market="Passing Touchdowns", line_text="u1.5",
+                     label="McCarthy U1.5"),
+                dict(lg="nfl", kind="prop", id="8", team="BUF", market="Rushing Yards", line_text="70+",
+                     label="Cook 70+"),
+                dict(lg="nfl", kind="prop", id="9", team="SF", market="Rushing Yards", line_text="60+",
+                     label="CMC 60+")]
+        out = dict(R.script_flags(legs, self.ROWS))
+        self.assertIn("expected to trail", out["McCarthy U1.5"])
+        self.assertIn("not a clear favourite", out["Cook 70+"])
+        self.assertNotIn("CMC 60+", out)
+
+
 if __name__ == "__main__":
     unittest.main()
