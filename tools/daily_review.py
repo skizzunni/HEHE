@@ -2782,6 +2782,29 @@ def loss_line(L):
                if k else "")(L.get("like")))
 
 
+def picks_line(day, root=None, record_fn=None):
+    """'Your picks (<day>): ...' -- the legs on the final tickets the user was sent that day, judged one
+    by one against their prices (tools/picks_record.py). User, Dec 6: "view as individual picks" and
+    "Track it daily". '' when there is no slate folder or nothing has settled."""
+    import datetime as dt
+    try:
+        d = dt.date.fromisoformat(str(day))
+        folder = os.path.join(root or os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "work",
+                              f"slate_{d.strftime('%b').lower()}{d.day:02d}")
+        if not os.path.isdir(folder):
+            return ""
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import picks_record as PR
+        rows = (record_fn or PR.record)(folder)
+        if not rows:
+            return ""
+        lost = [lab for lab, _, res in rows if res == "lost"]
+        return (f"Your picks ({day}): {PR.summary(rows)}"
+                + (f"; lost: {'; '.join(lost)}" if lost else ""))
+    except Exception as e:                        # a dead feed must not stop the review
+        return f"Your picks ({day}): not read ({type(e).__name__})"
+
+
 def yesterday_line(y):
     """Yesterday's board in one line, with the losses its chances expected."""
     ys = y.get("sweep") or {}
@@ -3110,6 +3133,9 @@ def words(r, fit):
     y = r.get("yesterday") or {}
     if y.get("day"):
         out.append(yesterday_line(dict(y, tickets=True)))
+        pl = picks_line(y["day"])
+        if pl:
+            out.append(pl)
         for L in y.get("losses") or []:
             out.append(loss_line(L))
     for k in r["leaks_14d"]:
