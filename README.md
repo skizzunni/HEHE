@@ -1831,6 +1831,13 @@ under 70% 68/98 then 58/98 (z +0.5 / -1.6), 70-80% 127/161 then 136/161
 short in both halves; nothing changes. The review prints it daily
 (dc_band_line).
 
+**Checked, not adopted: home vs away side on board picks (2026-12-07, build checklist item 19).**
+1,175 graded board picks with a market chance, split at Nov 7, won vs the market's chance for our side.
+Away 122/186 then 180/253 vs 120.4 / 164.6 (z +0.3 / +2.1); home 255/356 then 267/380 vs 245.1 / 272.3
+(z +1.2 / -0.6). By league no side runs short in both halves (NCAAF away -1.3 / +0.9, home +1.1 / -1.3;
+NHL away -0.8 / +2.8; NBA away +2.1 / +0.5). Away picks are not overstated -- no home/road rule; item 19
+stays a per-game read, not a cut.
+
 **On watch, not adopted: board picks where our model rates our side 5+ points above the market (2026-12-07).**
 All 1,175 graded board picks with both a model and a market chance, split at Nov 7. Measured against the
 market's own chance for our side: model 5+ above market 24/50 then 37/64 vs 29.7 / 39.5 (z -1.7 / -0.7);
