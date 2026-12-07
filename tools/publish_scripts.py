@@ -175,6 +175,16 @@ def moved(was, now):
     return "shorter" if b < a else "longer" if b > a else ""
 
 
+SHORT_LEGS = 3
+
+
+def size_note(n):
+    """' -- LONG SHOT (18 legs)' past SHORT_LEGS legs, else ''. Dec 6, user: "stop selling me" -- a
+    -300 leg still loses about 1 in 4, so a long ticket loses most days with every leg sound (Dec 6:
+    about 15 legs won, 3 lost, every long ticket dead). The size is said on the ticket itself."""
+    return f" -- LONG SHOT ({n} legs)" if n > SHORT_LEGS else ""
+
+
 def ticket(name, legs, get=None, res=None, why=None, now=None):
     import forward_check as F
     pays = F._pays(legs)
@@ -184,7 +194,7 @@ def ticket(name, legs, get=None, res=None, why=None, now=None):
     info = [game_info(lg, gid, get) for lg, gid in games]    # every game: the first one starts the clock
     game = ", ".join(n for n, _ in info if n) if len(games) <= 3 else f"{len(games)} games"
     starts = min((i for _, i in info if i), default="")
-    out = dict(name=name_of(name), game=game, pays=f"{pays:.1f}" if pays else "?",
+    out = dict(name=name_of(name) + size_note(len(legs)), game=game, pays=f"{pays:.1f}" if pays else "?",
                 legs=[dict(label=clean_label(L),
                            price=str(L.get("price") or ""), result=res[i] if i < len(res) else "",
                            note=why[i] if i < len(why) and (i < len(res) and res[i] in ("won", "lost", "push")

@@ -149,6 +149,12 @@ class CurrentVersionTest(unittest.TestCase):
         self.assertEqual(P.name_of("ticket_script_1pm_v2.json"), "Window ticket, 1 PM NFL, rebuilt")
 
 
+class SizeNoteTest(unittest.TestCase):
+    def test_long_tickets_say_so(self):
+        self.assertEqual(P.size_note(3), "")
+        self.assertEqual(P.size_note(18), " -- LONG SHOT (18 legs)")
+
+
 class PriceNowTest(unittest.TestCase):
     def test_open_ticket_shows_moved_prices_and_payout_now(self):
         legs = [{"label": "A: 225+ Passing Yards -188", "price": "-188", "player": "A", "market": "Passing Yards", "line_text": "225+", "id": "9"},

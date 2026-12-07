@@ -183,6 +183,11 @@ halves) before the board's own pick code changes; until then it guides the hand-
    short log cannot show the leg has room over its price -- it only shows it hasn't missed yet. A prop leg whose season
    log has fewer than 8 games comes off a script ticket or is swapped for a leg with a full log. Coded: prop_hits.py
    "SMALL SAMPLE" (exit 1 with --ticket).
+30. **The default ticket is short, and a long one says it's a long shot** (Dec 6, user: "stop selling me ... every hour
+   something goes wrong"). Dec 6: 12 of the 18 settled legs won and every long ticket died. At -250 to -400 a sound leg
+   still loses about 1 in 4, so a 6-leg ticket loses most days and an 18-25 leg ticket almost always does. The build
+   sends the 2-3 strongest legs as the main ticket. Any ticket over 3 legs goes out only when asked for, and it's named
+   LONG SHOT (N legs) on the ticket and in chat, never "the most likely script". Coded: publish_scripts.size_note.
 ## Post-mortems
 
 ### 2026-12-06, afternoon window ticket -- Trey McBride 5+ receptions -330 and James Cook 70+ rushing yards -290 (both lost)
