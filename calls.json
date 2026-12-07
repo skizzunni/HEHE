@@ -14317,7 +14317,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T17:58:46+00:00",
+      "checked_at": "2026-12-07T18:01:14+00:00",
       "conf": 98,
       "dc": false,
       "gate": {
@@ -14367,7 +14367,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T17:58:46+00:00",
+      "checked_at": "2026-12-07T18:01:14+00:00",
       "conf": 70,
       "dc": false,
       "gate": {
@@ -14430,7 +14430,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T17:58:46+00:00",
+      "checked_at": "2026-12-07T18:01:14+00:00",
       "conf": 71,
       "dc": false,
       "gate": {
@@ -14453,7 +14453,7 @@
       "start": "2026-12-08T02:00Z"
      },
      "dc": false,
-     "fp": "c07151d738be",
+     "fp": "63d31585efb7",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed goalies (0 of 2)"
@@ -14550,10 +14550,15 @@
        "event": "news",
        "t": "2026-12-07T17:32:47+00:00",
        "what": "awaiting confirmed goalies (0 of 2)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-07T18:01:14+00:00",
+       "what": "awaiting confirmed goalies (0 of 2)"
       }
      ],
      "match": "WSH @ VAN",
-     "news_at": "2026-12-07T17:32:47+00:00",
+     "news_at": "2026-12-07T18:01:14+00:00",
      "pick": "Washington Capitals",
      "price": "-285",
      "price_at": "2026-12-07T13:04:09+00:00",
@@ -14574,7 +14579,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T17:58:46+00:00",
+      "checked_at": "2026-12-07T18:01:14+00:00",
       "conf": 68,
       "dc": false,
       "gate": {
@@ -14637,7 +14642,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T17:58:46+00:00",
+      "checked_at": "2026-12-07T18:01:14+00:00",
       "conf": 59,
       "dc": false,
       "gate": {
@@ -14704,7 +14709,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T17:58:46+00:00",
+      "checked_at": "2026-12-07T18:01:14+00:00",
       "conf": 75,
       "dc": false,
       "gate": {
@@ -14752,7 +14757,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T17:58:46+00:00",
+      "checked_at": "2026-12-07T18:01:14+00:00",
       "conf": 81,
       "dc": true,
       "gate": {
@@ -14801,7 +14806,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T17:58:46+00:00",
+      "checked_at": "2026-12-07T18:01:14+00:00",
       "conf": 98,
       "dc": false,
       "gate": {
@@ -14848,7 +14853,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-07T17:58:46+00:00",
+      "checked_at": "2026-12-07T18:01:14+00:00",
       "conf": 82,
       "dc": true,
       "gate": {
@@ -14889,19 +14894,21 @@
      "tip": "3:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nhl"
+   ],
    "news": {
     "nba": "2026-12-07T14:39:32+00:00",
     "nfl": "2026-12-07T14:39:32+00:00",
-    "nhl": "2026-12-07T17:32:47+00:00"
+    "nhl": "2026-12-07T18:01:14+00:00"
    },
    "shadow_watch": {
     "best_ceiling": null,
-    "checks": 59,
-    "last": "2026-12-07T17:58:46+00:00",
+    "checks": 60,
+    "last": "2026-12-07T18:01:14+00:00",
     "max_ready": 1,
     "reasons": {
-     "awaiting confirmed XIs": 128
+     "awaiting confirmed XIs": 131
     }
    }
   }
