@@ -17326,6 +17326,23 @@
    "tip": "4:05 PM",
    "venue": "Kalshi"
   },
+  "nfl:401873108|away|FanDuel": {
+   "dec": 3.65,
+   "ev": 0.0129,
+   "fair": 0.2775,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nfl:401873108",
+   "kind": "value",
+   "league": "nfl",
+   "match": "DAL @ SEA",
+   "price": "+265",
+   "seen": "2026-12-07T06:03:27+00:00",
+   "side": "away",
+   "start": "2026-12-08T01:15Z",
+   "team": "Dallas Cowboys",
+   "tip": "8:15 PM",
+   "venue": "FanDuel"
+  },
   "nfl:401873108|{\"line\": 51.5, \"t\": \"over\"}|FanDuel": {
    "dec": 1.9524,
    "dk": "-120",
@@ -27989,6 +28006,26 @@
    "prob": 0.079,
    "seen": "2026-12-06T12:38:27+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nfl:401873108:away": {
+   "ev": 0.0129,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0129,
+     "fair": 0.2775,
+     "id": "nfl:401873108",
+     "price": "+265",
+     "side": "away",
+     "spec": null,
+     "team": "Dallas Cowboys"
+    }
+   ],
+   "payout": 3.65,
+   "prob": 0.2775,
+   "seen": "2026-12-07T06:03:27+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
