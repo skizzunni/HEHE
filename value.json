@@ -10978,6 +10978,45 @@
    "tip": "9:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401937103|away|FanDuel": {
+   "dec": 2.42,
+   "ev": 0.0193,
+   "fair": 0.4212,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401937103",
+   "kind": "value",
+   "league": "nba",
+   "match": "MIA @ IND",
+   "price": "+142",
+   "seen": "2026-12-07T22:34:40+00:00",
+   "side": "away",
+   "start": "2026-12-08T00:00Z",
+   "team": "Miami Heat",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401937103|sure": {
+   "id": "nba:401937103",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "+142",
+     "stake_share": 0.4184,
+     "team": "Miami Heat",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "-135",
+     "stake_share": 0.5816,
+     "team": "Indiana Pacers",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "MIA @ IND",
+   "profit": 0.0124,
+   "seen": "2026-12-07T22:34:40+00:00"
+  },
   "nba:401937105|{\"line\": 230.5, \"t\": \"over\"}|Kalshi": {
    "dec": 2.0101,
    "dk": "-114",
@@ -27062,6 +27101,26 @@
    "prob": 0.4727,
    "seen": "2026-12-06T12:53:39+00:00",
    "status": "won",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401937103:away": {
+   "ev": 0.0193,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0193,
+     "fair": 0.4212,
+     "id": "nba:401937103",
+     "price": "+142",
+     "side": "away",
+     "spec": null,
+     "team": "Miami Heat"
+    }
+   ],
+   "payout": 2.42,
+   "prob": 0.4212,
+   "seen": "2026-12-07T22:34:40+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
