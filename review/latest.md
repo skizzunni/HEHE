@@ -11,8 +11,8 @@ Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 9
 Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 76% (76% / 78%); 80-85% 85%, 85% (83% / 84%); 85-90% 85%, 83% (88% / 85%); 90%+ 84%, 86% (93% / 85%).
 Soccer or-draw picks by side: home 75% vs 74% stated on 622 (halves 79%, 72%); away 72% vs 73% stated on 306 (halves 73%, 72%). Short in both halves: 60-65% (60%, then 47%). Straight wins: 68% vs 67% stated on 354; 69 of 114 losses were draws. With full price history: 80% vs 73% stated on 199 (halves 81% vs 73%, 79% vs 74%); older picks without it: 52% vs 59% on 155.
 Soccer draws on the board: 22% of 1897 games; most in AUS 41% of 29, EFL3 41% of 37, JPN 31% of 89, URU 31% of 45, UECL 30% of 33 -- where a straight win most often loses to a draw.
-Locks by bet type, by half: win 88% then 74% (vs 82%, 78%); spread 90% then 88% (vs 84%, 84%); total 88% then 86% (vs 84%, 85%); team total 88% then 85% (vs 86%, 85%); prop 80% then 72% (vs 84%, 78%). Short in both halves: prop.
-Locks by league, by half: NBA 85% then 83% (vs 83%, 84%); NHL 89% then 91% (vs 87%, 87%); NCAAF 86% then 77% (vs 82%, 78%); NFL 82% then 78% (vs 83%, 80%). Short in both halves: NFL.
+Locks by bet type, by half: win 88% then 74% (vs 82%, 78%); spread 90% then 88% (vs 84%, 84%); total 88% then 86% (vs 84%, 85%); team total 88% then 86% (vs 86%, 85%); prop 80% then 72% (vs 84%, 78%). Short in both halves: prop.
+Locks by league, by half: NBA 85% then 83% (vs 83%, 84%); NHL 89% then 92% (vs 87%, 87%); NCAAF 86% then 77% (vs 82%, 78%); NFL 82% then 78% (vs 83%, 80%). Short in both halves: NFL.
 Locks by league and bet type, short in both halves: NFL prop 75% then 67% (vs 85%, 79%; 41 legs); NBA prop 82% then 76% (vs 84%, 77%; 56 legs) -- of 12 pairs; information only.
 Locks props by market, by half: NBA Assists 18/24 then 17/21 (vs 87%, 78%); NFL Receiving Yards 12/14 then 12/20 (vs 88%, 79%). Short in both halves: NFL Receiving Yards.
 Every game's safest line by bet type, by half: win 80% then 78% (vs 83%, 85%); spread 94% then 92% (vs 91%, 90%); total 97% then 91% (vs 92%, 92%); team total 89% then 93% (vs 91%, 91%). Short in both halves: win. Ahead in both halves: spread.
@@ -48,10 +48,9 @@ Lessons from losses (short in both halves -- candidates to test, not rules): NCA
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/10 vs 65% stated (2.6% by luck; about 1.8 of 67 teams expected this far behind by chance); NBA New York Knicks 10/20 vs 69% stated (5.8% by luck; about 3.9 of 67 teams expected this far behind by chance); NBA Oklahoma City Thunder 10/19 vs 70% stated (7.7% by luck; about 5.2 of 67 teams expected this far behind by chance).
 High-chance sweep: 70%+ today 3-0, 5 open; swept 4 of 45 past days (last 2026-12-02) | 80%+ today 0-0, 3 open; swept 14 of 43 past days (last 2026-12-05).
 Back-to-backs, board record so far: NHL on the tired side 7/14 vs 57%, against it 24/38 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
-Ladder games, players out or doubtful: CHA @ TOR: Charlotte Hornets without Kon Knueppel; Toronto Raptors without Trayce Jackson-Davis, RJ Barrett, Kawhi Leonard | Golden State Warriors at New Orleans Pelicans: Golden State Warriors without Gary Payton II, Stephen Curry, Kristaps Porzingis, Moses Moody, Jimmy Butler III; New Orleans Pelicans without Karlo Matkovic, Bennedict Mathurin.
+Ladder games, players out or doubtful: DAL @ SEA: Dallas Cowboys without Jonathan Mingo, Jake Ferguson, KaVontae Turpin; Seattle Seahawks without Anthony Bradford, Jarran Reed, Abraham Lucas, Jadarian Price | CHA @ TOR: Charlotte Hornets without Kon Knueppel; Toronto Raptors without Trayce Jackson-Davis, RJ Barrett, Kawhi Leonard | Golden State Warriors at New Orleans Pelicans: Golden State Warriors without Gary Payton II, Stephen Curry, Kristaps Porzingis, Moses Moody, Jimmy Butler III; New Orleans Pelicans without Karlo Matkovic, Bennedict Mathurin.
 UFC 2026-12-05: picks (the price favourite) 8-4; close fights (under 60%) 5 of 8; lost: Mateusz Rębecki (57%) lost to Elves Brener, Akbar Abdullaev (71%) lost to Mairon Santos, Islam Dulatov (58%) lost to Levan Chokheli, Israel Adesanya (59%) lost to Roman Kopylov.
 Next UFC card 2026-12-12 (8 fights priced, 2 close): Quentin Pasley 75%; Cody Haddon 74%; Ethyn Ewing 70%; Brandon Moreno 68%; Sergei Pavlovich 66%; Chris Padilla 62%; Michelle Montague 59% (close); Charles Oliveira 58% (close); favourites since 2021 by band: 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
-STALE GRADER: no 'Grade the ledger' commit in the fetched history -- is the board workflow running?
 Props priced -2500 or shorter, by half: 181/197 (91.9% vs 87.4% stated, z +1.9) then 191/197 (97.0% vs 87.2% stated, z +4.1) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING props ufc Goes the distance: 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 63.0% hit vs 79.2% stated on 27 (by half 7/12 then 10/15, 58% / 67% vs 80% / 79% stated; short in both halves); all 1119 saved NFL prop lines 851/1119 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
@@ -85,11 +84,11 @@ Yesterday (2026-12-06): board 62-25, sweep broken by jpn Sanfrecce Hiroshima or 
 - LOST nhl Buffalo Sabres at 60% (-166), Buffalo Sabres 3 - Seattle Kraken 5: margin 2 · the book had my side favoured too · called at 60% · favourite lost; picks like it: 107 of 156 (69% vs 59% stated)
 - LOST nfl Houston Texans at 54% (-130), Houston Texans 10 - Pittsburgh Steelers 13: margin 3 · the book had my side favoured too · called at 54% · coin flip · close game; picks like it: 16 of 26 (62% vs 55% stated)
 Locks 3/11 won, 8 open; Best play top 2 (60%) open.
-Safe Locks 1/11 won, 10 open; Winners parlay top 2 (86%) open; Best play top 8 (52%) open.
+Safe Locks 2/11 won, 9 open; Winners parlay top 2 (86%) open; Best play top 8 (52%) open.
 Lottery 100: open (0/8 legs won)
 Lottery 10k: lost (0/9 legs won, killed by Colorado Avalanche under 1.5 goals)
 Lottery 10k+25: lost (0/9 legs won, killed by Colorado Avalanche under 1.5 goals)
-Lottery 10k+50: open (0/9 legs won)
+Lottery 10k+50: lost (0/9 legs won, killed by Colorado Avalanche under 1.5 goals)
 Lottery 10k+100: lost (0/8 legs won, killed by Colorado Avalanche under 1.5 goals)
 Ladder-consistency props (all time): 3499/4223 won (82.9%) vs 86.2% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 Props 10/11 vs 83.9% claimed.
