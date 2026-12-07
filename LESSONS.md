@@ -24,6 +24,16 @@ morning after it is graded, from the box score, not just the final:
 A rule here that changes how picks are chosen still has to hold on past data (both date
 halves) before the board's own pick code changes; until then it guides the hand-built script.
 
+## How picks reach the user (Dec 6, user, final word)
+"Your picks need to be better, and that's that. Don't give me no excuses ... Send the picks when it's ready. Make sure
+it's good. Don't tell me bullshit every last minute and then be like, oh, I shouldn't have picked it ... If I shouldn't
+have picked it, you shouldn't have added it."
+- Every check runs BEFORE a pick is sent. Nothing goes out that a later check would pull. The only change after sending is
+  real news the check couldn't have seen (an inactive or goalie change announced after the send), stated in one line.
+- No "coin flip", "variance" or "should have" in chat. Losses get a post-mortem in this file (the rules still learn);
+  chat gets the result, not reasons.
+- Picks are sent once, final, when ready: pick, price, link.
+
 ## Standing rules (from the record so far)
 
 1. **Slow games kill legs.** Lost legs sat in games that went under their total 66 to 36.
