@@ -28,6 +28,16 @@ class TicketRules(unittest.TestCase):
         self.assertFalse(any(x.startswith("same script") for x in R.broken([over, under])))
         self.assertFalse(any(x.startswith("same script") for x in R.broken([over, dict(pts, id="8")])))
 
+    def test_nhl_shots_over_off(self):
+        b = R.broken([{"label": "Mark Scheifele: 2+ Shots on Goal -170", "kind": "prop", "lg": "nhl", "id": "9",
+                       "market": "Shots on Goal", "stat": "SOG", "line_text": "2+", "price": "-170"}])
+        self.assertEqual(len(b), 1)
+        self.assertTrue(b[0].startswith("rule 31: NHL shots-on-goal over Mark Scheifele"))
+        self.assertEqual(R.broken([{"label": "Kyle Connor: 1+ Points -150", "kind": "prop", "lg": "nhl", "id": "9",
+                                    "market": "Points", "line_text": "1+", "price": "-150"},
+                                   {"label": "X: Under 2.5 Shots on Goal -150", "kind": "prop", "lg": "nhl", "id": "8",
+                                    "market": "Shots on Goal", "line_text": "U2.5", "price": "-150"}]), [])
+
     def test_plus_money_leg(self):
         b = R.broken([{"label": "Jalen Johnson: 25+ Points +136", "kind": "prop", "price": "+136", "id": "1", "lg": "nba"},
                       {"label": "Utah @ LA Over 6.5 +104", "kind": "over", "price": "+104", "id": "2", "lg": "nhl"},

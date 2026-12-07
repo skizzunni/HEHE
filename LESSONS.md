@@ -197,7 +197,18 @@ have picked it, you shouldn't have added it."
    still my goals ... don't give me -10,000 legs"). Build to the payout he asks for, with as many legs as that takes.
    Never shrink the ticket to protect a record, and never pad it with near-certain filler (rule 15 still bars legs
    shorter than -400). Every leg has to stand as a good pick on its own.
+31. **No NHL shots-on-goal over on a ticket** (Dec 7, after Scheifele). props.json, every settled NHL 2+ shots line
+   priced -150 to -400: 194/286 (68%) before Nov 6, then 186/261 (71%), against 77% implied in both halves (380/547
+   in all; z about -4.0 overall). Rule 18's room check (last 10 at least 10 points over the
+   price) let Scheifele through at 8/10 against 63%, and he took 0 shots. The market is short of its price however it is
+   filtered here, so it comes off: use the player's points leg or leave the game. Coded: ticket_rules.py "rule 31".
 ## Post-mortems
+
+### 2026-12-06, late ticket -- Mark Scheifele 2+ shots on goal -170 (lost)
+- **Scheifele (0 shots in 21:32, 7:01 of it on the power play; ANA won 4-3).** What we said: 2+ shots in 22 of 31 and
+  8 of 10, goalies confirmed first. What happened: Winnipeg had 24 shots and 21 blocked, and five power plays; he won 9
+  faceoffs, had one shot blocked and none on net. What broke: the market, not the night -- NHL 2+ shots overs at this
+  price are 380/547 against 77% implied, and rule 18's last-10 room check passed him anyway. Rule 31: no shots overs.
 
 ### 2026-12-06, afternoon window ticket -- Trey McBride 5+ receptions -330 and James Cook 70+ rushing yards -290 (both lost)
 - **McBride (3 catches on 4 targets; ARI won 39-38).** What we said: 12/12 in his log; Arizona on its backup QB with Beck out.

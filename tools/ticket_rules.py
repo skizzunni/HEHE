@@ -8,6 +8,8 @@
   rule 28  no leg at plus money (+100 or longer) on a script: the user asked for "the script
            that is most likely", and a plus price means the book has the leg less likely than not
   rule 23  one line per player per ticket (the higher of two lines lost 5 of 6)
+  rule 31  no NHL shots-on-goal over: 2+ shots at -150 to -400 hit 68% then 71% against 77%
+           implied (547 settled lines), and the last-10 room check of rule 18 did not save it
   same script / opposite script (checklist item 6, Dec 5 post-mortems): a game over with a player
            over in one game; a game under with a player over; an underdog spread with the other
            side's team-total under
@@ -93,6 +95,13 @@ def broken(legs):
             out.append(f"rule 12: close moneyline {L.get('label')}")
         if L.get("kind") != "ml" and p is not None and p >= 100:
             out.append(f"rule 28: plus-money leg {L.get('label')} -- not the most likely side")
+        if (L.get("lg") == "nhl" and L.get("kind") == "prop"
+                and (L.get("market") == "Shots on Goal" or L.get("stat") == "SOG"
+                     or "Shots on Goal" in str(L.get("label")))
+                and not str(L.get("line_text") or "").lower().startswith("u")
+                and "under" not in str(L.get("label")).lower()):
+            # rule 31 (Dec 6 post-mortem, Scheifele 2+ -170: 8/10 cleared rule 18's room check, 0 shots)
+            out.append(f"rule 31: NHL shots-on-goal over {L.get('label')} -- off the ticket; use his points leg or leave it")
         if p is not None and p < FILLER:
             out.append(f"rule 15: filler leg shorter than {FILLER} {L.get('label')}")
     return out
@@ -258,7 +267,7 @@ def main(argv):
     for name, b in res.items():
         for x in b:
             print(f"{name}: {x}")
-    print("tickets OK by every coded rule (12, 13, 15, 23, 28, same/opposite script, UFC 12/19/20)" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
+    print("tickets OK by every coded rule (12, 13, 15, 23, 28, 31, same/opposite script, UFC 12/19/20)" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
     return 1 if res else 0
 
 
