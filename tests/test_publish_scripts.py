@@ -278,5 +278,14 @@ class LiveTest(unittest.TestCase):
         self.assertEqual(r, ["lost", "open"])
 
 
+class UngradableTest(unittest.TestCase):
+    def test_leg_without_grading_fields_is_named(self):
+        ok = {"label": "A: 20+ Points", "lg": "nba", "id": "1", "kind": "prop", "player": "A", "market": "Points"}
+        self.assertEqual(P.ungradable([ok]), [])
+        self.assertEqual(P.ungradable([{"label": "B: 20+ Points", "lg": "nba", "kind": "prop", "player": "B"}]),
+                         ["B: 20+ Points: missing id, market -- the site cannot grade it live"])
+        self.assertEqual(P.ungradable([{"label": "NYI ML", "lg": "nhl", "id": "2", "kind": "ml"}]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

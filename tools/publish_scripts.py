@@ -509,6 +509,21 @@ def live(d, results_fn=live_results, notes_fn=None):
     return d
 
 
+def ungradable(legs):
+    """['<leg>: missing id, kind -- the site cannot grade it live'] for a leg the board build's live() could
+    never settle (no league, game id or kind; a prop with no player or market/stat). Dec 7: the Scripts tab
+    now follows the games from these saved fields, so a leg without them would sit on "open" all night."""
+    out = []
+    for L in legs:
+        need = ["lg", "id", "kind"] + (["player"] if L.get("kind") == "prop" else [])
+        miss = [k for k in need if not L.get(k)]
+        if L.get("kind") == "prop" and not (L.get("market") or L.get("stat")):
+            miss.append("market")
+        if miss:
+            out.append(f"{L.get('label', '?')}: missing {', '.join(miss)} -- the site cannot grade it live")
+    return out
+
+
 def blocked(folder):
     """{ticket: [flags]} from the offline send-gate checks (coded rules + a matchup reason on every
     moneyline) on the tickets about to be published. Dec 7: publishing never ran the rules, so a
@@ -522,7 +537,7 @@ def blocked(folder):
                 legs = json.load(f)
         except (OSError, ValueError):
             continue
-        b = ticket_rules.broken(legs) + send_gate.why_flags(legs)
+        b = ticket_rules.broken(legs) + send_gate.why_flags(legs) + ungradable(legs)
         if b:
             res[n] = b
     return res
