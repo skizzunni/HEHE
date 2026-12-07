@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""The day's script-leg candidates: every FanDuel player prop on today's NBA / NFL / NHL games that the
+send gate would let through on price, game log and injury list.
+
+  price    -186 to -400 (rule 32 and rule 15)
+  market   no NHL shots-on-goal over (rule 31)
+  log      prop_hits: no SHORT / THIN / SMALL SAMPLE / AVG ABOVE LINE flag, log readable
+  status   the player is not on the game's ESPN injury list (Out/Doubtful off, Questionable waits)
+
+A candidate is NOT a pick: each one still needs the build's checklist (matchup reason, same script,
+goalie for NHL, blowout minutes). Dec 7 pre-work did this by hand for 251 props (107 passed, and two
+"passes" were Curry and RJ Barrett, both Out); this makes it one command and adds the status check.
+
+    python3 tools/candidates.py 2026-12-07 > work/slate_dec07/candidates.txt
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import prop_hits as H  # noqa: E402
+import send_gate as G  # noqa: E402
+import ticket_rules as T  # noqa: E402
+
+LEAGUES = ("nba", "nfl", "nhl")
+
+
+def _price(p):
+    try:
+        return int(str(p).replace("+", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def in_window(lg, prop):
+    """Price and market rules only (no network)."""
+    p = _price(prop.get("price"))
+    if p is None or not (T.FILLER <= p <= T.MID):
+        return False
+    under = str(prop.get("line")).lower().startswith("u")
+    return not (lg == "nhl" and prop.get("market") == "Shots on Goal" and not under)
+
+
+def leg(game, lg, prop):
+    line = str(prop.get("line"))
+    under = line.lower().startswith("u")
+    num = float(line.lstrip("Uu").rstrip("+"))
+    return dict(lg=lg, id=str(game["id"]).split(":")[-1], kind="prop", player=prop.get("name"),
+                market=prop.get("market"), line=num, line_text=line, price=str(prop.get("price")),
+                label=f"{prop.get('name')}: {line} {prop.get('market')} {prop.get('price')}", under=under)
+
+
+def check(L, report=H.report, summary=G._summary):
+    """'' when the leg passes log and status, else the first reason it does not."""
+    stat = (H.MARKET.get(L["lg"]) or {}).get(L["market"])
+    if not stat:
+        return "no game-log check for this market"
+    try:
+        r = report(L["lg"], L["player"], stat, L["line"], L["price"], L["under"])
+    except Exception as e:
+        return f"log check failed ({type(e).__name__})"
+    bad = H.flagged([r])
+    if bad:
+        return bad[0]
+    st = G.status_flags([L], summary)
+    return st[0] if st else ""
+
+
+def games(day):
+    import both_sides
+    import build_ticket as B
+    import slate_sheet
+    rows = [r for r in both_sides.not_started(slate_sheet.main(day)) if r["lg"] in LEAGUES]
+    return B._fd_props(rows)
+
+
+def main(argv, games_fn=games, report=H.report, summary=G._summary):
+    import build_ticket as B
+    day = B.resolve_day(argv[1] if len(argv) > 1 else None)
+    n = ok = 0
+    for g in games_fn(day):
+        lg = str(g["id"]).split(":")[0]
+        passed = []
+        for p in g.get("props") or []:
+            if not in_window(lg, p):
+                continue
+            n += 1
+            L = leg(g, lg, p)
+            if not check(L, report, summary):
+                passed.append(L["label"])
+        ok += len(passed)
+        print(f"## {g.get('match')} ({lg}): {len(passed)} candidate(s)")
+        for x in passed:
+            print(f"   {x}")
+    print(f"{ok} of {n} props in the -186 to -400 window clear the log and injury checks -- candidates, not picks")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
