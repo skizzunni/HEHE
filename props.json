@@ -91464,6 +91464,7 @@
   "p": 0.7775,
   "p_fair": 0.7954,
   "price": "-400",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -91568,11 +91569,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Darius Cooper",
   "p": 0.7775,
   "p_fair": 0.8091,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 30.0
  },
  "nfl:401873104|n:harrison wallace|Receiving Yards|10+": {
   "aid": null,
@@ -91584,11 +91587,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Harrison Wallace III",
   "p": 0.7775,
   "p_fair": 0.8091,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 114.0
  },
  "nfl:401873104|n:kedon slovis|Passing Yards|150+": {
   "aid": null,
@@ -91600,11 +91605,13 @@
   "league": "nfl",
   "line": "150+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Kedon Slovis",
   "p": 0.6956,
   "p_fair": 0.7005,
   "price": "-230",
-  "status": "open"
+  "status": "won",
+  "value": 309.0
  },
  "nfl:401873104|n:makai lemon|Receiving Yards|15+": {
   "aid": null,
@@ -91616,11 +91623,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Makai Lemon",
   "p": 0.8503,
   "p_fair": 0.8095,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 21.0
  },
  "nfl:401873104|n:saquon barkley|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -91632,11 +91641,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Saquon Barkley",
   "p": 0.3765,
   "p_fair": null,
   "price": "+115",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nfl:401873104|n:saquon barkley|Rushing Yards|20+": {
   "aid": null,
@@ -91648,11 +91659,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Saquon Barkley",
   "p": 0.8536,
   "p_fair": 0.8707,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 100.0
  },
  "nfl:401873104|n:saquon barkley|Rushing Yards|30+": {
   "aid": null,
@@ -91664,11 +91677,13 @@
   "league": "nfl",
   "line": "30+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Saquon Barkley",
   "p": 0.7512,
   "p_fair": 0.7813,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 100.0
  },
  "nfl:401873104|n:tyler allgeier|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -91680,11 +91695,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Tyler Allgeier",
   "p": 0.4075,
   "p_fair": null,
   "price": "+100",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873104|n:will shipley|Rushing Yards|5+": {
   "aid": null,
@@ -91696,11 +91713,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Will Shipley",
   "p": 0.8536,
   "p_fair": 0.919,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 31.0
  },
  "nfl:401873104|n:zach ertz|Receptions|1+": {
   "aid": null,
@@ -91716,7 +91735,9 @@
   "p": 0.7663,
   "p_fair": 0.7731,
   "price": "-400",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nfl:401873105|n:dalton kincaid|Receiving Yards|15+": {
   "aid": null,

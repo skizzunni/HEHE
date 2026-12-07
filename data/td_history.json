@@ -37654,6 +37654,7 @@
 "name": "Courtland Sutton",
 "p": 0.1997,
 "price": "+300",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -37664,6 +37665,7 @@
 "name": "DJ Herman",
 "p": 0.0168,
 "price": "+4500",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -37674,6 +37676,7 @@
 "name": "Denver Defense",
 "p": 0.1439,
 "price": "+450",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -37783,6 +37786,7 @@
 "name": "Justin Joly",
 "p": 0.0092,
 "price": "+8000",
+"rechecked": "void",
 "status": "void",
 "total": 36.5
 },
@@ -37837,6 +37841,7 @@
 "name": "Lil'Jordan Humphrey",
 "p": 0.0537,
 "price": "+1300",
+"rechecked": "void",
 "status": "void",
 "total": 36.5
 },
@@ -37858,6 +37863,7 @@
 "name": "Miami Defense",
 "p": 0.0651,
 "price": "+1100",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -37912,6 +37918,7 @@
 "name": "Patrick Surtain II",
 "p": 0.0189,
 "price": "+4000",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -37944,6 +37951,7 @@
 "name": "Seydou Traore",
 "p": 0.0095,
 "price": "+8000",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -37987,7 +37995,8 @@
 "name": "AJ Dillon",
 "p": 0.0287,
 "price": "+2700",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Andrew Mukuba": {
@@ -37997,7 +38006,8 @@
 "name": "Andrew Mukuba",
 "p": 0.0131,
 "price": "+6000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Arizona Defense": {
@@ -38007,7 +38017,7 @@
 "name": "Arizona Defense",
 "p": 0.0952,
 "price": "+750",
-"status": "open",
+"status": "void",
 "total": 38.5
 },
 "nfl:401873104|Britain Covey": {
@@ -38017,7 +38027,8 @@
 "name": "Britain Covey",
 "p": 0.0287,
 "price": "+2700",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Cooper DeJean": {
@@ -38027,7 +38038,8 @@
 "name": "Cooper DeJean",
 "p": 0.0143,
 "price": "+5500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Darius Cooper": {
@@ -38037,7 +38049,8 @@
 "name": "Darius Cooper",
 "p": 0.1669,
 "price": "+390",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 38.5
 },
 "nfl:401873104|DeVonta Smith": {
@@ -38047,7 +38060,8 @@
 "name": "DeVonta Smith",
 "p": 0.2923,
 "price": "+185",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 38.5
 },
 "nfl:401873104|Denzel Burke": {
@@ -38057,7 +38071,8 @@
 "name": "Denzel Burke",
 "p": 0.0223,
 "price": "+3500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Eli Stowers": {
@@ -38067,7 +38082,8 @@
 "name": "Eli Stowers",
 "p": 0.0734,
 "price": "+1000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Elijah Higgins": {
@@ -38077,7 +38093,8 @@
 "name": "Elijah Higgins",
 "p": 0.0734,
 "price": "+1000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Elijah Moore": {
@@ -38087,7 +38104,7 @@
 "name": "Elijah Moore",
 "p": 0.0575,
 "price": "+1300",
-"status": "open",
+"status": "void",
 "total": 38.5
 },
 "nfl:401873104|Evan Hull": {
@@ -38097,7 +38114,8 @@
 "name": "Evan Hull",
 "p": 0.0672,
 "price": "+1100",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Grant Calcaterra": {
@@ -38107,7 +38125,8 @@
 "name": "Grant Calcaterra",
 "p": 0.0223,
 "price": "+3500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Harrison Wallace III": {
@@ -38117,7 +38136,8 @@
 "name": "Harrison Wallace III",
 "p": 0.1013,
 "price": "+700",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Hunter Long": {
@@ -38127,7 +38147,8 @@
 "name": "Hunter Long",
 "p": 0.0447,
 "price": "+1700",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Jerome Ford": {
@@ -38137,7 +38158,8 @@
 "name": "Jerome Ford",
 "p": 0.0259,
 "price": "+3000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Jihaad Campbell": {
@@ -38147,7 +38169,8 @@
 "name": "Jihaad Campbell",
 "p": 0.0122,
 "price": "+6500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Joe Milton III": {
@@ -38157,7 +38180,8 @@
 "name": "Joe Milton III",
 "p": 0.236,
 "price": "+250",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Johnny Mundt": {
@@ -38167,7 +38191,7 @@
 "name": "Johnny Mundt",
 "p": 0.0196,
 "price": "+4000",
-"status": "open",
+"status": "void",
 "total": 38.5
 },
 "nfl:401873104|Jonathan Greenard": {
@@ -38177,7 +38201,7 @@
 "name": "Jonathan Greenard",
 "p": 0.0113,
 "price": "+7000",
-"status": "open",
+"status": "void",
 "total": 38.5
 },
 "nfl:401873104|Kalen King": {
@@ -38187,7 +38211,8 @@
 "name": "Kalen King",
 "p": 0.0143,
 "price": "+5500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Ke'Shawn Williams": {
@@ -38197,7 +38222,8 @@
 "name": "Ke'Shawn Williams",
 "p": 0.0259,
 "price": "+3000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Kedon Slovis": {
@@ -38207,7 +38233,8 @@
 "name": "Kedon Slovis",
 "p": 0.0734,
 "price": "+1000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Mack Wilson": {
@@ -38217,7 +38244,8 @@
 "name": "Mack Wilson",
 "p": 0.0174,
 "price": "+4500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Makai Lemon": {
@@ -38227,7 +38255,8 @@
 "name": "Makai Lemon",
 "p": 0.1864,
 "price": "+340",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Philadelphia Defense": {
@@ -38237,7 +38266,7 @@
 "name": "Philadelphia Defense",
 "p": 0.1013,
 "price": "+700",
-"status": "open",
+"status": "void",
 "total": 38.5
 },
 "nfl:401873104|Phillip Dorsett": {
@@ -38247,7 +38276,7 @@
 "name": "Phillip Dorsett",
 "p": 0.0259,
 "price": "+3000",
-"status": "open",
+"status": "void",
 "total": 38.5
 },
 "nfl:401873104|Quinyon Mitchell": {
@@ -38257,7 +38286,8 @@
 "name": "Quinyon Mitchell",
 "p": 0.0174,
 "price": "+4500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Reggie Virgil": {
@@ -38267,7 +38297,8 @@
 "name": "Reggie Virgil",
 "p": 0.0447,
 "price": "+1700",
-"status": "open",
+"status": "won",
+"tds": 2.0,
 "total": 38.5
 },
 "nfl:401873104|Saquon Barkley": {
@@ -38277,7 +38308,8 @@
 "name": "Saquon Barkley",
 "p": 0.3842,
 "price": "+120",
-"status": "open",
+"status": "won",
+"tds": 2.0,
 "total": 38.5
 },
 "nfl:401873104|Simi Fehoko": {
@@ -38287,7 +38319,8 @@
 "name": "Simi Fehoko",
 "p": 0.1357,
 "price": "+500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Tariq Woolen": {
@@ -38297,7 +38330,7 @@
 "name": "Tariq Woolen",
 "p": 0.0174,
 "price": "+4500",
-"status": "open",
+"status": "void",
 "total": 38.5
 },
 "nfl:401873104|Teagan Quitoriano": {
@@ -38307,7 +38340,7 @@
 "name": "Teagan Quitoriano",
 "p": 0.0174,
 "price": "+4500",
-"status": "open",
+"status": "void",
 "total": 38.5
 },
 "nfl:401873104|Trey McBride": {
@@ -38317,7 +38350,8 @@
 "name": "Trey McBride",
 "p": 0.2677,
 "price": "+210",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 38.5
 },
 "nfl:401873104|Tyler Allgeier": {
@@ -38327,7 +38361,8 @@
 "name": "Tyler Allgeier",
 "p": 0.4257,
 "price": "+100",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 38.5
 },
 "nfl:401873104|Will Shipley": {
@@ -38337,7 +38372,8 @@
 "name": "Will Shipley",
 "p": 0.1357,
 "price": "+500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 38.5
 },
 "nfl:401873104|Zach Ertz": {
@@ -38347,7 +38383,7 @@
 "name": "Zach Ertz",
 "p": 0.1251,
 "price": "+550",
-"status": "open",
+"status": "void",
 "total": 38.5
 },
 "nfl:401873105|Bradley Chubb": {
