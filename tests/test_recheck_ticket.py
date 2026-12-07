@@ -528,5 +528,41 @@ class CatchQb(unittest.TestCase):
         self.assertIn("wait for the inactive list", out["Brown 5+"])
 
 
+class BackupQbTest(unittest.TestCase):
+    """Dec 7: SEA's backup Mullens inactive flagged JSN while starter Darnold played."""
+    S = {"leaders": [{"team": {"abbreviation": "SEA"}, "leaders": [
+            {"name": "passingYards", "leaders": [{"athlete": {"displayName": "Sam Darnold"}}]}]}],
+         "injuries": [{"team": {"abbreviation": "SEA"}, "injuries": [
+             {"athlete": {"displayName": "Nick Mullens", "position": {"abbreviation": "QB"}}, "status": "Out",
+              "details": {"fantasyStatus": {"description": "INACTIVE"}}}]}]}
+    LEG = [{"lg": "nfl", "id": "1", "team": "SEA", "kind": "prop", "market": "Receiving Yards",
+            "label": "Jaxon Smith-Njigba: 100+ Receiving Yards -188"}]
+
+    def test_backup_qb_out_is_not_flagged(self):
+        self.assertEqual(R.nfl_qb_flags(self.LEG, lambda g: self.S), [])
+        self.assertEqual(R.nfl_inactive_flags(self.LEG, lambda g: self.S), [])
+
+    def test_starter_out_is_flagged(self):
+        import copy
+        s = copy.deepcopy(self.S)
+        s["injuries"][0]["injuries"][0]["athlete"]["displayName"] = "Sam Darnold"
+        self.assertIn("take it off", R.nfl_qb_flags(self.LEG, lambda g: s)[0][1])
+        self.assertTrue(R.nfl_inactive_flags(self.LEG, lambda g: s))
+
+    def test_absence_named_in_the_reason_is_not_news(self):
+        import copy
+        s = copy.deepcopy(self.S)
+        s["injuries"][0]["injuries"][0]["athlete"] = {"displayName": "Jadarian Price", "position": {"abbreviation": "RB"}}
+        leg = [dict(self.LEG[0], why="SEA run game thin with RB Price out")]
+        self.assertEqual(R.nfl_inactive_flags(leg, lambda g: s), [])
+        self.assertTrue(R.nfl_inactive_flags(self.LEG, lambda g: s))
+
+    def test_no_leaders_keeps_old_behaviour(self):
+        import copy
+        s = copy.deepcopy(self.S)
+        s["leaders"] = []
+        self.assertTrue(R.nfl_qb_flags(self.LEG, lambda g: s))
+
+
 if __name__ == "__main__":
     unittest.main()

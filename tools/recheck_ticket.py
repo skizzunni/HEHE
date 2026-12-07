@@ -373,6 +373,25 @@ def text(flags, asof=None, pending=()):
 CATCH_MARKETS = ("Receptions", "Receiving Yards", "Rush + Rec Yards")
 
 
+def _passers(s):
+    """{team: season passing-yards leader} from an ESPN summary's leaders; {} when unreadable. Dec 7: SEA's
+    backup Nick Mullens was inactive and the gate took JSN off for "its own QB is Out" while Darnold started."""
+    out = {}
+    try:
+        for t in s.get("leaders") or []:
+            for c in t.get("leaders") or []:
+                if c.get("name") == "passingYards" and c.get("leaders"):
+                    out[t["team"]["abbreviation"]] = c["leaders"][0]["athlete"]["displayName"]
+    except (KeyError, TypeError, IndexError):
+        return {}
+    return out
+
+
+def _backup_qb(team, name, passers):
+    """True when the team has a known passing leader and this QB is not him (a backup listed is no news)."""
+    return bool(passers.get(team)) and passers[team] != name
+
+
 def nfl_qb_flags(legs, summary):
     """[(leg label, note)] for every NFL leg whose game has a QB listed Out / Doubtful /
     Questionable (checklist item 13: a QB change kills every leg on that team). summary(game
@@ -386,10 +405,12 @@ def nfl_qb_flags(legs, summary):
         if gid not in cache:
             try:
                 s = summary(gid)
+                lead = _passers(s)
                 cache[gid] = [(t["team"]["abbreviation"], i["athlete"]["displayName"], i.get("status"))
                               for t in s.get("injuries") or [] for i in t.get("injuries") or []
                               if ((i.get("athlete") or {}).get("position") or {}).get("abbreviation") == "QB"
-                              and i.get("status") in BAD]
+                              and i.get("status") in BAD
+                              and not _backup_qb(t["team"]["abbreviation"], i["athlete"]["displayName"], lead)]
             except Exception:
                 cache[gid] = []
         for team, name, st in cache[gid]:
@@ -418,14 +439,21 @@ def nfl_inactive_flags(legs, summary):
         if gid not in cache:
             try:
                 s = summary(gid)
+                lead = _passers(s)
                 cache[gid] = [(t["team"]["abbreviation"], i["athlete"]["displayName"],
                                ((i.get("athlete") or {}).get("position") or {}).get("abbreviation"))
                               for t in s.get("injuries") or [] for i in t.get("injuries") or []
                               if ((i.get("details") or {}).get("fantasyStatus") or {}).get("description") == "INACTIVE"
-                              and ((i.get("athlete") or {}).get("position") or {}).get("abbreviation") in SKILL]
+                              and ((i.get("athlete") or {}).get("position") or {}).get("abbreviation") in SKILL
+                              and not (((i.get("athlete") or {}).get("position") or {}).get("abbreviation") == "QB"
+                                       and _backup_qb(t["team"]["abbreviation"], i["athlete"]["displayName"], lead))]
             except Exception:
                 cache[gid] = []
         for team, name, pos in cache[gid]:
+            # Dec 7: RB Jadarian Price was Out at the build and named in JSN's reason ("RB Price out") --
+            # an absence the leg was built on is not a change since the build
+            if name.split()[-1].lower() in str(L.get("why") or "").lower():
+                continue
             if team == L.get("team"):
                 out.append((L.get("label"), f"{pos} {name} ({team}) is a game-day inactive -- a key player changed "
                                             f"since the build: rule 11 takes the leg off if he starts"))
