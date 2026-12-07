@@ -212,7 +212,8 @@ have picked it, you shouldn't have added it."
    not rescue the band: the band's props with a last 10 at least 10 points over the price went 2/10 (5.8 implied), and
    the rest 15/24 (14.2) -- a hot streak at these prices is already in the price. Build the payout with -186 to -400
    legs (rule 30: as many as it takes; rule 15 still bars shorter than -400). Coded: ticket_rules.py "rule 32"
-   (moneylines closer than -150 stay under rule 12, plus money under rule 28).
+   (moneylines closer than -150 stay under rule 12, plus money under rule 28); recheck_ticket.py names a leg that
+   drifts past -186 by bet time ("now breaks rule 32").
 ## Post-mortems
 
 ### 2026-12-06, late ticket -- Mark Scheifele 2+ shots on goal -170 (lost)

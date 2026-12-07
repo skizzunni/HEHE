@@ -168,6 +168,9 @@ def rule_breaks(label, kind, now, was=None):
         return f" -- now breaks rule 12 (moneyline closer than {T.CLOSE_ML}): take it off"
     if kind != "ml" and p >= 100:
         return " -- now breaks rule 28 (plus money): take it off"
+    if T.MID < p < 100:
+        # Dec 7: rule 32 -- the scripts' legs longer than -186 ran short of their price in both halves
+        return f" -- now breaks rule 32 (longer than {T.MID}): take it off or take a shorter line"
     return ""
 
 
