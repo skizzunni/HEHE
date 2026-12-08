@@ -40042,12 +40042,13 @@
    "match": "New Jersey Devils at New York Rangers",
    "p": 0.9005,
    "p_model": 0.8907,
+   "score": "New Jersey Devils 9 - New York Rangers 2",
    "spec": {
     "line": 2.5,
     "t": "nomargin",
     "team": "New York Rangers"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892879|Over 2.5 goals": {
    "away": "New Jersey Devils",
@@ -40059,11 +40060,12 @@
    "match": "New Jersey Devils at New York Rangers",
    "p": 0.9678,
    "p_model": 0.9646,
+   "score": "New Jersey Devils 9 - New York Rangers 2",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892879|Under 9.5 goals": {
    "away": "New Jersey Devils",
@@ -40075,11 +40077,12 @@
    "match": "New Jersey Devils at New York Rangers",
    "p": 0.9135,
    "p_model": 0.9049,
+   "score": "New Jersey Devils 9 - New York Rangers 2",
    "spec": {
     "line": 9.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "lost"
   },
   "nhl:401892880|No \u00b7 Vancouver Canucks wins by over 2.5 goals": {
    "away": "Washington Capitals",
@@ -66517,7 +66520,7 @@
    "logged": "2026-12-07T00:05",
    "n": 4,
    "prob": 0.7948,
-   "status": "open"
+   "status": "lost"
   },
   "20261207:6:0": {
    "fair": 1.27,
