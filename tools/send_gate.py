@@ -190,7 +190,8 @@ def blowout_flags(legs, summary=_summary):
         fav, pts = cache[gid]
         if not fav or pts < BLOWOUT:
             continue
-        under = "under" in str(L.get("label")).lower() or str(L.get("line_text") or "").lower().startswith("u")
+        import prop_hits as _PH
+        under = _PH.is_under(L)  # Dec 8: also 'Name: u2.5 ...' labels
         mine = str(L["team"]).upper() == fav
         if mine and not under:
             out.append(f"blowout: {L.get('label')} -- {fav} is favoured by {pts:g}: no player over on a 10+ favourite (item 4)")

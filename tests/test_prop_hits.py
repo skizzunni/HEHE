@@ -222,5 +222,16 @@ class CushionTest(unittest.TestCase):
         self.assertNotIn("bad night", self.run_with([0] * 12, "1.5", price=None))
 
 
+class UnderLabelTest(unittest.TestCase):
+    """Dec 8: candidates.py labels an under "Derrick White: u2.5 Threes Made -188" with no "under" word;
+    the send check read it as an over and failed it on over checks."""
+
+    def test_is_under(self):
+        self.assertTrue(H.is_under({"label": "Derrick White: u2.5 Threes Made -188"}))
+        self.assertTrue(H.is_under({"label": "X", "line_text": "u3.5"}))
+        self.assertTrue(H.is_under({"label": "Tatum Under 30.5 Points"}))
+        self.assertFalse(H.is_under({"label": "Jalen Johnson: 6+ Rebounds -300", "line_text": "6+"}))
+
+
 if __name__ == "__main__":
     unittest.main()

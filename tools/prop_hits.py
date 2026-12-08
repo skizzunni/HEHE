@@ -17,6 +17,7 @@ points, totalRebounds, assists, threePointFieldGoalsMade-... for NBA). A line
 with .5 is "over the line"; a whole number N is "N or more" (FanDuel's 1+/3+).
 """
 import json
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -199,6 +200,14 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
     return s
 
 
+def is_under(L):
+    """An under leg: "under" in the label, line_text "u2.5", or a label "Name: u2.5 ..." (candidates.py's form).
+    Dec 8: the gate read "Derrick White: u2.5 Threes Made" as an over and failed it on over checks."""
+    lab = str(L.get("label") or "").lower()
+    return ("under" in lab or str(L.get("line_text") or "").strip().lower().startswith("u")
+            or bool(re.search(r":\s*u\d", lab)))
+
+
 def ticket(path, get=_get):
     """report() for every player prop on a saved ticket (nhl/nba/nfl markets in MARKET)."""
     with open(path) as f:
@@ -208,7 +217,7 @@ def ticket(path, get=_get):
         stat = (MARKET.get(L.get("lg")) or {}).get(L.get("market"))
         if L.get("kind") != "prop" or not stat or not L.get("player"):
             continue
-        under = "under" in str(L.get("label")).lower()
+        under = is_under(L)
         try:
             out.append(report(L["lg"], L["player"], stat, L["line"], L.get("price"), under, get))
         except Exception as e:                    # one dead feed: say so, keep going

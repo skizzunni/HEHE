@@ -509,7 +509,8 @@ def script_flags(legs, rows):
         if ml is None:
             continue
         mk = str(L.get("market") or "")
-        under = str(L.get("line_text") or "").lower().startswith("u") or "under" in str(L.get("label")).lower()
+        import prop_hits as _PH
+        under = _PH.is_under(L)  # Dec 8: also 'Name: u2.5 ...' labels
         if under and mk.startswith("Passing") and float(ml) >= DOG_ML:
             out.append((L.get("label"), f"game script against it: {L['team']} is {int(float(ml)):+d} and expected to "
                                         f"trail -- a trailing team throws (Dec 6: McCarthy U1.5 TDs): take it off"))
