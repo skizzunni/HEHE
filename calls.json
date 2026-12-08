@@ -14314,30 +14314,7 @@
      "close": true,
      "conf": 97,
      "conf_first": 97,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T00:56:53+00:00",
-      "conf": 98,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaab:401918458",
-      "league": "ncaab",
-      "match": "W&M @ MISS",
-      "pick": "Ole Miss Rebels",
-      "price": "-5000",
-      "price_at": "2026-12-08T00:56:31+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35153442:0ML87583312_1",
-      "prob_at": "2026-12-08T00:56:31+00:00",
-      "rank": 1,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-08T01:00Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "6acf459eb5a7",
      "gate": {
@@ -14367,7 +14344,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T00:56:53+00:00",
+      "checked_at": "2026-12-08T01:00:28+00:00",
       "conf": 70,
       "dc": false,
       "gate": {
@@ -14465,7 +14442,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T00:56:53+00:00",
+      "checked_at": "2026-12-08T01:00:28+00:00",
       "conf": 72,
       "dc": false,
       "gate": {
@@ -14720,30 +14697,7 @@
      "close": true,
      "conf": 54,
      "conf_first": 59,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T00:56:53+00:00",
-      "conf": 53,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (5 listed)"
-      },
-      "id": "nba:401937105",
-      "league": "nba",
-      "match": "BKN @ CHI",
-      "pick": "Chicago Bulls",
-      "price": "-121",
-      "price_at": "2026-12-08T00:56:31+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35145441:0ML87564089_1",
-      "prob_at": "2026-12-08T00:56:31+00:00",
-      "rank": 5,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-08T01:00Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "1aaad47df3cd",
      "gate": {
@@ -14823,56 +14777,10 @@
    "candidate_news": {
     "ita": "2026-12-07T19:09:02+00:00"
    },
-   "candidate_observations": {
-    "ncaab:401918458": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 98,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T00:56:53+00:00",
-      "conf": 98,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaab:401918458",
-      "league": "ncaab",
-      "match": "W&M @ MISS",
-      "pick": "Ole Miss Rebels",
-      "price": "-5000",
-      "price_at": "2026-12-08T00:56:31+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35153442:0ML87583312_1",
-      "prob_at": "2026-12-08T00:56:31+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-08T01:00Z"
-     },
-     "dc": false,
-     "fp": "6acf459eb5a7",
-     "gate": {
-      "ok": true,
-      "what": "no lineup gate for this league"
-     },
-     "id": "ncaab:401918458",
-     "league": "ncaab",
-     "match": "W&M @ MISS",
-     "pick": "Ole Miss Rebels",
-     "price": "-5000",
-     "price_at": "2026-12-08T00:56:31+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35153442:0ML87583312_1",
-     "side": "home",
-     "start": "2026-12-08T01:00Z",
-     "tip": "8:00 PM"
-    }
-   },
-   "frozen": [],
+   "candidate_observations": {},
+   "frozen": [
+    "nba"
+   ],
    "news": {
     "nba": "2026-12-07T23:44:33+00:00",
     "nfl": "2026-12-07T23:52:23+00:00",
@@ -14880,8 +14788,8 @@
    },
    "shadow_watch": {
     "best_ceiling": null,
-    "checks": 122,
-    "last": "2026-12-08T00:56:53+00:00",
+    "checks": 123,
+    "last": "2026-12-08T01:00:28+00:00",
     "max_ready": 1,
     "reasons": {
      "awaiting confirmed XIs": 153,
