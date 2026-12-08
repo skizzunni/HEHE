@@ -1831,6 +1831,15 @@ under 70% 68/98 then 58/98 (z +0.5 / -1.6), 70-80% 127/161 then 136/161
 short in both halves; nothing changes. The review prints it daily
 (dc_band_line).
 
+**Checked, not adopted: board props by price band vs the board's stated chance (2026-12-08, audit B).**
+7,371 graded props in props.json, split at Nov 7, won vs the chance the board stated (p). -100 to -186: 44/79
+then 36/67 vs 39.0 / 32.7 (z +1.1 / +0.8); -187 to -400: 582/804 then 622/850 vs 597.0 / 632.1 (z -1.2 / -0.8);
+-401 to -800: 547/663 then 647/783 vs 560.3 / 662.8 (z -1.4 / -1.6); -801 to -1500: 1293/1507 then 1387/1626
+vs 1281.8 / 1383.5 (z +0.8 / +0.2); -1501 and shorter: 463/518 then 329/359 vs 450.3 / 312.9 (z +1.7 / +2.5).
+The -187 to -800 props run a little behind their stated chance in both halves, but short of the bar; the
+cushion rule already cuts the in-band legs that cause it. Note: 40% of graded props carry no fair (no-vig)
+chance -- one-sided markets -- so price-vs-fair studies use the implied price for those.
+
 **Adopted as a filter: the cushion rule (2026-12-08, tools/cushion_study.py).** A prop over passes when
 the line is at or below the player's 2nd-lowest of his last 10 games AND his full season clears it 90%+.
 Every graded NBA/NHL prop in props.json, the ESPN log cut at the prop's date, split at Nov 7, won vs the
