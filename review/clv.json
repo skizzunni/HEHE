@@ -2,16 +2,16 @@
  "beats_close": false,
  "enough": true,
  "last": {
-  "beat_close_pct": 55.3,
-  "brier_close": 0.1842,
-  "brier_published": 0.1894,
+  "beat_close_pct": 56.3,
+  "brier_close": 0.1814,
+  "brier_published": 0.187,
   "dates": [
    "2026-11-24",
    "2026-12-08"
   ],
-  "logloss_close": 0.5494,
-  "logloss_published": 0.563,
-  "mean_clv_pts": -0.05,
+  "logloss_close": 0.5437,
+  "logloss_published": 0.5582,
+  "mean_clv_pts": 0.04,
   "n": 300
  },
  "market_is_model": true,
@@ -4644,6 +4644,15 @@
    "published": 0.8,
    "won": 1
   },
+  "efl1:401880106": {
+   "call": false,
+   "close": 0.6656,
+   "clv": -0.44,
+   "day": "2026-12-08",
+   "league": "efl1",
+   "published": 0.67,
+   "won": 0
+  },
   "efl1:401880107": {
    "call": false,
    "close": 0.8263,
@@ -4678,6 +4687,15 @@
    "day": "2026-12-08",
    "league": "efl1",
    "published": 0.71,
+   "won": 1
+  },
+  "efl1:401880112": {
+   "call": false,
+   "close": 0.8532,
+   "clv": 1.32,
+   "day": "2026-12-08",
+   "league": "efl1",
+   "published": 0.84,
    "won": 1
   },
   "efl1:401880113": {
@@ -34714,6 +34732,42 @@
    "record_excluded": "unpriced_or_unverifiable",
    "won": 1
   },
+  "ucl:401915284": {
+   "call": false,
+   "close": 0.8344,
+   "clv": 0.44,
+   "day": "2026-12-08",
+   "league": "ucl",
+   "published": 0.83,
+   "won": 0
+  },
+  "ucl:401915285": {
+   "call": false,
+   "close": 0.6924,
+   "clv": 0.24,
+   "day": "2026-12-08",
+   "league": "ucl",
+   "published": 0.69,
+   "won": 1
+  },
+  "ucl:401915286": {
+   "call": false,
+   "close": 0.7389,
+   "clv": -0.11,
+   "day": "2026-12-08",
+   "league": "ucl",
+   "published": 0.74,
+   "won": 1
+  },
+  "ucl:401915287": {
+   "call": false,
+   "close": 0.7771,
+   "clv": 1.71,
+   "day": "2026-12-08",
+   "league": "ucl",
+   "published": 0.76,
+   "won": 1
+  },
   "ucl:401915290": {
    "call": false,
    "close": 0.6818,
@@ -34892,6 +34946,15 @@
    "day": "2026-10-21",
    "league": "ucl",
    "published": 0.763,
+   "won": 1
+  },
+  "ucl:401915371": {
+   "call": false,
+   "close": 0.7007,
+   "clv": 0.07,
+   "day": "2026-12-08",
+   "league": "ucl",
+   "published": 0.7,
    "won": 1
   },
   "ucl:401915372": {
@@ -37350,5 +37413,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-08T21:50+00:00"
+ "updated": "2026-12-08T21:56+00:00"
 }
