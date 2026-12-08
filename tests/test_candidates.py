@@ -124,5 +124,13 @@ class PlayerTest(unittest.TestCase):
         self.assertNotIn("Lamb", out)
 
 
+class EdgeTest(unittest.TestCase):
+    def test_near_edge(self):
+        self.assertIn("NEAR EDGE", C.near_edge("-188"))
+        self.assertIn("NEAR EDGE", C.near_edge("-390"))
+        self.assertEqual(C.near_edge("-300"), "")
+        self.assertEqual(C.near_edge("x"), "")
+
+
 if __name__ == "__main__":
     unittest.main()

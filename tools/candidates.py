@@ -59,6 +59,18 @@ def in_window(lg, prop):
     return not (lg == "nhl" and prop.get("market") == "Shots on Goal" and not under)
 
 
+EDGE = 10    # Dec 7: Flournoy -188 drifted to -182 (rule 32), Barnes -390 to -430 (rule 15) -- both came off
+
+
+def near_edge(price):
+    """' (NEAR EDGE: within 10 cents of -186/-400, can drift out before the start)' or ''."""
+    p = _price(price)
+    if p is None:
+        return ""
+    return (" (NEAR EDGE: within 10 cents of the -186 / -400 limits, can drift out before the start)"
+            if abs(p - T.MID) <= EDGE or abs(p - T.FILLER) <= EDGE else "")
+
+
 def leg(game, lg, prop):
     line = str(prop.get("line"))
     under = line.lower().startswith("u")
@@ -162,7 +174,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                     L["team"] = team
             why = check(L, report, summary)
             if not why:
-                passed.append((L.get("room"), L["label"] + note))
+                passed.append((L.get("room"), L["label"] + near_edge(L["price"]) + note))
             elif who:
                 print(f"   fails: {L['label']} -- {why}")
         passed.sort(key=lambda x: -999 if x[0] is None else -x[0])

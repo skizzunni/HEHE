@@ -226,6 +226,19 @@ have picked it, you shouldn't have added it."
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-07, main script (sent 8 legs, 5 at tip): three legs came off after the send, two on price drift
+- **What we said:** 8 legs, every check clear at 8 AM; Flournoy 20+ rec yds -188, JSN -188 and Barnes 20+ pts
+  -390 sat within 10 cents of the -186 / -400 limits.
+- **What happened:** by 1:30 PM Flournoy drifted to -182 (rule 32); his shorter lines failed rule 27 / rule 15,
+  so he came off. At the final check RJ Barrett was ruled Out and Barnes went -390 -> -430 (rule 15) with no
+  line of his in the window; Quickley went -194 -> -260 and turned THIN (rule 27). The user got three tickets
+  in one day.
+- **What broke:** legs at the edge of the price window were sent as final while news (Barrett Questionable)
+  could still move them across it.
+- **What changes:** candidates.py marks a line within 10 cents of -186 / -400 "NEAR EDGE"; at the build a
+  near-edge leg whose own team has a Questionable starter goes on the later window ticket, not the main one.
+
+
 ### 2026-12-06, late ticket -- Mark Scheifele 2+ shots on goal -170 (lost)
 - **Scheifele (0 shots in 21:32, 7:01 of it on the power play; ANA won 4-3).** What we said: 2+ shots in 22 of 31 and
   8 of 10, goalies confirmed first. What happened: Winnipeg had 24 shots and 21 blocked, and five power plays; he won 9
