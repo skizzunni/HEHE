@@ -1843,6 +1843,13 @@ at -1001..-2000 106/121 then 118/133 vs 112.4 / 123.7 -- short in both halves, s
 `candidates.py --cushion` no longer lists them. NBA with cushion at -401..-1000: 2/2 then 212/256 vs 1.6 / 224.7
 (z -2.4; nearly every saved NBA heavy line is after Nov 9, so the halves cannot be compared) -- short of price too.
 
+**Checked: soccer "or draw" favourites past -400 (2026-12-08, after Swansea or draw -600 lost 2-1 at Bolton).**
+Board ledger, graded double-chance picks by side and price, split by date. Away -401..-1000: 41/52 then 44/53 vs 44.3 /
+44.9 implied (z -1.3 / -0.4). Home -401..-1000: 114/140 then 107/140 vs 119.0 / 119.0 implied (z -1.2 / -2.9). Both
+short of the price in both halves -- FanDuel charges more for heavy double chances than they return -- but level with
+the chance the board STATES (112.2 / 112.3 home, 41.7 / 42.2 away), so the board's numbers are honest and the gap is
+price. Script tickets never carry them (rule 15, -400 floor); the board keeps them as likeliest outcomes. No change.
+
 **Adopted for script tickets (rule 34): no NBA game-total over (2026-12-08, hourly).** locks.json graded legs by
 league and kind, split by date: NBA overs 24/35 then 22/35 against 26.3 / 26.5 stated (z -0.9 / -1.8, short in both);
 NBA unders 26/29 then 23/30 vs 21.8 / 22.7 (ahead in both). Other splits: NHL unders 15/20, 18/20 vs 15.6 / 15.0;
