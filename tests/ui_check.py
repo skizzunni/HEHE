@@ -468,7 +468,7 @@ def main():
             break
     if not new.get("copyCalls") or new.get("copyText", 0) < 2:
         fails.append(f"Calls must have a Copy legs button holding the legs: {new.get('copyCalls')} buttons, {new.get('copyText')} lines")
-    if (new.get("moreHidden"), new.get("moreShown")) != (0, 8):
+    if (new.get("moreHidden"), new.get("moreShown")) != (0, 7):   # 8 until the Lottery was retired Dec 8
         fails.append(f"secondary sections must sit behind More: {new.get('moreHidden')} shown, {new.get('moreShown')} after opening")
     if "64%" not in (new.get("odds") or "") or "1.6 of 2" not in (new.get("odds") or ""):
         fails.append("outcome odds: two 80% calls must read 64% all win, 1.6 expected: " + (new.get("odds") or "")[:200])

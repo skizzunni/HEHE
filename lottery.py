@@ -39,6 +39,7 @@ import stacks
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEDGER = os.path.join(HERE, "lottery.json")
+RETIRED = True             # Dec 8 2026: no longer built or shown (rebuild_board)
 TARGET = 10000.0            # payout multiple a ticket is built to reach
 MAX_LEGS = 14
 N_TICKETS = 3               # per book, built from disjoint games

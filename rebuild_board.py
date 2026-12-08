@@ -827,8 +827,12 @@ def snapshot():
         import traceback
         sys.stderr.write("frontier failed -- board still rebuilt:\n")
         traceback.print_exc()
-    # The lottery: $1 tickets built to pay ~$10,000, from game lines and props
+    # The lottery: $1 tickets built to pay ~$10,000, from game lines and props.
+    # Retired Dec 8 2026 at the user's word: 286 tickets, 0 hits -- 8-14 near-even legs
+    # stacked is the opposite of the cushion rule (LESSONS). lottery.json keeps the record.
     try:
+        if lottery.RETIRED:
+            raise StopIteration
         try:
             _kb = kalshi.load()             # cached minutes ago by the stacks step
         except Exception:
@@ -859,6 +863,8 @@ def snapshot():
         for t_ in out["lottery"]["today"]["tickets"]:
             print(f'lottery {t_["book"]} {t_.get("tier")}: {len(t_["legs"])} legs pays {t_["pays"]}x, '
                   f'1 in {t_["odds"]}', file=sys.stderr)
+    except StopIteration:
+        print("lottery: retired (Dec 8) -- not built", file=sys.stderr)
     except Exception:
         import traceback
         sys.stderr.write("lottery failed -- board still rebuilt:\n")

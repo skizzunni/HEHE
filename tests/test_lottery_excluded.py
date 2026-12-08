@@ -35,5 +35,16 @@ class Excluded(unittest.TestCase):
         self.assertEqual([L["spec"]["t"] for L in out], ["over"])
 
 
+class RetiredTest(unittest.TestCase):
+    """Dec 8: the user retired the Lottery (286 tickets, 0 hits); no tab, no build."""
+
+    def test_retired_and_off_the_nav(self):
+        self.assertTrue(lottery.RETIRED)
+        html = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                 "board.html")).read()
+        more = [ln for ln in html.splitlines() if ln.startswith("const MORE = [")][0]
+        self.assertNotIn('"lottery"', more)
+
+
 if __name__ == "__main__":
     unittest.main()
