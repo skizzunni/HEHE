@@ -7,6 +7,7 @@ date (no peeking), split at the median date. Won vs the market's own fair chance
 the implied price), z per half. Adopt only if ahead in both halves.
 
     python3 tools/cushion_study.py [--band]      # --band: only -186..-400, the ticket window
+    python3 tools/cushion_study.py --prop-locks  # only the board's Prop Locks legs (Dec 8)
 """
 import json
 import math
@@ -63,9 +64,11 @@ def log_for(lg, name, get):
     return log
 
 
-def rows(props, band=False):
+def rows(props, band=False, locks_only=False):
     out = []
     for x in props.values():
+        if locks_only and not x.get("prop_lock"):
+            continue
         if x.get("league") not in ("nba", "nhl") or x.get("status") not in ("won", "lost"):
             continue
         a = american(x.get("price"))
@@ -77,8 +80,8 @@ def rows(props, band=False):
     return out
 
 
-def study(props, get=prop_hits._get, band=False):
-    rs = rows(props, band)
+def study(props, get=prop_hits._get, band=False, locks_only=False):
+    rs = rows(props, band, locks_only)
     dates = sorted(x["date"] for x in rs)
     cut = dates[len(dates) // 2] if dates else ""
     tally = {}                           # (half, passes) -> [won, n, expected, var]
@@ -120,6 +123,10 @@ def fmt(cut, tally):
 
 if __name__ == "__main__":
     props = json.load(open(os.path.join(HERE, "props.json")))
+    if "--prop-locks" in sys.argv:
+        print("== Prop Locks legs only")
+        print(fmt(*study(props, locks_only=True)))
+        sys.exit(0)
     for band in ((True,) if "--band" in sys.argv else (False, True)):
         print("== " + ("-186..-400 only" if band else "all prices"))
         print(fmt(*study(props, band=band)))

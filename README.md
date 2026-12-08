@@ -1843,6 +1843,13 @@ at -1001..-2000 106/121 then 118/133 vs 112.4 / 123.7 -- short in both halves, s
 `candidates.py --cushion` no longer lists them. NBA with cushion at -401..-1000: 2/2 then 212/256 vs 1.6 / 224.7
 (z -2.4; nearly every saved NBA heavy line is after Nov 9, so the halves cannot be compared) -- short of price too.
 
+**Checked, not adopted: the cushion rule on the board's Prop Locks (2026-12-08, hourly).** Every graded NBA/NHL
+Prop Locks leg (`cushion_study.py --prop-locks`), split at Nov 12: legs that PASS cushion 57/64 then 148/155 against
+61.4 / 151.4 at the price (z -2.8 / -1.8) -- short in both halves; legs that fail 26/26 then 49/57 against 24.7 /
+54.5 (z +1.2 / -3.5). Cushion does not make Prop Locks beat their price: they are mostly -500 and shorter, where
+FanDuel charges more than the legs return either way (as with the -401..-1000 study above). Prop Locks stay as
+they are; the cushion rule stays on the script tickets inside -186..-400, where passing legs ran level.
+
 **Checked, not adopted: UFC "fight does NOT go the distance" (2026-12-08, audit B).** The review's TRAILING
 alarm on UFC "Goes the distance" is the No side only -- the board has never graded a "Yes" (goes the distance)
 line. 23 settled, all -188 to -2500, split by date: 9/11 then 7/12 against 9.1 / 10.2 fair (8.7 / 9.7 stated) --
