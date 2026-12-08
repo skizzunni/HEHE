@@ -4,18 +4,27 @@
  "last": {
   "beat_close_pct": 55.3,
   "brier_close": 0.1879,
-  "brier_published": 0.1931,
+  "brier_published": 0.193,
   "dates": [
    "2026-11-24",
    "2026-12-08"
   ],
-  "logloss_close": 0.558,
-  "logloss_published": 0.5716,
+  "logloss_close": 0.5579,
+  "logloss_published": 0.5714,
   "mean_clv_pts": -0.03,
   "n": 300
  },
  "market_is_model": true,
  "picks": {
+  "afc:401912567": {
+   "call": false,
+   "close": 0.7763,
+   "clv": 1.63,
+   "day": "2026-12-08",
+   "league": "afc",
+   "published": 0.76,
+   "won": 1
+  },
   "afc:401912568": {
    "call": false,
    "close": 0.7182,
@@ -37269,5 +37278,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-08T17:59+00:00"
+ "updated": "2026-12-08T18:05+00:00"
 }
