@@ -164,9 +164,10 @@ class MoneylineModeTest(unittest.TestCase):
                                    else ["x -- Kochetkov is Unconfirmed"])
         got = C.ml_candidates("2026-12-08", rows_fn=self.rows, ids_fn=ids, goalies=goalies)
         text = [x for _, _, x in got]
-        self.assertEqual(len(got), 2)                      # PIT off (backup), Houston past -400, NYR plus money
+        self.assertEqual(len(got), 3)                      # Houston past -400, NYR plus money
+        self.assertTrue(text[1].startswith("OFF: Pittsburgh Penguins ML"))   # named, not dropped (Dec 8)
         self.assertIn("WAITS for goalies", text[0])
-        self.assertIn("NEAR EDGE", text[1])
+        self.assertIn("NEAR EDGE", text[2])
 
     def test_missing_espn_game_is_named(self):
         got = C.ml_candidates("2026-12-08", rows_fn=lambda d: self.rows(d)[:1], ids_fn=lambda lg, d: {},

@@ -205,6 +205,9 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                 else:
                     flags = goalies([dict(lg="nhl", id=gid, label=f"{team} ML")], day)
                     if any("off the ticket" in f for f in flags):
+                        # Dec 8: PIT left the list in silence when its backup was confirmed -- say so
+                        out.append((r["lg"], r["game"], f"OFF: {team} ML {price} -- " + "; ".join(
+                            f.split(" -- ", 1)[-1] for f in flags if "off the ticket" in f)))
                         continue
                     if flags:
                         note += " (WAITS for goalies: " + "; ".join(f.split(" -- ", 1)[-1] for f in flags) + ")"
@@ -235,7 +238,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
               "(ticket_rules / send_gate) -- candidates, not picks")
         for lg, game, x in found:
             print(f"## {game} ({lg}): {x}")
-        print(f"{len(found)} moneyline(s) in the window")
+        print(f"{sum(not x.startswith('OFF:') for _, _, x in found)} moneyline(s) in the window")
         return 0
     n = ok = 0
     # Dec 7 study (README): room did not beat the price on 260 props -- say so on every run
