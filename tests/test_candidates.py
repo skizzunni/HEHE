@@ -139,7 +139,9 @@ class CushionModeTest(unittest.TestCase):
     def test_window(self):
         sog = dict(price="-800", line="2+", market="Shots on Goal")
         self.assertFalse(C.in_window("nhl", sog))
-        self.assertTrue(C.in_window("nhl", sog, C.CUSHION_FLOOR))
+        # Dec 8 audit E: cushion-passing shots overs at -401..-1000 still ran short in both halves
+        self.assertFalse(C.in_window("nhl", sog, C.CUSHION_FLOOR))
+        self.assertTrue(C.in_window("nhl", dict(price="-800", line="u3.5", market="Shots on Goal"), C.CUSHION_FLOOR))
         self.assertFalse(C.in_window("nba", dict(price="-1800", line="30+", market="Pts + Reb + Ast"), C.CUSHION_FLOOR))
         self.assertTrue(C.in_window("nba", dict(price="-300", line="20+", market="Points")))
 

@@ -55,12 +55,13 @@ CUSHION_FLOOR = -1000   # --cushion: lines past rule 15's -400, for the user's c
 
 def in_window(lg, prop, floor=None):
     """Price and market rules only (no network). floor: a shorter price limit than rule 15's -400
-    (--cushion); then NHL shots overs are allowed too -- rule 31 was measured at -150..-400 only."""
+    (--cushion). NHL shots overs stay out at every price (rule 31): at -401..-1000 the ones that
+    clear the cushion rule still ran short in both halves (69/78 vs 70.3, 75/90 vs 81.1; Dec 8 audit E)."""
     p = _price(prop.get("price"))
     if p is None or not ((floor or T.FILLER) <= p <= T.MID):
         return False
     under = str(prop.get("line")).lower().startswith("u")
-    return floor is not None or not (lg == "nhl" and prop.get("market") == "Shots on Goal" and not under)
+    return not (lg == "nhl" and prop.get("market") == "Shots on Goal" and not under)
 
 
 EDGE = 10    # Dec 7: Flournoy -188 drifted to -182 (rule 32), Barnes -390 to -430 (rule 15) -- both came off

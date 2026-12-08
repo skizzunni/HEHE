@@ -1838,6 +1838,10 @@ price slice). -401 to -1000: passes 72/81 vs 72.9 (z -0.3) then 286/345 vs 304.9
 still won less than their price says (358/426, 84%, against about 88% priced at -401..-1000): FanDuel charges
 more for the heavy rungs than they return, cushion or not. Inside -186..-400 cushion legs ran level (59/78).
 So the -400 floor (rule 15) stays the line where the price is fair; the user decides whether to go past it.
+By league (audit E, 2026-12-08 05:25): NHL shots overs with cushion at -401..-1000 69/78 then 75/90 vs 70.3 / 81.1,
+at -1001..-2000 106/121 then 118/133 vs 112.4 / 123.7 -- short in both halves, so rule 31 holds at every price and
+`candidates.py --cushion` no longer lists them. NBA with cushion at -401..-1000: 2/2 then 212/256 vs 1.6 / 224.7
+(z -2.4; nearly every saved NBA heavy line is after Nov 9, so the halves cannot be compared) -- short of price too.
 
 **Checked, not adopted: board props by price band vs the board's stated chance (2026-12-08, audit B).**
 7,371 graded props in props.json, split at Nov 7, won vs the chance the board stated (p). -100 to -186: 44/79
