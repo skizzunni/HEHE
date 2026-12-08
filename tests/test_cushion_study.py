@@ -15,6 +15,12 @@ class Rows(unittest.TestCase):
         self.assertEqual(len(CS.rows(props)), 2)
         self.assertEqual(len(CS.rows(props, locks_only=True)), 1)
 
+    def test_nfl_rows_and_unders(self):
+        base = dict(league="nfl", status="won", price="-300", market="Receiving Yards", line="50+")
+        props = {"a": base, "b": dict(base, line="u49.5")}
+        self.assertEqual(len(CS.rows(props)), 0)                      # NBA/NHL by default
+        self.assertEqual(len(CS.rows(props, leagues=("nfl",))), 1)    # unders are not the rule's
+
     def test_need_whole_float_is_at_least(self):
         self.assertEqual(CS.need("15.0"), 15)
         self.assertEqual(CS.need("4.5"), 5)

@@ -8,6 +8,7 @@ the implied price), z per half. Adopt only if ahead in both halves.
 
     python3 tools/cushion_study.py [--band]      # --band: only -186..-400, the ticket window
     python3 tools/cushion_study.py --prop-locks  # only the board's Prop Locks legs (Dec 8)
+    python3 tools/cushion_study.py --nfl         # NFL overs, bad night = 2nd-lowest of the last 6 (Dec 8)
 """
 import json
 import math
@@ -64,12 +65,14 @@ def log_for(lg, name, get):
     return log
 
 
-def rows(props, band=False, locks_only=False):
+def rows(props, band=False, locks_only=False, leagues=("nba", "nhl")):
     out = []
     for x in props.values():
         if locks_only and not x.get("prop_lock"):
             continue
-        if x.get("league") not in ("nba", "nhl") or x.get("status") not in ("won", "lost"):
+        if str(x.get("line")).lower().startswith(("u", "no")):
+            continue                     # the rule is for overs
+        if x.get("league") not in leagues or x.get("status") not in ("won", "lost"):
             continue
         a = american(x.get("price"))
         if a is None or (band and not -400 <= a <= -186):
@@ -80,8 +83,8 @@ def rows(props, band=False, locks_only=False):
     return out
 
 
-def study(props, get=prop_hits._get, band=False, locks_only=False):
-    rs = rows(props, band, locks_only)
+def study(props, get=prop_hits._get, band=False, locks_only=False, leagues=("nba", "nhl"), last=10):
+    rs = rows(props, band, locks_only, leagues)
     dates = sorted(x["date"] for x in rs)
     cut = dates[len(dates) // 2] if dates else ""
     tally = {}                           # (half, passes) -> [won, n, expected, var]
@@ -94,7 +97,7 @@ def study(props, get=prop_hits._get, band=False, locks_only=False):
             continue
         prior = [v for d, v in vals if d and d < x["date"]]
         try:
-            ok = passes(prior, need(x["line"]))
+            ok = passes(prior, need(x["line"]), last=last)
         except ValueError:
             continue
         if ok is None:
@@ -123,6 +126,10 @@ def fmt(cut, tally):
 
 if __name__ == "__main__":
     props = json.load(open(os.path.join(HERE, "props.json")))
+    if "--nfl" in sys.argv:
+        print("== NFL overs, bad night from the last 6 games")
+        print(fmt(*study(props, leagues=("nfl",), last=6)))
+        sys.exit(0)
     if "--prop-locks" in sys.argv:
         print("== Prop Locks legs only")
         print(fmt(*study(props, locks_only=True)))

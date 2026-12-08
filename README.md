@@ -1843,6 +1843,13 @@ at -1001..-2000 106/121 then 118/133 vs 112.4 / 123.7 -- short in both halves, s
 `candidates.py --cushion` no longer lists them. NBA with cushion at -401..-1000: 2/2 then 212/256 vs 1.6 / 224.7
 (z -2.4; nearly every saved NBA heavy line is after Nov 9, so the halves cannot be compared) -- short of price too.
 
+**Checked, not adopted: the cushion rule on NFL props (2026-12-08, hourly; after the Ladder died on Lawrence 175+
+and Darnold 200+ passing yards).** `cushion_study.py --nfl`: every graded NFL over in props.json, bad night = the
+2nd-lowest of the last 6 games (NFL logs are short), season 90%+, split at Nov 8. Passes: 52/56 then 79/100 against
+46.8 / 82.5 (z +1.9 / -0.9); fails 142/187 then 314/439 against 137.3 / 324.6 (z +0.8 / -1.2). No half-to-half
+edge either way. Passing yards alone: fails 5/7 then 34/40 vs 5.9 / 31.4 -- not short. No NFL cushion rule; the
+two Ladder losses were game-script misses (both QBs' teams led big and ran the ball), not lines above a bad night.
+
 **Checked, not adopted: the cushion rule on the board's Prop Locks (2026-12-08, hourly).** Every graded NBA/NHL
 Prop Locks leg (`cushion_study.py --prop-locks`), split at Nov 12: legs that PASS cushion 57/64 then 148/155 against
 61.4 / 151.4 at the price (z -2.8 / -1.8) -- short in both halves; legs that fail 26/26 then 49/57 against 24.7 /
