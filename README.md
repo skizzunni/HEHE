@@ -1845,7 +1845,8 @@ the line is at or below the player's 2nd-lowest of his last 10 games AND his ful
 Every graded NBA/NHL prop in props.json, the ESPN log cut at the prop's date, split at Nov 7, won vs the
 market's fair chance. At -186 to -400 (the ticket window): passes 28/38 vs 29.3 (z -0.5) then 31/40 vs
 31.2 (z -0.1) -- level with the price; fails 128/190 vs 146.9 (z -3.3) then 334/457 vs 352.1 (z -2.0) --
-short of the price in both halves. Cushion does not beat FanDuel, but legs WITHOUT it lose more than
+short of the price in both halves (NHL alone: fails 110/162 then 215/299 vs 125.2 / 229.3, z -2.9 / -2.0;
+NBA too thin in the first half to judge alone). Cushion does not beat FanDuel, but legs WITHOUT it lose more than
 their price says, so they stay off every ticket. At all prices both groups ran short of the fair chance
 (passes z -2.9 / -3.9, fails -3.1 / -5.9): very short props are overpriced either way.
 

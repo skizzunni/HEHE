@@ -121,7 +121,7 @@ LOCK_NOTE = " [Prop Lock: confirmed playing; Prop Locks hit 93% then 94% vs ~87%
 
 
 def build(rows_by_lg, props_games, key_out_fn, blind_fn, status_fn, fav_fn, prop_locks=(), b2b_fn=None, minutes_fn=None,
-          logs_fn=None):
+          logs_fn=None, nhl_log_fn=None):
     """Pure core: returns {"games": {match: [legs]}, "left_off": [(label, reason)]}.
     key_out_fn(row) -> [(name, min, status)]; blind_fn(row) -> p or None;
     status_fn(player) -> report status or None; fav_fn(gid) -> favourite chance %."""
@@ -169,6 +169,8 @@ def build(rows_by_lg, props_games, key_out_fn, blind_fn, status_fn, fav_fn, prop
             n += 1
         _minutes_caution(games.get(g.get("match") or g["id"]) or [], g["id"], minutes_fn)
         left += _l10_caution(games.get(g.get("match") or g["id"]) or [], g["id"], logs_fn) or []
+        if nhl_log_fn:
+            left += _nhl_cushion(games.get(g.get("match") or g["id"]) or [], nhl_log_fn)
     return dict(games=games, left_off=left)
 
 
@@ -207,14 +209,47 @@ def _l10_caution(legs, gid, logs_fn):
     return cut
 
 
-def cushion_fail(rows, L):
+def _nhl_log(name):
+    """[values newest first] per market for an NHL skater, from prop_hits (ESPN game log); {} if unknown."""
+    import prop_hits as H
+    pid = H.find("nhl", name)
+    if not pid:
+        return {}
+    log = H._get(f"https://site.web.api.espn.com/apis/common/v3/sports/hockey/nhl/athletes/{pid}/gamelog")
+    out = {}
+    for market, stat in H.MARKET["nhl"].items():
+        try:
+            out[market] = [v for _, v in H.values(log, stat)]
+        except KeyError:
+            pass
+    return out
+
+
+def _nhl_cushion(legs, log_fn=_nhl_log):
+    """Dec 8 cushion rule for NHL props in the -186..-400 window (NHL alone: legs without cushion won 110/162
+    then 215/299 vs 125.2 / 229.3 priced, z -2.9 / -2.0). Cuts them in place; returns (label, why) left off."""
+    cut = []
+    for L in [x for x in legs if x.get("kind") == "prop" and x.get("lg") == "nhl"]:
+        try:
+            vals = (log_fn(L["player"]) or {}).get(L.get("market"))
+        except Exception:
+            continue                                   # a dead feed is not a reason to cut
+        why = cushion_fail([{"V": v} for v in vals or []], dict(L, market="_V"), parts=["V"])
+        if why:
+            cut.append((L["label"], why))
+    if cut:
+        legs[:] = [L for L in legs if L["label"] not in {c[0] for c in cut}]
+    return cut
+
+
+def cushion_fail(rows, L, parts=None):
     """'' unless a -186..-400 NBA over fails the Dec 8 cushion rule on its season rows (newest first)."""
     import nba_minutes as M
     try:
         a = float(str(L.get("price")).replace("+", ""))
     except (TypeError, ValueError):
         return ""
-    parts = M.PARTS.get(L.get("market"))
+    parts = parts or M.PARTS.get(L.get("market"))
     if not rows or not parts or not -400 <= a <= -186 or len(rows) < 10:
         return ""
     if not all(all(p in r for p in parts) for r in rows):
@@ -556,15 +591,17 @@ def fallback(day, rows=None, b2b_fn=None, props_fn=None, status_fn=None, minutes
         if minutes_fn is None:
             import nba_minutes
             minutes_fn = nba_minutes.mpg_last5
-        if logs_fn is None:
+        nhl_fn = None
+        if logs_fn is None:                       # a live run (tests inject logs_fn): NHL cushion too
             import nba_minutes
             logs_fn = nba_minutes.gamelogs
+            nhl_fn = _nhl_log
         st = status_fn or _report_status(day)
         fav = {f"{r['lg']}:{r.get('id')}": round(100 * max(r["market_home"], 1 - r["market_home"]))
                for r in rows if r.get("market_home") is not None}
         tp = build({}, pg, key_out_fn=lambda r: [], blind_fn=lambda r: None, status_fn=st,
                    fav_fn=lambda gid: fav.get(gid, 0), prop_locks=(), minutes_fn=minutes_fn,
-                   logs_fn=logs_fn)
+                   logs_fn=logs_fn, nhl_log_fn=nhl_fn)
         for m, L in tp["games"].items():
             games.setdefault(m, []).extend(L)
         left += tp["left_off"]
@@ -807,7 +844,8 @@ def main(day):
         lock_names = set()
     return build(rows_by_lg, props_games, key_out, blind,
                  lambda name: K.status_of(name, status), fav, prop_locks=lock_names, b2b_fn=b2b,
-                 minutes_fn=__import__("nba_minutes").mpg_last5, logs_fn=__import__("nba_minutes").gamelogs)
+                 minutes_fn=__import__("nba_minutes").mpg_last5, logs_fn=__import__("nba_minutes").gamelogs,
+                 nhl_log_fn=_nhl_log)
 
 
 # README 2026-11-25 "safest legs": on every graded board prop, priced -2500 or

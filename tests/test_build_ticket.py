@@ -754,5 +754,20 @@ class CushionCutTest(unittest.TestCase):
         self.assertEqual(B.cushion_fail(rows[:10], self.leg("X", 20, "-300")), "")
 
 
+    def test_nhl_cut(self):
+        legs = [dict(kind="prop", lg="nhl", player="A", market="Shots on Goal", line=1.5, price="-250", label="A 2+ SOG"),
+                dict(kind="prop", lg="nhl", player="B", market="Shots on Goal", line=1.5, price="-250", label="B 2+ SOG"),
+                dict(kind="prop", lg="nhl", player="C", market="Shots on Goal", line=1.5, price="-250", label="C 2+ SOG")]
+        logs = {"A": {"Shots on Goal": [3, 2, 4, 2, 3, 5, 2, 3, 4, 2, 3, 2]},       # cushion
+                "B": {"Shots on Goal": [3, 1, 4, 2, 0, 5, 2, 3, 4, 2, 3, 2]}}       # 2nd-lowest 1
+        def fn(name):
+            if name == "C":
+                raise OSError("feed down")
+            return logs.get(name, {})
+        cut = B._nhl_cushion(legs, fn)
+        self.assertEqual([L["player"] for L in legs], ["A", "C"])         # a dead feed is not a cut
+        self.assertEqual([c[0] for c in cut], ["B 2+ SOG"])
+
+
 if __name__ == "__main__":
     unittest.main()
