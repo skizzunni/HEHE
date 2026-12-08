@@ -174,5 +174,26 @@ class MoneylineModeTest(unittest.TestCase):
         self.assertIn("goalie check not run", got[0][2])
 
 
+class MoneylineInjuryTest(unittest.TestCase):
+    """Dec 8: --ml names who is Out on both NBA teams."""
+
+    def test_out_list(self):
+        summ = {"injuries": [{"team": {"abbreviation": "MEM"},
+                              "injuries": [{"athlete": {"displayName": "Jerami Grant"}, "status": "Out"},
+                                           {"athlete": {"displayName": "Ty Jerome"}, "status": "Day-To-Day"}]},
+                             {"team": {"abbreviation": "SA"}, "injuries": []}]}
+        got = C.out_list("1", lambda lg, gid: summ)
+        self.assertEqual(got, "Out: MEM Jerami Grant; Questionable/DTD: MEM Ty Jerome")
+        self.assertEqual(C.out_list("1", lambda lg, gid: {}), "Out: none")
+
+    def test_nba_ml_carries_the_list(self):
+        rows = lambda d: [dict(lg="nba", game="San Antonio Spurs @ Memphis Grizzlies",
+                               ml={"San Antonio Spurs": ["-340", "r"]})]
+        got = C.ml_candidates("2026-12-08", rows_fn=rows,
+                              ids_fn=lambda lg, d: {("San Antonio Spurs", "Memphis Grizzlies"): "9"},
+                              injuries=lambda gid: "Out: MEM Jerami Grant")
+        self.assertIn("Out: MEM Jerami Grant", got[0][2])
+
+
 if __name__ == "__main__":
     unittest.main()

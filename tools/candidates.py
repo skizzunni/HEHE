@@ -164,7 +164,23 @@ def espn_ids(lg, day, get=None):
     return out
 
 
-def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None):
+def out_list(gid, summary=None):
+    """'Out: ATL Dort, McCollum; DTD: MEM Jerome' from the ESPN game summary (Dec 8: the build read it by hand)."""
+    summary = summary or G._summary
+    try:
+        s = summary("nba", gid) or {}
+    except Exception:
+        return "injury list not read"
+    outs, dtd = [], []
+    for t in s.get("injuries") or []:
+        ab = (t.get("team") or {}).get("abbreviation", "?")
+        for i in t.get("injuries") or []:
+            nm, st = (i.get("athlete") or {}).get("displayName", "?"), str(i.get("status") or "")
+            (outs if st in ("Out", "Doubtful") else dtd).append(f"{ab} {nm}")
+    return "Out: " + (", ".join(outs) or "none") + ("; Questionable/DTD: " + ", ".join(dtd) if dtd else "")
+
+
+def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=None):
     """Moneylines inside -186..-400 (rules 15/32), each with NEAR EDGE and, for NHL, the goalie state.
     Dec 8: the build picked moneylines by hand from slate_prices; every check now runs on the list."""
     import slate_prices
@@ -192,6 +208,14 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None):
                         continue
                     if flags:
                         note += " (WAITS for goalies: " + "; ".join(f.split(" -- ", 1)[-1] for f in flags) + ")"
+            if r["lg"] == "nba" and injuries:
+                if "nba" not in ids:
+                    try:
+                        ids["nba"] = ids_fn("nba", day)
+                    except Exception:
+                        ids["nba"] = {}
+                gid = ids["nba"].get((away, home))
+                note += f" ({injuries(gid)})" if gid else " (injury list not read: no ESPN game found)"
             out.append((r["lg"], r["game"], f"{team} ML {price}{note}"))
     return out
 
@@ -206,7 +230,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
         print(f"--cushion: lines from {CUSHION_FLOOR} to {T.MID}, past rule 15's {T.FILLER} -- the user's call; "
               "cushion legs past -400 won 358/426 against about 88% priced (README 2026-12-08)")
     if "--ml" in argv:
-        found = ml_candidates(day, goalies=goalies)
+        found = ml_candidates(day, goalies=goalies, injuries=lambda gid: out_list(gid, summary))
         print("Moneylines inside the -186..-400 window (rules 15/32). Each still needs a matchup reason "
               "(ticket_rules / send_gate) -- candidates, not picks")
         for lg, game, x in found:
