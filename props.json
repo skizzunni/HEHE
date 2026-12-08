@@ -72622,11 +72622,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Buddy Hield",
   "p": 0.8543,
   "p_fair": 0.8638,
   "price": "-770",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nba:401937105|n:buddy hield|Reb + Ast|5+": {
   "aid": null,
@@ -72638,11 +72640,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Buddy Hield",
   "p": 0.8529,
   "p_fair": 0.8767,
   "price": "-850",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nba:401937105|n:dayron sharpe|Pts + Ast|10+": {
   "aid": null,
@@ -72654,11 +72658,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Day'Ron Sharpe",
   "p": 0.8629,
   "p_fair": 0.923,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 9.0
  },
  "nba:401937105|n:jalen smith|Threes Made|1+": {
   "aid": null,
@@ -72670,11 +72676,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Jalen Smith",
   "p": 0.8418,
   "p_fair": 0.8851,
   "price": "-1100",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nba:401937105|n:josh giddey|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -72690,7 +72698,9 @@
   "p": 0.8504,
   "p_fair": 0.8967,
   "price": "-1000",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401937105|n:josh giddey|Rebounds|4+": {
   "aid": null,
@@ -72706,7 +72716,9 @@
   "p": 0.8568,
   "p_fair": 0.8993,
   "price": "-1000",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401937105|n:julius randle|Points|10+": {
   "aid": null,
@@ -72717,11 +72729,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Julius Randle",
   "p": 0.8724,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nba:401937105|n:julius randle|Points|15+": {
   "aid": null,
@@ -72733,11 +72747,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Julius Randle",
   "p": 0.8472,
   "p_fair": 0.8667,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nba:401937105|n:julius randle|Pts + Ast|20+": {
   "aid": null,
@@ -72749,11 +72765,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Julius Randle",
   "p": 0.846,
   "p_fair": 0.8481,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401937105|n:matas buzelis|Pts + Ast|15+": {
   "aid": null,
@@ -72765,11 +72783,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Matas Buzelis",
   "p": 0.8389,
   "p_fair": 0.8754,
   "price": "-700",
-  "status": "open"
+  "status": "lost",
+  "value": 11.0
  },
  "nba:401937105|n:matas buzelis|Reb + Ast|5+": {
   "aid": null,
@@ -72781,11 +72801,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Matas Buzelis",
   "p": 0.8437,
   "p_fair": 0.8658,
   "price": "-770",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401937105|n:matas buzelis|Threes Made|1+": {
   "aid": null,
@@ -72797,11 +72819,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Matas Buzelis",
   "p": 0.8571,
   "p_fair": 0.9018,
   "price": "-1400",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401937105|n:michael porter|Points|10+": {
   "aid": null,
@@ -72812,11 +72836,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Michael Porter Jr.",
   "p": 0.8724,
   "price": "-6000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 21.0
  },
  "nba:401937105|n:mikel brown|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -72828,11 +72854,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Mikel Brown Jr.",
   "p": 0.8504,
   "p_fair": 0.9239,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401937105|n:mikel brown|Threes Made|1+": {
   "aid": null,
@@ -72844,11 +72872,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Mikel Brown Jr.",
   "p": 0.8571,
   "p_fair": 0.9018,
   "price": "-1400",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401937105|n:tre jones|Points|10+": {
   "aid": null,
@@ -72860,11 +72890,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Tre Jones",
   "p": 0.8472,
   "p_fair": 0.9075,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401937105|n:tre jones|Reb + Ast|5+": {
   "aid": null,
@@ -72876,11 +72908,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Tre Jones",
   "p": 0.8437,
   "p_fair": 0.8821,
   "price": "-770",
-  "status": "open"
+  "status": "won",
+  "value": 11.0
  },
  "nba:401937106|n:brandin podziemski|Points|5+": {
   "aid": null,
