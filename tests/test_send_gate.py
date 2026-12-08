@@ -102,6 +102,13 @@ class BlowoutTest(unittest.TestCase):
         self.assertEqual(G.blowout_flags(leg, lambda lg, gid: {"pickcenter": [{"details": "EVEN"}]}), [])
         self.assertEqual(G.spread_of({"pickcenter": [{"details": "GS -3.5"}]}), ("GS", 3.5))
 
+    def test_leg_without_team_is_named_not_skipped(self):
+        # Dec 8 audit A: 61 props on the Dec 1-3 tickets had no team and the check passed them in silence
+        leg = [{"label": "X: 20+ -250", "lg": "nba", "id": "1", "player": "X"}]
+        f = G.blowout_flags(leg, lambda lg, gid: {})
+        self.assertEqual(len(f), 1)
+        self.assertIn("blowout check not run", f[0])
+
 
 class NflTest(unittest.TestCase):
     def test_own_qb_out_takes_a_catches_leg_off(self):

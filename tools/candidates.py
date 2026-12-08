@@ -112,6 +112,8 @@ def check(L, report=H.report, summary=G._summary):
     if bad:
         return bad[0]
     st = G.status_flags([L], summary) + G.blowout_flags([L], summary) + G.nfl_flags([L], summary)
+    # no roster team: listed with a note (below); send_gate stops it until the team is saved (Dec 8 audit A)
+    st = [x for x in st if "blowout check not run" not in x]
     return st[0] if st else ""
 
 
@@ -186,7 +188,9 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                     L["team"] = team
             why = check(L, report, summary)
             if not why:
-                passed.append((L.get("room"), L["label"] + near_edge(L["price"]) + note))
+                nt = " (team unknown: blowout check not run -- save team before send)" \
+                    if lg == "nba" and not L.get("team") else ""
+                passed.append((L.get("room"), L["label"] + near_edge(L["price"]) + nt + note))
             elif who:
                 print(f"   fails: {L['label']} -- {why}")
         passed.sort(key=lambda x: -999 if x[0] is None else -x[0])

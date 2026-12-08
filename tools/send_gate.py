@@ -175,7 +175,11 @@ def blowout_flags(legs, summary=_summary):
     """Checklist item 4 on NBA player legs saved with their team."""
     out, cache = [], {}
     for L in legs:
-        if L.get("lg") != "nba" or not L.get("player") or not L.get("team") or not L.get("id"):
+        if L.get("lg") != "nba" or not L.get("player"):
+            continue
+        if not L.get("team") or not L.get("id"):
+            # Dec 8 audit A: the Dec 1-3 tickets saved 61 props with no team, and this check skipped them in silence
+            out.append(f"{L.get('label')}: saved without its team or game id -- blowout check not run; save team and id")
             continue
         gid = str(L["id"]).split(":")[-1]
         try:
