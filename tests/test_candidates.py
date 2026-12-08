@@ -146,5 +146,33 @@ class CushionModeTest(unittest.TestCase):
         self.assertTrue(C.in_window("nba", dict(price="-300", line="20+", market="Points")))
 
 
+class MoneylineModeTest(unittest.TestCase):
+    """Dec 8: --ml lists window moneylines with NEAR EDGE and the NHL goalie state."""
+
+    def rows(self, day):
+        return [dict(lg="nhl", game="New York Rangers @ Carolina Hurricanes",
+                     ml={"Carolina Hurricanes": ["-345", "r1"], "New York Rangers": ["+270", "r2"]}),
+                dict(lg="nhl", game="Chicago Blackhawks @ Pittsburgh Penguins",
+                     ml={"Pittsburgh Penguins": ["-220", "r3"]}),
+                dict(lg="nba", game="Boston Celtics @ Atlanta Hawks", ml={"Boston Celtics": ["-194", "r4"]}),
+                dict(lg="nba", game="Houston @ X", ml={"Houston": ["-670", "r5"]})]
+
+    def test_window_goalies_and_edge(self):
+        ids = lambda lg, day: {("New York Rangers", "Carolina Hurricanes"): "1",
+                               ("Chicago Blackhawks", "Pittsburgh Penguins"): "2"}
+        goalies = lambda legs, d: (["x -- confirmed backup: off the ticket"] if legs[0]["id"] == "2"
+                                   else ["x -- Kochetkov is Unconfirmed"])
+        got = C.ml_candidates("2026-12-08", rows_fn=self.rows, ids_fn=ids, goalies=goalies)
+        text = [x for _, _, x in got]
+        self.assertEqual(len(got), 2)                      # PIT off (backup), Houston past -400, NYR plus money
+        self.assertIn("WAITS for goalies", text[0])
+        self.assertIn("NEAR EDGE", text[1])
+
+    def test_missing_espn_game_is_named(self):
+        got = C.ml_candidates("2026-12-08", rows_fn=lambda d: self.rows(d)[:1], ids_fn=lambda lg, d: {},
+                              goalies=lambda legs, d: [])
+        self.assertIn("goalie check not run", got[0][2])
+
+
 if __name__ == "__main__":
     unittest.main()

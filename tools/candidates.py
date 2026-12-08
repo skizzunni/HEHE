@@ -26,6 +26,7 @@ goalie for NHL, blowout minutes). Dec 7 pre-work did this by hand for 251 props 
 
     python3 tools/candidates.py 2026-12-07 > work/slate_dec07/candidates.txt
     python3 tools/candidates.py 2026-12-07 --player "Ryan Flournoy"   # every line of his in the window, and why
+    python3 tools/candidates.py 2026-12-08 --ml        # moneylines in the window, goalie state, NEAR EDGE
                                                                     # each one fails (a leg's price drifted out)
 """
 import os
@@ -146,6 +147,55 @@ def goalie_state(g, day, goalies):
     return False, ""
 
 
+ESPN_SPORT = {"nba": "basketball/nba", "nhl": "hockey/nhl", "nfl": "football/nfl",
+              "ncaab": "basketball/mens-college-basketball", "ncaaf": "football/college-football"}
+
+
+def espn_ids(lg, day, get=None):
+    """{(away name, home name): ESPN event id} from the ESPN scoreboard (both display names)."""
+    import prop_hits
+    get = get or prop_hits._get
+    d = get(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_SPORT[lg]}/scoreboard?dates={day.replace('-', '')}"
+            + ("&groups=50&limit=400" if lg == "ncaab" else "")) or {}
+    out = {}
+    for e in d.get("events") or []:
+        c = {x.get("homeAway"): (x.get("team") or {}).get("displayName") for x in (e["competitions"][0].get("competitors") or [])}
+        out[(c.get("away"), c.get("home"))] = str(e.get("id"))
+    return out
+
+
+def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None):
+    """Moneylines inside -186..-400 (rules 15/32), each with NEAR EDGE and, for NHL, the goalie state.
+    Dec 8: the build picked moneylines by hand from slate_prices; every check now runs on the list."""
+    import slate_prices
+    rows_fn = rows_fn or slate_prices.rows
+    out, ids = [], {}
+    for r in rows_fn(day):
+        away, home = r["game"].split(" @ ")
+        for team, (price, _ref) in r["ml"].items():
+            p = _price(price)
+            if p is None or not (T.FILLER <= p <= T.MID):
+                continue
+            note = near_edge(price)
+            if r["lg"] == "nhl" and goalies:
+                if "nhl" not in ids:
+                    try:
+                        ids["nhl"] = ids_fn("nhl", day)
+                    except Exception:
+                        ids["nhl"] = {}
+                gid = ids["nhl"].get((away, home))
+                if not gid:
+                    note += " (goalie check not run: no ESPN game found)"
+                else:
+                    flags = goalies([dict(lg="nhl", id=gid, label=f"{team} ML")], day)
+                    if any("off the ticket" in f for f in flags):
+                        continue
+                    if flags:
+                        note += " (WAITS for goalies: " + "; ".join(f.split(" -- ", 1)[-1] for f in flags) + ")"
+            out.append((r["lg"], r["game"], f"{team} ML {price}{note}"))
+    return out
+
+
 def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None):
     import build_ticket as B
     day = B.resolve_day(argv[1] if len(argv) > 1 else None)
@@ -155,6 +205,14 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
     if floor:
         print(f"--cushion: lines from {CUSHION_FLOOR} to {T.MID}, past rule 15's {T.FILLER} -- the user's call; "
               "cushion legs past -400 won 358/426 against about 88% priced (README 2026-12-08)")
+    if "--ml" in argv:
+        found = ml_candidates(day, goalies=goalies)
+        print("Moneylines inside the -186..-400 window (rules 15/32). Each still needs a matchup reason "
+              "(ticket_rules / send_gate) -- candidates, not picks")
+        for lg, game, x in found:
+            print(f"## {game} ({lg}): {x}")
+        print(f"{len(found)} moneyline(s) in the window")
+        return 0
     n = ok = 0
     # Dec 7 study (README): room did not beat the price on 260 props -- say so on every run
     print("Ranked by room (lower of season / last-10 hit rate minus the price): a sort order, NOT a reason to "
