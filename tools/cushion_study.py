@@ -35,7 +35,8 @@ def need(line):
     if s.endswith("+"):
         return float(s[:-1])
     v = float(s)
-    return math.floor(v) + 1
+    # a whole number stored as a float (ticket files keep "15+" as 15.0) is "at least", not "over"
+    return v if v == int(v) else math.floor(v) + 1
 
 
 def passes(prior, n_need, last=10, season_rate=0.90):

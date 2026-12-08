@@ -1834,11 +1834,11 @@ short in both halves; nothing changes. The review prints it daily
 **Adopted as a filter: the cushion rule (2026-12-08, tools/cushion_study.py).** A prop over passes when
 the line is at or below the player's 2nd-lowest of his last 10 games AND his full season clears it 90%+.
 Every graded NBA/NHL prop in props.json, the ESPN log cut at the prop's date, split at Nov 7, won vs the
-market's fair chance. At -186 to -400 (the ticket window): passes 28/38 vs 29.3 (z -0.5) then 30/39 vs
-30.4 (z -0.2) -- level with the price; fails 128/190 vs 146.9 (z -3.3) then 333/456 vs 351.3 (z -2.0) --
+market's fair chance. At -186 to -400 (the ticket window): passes 28/38 vs 29.3 (z -0.5) then 31/40 vs
+31.2 (z -0.1) -- level with the price; fails 128/190 vs 146.9 (z -3.3) then 334/457 vs 352.1 (z -2.0) --
 short of the price in both halves. Cushion does not beat FanDuel, but legs WITHOUT it lose more than
 their price says, so they stay off every ticket. At all prices both groups ran short of the fair chance
-(passes z -2.9 / -4.0, fails -3.1 / -5.9): very short props are overpriced either way.
+(passes z -2.9 / -3.9, fails -3.1 / -5.9): very short props are overpriced either way.
 
 **Checked, not adopted: "room" (lower of season / last-10 hit rate minus the price) as a pick signal (2026-12-07).**
 260 graded props at -186 to -400: the Dec 1-6 ticket legs and the board's priced FanDuel lines, each
