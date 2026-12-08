@@ -304,11 +304,22 @@ def build(today=None, n=2, fetch=None, prices=None, prev=None, picks=None, now=N
     return dict(built=when, cards=out)
 
 
+def should_write(new, prev):
+    """False when the new build read no bouts but the saved file has some."""
+    def bouts(d):
+        return sum(len(c.get("bouts") or []) for c in (d or {}).get("cards") or [])
+    return bouts(new) > 0 or bouts(prev) == 0
+
+
 def main(argv):
     n = int(argv[argv.index("--cards") + 1]) if "--cards" in argv else 2
     prev = json.load(open(OUT)) if os.path.exists(OUT) else {}
     picks = json.load(open(PICKS)) if os.path.exists(PICKS) else {}
     d = build(n=n, prev=prev, picks=picks)
+    if not should_write(d, prev):
+        # Dec 8: the board workflow now runs this every build; a dead ESPN read must not blank the tab
+        print(f"no cards read (ESPN down?) -- kept {OUT} as built {prev.get('built')}")
+        return prev
     json.dump(d, open(OUT, "w"), indent=1)
     for c in d["cards"]:
         print(f"{c['name']} ({c['date']}, {c['venue']}): {len(c['bouts'])} bouts, "

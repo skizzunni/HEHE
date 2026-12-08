@@ -80,5 +80,16 @@ class UfcTabTest(unittest.TestCase):
         self.assertEqual(legs, [{"text": "Israel Adesanya vs Roman Kopylov: under 1.5 rounds", "price": "-156"}])
 
 
+class ShouldWriteTest(unittest.TestCase):
+    """Dec 8: the workflow refreshes the tab every build; an empty read keeps the saved card."""
+
+    def test_empty_read_keeps_saved(self):
+        saved = {"cards": [{"bouts": [{}, {}]}]}
+        self.assertFalse(U.should_write({"cards": []}, saved))
+        self.assertFalse(U.should_write({"cards": [{"bouts": []}]}, saved))
+        self.assertTrue(U.should_write({"cards": [{"bouts": [{}]}]}, saved))
+        self.assertTrue(U.should_write({"cards": []}, {}))
+
+
 if __name__ == "__main__":
     unittest.main()

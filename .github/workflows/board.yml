@@ -115,6 +115,11 @@ jobs:
       - name: Paired comparisons
         run: python3 tools/paired.py > /dev/null || echo "paired comparisons failed -- board unaffected"
 
+      # the UFC tab (data/ufc.json): bouts, swaps and FanDuel method / distance markets. Until Dec 8
+      # nothing here ran it -- the file was only copied, so the tab sat on its Dec 5 build
+      - name: Refresh the UFC tab
+        run: timeout 240 python3 tools/ufc_tab.py || echo "ufc tab refresh failed -- the last build stays up"
+
       - name: Commit the ledger
         run: |
           git add ledger.json stacks.json
@@ -133,6 +138,7 @@ jobs:
           if [ -f data/ladder_history.json ]; then git add -f data/ladder_history.json; fi
           if [ -f data/paired_eval.json ]; then git add -f data/paired_eval.json; fi
           if [ -f data/preseason_games.json ]; then git add -f data/preseason_games.json; fi
+          if [ -f data/ufc.json ]; then git add -f data/ufc.json; fi
           if git diff --cached --quiet; then
             echo "ledger unchanged"
             exit 0
