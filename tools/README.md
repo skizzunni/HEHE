@@ -33,6 +33,7 @@ Every script here, with the first paragraph of its own description.
 | `prereg_nhl_dog.py` | Pre-registered forward test (2026-11-23): NHL underdog +1.5 when the favourite closes -200 or shorter, graded from ESPN closing lines on games from 2026-11-24; decides at 150 games. Information only. |
 | `clv.py` | Closing line value: the primary scoreboard. |
 | `daily_review.py` | The daily review: what lost, why, and what to change for tomorrow. |
+| `cushion_study.py` | Does the Dec 8 cushion rule (line at or below the 2nd-lowest of the last 10 and a 90%+ season) beat the price? Every graded NBA / NHL prop, ESPN logs cut at the prop date, date halves. `python3 tools/cushion_study.py [--band]` |
 | `devig_study.py` | Ledger study for the de-vig change (README, accuracy plan item 3). |
 | `edge_lab.py` | The edge lab: can anything pick winners better than the closing favourite? |
 | `fav_band_study.py` | Are mid-priced favourites under-priced? A pre-stated test. |
