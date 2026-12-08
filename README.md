@@ -1843,6 +1843,12 @@ at -1001..-2000 106/121 then 118/133 vs 112.4 / 123.7 -- short in both halves, s
 `candidates.py --cushion` no longer lists them. NBA with cushion at -401..-1000: 2/2 then 212/256 vs 1.6 / 224.7
 (z -2.4; nearly every saved NBA heavy line is after Nov 9, so the halves cannot be compared) -- short of price too.
 
+**Adopted for script tickets (rule 34): no NBA game-total over (2026-12-08, hourly).** locks.json graded legs by
+league and kind, split by date: NBA overs 24/35 then 22/35 against 26.3 / 26.5 stated (z -0.9 / -1.8, short in both);
+NBA unders 26/29 then 23/30 vs 21.8 / 22.7 (ahead in both). Other splits: NHL unders 15/20, 18/20 vs 15.6 / 15.0;
+NFL props 11/17, 12/18 vs 13.6 / 14.2 (short both, already rule 27 territory); NCAAF overs 13/15 then 8/15 (one half).
+Coded in ticket_rules.py; the board's Locks chooser is unchanged (35 legs a half is thin for changing the board).
+
 **Checked, not adopted: NBA / NHL moneyline favourites in the -186..-400 window by sub-band (2026-12-08, hourly;
 tonight's ticket carries SA -370 and BOS -198).** Board ledger, graded moneyline picks, split by date. NBA -186..-250:
 16/23 then 19/23 vs 15.6 / 15.6 (ahead in both); NBA -251..-400: 20/27 then 14/27 vs 20.2 / 20.4 (level, then z -2.9

@@ -12,6 +12,8 @@
            then 7/18 against 14.2 and 10.4 implied (Dec 1-3 / Dec 4-6); -186 to -400 went 27/38 vs 27.6
   rule 33  no soccer away "or draw" favourite (board, -250 to -400: 35/52 then 84/116 vs 76% implied,
            short in both halves); a soccer leg must carry side "home"/"away" or it is flagged
+  rule 34  no NBA game-total over (board Locks: 24/35 then 22/35 vs 26.3 / 26.5 stated; unders 26/29
+           then 23/30 vs 21.8 / 22.7)
   rule 31  no NHL shots-on-goal over: 2+ shots at -150 to -400 hit 68% then 71% against 77%
            implied (547 settled lines), and the last-10 room check of rule 18 did not save it
   same script / opposite script (checklist item 6, Dec 5 post-mortems): a game over with a player
@@ -101,6 +103,10 @@ def broken(legs):
             out.append(f"rule 12: close moneyline {L.get('label')}")
         if L.get("kind") != "ml" and p is not None and p >= 100:
             out.append(f"rule 28: plus-money leg {L.get('label')} -- not the most likely side")
+        if L.get("lg") == "nba" and _kind(L) == "over":
+            # rule 34 (Dec 8 hourly): board Locks NBA game-total overs 24/35 then 22/35 vs 26.3 / 26.5 stated
+            out.append(f"rule 34: NBA game-total over {L.get('label')} -- short of its chance in both halves; "
+                       "take the under or a side")
         if (L.get("lg") == "nhl" and L.get("kind") == "prop"
                 and (L.get("market") == "Shots on Goal" or L.get("stat") == "SOG"
                      or "Shots on Goal" in str(L.get("label")))

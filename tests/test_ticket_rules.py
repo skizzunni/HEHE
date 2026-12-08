@@ -207,5 +207,19 @@ class FilePathTest(unittest.TestCase):
         self.assertEqual(R.main(["ticket_rules.py", os.path.join(d, "nothing_here")]), 2)
 
 
+class Rule34Test(unittest.TestCase):
+    """Dec 8: NBA game-total overs ran short in both halves of the board's Locks."""
+
+    def test_nba_over_flagged_under_not(self):
+        over = [dict(label="BOS @ ATL Over 217.5 -110", lg="nba", kind="over", id="1", price="-200")]
+        tot = [dict(label="BOS @ ATL Over 217.5", lg="nba", kind="total", side="over", id="1", price="-200")]
+        under = [dict(label="BOS @ ATL Under 217.5", lg="nba", kind="under", id="1", price="-200")]
+        nhl = [dict(label="Over 5.5", lg="nhl", kind="over", id="2", price="-200")]
+        self.assertTrue(any("rule 34" in x for x in R.broken(over)))
+        self.assertTrue(any("rule 34" in x for x in R.broken(tot)))
+        self.assertFalse(any("rule 34" in x for x in R.broken(under)))
+        self.assertFalse(any("rule 34" in x for x in R.broken(nhl)))
+
+
 if __name__ == "__main__":
     unittest.main()
