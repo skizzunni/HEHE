@@ -39,6 +39,15 @@ have picked it, you shouldn't have added it."
   publish_scripts.py refuses to publish (no Scripts tab, no link) while a current ticket breaks a coded rule or a
   moneyline has no matchup reason; --force only for re-publishing a settled day's record.
 
+## Cushion, from the user's own winning slips (Dec 8)
+Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
+and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
+their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 15+; 17 of my 35 lost legs missed by 1-2).
+- Every prop line must sit at or below the player's bad-night number in this game script (minutes after the current
+  spread and absences), not his average. Take the lowest rung still inside -186..-400. No rung with cushion, no leg.
+- Write the cushion (projection minus line) for every prop in the build notes.
+- Favourite moneylines where the game case is plain (rest, absences, goalie, matchup) are one decision, no off-by-1.
+
 ## Standing rules (from the record so far)
 
 1. **Slow games kill legs.** Lost legs sat in games that went under their total 66 to 36.
