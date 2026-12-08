@@ -1843,6 +1843,13 @@ at -1001..-2000 106/121 then 118/133 vs 112.4 / 123.7 -- short in both halves, s
 `candidates.py --cushion` no longer lists them. NBA with cushion at -401..-1000: 2/2 then 212/256 vs 1.6 / 224.7
 (z -2.4; nearly every saved NBA heavy line is after Nov 9, so the halves cannot be compared) -- short of price too.
 
+**Checked, not adopted (caution only): NCAAB moneyline favourites in the -186..-400 window (2026-12-08, hourly;
+five were in today's window).** Board ledger, every graded NCAAB moneyline pick at -186 to -400, split by date:
+7/11 then 6/11 against 8.0 / 7.8 implied (z -0.7 / -1.2) -- short in both halves but 22 games, about z -1.4 in all,
+short of the bar for a rule. Context: -100 to -185 went 8/10 then 4/11 (z +1.3 / -1.5); -401 to -1000 5/6 then 5/6
+(level). No ban; an NCAAB favourite in the window goes on a script ticket only with a written game case (injuries,
+rest, matchup) checked against current sources -- the same bar as any moneyline (build check f).
+
 **Checked, not adopted: the cushion rule on NFL props (2026-12-08, hourly; after the Ladder died on Lawrence 175+
 and Darnold 200+ passing yards).** `cushion_study.py --nfl`: every graded NFL over in props.json, bad night = the
 2nd-lowest of the last 6 games (NFL logs are short), season 90%+, split at Nov 8. Passes: 52/56 then 79/100 against
