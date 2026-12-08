@@ -148,7 +148,8 @@ def goalie_state(g, day, goalies):
 
 
 ESPN_SPORT = {"nba": "basketball/nba", "nhl": "hockey/nhl", "nfl": "football/nfl",
-              "ncaab": "basketball/mens-college-basketball", "ncaaf": "football/college-football"}
+              "ncaab": "basketball/mens-college-basketball", "ncaaf": "football/college-football",
+              "ncaaw": "basketball/womens-college-basketball"}
 
 
 def espn_ids(lg, day, get=None):
@@ -156,7 +157,7 @@ def espn_ids(lg, day, get=None):
     import prop_hits
     get = get or prop_hits._get
     d = get(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_SPORT[lg]}/scoreboard?dates={day.replace('-', '')}"
-            + ("&groups=50&limit=400" if lg == "ncaab" else "")) or {}
+            + ("&groups=50&limit=400" if lg in ("ncaab", "ncaaw") else "")) or {}
     out = {}
     for e in d.get("events") or []:
         c = {x.get("homeAway"): (x.get("team") or {}).get("displayName") for x in (e["competitions"][0].get("competitors") or [])}

@@ -52,6 +52,10 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - Favourite moneylines where the game case is plain (rest, absences, goalie, matchup) are one decision, no off-by-1.
 
 ## Standing rules (from the record so far)
+- (Dec 8 build) College legs: label them with FanDuel's team name ("Nebraska ML -345", not "Nebraska Cornhuskers ML") --
+  gambly_link matches by name and refused the ESPN full names. Women's college games are lg "ncaaw" (live_legs grades
+  them since Dec 8).
+
 
 1. **Slow games kill legs.** Lost legs sat in games that went under their total 66 to 36.
    Don't stack overs or player-points legs into a game both teams play slow; if a game

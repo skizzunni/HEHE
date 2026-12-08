@@ -23,7 +23,9 @@ import sys
 import urllib.request
 
 SPORT = {"nba": "basketball/nba", "nhl": "hockey/nhl", "nfl": "football/nfl",
-         "ncaab": "basketball/mens-college-basketball", "ncaaf": "football/college-football"}
+         "ncaab": "basketball/mens-college-basketball", "ncaaf": "football/college-football",
+         # Dec 8: Rutgers (W) -265 came off the ticket because no tool could grade a women's college game
+         "ncaaw": "basketball/womens-college-basketball"}
 
 
 def game(summ):
@@ -39,7 +41,7 @@ def game(summ):
     return st.get("shortDetail") or st.get("detail") or "", bool(st.get("completed")), scores, st.get("state")
 
 
-LENGTH = {"nba": (4, 12), "ncaab": (2, 20), "nhl": (3, 20), "nfl": (4, 15), "ncaaf": (4, 15)}
+LENGTH = {"nba": (4, 12), "ncaab": (2, 20), "ncaaw": (4, 10), "nhl": (3, 20), "nfl": (4, 15), "ncaaf": (4, 15)}
 
 
 def elapsed(summ, lg):
@@ -238,7 +240,7 @@ def leg_state(leg, summ):
         return f"{word}: {leg['team']} has {me} vs {line:g}{pace(me, share)} ({status})"
     stat = str(leg.get("stat") or "")
     stat = COMBO.get(stat, stat)
-    if not stat and leg.get("lg") in ("nba", "ncaab", "wnba"):
+    if not stat and leg.get("lg") in ("nba", "ncaab", "ncaaw", "wnba"):
         stat = NBA_MARKET.get(leg.get("market"), "")
     under = str(leg.get("line_text") or "").strip().lower().startswith("u")
     if kind == "prop" and leg.get("lg") == "nhl":

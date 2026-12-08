@@ -183,5 +183,17 @@ class MarketOnlyNbaLegs(unittest.TestCase):
         self.assertTrue(all(L.NBA_MARKET[m].split("+")[0] in L.KEYS for m in L.NBA_MARKET))
 
 
+class WomensCollegeTest(unittest.TestCase):
+    """Dec 8: a women's college leg (lg "ncaaw") could not be graded, so Rutgers (W) came off the ticket."""
+
+    def test_ncaaw_known(self):
+        self.assertEqual(L.SPORT["ncaaw"], "basketball/womens-college-basketball")
+        self.assertIn("ncaaw", L.LENGTH)
+
+    def test_ncaaw_ml_graded(self):
+        sm = summ(70, 60, state="post", done=True, detail="Final")
+        self.assertTrue(L.leg_state(dict(lg="ncaaw", kind="ml", team="PHI"), sm).startswith("WON"))
+
+
 if __name__ == "__main__":
     unittest.main()
