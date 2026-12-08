@@ -1,7 +1,7 @@
 # Review 2026-12-07
 
 Picks 9-0 (100.0% vs 70.7% claimed, ROI +34.7%).
-Ladder: run 20, bank $1.00, 0 win(s) in a row, best $9.57; today stakes $1.00 at 2.01x (45% est.), the best-chance 2x-5x combination (3 legs) against 34% at 2.52x for the plain top 4; without props it would be 3 legs at 2.00x (43%); 14 wins to $10,000; legs: Sam Darnold: 200+ Passing Yards (DAL @ SEA; live 0:06 - 1st, Dallas Cowboys 10 - Seattle Seahawks 14, 35 so far, needs 165 more; props like it 16/19), Scottie Barnes: 25+ Pts + Ast (CHA @ TOR; live Halftime, Charlotte Hornets 53 - Toronto Raptors 61, 33 so far, line reached; props like it 70/91), Over 218.5 points (Golden State Warriors at New Orleans Pelicans; live 7:58 - 2nd, Golden State Warriors 35 - New Orleans Pelicans 33, on pace for 204 (68 so far, line 218.5, needs 151 more), behind the pace it needs).
+Ladder: run 20, bank $1.00, 0 win(s) in a row, best $9.57; today stakes $1.00 at 2.01x (45% est.), the best-chance 2x-5x combination (3 legs) against 34% at 2.52x for the plain top 4; without props it would be 3 legs at 2.00x (43%); 14 wins to $10,000; legs: Sam Darnold: 200+ Passing Yards (DAL @ SEA; live 14:25 - 2nd, Dallas Cowboys 10 - Seattle Seahawks 14, 35 so far, needs 165 more, on pace for 135, behind the pace it needs; props like it 16/19), Scottie Barnes: 25+ Pts + Ast (CHA @ TOR; live Halftime, Charlotte Hornets 53 - Toronto Raptors 61, 33 so far, line reached; props like it 70/91), Over 218.5 points (Golden State Warriors at New Orleans Pelicans; live 6:36 - 2nd, Golden State Warriors 39 - New Orleans Pelicans 36, on pace for 207 (75 so far, line 218.5, needs 144 more), behind the pace it needs).
 Ladder runs: 1) 2026-11-19, 1 day, peak $1.00, lost on Washington Capitals +1.5 (lost by 3, missed by 1.5); 2) 2026-11-20, 1 day, peak $1.00, lost on Over 226.5 points (192, missed by 34.5); 3) 2026-11-21, 1 day, peak $1.00, lost on Over 204.5 points (193, missed by 11.5), UTSA Roadrunners over 20.5 points (19, missed by 1.5); 4) 2026-11-22, 1 day, peak $1.00, lost on Elijah Higgins: 5+ Receiving Yards (4, missed by 1); 5) 2026-11-23, 1 day, peak $1.00, lost on Over 214.5 points (203, missed by 11.5); 6) 2026-12-03, 1 day, peak $1.00, lost on Kyren Williams: 10+ Receiving Yards (1, missed by 9), Under 243.5 points (246, missed by 2.5); 7) 2026-12-04, 1 day, peak $1.00, lost on Over 214.5 points (205, missed by 9.5); 8) 2026-12-05, 1 day, peak $1.00, lost on Motherwell or draw; 9) 2026-12-06, 1 day, peak $1.00, lost on Trevor Lawrence: 175+ Passing Yards (149, missed by 26); 10) 2026-12-07, 1 day, peak $1.00, live. Replayed on every saved card: as ranked 15/40 cashed at 2.19x, without props 15/41 at 2.26x.
 Cautions in force: NBA over on all saved lines 904/1129 vs 84% (77 games); NFL teamunder on all saved lines 434/557 vs 82% (39 games). Running ahead: NCAAF over on all saved lines 584/666 vs 81% (65 games); NFL over on all saved lines 301/353 vs 81% (39 games).
 Pre-registered test, college + NFL spreads getting 7-13.5 points: 396/459 (86% vs 81% stated) -- by game, one line each: 60/63 (95% vs 84%); fine -- the caution on this band is off (locks.apply_prereg). History at the main closing spread: dogs getting 7.5-14 covered 53% then 61% in the NFL (2023, 2024; n 30, 51) and 49% then 56% in college (n 105, 208).
@@ -85,11 +85,11 @@ Yesterday (2026-12-06): board 62-25, sweep broken by jpn Sanfrecce Hiroshima or 
 - LOST nfl Houston Texans at 54% (-130), Houston Texans 10 - Pittsburgh Steelers 13: margin 3 · the book had my side favoured too · called at 54% · coin flip · close game; picks like it: 16 of 26 (62% vs 55% stated)
 Locks 3/11 won, 8 open; Best play top 2 (60%) open.
 Safe Locks 3/11 won, 8 open; Winners parlay top 2 (86%) open; Best play top 8 (52%) open.
-Lottery 100: open (0/8 legs won)
-Lottery 10k: lost (0/9 legs won, killed by Colorado Avalanche under 1.5 goals)
-Lottery 10k+25: lost (0/9 legs won, killed by Colorado Avalanche under 1.5 goals)
-Lottery 10k+50: lost (0/9 legs won, killed by Colorado Avalanche under 1.5 goals)
-Lottery 10k+100: lost (0/8 legs won, killed by Colorado Avalanche under 1.5 goals)
+Lottery 100: lost (0/8 legs won, killed by Iowa Hawkeyes to win)
+Lottery 10k: lost (0/9 legs won, killed by Iowa Hawkeyes to win, Colorado Avalanche under 1.5 goals)
+Lottery 10k+25: lost (0/9 legs won, killed by Iowa Hawkeyes to win, Colorado Avalanche under 1.5 goals)
+Lottery 10k+50: lost (0/9 legs won, killed by Iowa Hawkeyes to win, Colorado Avalanche under 1.5 goals)
+Lottery 10k+100: lost (0/8 legs won, killed by Iowa Hawkeyes to win, Colorado Avalanche under 1.5 goals)
 Ladder-consistency props (all time): 3499/4223 won (82.9%) vs 86.2% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 Props 11/12 vs 84.2% claimed.
 
