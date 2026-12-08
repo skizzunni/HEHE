@@ -1848,7 +1848,7 @@ and Darnold 200+ passing yards).** `cushion_study.py --nfl`: every graded NFL ov
 2nd-lowest of the last 6 games (NFL logs are short), season 90%+, split at Nov 8. Passes: 52/56 then 79/100 against
 46.8 / 82.5 (z +1.9 / -0.9); fails 142/187 then 314/439 against 137.3 / 324.6 (z +0.8 / -1.2). No half-to-half
 edge either way. Passing yards alone: fails 5/7 then 34/40 vs 5.9 / 31.4 -- not short. No NFL cushion rule; the
-two Ladder losses were game-script misses (both QBs' teams led big and ran the ball), not lines above a bad night.
+filter would not have separated those two Ladder legs from the rest (Darnold's SEA led 36-10 and threw 14 passes).
 
 **Checked, not adopted: the cushion rule on the board's Prop Locks (2026-12-08, hourly).** Every graded NBA/NHL
 Prop Locks leg (`cushion_study.py --prop-locks`), split at Nov 12: legs that PASS cushion 57/64 then 148/155 against
