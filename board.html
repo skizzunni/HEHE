@@ -3976,6 +3976,8 @@ function drawScripts(){
       + (t.legs || []).map(L => '<li class="tleg is-'
         + (legReached(L) ? 'reached' : esc(L.result || "open")) + '"><div class="tl-main"><div class="tl-label">' + esc(L.label) + '</div>'
         + (L.why ? '<small class="note">Why: ' + esc(L.why) + '</small>' : '')
+        // Dec 8 cushion rule: how far under the player's bad night the line sits
+        + (L.cushion ? '<small class="note">Cushion: ' + esc(L.cushion) + '</small>' : '')
         + (fdOne(L.fd) ? '<a class="note" href="' + esc(fdOne(L.fd)) + '" target="_blank" rel="noopener">Add on FanDuel</a>' : '')
         + (L.note ? '<small class="note tl-live">' + esc(L.note) + '</small>' : '') + '</div><div class="tl-side"><span class="tl-price">' + esc(L.price) + '</span>'
         + (L.now ? '<small class="note">now ' + esc(L.now)

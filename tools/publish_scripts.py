@@ -437,7 +437,27 @@ def name_of(name):
     return f"{NAMES.get(b + '.json', b)}, rebuilt (v{v})" if v > 1 else name
 
 
-def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None, status=None, prices=None):
+def cushion_note(L, report=None):
+    """'bad night N, line needs M' for an open prop over (Dec 8 cushion rule), '' when it can't be read."""
+    import prop_hits as H
+    stat = (H.MARKET.get(L.get("lg")) or {}).get(L.get("market"))
+    text = str(L.get("line_text") or L.get("line") or "")
+    if L.get("kind") != "prop" or not stat or text.strip().lower().startswith("u") or not L.get("player"):
+        return ""
+    try:
+        r = (report or H.report)(L["lg"], L["player"], stat, L["line"], L.get("price"))
+    except Exception:
+        return ""
+    m = re.search(r"bad night \(2nd-lowest of last 10\) ([\d.]+)", r or "")
+    if not m:
+        return ""
+    line = float(L["line"])
+    need = line if line == int(line) else int(line) + 1
+    return f"bad night {m.group(1)}, line needs {need:g}" + (" -- NO CUSHION" if "NO CUSHION" in r else "")
+
+
+def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None, status=None, prices=None,
+          cushion=None):
     tickets = []
     import forward_check as F
     day = F.day_of(folder) or os.path.basename(folder)
@@ -452,6 +472,12 @@ def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=No
                 tickets.append(ticket(name, legs, get, res if any(r in ("won", "lost", "push") for r in res) else [],
                                       notes(path, note), price_now))
                 tickets[-1]["src"] = legs          # the site build regrades from these (live())
+                if cushion and not any(r in ("won", "lost", "push") for r in res):
+                    # Dec 8: the room each prop has under its line, shown on the tab
+                    for out_L, src in zip(tickets[-1]["legs"], legs):
+                        c = cushion(src)
+                        if c:
+                            out_L["cushion"] = c
                 g, at = gambly(path)
                 if g:
                     tickets[-1]["gambly"] = g
@@ -593,7 +619,7 @@ def main(argv):
                 print(f"{n}: {x}")
         print("NOT published: fix or rebuild these tickets (send_gate.py), or --force for a settled day's record")
         return None
-    d = build(folder)
+    d = build(folder, cushion=cushion_note)
     json.dump(d, open(out, "w"), indent=1)
     print(f"wrote {out}: {len(d['tickets'])} script tickets for {d['day']}")
     return d

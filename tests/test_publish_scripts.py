@@ -324,5 +324,20 @@ class GameStateTest(unittest.TestCase):
         self.assertEqual(P.game_state({}), "")
 
 
+class CushionNoteTest(unittest.TestCase):
+    """Dec 8: each open prop over shows its bad night against the line on the Scripts tab."""
+
+    def test_note(self):
+        rep = lambda lg, name, stat, line, price=None: "x; bad night (2nd-lowest of last 10) 2"
+        L = dict(kind="prop", lg="nhl", player="Kyle Connor", market="Shots on Goal", line=1.5, price="-250")
+        self.assertEqual(P.cushion_note(L, rep), "bad night 2, line needs 2")
+        bad = lambda *a, **k: "x; bad night (2nd-lowest of last 10) 1 -- NO CUSHION: ..."
+        self.assertEqual(P.cushion_note(L, bad), "bad night 1, line needs 2 -- NO CUSHION")
+        self.assertEqual(P.cushion_note(dict(L, line_text="U1.5"), rep), "")             # unders: no note
+        self.assertEqual(P.cushion_note(dict(kind="ml", lg="nhl"), rep), "")
+        boom = lambda *a, **k: (_ for _ in ()).throw(OSError("feed"))
+        self.assertEqual(P.cushion_note(L, boom), "")
+
+
 if __name__ == "__main__":
     unittest.main()
