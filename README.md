@@ -1831,6 +1831,14 @@ under 70% 68/98 then 58/98 (z +0.5 / -1.6), 70-80% 127/161 then 136/161
 short in both halves; nothing changes. The review prints it daily
 (dc_band_line).
 
+**Checked: the cushion rule on props shorter than -400 (2026-12-08).** Same method (cushion_study.study on a
+price slice). -401 to -1000: passes 72/81 vs 72.9 (z -0.3) then 286/345 vs 304.9 (z -3.2); fails 104/121 vs
+108.6 (z -1.4) then 612/720 vs 642.0 (z -3.6). -1001 to -2000: passes 110/125 vs 116.1 (z -2.1) then 265/304 vs
+278.1 (z -2.7); fails 116/125 vs 115.9 (z 0.0) then 350/409 vs 377.7 (z -5.2). Past -400, legs WITH cushion
+still won less than their price says (358/426, 84%, against about 88% priced at -401..-1000): FanDuel charges
+more for the heavy rungs than they return, cushion or not. Inside -186..-400 cushion legs ran level (59/78).
+So the -400 floor (rule 15) stays the line where the price is fair; the user decides whether to go past it.
+
 **Checked, not adopted: board props by price band vs the board's stated chance (2026-12-08, audit B).**
 7,371 graded props in props.json, split at Nov 7, won vs the chance the board stated (p). -100 to -186: 44/79
 then 36/67 vs 39.0 / 32.7 (z +1.1 / +0.8); -187 to -400: 582/804 then 622/850 vs 597.0 / 632.1 (z -1.2 / -0.8);
