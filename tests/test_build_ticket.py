@@ -728,5 +728,31 @@ class ShortTicketTest(unittest.TestCase):
         self.assertEqual(B.short_notes(legs[2:]), "")
 
 
+class CushionCutTest(unittest.TestCase):
+    """Dec 8: a -186..-400 NBA over without cushion is cut from the site ticket and listed as left off."""
+
+    @staticmethod
+    def leg(name, line, price):
+        return dict(kind="prop", lg="nba", player=name, market="Points", line=line, price=price,
+                    label=f"{name}: {line:g}+ Points {price}")
+
+    def test_cut_and_kept(self):
+        good = [dict(MIN=34, PTS=v) for v in (22, 25, 20, 28, 21, 24, 26, 23, 30, 27, 22, 25)]  # low 20
+        thin = [dict(MIN=34, PTS=v) for v in (22, 14, 20, 28, 12, 24, 26, 23, 30, 27, 22, 25)]  # 2nd-low 14
+        legs = [self.leg("Good Guy", 20, "-250"), self.leg("Thin Guy", 20, "-250"),
+                self.leg("Heavy Guy", 20, "-900")]                     # outside the window: untouched
+        logs = {"Good Guy": good, "Thin Guy": thin, "Heavy Guy": thin}
+        cut = B._l10_caution(legs, "nba:1", lambda gid, names: logs)
+        self.assertEqual([L["player"] for L in legs], ["Good Guy", "Heavy Guy"])
+        self.assertEqual(len(cut), 1)
+        self.assertIn("no cushion", cut[0][1])
+        self.assertIn("bad night (2nd-lowest of last 10) is 14", cut[0][1])
+
+    def test_season_rate_cut(self):
+        rows = [dict(MIN=34, PTS=v) for v in [20] * 10 + [10, 12, 8]]        # last 10 fine, season 10/13
+        self.assertIn("77%", B.cushion_fail(rows, self.leg("X", 20, "-300")))
+        self.assertEqual(B.cushion_fail(rows[:10], self.leg("X", 20, "-300")), "")
+
+
 if __name__ == "__main__":
     unittest.main()

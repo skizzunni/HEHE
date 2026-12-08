@@ -168,7 +168,7 @@ def build(rows_by_lg, props_games, key_out_fn, blind_fn, status_fn, fav_fn, prop
                 line=float(str(p.get("line", "0")).rstrip("+") or 0), price=p.get("price"), chance=p["p"], gid=g["id"]))
             n += 1
         _minutes_caution(games.get(g.get("match") or g["id"]) or [], g["id"], minutes_fn)
-        _l10_caution(games.get(g.get("match") or g["id"]) or [], g["id"], logs_fn)
+        left += _l10_caution(games.get(g.get("match") or g["id"]) or [], g["id"], logs_fn) or []
     return dict(games=games, left_off=left)
 
 
@@ -194,6 +194,40 @@ def _l10_caution(legs, gid, logs_fn):
         h = M.last10_hits(logs.get(L["player"]) or [], L.get("market"), L.get("line") or 0)
         if h and h[0] / h[1] < M.L10_LOW:
             L["label"] += f" -- caution: reached it in {h[0]} of his last {h[1]} ({M.L10_NOTE})"
+    # Dec 8 cushion rule (README, tools/cushion_study.py): in the -186..-400 window an over whose line sits
+    # above his bad night (2nd-lowest of the last 10) or that his season clears under 90% ran short of its
+    # price in both date halves -- off the ticket, listed as left off with the reason
+    cut = []
+    for L in props:
+        why = cushion_fail(logs.get(L["player"]), L)
+        if why:
+            cut.append((L["label"], why))
+    if cut:
+        legs[:] = [L for L in legs if L["label"] not in {c[0] for c in cut}]
+    return cut
+
+
+def cushion_fail(rows, L):
+    """'' unless a -186..-400 NBA over fails the Dec 8 cushion rule on its season rows (newest first)."""
+    import nba_minutes as M
+    try:
+        a = float(str(L.get("price")).replace("+", ""))
+    except (TypeError, ValueError):
+        return ""
+    parts = M.PARTS.get(L.get("market"))
+    if not rows or not parts or not -400 <= a <= -186 or len(rows) < 10:
+        return ""
+    if not all(all(p in r for p in parts) for r in rows):
+        return ""
+    vals = [sum(r[p] for p in parts) for r in rows]
+    line = float(L.get("line") or 0)
+    need = line if line == int(line) else int(line) + 1
+    bad = sorted(vals[:10])[1]
+    rate = sum(v >= need for v in vals) / len(vals)
+    if bad < need or rate < 0.90:
+        return (f"no cushion: needs {need:g}, his bad night (2nd-lowest of last 10) is {bad:g}, "
+                f"season clears it {rate:.0%} (Dec 8 rule)")
+    return ""
 
 
 def _minutes_caution(legs, gid, minutes_fn):
