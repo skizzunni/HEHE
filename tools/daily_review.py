@@ -2560,8 +2560,12 @@ def audit(graded, props, locks):
           and _pl.offered(e.get("league"), e.get("market") or "")
           and (e.get("date") or "") >= _pl.CAP_SINCE]
     for key in sorted({(e["league"], e["market"]) for e in pg}):
-        line(f"props {key[0]} {key[1]}", [e for e in pg if (e["league"], e["market"]) == key],
-             lambda e: e.get("p"), lambda e: e["status"] == "won")
+        rs_k = [e for e in pg if (e["league"], e["market"]) == key]
+        # Dec 8 audit B: UFC "Goes the distance" was only ever the "No" side; without the side the
+        # alarm read as a verdict on the "Yes" plays the UFC research makes
+        sides = {str(e.get("line")) for e in rs_k}
+        tag = f" ({sides.pop()} side only)" if len(sides) == 1 and next(iter(sides)) in ("Yes", "No") else ""
+        line(f"props {key[0]} {key[1]}{tag}", rs_k, lambda e: e.get("p"), lambda e: e["status"] == "won")
     lg = [v for v in (locks.get("legs") or {}).values() if v.get("status") in ("won", "lost")
           and not (v.get("kind") == "prop" and (v.get("date") or "") < _pl.CAP_SINCE)]
     kinds = {}

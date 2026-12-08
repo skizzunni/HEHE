@@ -1843,6 +1843,13 @@ at -1001..-2000 106/121 then 118/133 vs 112.4 / 123.7 -- short in both halves, s
 `candidates.py --cushion` no longer lists them. NBA with cushion at -401..-1000: 2/2 then 212/256 vs 1.6 / 224.7
 (z -2.4; nearly every saved NBA heavy line is after Nov 9, so the halves cannot be compared) -- short of price too.
 
+**Checked, not adopted: UFC "fight does NOT go the distance" (2026-12-08, audit B).** The review's TRAILING
+alarm on UFC "Goes the distance" is the No side only -- the board has never graded a "Yes" (goes the distance)
+line. 23 settled, all -188 to -2500, split by date: 9/11 then 7/12 against 9.1 / 10.2 fair (8.7 / 9.7 stated) --
+level in the first half, short in the second (Nov 14-Dec 5: 4 of the 7 losses). One half only, so no rule; the
+alarm now names its side so it is not read as a verdict on the "goes the distance" plays in the UFC research,
+which have no board record either way.
+
 **Checked, not adopted: board props by price band vs the board's stated chance (2026-12-08, audit B).**
 7,371 graded props in props.json, split at Nov 7, won vs the chance the board stated (p). -100 to -186: 44/79
 then 36/67 vs 39.0 / 32.7 (z +1.1 / +0.8); -187 to -400: 582/804 then 622/850 vs 597.0 / 632.1 (z -1.2 / -0.8);

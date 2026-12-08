@@ -318,6 +318,14 @@ class Props(unittest.TestCase):
         props = {str(i): dict(league="uel", market="Shots", status="lost", p=0.85) for i in range(30)}
         self.assertEqual([a for a in R.audit([], props, {"legs": {}}) if "Shots" in a["name"]], [])
 
+    def test_audit_names_a_one_sided_market(self):
+        # Dec 8 audit B: the UFC "Goes the distance" alarm was the "No" side only
+        import daily_review as R
+        props = {str(i): dict(league="ufc", market="Goes the distance", line="No", status="lost", p=0.8,
+                              date="2026-12-01") for i in range(12)}
+        names = [a["name"] for a in R.audit([], props, {"legs": {}})]
+        self.assertIn("props ufc Goes the distance (No side only)", names)
+
     def test_big_files_flagged_before_the_push_limit(self):
         import tempfile
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
