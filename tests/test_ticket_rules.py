@@ -194,5 +194,18 @@ class UfcRules(unittest.TestCase):
             self.assertEqual(R.ufc_check(p), {})
 
 
+class FilePathTest(unittest.TestCase):
+    """Dec 8 audit D: a ticket FILE passed to ticket_rules was never read and the run said 'tickets OK'."""
+
+    def test_file_is_checked_and_empty_input_refused(self):
+        import tempfile, json as _j
+        d = tempfile.mkdtemp()
+        f = os.path.join(d, "ticket_script.json")
+        _j.dump([dict(label="Houston ML -670", lg="ncaab", kind="ml", team="HOU", price="-670", id="1",
+                      why="x")], open(f, "w"))
+        self.assertIn("ticket_script.json", R.check(f))
+        self.assertEqual(R.main(["ticket_rules.py", os.path.join(d, "nothing_here")]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

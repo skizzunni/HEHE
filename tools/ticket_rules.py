@@ -133,7 +133,9 @@ def check(folder):
     Dec 6: was ticket_script* only -- a combined or window ticket saved under any other name (the Dec 6
     build adds window and combined tickets) would have gone out unchecked."""
     res = {}
-    for p in sorted(glob.glob(os.path.join(folder, "ticket_*.json"))):
+    # Dec 8 audit D: given a ticket FILE, the folder glob found nothing and the run printed "tickets OK"
+    paths = [folder] if os.path.isfile(folder) else sorted(glob.glob(os.path.join(folder, "ticket_*.json")))
+    for p in paths:
         name = os.path.basename(p)
         if name.startswith(("ticket_script_game", "ticket_user")) or name in NOT_SENT_BY_HAND:
             continue
@@ -268,6 +270,9 @@ def ufc_check(path, picks_path=None):
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
+        return 2
+    if not os.path.exists(argv[1]):
+        print(f"no ticket found at {argv[1]} -- nothing was checked")
         return 2
     res = check(argv[1])
     ufc = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "ufc.json")
