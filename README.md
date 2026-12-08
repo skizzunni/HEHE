@@ -1843,6 +1843,13 @@ at -1001..-2000 106/121 then 118/133 vs 112.4 / 123.7 -- short in both halves, s
 `candidates.py --cushion` no longer lists them. NBA with cushion at -401..-1000: 2/2 then 212/256 vs 1.6 / 224.7
 (z -2.4; nearly every saved NBA heavy line is after Nov 9, so the halves cannot be compared) -- short of price too.
 
+**Checked, not adopted: NBA / NHL moneyline favourites in the -186..-400 window by sub-band (2026-12-08, hourly;
+tonight's ticket carries SA -370 and BOS -198).** Board ledger, graded moneyline picks, split by date. NBA -186..-250:
+16/23 then 19/23 vs 15.6 / 15.6 (ahead in both); NBA -251..-400: 20/27 then 14/27 vs 20.2 / 20.4 (level, then z -2.9
+short -- one half only, so no rule; watched). NHL -186..-250: 16/25 then 20/26 vs 17.0 / 17.7; NHL -251..-400: 12/12
+then 8/12 vs 9.0 / 9.1. Whole window: NBA 35/50 then 34/50 vs 36.1 / 35.8 (level), NHL 27/37 then 29/38 vs 25.8 /
+27.0 (level). No change; the NBA -251..-400 second half is the one to watch.
+
 **Checked, not adopted (caution only): NCAAB moneyline favourites in the -186..-400 window (2026-12-08, hourly;
 five were in today's window).** Board ledger, every graded NCAAB moneyline pick at -186 to -400, split by date:
 7/11 then 6/11 against 8.0 / 7.8 implied (z -0.7 / -1.2) -- short in both halves but 22 games, about z -1.4 in all,
