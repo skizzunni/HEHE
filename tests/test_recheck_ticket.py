@@ -564,5 +564,18 @@ class BackupQbTest(unittest.TestCase):
         self.assertTrue(R.nfl_qb_flags(self.LEG, lambda g: s))
 
 
+class StarOutTest(unittest.TestCase):
+    def test_new_absence_on_own_team_is_named(self):
+        legs = [{"lg": "nba", "team": "MIA", "line_text": "20+", "label": "Davion Mitchell: 20+ Pts + Ast -330",
+                 "why": "IND missing three guards"},
+                {"lg": "nba", "team": "MIA", "line_text": "u5.5", "label": "X: u5.5 Rebounds", "why": ""},
+                {"lg": "nba", "team": "TOR", "line_text": "6+", "label": "Q: 6+ Assists", "why": "TOR without Kawhi"}]
+        out = {"MIA": [("Giannis Antetokounmpo", 32.1, "Out")], "TOR": [("Kawhi Leonard", 33.0, "Out")]}
+        f = R.star_out_flags(legs, lambda t: out.get(t))
+        self.assertEqual([lab for lab, _ in f], ["Davion Mitchell: 20+ Pts + Ast -330"])
+        self.assertIn("Giannis Antetokounmpo (32.1 min)", f[0][1])
+        self.assertIn("CURRENT spread", f[0][1])
+
+
 if __name__ == "__main__":
     unittest.main()

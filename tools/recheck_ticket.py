@@ -338,6 +338,31 @@ def game_news(legs, rows, team_out_fn, report_rows=None, mmdd=None):
     return out
 
 
+def star_out_flags(legs, team_out_fn):
+    """[(leg label, note)] for an NBA over whose OWN team has a top-minutes player Out that the leg's reason
+    does not name (news since the build). Dec 7 post-mortem: Giannis was ruled Out at the final report, the
+    price on Davion Mitchell 20+ P+A shortened (more usage), and MIA lost by 28 -- Mitchell sat the last 4:13
+    one short. Not a cut (no study yet): it says re-check the CURRENT spread and team total before sending."""
+    out, cache = [], {}
+    for L in legs:
+        if L.get("lg") != "nba" or not L.get("team") or str(L.get("line_text") or "").lower().startswith("u"):
+            continue
+        t = L["team"]
+        if t not in cache:
+            try:
+                cache[t] = [x for x in (team_out_fn(t) or []) if x[2] == "Out"]
+            except Exception:
+                cache[t] = []
+        why = str(L.get("why") or "").lower()
+        new = [f"{n} ({m:g} min)" for n, m, _ in cache[t]
+               if not any(len(w) > 3 and w.lower().strip(".") in why for w in n.split())]
+        if new:
+            out.append((L.get("label"), f"own team ({t}) now without {', '.join(new)} -- re-check the CURRENT "
+                                        f"spread and team total: a team that loses its top player can be blown out "
+                                        f"and the over loses its 4th-quarter minutes (Dec 7 Mitchell)"))
+    return out
+
+
 def unsubmitted(rep, mmdd, legs, rows):
     """Teams in the ticket's NBA games that the report lists as NOT YET
     SUBMITTED for the day: their players' statuses are not in yet, so 'no
@@ -543,6 +568,7 @@ def main(path, day, final=False):
         return json.load(urllib.request.urlopen(
             f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={gid}", timeout=30))
     allf = flags + recheck_nhl(legs, lineups, inj) + prices + nfl_qb_flags(legs, nfl_summary) + nfl_inactive_flags(legs, nfl_summary)
+    allf += star_out_flags(legs, team_out)
     pending = unsubmitted(rep, mmdd, legs, rows)
     news = game_news(legs, rows, team_out, rep.get("rows"), mmdd)
     if final:
