@@ -69,6 +69,10 @@ def pace(now, share):
 
 # build_ticket's combo codes (Dec 6: AD 20+ Pts + Ast and Sabonis 25+ PRA read "not tracked" live)
 COMBO = {"PA": "PTS+AST", "PR": "PTS+REB", "RA": "REB+AST", "PRA": "PTS+REB+AST"}
+# Dec 8 hourly: the Dec 7 NBA legs were saved with "market" only (no "stat") and graded "not tracked"
+NBA_MARKET = {"Points": "PTS", "Rebounds": "REB", "Assists": "AST", "Threes Made": "3PM",
+              "Pts + Reb + Ast": "PTS+REB+AST", "Pts + Ast": "PTS+AST", "Pts + Reb": "PTS+REB",
+              "Reb + Ast": "REB+AST"}
 KEYS = {"PTS": "points", "REB": "rebounds", "AST": "assists",
         "3PM": "threePointFieldGoalsMade-threePointFieldGoalsAttempted"}
 
@@ -234,6 +238,8 @@ def leg_state(leg, summ):
         return f"{word}: {leg['team']} has {me} vs {line:g}{pace(me, share)} ({status})"
     stat = str(leg.get("stat") or "")
     stat = COMBO.get(stat, stat)
+    if not stat and leg.get("lg") in ("nba", "ncaab", "wnba"):
+        stat = NBA_MARKET.get(leg.get("market"), "")
     under = str(leg.get("line_text") or "").strip().lower().startswith("u")
     if kind == "prop" and leg.get("lg") == "nhl":
         st = stat if stat in NHL_KEYS else NHL_MARKET.get(leg.get("market"), "")

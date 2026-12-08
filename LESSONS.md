@@ -241,6 +241,25 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-07, main script v5 (5 legs): Derik Queen 10+ Pts + Ast -240 (had 9; GS won 120-119)
+- **What we said:** 10+ P+A in 20 of 23 (avg 14); NO thin up front.
+- **What happened:** 7 pts, 2 ast in 15 min off the bench (1-5 FG, 3 fouls) in a one-point game. One short.
+- **What broke:** the line sat at his usual output, not under it. Before the game his 2nd-lowest of the last 10
+  was 10 (the line itself) and his season cleared 10 only 20 of 23 (87%): a bench player whose minutes swing
+  with fouls and matchups has no room at his own average.
+- **What changes:** the Dec 8 cushion rule (prop_hits NO CUSHION: season under 90%) now stops this leg;
+  bench players get the same test as starters, no exception for "more minutes" reasons.
+
+### 2026-12-07, main script v5 (5 legs): Jaxon Smith-Njigba 100+ Receiving Yards -188 (had 32; SEA won 36-10)
+- **What we said:** 100+ in 9 of 11 (avg 122); DAL secondary, SEA run game thin with RB Price out.
+- **What happened:** 2 catches on 3 targets for 32 yards. SEA led big early and Darnold threw only 14 passes;
+  the run game carried the second half anyway.
+- **What broke:** a big favourite's WR over at his usual line. SEA -6.5 at home means a lead and fewer passes,
+  which is the opposite script to 100 yards. His last 10 already had a 51 and a 76 in it (bad night 76 < 100),
+  and the leg sat 2 cents from rule 32's -186 limit.
+- **What changes:** the cushion rule catches it (bad night 76 vs a 100 line; season 9 of 11, 82%). Also, prop_hits'
+  THIN flag (rule 27, NFL receiving yards) was on it; no new rule.
+
 ### 2026-12-07, main script v5 (5 legs): Davion Mitchell 20+ Pts + Ast -330 (had 19; IND won 138-110)
 - **What we said:** 20+ P+A in 20 of 21 (avg 25.6); IND missing three guards (Furphy, Jackson, Sheppard).
   The price shortened -280 -> -330 after Giannis was ruled Out at the final report (more usage for Mitchell).

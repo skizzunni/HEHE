@@ -168,5 +168,20 @@ class ComboCodes(unittest.TestCase):
         self.assertTrue(all(p in L.KEYS for p in L.COMBO["PRA"].split("+")))
 
 
+class MarketOnlyNbaLegs(unittest.TestCase):
+    """Dec 8: the Dec 7 NBA legs were saved with "market" and no "stat" and graded "not tracked"."""
+
+    def test_market_maps_to_stat(self):
+        sm = summ(110, 100, state="post", done=True, detail="Final")
+        sm["boxscore"]["players"][0]["statistics"][0]["keys"] = ["minutes", "points", "assists"]
+        sm["boxscore"]["players"][0]["statistics"][0]["athletes"] = [
+            {"athlete": {"displayName": "Derik Queen"}, "stats": ["15", "7", "2"]}]
+        leg = dict(lg="nba", kind="prop", player="Derik Queen", market="Pts + Ast", line_text="10+", line=10.0)
+        out = L.leg_state(leg, sm)
+        self.assertIn("LOST", out)
+        self.assertIn("9", out)
+        self.assertTrue(all(L.NBA_MARKET[m].split("+")[0] in L.KEYS for m in L.NBA_MARKET))
+
+
 if __name__ == "__main__":
     unittest.main()
