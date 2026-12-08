@@ -8,7 +8,7 @@ separate tools, and ticket_rules.py read every ticket in the folder, so its outp
 miss. This runs on the CURRENT tickets only (publish_scripts.current), or the files given:
 
   rules     ticket_rules.broken: 12, 13, 15, 23, 28, 31, 32 and the same/opposite-script checks
-  logs      prop_hits: SHORT / THIN / SMALL SAMPLE / AVG ABOVE LINE / log not readable
+  logs      prop_hits: SHORT / THIN / NO CUSHION / SMALL SAMPLE / AVG ABOVE LINE / log not readable
   status    ESPN's injury list for the game (summary "injuries"): a player leg whose player is Out or
             Doubtful comes off; Questionable / Day-To-Day waits -- it can't go on a ticket sent once,
             final (Dec 7 pre-work: FanDuel still listed Curry and RJ Barrett props with both Out,

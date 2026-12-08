@@ -177,6 +177,16 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
                 # build check (e), Dec 6 post-mortem: VanVleet 2+ -330 read 9/10 in the log but the model
                 # said 77% against 77% implied -- no room -- and he went 1 for 6
                 s += " -- NO MODEL ROOM: the shot model is not above the price (build check e)"
+    if not under and price is not None and n >= 10:
+        # Dec 8 cushion rule (README, tools/cushion_study.py): at -186..-400, props whose line sat above the
+        # player's bad night (2nd-lowest of the last 10) or that his season cleared under 90% of the time won
+        # 461/646, short of their price in both date halves; legs with the cushion ran level with it
+        need = line if line == int(line) else int(line) + 1
+        bad = sorted(vals[:10])[1]
+        s += f"; bad night (2nd-lowest of last 10) {bad:g}"
+        if bad < need or h / n < 0.90:
+            s += (f" -- NO CUSHION: the line needs {need:g}, his bad night is {bad:g} and his season clears it "
+                  f"{h / n:.0%} (needs 90%+, Dec 8 cushion rule)")
     # "at least X" is "over X - 0.5": Dec 7 audit A -- a whole-number line was never checked against his
     # average (an "at least 25" from a 23-point scorer passed silently)
     if not under and sum(vals) / n < (line if line != int(line) else line - 0.5):
@@ -207,7 +217,7 @@ def ticket(path, get=_get):
 
 
 SMALL = 8          # rule 29: fewer games than this is not a check
-FLAGS = (" -- SHORT", " -- NO MODEL ROOM", " -- SMALL SAMPLE", " -- THIN", " -- AVG ", ": check failed", ": not found", ": no games")
+FLAGS = (" -- SHORT", " -- NO CUSHION", " -- NO MODEL ROOM", " -- SMALL SAMPLE", " -- THIN", " -- AVG ", ": check failed", ": not found", ": no games")
 
 
 def flagged(lines):

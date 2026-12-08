@@ -46,6 +46,9 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - Every prop line must sit at or below the player's bad-night number in this game script (minutes after the current
   spread and absences), not his average. Take the lowest rung still inside -186..-400. No rung with cushion, no leg.
 - Write the cushion (projection minus line) for every prop in the build notes.
+- Coded (Dec 8): prop_hits.report flags "NO CUSHION" on any priced over whose line is above the 2nd-lowest of
+  his last 10 or that his season clears under 90%; candidates.py, prop_hits --ticket and send_gate stop on it.
+  Study: at -186..-400 those legs won 461/646, short of price in both halves (README, tools/cushion_study.py).
 - Favourite moneylines where the game case is plain (rest, absences, goalie, matchup) are one decision, no off-by-1.
 
 ## Standing rules (from the record so far)

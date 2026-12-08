@@ -187,5 +187,40 @@ class PropHits(unittest.TestCase):
             H.values = orig
 
 
+class CushionTest(unittest.TestCase):
+    """Dec 8 cushion rule: an over needs its line at or below the 2nd-lowest of the last 10 and a 90%+ season."""
+
+    def run_with(self, vals, line, price="-250"):
+        get = lambda url: ({"items": [{"id": "7", "displayName": "Kyle Connor", "league": "nhl"}]}
+                           if "search" in url else LOG)
+        orig = H.values
+        try:
+            H.values = lambda log, stat: [("d", v) for v in vals]
+            return H.report("nhl", "Kyle Connor", "shotsTotal", line, price, get=get)
+        finally:
+            H.values = orig
+
+    def test_line_under_bad_night_passes(self):
+        s = self.run_with([3, 4, 2, 5, 3, 2, 4, 3, 6, 4, 3, 2], "1.5")       # 2nd-lowest 2, season 12/12
+        self.assertIn("bad night (2nd-lowest of last 10) 2", s)
+        self.assertNotIn("NO CUSHION", s)
+
+    def test_line_above_bad_night_is_flagged(self):
+        s = self.run_with([3, 4, 1, 5, 3, 1, 4, 3, 6, 4, 3, 3], "1.5")       # 2nd-lowest 1 < 2
+        self.assertIn("NO CUSHION", s)
+        self.assertTrue(H.flagged([s]))
+
+    def test_thin_season_is_flagged_even_with_good_last_10(self):
+        # last 10 all 2+, but 3 misses earlier: season 10/13 = 77% (the Tkachuk trap)
+        s = self.run_with([2, 3, 2, 4, 2, 3, 2, 2, 3, 2, 0, 1, 0], "1.5")
+        self.assertIn("NO CUSHION", s)
+        self.assertIn("77%", s)
+
+    def test_whole_number_line_and_unpriced_or_under_skip(self):
+        self.assertNotIn("NO CUSHION", self.run_with([2] * 12, "2"))         # "2+" needs 2: passes
+        self.assertIn("NO CUSHION", self.run_with([2] * 12, "3"))
+        self.assertNotIn("bad night", self.run_with([0] * 12, "1.5", price=None))
+
+
 if __name__ == "__main__":
     unittest.main()
