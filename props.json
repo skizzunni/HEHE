@@ -71886,11 +71886,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Andrew Nembhard",
   "p": 0.8517,
   "p_fair": 0.8596,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nba:401937103|n:andrew nembhard|Points|5+": {
   "aid": null,
@@ -71901,11 +71903,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Andrew Nembhard",
   "p": 0.8724,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401937103|n:andrew nembhard|Pts + Ast|15+": {
   "aid": null,
@@ -71917,11 +71921,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Andrew Nembhard",
   "p": 0.846,
   "p_fair": 0.8754,
   "price": "-750",
-  "status": "open"
+  "status": "lost",
+  "value": 11.0
  },
  "nba:401937103|n:bam adebayo|Rebounds|6+": {
   "aid": null,
@@ -71933,11 +71939,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Bam Adebayo",
   "p": 0.8568,
   "p_fair": 0.9156,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nba:401937103|n:bobby portis|Points|5+": {
   "aid": null,
@@ -71949,11 +71957,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Bobby Portis",
   "p": 0.8543,
   "p_fair": 0.9645,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 11.0
  },
  "nba:401937103|n:davion mitchell|Assists|6+": {
   "aid": null,
@@ -71965,11 +71975,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Assists",
+  "matched": "name",
   "name": "Davion Mitchell",
   "p": 0.8475,
   "p_fair": 0.8595,
   "price": "-720",
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "nba:401937103|n:giannis antetokounmpo|Pts + Ast|25+": {
   "aid": null,
@@ -71981,11 +71993,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Giannis Antetokounmpo",
   "p": 0.8522,
   "p_fair": 0.8401,
   "price": "-800",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401937103|n:giannis antetokounmpo|Pts + Reb + Ast|35+": {
   "aid": null,
@@ -71997,11 +72011,13 @@
   "league": "nba",
   "line": "35+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Giannis Antetokounmpo",
   "p": 0.8504,
   "p_fair": 0.8551,
   "price": "-1000",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401937103|n:kelly oubre|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -72013,11 +72029,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Kelly Oubre Jr.",
   "p": 0.8575,
   "p_fair": 0.9643,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 22.0
  },
  "nba:401937103|n:klay thompson|Points|5+": {
   "aid": null,
@@ -72028,11 +72046,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Klay Thompson",
   "p": 0.8724,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nba:401937103|n:klay thompson|Threes Made|2+": {
   "aid": null,
@@ -72044,11 +72064,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Klay Thompson",
   "p": 0.8476,
   "p_fair": 0.9008,
   "price": "-1200",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nba:401937103|n:pascal siakam|Assists|2+": {
   "aid": null,
@@ -72060,11 +72082,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Pascal Siakam",
   "p": 0.8543,
   "p_fair": 0.8638,
   "price": "-770",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401937103|n:pascal siakam|Points|15+": {
   "aid": null,
@@ -72076,11 +72100,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Pascal Siakam",
   "p": 0.8543,
   "p_fair": 0.8756,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 22.0
  },
  "nba:401937103|n:pascal siakam|Rebounds|4+": {
   "aid": null,
@@ -72092,11 +72118,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Pascal Siakam",
   "p": 0.8568,
   "p_fair": 0.8856,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nba:401937103|n:pelle larsson|Assists|2+": {
   "aid": null,
@@ -72108,11 +72136,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Pelle Larsson",
   "p": 0.8517,
   "p_fair": 0.8679,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401937103|n:pelle larsson|Points|5+": {
   "aid": null,
@@ -72124,11 +72154,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Pelle Larsson",
   "p": 0.8472,
   "p_fair": 0.9529,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 14.0
  },
  "nba:401937103|n:pelle larsson|Pts + Ast|10+": {
   "aid": null,
@@ -72140,11 +72172,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Pelle Larsson",
   "p": 0.8522,
   "p_fair": 0.921,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401937103|n:pelle larsson|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -72156,11 +72190,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Pelle Larsson",
   "p": 0.8464,
   "p_fair": 0.945,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 22.0
  },
  "nba:401937103|n:tyrese haliburton|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -72172,11 +72208,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Tyrese Haliburton",
   "p": 0.8504,
   "p_fair": 0.9384,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 40.0
  },
  "nba:401937104|n:brandon miller|Assists|2+": {
   "aid": null,
