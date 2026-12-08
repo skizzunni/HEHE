@@ -196,5 +196,19 @@ class MoneylineInjuryTest(unittest.TestCase):
         self.assertIn("Out: MEM Jerami Grant", got[0][2])
 
 
+class EspnIdsTest(unittest.TestCase):
+    """--ml matches FanDuel's "Away @ Home" to ESPN's event by both display names."""
+
+    def test_ids_by_away_home(self):
+        sb = {"events": [{"id": 401892885, "competitions": [{"competitors": [
+            {"homeAway": "home", "team": {"displayName": "Carolina Hurricanes"}},
+            {"homeAway": "away", "team": {"displayName": "New York Rangers"}}]}]}]}
+        seen = []
+        got = C.espn_ids("nhl", "2026-12-08", get=lambda u: seen.append(u) or sb)
+        self.assertEqual(got, {("New York Rangers", "Carolina Hurricanes"): "401892885"})
+        self.assertIn("dates=20261208", seen[0])
+        self.assertEqual(C.espn_ids("nba", "2026-12-08", get=lambda u: None), {})
+
+
 if __name__ == "__main__":
     unittest.main()
