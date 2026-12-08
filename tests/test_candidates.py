@@ -133,5 +133,16 @@ class EdgeTest(unittest.TestCase):
         self.assertEqual(C.near_edge("x"), "")
 
 
+class CushionModeTest(unittest.TestCase):
+    """Dec 8: --cushion widens the price window to -1000 for the user's call; rule 15 stays the default."""
+
+    def test_window(self):
+        sog = dict(price="-800", line="2+", market="Shots on Goal")
+        self.assertFalse(C.in_window("nhl", sog))
+        self.assertTrue(C.in_window("nhl", sog, C.CUSHION_FLOOR))
+        self.assertFalse(C.in_window("nba", dict(price="-1800", line="30+", market="Pts + Reb + Ast"), C.CUSHION_FLOOR))
+        self.assertTrue(C.in_window("nba", dict(price="-300", line="20+", market="Points")))
+
+
 if __name__ == "__main__":
     unittest.main()

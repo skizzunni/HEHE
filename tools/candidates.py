@@ -50,13 +50,17 @@ def _price(p):
         return None
 
 
-def in_window(lg, prop):
-    """Price and market rules only (no network)."""
+CUSHION_FLOOR = -1000   # --cushion: lines past rule 15's -400, for the user's call (Dec 8 build option 1)
+
+
+def in_window(lg, prop, floor=None):
+    """Price and market rules only (no network). floor: a shorter price limit than rule 15's -400
+    (--cushion); then NHL shots overs are allowed too -- rule 31 was measured at -150..-400 only."""
     p = _price(prop.get("price"))
-    if p is None or not (T.FILLER <= p <= T.MID):
+    if p is None or not ((floor or T.FILLER) <= p <= T.MID):
         return False
     under = str(prop.get("line")).lower().startswith("u")
-    return not (lg == "nhl" and prop.get("market") == "Shots on Goal" and not under)
+    return floor is not None or not (lg == "nhl" and prop.get("market") == "Shots on Goal" and not under)
 
 
 EDGE = 10    # Dec 7: Flournoy -188 drifted to -182 (rule 32), Barnes -390 to -430 (rule 15) -- both came off
@@ -144,6 +148,10 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
     day = B.resolve_day(argv[1] if len(argv) > 1 else None)
     goalies = goalies or (lambda legs, d: G.goalie_flags(legs, d, summary))
     who = argv[argv.index("--player") + 1].lower() if "--player" in argv else None
+    floor = CUSHION_FLOOR if "--cushion" in argv else None
+    if floor:
+        print(f"--cushion: lines from {CUSHION_FLOOR} to {T.MID}, past rule 15's {T.FILLER} -- the user's call; "
+              "cushion legs past -400 won 358/426 against about 88% priced (README 2026-12-08)")
     n = ok = 0
     # Dec 7 study (README): room did not beat the price on 260 props -- say so on every run
     print("Ranked by room (lower of season / last-10 hit rate minus the price): a sort order, NOT a reason to "
@@ -154,7 +162,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
     for g in games_fn(day):
         lg = str(g["id"]).split(":")[0]
         note = ""
-        if lg == "nhl" and any(in_window(lg, p) for p in g.get("props") or []):
+        if lg == "nhl" and any(in_window(lg, p, floor) for p in g.get("props") or []):
             blocked, note = goalie_state(g, day, goalies)
             if blocked:
                 print(f"## {g.get('match')} ({lg}): 0 candidate(s) -- {note}")
@@ -163,7 +171,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
         for p in g.get("props") or []:
             if who and str(p.get("name") or "").lower() != who:
                 continue
-            if not in_window(lg, p):
+            if not in_window(lg, p, floor):
                 if who:
                     print(f"   out of window: {p.get('name')}: {p.get('line')} {p.get('market')} {p.get('price')}")
                 continue
@@ -185,7 +193,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
         print(f"## {g.get('match')} ({lg}): {len(passed)} candidate(s)")
         for r, x in passed:
             print(f"   {'  ?  ' if r is None else f'{r:+.2f}'} {x}")
-    print(f"{ok} of {n} props in the -186 to -400 window clear the roster, log, injury and blowout checks -- candidates, not picks")
+    print(f"{ok} of {n} props in the {floor or T.FILLER} to {T.MID} window clear the roster, log, injury and blowout checks -- candidates, not picks")
     return 0
 
 
