@@ -14416,30 +14416,7 @@
      "close": true,
      "conf": 71,
      "conf_first": 71,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T01:59:21+00:00",
-      "conf": 72,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "both goalies confirmed"
-      },
-      "id": "nhl:401892880",
-      "league": "nhl",
-      "match": "WSH @ VAN",
-      "pick": "Washington Capitals",
-      "price": "-298",
-      "price_at": "2026-12-08T01:56:49+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35142806:0ML87558314_3",
-      "prob_at": "2026-12-08T01:56:49+00:00",
-      "rank": 3,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-08T02:00Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "6db4ef64372b",
      "gate": {
@@ -14757,7 +14734,8 @@
    "candidate_observations": {},
    "frozen": [
     "nba",
-    "nfl"
+    "nfl",
+    "nhl"
    ],
    "news": {
     "nba": "2026-12-07T23:44:33+00:00",
@@ -14766,8 +14744,8 @@
    },
    "shadow_watch": {
     "best_ceiling": null,
-    "checks": 135,
-    "last": "2026-12-08T01:59:21+00:00",
+    "checks": 136,
+    "last": "2026-12-08T02:04:30+00:00",
     "max_ready": 1,
     "reasons": {
      "awaiting confirmed XIs": 153,
