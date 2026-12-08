@@ -148,6 +148,9 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
     # Dec 7 study (README): room did not beat the price on 260 props -- say so on every run
     print("Ranked by room (lower of season / last-10 hit rate minus the price): a sort order, NOT a reason to "
           "take a leg -- it did not beat the price on 260 graded props (README 2026-12-07)")
+    print("Every candidate below also clears the Dec 8 cushion rule (line at or below his bad night, the "
+          "2nd-lowest of his last 10, and a 90%+ season) -- without it, -186..-400 props won 462/647, short "
+          "of their price in both halves (README). Run --player for the ones that fail and why.")
     for g in games_fn(day):
         lg = str(g["id"]).split(":")[0]
         note = ""

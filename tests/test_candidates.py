@@ -103,6 +103,7 @@ class RoomTest(unittest.TestCase):
         self.assertLess(out.index("High Room"), out.index("Low Room"))
         self.assertIn("+0.25 High Room", out)
         self.assertIn("NOT a reason to take a leg", out.splitlines()[0])
+        self.assertIn("Dec 8 cushion rule", out.splitlines()[1])
 
 
 class PlayerTest(unittest.TestCase):
