@@ -226,6 +226,19 @@ have picked it, you shouldn't have added it."
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-07, main script v5 (5 legs): Davion Mitchell 20+ Pts + Ast -330 (had 19; IND won 138-110)
+- **What we said:** 20+ P+A in 20 of 21 (avg 25.6); IND missing three guards (Furphy, Jackson, Sheppard).
+  The price shortened -280 -> -330 after Giannis was ruled Out at the final report (more usage for Mitchell).
+- **What happened:** 11 pts, 8 ast in 34 min, 3-11 FG, 4 turnovers. MIA trailed 113-94 after three; he
+  missed a free throw at 9:33 of the 4th and was subbed out for good at 4:13 with MIA down 25+. One short.
+- **What broke:** the leg assumed full minutes in a close game (IND -3.5). With Giannis Out the game became
+  a 28-point blowout and the 4th-quarter minutes he needed went to the bench. The price move read his usage,
+  not the blowout risk his team took on by losing its best player.
+- **What changes:** at the final check, an over on a team whose top-minutes player was ruled Out since the
+  build is re-checked against the CURRENT spread and its team total, not the build's; to study before it
+  becomes a rule -- NBA overs on teams that lost their top-minutes player at the final report, by half.
+
+
 ### 2026-12-07, main script (sent 8 legs, 5 at tip): three legs came off after the send, two on price drift
 - **What we said:** 8 legs, every check clear at 8 AM; Flournoy 20+ rec yds -188, JSN -188 and Barnes 20+ pts
   -390 sat within 10 cents of the -186 / -400 limits.
