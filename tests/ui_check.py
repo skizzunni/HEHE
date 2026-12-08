@@ -96,6 +96,8 @@ def call_targets_fixture(ms):
 
 PROBE = """<script>setTimeout(function(){
   var out = {banner: !!document.getElementById("stalebar")};
+  out.firstSlot = typeof slot !== "undefined" ? slot : null;   // the page opens on Scripts (Dec 8)
+  var cb = document.querySelector('.days [data-slot="calls"]'); if (cb) cb.click();
   var cl = [].slice.call(document.querySelectorAll("#panel button.copylegs"));
   out.copyCalls = cl.length;
   if (cl[0]) { var t = COPIES[+cl[0].getAttribute("data-copyid")] || ""; out.copyText = t.split("\\n").length; }
@@ -466,6 +468,8 @@ def main():
         if want not in tg:
             fails.append("Targets tab missing: " + want + " | " + tg[:300])
             break
+    if new.get("firstSlot") != "scripts":
+        fails.append(f"the page must open on Scripts, not {new.get('firstSlot')}")
     if not new.get("copyCalls") or new.get("copyText", 0) < 2:
         fails.append(f"Calls must have a Copy legs button holding the legs: {new.get('copyCalls')} buttons, {new.get('copyText')} lines")
     if (new.get("moreHidden"), new.get("moreShown")) != (0, 7):   # 8 until the Lottery was retired Dec 8
