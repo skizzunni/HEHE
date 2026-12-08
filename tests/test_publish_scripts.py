@@ -313,5 +313,16 @@ class UngradableTest(unittest.TestCase):
         self.assertEqual(P.ungradable([{"label": "NYI ML", "lg": "nhl", "id": "2", "kind": "ml"}]), [])
 
 
+class GameStateTest(unittest.TestCase):
+    def test_clock_and_score_on_live_note(self):
+        live = {"header": {"competitions": [{"status": {"type": {"state": "in", "detail": "End of 3rd Quarter"}},
+                                              "competitors": [{"team": {"abbreviation": "IND"}, "score": "113"},
+                                                              {"team": {"abbreviation": "MIA"}, "score": "94"}]}]}}
+        n = P.live_note(" -- had 16 in 26 min", live)
+        self.assertEqual(n, "so far: had 16 in 26 min (End of 3rd Quarter, IND 113 - MIA 94)")
+        self.assertEqual(P.short_by("D: 20+ Pts + Ast", n), 4)
+        self.assertEqual(P.game_state({}), "")
+
+
 if __name__ == "__main__":
     unittest.main()

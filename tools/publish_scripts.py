@@ -128,10 +128,22 @@ def live_note(det, summary, prop=False):
     if state != "in":
         return ""
     if det:
-        return "so far: " + det
+        return "so far: " + det + game_state(summary)
     # 2026-12-04: Mumpfield, Rice and Downs had no line while Kelce read 'had 0'
     # -- a player with no catch yet has no box-score row; say so, not nothing
     return "so far: not in the box score yet" if prop else ""
+
+
+def game_state(summary):
+    """' (End of 3rd Quarter, IND 113 - MIA 94)' from a live ESPN summary; '' when unreadable. Dec 7: the
+    user followed Mitchell live ("getting scary") -- the clock and score say how much game is left."""
+    try:
+        c = summary["header"]["competitions"][0]
+        detail = c["status"]["type"]["detail"]
+        score = " - ".join(f"{x['team']['abbreviation']} {x.get('score')}" for x in c["competitors"])
+        return f" ({detail}, {score})"
+    except (KeyError, IndexError, TypeError):
+        return ""
 
 
 def short_by(label, note):
