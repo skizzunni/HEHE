@@ -283,5 +283,17 @@ class MissingRegularsTest(unittest.TestCase):
         self.assertEqual(C._match_game(ids, "Western Michigan", "UMass"), "4")     # not UMass Lowell
 
 
+class SlowGameTest(unittest.TestCase):
+    def test_rule37_note(self):
+        rows = [dict(lg="ncaab", game="A @ B", ml={"B": ["-250", "r"]}, total={"over": [139.5, "-110", "r"]}),
+                dict(lg="ncaab", game="C @ D", ml={"D": ["-250", "r"]}, total={"over": [158.5, "-110", "r"]})]
+        out = C.ml_candidates("2026-12-09", rows_fn=lambda d: rows, ids_fn=lambda lg, d: {})
+        self.assertIn("SLOW GAME: total 139.5", out[0][2])
+        self.assertNotIn("SLOW GAME", out[1][2])
+        w = [dict(lg="ncaab", game="Louisville (W) @ Kentucky (W)", ml={"Kentucky (W)": ["-245", "r"]},
+                  total={"over": [136.5, "-110", "r"]})]
+        self.assertNotIn("SLOW GAME", C.ml_candidates("2026-12-09", rows_fn=lambda d: w, ids_fn=lambda lg, d: {})[0][2])
+
+
 if __name__ == "__main__":
     unittest.main()

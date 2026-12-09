@@ -148,6 +148,8 @@ def goalie_state(g, day, goalies):
     return False, ""
 
 
+SLOW_TOTAL = 147.5    # rule 37: college favourites in slower games fell short of the price in both halves
+
 ESPN_SPORT = {"nba": "basketball/nba", "nhl": "hockey/nhl", "nfl": "football/nfl",
               "ncaab": "basketball/mens-college-basketball", "ncaaf": "football/college-football",
               "ncaaw": "basketball/womens-college-basketball"}
@@ -306,6 +308,11 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                         ids["nba"] = {}
                 gid = ids["nba"].get((away, home))
                 note += f" ({injuries(gid)})" if gid else " (injury list not read: no ESPN game found)"
+            # rule 37 (Dec 9 hourly): college favourites at -186..-400 in games posted under 147.5 won 55/81 then
+            # 55/85 vs 72% priced (z -0.93 / -1.59); 147.5+ level with the price -- Strong case only
+            tot = ((r.get("total") or {}).get("over") or [None])[0]
+            if r["lg"] == "ncaab" and "(W)" not in r["game"] and tot is not None and float(tot) < SLOW_TOTAL:   # men's data only
+                note += f" (SLOW GAME: total {float(tot):g} under {SLOW_TOTAL:g} -- rule 37, Strong case only)"
             if r["lg"] in ("ncaab", "ncaaw") and absences:
                 if r["lg"] not in ids:
                     try:
