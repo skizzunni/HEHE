@@ -1,86 +1,8 @@
 {
- "day": "12-08",
- "built": "2026-12-09 17:49 UTC",
- "tickets": [
-  {
-   "name": "Script ticket, rebuilt",
-   "game": "4 games",
-   "pays": "3.6",
-   "legs": [
-    {
-     "label": "San Antonio Spurs ML",
-     "price": "-370",
-     "result": "won",
-     "note": "MEM 91, SA 109",
-     "why": "MEM without Jerami Grant, Scotty Pippen Jr., Ty Jerome and Cameron Boozer (ESPN, 3:35 PM); SA -8.5, its rotation intact apart from Harris"
-    },
-    {
-     "label": "Boston Celtics ML",
-     "price": "-198",
-     "result": "won",
-     "note": "ATL 97, BOS 111",
-     "why": "ATL without five: Dort, McCollum, Newell, Gueye, Veesaar (ESPN, 3:35 PM); BOS has no one listed; BOS -5.5"
-    },
-    {
-     "label": "Nebraska ML",
-     "price": "-345",
-     "result": "won",
-     "note": "PSU 69, NEB 98",
-     "why": "matchup: Nebraska BartTorvik #20 / NET #31 vs Penn State #100 / #79, the better offence by a distance; risk is PSU's rebounding (Juric)"
-    },
-    {
-     "label": "South Dakota State ML",
-     "price": "-215",
-     "result": "won",
-     "note": "SDST 84, MILW 76",
-     "why": "matchup: Milwaukee has lost six straight and plays its fourth road game in 14 days; SDSU at home, its form already without Garry and Buchanan"
-    }
-   ],
-   "result": "cashed",
-   "starts": "2026-12-09T00:00Z",
-   "split": "SA 1, BOS 1, NEB 1, SDST 1",
-   "src": [
-    {
-     "label": "San Antonio Spurs ML -370",
-     "id": "401937080",
-     "lg": "nba",
-     "kind": "ml",
-     "team": "SA",
-     "price": "-370",
-     "why": "MEM without Jerami Grant, Scotty Pippen Jr., Ty Jerome and Cameron Boozer (ESPN, 3:35 PM); SA -8.5, its rotation intact apart from Harris"
-    },
-    {
-     "label": "Boston Celtics ML -198",
-     "id": "401937079",
-     "lg": "nba",
-     "kind": "ml",
-     "team": "BOS",
-     "price": "-198",
-     "why": "ATL without five: Dort, McCollum, Newell, Gueye, Veesaar (ESPN, 3:35 PM); BOS has no one listed; BOS -5.5"
-    },
-    {
-     "label": "Nebraska ML -345",
-     "id": "401921884",
-     "lg": "ncaab",
-     "kind": "ml",
-     "team": "NEB",
-     "price": "-345",
-     "why": "matchup: Nebraska BartTorvik #20 / NET #31 vs Penn State #100 / #79, the better offence by a distance; risk is PSU's rebounding (Juric)"
-    },
-    {
-     "label": "South Dakota State ML -215",
-     "id": "401926870",
-     "lg": "ncaab",
-     "kind": "ml",
-     "team": "SDST",
-     "price": "-215",
-     "why": "matchup: Milwaukee has lost six straight and plays its fourth road game in 14 days; SDSU at home, its form already without Garry and Buchanan"
-    }
-   ],
-   "gambly": "https://gambly.com/share-bet/JAqLziH_sUmRpFeU8O9G-A",
-   "gambly_at": "2026-12-08 20:39 UTC"
-  }
- ],
+ "day": "12-09",
+ "built": "2026-12-09 20:37 UTC",
+ "tickets": [],
+ "none": "No leg reached a Strong case: Dallas is a Lean at the window edge, LA and NJ are off on goalies (rule 21), college favourites are Lean or off (rules 37/40/41).",
  "record": [
   "script tickets cashed: 1 of 18 settled",
   "12-01 script: 2/6 legs, would have paid about 34x, game went under by 3.5; missed: Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
@@ -102,11 +24,6 @@
   "12-07 script: 5/8 legs, would have paid about 13x; missed: Smith-Njigba 100+ Receiving Yards, Mitchell 20+ Pts + Ast, Queen 10+ Pts + Ast",
   "12-08 script: 4/4 legs, paid about 4x -- CASHED"
  ],
- "injuries": [],
- "misses": [
-  "139 lost legs:",
-  "by market: nhl Shots on Goal 28, nba Points 23, nfl Receiving Yards 14, nba Assists 12, nba Pts + Ast 8, nfl Passing Yards 8, nba Pts + Reb + Ast 7, nba Reb + Ast 6, nba Rebounds 6, nba ml 6, nfl Receptions 5, nfl ml 3, nhl Points 3, nba Pts + Reb 2, ncaaf team_under 2, nfl Rushing Yards 2, nba Threes Made 1, nfl Anytime Touchdown Scorer 1, nfl Passing Touchdowns 1, nhl ml 1",
-  "games those legs were in went: under 86, over 51, unknown 2",
-  "Script legs lost: 37 -- by 1-2: 18, by 3-5: 5, by 6+: 14"
- ]
+ "injuries": null,
+ "misses": []
 }

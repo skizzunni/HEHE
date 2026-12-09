@@ -222,7 +222,11 @@ class CommittedScriptsTest(unittest.TestCase):
         d = json.load(open(path))
         self.assertRegex(d["day"], r"^\d\d-\d\d$")
         self.assertRegex(d["built"], r"^\d{4}-\d\d-\d\d \d\d:\d\d UTC$")
-        self.assertTrue(d["tickets"])
+        if d.get("none"):   # a no-ticket day: no tickets, a plain reason (rule 35)
+            self.assertEqual(d["tickets"], [])
+            self.assertIsInstance(d["none"], str)
+        else:
+            self.assertTrue(d["tickets"])
         for t in d["tickets"]:
             self.assertIn(t["result"], ("cashed", "lost", "open"))
             self.assertTrue(t["legs"])
