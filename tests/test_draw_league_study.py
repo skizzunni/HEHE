@@ -49,5 +49,20 @@ class DcBandsTest(unittest.TestCase):
     def test_too_few_days(self):
         self.assertIsNone(d.dc_bands({}))
 
+
+class DcLeaguesTest(unittest.TestCase):
+    def test_by_league_both_halves(self):
+        L = {}
+        k = 0
+        for day in ("2026-11-01", "2026-11-20"):
+            for lg, n in (("efl1", 2), ("mls", 1)):
+                for i in range(n):
+                    k += 1
+                    L[str(k)] = dict(dc=True, date=day, conf=74, status="won" if i == 0 else "lost", league=lg)
+        r = d.dc_leagues(L, min_n=2)
+        self.assertEqual(r["efl1"]["A"], [1, 2, 74.0])
+        self.assertNotIn("mls", r)
+        self.assertIsNone(d.dc_leagues({}))
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,7 @@ picks scored on the other (both ways). Information only; no pick changes.
 
     python tools/draw_league_study.py [ledger.json] [cut=0.25]
     python tools/draw_league_study.py --dc [ledger.json]   # double-chance picks by stated band
+    python tools/draw_league_study.py --dc-league [ledger.json]   # by league, halves
 
 2026-11-13: rejected (README) -- the sign flips between halves and the
 flagged leagues barely overlap.
@@ -101,7 +102,34 @@ def dc_bands(L, bands=BANDS):
     return out
 
 
+def dc_leagues(L, min_n=10):
+    """Double-chance picks by league and date half: {league: {"A"/"B": [won, n, stated %]}},
+    leagues with min_n+ settled picks in both halves only. 2026-12-09: none short in
+    both halves (README) -- efl1 79% then 72% vs 74% stated."""
+    vs = [v for v in L.values() if isinstance(v, dict) and v.get("dc")
+          and v.get("status") in ("won", "lost") and v.get("date")]
+    days = sorted({v["date"] for v in vs})
+    if len(days) < 2:
+        return None
+    mid = days[len(days) // 2]
+    c = {}
+    for v in vs:
+        a = c.setdefault(v.get("league"), {"A": [0, 0, 0.0], "B": [0, 0, 0.0]})["B" if v["date"] >= mid else "A"]
+        a[0] += v["status"] == "won"
+        a[1] += 1
+        a[2] += v.get("conf") or 0
+    out = {"mid": mid}
+    for lg, h in sorted(c.items(), key=lambda x: str(x[0])):
+        if min(h["A"][1], h["B"][1]) >= min_n:
+            out[lg] = {k: [w, n, round(t / n, 1)] for k, (w, n, t) in h.items()}
+    return out
+
+
 if __name__ == "__main__":
+    if "--dc-league" in sys.argv:
+        args = [a for a in sys.argv[1:] if a != "--dc-league"]
+        print(json.dumps(dc_leagues(json.load(open(args[0] if args else "ledger.json"))), indent=1))
+        sys.exit(0)
     if "--dc" in sys.argv:
         args = [a for a in sys.argv[1:] if a != "--dc"]
         print(json.dumps(dc_bands(json.load(open(args[0] if args else "ledger.json"))), indent=1))
