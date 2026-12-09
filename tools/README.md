@@ -34,6 +34,7 @@ Every script here, with the first paragraph of its own description.
 | `clv.py` | Closing line value: the primary scoreboard. |
 | `daily_review.py` | The daily review: what lost, why, and what to change for tomorrow. |
 | `cushion_study.py` | Does the Dec 8 cushion rule (line at or below the 2nd-lowest of the last 10 and a 90%+ season) beat the price? Every graded NBA / NHL prop, ESPN logs cut at the prop date, date halves. `python3 tools/cushion_study.py [--band | --prop-locks | --nfl]` |
+| `open_close.py` | DraftKings open and close moneylines for one ESPN game (core odds API), for line-move studies and pre-send checks. `python3 tools/open_close.py ncaab <event id>` |
 | `devig_study.py` | Ledger study for the de-vig change (README, accuracy plan item 3). |
 | `edge_lab.py` | The edge lab: can anything pick winners better than the closing favourite? |
 | `fav_band_study.py` | Are mid-priced favourites under-priced? A pre-stated test. |
