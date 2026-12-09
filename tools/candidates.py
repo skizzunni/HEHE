@@ -27,6 +27,7 @@ goalie for NHL, blowout minutes). Dec 7 pre-work did this by hand for 251 props 
     python3 tools/candidates.py 2026-12-07 > work/slate_dec07/candidates.txt
     python3 tools/candidates.py 2026-12-07 --player "Ryan Flournoy"   # every line of his in the window, and why
     python3 tools/candidates.py 2026-12-09 --lines     # spreads, totals, alternates, team totals in the window
+    python3 tools/candidates.py 2026-12-09 --ml --since work/slate_dec09/ml_candidates_2300.txt   # + moves since
     python3 tools/candidates.py 2026-12-08 --ml        # moneylines in the window, goalie state, NEAR EDGE
                                                                     # each one fails (a leg's price drifted out)
 """
@@ -375,6 +376,28 @@ def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None):
     return out
 
 
+_ML_LINE = re.compile(r"^## (.+?) \((\w+)\): (?:OFF: )?(.+?) ML ([+-]\d+)")
+
+
+def earlier_prices(text):
+    """{game: (team, price)} from an earlier --ml run's saved output (Dec 9 audit C: line moves since open)."""
+    out = {}
+    for ln in text.splitlines():
+        m = _ML_LINE.match(ln)
+        if m:
+            out[m.group(1)] = (m.group(3), m.group(4))
+    return out
+
+
+def moved(x, was):
+    """' (was -210 at the earlier run, 10 cents shorter)' for a candidate whose price moved; '' when not."""
+    m = re.match(r"(?:OFF: )?(.+?) ML ([+-]\d+)", x)
+    if not m or not was or was[0] != m.group(1) or was[1] == m.group(2):
+        return ""
+    a, b = int(was[1]), int(m.group(2))
+    return f" (was {was[1]} at the earlier run, {abs(b - a)} cents {'shorter -- money came in' if b < a else 'longer -- drifted'})"
+
+
 def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None):
     import build_ticket as B
     day = B.resolve_day(argv[1] if len(argv) > 1 else None)
@@ -400,8 +423,13 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                               absences=college_absences)
         print("Moneylines inside the -186..-400 window (rules 15/32). Each still needs a matchup reason "
               "(ticket_rules / send_gate) -- candidates, not picks")
+        before = earlier_prices(open(argv[argv.index("--since") + 1]).read()) if "--since" in argv else {}
         for lg, game, x in found:
-            print(f"## {game} ({lg}): {x}")
+            print(f"## {game} ({lg}): {x}{moved(x, before.get(game))}")
+        if before:
+            gone = sorted(set(before) - {g for _, g, _ in found})
+            for g in gone:
+                print(f"## {g}: LEFT THE WINDOW since the earlier run (was {before[g][0]} ML {before[g][1]})")
         print(f"{sum(not x.startswith('OFF:') for _, _, x in found)} moneyline(s) in the window")
         return 0
     n = ok = 0

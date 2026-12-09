@@ -297,5 +297,17 @@ class SlowGameTest(unittest.TestCase):
         self.assertNotIn("SLOW GAME", C.ml_candidates("2026-12-09", rows_fn=lambda d: w, ids_fn=lambda lg, d: {})[0][2])
 
 
+class SinceTest(unittest.TestCase):
+    def test_moves_parsed_and_described(self):
+        before = C.earlier_prices("## Michigan @ Rutgers (ncaab): Michigan ML -210 (no regular missing)\n"
+                                  "## Detroit Red Wings @ New Jersey Devils (nhl): OFF: New Jersey Devils ML -225 -- x\n")
+        self.assertEqual(before["Michigan @ Rutgers"], ("Michigan", "-210"))
+        self.assertEqual(before["Detroit Red Wings @ New Jersey Devils"], ("New Jersey Devils", "-225"))
+        self.assertIn("10 cents shorter", C.moved("Michigan ML -220 (x)", before["Michigan @ Rutgers"]))
+        self.assertIn("drifted", C.moved("Michigan ML -195", before["Michigan @ Rutgers"]))
+        self.assertEqual(C.moved("Michigan ML -210", before["Michigan @ Rutgers"]), "")
+        self.assertEqual(C.moved("Rutgers ML -210", before["Michigan @ Rutgers"]), "")
+
+
 if __name__ == "__main__":
     unittest.main()
