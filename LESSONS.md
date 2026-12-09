@@ -52,6 +52,9 @@ have picked it, you shouldn't have added it."
    on game day, so the night-before run is re-done at the morning check). For UFC: moneyline, method, goes the
    distance and total rounds. A line type is skipped only by a written rule (31, 34, 15/32), never by habit.
 
+   Dec 9 user, again: "UFC is one card and so does everything else." Two cards a day, never more: ONE UFC
+   link per card and ONE ticket for everything else. No Strong/Main-card split, no window, late, 2x or safest
+   ticket sent; the board's own tickets are board data and are not offered in chat.
 36. **No two legs that cannot both land** (Dec 9 audit E, as rule 35 opens spreads, alternates, totals and UFC
    method bets). In one game: never each team to win (a moneyline or minus spread on both sides), never an over
    and an under that cross (Over 6.5 + Under 6.5). On one UFC bout: never two winners, a KO/submission with "goes
