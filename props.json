@@ -70862,11 +70862,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Cam Spencer",
   "p": 0.8731,
   "price": "-8000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 15.0
  },
  "nba:401937080|n:cam spencer|Threes Made|1+": {
   "aid": null,
@@ -70878,11 +70880,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Cam Spencer",
   "p": 0.8453,
   "p_fair": 0.898,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nba:401937080|n:cedric coward|Assists|2+": {
   "aid": null,
@@ -70894,11 +70898,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Cedric Coward",
   "p": 0.8459,
   "p_fair": 0.8486,
   "price": "-720",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401937080|n:cedric coward|Points|10+": {
   "aid": null,
@@ -70910,11 +70916,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Cedric Coward",
   "p": 0.8488,
   "p_fair": 0.909,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 17.0
  },
  "nba:401937080|n:deaaron fox|Points|5+": {
   "aid": null,
@@ -70925,11 +70933,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "De'Aaron Fox",
   "p": 0.8731,
   "price": "-9000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401937080|n:devin vassell|Assists|2+": {
   "aid": null,
@@ -70941,11 +70951,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Devin Vassell",
   "p": 0.7668,
   "p_fair": 0.7511,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401937080|n:devin vassell|Reb + Ast|5+": {
   "aid": null,
@@ -70957,11 +70969,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Devin Vassell",
   "p": 0.759,
   "p_fair": 0.7988,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "nba:401937080|n:dylan harper|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -70973,11 +70987,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Dylan Harper",
   "p": 0.852,
   "p_fair": 0.8828,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 6.0
  },
  "nba:401937080|n:jaylen wells|Points|5+": {
   "aid": null,
@@ -70989,11 +71005,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Jaylen Wells",
   "p": 0.8473,
   "p_fair": 0.9591,
   "price": "-980",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401937080|n:stephon castle|Points|10+": {
   "aid": null,
@@ -71005,11 +71023,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Stephon Castle",
   "p": 0.8488,
   "p_fair": 0.8996,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 20.0
  },
  "nba:401937080|n:stephon castle|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -71021,11 +71041,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Stephon Castle",
   "p": 0.852,
   "p_fair": 0.8845,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401937080|n:stephon castle|Threes Made|1+": {
   "aid": null,
@@ -71037,11 +71059,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Stephon Castle",
   "p": 0.8453,
   "p_fair": 0.8867,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401937080|n:ty jerome|Pts + Ast|15+": {
   "aid": null,
@@ -71057,7 +71081,9 @@
   "p": 0.849,
   "p_fair": 0.8979,
   "price": "-800",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401937080|n:victor wembanyama|Assists|2+": {
   "aid": null,
@@ -71069,11 +71095,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Victor Wembanyama",
   "p": 0.8459,
   "p_fair": 0.834,
   "price": "-720",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nba:401937080|n:victor wembanyama|Pts + Ast|25+": {
   "aid": null,
@@ -71085,11 +71113,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Victor Wembanyama",
   "p": 0.849,
   "p_fair": 0.8313,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 36.0
  },
  "nba:401937080|n:victor wembanyama|Pts + Reb + Ast|35+": {
   "aid": null,
@@ -71101,11 +71131,13 @@
   "league": "nba",
   "line": "35+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Victor Wembanyama",
   "p": 0.852,
   "p_fair": 0.8428,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 50.0
  },
  "nba:401937080|n:victor wembanyama|Rebounds|10+": {
   "aid": null,
@@ -71117,11 +71149,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Victor Wembanyama",
   "p": 0.7512,
   "p_fair": 0.767,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 14.0
  },
  "nba:401937080|n:victor wembanyama|Threes Made|1+": {
   "aid": null,
@@ -71133,11 +71167,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Victor Wembanyama",
   "p": 0.8547,
   "p_fair": 0.8968,
   "price": "-1400",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401937096|n:alperen sengun|Pts + Ast|20+": {
   "aid": null,
