@@ -182,7 +182,84 @@ def out_list(gid, summary=None):
     return "Out: " + (", ".join(outs) or "none") + ("; Questionable/DTD: " + ", ".join(dtd) if dtd else "")
 
 
-def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=None):
+def _match_game(ids, away, home):
+    """ESPN id for a FanDuel college game: FanDuel says "Wofford", ESPN "Wofford Terriers" (fanduel.same_team);
+    a neutral-site game may list the teams either way round."""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import fanduel as F
+    for (ea, eh), gid in ids.items():
+        if not ea or not eh:
+            continue
+        if (F.same_team(away, ea) and F.same_team(home, eh)) or (F.same_team(away, eh) and F.same_team(home, ea)):
+            return gid
+    return None
+
+
+def missing_regulars(lg, team_id, get=None, n=5, min_avg=20.0):
+    """['Sisk (missed last 2; 27 min before)'] for one college team: players who averaged min_avg+ minutes in
+    the earlier of its last n finished games and sat out the most recent one(s). Dec 9: ESPN's college injury
+    list is empty, and Wofford's Sisk missing 2 games was found only by reading box scores by hand."""
+    import prop_hits
+    get = get or prop_hits._get
+    base = f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_SPORT[lg]}"
+    sched = get(f"{base}/teams/{team_id}/schedule") or {}
+    done = [e for e in sched.get("events") or []
+            if ((e.get("competitions") or [{}])[0].get("status") or {}).get("type", {}).get("completed")]
+    games = []                                        # oldest first: {name: minutes} per game
+    for e in done[-n:]:
+        box = (get(f"{base}/summary?event={e['id']}") or {}).get("boxscore") or {}
+        mins = {}
+        for t in box.get("players") or []:
+            if str((t.get("team") or {}).get("id")) != str(team_id):
+                continue
+            st = (t.get("statistics") or [{}])[0]
+            keys = st.get("keys") or []
+            for a in st.get("athletes") or []:
+                name = (a.get("athlete") or {}).get("displayName")
+                d = dict(zip(keys, a.get("stats") or []))
+                try:
+                    m = float(d.get("minutes") or 0)
+                except ValueError:
+                    m = 0.0
+                if name and not a.get("didNotPlay") and m > 0:
+                    mins[name] = m
+        games.append(mins)
+    if len(games) < 3:
+        return []
+    out = []
+    names = {x for g in games for x in g}
+    for name in sorted(names):
+        missed = 0
+        for g in reversed(games):
+            if name in g:
+                break
+            missed += 1
+        if not missed or missed > 2:              # still playing, or long gone (not news)
+            continue
+        before = [g[name] for g in games[:len(games) - missed] if name in g]
+        if len(before) >= 2 and sum(before) / len(before) >= min_avg:
+            out.append(f"{name} (missed last {missed}; {sum(before) / len(before):.0f} min before)")
+    return out
+
+
+def college_absences(lg, gid, get=None):
+    """'Wofford: Sisk (missed last 2; 27 min before)' for both teams of one college game, '' when none."""
+    import prop_hits
+    get = get or prop_hits._get
+    summ = get(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_SPORT[lg]}/summary?event={gid}") or {}
+    parts = []
+    for c in ((summ.get("header") or {}).get("competitions") or [{}])[0].get("competitors") or []:
+        t = c.get("team") or {}
+        try:
+            miss = missing_regulars(lg, t.get("id"), get)
+        except Exception:
+            miss = ["absence check not run (box scores unreadable)"]
+        if miss:
+            parts.append(f"{t.get('displayName') or t.get('id')}: " + ", ".join(miss))
+    return "; ".join(parts)
+
+
+def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=None, absences=None):
     """Moneylines inside -186..-400 (rules 15/32), each with NEAR EDGE and, for NHL, the goalie state.
     Dec 8: the build picked moneylines by hand from slate_prices; every check now runs on the list."""
     import slate_prices
@@ -221,6 +298,18 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                         ids["nba"] = {}
                 gid = ids["nba"].get((away, home))
                 note += f" ({injuries(gid)})" if gid else " (injury list not read: no ESPN game found)"
+            if r["lg"] in ("ncaab", "ncaaw") and absences:
+                if r["lg"] not in ids:
+                    try:
+                        ids[r["lg"]] = ids_fn(r["lg"], day)
+                    except Exception:
+                        ids[r["lg"]] = {}
+                gid = ids[r["lg"]].get((away, home)) or _match_game(ids[r["lg"]], away, home)
+                if not gid:
+                    note += " (absence check not run: no ESPN game found)"
+                else:
+                    a = absences(r["lg"], gid)
+                    note += f" (recent absences -- {a})" if a else " (no regular missing from the last games)"
             out.append((r["lg"], r["game"], f"{team} ML {price}{note}"))
     return out
 
@@ -288,7 +377,8 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
         print(f"{sum(len(x) for *_, x in found)} line(s) in the window")
         return 0
     if "--ml" in argv:
-        found = ml_candidates(day, goalies=goalies, injuries=lambda gid: out_list(gid, summary))
+        found = ml_candidates(day, goalies=goalies, injuries=lambda gid: out_list(gid, summary),
+                              absences=college_absences)
         print("Moneylines inside the -186..-400 window (rules 15/32). Each still needs a matchup reason "
               "(ticket_rules / send_gate) -- candidates, not picks")
         for lg, game, x in found:

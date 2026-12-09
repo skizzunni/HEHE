@@ -243,5 +243,38 @@ class LineCandidatesTest(unittest.TestCase):
         self.assertEqual((n, xs), (0, []))
 
 
+class MissingRegularsTest(unittest.TestCase):
+    """Dec 9: college injury lists are empty -- a regular who sat out the last game(s) is named from box scores."""
+
+    def fake(self, lineups):
+        events = [{"id": str(i), "competitions": [{"status": {"type": {"completed": True}}}]} for i in range(len(lineups))]
+
+        def get(url):
+            if url.endswith("/schedule"):
+                return {"events": events}
+            i = url.rsplit("=", 1)[1]
+            ath = [{"athlete": {"displayName": n}, "stats": [str(m)]} for n, m in lineups[int(i)].items()]
+            return {"boxscore": {"players": [{"team": {"id": "7"}, "statistics": [{"keys": ["minutes"], "athletes": ath}]},
+                                             {"team": {"id": "8"}, "statistics": [{"keys": ["minutes"], "athletes": []}]}]}}
+        return get
+
+    def test_regular_missing_last_two(self):
+        games = [{"Sisk": 30, "Ramsey": 25}, {"Sisk": 26, "Ramsey": 27}, {"Sisk": 25, "Ramsey": 30},
+                 {"Ramsey": 31}, {"Ramsey": 28}]
+        out = C.missing_regulars("ncaab", "7", self.fake(games))
+        self.assertEqual(out, ["Sisk (missed last 2; 27 min before)"])
+
+    def test_bench_player_and_long_absence_ignored(self):
+        games = [{"Old": 30, "Bench": 8}, {"Bench": 9}, {"Bench": 6}, {"Bench": 7}, {"A": 30}]
+        out = C.missing_regulars("ncaab", "7", self.fake(games))
+        self.assertEqual(out, [])               # Bench under 20 min; Old gone 4 games (not news)
+
+    def test_match_game_short_names(self):
+        ids = {("Georgia Southern Eagles", "Wofford Terriers"): "401921034"}
+        self.assertEqual(C._match_game(ids, "Georgia Southern", "Wofford"), "401921034")
+        self.assertEqual(C._match_game(ids, "Wofford", "Georgia Southern"), "401921034")   # neutral, swapped
+        self.assertIsNone(C._match_game(ids, "Georgia", "Wofford"))
+
+
 if __name__ == "__main__":
     unittest.main()
