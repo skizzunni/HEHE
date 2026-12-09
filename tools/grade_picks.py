@@ -22,6 +22,7 @@ import json
 import re
 import os
 import sys
+import urllib.error
 import urllib.request
 
 SPORT = {"nba": "basketball/nba", "nhl": "hockey/nhl", "nfl": "football/nfl", "ncaaf": "football/college-football",
@@ -196,12 +197,7 @@ def _dnp_reason(summary, player):
 def final(lg, gid, get=None, with_clock=False, raw=False):
     """{abbr: score} and completed flag for one game, from ESPN (and the
     game clock text, e.g. "9:51 - 3rd", when with_clock)."""
-    def fetch(u):
-        try:
-            return json.load(urllib.request.urlopen(u, timeout=30))
-        except Exception:
-            return None
-    d = (get or fetch)(SUMMARY.format(SPORT[lg], gid)) or {}
+    d = (get or _fetch)(SUMMARY.format(SPORT[lg], gid)) or {}
     comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
     stype = (comp.get("status") or {}).get("type") or {}
     done = bool(stype.get("completed"))
@@ -416,8 +412,18 @@ def _once(get):
 
 
 def _fetch(u):
+    """ESPN JSON or None. Dec 9: the board build (GitHub's servers) got 403 from ESPN and every leg read
+    as unknown; a refused read is tried once more with a browser User-Agent."""
     try:
         return json.load(urllib.request.urlopen(u, timeout=30))
+    except urllib.error.HTTPError as e:
+        if e.code != 403:
+            return None
+    except Exception:
+        return None
+    try:
+        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+        return json.load(urllib.request.urlopen(req, timeout=30))
     except Exception:
         return None
 

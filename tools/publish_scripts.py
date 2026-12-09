@@ -554,6 +554,11 @@ def live_results(picks, get=None):
     for p in picks:
         try:
             scores, done, d = G.final(p["lg"], p["id"], get, raw=True)
+            if not d:
+                # Dec 9: ESPN 403'd the board build, every read came back empty, and every settled leg was
+                # shown "open" again (the Dec 8 4-0 ticket sat "underway" the next day) -- unread is not open
+                out.append(None)
+                continue
             r = G.grade(p, scores, done, d)
             if (r == "open" and p.get("kind") == "prop" and p.get("market")
                     and str(p.get("line_text") or "").strip().lower().startswith("u") and G.board_prop(p, d) == "lost"):
@@ -582,9 +587,13 @@ def live(d, results_fn=live_results, notes_fn=None, prev=None):
         if t.get("name") in off:
             continue
         if src:
-            res = [r if r is not None else (was.get((t.get("name"), L.get("label")))
-                                             if was.get((t.get("name"), L.get("label"))) in ("won", "lost", "push") else "open")
-                   for r, L in zip(results_fn(src), t["legs"])]
+            def kept(L):
+                # unread this run: the last deployed result, else the result published with the file
+                for x in (was.get((t.get("name"), L.get("label"))), L.get("result")):
+                    if x in ("won", "lost", "push"):
+                        return x
+                return "open"
+            res = [r if r is not None else kept(L) for r, L in zip(results_fn(src), t["legs"])]
             with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
                 json.dump(src, f)
             try:

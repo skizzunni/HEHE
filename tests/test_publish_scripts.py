@@ -298,6 +298,17 @@ class LivePrevTest(unittest.TestCase):
         d = P.live(self._d(), lambda src: ["won", "lost"], lambda p: "")
         self.assertEqual(d["off"], ["Script ticket"])
 
+    def test_unread_keeps_the_published_result(self):
+        d = self._d()
+        for L in d["tickets"][0]["legs"]:
+            L["result"] = "won"                      # what publish_scripts baked into data/scripts.json
+        d = P.live(d, lambda src: [None, None], lambda p: "", prev=None)
+        self.assertEqual([L["result"] for L in d["tickets"][0]["legs"]], ["won", "won"])
+
+    def test_empty_espn_read_is_unread_not_open(self):
+        legs = [{"lg": "nba", "id": "1", "kind": "ml", "team": "SA", "label": "SA ML"}]
+        self.assertEqual(P.live_results(legs, get=lambda u: None), [None])
+
     def test_yesterdays_copy_is_ignored(self):
         prev = {"day": "12-06", "tickets": [], "off": ["Script ticket"]}
         d = P.live(self._d(), lambda src: ["open", "open"], lambda p: "", prev=prev)
