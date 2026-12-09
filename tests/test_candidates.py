@@ -275,6 +275,13 @@ class MissingRegularsTest(unittest.TestCase):
         self.assertEqual(C._match_game(ids, "Wofford", "Georgia Southern"), "401921034")   # neutral, swapped
         self.assertIsNone(C._match_game(ids, "Georgia", "Wofford"))
 
+    def test_match_game_aliases(self):
+        ids = {("Sam Houston Bearkats", "Denver Pioneers"): "1", ("Eastern Illinois Panthers", "Kansas City Roos"): "2",
+               ("UMass Lowell River Hawks", "Sacred Heart Pioneers"): "3", ("Western Michigan Broncos", "Massachusetts Minutemen"): "4"}
+        self.assertEqual(C._match_game(ids, "Denver", "Sam Houston State"), "1")
+        self.assertEqual(C._match_game(ids, "Eastern Illinois", "UMKC"), "2")
+        self.assertEqual(C._match_game(ids, "Western Michigan", "UMass"), "4")     # not UMass Lowell
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -187,12 +187,20 @@ def _match_game(ids, away, home):
     a neutral-site game may list the teams either way round."""
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     import fanduel as F
+    away, home = COLLEGE_ALIAS.get(away, away), COLLEGE_ALIAS.get(home, home)
     for (ea, eh), gid in ids.items():
         if not ea or not eh:
             continue
         if (F.same_team(away, ea) and F.same_team(home, eh)) or (F.same_team(away, eh) and F.same_team(home, ea)):
             return gid
     return None
+
+
+# FanDuel school name -> ESPN's, where the two share no prefix (Dec 9: 8 of 37 college games did not match)
+COLLEGE_ALIAS = {"Sam Houston State": "Sam Houston", "UMKC": "Kansas City", "American": "American University",
+                 "GW Revolutionaries": "George Washington", "Citadel": "The Citadel",
+                 "SIU-Edwardsville": "SIU Edwardsville", "UMass": "Massachusetts",
+                 "SE Missouri St": "Southeast Missouri State", "CSU Northridge": "Cal State Northridge"}
 
 
 def missing_regulars(lg, team_id, get=None, n=5, min_avg=20.0):
