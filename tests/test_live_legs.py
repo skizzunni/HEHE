@@ -195,5 +195,18 @@ class WomensCollegeTest(unittest.TestCase):
         self.assertTrue(L.leg_state(dict(lg="ncaaw", kind="ml", team="PHI"), sm).startswith("WON"))
 
 
+class LegKeyTest(unittest.TestCase):
+    """Dec 8: the same moneyline relabelled for Gambly in _v2 was listed twice."""
+
+    def test_same_bet_new_label(self):
+        a = dict(label="Nebraska Cornhuskers ML -345", lg="ncaab", id="1", kind="ml", team="NEB")
+        b = dict(label="Nebraska ML -345", lg="ncaab", id="1", kind="ml", team="NEB")
+        self.assertEqual(L.leg_key(a), L.leg_key(b))
+        p1 = dict(label="X: 20+ Points -300", lg="nba", id="2", kind="prop", player="X", market="Points", line_text="20+")
+        p2 = dict(p1, line_text="25+")
+        self.assertNotEqual(L.leg_key(p1), L.leg_key(p2))
+        self.assertEqual(L.leg_key({"label": "Odd leg -200"}), "Odd leg")
+
+
 if __name__ == "__main__":
     unittest.main()

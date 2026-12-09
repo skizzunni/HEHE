@@ -295,11 +295,23 @@ def legs(folder):
         except (OSError, ValueError):
             continue
         for L in rows:
-            key = (L.get("label") or "").rsplit(" ", 1)[0]
+            key = leg_key(L)
             if key and key not in seen and L.get("lg") in SPORT:
                 seen.add(key)
                 out.append(L)
     return out
+
+
+def leg_key(L):
+    """One bet however it was labelled: a team leg by game + kind + team (+ side/line), a prop by game + player +
+    market + line; else the label without its price. Dec 8: v2 renamed "Nebraska Cornhuskers ML" to "Nebraska ML"
+    for Gambly and the same bet was listed twice."""
+    k = L.get("kind")
+    if L.get("id") and k in ("ml", "spread", "team_over", "team_under", "over", "under", "total") and (L.get("team") or k in ("over", "under", "total")):
+        return (L.get("lg"), str(L["id"]), k, L.get("team"), L.get("side"), str(L.get("line") or ""))
+    if L.get("id") and k == "prop" and L.get("player"):
+        return (L.get("lg"), str(L["id"]), L.get("player"), L.get("market") or L.get("stat"), str(L.get("line_text") or L.get("line")))
+    return (L.get("label") or "").rsplit(" ", 1)[0]
 
 
 def tally(states):
@@ -324,7 +336,7 @@ def ticket_lines(folder, state_of):
                 rows = json.load(f)
         except (OSError, ValueError):
             continue
-        st = [state_of.get((L.get("label") or "").rsplit(" ", 1)[0], "") for L in rows]
+        st = [state_of.get(leg_key(L), "") for L in rows]
         out.append(f"{name}{'' if name in now else ' (replaced)'}: {tally(st)}")
     return out
 
@@ -341,7 +353,7 @@ def main(argv, get=fetch):
             s = leg_state(L, cache[k])
         except Exception as e:                    # one dead feed: say so, keep going
             s = f"feed failed ({type(e).__name__})"
-        state_of[(L.get("label") or "").rsplit(" ", 1)[0]] = s
+        state_of[leg_key(L)] = s
         print(f"{L['label']}: {s}")
     print()
     for line in ticket_lines(argv[1], state_of):
