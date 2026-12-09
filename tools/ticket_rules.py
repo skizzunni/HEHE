@@ -36,6 +36,7 @@ import collections
 import glob
 import json
 import os
+import re
 import sys
 
 PER_GAME = 2
@@ -263,6 +264,41 @@ def ufc_durability(card):
     return out
 
 
+MIDDLE = 0.20   # rule 19 clears at 10%; the board's finish props did badly under 20%
+
+
+def ufc_middle(card):
+    """['note: ...'] for finish legs whose most-stopped fighter has been stopped in 10-20% of his
+    fights -- clear of rule 19 but short of the 20%+ band that rule 19's study found finishing
+    54-56%. On watch, not a rule (Dec 9): the board's settled "doesn't go the distance" props since
+    Oct 27 cashed 2 of 7 in this band vs 7 of 9 at 20%+, too few fights to adopt. Printed only;
+    ufc_check does not block on it."""
+    bouts = {frozenset((b["a"]["name"], b["b"]["name"])): b for b in card.get("bouts") or []
+             if b.get("a") and b.get("b")}
+    out = []
+    for label, t in sorted((card.get("link_legs") or {}).items()):
+        for L in t.get("legs") or []:
+            txt = str(L.get("text"))
+            m = re.match(r"^(.+?) to win by (?:KO/TKO|submission) vs (.+)$", txt)
+            if m:
+                # a KO/submission win needs this opponent to be the one stopped
+                bout = bouts.get(frozenset((m.group(1).strip(), m.group(2).strip())))
+                opp = next((bout[k] for k in "ab" if bout and bout[k]["name"] == m.group(2).strip()), None)
+                sh = stopped_share(opp) if opp else None
+                if sh is not None and sh < MIDDLE:
+                    out.append(f"note: {label}: {txt} -- {opp['name']} stopped in only {sh:.0%} of his fights")
+                continue
+            if " vs " not in txt or not ("doesn't go the distance" in txt or ": under " in txt):
+                continue
+            a, b = txt.split(":")[0].split(" vs ")
+            bout = bouts.get(frozenset((a.strip(), b.strip())))
+            sh = [stopped_share(bout[k]) for k in "ab"] if bout else [None]
+            if None not in sh and DURABLE <= max(sh) < MIDDLE:
+                out.append(f"note: {label}: {txt} -- most-stopped only {max(sh):.0%} "
+                           f"({bout['a']['name']} {sh[0]:.0%}, {bout['b']['name']} {sh[1]:.0%})")
+    return out
+
+
 def five_rounds(bout):
     """True when the bout's FanDuel rounds market has a line of 3.5 or more (a 5-round fight)."""
     for name, *_ in (bout.get("markets") or {}).get("rounds") or []:
@@ -342,7 +378,7 @@ def main(argv):
         with open(ufc) as f:
             for c in json.load(f).get("cards") or []:
                 if any(b.get("state") == "pre" for b in c.get("bouts") or []):
-                    for x in ufc_durability(c) + ufc_distance(c):
+                    for x in ufc_durability(c) + ufc_distance(c) + ufc_middle(c):
                         print(f"{c.get('name', '?')}: {x}")
     except (OSError, ValueError):
         pass

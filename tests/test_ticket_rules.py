@@ -142,6 +142,30 @@ class UfcRules(unittest.TestCase):
         self.assertIn("B vs A", w[0])
         self.assertIn("B 8%", w[0])
 
+    def test_middle_band_note(self):
+        card = {"bouts": [{"a": {"name": "A", "rec": "16-3-0", "ko": "12-1", "sub": "0-1"},
+                           "b": {"name": "B", "rec": "12-2-0", "ko": "8-0", "sub": "4-0"}},
+                          {"a": {"name": "C", "rec": "10-5-0", "ko": "5-3", "sub": "2-1"},
+                           "b": {"name": "D", "rec": "8-1-0", "ko": "8-1", "sub": "0-0"}}],
+                "link_legs": {"T": {"legs": [{"text": "A vs B: doesn't go the distance"},
+                                             {"text": "C vs D: doesn't go the distance"}]}}}
+        w = R.ufc_middle(card)
+        self.assertEqual(len(w), 1)
+        self.assertIn("A vs B", w[0])
+        self.assertIn("most-stopped only 11%", w[0])
+        self.assertEqual(R.ufc_durability(card), [])
+
+    def test_method_leg_note(self):
+        card = {"bouts": [{"a": {"name": "Chris Ewert", "rec": "9-2-0", "ko": "7-1", "sub": "0-0"},
+                           "b": {"name": "Damian Pinas", "rec": "11-1-0", "ko": "10-0", "sub": "1-0"}},
+                          {"a": {"name": "Junior Tafa", "rec": "8-5-0", "ko": "6-3", "sub": "0-0"},
+                           "b": {"name": "Quentin Pasley", "rec": "9-0-0", "ko": "6-0", "sub": "1-0"}}],
+                "link_legs": {"T": {"legs": [{"text": "Damian Pinas to win by KO/TKO vs Chris Ewert"},
+                                             {"text": "Quentin Pasley to win by KO/TKO vs Junior Tafa"}]}}}
+        w = R.ufc_middle(card)
+        self.assertEqual(w, ["note: T: Damian Pinas to win by KO/TKO vs Chris Ewert -- "
+                             "Chris Ewert stopped in only 9% of his fights"])
+
     def test_distance_watch(self):
         dur = {"rec": "20-1-0", "ko": "9-0", "sub": "5-0"}
         card = {"bouts": [{"a": dict(dur, name="A"), "b": dict(dur, name="B"),
