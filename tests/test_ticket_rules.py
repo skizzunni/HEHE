@@ -221,5 +221,38 @@ class Rule34Test(unittest.TestCase):
         self.assertFalse(any("rule 34" in x for x in R.broken(nhl)))
 
 
+class Rule36Test(unittest.TestCase):
+    """Dec 9 audit E: two legs of one game (or bout) that cannot both land."""
+
+    def test_both_teams_to_win(self):
+        legs = [dict(lg="ncaab", id="1", kind="ml", team="ECU", label="East Carolina ML -275", price="-275"),
+                dict(lg="ncaab", id="1", kind="spread", team="CCU", label="Coastal Carolina -1.5 -200", price="-200")]
+        self.assertTrue(any(x.startswith("rule 36") for x in R.broken(legs)))
+
+    def test_ml_and_own_spread_fine(self):
+        legs = [dict(lg="ncaab", id="1", kind="ml", team="ECU", label="East Carolina ML -275", price="-275"),
+                dict(lg="ncaab", id="1", kind="spread", team="ECU", label="East Carolina -2.5 -220", price="-220")]
+        self.assertFalse(any(x.startswith("rule 36") for x in R.broken(legs)))
+
+    def test_crossing_over_under(self):
+        o = dict(lg="nhl", id="2", kind="total", side="over", label="Over 6.5 -250", price="-250")
+        u = dict(lg="nhl", id="2", kind="total", side="under", label="Under 6.5 -200", price="-200")
+        self.assertTrue(any(x.startswith("rule 36") for x in R.broken([o, u])))
+        band = dict(u, label="Under 8.5 -300", price="-300")
+        self.assertFalse(any(x.startswith("rule 36") for x in R.broken([o, band])))   # 7 or 8 cashes both
+
+    def test_ufc_bout_conflicts(self):
+        card = {"bouts": [{"id": "b1", "a": {"name": "Chris Ewert"}, "b": {"name": "Damian Pinas"}},
+                          {"id": "b2", "a": {"name": "Chris Gutierrez"}, "b": {"name": "Cody Haddon"}}]}
+        bad = {"_link_legs": {"Core": ["Damian Pinas:ko", "Damian Pinas:distance", "Cody Haddon:points"]}}
+        self.assertEqual(len(R.ufc_conflicts(card, bad)), 1)
+        two = {"_link_legs": {"Core": ["Damian Pinas", "Chris Ewert:ko"]}}
+        self.assertEqual(len(R.ufc_conflicts(card, two)), 1)
+        ok = {"_link_legs": {"Core": ["Damian Pinas:ko", "Cody Haddon:points", "Cody Haddon:distance"]}}
+        self.assertEqual(R.ufc_conflicts(card, ok), [])
+        placed = dict(bad, _placed=["Core"])
+        self.assertEqual(R.ufc_conflicts(card, placed), [])
+
+
 if __name__ == "__main__":
     unittest.main()

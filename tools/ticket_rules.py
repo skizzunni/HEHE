@@ -14,6 +14,8 @@
            short in both halves); a soccer leg must carry side "home"/"away" or it is flagged
   rule 34  no NBA game-total over (board Locks: 24/35 then 22/35 vs 26.3 / 26.5 stated; unders 26/29
            then 23/30 vs 21.8 / 22.7)
+  rule 36  no two legs of one game (or one UFC bout) that cannot both land: each team to win, an over
+           and an under that cross, a KO/submission with "goes the distance" (Dec 9 audit E)
   rule 31  no NHL shots-on-goal over: 2+ shots at -150 to -400 hit 68% then 71% against 77%
            implied (547 settled lines), and the last-10 room check of rule 18 did not save it
   same script / opposite script (checklist item 6, Dec 5 post-mortems): a game over with a player
@@ -63,6 +65,48 @@ def _price_line(L):
     return float(m.group(1)) if m else None
 
 
+def _total_line(L):
+    """The game total's number: the saved line, else "Over 140.5" / "Under 6.5" in the label."""
+    import re
+    if L.get("line") is not None:
+        try:
+            return abs(float(L["line"]))
+        except (TypeError, ValueError):
+            pass
+    m = re.search(r"\b(?:over|under)\s+(\d+(?:\.\d+)?)", str(L.get("label") or ""), re.I)
+    return float(m.group(1)) if m else None
+
+
+def ufc_conflicts(card, picks_card):
+    """['rule 36: ...'] for UFC link tickets whose legs on one bout cannot all land (Dec 9 audit E): two
+    fighters to win, a KO/submission with 'goes the distance', a decision with 'does not go the distance',
+    under 1.5 rounds with a decision or 'goes the distance'. Legs are data/ufc_picks.json "Fighter:play"."""
+    import ufc_tab as U
+    out = []
+    placed = set(picks_card.get("_placed") or ())
+    bouts = card.get("bouts") or []
+    for label, legs in sorted((picks_card.get("_link_legs") or {}).items()):
+        if label in placed:
+            continue
+        per = collections.defaultdict(list)
+        for x in legs:
+            name, _, play = str(x).partition(":")
+            b = next((b for b in bouts if U.same(b["a"]["name"], name) or U.same(b["b"]["name"], name)), None)
+            if b is not None:
+                me = b["a"]["name"] if U.same(b["a"]["name"], name) else b["b"]["name"]
+                per[b["id"]].append((me, play or "win"))
+        for bid, ps in per.items():
+            wins = {n for n, pl in ps if pl in ("win", "ko", "sub", "points")}
+            plays = {pl for _, pl in ps}
+            bad = len(wins) > 1
+            bad |= "distance" in plays and bool(plays & {"ko", "sub", "under-1.5"})
+            bad |= "no-distance" in plays and "points" in plays
+            bad |= "under-1.5" in plays and "points" in plays
+            if bad:
+                out.append(f"rule 36: {label}: legs on one bout cannot all land ({', '.join(f'{n}:{p}' for n, p in ps)})")
+    return out
+
+
 def broken(legs):
     """['rule N: ...'] for one ticket's legs."""
     out = []
@@ -97,6 +141,16 @@ def broken(legs):
         if dogs and unders and any(u != d for u in unders for d in dogs):
             out.append(f"same script: an underdog spread and the other side's team-total under in one {lg} game "
                        f"({g[0].get('label', '?')} ...)")
+        # Dec 9 audit E (rule 36): with spreads, alternates and totals on the ticket, two legs of one game
+        # can need opposite results -- each team to win, or an over and an under that cannot both land
+        winners = {L.get("team") or L.get("name") or L.get("label") for L in g
+                   if L.get("kind") == "ml" or (_kind(L) == "spread" and (_price_line(L) or 0) < 0)}
+        if len(winners) > 1:
+            out.append(f"rule 36: legs need both teams to win in one {lg} game ({', '.join(sorted(map(str, winners)))})")
+        overs = [_total_line(L) for L in g if _kind(L) == "over"]
+        unders = [_total_line(L) for L in g if _kind(L) == "under"]
+        if any(o is not None and u is not None and u <= o for o in overs for u in unders):
+            out.append(f"rule 36: an over and an under in one {lg} game that cannot both land ({g[0].get('label', '?')} ...)")
     for L in legs:
         p = _price(L.get("price"))
         if L.get("kind") == "ml" and p is not None and p > CLOSE_ML:
@@ -268,6 +322,7 @@ def ufc_check(path, picks_path=None):
             open_c = dict(c, link_legs={k: v for k, v in (c.get("link_legs") or {}).items() if k not in placed})
             b += [x.replace("watch:", "rule 19:", 1) for x in ufc_durability(open_c)]
             b += [x.replace("watch:", "rule 20:", 1) for x in ufc_distance(open_c)]
+            b += ufc_conflicts(c, picks.get(str(c.get("id"))) or {})
             if b:
                 res[c.get("name", "?")] = b
     return res

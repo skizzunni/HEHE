@@ -51,6 +51,12 @@ have picked it, you shouldn't have added it."
    props (candidates.py), and spreads, totals, alternates and team totals (candidates.py --lines; alternates post
    on game day, so the night-before run is re-done at the morning check). For UFC: moneyline, method, goes the
    distance and total rounds. A line type is skipped only by a written rule (31, 34, 15/32), never by habit.
+
+36. **No two legs that cannot both land** (Dec 9 audit E, as rule 35 opens spreads, alternates, totals and UFC
+   method bets). In one game: never each team to win (a moneyline or minus spread on both sides), never an over
+   and an under that cross (Over 6.5 + Under 6.5). On one UFC bout: never two winners, a KO/submission with "goes
+   the distance", a decision with "does not go the distance", or under 1.5 rounds with a decision. Such a ticket
+   can only lose one leg or the other. Coded: ticket_rules.py "rule 36" (scripts) and ufc_conflicts (UFC links).
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -586,3 +592,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-09 00:25, C slate pre-work (Dec 9): college injury lists are empty on ESPN, and Wofford's Sisk sitting out 2 games was found only by an agent reading box scores. Shipped: candidates.py --ml names any college regular (20+ min) who missed the last 1-2 games, for both teams, from the last 5 box scores, and matches FanDuel's short school names to ESPN's (swapped order for neutral sites); tests. Live: flagged Cutter Sisk (WOF) on its own; found SFA -320 new in the window. Gap left: FanDuel 'Sam Houston State' vs ESPN 'Sam Houston' does not match.
 - 2026-12-09 01:25, D tool reliability (gambly_link, for today's all-lines ticket and Saturday's UFC link): (1) a spread / puck-line leg was matched on team + selection id only, and FanDuel gives the team the same selection id on the main and every alternate spread, so an alt -3.5 leg would pass against a slip holding the main -7.5; want() now reads the number and check() requires it. (2) A live Gambly probe built 'Damian Pinas to win by KO/TKO vs Chris Ewert' at -340 (perfect match), so method of victory can go on the single UFC link; ufc() now takes Fighter:ko / :sub / :points with the FanDuel ref and price from data/ufc.json. Tests; the probe slip passes the new check and a wrong-number leg is refused.
 - 2026-12-09 01:55, NCAAB favourites off a loss (for JMU and WSU today): 329 favourites at -186..-400 with a prior game. Off a loss flipped between halves (75% then 64%); off 2+ losses ran ahead (29/35); road favourites off a loss short both halves (9/14, 8/13) on 27 games -- inside noise, on watch. Not adopted; README row.
+- 2026-12-09 02:25, E checklist gaps: no loss in the last 7 days came from this, but rule 35 now opens spreads, alternates, totals and UFC method bets on one link, and nothing stopped two legs of one game or bout that cannot both land (each team to win; crossing over/under; KO + goes the distance). Shipped: rule 36 in LESSONS and ticket_rules.py (broken() and ufc_conflicts in the UFC check); tests; no past ticket trips it.
