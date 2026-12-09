@@ -7086,12 +7086,13 @@
    "match": "Portsmouth at Preston North End",
    "p": 0.9376,
    "p_model": 0.9315,
+   "score": "Portsmouth 1 - Preston North End 0",
    "spec": {
     "line": 2.5,
     "t": "nomargin",
     "team": "Portsmouth"
    },
-   "status": "open"
+   "status": "won"
   },
   "efl1:401880102|Under 5.5 goals": {
    "away": "Portsmouth",
@@ -7103,11 +7104,12 @@
    "match": "Portsmouth at Preston North End",
    "p": 0.9651,
    "p_model": 0.9616,
+   "score": "Portsmouth 1 - Preston North End 0",
    "spec": {
     "line": 5.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "won"
   },
   "efl1:401880103|No \u00b7 Stoke City wins by over 2.5 goals": {
    "away": "Stoke City",
@@ -7119,12 +7121,13 @@
    "match": "Stoke City at Lincoln City",
    "p": 0.9329,
    "p_model": 0.9263,
+   "score": "Stoke City 0 - Lincoln City 2",
    "spec": {
     "line": 2.5,
     "t": "nomargin",
     "team": "Stoke City"
    },
-   "status": "open"
+   "status": "won"
   },
   "efl1:401880103|Under 4.5 goals": {
    "away": "Stoke City",
@@ -7136,11 +7139,12 @@
    "match": "Stoke City at Lincoln City",
    "p": 0.9032,
    "p_model": 0.8937,
+   "score": "Stoke City 0 - Lincoln City 2",
    "spec": {
     "line": 4.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "won"
   },
   "efl1:401880103|Under 5.5 goals": {
    "away": "Stoke City",
@@ -7152,11 +7156,12 @@
    "match": "Stoke City at Lincoln City",
    "p": 0.9629,
    "p_model": 0.9592,
+   "score": "Stoke City 0 - Lincoln City 2",
    "spec": {
     "line": 5.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "won"
   },
   "efl1:401880104|Under 4.5 goals": {
    "away": "Bristol City",
@@ -68985,7 +68990,7 @@
    "logged": "2026-12-09T00:04",
    "n": 2,
    "prob": 0.8112,
-   "status": "open"
+   "status": "won"
   },
   "20261209:2:2": {
    "fair": 1.22,
