@@ -63,6 +63,12 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
   Study: at -186..-400 those legs won 462/647, short of price in both halves (README, tools/cushion_study.py).
 - Favourite moneylines where the game case is plain (rest, absences, goalie, matchup) are one decision, no off-by-1.
 
+- Dec 9, user posted a Nov 4 winner I built ($25, 5 legs, +674 boosted, paid $193.58). Box scores (ESPN): Over 205.5 alt
+  total -335 in PHI@DET, final 218 (cleared by 12.5); Boozer 4+ assists -328, had 4 in 33 min (exactly); Caruso o2.5
+  assists -115, had 3 in 20 min; Vassell o2.5 assists -115, had 4 in 36 min; Doncic 6+ assists -328, had 7 in 35 min.
+  Read: the alt total carried real room; all four assist props landed on or one past the line. It cashed, but the props
+  were the Maxey/Okongwu pattern that loses as often -- the win does not loosen the cushion rule. Two -115 legs sat
+  outside today's -186..-400 window. The alt total is a game-total over, now off NBA tickets by rule 34.
 ## Standing rules (from the record so far)
 - (Dec 8 build) College legs: label them with FanDuel's team name ("Nebraska ML -345", not "Nebraska Cornhuskers ML") --
   gambly_link matches by name and refused the ESPN full names. Women's college games are lg "ncaaw" (live_legs grades
