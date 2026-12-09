@@ -189,6 +189,26 @@ def broken(legs):
 NOT_SENT_BY_HAND = ("ticket.json", "ticket_2x.json", "ticket_safe.json", "ticket_safe_2x.json", "ticket_ladder.json")
 
 
+BIG_REC = 40.0   # NFL receiving-yard milestone where the board's record ran short (on watch, Dec 9)
+
+
+def notes(legs):
+    """['note: ...'] that do not block: NFL receiving-yard props at 40+ yards. On watch, not a rule
+    (Dec 9): the board's 40+ receiving lines since Oct 27 cashed 9 of 13 then 12 of 18 (69% / 67%
+    vs 81% stated) while 5-35 yard lines held their price in the first half; found by splitting four
+    markets into line buckets, so it may be chance until more weeks agree."""
+    out = []
+    for L in legs or []:
+        if L.get("lg") == "nfl" and L.get("market") == "Receiving Yards" and not str(L.get("line_text", "")).startswith("u"):
+            try:
+                big = float(L.get("line")) >= BIG_REC
+            except (TypeError, ValueError):
+                continue
+            if big:
+                out.append(f"note: {L.get('label')} -- 40+ receiving lines ran 21 of 31 vs 81% stated; needs a plain case")
+    return out
+
+
 def check(folder):
     """{ticket file: [broken rules]} for every hand-built ticket in the folder (one-game scripts skipped).
     Dec 6: was ticket_script* only -- a combined or window ticket saved under any other name (the Dec 6
@@ -382,6 +402,14 @@ def main(argv):
                         print(f"{c.get('name', '?')}: {x}")
     except (OSError, ValueError):
         pass
+    paths = [argv[1]] if os.path.isfile(argv[1]) else sorted(glob.glob(os.path.join(argv[1], "ticket_script*.json")))
+    for p in paths:
+        try:
+            with open(p) as f:
+                for x in notes(json.load(f)):
+                    print(f"{os.path.basename(p)}: {x}")
+        except (OSError, ValueError):
+            pass
     for name, b in res.items():
         for x in b:
             print(f"{name}: {x}")

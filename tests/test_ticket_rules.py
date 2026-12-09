@@ -142,6 +142,15 @@ class UfcRules(unittest.TestCase):
         self.assertIn("B vs A", w[0])
         self.assertIn("B 8%", w[0])
 
+    def test_big_receiving_note(self):
+        legs = [{"lg": "nfl", "market": "Receiving Yards", "line": 40.0, "line_text": "40+", "label": "Kelce 40+ -182"},
+                {"lg": "nfl", "market": "Receiving Yards", "line": 25.0, "line_text": "25+", "label": "X 25+"},
+                {"lg": "nfl", "market": "Rushing Yards", "line": 60.0, "line_text": "60+", "label": "Y 60+"}]
+        w = R.notes(legs)
+        self.assertEqual(len(w), 1)
+        self.assertIn("Kelce", w[0])
+        self.assertEqual(R.broken(legs[1:]), [])
+
     def test_middle_band_note(self):
         card = {"bouts": [{"a": {"name": "A", "rec": "16-3-0", "ko": "12-1", "sub": "0-1"},
                            "b": {"name": "B", "rec": "12-2-0", "ko": "8-0", "sub": "4-0"}},
