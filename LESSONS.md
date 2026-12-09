@@ -79,6 +79,10 @@ have picked it, you shouldn't have added it."
    chance sat 5+ points above the price they won 66.7% then 70.3% vs 70-72% priced -- no better than the rest.
    A Strong college pick needs a game reason (matchup, absences, rest, form against real teams); "BPI 83 vs 77
    implied" alone keeps it a Lean.
+41. **Heavy home college favourite: Strong case only** (Dec 9 hourly). Home D-I favourites at -300..-400 won
+   25/41 then 31/43 (61% / 72% vs ~77.6% priced), short in both halves, while -186..-299 home favourites ran ahead.
+   A Lean at -300 or shorter at home stays off; candidates.py --ml marks HEAVY HOME. Road -186..-299 favourites
+   also ran short (62% / 65% vs 70%, 41 games): weigh it in the adversarial case.
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -628,3 +632,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-09 07:55, hourly: rule 38 band check -- only 10+ dogs short in both halves (8-9.5 at or above price), cut stays at 10. Shipped: send_gate.near_blowout; candidates.py marks NBA overs at an 8-9.5 spread NEAR 10 so the build keeps a back-up leg; test.
 - 2026-12-09 08:55, hourly: rule 39 coded -- ticket_rules.check flags any player prop on a ticket_script* file (other tickets untouched); test. Morning research: no Strong pick yet for Dec 9 (SFA closest; ECU down to Lean; WSU = Washington State, Pass).
 - 2026-12-09 09:55, hourly: tested the BPI edge our college cases lean on -- no edge (README). Rule 40: BPI above the price is not a Strong reason. SFA today rests partly on it; its case has to stand on game facts at 11:10.
+- 2026-12-09 10:55, hourly: NCAAB favourites by venue x price -- home -300..-400 short both halves (rule 41, Strong only); candidates.py HEAVY HOME note; test. Today: SFA -340 at home is exactly this spot and its case leaned on BPI (rule 40) -- off unless the 11:10 check gives a game-fact Strong case.

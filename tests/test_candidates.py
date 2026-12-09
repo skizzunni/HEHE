@@ -297,6 +297,21 @@ class SlowGameTest(unittest.TestCase):
         self.assertNotIn("SLOW GAME", C.ml_candidates("2026-12-09", rows_fn=lambda d: w, ids_fn=lambda lg, d: {})[0][2])
 
 
+class HeavyHomeTest(unittest.TestCase):
+    def test_rule41_note(self):
+        rows = [dict(lg="ncaab", game="UT Arlington @ Stephen F. Austin", ml={"Stephen F. Austin": ["-340", "r"]},
+                     total={"over": [150.5, "-110", "r"]}),
+                dict(lg="ncaab", game="Coastal Carolina @ East Carolina", ml={"East Carolina": ["-275", "r"]},
+                     total={"over": [150.5, "-110", "r"]}),
+                dict(lg="ncaab", game="Washington State @ Weber State", ml={"Washington State": ["-325", "r"]},
+                     total={"over": [158.5, "-110", "r"]})]
+        out = C.ml_candidates("2026-12-09", rows_fn=lambda d: rows, ids_fn=lambda lg, d: {})
+        notes = {o[1]: o[2] for o in out}
+        self.assertIn("HEAVY HOME", notes["UT Arlington @ Stephen F. Austin"])
+        self.assertNotIn("HEAVY HOME", notes["Coastal Carolina @ East Carolina"])
+        self.assertNotIn("HEAVY HOME", notes["Washington State @ Weber State"])
+
+
 class SinceTest(unittest.TestCase):
     def test_moves_parsed_and_described(self):
         before = C.earlier_prices("## Michigan @ Rutgers (ncaab): Michigan ML -210 (no regular missing)\n"

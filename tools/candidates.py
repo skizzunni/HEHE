@@ -149,6 +149,7 @@ def goalie_state(g, day, goalies):
     return False, ""
 
 
+HEAVY_HOME = -300    # rule 41: home college favourites at -300..-400 short of the price in both halves
 SLOW_TOTAL = 147.5    # rule 37: college favourites in slower games fell short of the price in both halves
 
 ESPN_SPORT = {"nba": "basketball/nba", "nhl": "hockey/nhl", "nfl": "football/nfl",
@@ -318,6 +319,15 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
             tot = ((r.get("total") or {}).get("over") or [None])[0]
             if r["lg"] == "ncaab" and "(W)" not in r["game"] and tot is not None and float(tot) < SLOW_TOTAL:   # men's data only
                 note += f" (SLOW GAME: total {float(tot):g} under {SLOW_TOTAL:g} -- rule 37, Strong case only)"
+            # rule 41 (Dec 9 hourly): home college favourites at -300..-400 won 25/41 then 31/43 (61% / 72% vs ~77.6%
+            # priced) while -186..-299 home favourites ran ahead in both halves -- Strong case only (men's data only)
+            try:
+                heavy = int(str(price).replace("+", "")) <= HEAVY_HOME
+            except ValueError:
+                heavy = False
+            if r["lg"] == "ncaab" and "(W)" not in r["game"] and heavy and " @ " in r["game"] \
+                    and r["game"].split(" @ ")[1].strip() == team:
+                note += " (HEAVY HOME: -300 or shorter at home -- rule 41, Strong case only; not a neutral site? check)"
             if r["lg"] in ("ncaab", "ncaaw") and absences:
                 if r["lg"] not in ids:
                     try:
