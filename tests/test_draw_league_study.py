@@ -78,5 +78,21 @@ class DcSidesTest(unittest.TestCase):
         self.assertIsNone(r["home <75"]["A"])
         self.assertIsNone(d.dc_sides({}))
 
+
+class DcNightsTest(unittest.TestCase):
+    def test_clustered_night_scores_over_one(self):
+        L = {}
+        k = 0
+        for day, results in (("2026-11-01", "WWW"), ("2026-11-02", "LLL"), ("2026-11-20", "WWW"), ("2026-11-21", "WWL")):
+            for r in results:
+                k += 1
+                L[str(k)] = dict(dc=True, date=day, league="ucl", conf=75, status="won" if r == "W" else "lost")
+        out = d.dc_nights(L)
+        self.assertEqual(out["mid"], "2026-11-20")
+        self.assertEqual(out["A"][0], 2)
+        self.assertGreater(out["A"][1], 1)          # 0 and 3 losses on 0.75 each: clustered
+        self.assertEqual(out["A"][2], 1)
+        self.assertIsNone(d.dc_nights({}))
+
 if __name__ == "__main__":
     unittest.main()

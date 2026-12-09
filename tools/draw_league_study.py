@@ -6,6 +6,7 @@ picks scored on the other (both ways). Information only; no pick changes.
     python tools/draw_league_study.py --dc [ledger.json]   # double-chance picks by stated band
     python tools/draw_league_study.py --dc-league [ledger.json]   # by league, halves
     python tools/draw_league_study.py --dc-side [ledger.json]     # home / away, halves
+    python tools/draw_league_study.py --dc-nights [ledger.json]   # same-night clustering
 
 2026-11-13: rejected (README) -- the sign flips between halves and the
 flagged leagues barely overlap.
@@ -153,7 +154,49 @@ def dc_sides(L, cut=75):
     return out
 
 
+def dc_nights(L, min_k=3):
+    """Do double-chance losses cluster on one league's night? Groups of min_k+ picks
+    sharing a date and league, by date half: {"A"/"B": [groups, dispersion, all-won,
+    all-won expected]}. Dispersion = sum((lost - expected)^2) / sum(p(1-p)): 1 means
+    the picks behave as independent, over 1 means losses come together. 2026-12-09:
+    0.77 / 0.75, no clustering (README)."""
+    vs = [v for v in L.values() if isinstance(v, dict) and v.get("dc")
+          and v.get("status") in ("won", "lost") and v.get("date")]
+    days = sorted({v["date"] for v in vs})
+    if len(days) < 2:
+        return None
+    mid = days[len(days) // 2]
+    out = {"mid": mid}
+    for h in ("A", "B"):
+        g = {}
+        for v in vs:
+            if (v["date"] < mid) == (h == "A"):
+                g.setdefault((v["date"], v.get("league")), []).append(v)
+        n = num = den = 0.0
+        won = exp = 0.0
+        for s in g.values():
+            if len(s) < min_k:
+                continue
+            p = [(v.get("conf") or 0) / 100 for v in s]
+            lost = sum(v["status"] == "lost" for v in s)
+            e = sum(1 - q for q in p)
+            num += (lost - e) ** 2
+            den += sum(q * (1 - q) for q in p)
+            won += lost == 0
+            pr = 1.0
+            for q in p:
+                pr *= q
+            exp += pr
+            n += 1
+        out[h] = [int(n), round(num / den, 2) if den else None, int(won), round(exp, 1)]
+    return out
+
+
 if __name__ == "__main__":
+    if "--dc-nights" in sys.argv:
+        args = [a for a in sys.argv[1:] if a != "--dc-nights"]
+        print(json.dumps(dc_nights(json.load(open(args[0] if args else "ledger.json"))), indent=1))
+        sys.exit(0)
     if "--dc-side" in sys.argv:
         args = [a for a in sys.argv[1:] if a != "--dc-side"]
         print(json.dumps(dc_sides(json.load(open(args[0] if args else "ledger.json"))), indent=1))
