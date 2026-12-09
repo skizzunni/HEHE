@@ -62,6 +62,11 @@ have picked it, you shouldn't have added it."
    (Nov 3-Dec 8, DraftKings close): posted total under 147.5 won 55/81 then 55/85 vs 72% priced, short in both
    halves; 147.5 and up level with the price. A Lean college favourite in a game posted under 147.5 stays off the
    ticket; a Strong one says why pace does not let the dog hang around. candidates.py --ml marks SLOW GAME.
+38. **No NBA player over on a 10+ point underdog** (Dec 9 audit E; Davion Mitchell 20+ P+A -330 sat the last
+   4:13 of a 28-point loss, one short). Board NBA player overs Oct 27-Dec 8 by the DraftKings spread, split Nov 11:
+   on a 10+ underdog won 122/155 then 128/163 (78.7% / 78.5% vs 84% stated); on a 10+ favourite 85% / 80% vs 84%;
+   everything else at the price. send_gate.blowout_flags (checklist item 4) now stops it, at the final check too,
+   on the current spread -- so a star ruled Out that turns his team into a 10+ dog takes his teammates' overs off.
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -607,3 +612,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-09 05:55, hourly: daily_review TRAILING on UFC "doesn't go the distance" (10/17 vs 80% stated). Split by the more-stopped fighter (ESPN career, less the bout): 20%+ 7/9, 10-20% 2/7, under 10% 1/1. On watch (README). Shipped: ticket_rules.ufc_middle notes finish legs in the 10-20% band and KO/sub method legs vs an opponent stopped under 20%; tests. It flags Pinas by KO/TKO -340: Ewert stopped 1 of 11 (9%, a 58-second KO in March). Weigh at Friday's build -- Pinas to win (-1000, parlay only) does not carry that risk.
 - 2026-12-09 06:25, D tool reliability (Dec 8 slate): live_legs given a ticket file (not its folder) printed nothing at all -- a silent gap in the "how we looking" answer; lineup_watch and pregame_brief crashed with a raw traceback on a slate path. prop_hits --ticket and ticket_rules ran clean. Shipped: live_legs reads a ticket file's folder and says "no ticket_script legs found" instead of silence; build_ticket.resolve_day reads the date from a work/slate_<mon><dd> path (nearest year) and names the accepted forms on bad input; lineup_watch goes through resolve_day; tests.
 - 2026-12-09 06:55, hourly: Prop Locks NFL TRAILING (17/28) split by market -- receiving yards 12/20 is most of it. Board pool by line: receiving 40+ short in both halves (9/13, 12/18 vs 81%); other markets and lines no pattern. On watch (README). Shipped: ticket_rules.notes prints 40+ NFL receiving legs on a ticket (no block); test. It would have flagged Kelce, Mumpfield and Rice 40+ on the Dec 3 ticket.
+- 2026-12-09 07:25, E checklist gaps: the Dec 7 Davion Mitchell loss (team blown out, benched late, one short) had no check -- item 4 stopped overs on a 10+ favourite and unders on a 10+ dog, not overs on a 10+ dog. Studied 2,910 board NBA player overs with ESPN spreads: 10+ dog overs 78.7% / 78.5% vs 84% stated in both halves; adopted as rule 38. Shipped: send_gate.blowout_flags stops them; test.

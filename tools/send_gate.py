@@ -197,6 +197,10 @@ def blowout_flags(legs, summary=_summary):
             out.append(f"blowout: {L.get('label')} -- {fav} is favoured by {pts:g}: no player over on a 10+ favourite (item 4)")
         elif not mine and under:
             out.append(f"blowout: {L.get('label')} -- his team is a {pts:g}-point underdog: no player under on a 10+ dog (item 4)")
+        elif not mine and not under:
+            # rule 38 (Dec 9 audit E, Davion Mitchell 20+ P+A, sat the last 4:13 of a 28-point loss): board NBA
+            # player overs on a 10+ underdog won 78.7% then 78.5% vs 84% stated (318, split Nov 11)
+            out.append(f"blowout: {L.get('label')} -- his team is a {pts:g}-point underdog: no player over on a 10+ dog (rule 38)")
     return out
 
 

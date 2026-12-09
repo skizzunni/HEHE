@@ -51,10 +51,10 @@ class RosterTest(unittest.TestCase):
             C.main(["candidates.py", "2026-12-07"], lambda d: g, lambda *a: "ok",
                    lambda lg, gid: {"pickcenter": [{"details": "OKC -12.5"}]})
         out = buf.getvalue()
-        self.assertIn("Zach LaVine", out)
+        self.assertNotIn("Zach LaVine", out)   # over on a 12.5-point underdog (rule 38)
         self.assertNotIn("Gilgeous", out)      # over on a 12.5-point favourite
         self.assertNotIn("Traded Guy", out)    # on neither roster
-        self.assertIn("1 of 3 props", out)
+        self.assertIn("0 of 3 props", out)
 
 
 class GoalieTest(unittest.TestCase):

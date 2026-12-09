@@ -92,9 +92,11 @@ class BlowoutTest(unittest.TestCase):
                  "line_text": "U15.5"},
                 {"label": "Murray: 20+ Points -250", "lg": "nba", "id": "1", "player": "Murray", "team": "SAC", "line_text": "20+"}]
         f = G.blowout_flags(legs, lambda lg, gid: self.S)
-        self.assertEqual(len(f), 2)
+        self.assertEqual(len(f), 3)
         self.assertIn("SGA", f[0])
         self.assertIn("Sabonis", f[1])
+        self.assertIn("Murray", f[2])
+        self.assertIn("rule 38", f[2])
 
     def test_small_spread_and_unparsed(self):
         leg = [{"label": "X: 20+ -250", "lg": "nba", "id": "1", "player": "X", "team": "GS"}]
