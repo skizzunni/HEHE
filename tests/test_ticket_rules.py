@@ -142,6 +142,18 @@ class UfcRules(unittest.TestCase):
         self.assertIn("B vs A", w[0])
         self.assertIn("B 8%", w[0])
 
+    def test_rule39_no_props_on_script_ticket(self):
+        legs = [{"lg": "nhl", "id": "1", "kind": "ml", "team": "DAL", "label": "Dallas ML -198", "price": "-198"},
+                {"lg": "nba", "id": "2", "kind": "prop", "player": "X", "label": "X: 20+ Points -250", "price": "-250"}]
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("ticket_script.json", "ticket_safe.json"):
+                with open(os.path.join(d, n), "w") as f:
+                    json.dump(legs, f)
+            got = R.check(d)
+        self.assertEqual([x for x in got["ticket_script.json"] if x.startswith("rule 39")],
+                         ["rule 39: player prop on the script ticket (X: 20+ Points -250) -- props are off until one beats its price"])
+        self.assertFalse(any(x.startswith("rule 39") for x in got.get("ticket_safe.json", [])))
+
     def test_big_receiving_note(self):
         legs = [{"lg": "nfl", "market": "Receiving Yards", "line": 40.0, "line_text": "40+", "label": "Kelce 40+ -182"},
                 {"lg": "nfl", "market": "Receiving Yards", "line": 25.0, "line_text": "25+", "label": "X 25+"},

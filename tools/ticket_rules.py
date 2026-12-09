@@ -226,6 +226,10 @@ def check(folder):
         except (OSError, ValueError):
             continue
         b = broken(legs)
+        # rule 39 (Dec 9): our own prop legs went 54/95 (57% vs 65% priced) -- the script ticket sends none
+        if name.startswith("ticket_script"):
+            b += [f"rule 39: player prop on the script ticket ({L.get('label', '?')}) -- props are off until one beats its price"
+                  for L in legs if L.get("player") or L.get("kind") == "prop"]
         if b:
             res[name] = b
     return res
@@ -413,7 +417,7 @@ def main(argv):
     for name, b in res.items():
         for x in b:
             print(f"{name}: {x}")
-    print("tickets OK by every coded rule (12, 13, 15, 23, 28, 31, 32, 33, same/opposite script, UFC 12/19/20)" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
+    print("tickets OK by every coded rule (12, 13, 15, 23, 28, 31, 32, 33, 36, 39, same/opposite script, UFC 12/19/20)" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
     return 1 if res else 0
 
 
