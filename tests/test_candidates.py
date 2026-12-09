@@ -210,5 +210,38 @@ class EspnIdsTest(unittest.TestCase):
         self.assertEqual(C.espn_ids("nba", "2026-12-08", get=lambda u: None), {})
 
 
+class LineCandidatesTest(unittest.TestCase):
+    """--lines: spreads, totals, alternates and team totals in the -186..-400 window; rule 34 on NBA."""
+
+    def run_lines(self, lg, alts):
+        rows = [dict(lg=lg, game="A @ B", spread={"A": [7.5, "-110", "r"], "B": [-7.5, "-110", "r"]},
+                     total={"over": [220.5, "-110", "r"], "under": [220.5, "-110", "r"]})]
+        book = {lg: [dict(away="A", home="B", id="1")]}
+        return C.line_candidates("2026-12-09", rows_fn=lambda d, b: rows, book_fn=lambda: book,
+                                 alts_fn=lambda g: alts)
+
+    def test_window_and_rule34(self):
+        alts = [("total", None, "over", 200.5, "r", "-300", "Alternate Total Points: Over 200.5"),
+                ("total", None, "under", 240.5, "r", "-250", "Alternate Total Points: Under 240.5"),
+                ("teamtotal", "B", "over", 100.5, "r", "-220", "Home Team Alternate Total: Over 100.5"),
+                ("spread", "A", None, 15.5, "r", "-600", "Alternate Spread: A +15.5"),
+                ("spread", "B", None, -2.5, "r", "-190", "Alternate Spread: B -2.5")]
+        (lg, game, n, xs), = self.run_lines("nba", alts)
+        self.assertEqual(n, 5)
+        self.assertFalse(any("Over 200.5" in x for x in xs))          # rule 34
+        self.assertTrue(any("Under 240.5 -250" in x for x in xs))
+        self.assertTrue(any("Home Team Alternate Total: Over 100.5" in x for x in xs))
+        self.assertFalse(any("+15.5" in x for x in xs))                # -600 past rule 15
+        self.assertFalse(any("-110" in x for x in xs))                 # main lines out of window
+        self.assertTrue(any("B -2.5 -190" in x and "NEAR EDGE" in x for x in xs))
+
+    def test_nhl_game_over_kept_and_no_alts(self):
+        alts = [("total", None, "over", 4.5, "r", "-250", "Alternate Total Goals: Over 4.5")]
+        (_, _, n, xs), = self.run_lines("nhl", alts)
+        self.assertEqual(xs, ["Alternate Total Goals: Over 4.5 -250"])
+        (_, _, n, xs), = self.run_lines("ncaab", [])
+        self.assertEqual((n, xs), (0, []))
+
+
 if __name__ == "__main__":
     unittest.main()

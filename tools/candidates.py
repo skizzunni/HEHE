@@ -26,6 +26,7 @@ goalie for NHL, blowout minutes). Dec 7 pre-work did this by hand for 251 props 
 
     python3 tools/candidates.py 2026-12-07 > work/slate_dec07/candidates.txt
     python3 tools/candidates.py 2026-12-07 --player "Ryan Flournoy"   # every line of his in the window, and why
+    python3 tools/candidates.py 2026-12-09 --lines     # spreads, totals, alternates, team totals in the window
     python3 tools/candidates.py 2026-12-08 --ml        # moneylines in the window, goalie state, NEAR EDGE
                                                                     # each one fails (a leg's price drifted out)
 """
@@ -224,6 +225,48 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
     return out
 
 
+def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None):
+    """Every non-moneyline game line inside -186..-400 (Dec 9, user: "think about all lines"): the main
+    spread and total, alternate spreads and totals, and team totals, from FanDuel. Rule 34 (no NBA
+    game-total over) is applied; each line is a candidate, not a pick. Alternates are posted on game
+    day, so a night-before run says how many alternates each game has (0 = not posted yet)."""
+    import slate_prices
+    import fanduel as F
+    rows_fn = rows_fn or slate_prices.rows
+    book = (book_fn or F.load)()
+    alts_fn = alts_fn or F.load_alts
+    by_game = {}
+    for lg in ("nba", "nhl", "nfl", "ncaaf", "ncaab"):
+        for g in book.get(lg) or []:
+            by_game[(lg, f'{g["away"]} @ {g["home"]}')] = g
+    out = []
+    for r in rows_fn(day, book):
+        lg, game = r["lg"], r["game"]
+        found = []
+        for team, (line, price, _ref) in (r.get("spread") or {}).items():
+            found.append((price, f"{team} {line:+g} {price}", False))
+        for side, (line, price, _ref) in (r.get("total") or {}).items():
+            found.append((price, f"{side.title()} {line:g} {price}", side == "over"))
+        g = by_game.get((lg, game)) or {}
+        try:
+            alts = alts_fn(g) if g else []
+        except Exception:
+            alts = []
+        for kind, _team, side, _line, _ref, price, where in alts:
+            found.append((price, f"{where} {price}", kind == "total" and side == "over"))
+        keep = []
+        for price, text, game_over in found:
+            p = _price(price)
+            if p is None or not (T.FILLER <= p <= T.MID):
+                continue
+            if lg == "nba" and game_over:
+                continue                                         # rule 34: no NBA game-total over
+            keep.append((p, text + near_edge(price)))
+        keep.sort(key=lambda x: -x[0])
+        out.append((lg, game, len(alts), [t for _, t in keep]))
+    return out
+
+
 def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None):
     import build_ticket as B
     day = B.resolve_day(argv[1] if len(argv) > 1 else None)
@@ -233,6 +276,17 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
     if floor:
         print(f"--cushion: lines from {CUSHION_FLOOR} to {T.MID}, past rule 15's {T.FILLER} -- the user's call; "
               "cushion legs past -400 won 358/426 against about 88% priced (README 2026-12-08)")
+    if "--lines" in argv:
+        found = line_candidates(day)
+        print("Spreads, totals, alternates and team totals inside the -186..-400 window (rules 15/32; rule 34 "
+              "drops NBA game-total overs). Each still needs a matchup reason -- candidates, not picks")
+        for lg, game, n_alt, xs in found:
+            print(f"## {game} ({lg}): {len(xs)} line(s); {n_alt} alternate line(s) posted"
+                  + ("" if n_alt else " -- alternates not posted yet, run again on game day"))
+            for x in xs:
+                print(f"   {x}")
+        print(f"{sum(len(x) for *_, x in found)} line(s) in the window")
+        return 0
     if "--ml" in argv:
         found = ml_candidates(day, goalies=goalies, injuries=lambda gid: out_list(gid, summary))
         print("Moneylines inside the -186..-400 window (rules 15/32). Each still needs a matchup reason "

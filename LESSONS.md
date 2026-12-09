@@ -43,6 +43,14 @@ have picked it, you shouldn't have added it."
    twice). The board's Locks, NBA game-total overs: 24/35 then 22/35 against 26.3 / 26.5 stated -- short in both
    halves; NBA unders 26/29 then 23/30 against 21.8 / 22.7 -- ahead in both. Take the under or a side. Coded:
    ticket_rules.py "rule 34" (so send_gate stops it). The board's own Locks are not changed by this rule.
+
+35. **One Gambly link per ticket, every line considered** (Dec 9, user: "for script and UFC, it's just one Gambly link
+   for all the picks ... you're not limited to just money lines ... think about all lines ... Do not mess this up").
+   The script ticket goes out as ONE Gambly link holding every leg; the UFC ticket as ONE Gambly link holding every
+   UFC pick. The build looks at every line in the window before choosing: moneylines (candidates.py --ml), player
+   props (candidates.py), and spreads, totals, alternates and team totals (candidates.py --lines; alternates post
+   on game day, so the night-before run is re-done at the morning check). For UFC: moneyline, method, goes the
+   distance and total rounds. A line type is skipped only by a written rule (31, 34, 15/32), never by habit.
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
