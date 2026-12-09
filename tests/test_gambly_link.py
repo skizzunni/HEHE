@@ -190,6 +190,47 @@ class GamblyLink(unittest.TestCase):
     def test_links_reach_the_tabs(self):
         self._tmp(_links)
 
+    def test_spread_number_is_checked(self):
+        # Dec 9 audit D: the team's selection id is the same on every spread line, so the number decides
+        sj = {"label": "San Jose Sharks +1.5 -220", "kind": "spread", "line": 1.5, "price": "-220",
+              "fd": "736.200941467:25615"}
+        w = G.want(sj)
+        self.assertEqual((w["points"], w["side"]), (1.5, "spread"))
+        ok = slip([("San Jose Sharks", -220.0, 1.5, "n/a", "42.631:25615")])
+        self.assertEqual(G.check(ok, [sj]), "")
+        alt = slip([("San Jose Sharks", -205.0, 2.5, "n/a", "42.631:25615")])
+        self.assertIn("not on the slip", G.check(alt, [sj]))
+        fav = {"label": "East Carolina -3.5 -250", "kind": "spread", "price": "-250"}
+        self.assertEqual(G.want(fav)["points"], 3.5)
+
+    def test_ufc_method_play(self):
+        def go(d):
+            card = d / "ufc.json"
+            bout = {"a": {"name": "Chris Ewert", "price": "+600", "ref": "1:1"},
+                    "b": {"name": "Damian Pinas", "price": "-1000", "ref": "1:2"},
+                    "markets": {"method": [["Damian Pinas by KO/TKO", "-340", "736.201454089:89322107"],
+                                           ["Damian Pinas by Points", "+1100", "736.201454089:89322098"]]}}
+            card.write_text(json.dumps({"cards": [{"id": "9", "bouts": [bout]}]}))
+            asked = []
+
+            def run(ask, legs):
+                asked.append((ask, legs))
+                return None, "test", {}
+            orig = G.link
+            G.link = lambda ask, legs, run=None, within=None: run_(ask, legs)
+            run_ = run
+            try:
+                G.ufc("9", "Core", ["Damian Pinas:ko", "Damian Pinas:points"], picks_path=str(d / "p.json"),
+                      card_path=str(card))
+            finally:
+                G.link = orig
+            ask, legs = asked[0]
+            self.assertIn("Damian Pinas to win by KO/TKO vs Chris Ewert", ask)
+            self.assertIn("Damian Pinas to win by decision vs Chris Ewert", ask)
+            self.assertEqual([(L["ref"], L["price"]) for L in legs],
+                             [("736.201454089:89322107", "-340"), ("736.201454089:89322098", "+1100")])
+        self._tmp(go)
+
 
 if __name__ == "__main__":
     unittest.main()

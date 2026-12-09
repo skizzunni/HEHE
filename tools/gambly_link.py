@@ -11,7 +11,8 @@ available. Gambly can build shareable links".
     python3 tools/gambly_link.py refresh work/slate_dec04
         -> rebuilds every script ticket's link (again before the first game)
     python3 tools/gambly_link.py ufc-refresh <ESPN event id>
-    python3 tools/gambly_link.py ufc <ESPN event id> "<label>" "Fighter A" "Fighter B" ...
+    python3 tools/gambly_link.py ufc <ESPN event id> "<label>" "Fighter A" "Fighter B:ko" "Fighter C:points" ...
+        (a play after ':' -- distance / no-distance / under-1.5 / over-2.5 / ko / sub / points)
         -> asks for those fighters to win (vs their opponent on data/ufc.json) on FanDuel and stores the link in
            data/ufc_picks.json under "_links" for that card (UFC tab)
     python3 tools/gambly_link.py ask "<request>" <legs> [name ...]
@@ -144,6 +145,14 @@ def want(L):
     m = re.search(r"\b(over|under)\s+(\d+(?:\.\d+)?)", s, re.I)
     if m:
         w["points"], w["side"] = float(m.group(2)), m.group(1).lower()
+    # a spread / puck line ("San Jose Sharks +1.5 -220"): the slip must carry the same number. The team's
+    # selection id is the same on the main and every alternate spread (Dec 9 audit D), so without this an
+    # alternate -3.5 leg would pass against a slip holding the main -7.5
+    if L.get("kind") == "spread" or (L.get("line") is not None and "points" not in w):
+        m = re.search(r"\s([+-]\d{1,2}(?:\.\d)?)\s+[+-]\d{3,4}\b", s)
+        line = float(m.group(1)) if m else L.get("line")
+        if line is not None:
+            w["points"], w["side"] = abs(float(line)), "spread"
     return w
 
 
@@ -176,8 +185,13 @@ def check(saved, legs, within=WITHIN_H):
     bad = []
 
     def line_ok(w, g):
-        return w.get("points") is None or (g["points"] is not None and abs(float(g["points"]) - w["points"]) < 0.01
-                                           and (g["side"] or "").lower() == w["side"])
+        if w.get("points") is None:
+            return True
+        if g["points"] is None:
+            return False
+        if w.get("side") == "spread":                 # Gambly gives the number ("points": 1.5), side "n/a"
+            return abs(abs(float(g["points"])) - w["points"]) < 0.01
+        return abs(float(g["points"]) - w["points"]) < 0.01 and (g["side"] or "").lower() == w["side"]
 
     def named(w, g):
         # a player/team leg: its last name is in the slip's name; a game total
@@ -301,6 +315,12 @@ def opponent(event, name, card_path=UFC):
 
 
 DISTANCE = {"distance": ("Yes", "goes the distance"), "no-distance": ("No", "does not go the distance")}
+METHOD = {"ko": ("KO/TKO", "KO/TKO"), "sub": ("Submission", "submission"), "points": ("Points", "decision")}
+
+
+def U_same(row, want_text):
+    """'Damian Pinas by KO/TKO' row vs the asked fighter + method, accents and case folded."""
+    return _fold(row).lower() == _fold(want_text).lower()
 
 
 def ufc(event, label, fighters, run=None, picks_path=PICKS, card_path=None):
@@ -308,7 +328,7 @@ def ufc(event, label, fighters, run=None, picks_path=PICKS, card_path=None):
     # moneyline" from a 2-leg UFC slip on Dec 4 and matched both this way
     # "Fighter:distance" / "Fighter:no-distance" is the whole-fight distance bet
     # for that fighter's bout (user, Dec 4: close fights get a method/distance play;
-    # Gambly builds FanDuel's distance market but not "fight ends by KO/TKO")
+    # Gambly builds the distance market; method of victory too since Dec 9 -- see METHOD)
     texts, legs = [], []
     for f in fighters:
         name, _, play = f.partition(":")
@@ -318,6 +338,15 @@ def ufc(event, label, fighters, run=None, picks_path=PICKS, card_path=None):
             hit = next((r for r in ((me.get("_bout") or {}).get("markets") or {}).get("distance") or [] if r[0] == row), None)
             texts.append(f"{name} vs {o} fight {words}")
             legs.append(dict(name=f"{name} vs {o}", ref=hit[2] if hit else None, price=hit[1] if hit else None))
+            continue
+        if play in METHOD:
+            # "Fighter:ko" / ":sub" / ":points" -- method of victory (Dec 9 audit D: Gambly now builds it;
+            # "Damian Pinas to win by KO/TKO vs Chris Ewert" matched FanDuel's -340 selection)
+            row, words = METHOD[play]
+            hit = next((r for r in ((me.get("_bout") or {}).get("markets") or {}).get("method") or []
+                        if U_same(r[0], f"{name} by {row}")), None)
+            texts.append(f"{name} to win by {words} vs {o}" if o else f"{name} to win by {words}")
+            legs.append(dict(name=name, ref=hit[2] if hit else None, price=hit[1] if hit else None))
             continue
         if play.startswith(("under-", "over-")):
             # "Fighter:under-1.5" -- the bout's total rounds (user, Dec 5: no -500 "doesn't go
