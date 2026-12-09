@@ -3946,6 +3946,11 @@ function drawScripts(){
     panel.innerHTML = '<p class="empty">Loading the script tickets&hellip;</p>';
     return loadScripts();
   }
+  if(SCRERR === null && SCR && SCR.none){
+    // Dec 9: a day with no Strong leg posts "no ticket" with the reason, not yesterday's ticket
+    panel.innerHTML = '<p class="empty"><strong>No ticket today (' + esc(SCR.day) + ').</strong> ' + esc(SCR.none) + '</p>';
+    return;
+  }
   if(SCRERR !== null || !(SCR.tickets || []).length){
     panel.innerHTML = '<p class="empty">' + (SCRERR === null && SCR && SCR.day ? 'No open script tickets.' : 'No script tickets posted yet today.') + '</p>';
     return;
@@ -3956,8 +3961,8 @@ function drawScripts(){
   const etDay = new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York", month: "2-digit", day: "2-digit"})
     .format(new Date()).replace("/", "-");
   const old = SCR.day && SCR.day !== etDay;
-  panel.innerHTML = '<div class="scrinfo">' + (old ? '<p class="note"><strong>Today&rsquo;s script is not posted yet</strong> &mdash; it posts '
-      + 'from about 8:30 AM ET and is final by 12 PM ET. Below: the last script tickets (' + esc(SCR.day) + ') and how they finished.</p>' : '')
+  panel.innerHTML = '<div class="scrinfo">' + (old ? '<p class="note"><strong>Today&rsquo;s ticket is not posted yet</strong> &mdash; it is sent '
+      + 'once, final, by 4:00 PM ET. Below: the last script tickets (' + esc(SCR.day) + ') and how they finished.</p>' : '')
     + '<p class="note">Script tickets for ' + esc(SCR.day) + ' (posted '
     + esc(etTime(SCR.built)) + (SCR.graded ? '; results updated ' + esc(etTime(SCR.graded)) : '') + ').</p>'
     // every script player checked against the injury report at that time:

@@ -315,6 +315,17 @@ class LivePrevTest(unittest.TestCase):
         self.assertEqual(len(d["tickets"]), 2)
 
 
+class NoneDayTest(unittest.TestCase):
+    def test_no_ticket_day_keeps_record(self):
+        import datetime as dt, tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"day": "12-08", "record": [{"day": "12-08", "result": "won"}]}, f)
+        d = P.none_day("work/slate_dec09", "No leg reached Strong.", f.name, now=dt.datetime(2026, 12, 9, 20, 55, tzinfo=dt.timezone.utc))
+        os.unlink(f.name)
+        self.assertEqual((d["day"], d["tickets"], d["none"]), ("12-09", [], "No leg reached Strong."))
+        self.assertEqual(d["record"], [{"day": "12-08", "result": "won"}])
+
+
 class UngradableTest(unittest.TestCase):
     def test_leg_without_grading_fields_is_named(self):
         ok = {"label": "A: 20+ Points", "lg": "nba", "id": "1", "kind": "prop", "player": "A", "market": "Points"}

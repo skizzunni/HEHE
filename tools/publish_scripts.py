@@ -650,6 +650,23 @@ def blocked(folder):
     return res
 
 
+def none_day(folder, reason, prev_path=None, now=None):
+    """scripts.json for a day with no ticket: the day, the reason in one line, and the script record carried
+    over from the last file so the tab still shows it. Dec 9: without this the tab kept showing yesterday's
+    ticket as if it were today's."""
+    try:
+        with open(prev_path) as f:
+            prev = json.load(f)
+    except (OSError, ValueError, TypeError):
+        prev = {}
+    m = re.search(r"slate_([a-z]{3})(\d{2})", os.path.basename(os.path.normpath(folder)))
+    months = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+    day = f"{months.index(m.group(1)) + 1:02d}-{m.group(2)}" if m and m.group(1) in months else ""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    return {"day": day, "built": now.strftime("%Y-%m-%d %H:%M UTC"), "tickets": [], "none": str(reason),
+            "record": prev.get("record") or [], "injuries": None, "misses": []}
+
+
 def main(argv):
     if "--live" in argv:                       # the board build: python3 publish_scripts.py --live IN --out OUT
         src = argv[argv.index("--live") + 1]
@@ -666,6 +683,11 @@ def main(argv):
         return d
     folder = argv[1]
     out = argv[argv.index("--out") + 1] if "--out" in argv else os.path.join(os.path.dirname(HERE), "data", "scripts.json")
+    if "--none" in argv:                       # no leg reached Strong today: say so on the tab (Dec 9)
+        d = none_day(folder, argv[argv.index("--none") + 1], out)
+        json.dump(d, open(out, "w"), indent=1)
+        print(f"wrote {out}: no ticket for {d['day']}")
+        return d
     bad = {} if "--force" in argv else blocked(folder)
     if bad:
         for n, b in bad.items():
