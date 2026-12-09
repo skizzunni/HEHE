@@ -467,7 +467,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
             if not why:
                 nt = " (team unknown: blowout check not run -- save team before send)" \
                     if lg == "nba" and not L.get("team") else ""
-                passed.append((L.get("room"), L["label"] + near_edge(L["price"]) + nt + note))
+                passed.append((L.get("room"), L["label"] + near_edge(L["price"]) + G.near_blowout(L, summary) + nt + note))
             elif who:
                 print(f"   fails: {L['label']} -- {why}")
         passed.sort(key=lambda x: -999 if x[0] is None else -x[0])

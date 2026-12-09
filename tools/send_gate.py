@@ -171,6 +171,29 @@ def spread_of(summary):
     return None, None
 
 
+NEAR_BLOWOUT = 8   # a spread this big can reach 10 by the start (rule 38 / item 4)
+
+
+def near_blowout(L, summary=_summary):
+    """' (NEAR 10: ...)' for an NBA player over whose game spread is 8-9.5 points, else ''. Item 4 and rule 38
+    stop overs at 10+ on either side at the final check, on the CURRENT spread; a leg built at 8.5-9.5 can be
+    taken off at tip by one injury report (Dec 7: Giannis ruled Out at the final report; Mitchell's game turned into a 28-point blowout).
+    Board overs at 8-9.5 held their price (dog 83.3% / 87.2%, favourite 80.4% / 93.0% vs ~84%), so this is a
+    warning to have a back-up leg, not a stop."""
+    if L.get("lg") != "nba" or not L.get("player") or not L.get("id"):
+        return ""
+    import prop_hits as _PH
+    if _PH.is_under(L):
+        return ""
+    try:
+        fav, pts = spread_of(summary("nba", str(L["id"]).split(":")[-1]))
+    except Exception:
+        return ""
+    if fav and NEAR_BLOWOUT <= pts < BLOWOUT:
+        return f" (NEAR 10: {fav} -{pts:g}; a move to 10 takes this over off at the final check -- have a back-up)"
+    return ""
+
+
 def blowout_flags(legs, summary=_summary):
     """Checklist item 4 on NBA player legs saved with their team."""
     out, cache = [], {}

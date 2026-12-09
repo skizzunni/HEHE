@@ -98,6 +98,14 @@ class BlowoutTest(unittest.TestCase):
         self.assertIn("Murray", f[2])
         self.assertIn("rule 38", f[2])
 
+    def test_near_blowout_note(self):
+        L = {"label": "Murray: 20+ Points -250", "lg": "nba", "id": "1", "player": "Murray", "team": "SAC", "line_text": "20+"}
+        self.assertIn("NEAR 10", G.near_blowout(L, lambda lg, gid: {"pickcenter": [{"details": "OKC -9.5"}]}))
+        self.assertEqual(G.near_blowout(L, lambda lg, gid: {"pickcenter": [{"details": "OKC -6.5"}]}), "")
+        self.assertEqual(G.near_blowout(L, lambda lg, gid: {"pickcenter": [{"details": "OKC -12.5"}]}), "")
+        U = dict(L, label="Murray: Under 20.5 Points", line_text="U20.5")
+        self.assertEqual(G.near_blowout(U, lambda lg, gid: {"pickcenter": [{"details": "OKC -9.5"}]}), "")
+
     def test_small_spread_and_unparsed(self):
         leg = [{"label": "X: 20+ -250", "lg": "nba", "id": "1", "player": "X", "team": "GS"}]
         self.assertEqual(G.blowout_flags(leg, lambda lg, gid: {"pickcenter": [{"details": "GS -3.5"}]}), [])
