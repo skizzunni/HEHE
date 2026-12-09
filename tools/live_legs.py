@@ -345,8 +345,16 @@ def main(argv, get=fetch):
     if len(argv) < 2:
         print(__doc__)
         return 2
+    folder = argv[1]
+    if os.path.isfile(folder):                   # Dec 9 audit D: a ticket file printed nothing at all
+        folder = os.path.dirname(folder) or "."
+    found = legs(folder)
+    if not found:
+        print(f"no ticket_script*.json legs found in {folder}")
+        return 1
+    argv = [argv[0], folder] + argv[2:]
     cache, state_of = {}, {}
-    for L in legs(argv[1]):
+    for L in found:
         k = (L["lg"], str(L["id"]))
         try:
             cache.setdefault(k, get(*k))

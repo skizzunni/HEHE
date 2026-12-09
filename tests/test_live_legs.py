@@ -208,5 +208,22 @@ class LegKeyTest(unittest.TestCase):
         self.assertEqual(L.leg_key({"label": "Odd leg -200"}), "Odd leg")
 
 
+class MainPaths(unittest.TestCase):
+    def test_ticket_file_reads_its_folder_and_empty_folder_says_so(self):
+        import io, json, tempfile, contextlib
+        with tempfile.TemporaryDirectory() as d:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(L.main(["x", d], get=lambda *a: {}), 1)
+            self.assertIn("no ticket_script", out.getvalue())
+            p = os.path.join(d, "ticket_script.json")
+            with open(p, "w") as f:
+                json.dump([{"lg": "nba", "id": "1", "label": "PHI ML -200", "kind": "ml", "team": "PHI"}], f)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(L.main(["x", p], get=lambda *a: summ(100, 90, state="post", done=True)), 0)
+            self.assertIn("PHI ML -200", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

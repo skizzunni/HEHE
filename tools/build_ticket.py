@@ -22,6 +22,7 @@ Props (the card's ~87% lines, one per player, at most PER_GAME per game):
 """
 import datetime as dt
 import json
+import re
 import math
 import os
 import sys
@@ -293,7 +294,19 @@ def resolve_day(arg, now=None):
         return base.isoformat()
     if arg == "tomorrow":
         return (base + dt.timedelta(days=1)).isoformat()
-    return dt.date.fromisoformat(arg).isoformat()
+    # Dec 9 audit D: a slate folder or ticket path ("work/slate_dec08/ticket_script_v2.json")
+    # crashed lineup_watch / pregame_brief with a raw traceback; read the date from the folder
+    m = re.search(r"slate_([a-z]{3})(\d{2})", str(arg).lower())
+    if m and m.group(1) in MONTHS:
+        days = [dt.date(y, MONTHS.index(m.group(1)) + 1, int(m.group(2))) for y in (base.year - 1, base.year, base.year + 1)]
+        return min(days, key=lambda d: abs((d - base).days)).isoformat()
+    try:
+        return dt.date.fromisoformat(arg).isoformat()
+    except ValueError:
+        raise ValueError(f"not a day: {arg!r} -- give YYYY-MM-DD, today, tomorrow or a work/slate_<mon><dd> path")
+
+
+MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 
 
 def two_x_text(legs):

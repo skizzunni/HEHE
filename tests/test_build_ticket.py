@@ -371,6 +371,10 @@ class ResolveDayTest(unittest.TestCase):
         self.assertEqual(B.resolve_day("today", now), "2026-11-23")
         self.assertEqual(B.resolve_day(None, now), "2026-11-23")
         self.assertEqual(B.resolve_day("tomorrow", now), "2026-11-24")
+        self.assertEqual(B.resolve_day("work/slate_dec08/ticket_script_v2.json", now), "2026-12-08")
+        self.assertEqual(B.resolve_day("work/slate_nov30", now), "2026-11-30")
+        with self.assertRaises(ValueError):
+            B.resolve_day("nonsense", now)
         self.assertEqual(B.resolve_day("2026-11-25", now), "2026-11-25")
         with self.assertRaises(ValueError):
             B.resolve_day("tday", now)

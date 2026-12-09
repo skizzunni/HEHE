@@ -126,7 +126,7 @@ def main(argv):
         print(__doc__)
         return 2
     import pregame_brief as P
-    day = argv[1]
+    day = __import__("build_ticket").resolve_day(argv[1])
     extra = [x.strip() for x in argv[argv.index("--players") + 1].split(",")] if "--players" in argv else []
     every = int(argv[argv.index("--every") + 1]) if "--every" in argv else 600
     until = deadline(day, argv[argv.index("--until") + 1] if "--until" in argv else "23:50")
