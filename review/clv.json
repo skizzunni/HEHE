@@ -3,15 +3,15 @@
  "enough": true,
  "last": {
   "beat_close_pct": 57.0,
-  "brier_close": 0.1808,
+  "brier_close": 0.1809,
   "brier_published": 0.1865,
   "dates": [
    "2026-11-24",
    "2026-12-08"
   ],
-  "logloss_close": 0.5424,
+  "logloss_close": 0.5426,
   "logloss_published": 0.5577,
-  "mean_clv_pts": 0.07,
+  "mean_clv_pts": 0.05,
   "n": 300
  },
  "market_is_model": true,
@@ -32421,6 +32421,15 @@
    "published": 0.58,
    "won": 1
   },
+  "nhl:401892884": {
+   "call": true,
+   "close": 0.6854,
+   "clv": 2.54,
+   "day": "2026-12-08",
+   "league": "nhl",
+   "published": 0.66,
+   "won": 1
+  },
   "nhl:401892885": {
    "call": true,
    "close": 0.7958,
@@ -37512,5 +37521,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-09T03:04+00:00"
+ "updated": "2026-12-09T03:09+00:00"
 }
