@@ -132992,11 +132992,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Artturi Lehkonen",
   "p": 0.8488,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892886|n:brock nelson|Shots on Goal|1+": {
   "aid": null,
@@ -133008,11 +133010,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brock Nelson",
   "p": 0.8559,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nhl:401892886|n:dylan holloway|Shots on Goal|1+": {
   "aid": null,
@@ -133023,11 +133027,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Dylan Holloway",
   "p": 0.8731,
   "price": "-2000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892886|n:jimmy snuggerud|Shots on Goal|2+": {
   "aid": null,
@@ -133039,11 +133045,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Jimmy Snuggerud",
   "p": 0.7166,
   "p_fair": null,
   "price": "-330",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892886|n:mason mctavish|Shots on Goal|1+": {
   "aid": null,
@@ -133055,11 +133063,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mason McTavish",
   "p": 0.8619,
   "p_fair": null,
   "price": "-1200",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892886|n:nazem kadri|Shots on Goal|2+": {
   "aid": null,
@@ -133071,11 +133081,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Nazem Kadri",
   "p": 0.7392,
   "p_fair": null,
   "price": "-380",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892886|n:tj hughes|Shots on Goal|1+": {
   "aid": null,
@@ -133087,11 +133099,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "T.J. Hughes",
   "p": 0.8488,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892887|n:cole perfetti|Shots on Goal|1+": {
   "aid": null,
@@ -133252,6 +133266,7 @@
   "p": 0.8276,
   "p_fair": null,
   "price": "-780",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
