@@ -326,6 +326,13 @@ class NoneDayTest(unittest.TestCase):
         self.assertEqual(d["record"], [{"day": "12-08", "result": "won"}])
 
 
+class NoneDayLiveTest(unittest.TestCase):
+    def test_board_build_keeps_the_no_ticket_day(self):
+        d = {"day": "12-09", "built": "x", "tickets": [], "none": "No leg reached Strong.", "record": []}
+        out = P.live(dict(d), lambda src: [], lambda p: "", prev={"day": "12-08", "tickets": [{"name": "Old", "legs": []}]})
+        self.assertEqual((out["none"], out["tickets"], out["day"]), ("No leg reached Strong.", [], "12-09"))
+
+
 class UngradableTest(unittest.TestCase):
     def test_leg_without_grading_fields_is_named(self):
         ok = {"label": "A: 20+ Points", "lg": "nba", "id": "1", "kind": "prop", "player": "A", "market": "Points"}
