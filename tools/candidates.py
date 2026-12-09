@@ -351,7 +351,7 @@ def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None):
             found.append((price, f"{team} {line:+g} {price}", False))
         for side, (line, price, _ref) in (r.get("total") or {}).items():
             found.append((price, f"{side.title()} {line:g} {price}", side == "over"))
-        g = by_game.get((lg, game)) or {}
+        g = by_game.get(("ncaab" if lg == "ncaaw" else lg, game)) or {}
         try:
             alts = alts_fn(g) if g else []
         except Exception:

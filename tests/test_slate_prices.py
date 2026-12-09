@@ -30,6 +30,14 @@ class SlatePrices(unittest.TestCase):
         self.assertEqual(r["total"]["under"], [6.5, "-132", "1.3:2"])
         self.assertEqual(r["spread"]["St. Louis Blues"], [-1.5, "+120", "1.2:2"])
 
+    def test_womens_college_game_gets_its_league(self):
+        book = {"ncaab": [{"away": "Louisville (W)", "home": "Kentucky (W)", "start": "2026-12-10T00:00:00.000Z",
+                           "ml": {}, "spread": {}, "total": {}, "px": {}},
+                          {"away": "Michigan", "home": "Rutgers", "start": "2026-12-09T23:30:00.000Z",
+                           "ml": {}, "spread": {}, "total": {}, "px": {}}]}
+        lgs = {r["game"]: r["lg"] for r in S.rows("2026-12-09", book=book, leagues=("ncaab",))}
+        self.assertEqual(lgs, {"Louisville (W) @ Kentucky (W)": "ncaaw", "Michigan @ Rutgers": "ncaab"})
+
 
 if __name__ == "__main__":
     unittest.main()

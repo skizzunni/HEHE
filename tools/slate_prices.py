@@ -43,8 +43,11 @@ def rows(day, book=None, leagues=("nba", "nhl", "nfl", "ncaaf", "ncaab")):
             if _et_day(g.get("start")) != day:
                 continue
             px = g.get("px") or {}
+            game = f'{g["away"]} @ {g["home"]}'
             out.append(dict(
-                lg=lg, game=f'{g["away"]} @ {g["home"]}', start=g.get("start"),
+                # FanDuel files women's college games under college basketball ("Kentucky (W)"); ESPN grades
+                # them on its own women's feed, so the leg must carry ncaab's women's league (Dec 9 audit B)
+                lg="ncaaw" if lg == "ncaab" and "(W)" in game else lg, game=game, start=g.get("start"),
                 ml={k: [px.get(r), r] for k, r in (g.get("ml") or {}).items()},
                 spread={k: [v[0], px.get(v[1]), v[1]] for k, v in (g.get("spread") or {}).items()},
                 total={k: [v[0], px.get(v[1]), v[1]] for k, v in (g.get("total") or {}).items()}))
