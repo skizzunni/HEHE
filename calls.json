@@ -14764,7 +14764,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T23:59:03+00:00",
+      "checked_at": "2026-12-09T00:05:00+00:00",
       "conf": 88,
       "dc": false,
       "gate": {
@@ -14775,11 +14775,11 @@
       "league": "ncaab",
       "match": "UGA @ DUKE",
       "pick": "Duke Blue Devils",
-      "price": "-800",
-      "price_at": "2026-12-08T23:58:44+00:00",
+      "price": "-850",
+      "price_at": "2026-12-09T00:04:04+00:00",
       "price_market": "moneyline",
       "price_ref": "35160340:0ML87599882_1",
-      "prob_at": "2026-12-08T23:58:44+00:00",
+      "prob_at": "2026-12-09T00:04:04+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -14841,32 +14841,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T23:59:03+00:00",
+      "checked_at": "2026-12-09T00:05:00+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
-       "ok": true,
-       "what": "injury report checked (8 listed)"
+       "ok": false,
+       "what": "injury report not fetched or game summary unverifiable"
       },
       "id": "nba:401937080",
       "league": "nba",
       "match": "SA @ MEM",
       "pick": "San Antonio Spurs",
       "price": "-395",
-      "price_at": "2026-12-08T23:58:44+00:00",
+      "price_at": "2026-12-09T00:04:04+00:00",
       "price_market": "moneyline",
       "price_ref": "35151198:0ML87578426_3",
-      "prob_at": "2026-12-08T23:58:44+00:00",
+      "prob_at": "2026-12-09T00:04:04+00:00",
       "rank": 3,
-      "ready": true,
+      "ready": false,
+      "reason": "injury report not fetched or game summary unverifiable",
       "side": "away",
       "start": "2026-12-09T02:30Z"
      },
      "dc": false,
-     "fp": "636b12084c96",
+     "fp": "6acf459eb5a7",
      "gate": {
-      "ok": true,
-      "what": "injury report checked (8 listed)"
+      "ok": false,
+      "what": "injury report not fetched or game summary unverifiable"
      },
      "id": "nba:401937080",
      "league": "nba",
@@ -14890,10 +14891,15 @@
        "event": "news",
        "t": "2026-12-08T22:05:47+00:00",
        "what": "injury report checked (8 listed)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-09T00:05:00+00:00",
+       "what": "injury report not fetched or game summary unverifiable"
       }
      ],
      "match": "SA @ MEM",
-     "news_at": "2026-12-08T22:05:47+00:00",
+     "news_at": "2026-12-09T00:05:00+00:00",
      "pick": "San Antonio Spurs",
      "price": "-354",
      "price_at": "2026-12-08T13:01:41+00:00",
@@ -14911,30 +14917,7 @@
      "close": true,
      "conf": 77,
      "conf_first": 73,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T23:59:03+00:00",
-      "conf": 79,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "both goalies confirmed"
-      },
-      "id": "nhl:401892885",
-      "league": "nhl",
-      "match": "NYR @ CAR",
-      "pick": "Carolina Hurricanes",
-      "price": "-455",
-      "price_at": "2026-12-08T23:58:44+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35142810:0ML87558326_1",
-      "prob_at": "2026-12-08T23:58:44+00:00",
-      "rank": 4,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-09T00:00Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "953794ee715a",
      "gate": {
@@ -15149,7 +15132,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T23:59:03+00:00",
+      "checked_at": "2026-12-09T00:05:00+00:00",
       "conf": 68,
       "dc": false,
       "gate": {
@@ -15161,17 +15144,18 @@
       "match": "CHI @ PIT",
       "pick": "Pittsburgh Penguins",
       "price": "-238",
-      "price_at": "2026-12-08T23:58:44+00:00",
+      "price_at": "2026-12-09T00:04:04+00:00",
       "price_market": "moneyline",
       "price_ref": "35142812:0ML87558334_1",
-      "prob_at": "2026-12-08T23:58:44+00:00",
+      "prob_at": "2026-12-09T00:04:04+00:00",
       "rank": 5,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-09T00:30Z"
      },
      "dc": false,
-     "fp": "159d3a7b5f62",
+     "fp": "4f9f58e7e31e",
      "gate": {
       "ok": true,
       "what": "both goalies confirmed"
@@ -15338,10 +15322,15 @@
        "event": "news",
        "t": "2026-12-08T23:54:00+00:00",
        "what": "both goalies confirmed"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-09T00:05:00+00:00",
+       "what": "both goalies confirmed"
       }
      ],
      "match": "CHI @ PIT",
-     "news_at": "2026-12-08T23:54:00+00:00",
+     "news_at": "2026-12-09T00:05:00+00:00",
      "pick": "Pittsburgh Penguins",
      "price": "-218",
      "price_at": "2026-12-08T13:01:41+00:00",
@@ -15355,7 +15344,7 @@
     }
    ],
    "candidate_news": {
-    "nba": "2026-12-08T22:05:47+00:00",
+    "nba": "2026-12-09T00:05:00+00:00",
     "nhl": "2026-12-08T23:54:00+00:00",
     "ucl": "2026-12-08T19:10:59+00:00"
    },
@@ -15368,7 +15357,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T23:59:03+00:00",
+      "checked_at": "2026-12-09T00:05:00+00:00",
       "conf": 84,
       "dc": true,
       "gate": {
@@ -15380,10 +15369,10 @@
       "match": "DCI @ MIL",
       "pick": "Millonarios or draw",
       "price": "-800",
-      "price_at": "2026-12-08T23:54:00+00:00",
+      "price_at": "2026-12-09T00:04:59+00:00",
       "price_market": "double_chance",
       "price_ref": "736.201110768:13130177",
-      "prob_at": "2026-12-08T23:58:44+00:00",
+      "prob_at": "2026-12-09T00:04:10+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -15401,7 +15390,7 @@
      "match": "DCI @ MIL",
      "pick": "Millonarios or draw",
      "price": "-800",
-     "price_at": "2026-12-08T23:54:00+00:00",
+     "price_at": "2026-12-09T00:04:59+00:00",
      "price_market": "double_chance",
      "price_ref": "736.201110768:13130177",
      "side": "home",
@@ -15416,40 +15405,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T23:59:03+00:00",
+      "checked_at": "2026-12-09T00:05:00+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
-       "ok": true,
-       "what": "injury report checked (8 listed)"
+       "ok": false,
+       "what": "injury report not fetched or game summary unverifiable"
       },
       "id": "nba:401937080",
       "league": "nba",
       "match": "SA @ MEM",
       "pick": "San Antonio Spurs",
       "price": "-395",
-      "price_at": "2026-12-08T23:58:44+00:00",
+      "price_at": "2026-12-09T00:04:04+00:00",
       "price_market": "moneyline",
       "price_ref": "35151198:0ML87578426_3",
-      "prob_at": "2026-12-08T23:58:44+00:00",
+      "prob_at": "2026-12-09T00:04:04+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "injury report not fetched or game summary unverifiable",
       "side": "away",
       "start": "2026-12-09T02:30Z"
      },
      "dc": false,
-     "fp": "636b12084c96",
+     "fp": "6acf459eb5a7",
      "gate": {
-      "ok": true,
-      "what": "injury report checked (8 listed)"
+      "ok": false,
+      "what": "injury report not fetched or game summary unverifiable"
      },
      "id": "nba:401937080",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-09T00:05:00+00:00",
+       "what": "injury report not fetched or game summary unverifiable"
+      }
+     ],
      "match": "SA @ MEM",
-     "news_at": "2026-12-08T22:05:47+00:00",
+     "news_at": "2026-12-09T00:05:00+00:00",
      "pick": "San Antonio Spurs",
      "price": "-395",
-     "price_at": "2026-12-08T23:58:44+00:00",
+     "price_at": "2026-12-09T00:04:04+00:00",
      "price_market": "moneyline",
      "price_ref": "35151198:0ML87578426_3",
      "side": "away",
@@ -15464,7 +15461,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T23:59:03+00:00",
+      "checked_at": "2026-12-09T00:05:00+00:00",
       "conf": 88,
       "dc": false,
       "gate": {
@@ -15475,11 +15472,11 @@
       "league": "ncaab",
       "match": "UGA @ DUKE",
       "pick": "Duke Blue Devils",
-      "price": "-800",
-      "price_at": "2026-12-08T23:58:44+00:00",
+      "price": "-850",
+      "price_at": "2026-12-09T00:04:04+00:00",
       "price_market": "moneyline",
       "price_ref": "35160340:0ML87599882_1",
-      "prob_at": "2026-12-08T23:58:44+00:00",
+      "prob_at": "2026-12-09T00:04:04+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -15495,8 +15492,8 @@
      "league": "ncaab",
      "match": "UGA @ DUKE",
      "pick": "Duke Blue Devils",
-     "price": "-800",
-     "price_at": "2026-12-08T23:58:44+00:00",
+     "price": "-850",
+     "price_at": "2026-12-09T00:04:04+00:00",
      "price_market": "moneyline",
      "price_ref": "35160340:0ML87599882_1",
      "side": "home",
@@ -15511,7 +15508,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T23:59:03+00:00",
+      "checked_at": "2026-12-09T00:05:00+00:00",
       "conf": 85,
       "dc": false,
       "gate": {
@@ -15523,10 +15520,10 @@
       "match": "USC @ USD",
       "pick": "USC Trojans",
       "price": "-625",
-      "price_at": "2026-12-08T23:58:44+00:00",
+      "price_at": "2026-12-09T00:04:04+00:00",
       "price_market": "moneyline",
       "price_ref": "35160349:0ML87599891_3",
-      "prob_at": "2026-12-08T23:58:44+00:00",
+      "prob_at": "2026-12-09T00:04:04+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -15543,59 +15540,12 @@
      "match": "USC @ USD",
      "pick": "USC Trojans",
      "price": "-625",
-     "price_at": "2026-12-08T23:58:44+00:00",
+     "price_at": "2026-12-09T00:04:04+00:00",
      "price_market": "moneyline",
      "price_ref": "35160349:0ML87599891_3",
      "side": "away",
      "start": "2026-12-09T02:30Z",
      "tip": "9:30 PM"
-    },
-    "ncaab:401921883": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 87,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T23:59:03+00:00",
-      "conf": 87,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaab:401921883",
-      "league": "ncaab",
-      "match": "ILL @ MINN",
-      "pick": "Illinois Fighting Illini",
-      "price": "-750",
-      "price_at": "2026-12-08T23:58:44+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35160323:0ML87599865_3",
-      "prob_at": "2026-12-08T23:58:44+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-09T00:00Z"
-     },
-     "dc": false,
-     "fp": "6acf459eb5a7",
-     "gate": {
-      "ok": true,
-      "what": "no lineup gate for this league"
-     },
-     "id": "ncaab:401921883",
-     "league": "ncaab",
-     "match": "ILL @ MINN",
-     "pick": "Illinois Fighting Illini",
-     "price": "-750",
-     "price_at": "2026-12-08T23:58:44+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35160323:0ML87599865_3",
-     "side": "away",
-     "start": "2026-12-09T00:00Z",
-     "tip": "7:00 PM"
     },
     "ncaab:401921884": {
      "book": "DraftKings",
@@ -15605,7 +15555,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T23:59:03+00:00",
+      "checked_at": "2026-12-09T00:05:00+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
@@ -15617,10 +15567,10 @@
       "match": "NEB @ PSU",
       "pick": "Nebraska Cornhuskers",
       "price": "-380",
-      "price_at": "2026-12-08T23:58:44+00:00",
+      "price_at": "2026-12-09T00:04:04+00:00",
       "price_market": "moneyline",
       "price_ref": "35160337:0ML87599879_3",
-      "prob_at": "2026-12-08T23:58:44+00:00",
+      "prob_at": "2026-12-09T00:04:04+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -15637,78 +15587,33 @@
      "match": "NEB @ PSU",
      "pick": "Nebraska Cornhuskers",
      "price": "-380",
-     "price_at": "2026-12-08T23:58:44+00:00",
+     "price_at": "2026-12-09T00:04:04+00:00",
      "price_market": "moneyline",
      "price_ref": "35160337:0ML87599879_3",
      "side": "away",
      "start": "2026-12-09T01:00Z",
      "tip": "8:00 PM"
-    },
-    "nhl:401892885": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 79,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-08T23:59:03+00:00",
-      "conf": 79,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "both goalies confirmed"
-      },
-      "id": "nhl:401892885",
-      "league": "nhl",
-      "match": "NYR @ CAR",
-      "pick": "Carolina Hurricanes",
-      "price": "-455",
-      "price_at": "2026-12-08T23:58:44+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35142810:0ML87558326_1",
-      "prob_at": "2026-12-08T23:58:44+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-09T00:00Z"
-     },
-     "dc": false,
-     "fp": "953794ee715a",
-     "gate": {
-      "ok": true,
-      "what": "both goalies confirmed"
-     },
-     "id": "nhl:401892885",
-     "league": "nhl",
-     "match": "NYR @ CAR",
-     "news_at": "2026-12-08T23:54:00+00:00",
-     "pick": "Carolina Hurricanes",
-     "price": "-455",
-     "price_at": "2026-12-08T23:58:44+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35142810:0ML87558326_1",
-     "side": "home",
-     "start": "2026-12-09T00:00Z",
-     "tip": "7:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nba",
+    "nhl"
+   ],
    "news": {
-    "nba": "2026-12-08T22:05:47+00:00",
-    "nhl": "2026-12-08T23:54:00+00:00"
+    "nba": "2026-12-09T00:05:00+00:00",
+    "nhl": "2026-12-09T00:05:00+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-08T22:18:45+00:00",
     "best_ceiling": 1.971,
-    "checks": 131,
-    "last": "2026-12-08T23:59:03+00:00",
+    "checks": 132,
+    "last": "2026-12-09T00:05:00+00:00",
     "max_ready": 9,
     "reasons": {
-     "awaiting confirmed XIs": 649,
+     "awaiting confirmed XIs": 650,
      "awaiting confirmed goalies (1 of 2)": 64,
      "awaiting this game's price after its lineup/news change": 14,
-     "injury report not fetched or game summary unverifiable": 1
+     "injury report not fetched or game summary unverifiable": 2
     }
    }
   }
