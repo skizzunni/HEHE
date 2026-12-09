@@ -72,6 +72,10 @@ have picked it, you shouldn't have added it."
    every league -- while moneylines went 17/23 (74% vs 70%). The cushion did not fix it (passes 4/7, fails 13/19).
    Tickets are moneylines, spreads and totals that pass rules 15/32/36/37 until a prop rule beats its price on our
    own legs over two separate stretches. The board still shows props; this is about what we send.
+40. **An ESPN/BPI edge is not a case** (Dec 9 hourly). 345 college favourites at -186..-400: when ESPN's pre-game
+   chance sat 5+ points above the price they won 66.7% then 70.3% vs 70-72% priced -- no better than the rest.
+   A Strong college pick needs a game reason (matchup, absences, rest, form against real teams); "BPI 83 vs 77
+   implied" alone keeps it a Lean.
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -620,3 +624,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-09 07:25, E checklist gaps: the Dec 7 Davion Mitchell loss (team blown out, benched late, one short) had no check -- item 4 stopped overs on a 10+ favourite and unders on a 10+ dog, not overs on a 10+ dog. Studied 2,910 board NBA player overs with ESPN spreads: 10+ dog overs 78.7% / 78.5% vs 84% stated in both halves; adopted as rule 38. Shipped: send_gate.blowout_flags stops them; test.
 - 2026-12-09 07:55, hourly: rule 38 band check -- only 10+ dogs short in both halves (8-9.5 at or above price), cut stays at 10. Shipped: send_gate.near_blowout; candidates.py marks NBA overs at an 8-9.5 spread NEAR 10 so the build keeps a back-up leg; test.
 - 2026-12-09 08:55, hourly: rule 39 coded -- ticket_rules.check flags any player prop on a ticket_script* file (other tickets untouched); test. Morning research: no Strong pick yet for Dec 9 (SFA closest; ECU down to Lean; WSU = Washington State, Pass).
+- 2026-12-09 09:55, hourly: tested the BPI edge our college cases lean on -- no edge (README). Rule 40: BPI above the price is not a Strong reason. SFA today rests partly on it; its case has to stand on game facts at 11:10.
