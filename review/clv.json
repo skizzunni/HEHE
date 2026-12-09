@@ -3,14 +3,14 @@
  "enough": true,
  "last": {
   "beat_close_pct": 57.3,
-  "brier_close": 0.1819,
-  "brier_published": 0.1879,
+  "brier_close": 0.1822,
+  "brier_published": 0.1882,
   "dates": [
    "2026-12-03",
    "2026-12-09"
   ],
-  "logloss_close": 0.5447,
-  "logloss_published": 0.5605,
+  "logloss_close": 0.5453,
+  "logloss_published": 0.5612,
   "mean_clv_pts": 0.08,
   "n": 300
  },
@@ -34930,6 +34930,15 @@
    "record_excluded": "unpriced_or_unverifiable",
    "won": 1
   },
+  "ucl:401915281": {
+   "call": false,
+   "close": 0.691,
+   "clv": 3.1,
+   "day": "2026-12-09",
+   "league": "ucl",
+   "published": 0.66,
+   "won": 1
+  },
   "ucl:401915282": {
    "call": false,
    "close": 0.8337,
@@ -35180,6 +35189,15 @@
    "day": "2026-10-21",
    "league": "ucl",
    "published": 0.763,
+   "won": 1
+  },
+  "ucl:401915370": {
+   "call": false,
+   "close": 0.6597,
+   "clv": 0.97,
+   "day": "2026-12-09",
+   "league": "ucl",
+   "published": 0.65,
    "won": 1
   },
   "ucl:401915371": {
@@ -37647,5 +37665,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-09T21:49+00:00"
+ "updated": "2026-12-09T21:53+00:00"
 }
