@@ -24602,6 +24602,71 @@
    "tip": "7:00 PM",
    "venue": "Kalshi"
   },
+  "nhl:401892897|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Tampa Bay Lightning\"}|FanDuel": {
+   "dec": 2.94,
+   "dk": "+154",
+   "ev": 0.0945,
+   "fair": 0.3723,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892897",
+   "kind": "suspect",
+   "league": "nhl",
+   "market": "spread",
+   "match": "BOS @ TB",
+   "price": "+194",
+   "seen": "2026-12-09T17:57:56+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Tampa Bay Lightning\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Tampa Bay Lightning"
+   },
+   "start": "2026-12-11T00:00Z",
+   "team": "Tampa Bay Lightning -1.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892899|away|FanDuel": {
+   "dec": 2.64,
+   "ev": 0.0271,
+   "fair": 0.3891,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401892899",
+   "kind": "value",
+   "league": "nhl",
+   "match": "CGY @ NYI",
+   "price": "+164",
+   "seen": "2026-12-09T17:57:56+00:00",
+   "side": "away",
+   "start": "2026-12-11T00:00Z",
+   "team": "Calgary Flames",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401892900|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Minnesota Wild\"}|FanDuel": {
+   "dec": 2.68,
+   "dk": "+145",
+   "ev": 0.0342,
+   "fair": 0.3859,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892900",
+   "kind": "single",
+   "league": "nhl",
+   "market": "spread",
+   "match": "MIN @ CBJ",
+   "price": "+168",
+   "seen": "2026-12-09T17:57:56+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Minnesota Wild\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Minnesota Wild"
+   },
+   "start": "2026-12-11T00:00Z",
+   "team": "Minnesota Wild -1.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
   "nhl:401892901|home|Kalshi": {
    "dec": 1.4797,
    "ev": 0.0186,
@@ -24618,6 +24683,30 @@
    "team": "Winnipeg Jets",
    "tip": "7:00 PM",
    "venue": "Kalshi"
+  },
+  "nhl:401892901|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Winnipeg Jets\"}|FanDuel": {
+   "dec": 2.22,
+   "dk": "+102",
+   "ev": 0.0495,
+   "fair": 0.4727,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892901",
+   "kind": "single",
+   "league": "nhl",
+   "market": "spread",
+   "match": "CHI @ WPG",
+   "price": "+122",
+   "seen": "2026-12-09T17:57:56+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Winnipeg Jets\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Winnipeg Jets"
+   },
+   "start": "2026-12-11T00:00Z",
+   "team": "Winnipeg Jets -1.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
   },
   "nhl:401892902|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Utah Mammoth\"}|Kalshi": {
    "dec": 2.8106,
@@ -24642,6 +24731,29 @@
    "team": "Utah Mammoth -1.5",
    "tip": "9:00 PM",
    "venue": "Kalshi"
+  },
+  "nhl:401892902|{\"line\": 6.5, \"t\": \"over\"}|FanDuel": {
+   "dec": 2.1,
+   "dk": "-102",
+   "ev": 0.0118,
+   "fair": 0.4818,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892902",
+   "kind": "single",
+   "league": "nhl",
+   "market": "over",
+   "match": "STL @ UTA",
+   "price": "+110",
+   "seen": "2026-12-09T17:57:56+00:00",
+   "side": "{\"line\": 6.5, \"t\": \"over\"}",
+   "spec": {
+    "line": 6.5,
+    "t": "over"
+   },
+   "start": "2026-12-11T02:00Z",
+   "team": "over 6.5",
+   "tip": "9:00 PM",
+   "venue": "FanDuel"
   },
   "nor:401843366|away|FanDuel": {
    "dec": 3.0,
