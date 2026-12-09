@@ -15336,7 +15336,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T21:51:31+00:00",
+      "checked_at": "2026-12-09T21:57:21+00:00",
       "conf": 68,
       "dc": false,
       "gate": {
@@ -15386,7 +15386,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T21:51:31+00:00",
+      "checked_at": "2026-12-09T21:57:21+00:00",
       "conf": 64,
       "dc": false,
       "gate": {
@@ -15403,12 +15403,13 @@
       "price_ref": "35165198:0ML87612271_1",
       "prob_at": "2026-12-09T21:51:11+00:00",
       "rank": 2,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-10T00:00Z"
      },
      "dc": false,
-     "fp": "5b0e46fe3d5d",
+     "fp": "c4ed8cbee81c",
      "gate": {
       "ok": true,
       "what": "both goalies confirmed"
@@ -15435,10 +15436,15 @@
        "event": "news",
        "t": "2026-12-09T18:54:07+00:00",
        "what": "both goalies confirmed"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-09T21:57:21+00:00",
+       "what": "both goalies confirmed"
       }
      ],
      "match": "DET @ NJ",
-     "news_at": "2026-12-09T18:54:07+00:00",
+     "news_at": "2026-12-09T21:57:21+00:00",
      "pick": "New Jersey Devils",
      "price": "-218",
      "price_at": "2026-12-09T13:03:21+00:00",
@@ -15459,7 +15465,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T21:51:31+00:00",
+      "checked_at": "2026-12-09T21:57:21+00:00",
       "conf": 66,
       "dc": false,
       "gate": {
@@ -15543,7 +15549,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T21:51:31+00:00",
+      "checked_at": "2026-12-09T21:57:21+00:00",
       "conf": 61,
       "dc": false,
       "gate": {
@@ -15597,7 +15603,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T21:51:31+00:00",
+      "checked_at": "2026-12-09T21:57:21+00:00",
       "conf": 76,
       "dc": true,
       "gate": {
@@ -15609,10 +15615,10 @@
       "match": "DIM @ SFE",
       "pick": "Independiente Santa Fe or draw",
       "price": "-400",
-      "price_at": "2026-12-09T21:47:07+00:00",
+      "price_at": "2026-12-09T21:57:19+00:00",
       "price_market": "double_chance",
       "price_ref": "736.201111529:21786362",
-      "prob_at": "2026-12-09T21:51:12+00:00",
+      "prob_at": "2026-12-09T21:56:56+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -15630,7 +15636,7 @@
      "match": "DIM @ SFE",
      "pick": "Independiente Santa Fe or draw",
      "price": "-400",
-     "price_at": "2026-12-09T21:47:07+00:00",
+     "price_at": "2026-12-09T21:57:19+00:00",
      "price_market": "double_chance",
      "price_ref": "736.201111529:21786362",
      "side": "home",
@@ -15645,7 +15651,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T21:51:31+00:00",
+      "checked_at": "2026-12-09T21:57:21+00:00",
       "conf": 79,
       "dc": true,
       "gate": {
@@ -15657,10 +15663,10 @@
       "match": "CAL @ NAL",
       "pick": "Atl\u00e9tico Nacional or draw",
       "price": "-550",
-      "price_at": "2026-12-09T21:47:07+00:00",
+      "price_at": "2026-12-09T21:57:19+00:00",
       "price_market": "double_chance",
       "price_ref": "736.201113410:25160103",
-      "prob_at": "2026-12-09T21:51:12+00:00",
+      "prob_at": "2026-12-09T21:56:56+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -15678,7 +15684,7 @@
      "match": "CAL @ NAL",
      "pick": "Atl\u00e9tico Nacional or draw",
      "price": "-550",
-     "price_at": "2026-12-09T21:47:07+00:00",
+     "price_at": "2026-12-09T21:57:19+00:00",
      "price_market": "double_chance",
      "price_ref": "736.201113410:25160103",
      "side": "home",
@@ -15686,9 +15692,11 @@
      "tip": "7:30 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nhl"
+   ],
    "news": {
-    "nhl": "2026-12-09T19:54:34+00:00"
+    "nhl": "2026-12-09T21:57:21+00:00"
    }
   }
  }

@@ -7053,12 +7053,13 @@
    "match": "Burnley at Southampton",
    "p": 0.9338,
    "p_model": 0.9273,
+   "score": "Burnley 1 - Southampton 1",
    "spec": {
     "line": 3.5,
     "t": "nomargin",
     "team": "Southampton"
    },
-   "status": "open"
+   "status": "won"
   },
   "efl1:401880101|Over 0.5 goals": {
    "away": "Burnley",
@@ -7070,11 +7071,12 @@
    "match": "Burnley at Southampton",
    "p": 0.9582,
    "p_model": 0.9541,
+   "score": "Burnley 1 - Southampton 1",
    "spec": {
     "line": 0.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "efl1:401880102|No \u00b7 Portsmouth wins by over 2.5 goals": {
    "away": "Portsmouth",
@@ -44747,12 +44749,13 @@
    "match": "Atl\u00e9tico Madrid at PSV Eindhoven",
    "p": 0.9483,
    "p_model": 0.9432,
+   "score": "Atl\u00e9tico Madrid 1 - PSV Eindhoven 1",
    "spec": {
     "line": 3.5,
     "t": "nomargin",
     "team": "Atl\u00e9tico Madrid"
    },
-   "status": "open"
+   "status": "won"
   },
   "ucl:401915366|No \u00b7 PSV Eindhoven wins by over 2.5 goals": {
    "away": "Atl\u00e9tico Madrid",
@@ -44798,11 +44801,12 @@
    "match": "Real Madrid at Arsenal",
    "p": 0.9362,
    "p_model": 0.9299,
+   "score": "Real Madrid 4 - Arsenal 2",
    "spec": {
     "line": 5.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "lost"
   },
   "ucl:401915368|Over 0.5 goals": {
    "away": "Internazionale",
@@ -69069,7 +69073,7 @@
    "logged": "2026-12-09T00:04",
    "n": 4,
    "prob": 0.7659,
-   "status": "open"
+   "status": "lost"
   },
   "20261209:4:2": {
    "fair": 1.3,
