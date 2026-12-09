@@ -32,5 +32,24 @@ class Rows(unittest.TestCase):
         self.assertIsNone(CS.passes([12] * 5, 10))
 
 
+class TicketCheck(unittest.TestCase):
+    def test_counts_passes_and_fails(self):
+        logs = {"A": [("2026-11-%02d" % (i + 1), 30) for i in range(12)],      # always 30: passes 20+
+                "B": [("2026-11-%02d" % (i + 1), v) for i, v in enumerate([10, 30] * 6)]}
+        orig_log, CS.log_for = CS.log_for, (lambda lg, name, get: name)
+        orig = CS.prop_hits.values
+        CS.prop_hits.values = lambda log, stat: list(reversed(logs[log]))
+        try:
+            legs = [dict(lg="nba", kind="prop", player="A", market="Points", line=20.0, price="-250",
+                         date="2026-12-01", result="lost", label="A: 20+ Points -250"),
+                    dict(lg="nba", kind="prop", player="B", market="Points", line=20.0, price="-250",
+                         date="2026-12-01", result="won", label="B: 20+ Points -250"),
+                    dict(lg="nba", kind="prop", player="B", market="Points", line=20.0, price="-120",
+                         date="2026-12-01", result="won", label="B: 20+ Points -120")]       # out of window
+            self.assertEqual(CS.ticket_check(legs), {True: [0, 1], False: [1, 1]})
+        finally:
+            CS.prop_hits.values, CS.log_for = orig, orig_log
+
+
 if __name__ == "__main__":
     unittest.main()

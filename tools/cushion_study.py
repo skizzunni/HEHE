@@ -8,6 +8,7 @@ the implied price), z per half. Adopt only if ahead in both halves.
 
     python3 tools/cushion_study.py [--band]      # --band: only -186..-400, the ticket window
     python3 tools/cushion_study.py --prop-locks  # only the board's Prop Locks legs (Dec 8)
+    python3 tools/cushion_study.py --tickets     # the script tickets' own sent prop overs (Dec 9 audit A)
     python3 tools/cushion_study.py --nfl         # NFL overs, bad night = 2nd-lowest of the last 6 (Dec 8)
 """
 import json
@@ -112,6 +113,63 @@ def study(props, get=prop_hits._get, band=False, locks_only=False, leagues=("nba
     return cut, tally
 
 
+def ticket_check(legs, get=prop_hits._get, grade=None):
+    """{passes: [won, n]} for the script tickets' own NBA / NHL prop overs at -186..-400 (Dec 9 audit A: on
+    26 sent legs the rule's passes went 4/7 and its fails 13/19 -- re-checked here as tickets settle).
+    legs: ticket legs with "date" (the slate day) and "result" ("won" / "lost")."""
+    import re as _re
+    out = {}
+    for L in legs:
+        if L.get("lg") not in ("nba", "nhl") or L.get("kind") != "prop" or L.get("result") not in ("won", "lost"):
+            continue
+        if prop_hits.is_under(L):
+            continue
+        a = american(L.get("price"))
+        stat = (prop_hits.MARKET.get(L["lg"]) or {}).get(L.get("market"))
+        if a is None or not -400 <= a <= -186 or not stat or not L.get("date"):
+            continue
+        try:
+            log = log_for(L["lg"], L.get("player") or L.get("name"), get)
+            vals = prop_hits.values(log, stat) if log else []
+            ok = passes([v for d, v in vals if d and d < L["date"]], need(L["line"]))
+        except Exception:
+            continue
+        if ok is None:
+            continue
+        t = out.setdefault(ok, [0, 0])
+        t[0] += L["result"] == "won"
+        t[1] += 1
+    return out
+
+
+def ticket_legs(root):
+    """Every settled leg on work/slate_*/ticket_script*.json with its slate date and result (live_legs)."""
+    import glob
+    import re as _re
+    import live_legs as LL
+    seen, legs = set(), []
+    for p in sorted(glob.glob(os.path.join(root, "work", "slate_*", "ticket_script*.json"))):
+        m = _re.search(r"slate_dec(\d\d)", p)
+        try:
+            rows_ = json.load(open(p))
+        except (OSError, ValueError):
+            continue
+        for L in rows_ if isinstance(rows_, list) else []:
+            if not isinstance(L, dict) or L.get("lg") not in ("nba", "nhl") or L.get("kind") != "prop":
+                continue
+            k = LL.leg_key(L)
+            if k in seen or not m:
+                continue
+            seen.add(k)
+            try:
+                st = str(LL.leg_state(L, LL.fetch(L["lg"], str(L["id"]).split(":")[-1])))
+            except Exception:
+                continue
+            res = "won" if st.startswith(("HIT", "WON")) else "lost" if st.startswith(("MISS", "LOST")) else None
+            legs.append(dict(L, date=f"2026-12-{m.group(1)}", result=res))
+    return legs
+
+
 def fmt(cut, tally):
     lines = [f"split at {cut}"]
     for ok in (True, False):
@@ -126,6 +184,12 @@ def fmt(cut, tally):
 
 if __name__ == "__main__":
     props = json.load(open(os.path.join(HERE, "props.json")))
+    if "--tickets" in sys.argv:
+        t = ticket_check(ticket_legs(HERE))
+        for ok in (True, False):
+            w, n = t.get(ok, [0, 0])
+            print(("passes cushion: " if ok else "fails cushion:  ") + f"{w}/{n} of the script tickets' own prop overs at -186..-400")
+        sys.exit(0)
     if "--nfl" in sys.argv:
         print("== NFL overs, bad night from the last 6 games")
         print(fmt(*study(props, leagues=("nfl",), last=6)))
