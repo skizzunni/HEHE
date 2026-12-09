@@ -133176,11 +133176,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Joel Farabee",
   "p": 0.8731,
   "p_fair": null,
   "price": "-2000",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892888|n:jonathan marchessault|Shots on Goal|1+": {
   "aid": null,
@@ -133192,11 +133194,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Jonathan Marchessault",
   "p": 0.867,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892888|n:matt coronato|Shots on Goal|2+": {
   "aid": null,
@@ -133208,11 +133212,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matt Coronato",
   "p": 0.7412,
   "p_fair": null,
   "price": "-385",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892888|n:matvei gridin|Shots on Goal|1+": {
   "aid": null,
@@ -133224,11 +133230,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matvei Gridin",
   "p": 0.8354,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892888|n:mavrik bourque|Shots on Goal|1+": {
   "aid": null,
@@ -133244,7 +133252,9 @@
   "p": 0.8276,
   "p_fair": null,
   "price": "-780",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401892888|n:roman josi|Shots on Goal|1+": {
   "aid": null,
@@ -133256,11 +133266,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Roman Josi",
   "p": 0.8726,
   "p_fair": null,
   "price": "-2200",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892888|n:roman josi|Shots on Goal|2+": {
   "aid": null,
@@ -133272,11 +133284,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Roman Josi",
   "p": 0.7307,
   "p_fair": null,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892888|n:steven stamkos|Shots on Goal|1+": {
   "aid": null,
@@ -133287,11 +133301,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Steven Stamkos",
   "p": 0.8731,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892889|n:blake coleman|Shots on Goal|1+": {
   "aid": null,
