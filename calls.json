@@ -14764,7 +14764,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T00:24:44+00:00",
+      "checked_at": "2026-12-09T00:29:59+00:00",
       "conf": 88,
       "dc": false,
       "gate": {
@@ -14776,10 +14776,10 @@
       "match": "UGA @ DUKE",
       "pick": "Duke Blue Devils",
       "price": "-850",
-      "price_at": "2026-12-09T00:24:26+00:00",
+      "price_at": "2026-12-09T00:29:38+00:00",
       "price_market": "moneyline",
       "price_ref": "35160340:0ML87599882_1",
-      "prob_at": "2026-12-09T00:24:26+00:00",
+      "prob_at": "2026-12-09T00:29:38+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -14841,7 +14841,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T00:24:44+00:00",
+      "checked_at": "2026-12-09T00:29:59+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -14853,10 +14853,10 @@
       "match": "SA @ MEM",
       "pick": "San Antonio Spurs",
       "price": "-395",
-      "price_at": "2026-12-09T00:24:26+00:00",
+      "price_at": "2026-12-09T00:29:38+00:00",
       "price_market": "moneyline",
       "price_ref": "35151198:0ML87578426_3",
-      "prob_at": "2026-12-09T00:24:26+00:00",
+      "prob_at": "2026-12-09T00:29:38+00:00",
       "rank": 3,
       "ready": true,
       "side": "away",
@@ -15136,7 +15136,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T00:24:44+00:00",
+      "checked_at": "2026-12-09T00:29:59+00:00",
       "conf": 69,
       "dc": false,
       "gate": {
@@ -15148,17 +15148,18 @@
       "match": "CHI @ PIT",
       "pick": "Pittsburgh Penguins",
       "price": "-250",
-      "price_at": "2026-12-09T00:24:26+00:00",
+      "price_at": "2026-12-09T00:29:38+00:00",
       "price_market": "moneyline",
       "price_ref": "35142812:0ML87558334_1",
-      "prob_at": "2026-12-09T00:24:26+00:00",
+      "prob_at": "2026-12-09T00:29:38+00:00",
       "rank": 5,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-09T00:30Z"
      },
      "dc": false,
-     "fp": "159d3a7b5f62",
+     "fp": "07d7baa1ecdc",
      "gate": {
       "ok": true,
       "what": "both goalies confirmed"
@@ -15335,10 +15336,15 @@
        "event": "news",
        "t": "2026-12-09T00:09:22+00:00",
        "what": "both goalies confirmed"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-09T00:29:59+00:00",
+       "what": "both goalies confirmed"
       }
      ],
      "match": "CHI @ PIT",
-     "news_at": "2026-12-09T00:09:22+00:00",
+     "news_at": "2026-12-09T00:29:59+00:00",
      "pick": "Pittsburgh Penguins",
      "price": "-218",
      "price_at": "2026-12-08T13:01:41+00:00",
@@ -15365,7 +15371,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T00:24:44+00:00",
+      "checked_at": "2026-12-09T00:29:59+00:00",
       "conf": 84,
       "dc": true,
       "gate": {
@@ -15376,11 +15382,11 @@
       "league": "col",
       "match": "DCI @ MIL",
       "pick": "Millonarios or draw",
-      "price": "-800",
-      "price_at": "2026-12-09T00:15:04+00:00",
+      "price": "-750",
+      "price_at": "2026-12-09T00:25:05+00:00",
       "price_market": "double_chance",
       "price_ref": "736.201110768:13130177",
-      "prob_at": "2026-12-09T00:24:26+00:00",
+      "prob_at": "2026-12-09T00:29:38+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -15397,8 +15403,8 @@
      "league": "col",
      "match": "DCI @ MIL",
      "pick": "Millonarios or draw",
-     "price": "-800",
-     "price_at": "2026-12-09T00:15:04+00:00",
+     "price": "-750",
+     "price_at": "2026-12-09T00:25:05+00:00",
      "price_market": "double_chance",
      "price_ref": "736.201110768:13130177",
      "side": "home",
@@ -15413,7 +15419,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T00:24:44+00:00",
+      "checked_at": "2026-12-09T00:29:59+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -15425,10 +15431,10 @@
       "match": "SA @ MEM",
       "pick": "San Antonio Spurs",
       "price": "-395",
-      "price_at": "2026-12-09T00:24:26+00:00",
+      "price_at": "2026-12-09T00:29:38+00:00",
       "price_market": "moneyline",
       "price_ref": "35151198:0ML87578426_3",
-      "prob_at": "2026-12-09T00:24:26+00:00",
+      "prob_at": "2026-12-09T00:29:38+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -15446,7 +15452,7 @@
      "news_at": "2026-12-09T00:09:22+00:00",
      "pick": "San Antonio Spurs",
      "price": "-395",
-     "price_at": "2026-12-09T00:24:26+00:00",
+     "price_at": "2026-12-09T00:29:38+00:00",
      "price_market": "moneyline",
      "price_ref": "35151198:0ML87578426_3",
      "side": "away",
@@ -15461,7 +15467,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T00:24:44+00:00",
+      "checked_at": "2026-12-09T00:29:59+00:00",
       "conf": 88,
       "dc": false,
       "gate": {
@@ -15473,10 +15479,10 @@
       "match": "UGA @ DUKE",
       "pick": "Duke Blue Devils",
       "price": "-850",
-      "price_at": "2026-12-09T00:24:26+00:00",
+      "price_at": "2026-12-09T00:29:38+00:00",
       "price_market": "moneyline",
       "price_ref": "35160340:0ML87599882_1",
-      "prob_at": "2026-12-09T00:24:26+00:00",
+      "prob_at": "2026-12-09T00:29:38+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -15493,7 +15499,7 @@
      "match": "UGA @ DUKE",
      "pick": "Duke Blue Devils",
      "price": "-850",
-     "price_at": "2026-12-09T00:24:26+00:00",
+     "price_at": "2026-12-09T00:29:38+00:00",
      "price_market": "moneyline",
      "price_ref": "35160340:0ML87599882_1",
      "side": "home",
@@ -15508,7 +15514,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T00:24:44+00:00",
+      "checked_at": "2026-12-09T00:29:59+00:00",
       "conf": 85,
       "dc": false,
       "gate": {
@@ -15520,10 +15526,10 @@
       "match": "USC @ USD",
       "pick": "USC Trojans",
       "price": "-625",
-      "price_at": "2026-12-09T00:24:26+00:00",
+      "price_at": "2026-12-09T00:29:38+00:00",
       "price_market": "moneyline",
       "price_ref": "35160349:0ML87599891_3",
-      "prob_at": "2026-12-09T00:24:26+00:00",
+      "prob_at": "2026-12-09T00:29:38+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -15540,7 +15546,7 @@
      "match": "USC @ USD",
      "pick": "USC Trojans",
      "price": "-625",
-     "price_at": "2026-12-09T00:24:26+00:00",
+     "price_at": "2026-12-09T00:29:38+00:00",
      "price_market": "moneyline",
      "price_ref": "35160349:0ML87599891_3",
      "side": "away",
@@ -15555,7 +15561,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T00:24:44+00:00",
+      "checked_at": "2026-12-09T00:29:59+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
@@ -15567,10 +15573,10 @@
       "match": "NEB @ PSU",
       "pick": "Nebraska Cornhuskers",
       "price": "-380",
-      "price_at": "2026-12-09T00:24:26+00:00",
+      "price_at": "2026-12-09T00:29:38+00:00",
       "price_market": "moneyline",
       "price_ref": "35160337:0ML87599879_3",
-      "prob_at": "2026-12-09T00:24:26+00:00",
+      "prob_at": "2026-12-09T00:29:38+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -15587,7 +15593,7 @@
      "match": "NEB @ PSU",
      "pick": "Nebraska Cornhuskers",
      "price": "-380",
-     "price_at": "2026-12-09T00:24:26+00:00",
+     "price_at": "2026-12-09T00:29:38+00:00",
      "price_market": "moneyline",
      "price_ref": "35160337:0ML87599879_3",
      "side": "away",
@@ -15595,19 +15601,21 @@
      "tip": "8:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nhl"
+   ],
    "news": {
     "nba": "2026-12-09T00:09:22+00:00",
-    "nhl": "2026-12-09T00:09:22+00:00"
+    "nhl": "2026-12-09T00:29:59+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-08T22:18:45+00:00",
     "best_ceiling": 1.971,
-    "checks": 136,
-    "last": "2026-12-09T00:24:44+00:00",
+    "checks": 137,
+    "last": "2026-12-09T00:29:59+00:00",
     "max_ready": 9,
     "reasons": {
-     "awaiting confirmed XIs": 654,
+     "awaiting confirmed XIs": 655,
      "awaiting confirmed goalies (1 of 2)": 64,
      "awaiting this game's price after its lineup/news change": 15,
      "injury report not fetched or game summary unverifiable": 2
