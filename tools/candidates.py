@@ -189,6 +189,7 @@ def _match_game(ids, away, home):
     a neutral-site game may list the teams either way round."""
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     import fanduel as F
+    away, home = (x.replace(" (W)", "").strip() for x in (away, home))     # FanDuel's women's tag; ESPN has none
     away, home = COLLEGE_ALIAS.get(away, away), COLLEGE_ALIAS.get(home, home)
     for (ea, eh), gid in ids.items():
         if not ea or not eh:
@@ -216,8 +217,10 @@ def missing_regulars(lg, team_id, get=None, n=5, min_avg=20.0):
     done = [e for e in sched.get("events") or []
             if ((e.get("competitions") or [{}])[0].get("status") or {}).get("type", {}).get("completed")]
     games = []                                        # oldest first: {name: minutes} per game
-    for e in done[-n:]:
-        box = (get(f"{base}/summary?event={e['id']}") or {}).get("boxscore") or {}
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max(1, min(n, 5))) as ex:   # Dec 9: one box score at a time took most of a --ml run
+        boxes = list(ex.map(lambda e: (get(f"{base}/summary?event={e['id']}") or {}).get("boxscore") or {}, done[-n:]))
+    for box in boxes:
         mins = {}
         for t in box.get("players") or []:
             if str((t.get("team") or {}).get("id")) != str(team_id):
@@ -257,16 +260,17 @@ def college_absences(lg, gid, get=None):
     import prop_hits
     get = get or prop_hits._get
     summ = get(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_SPORT[lg]}/summary?event={gid}") or {}
-    parts = []
-    for c in ((summ.get("header") or {}).get("competitions") or [{}])[0].get("competitors") or []:
-        t = c.get("team") or {}
+    teams = [c.get("team") or {} for c in ((summ.get("header") or {}).get("competitions") or [{}])[0].get("competitors") or []]
+
+    def one(t):
         try:
-            miss = missing_regulars(lg, t.get("id"), get)
+            return missing_regulars(lg, t.get("id"), get)
         except Exception:
-            miss = ["absence check not run (box scores unreadable)"]
-        if miss:
-            parts.append(f"{t.get('displayName') or t.get('id')}: " + ", ".join(miss))
-    return "; ".join(parts)
+            return ["absence check not run (box scores unreadable)"]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(2) as ex:
+        found = list(ex.map(one, teams))
+    return "; ".join(f"{t.get('displayName') or t.get('id')}: " + ", ".join(m) for t, m in zip(teams, found) if m)
 
 
 def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=None, absences=None):

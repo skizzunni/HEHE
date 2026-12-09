@@ -281,6 +281,8 @@ class MissingRegularsTest(unittest.TestCase):
         self.assertEqual(C._match_game(ids, "Denver", "Sam Houston State"), "1")
         self.assertEqual(C._match_game(ids, "Eastern Illinois", "UMKC"), "2")
         self.assertEqual(C._match_game(ids, "Western Michigan", "UMass"), "4")     # not UMass Lowell
+        self.assertEqual(C._match_game({("UConn Huskies", "Notre Dame Fighting Irish"): "5"},
+                                       "UConn (W)", "Notre Dame (W)"), "5")
 
 
 class SlowGameTest(unittest.TestCase):
