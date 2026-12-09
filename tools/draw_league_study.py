@@ -5,6 +5,7 @@ picks scored on the other (both ways). Information only; no pick changes.
     python tools/draw_league_study.py [ledger.json] [cut=0.25]
     python tools/draw_league_study.py --dc [ledger.json]   # double-chance picks by stated band
     python tools/draw_league_study.py --dc-league [ledger.json]   # by league, halves
+    python tools/draw_league_study.py --dc-side [ledger.json]     # home / away, halves
 
 2026-11-13: rejected (README) -- the sign flips between halves and the
 flagged leagues barely overlap.
@@ -125,7 +126,38 @@ def dc_leagues(L, min_n=10):
     return out
 
 
+def dc_sides(L, cut=75):
+    """Double-chance picks by our side (home / away), stated band (under / at-or-over cut)
+    and date half: {"home <75": {"A": [won, n, stated %, z], "B": ...}, ...}. 2026-12-09:
+    away under 75% short in both halves but small (z -0.5 / -0.7; README)."""
+    vs = [v for v in L.values() if isinstance(v, dict) and v.get("dc") and v.get("myside") in ("home", "away")
+          and v.get("status") in ("won", "lost") and v.get("date")]
+    days = sorted({v["date"] for v in vs})
+    if len(days) < 2:
+        return None
+    mid = days[len(days) // 2]
+    out = {"mid": mid}
+    for side in ("home", "away"):
+        for name, ok in ((f"<{cut}", lambda c: c < cut), (f">={cut}", lambda c: c >= cut)):
+            row = {}
+            for h in ("A", "B"):
+                ss = [v for v in vs if v["myside"] == side and ok(v.get("conf") or 0) and (v["date"] < mid) == (h == "A")]
+                if not ss:
+                    row[h] = None
+                    continue
+                w = sum(v["status"] == "won" for v in ss)
+                q = sum(v.get("conf") or 0 for v in ss) / len(ss) / 100
+                sd = (q * (1 - q) / len(ss)) ** 0.5 if 0 < q < 1 else None
+                row[h] = [w, len(ss), round(100 * q, 1), round((w / len(ss) - q) / sd, 1) if sd else None]
+            out[f"{side} {name}"] = row
+    return out
+
+
 if __name__ == "__main__":
+    if "--dc-side" in sys.argv:
+        args = [a for a in sys.argv[1:] if a != "--dc-side"]
+        print(json.dumps(dc_sides(json.load(open(args[0] if args else "ledger.json"))), indent=1))
+        sys.exit(0)
     if "--dc-league" in sys.argv:
         args = [a for a in sys.argv[1:] if a != "--dc-league"]
         print(json.dumps(dc_leagues(json.load(open(args[0] if args else "ledger.json"))), indent=1))

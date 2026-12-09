@@ -64,5 +64,19 @@ class DcLeaguesTest(unittest.TestCase):
         self.assertNotIn("mls", r)
         self.assertIsNone(d.dc_leagues({}))
 
+
+class DcSidesTest(unittest.TestCase):
+    def test_home_away_bands(self):
+        L = {}
+        for i, (day, side, conf, st) in enumerate([("2026-11-01", "away", 70, "won"), ("2026-11-01", "away", 70, "lost"),
+                                                    ("2026-11-20", "home", 80, "won"), ("2026-11-20", "away", 70, "lost")]):
+            L[str(i)] = dict(dc=True, date=day, myside=side, conf=conf, status=st)
+        r = d.dc_sides(L)
+        self.assertEqual(r["away <75"]["A"][:3], [1, 2, 70.0])
+        self.assertEqual(r["away <75"]["B"][:2], [0, 1])
+        self.assertEqual(r["home >=75"]["B"][:2], [1, 1])
+        self.assertIsNone(r["home <75"]["A"])
+        self.assertIsNone(d.dc_sides({}))
+
 if __name__ == "__main__":
     unittest.main()
