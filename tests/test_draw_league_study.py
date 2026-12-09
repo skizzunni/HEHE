@@ -32,6 +32,22 @@ class DrawLeague(unittest.TestCase):
     def test_empty(self):
         self.assertIsNone(d.study({}))
 
+class DcBandsTest(unittest.TestCase):
+    def test_bands_by_half(self):
+        L = {}
+        for i, (day, conf, st) in enumerate([("2026-11-01", 82, "won"), ("2026-11-01", 82, "lost"),
+                                           ("2026-11-20", 85, "won"), ("2026-11-20", 70, "won")]):
+            L[str(i)] = dict(dc=True, date=day, conf=conf, status=st, price="-500", league="efl1")
+        L["x"] = dict(dc=False, date="2026-11-01", conf=90, status="lost", price="-500")
+        r = d.dc_bands(L)
+        self.assertEqual(r["mid"], "2026-11-20")
+        self.assertEqual(r["80-101"]["A"][:2], [1, 2])
+        self.assertEqual(r["80-101"]["B"][:2], [1, 1])
+        self.assertEqual(r["0-75"]["B"][:2], [1, 1])
+        self.assertIsNone(r["0-75"]["A"])
+
+    def test_too_few_days(self):
+        self.assertIsNone(d.dc_bands({}))
 
 if __name__ == "__main__":
     unittest.main()

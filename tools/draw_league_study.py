@@ -3,6 +3,7 @@ own ledger: league draw rates fitted on one half of the dates, straight-win
 picks scored on the other (both ways). Information only; no pick changes.
 
     python tools/draw_league_study.py [ledger.json] [cut=0.25]
+    python tools/draw_league_study.py --dc [ledger.json]   # double-chance picks by stated band
 
 2026-11-13: rejected (README) -- the sign flips between halves and the
 flagged leagues barely overlap.
@@ -66,6 +67,44 @@ def study(L, cut=0.25, min_n=12):
     return out
 
 
+BANDS = ((0, 75), (75, 80), (80, 101))
+
+
+def dc_bands(L, bands=BANDS):
+    """Double-chance ("X or draw") picks by stated-chance band and date half:
+    {band: {"A"/"B": [won, n, stated %, flat-$1 ROI %, z]}}. 2026-12-09: the 80%+
+    band ran short in both halves (on watch, README)."""
+    vs = [v for v in L.values() if isinstance(v, dict) and v.get("dc")
+          and v.get("status") in ("won", "lost") and v.get("date")]
+    days = sorted({v["date"] for v in vs})
+    if len(days) < 2:
+        return None
+    mid = days[len(days) // 2]
+    out = {"mid": mid}
+    for lo, hi in bands:
+        row = {}
+        for h in ("A", "B"):
+            ss = [v for v in vs if lo <= (v.get("conf") or 0) < hi and (v["date"] < mid) == (h == "A")]
+            if not ss:
+                row[h] = None
+                continue
+            w = sum(v["status"] == "won" for v in ss)
+            st = sum(v.get("conf") or 0 for v in ss) / len(ss)
+            pr = [(_pay(v.get("price")), v["status"]) for v in ss]
+            pr = [(p, x) for p, x in pr if p]
+            roi = 100 * sum(p if x == "won" else -1 for p, x in pr) / len(pr) if pr else None
+            q = st / 100
+            sd = (q * (1 - q) / len(ss)) ** 0.5 if 0 < q < 1 else None
+            z = round((w / len(ss) - q) / sd, 1) if sd else None
+            row[h] = [w, len(ss), round(st, 1), None if roi is None else round(roi, 1), z]
+        out[f"{lo}-{hi}"] = row
+    return out
+
+
 if __name__ == "__main__":
+    if "--dc" in sys.argv:
+        args = [a for a in sys.argv[1:] if a != "--dc"]
+        print(json.dumps(dc_bands(json.load(open(args[0] if args else "ledger.json"))), indent=1))
+        sys.exit(0)
     L = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "ledger.json"))
     print(json.dumps(study(L, float(sys.argv[2]) if len(sys.argv) > 2 else 0.25), indent=1))
