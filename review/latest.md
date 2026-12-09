@@ -54,7 +54,7 @@ Next UFC card 2026-12-12 (13 fights priced, 3 close): Damian Pinas 88%; Quentin 
 Props priced -2500 or shorter, by half: 187/203 (92.1% vs 87.4% stated, z +2.0) then 197/203 (97.0% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING props ufc Goes the distance (No side only): 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 60.7% hit vs 79.1% stated on 28 (by half 10/15 then 7/13, 67% / 54% vs 80% / 78% stated; short in both halves); all 1134 saved NFL prop lines 860/1134 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
-Board sweep: 0-0, 21 open -- still clean.
+Board sweep: 0-0, 22 open -- still clean.
 Why picks lost (14 days): favourite lost 41, close game 40, upset 17, coin flip 15, blowout 11, price moved against it 11, drawn 8.
 Yesterday (2026-12-08): board 31-7, sweep broken by efl1 Swansea City or draw at 82%; 10.7 losses expected, 7 came in (94.7% chance of that many or more); tickets: ladder cashed, 10-leg lost, 2x every-game lost.
 - LOST efl1 Swansea City or draw at 82% (-600), Bolton Wanderers 2 - Swansea City 1: margin 1 · the book had my side favoured too · called at 82% · upset · close game; picks like it: 19 of 26 (73% vs 80% stated)
