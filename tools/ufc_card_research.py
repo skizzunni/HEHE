@@ -9,6 +9,7 @@ fights these facts did not beat the price (README, 2026-11-08).
 import datetime as dt
 import json
 import sys
+import urllib.error
 import urllib.request
 
 SB = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates={}"
@@ -16,7 +17,16 @@ ATH = "https://site.web.api.espn.com/apis/common/v3/sports/mma/athletes/"
 
 
 def get(u):
-    with urllib.request.urlopen(u, timeout=30) as r:
+    """ESPN JSON. Dec 9: ESPN 403s the board build now and then (one run in three lost its UFC tab
+    refresh); a refused read is tried once more with a browser User-Agent before it raises."""
+    try:
+        with urllib.request.urlopen(u, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code != 403:
+            raise
+    req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
 

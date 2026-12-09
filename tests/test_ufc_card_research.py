@@ -50,5 +50,31 @@ class Flags(unittest.TestCase):
         self.assertEqual(s["results"], ["W", "L"])
 
 
+class Retry403Test(unittest.TestCase):
+    def test_403_retried_with_browser_agent(self):
+        import io, json, urllib.error
+        from unittest import mock
+        calls = []
+
+        def fake(req, timeout=30):
+            calls.append(req)
+            if len(calls) == 1:
+                raise urllib.error.HTTPError("u", 403, "Forbidden", {}, None)
+            return io.BytesIO(json.dumps({"ok": 1}).encode())
+        with mock.patch("urllib.request.urlopen", fake):
+            self.assertEqual(u.get("https://x"), {"ok": 1})
+        self.assertEqual(calls[1].get_header("User-agent"), "Mozilla/5.0")
+
+    def test_other_errors_raise(self):
+        import urllib.error
+        from unittest import mock
+
+        def fake(req, timeout=30):
+            raise urllib.error.HTTPError("u", 500, "x", {}, None)
+        with mock.patch("urllib.request.urlopen", fake):
+            with self.assertRaises(urllib.error.HTTPError):
+                u.get("https://x")
+
+
 if __name__ == "__main__":
     unittest.main()
