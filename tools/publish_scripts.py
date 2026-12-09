@@ -437,6 +437,46 @@ def name_of(name):
     return f"{NAMES.get(b + '.json', b)}, rebuilt (v{v})" if v > 1 else name
 
 
+FREE_OTA = {"ABC", "CBS", "NBC", "FOX"}     # over-the-air: free with an antenna
+
+
+def watch_note(L, summary=None, fetch=None):
+    """Where a leg's game airs and ESPN's free gamecast link (Dec 8, user: watch live).
+    Legit sources only: the listed TV/streaming carriers, never stream-ripping sites."""
+    if not L.get("lg") or not L.get("id"):
+        return None
+    gid = str(L["id"]).split(":")[-1]
+    try:
+        if summary is None:
+            import live_legs
+            summary = (fetch or live_legs.fetch)(L["lg"], gid)
+        comp = (summary.get("header") or {}).get("competitions", [{}])[0]
+        casts = comp.get("broadcasts") or []
+    except Exception:
+        return None
+    names = []
+    for b in sorted(casts, key=lambda b: ((b.get("market") or {}).get("type") != "National")):
+        if (b.get("type") or {}).get("shortName") == "Radio":
+            continue
+        n = (b.get("media") or {}).get("shortName")
+        if n and n not in names:
+            names.append(n)
+    url = ""
+    for ln in (summary.get("header") or {}).get("links") or []:
+        h = ln.get("href") or ""
+        if h.startswith("https://www.espn.com/"):
+            url = h
+            break
+    if not names and not url:
+        return None
+    out = {"where": " \u00b7 ".join(names[:4])}
+    if url:
+        out["url"] = url
+    if any(n in FREE_OTA for n in names):
+        out["free"] = True
+    return out
+
+
 def cushion_note(L, report=None):
     """'bad night N, line needs M' for an open prop over (Dec 8 cushion rule), '' when it can't be read."""
     import prop_hits as H
@@ -457,7 +497,7 @@ def cushion_note(L, report=None):
 
 
 def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=None, status=None, prices=None,
-          cushion=None):
+          cushion=None, watch=None):
     tickets = []
     import forward_check as F
     day = F.day_of(folder) or os.path.basename(folder)
@@ -478,6 +518,11 @@ def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=No
                         c = cushion(src)
                         if c:
                             out_L["cushion"] = c
+                if watch and not any(r in ("won", "lost", "push") for r in res):
+                    for out_L, src in zip(tickets[-1]["legs"], legs):
+                        w = watch(src)
+                        if w:
+                            out_L["watch"] = w
                 g, at = gambly(path)
                 if g:
                     tickets[-1]["gambly"] = g
@@ -619,7 +664,7 @@ def main(argv):
                 print(f"{n}: {x}")
         print("NOT published: fix or rebuild these tickets (send_gate.py), or --force for a settled day's record")
         return None
-    d = build(folder, cushion=cushion_note)
+    d = build(folder, cushion=cushion_note, watch=watch_note)
     json.dump(d, open(out, "w"), indent=1)
     print(f"wrote {out}: {len(d['tickets'])} script tickets for {d['day']}")
     return d

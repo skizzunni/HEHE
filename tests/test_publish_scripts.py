@@ -339,5 +339,31 @@ class CushionNoteTest(unittest.TestCase):
         self.assertEqual(P.cushion_note(L, boom), "")
 
 
+class WatchNoteTest(unittest.TestCase):
+    SUMM = {"header": {"links": [{"href": "https://www.espn.com/nba/game?gameId=1"}],
+                       "competitions": [{"broadcasts": [
+                           {"type": {"shortName": "TV"}, "market": {"type": "Home"}, "media": {"shortName": "FDSN"}},
+                           {"type": {"shortName": "Radio"}, "market": {"type": "National"}, "media": {"shortName": "SiriusXM"}},
+                           {"type": {"shortName": "TV"}, "market": {"type": "National"}, "media": {"shortName": "ABC"}}]}]}}
+
+    def test_national_first_no_radio_free_flag(self):
+        w = P.watch_note({"lg": "nba", "id": "1"}, summary=self.SUMM)
+        self.assertEqual(w["where"], "ABC \u00b7 FDSN")
+        self.assertEqual(w["url"], "https://www.espn.com/nba/game?gameId=1")
+        self.assertTrue(w["free"])
+
+    def test_non_espn_link_dropped_and_no_id(self):
+        s = {"header": {"links": [{"href": "https://example.com/x"}], "competitions": [{"broadcasts": [
+            {"type": {"shortName": "Streaming"}, "market": {"type": "National"}, "media": {"shortName": "Prime Video"}}]}]}}
+        w = P.watch_note({"lg": "nba", "id": "2"}, summary=s)
+        self.assertEqual(w, {"where": "Prime Video"})
+        self.assertIsNone(P.watch_note({"lg": "nba"}, summary=s))
+
+    def test_fetch_error_is_none(self):
+        def bad(lg, gid):
+            raise OSError("down")
+        self.assertIsNone(P.watch_note({"lg": "nba", "id": "3"}, fetch=bad))
+
+
 if __name__ == "__main__":
     unittest.main()
