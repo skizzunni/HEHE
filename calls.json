@@ -15336,7 +15336,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T19:33:57+00:00",
+      "checked_at": "2026-12-09T19:39:04+00:00",
       "conf": 66,
       "dc": false,
       "gate": {
@@ -15348,10 +15348,10 @@
       "match": "USU @ BYU",
       "pick": "BYU Cougars",
       "price": "-216",
-      "price_at": "2026-12-09T19:33:33+00:00",
+      "price_at": "2026-12-09T19:38:45+00:00",
       "price_market": "moneyline",
       "price_ref": "35166120:0ML87614252_1",
-      "prob_at": "2026-12-09T19:33:33+00:00",
+      "prob_at": "2026-12-09T19:38:45+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -15386,7 +15386,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T19:33:57+00:00",
+      "checked_at": "2026-12-09T19:39:04+00:00",
       "conf": 64,
       "dc": false,
       "gate": {
@@ -15398,10 +15398,10 @@
       "match": "DET @ NJ",
       "pick": "New Jersey Devils",
       "price": "-198",
-      "price_at": "2026-12-09T19:33:33+00:00",
+      "price_at": "2026-12-09T19:38:45+00:00",
       "price_market": "moneyline",
       "price_ref": "35165198:0ML87612271_1",
-      "prob_at": "2026-12-09T19:33:33+00:00",
+      "prob_at": "2026-12-09T19:38:45+00:00",
       "rank": 2,
       "ready": true,
       "side": "home",
@@ -15459,33 +15459,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T19:33:57+00:00",
+      "checked_at": "2026-12-09T19:39:04+00:00",
       "conf": 66,
       "dc": false,
       "gate": {
        "ok": false,
-       "what": "awaiting confirmed goalies (0 of 2)"
+       "what": "awaiting confirmed goalies (1 of 2)"
       },
       "id": "nhl:401892893",
       "league": "nhl",
       "match": "SJ @ LA",
       "pick": "Los Angeles Kings",
       "price": "-218",
-      "price_at": "2026-12-09T19:33:33+00:00",
+      "price_at": "2026-12-09T19:38:45+00:00",
       "price_market": "moneyline",
       "price_ref": "35165202:0ML87612273_1",
-      "prob_at": "2026-12-09T19:33:33+00:00",
+      "prob_at": "2026-12-09T19:38:45+00:00",
       "rank": 3,
       "ready": false,
-      "reason": "awaiting confirmed goalies (0 of 2)",
+      "reason": "awaiting confirmed goalies (1 of 2)",
       "side": "home",
       "start": "2026-12-10T02:30Z"
      },
      "dc": false,
-     "fp": "b41ddf203f95",
+     "fp": "f0ba3f2afd6c",
      "gate": {
       "ok": false,
-      "what": "awaiting confirmed goalies (0 of 2)"
+      "what": "awaiting confirmed goalies (1 of 2)"
      },
      "id": "nhl:401892893",
      "league": "nhl",
@@ -15504,10 +15504,15 @@
        "event": "news",
        "t": "2026-12-09T18:54:07+00:00",
        "what": "awaiting confirmed goalies (0 of 2)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-09T19:39:04+00:00",
+       "what": "awaiting confirmed goalies (1 of 2)"
       }
      ],
      "match": "SJ @ LA",
-     "news_at": "2026-12-09T18:54:07+00:00",
+     "news_at": "2026-12-09T19:39:04+00:00",
      "pick": "Los Angeles Kings",
      "price": "-218",
      "price_at": "2026-12-09T13:03:21+00:00",
@@ -15528,7 +15533,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T19:33:57+00:00",
+      "checked_at": "2026-12-09T19:39:04+00:00",
       "conf": 61,
       "dc": false,
       "gate": {
@@ -15540,10 +15545,10 @@
       "match": "MSU @ MD",
       "pick": "Michigan State Spartans",
       "price": "-172",
-      "price_at": "2026-12-09T19:33:33+00:00",
+      "price_at": "2026-12-09T19:38:45+00:00",
       "price_market": "moneyline",
       "price_ref": "35166125:0ML87614256_3",
-      "prob_at": "2026-12-09T19:33:33+00:00",
+      "prob_at": "2026-12-09T19:38:45+00:00",
       "rank": 4,
       "ready": true,
       "side": "away",
@@ -15582,7 +15587,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T19:33:57+00:00",
+      "checked_at": "2026-12-09T19:39:04+00:00",
       "conf": 79,
       "dc": true,
       "gate": {
@@ -15597,7 +15602,7 @@
       "price_at": "2026-12-09T19:33:55+00:00",
       "price_market": "double_chance",
       "price_ref": "736.201113410:25160103",
-      "prob_at": "2026-12-09T19:33:34+00:00",
+      "prob_at": "2026-12-09T19:38:45+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -15630,7 +15635,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T19:33:57+00:00",
+      "checked_at": "2026-12-09T19:39:04+00:00",
       "conf": 78,
       "dc": true,
       "gate": {
@@ -15645,7 +15650,7 @@
       "price_at": "2026-12-09T19:33:55+00:00",
       "price_market": "double_chance",
       "price_ref": "736.200852558:13473011",
-      "prob_at": "2026-12-09T19:33:34+00:00",
+      "prob_at": "2026-12-09T19:38:45+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -15678,7 +15683,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T19:33:57+00:00",
+      "checked_at": "2026-12-09T19:39:04+00:00",
       "conf": 75,
       "dc": true,
       "gate": {
@@ -15693,7 +15698,7 @@
       "price_at": "2026-12-09T19:33:55+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199387324:13579713",
-      "prob_at": "2026-12-09T19:33:33+00:00",
+      "prob_at": "2026-12-09T19:38:45+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -15726,7 +15731,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-09T19:33:57+00:00",
+      "checked_at": "2026-12-09T19:39:04+00:00",
       "conf": 80,
       "dc": true,
       "gate": {
@@ -15741,7 +15746,7 @@
       "price_at": "2026-12-09T19:33:55+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199386017:13472693",
-      "prob_at": "2026-12-09T19:33:33+00:00",
+      "prob_at": "2026-12-09T19:38:45+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -15767,9 +15772,11 @@
      "tip": "3:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nhl"
+   ],
    "news": {
-    "nhl": "2026-12-09T18:54:07+00:00"
+    "nhl": "2026-12-09T19:39:04+00:00"
    }
   }
  }
