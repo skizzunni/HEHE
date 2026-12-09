@@ -67,6 +67,11 @@ have picked it, you shouldn't have added it."
    on a 10+ underdog won 122/155 then 128/163 (78.7% / 78.5% vs 84% stated); on a 10+ favourite 85% / 80% vs 84%;
    everything else at the price. send_gate.blowout_flags (checklist item 4) now stops it, at the final check too,
    on the current spread -- so a star ruled Out that turns his team into a 10+ dog takes his teammates' overs off.
+39. **No player props on the script ticket for now** (Dec 9, user: "the record is still bad ... improve it much
+   better"). Every graded leg we sent: props 54/95 (57% vs 65% priced) -- NBA 56%, NFL 57%, NHL 58%, short in
+   every league -- while moneylines went 17/23 (74% vs 70%). The cushion did not fix it (passes 4/7, fails 13/19).
+   Tickets are moneylines, spreads and totals that pass rules 15/32/36/37 until a prop rule beats its price on our
+   own legs over two separate stretches. The board still shows props; this is about what we send.
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
