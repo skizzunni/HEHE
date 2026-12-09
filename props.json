@@ -132577,11 +132577,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Aleksander Barkov",
   "p": 0.8525,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892883|n:brad marchand|Shots on Goal|1+": {
   "aid": null,
@@ -132593,11 +132595,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brad Marchand",
   "p": 0.8374,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892883|n:jj peterka|Shots on Goal|1+": {
   "aid": null,
@@ -132609,11 +132613,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "JJ Peterka",
   "p": 0.8403,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892883|n:matthew tkachuk|Shots on Goal|2+": {
   "aid": null,
@@ -132625,11 +132631,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matthew Tkachuk",
   "p": 0.735,
   "p_fair": null,
   "price": "-370",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892883|n:morgan geekie|Shots on Goal|1+": {
   "aid": null,
@@ -132641,11 +132649,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Morgan Geekie",
   "p": 0.8403,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892883|n:sam bennett|Shots on Goal|1+": {
   "aid": null,
@@ -132656,11 +132666,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Sam Bennett",
   "p": 0.8731,
   "price": "-1500",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892883|n:sam reinhart|Shots on Goal|2+": {
   "aid": null,
@@ -132672,11 +132684,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Sam Reinhart",
   "p": 0.7239,
   "p_fair": null,
   "price": "-345",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nhl:401892883|n:seth jones|Shots on Goal|1+": {
   "aid": null,
@@ -132688,11 +132702,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Seth Jones",
   "p": 0.8374,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892884|n:anton frondell|Shots on Goal|1+": {
   "aid": null,
@@ -132799,11 +132815,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Alexis Lafreniere",
   "p": 0.8276,
   "p_fair": null,
   "price": "-780",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892885|n:andrei svechnikov|Shots on Goal|2+": {
   "aid": null,
@@ -132815,11 +132833,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Andrei Svechnikov",
   "p": 0.735,
   "p_fair": null,
   "price": "-370",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nhl:401892885|n:jackson blake|Shots on Goal|1+": {
   "aid": null,
@@ -132831,12 +132851,14 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Jackson Blake",
   "p": 0.8731,
   "p_fair": null,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892885|n:logan stankoven|Shots on Goal|1+": {
   "aid": null,
@@ -132848,12 +132870,14 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Logan Stankoven",
   "p": 0.8731,
   "p_fair": null,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nhl:401892885|n:mika zibanejad|Shots on Goal|1+": {
   "aid": null,
@@ -132869,7 +132893,9 @@
   "p": 0.8374,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401892885|n:sebastian aho car|Shots on Goal|1+": {
   "aid": null,
@@ -132881,11 +132907,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Sebastian Aho (CAR)",
   "p": 0.8731,
   "p_fair": null,
   "price": "-2200",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892885|n:sebastian aho car|Shots on Goal|2+": {
   "aid": null,
@@ -132897,11 +132925,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Sebastian Aho (CAR)",
   "p": 0.7392,
   "p_fair": null,
   "price": "-380",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892885|n:seth jarvis|Shots on Goal|1+": {
   "aid": null,
@@ -132913,11 +132943,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Seth Jarvis",
   "p": 0.8731,
   "p_fair": null,
   "price": "-2200",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nhl:401892885|n:will cuylle|Shots on Goal|1+": {
   "aid": null,
@@ -132929,11 +132961,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Will Cuylle",
   "p": 0.8276,
   "p_fair": null,
   "price": "-780",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892886|n:artturi lehkonen|Shots on Goal|1+": {
   "aid": null,
