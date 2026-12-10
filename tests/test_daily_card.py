@@ -258,6 +258,18 @@ class PropLocksLine(unittest.TestCase):
         self.assertTrue(out.endswith("both halves: NHL Shots on Goal."), out)
         self.assertIsNone(daily_review.prop_locks_line({}, {}))
 
+    def test_nfl_pool_band_line(self):
+        import daily_review
+        props = {}
+        for i in range(120):
+            d = f"2026-{10 + i // 60}-{1 + i % 28:02d}"
+            props[f"k{i}"] = dict(league="nfl", market="Receiving Yards", price="-400", p=0.8, date=d,
+                                  status="won" if i % 2 else "lost")
+        out = daily_review.nfl_pool_band_line(props)
+        self.assertIn("Receiving Yards -350..-400 30/60 then 30/60", out)
+        self.assertTrue(out.endswith("both halves: Receiving Yards -350..-400."), out)
+        self.assertIsNone(daily_review.nfl_pool_band_line({}))
+
 
 class SwitchedLine(unittest.TestCase):
     def test_only_switched_picks(self):

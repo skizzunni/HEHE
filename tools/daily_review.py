@@ -1743,6 +1743,54 @@ def prop_locks_line(days=None, props=None, min_half=8):
             + (f" More than 5 points short of the price in both halves: {', '.join(short)}." if short else ""))
 
 
+def nfl_pool_band_line(props=None, min_half=20):
+    """Every saved, graded NFL prop line (props.json) by market x price band (-186..-349, -350..-400,
+    past -400), both date halves, against the stated chance. Information only. 2026-12-10 hourly: the
+    Locks' NFL props trail (17/28) and 21 of 35 Locks NFL props are -390/-400 Receiving Yards; the pool's
+    -350..-400 Receiving Yards ran 79/100 (vs 78.8) then 91/129 (vs 101.7) -- short in the second half
+    only, so no rule; this line watches it."""
+    if props is None:
+        props = load("props.json", {})
+
+    def cents(v):
+        try:
+            return int(str(v).replace("+", ""))
+        except (TypeError, ValueError):
+            return None
+
+    def band(c):
+        if c is None or c > -186:
+            return None
+        return "-186..-349" if c > -350 else "-350..-400" if c >= -400 else "past -400"
+
+    rs = sorted((v for v in props.values() if isinstance(v, dict) and v.get("league") == "nfl"
+                 and v.get("status") in ("won", "lost") and v.get("date")), key=lambda v: v["date"])
+    if len(rs) < 2 * min_half:
+        return None
+    mid = rs[len(rs) // 2]["date"]
+    by = {}
+    for v in rs:
+        b = band(cents(v.get("price")))
+        p = v.get("p") or v.get("imp")
+        if b is None or not p:
+            continue
+        a = by.setdefault(f"{v.get('market')} {b}", ([0, 0, 0.0], [0, 0, 0.0]))[v["date"] >= mid]
+        a[0] += v["status"] == "won"
+        a[1] += 1
+        a[2] += p
+    parts, short = [], []
+    for k, (A, B) in sorted(by.items(), key=lambda kv: -(kv[1][0][1] + kv[1][1][1])):
+        if A[1] < min_half or B[1] < min_half:
+            continue
+        parts.append(f"{k} {A[0]}/{A[1]} then {B[0]}/{B[1]} (vs {A[2]:.1f} / {B[2]:.1f})")
+        if all(a[0] < a[2] - 2 * (a[2] * (1 - a[2] / a[1])) ** 0.5 for a in (A, B)):
+            short.append(k)
+    if not parts:
+        return None
+    return ("NFL saved prop lines by market and price, by half: " + "; ".join(parts) + "."
+            + (f" Short by 2+ standard errors in both halves: {', '.join(short)}." if short else ""))
+
+
 def locks_prop_market_line(legs=None, min_half=3):
     """Locks + Safe Locks prop legs by league and market, both date halves
     against stated, for markets with min_half+ legs in each half: where the
@@ -3123,6 +3171,8 @@ def words(r, fit):
         out.append(r["lock_total_sides"])
     if r.get("prop_locks"):
         out.append(r["prop_locks"])
+    if r.get("nfl_pool_bands"):
+        out.append(r["nfl_pool_bands"])
     if r.get("lock_prop_markets"):
         out.append(r["lock_prop_markets"])
     if r.get("every_game_types"):
@@ -3356,6 +3406,7 @@ def _main():
     log[today.isoformat()]["lock_soccer"] = locks_soccer_line()
     log[today.isoformat()]["lock_total_sides"] = locks_total_side_line()
     log[today.isoformat()]["prop_locks"] = prop_locks_line()
+    log[today.isoformat()]["nfl_pool_bands"] = nfl_pool_band_line()
     log[today.isoformat()]["lock_leagues"] = locks_league_line()
     log[today.isoformat()]["lock_prop_markets"] = locks_prop_market_line()
     log[today.isoformat()]["priced_calibration"] = priced_calibration_line()
