@@ -55,7 +55,7 @@ Props priced -2500 or shorter, by half: 188/204 (92.2% vs 87.4% stated, z +2.0) 
 TRAILING props ufc Goes the distance (No side only): 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 60.7% hit vs 79.1% stated on 28 (by half 10/15 then 7/13, 67% / 54% vs 80% / 78% stated; short in both halves); all 1134 saved NFL prop lines 860/1134 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
 TRAILING value bets: 40.7% hit vs 44.7% stated on 629 (by half 164/409 then 92/220, 40% / 42% vs 44% / 45% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/36 against 4.7 expected (README 2026-11-27, caution)
-Board sweep: 0-0, 71 open -- still clean.
+Board sweep: 0-0, 72 open -- still clean.
 Why picks lost (14 days): favourite lost 46, close game 43, upset 18, coin flip 15, blowout 11, price moved against it 11, drawn 8.
 Yesterday (2026-12-09): board 16-6, sweep broken by efl1 Stoke City or draw at 72%; 6.7 losses expected, 6 came in (70.5% chance of that many or more); tickets: ladder lost, 10-leg lost, 2x every-game lost.
 - LOST efl1 Stoke City or draw at 72% (-330), Lincoln City 2 - Stoke City 0: margin 2 · the book had my side favoured too · called at 72% · favourite lost; picks like it: 29 of 37 (78% vs 72% stated)
