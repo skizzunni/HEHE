@@ -48,7 +48,7 @@ Home and away picks, by half: NBA home 70% vs 67% then 66% vs 70%, away 77% vs 6
 Injuries at tip-off (417 games, 28 days, early read): my side more out: 1st 46/67 69% vs 64% | 2nd 51/73 70% vs 62%; even: 1st 38/55 69% vs 63% | 2nd 35/62 56% vs 62%; their side more out: 1st 66/80 82% vs 66% | 2nd 54/80 68% vs 66%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 87% then 86% vs 93%, 93% stated (15+21).
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/10 vs 65% stated (2.6% by luck; about 1.8 of 69 teams expected this far behind by chance); NBA New York Knicks 10/20 vs 69% stated (5.8% by luck; about 4.0 of 69 teams expected this far behind by chance); NBA Oklahoma City Thunder 10/19 vs 70% stated (7.7% by luck; about 5.3 of 69 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 0-0, 33 open; swept 5 of 48 past days (last 2026-12-07) | 80%+ today 0-0, 9 open; swept 15 of 46 past days (last 2026-12-07).
+High-chance sweep: 70%+ today 0-0, 34 open; swept 5 of 48 past days (last 2026-12-07) | 80%+ today 0-0, 10 open; swept 15 of 46 past days (last 2026-12-07).
 Back-to-backs, board record so far: NHL on the tired side 7/14 vs 57%, against it 27/41 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
 UFC 2026-12-05: picks (the price favourite) 8-4; close fights (under 60%) 5 of 8; lost: Mateusz Rębecki (57%) lost to Elves Brener, Akbar Abdullaev (71%) lost to Mairon Santos, Islam Dulatov (58%) lost to Levan Chokheli, Israel Adesanya (59%) lost to Roman Kopylov.
 Next UFC card 2026-12-12 (13 fights priced, 2 close): Damian Pinas 89%; Quentin Pasley 75%; Cody Haddon 75%; Ethyn Ewing 71%; Shanelle Dyer 70%; King Green 68%; Brandon Moreno 68%; Roque Conceição 66%; Sergei Pavlovich 63%; Chris Padilla 62%; Michelle Montague 60%; Malcolm Wellmaker 59% (close); Charles Oliveira 58% (close); favourites since 2021 by band: 80-100% won 88% (-0.1% a bet), 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
@@ -56,7 +56,7 @@ Props priced -2500 or shorter, by half: 188/204 (92.2% vs 87.4% stated, z +2.0) 
 TRAILING props ufc Goes the distance (No side only): 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 60.7% hit vs 79.1% stated on 28 (by half 10/15 then 7/13, 67% / 54% vs 80% / 78% stated; short in both halves); all 1134 saved NFL prop lines 860/1134 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
 TRAILING value bets: 40.7% hit vs 44.7% stated on 629 (by half 164/409 then 92/220, 40% / 42% vs 44% / 45% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/36 against 4.7 expected (README 2026-11-27, caution)
-Board sweep: 0-0, 72 open -- still clean.
+Board sweep: 0-0, 73 open -- still clean.
 Why picks lost (14 days): favourite lost 46, close game 43, upset 18, coin flip 15, blowout 11, price moved against it 11, drawn 8.
 Yesterday (2026-12-09): board 16-6, sweep broken by efl1 Stoke City or draw at 72%; 6.7 losses expected, 6 came in (70.5% chance of that many or more); tickets: ladder lost, 10-leg lost, 2x every-game lost.
 - LOST efl1 Stoke City or draw at 72% (-330), Lincoln City 2 - Stoke City 0: margin 2 · the book had my side favoured too · called at 72% · favourite lost; picks like it: 29 of 37 (78% vs 72% stated)
