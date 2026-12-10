@@ -192,6 +192,19 @@ NOT_SENT_BY_HAND = ("ticket.json", "ticket_2x.json", "ticket_safe.json", "ticket
 BIG_REC = 40.0   # NFL receiving-yard milestone where the board's record ran short (on watch, Dec 9)
 
 
+GAME_REASON = re.compile(r"\bwithout\b|\bout\b|\bOut\b|injur|suspend|goalie|starts?\b|back-to-back|\bb2b\b|rest|"
+                         r"travel|scratch|ruled|missing|absen", re.I)
+
+
+def ml_reason_notes(legs):
+    """Audit A, 2026-12-10: of the 23 graded moneylines sent on script tickets, the 9 whose why named a
+    concrete absence won 8 (89% vs 70% priced); the 14 that leaned on ratings / form / matchup words won
+    9 (64% vs 70%). Too few to block -- a note asks for the plain game reason (who is out, goalie, rest)."""
+    return [f"note: {L.get('label')} -- the why names no absence, goalie or rest; moneylines without one went "
+            "9 of 14 on our tickets (with one 8 of 9)"
+            for L in legs or [] if L.get("kind") == "ml" and not GAME_REASON.search(str(L.get("why") or ""))]
+
+
 def notes(legs):
     """['note: ...'] that do not block: NFL receiving-yard props at 40+ yards. On watch, not a rule
     (Dec 9): the board's 40+ receiving lines since Oct 27 cashed 9 of 13 then 12 of 18 (69% / 67%
@@ -206,7 +219,7 @@ def notes(legs):
                 continue
             if big:
                 out.append(f"note: {L.get('label')} -- 40+ receiving lines ran 21 of 31 vs 81% stated; needs a plain case")
-    return out
+    return out + ml_reason_notes(legs)
 
 
 def check(folder):

@@ -163,6 +163,16 @@ class UfcRules(unittest.TestCase):
         self.assertIn("Kelce", w[0])
         self.assertEqual(R.broken(legs[1:]), [])
 
+    def test_ml_reason_note(self):
+        legs = [{"kind": "ml", "label": "A ML -200", "why": "BartTorvik #20 vs #100, better form"},
+                {"kind": "ml", "label": "B ML -250", "why": "MEM without Grant and Jerome (ESPN, 3:35 PM)"},
+                {"kind": "ml", "label": "C ML -220", "why": "Oettinger starts vs a backup"},
+                {"kind": "spread", "label": "D -3.5", "why": "ratings"}]
+        w = R.ml_reason_notes(legs)
+        self.assertEqual(len(w), 1)
+        self.assertIn("A ML -200", w[0])
+        self.assertEqual(len(R.notes(legs)), 1)
+
     def test_middle_band_note(self):
         card = {"bouts": [{"a": {"name": "A", "rec": "16-3-0", "ko": "12-1", "sub": "0-1"},
                            "b": {"name": "B", "rec": "12-2-0", "ko": "8-0", "sub": "4-0"}},
