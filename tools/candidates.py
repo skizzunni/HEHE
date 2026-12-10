@@ -374,6 +374,11 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
             if r["lg"] == "ncaab" and "(W)" not in r["game"] and heavy and " @ " in r["game"] \
                     and r["game"].split(" @ ")[1].strip() == team:
                 note += " (HEAVY HOME: -300 or shorter at home -- rule 41, Strong case only; not a neutral site? check)"
+            # README 2026-12-09 (rule 41 study): road favourites at -186..-299 won 13/21 then 13/20 (62% / 65% vs
+            # ~70% priced) -- short in both halves on 41, on watch. Dec 9: Michigan -240 lost at Rutgers.
+            if r["lg"] == "ncaab" and "(W)" not in r["game"] and not heavy and " @ " in r["game"] \
+                    and r["game"].split(" @ ")[0].strip() == team:
+                note += " (ROAD FAV: road college favourites at -186..-299 won 26 of 41 -- on watch; needs a plain case)"
             if r["lg"] in ("ncaab", "ncaaw") and absences:
                 if r["lg"] not in ids:
                     try:

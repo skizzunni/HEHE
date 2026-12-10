@@ -310,6 +310,18 @@ class HeavyHomeTest(unittest.TestCase):
         self.assertIn("HEAVY HOME", notes["UT Arlington @ Stephen F. Austin"])
         self.assertNotIn("HEAVY HOME", notes["Coastal Carolina @ East Carolina"])
         self.assertNotIn("HEAVY HOME", notes["Washington State @ Weber State"])
+        self.assertNotIn("ROAD FAV", notes["Washington State @ Weber State"])      # -325: past -299
+        self.assertNotIn("ROAD FAV", notes["Coastal Carolina @ East Carolina"])    # home side
+
+    def test_road_fav_note(self):
+        rows = [dict(lg="ncaab", game="Michigan @ Rutgers", ml={"Michigan": ["-240", "r"]},
+                     total={"over": [150.5, "-110", "r"]}),
+                dict(lg="ncaaw", game="UConn (W) @ Notre Dame (W)", ml={"UConn (W)": ["-230", "r"]},
+                     total={"over": [150.5, "-110", "r"]})]
+        out = C.ml_candidates("2026-12-09", rows_fn=lambda d: rows, ids_fn=lambda lg, d: {})
+        notes = {o[1]: o[2] for o in out}
+        self.assertIn("ROAD FAV", notes["Michigan @ Rutgers"])
+        self.assertNotIn("ROAD FAV", notes["UConn (W) @ Notre Dame (W)"])
 
 
 class SinceTest(unittest.TestCase):
