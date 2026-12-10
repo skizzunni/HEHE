@@ -695,6 +695,11 @@ def snapshot():
                 ladder.add_goalies(out["ladder"], nhl_goalies.parse(nhl_goalies.fetch(day_)), nhl_goalies.team_goalies())
             except Exception as e_:
                 print(f"ladder goalies skipped ({e_})", file=sys.stderr)
+            try:                                # each prop leg's full-season check (display only)
+                sys.path.insert(0, os.path.join(HERE, "tools"))
+                ladder.add_season(out["ladder"])
+            except Exception as e_:
+                print(f"ladder season checks skipped ({e_})", file=sys.stderr)
         except Exception as e_:
             print(f"ladder skipped ({e_})", file=sys.stderr)
         lk = out["locks"]["today"]

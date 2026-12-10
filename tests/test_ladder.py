@@ -580,6 +580,33 @@ class AddGoalies(unittest.TestCase):
         ladder.add_goalies(rep, [], {}, book={}, note_fn=lambda *a: "boom")
         self.assertNotIn("goalies", rep["today"]["legs"][0])
 
+class AddSeason(unittest.TestCase):
+    def test_prop_legs_only(self):
+        seen = []
+
+        def fn(lg, name, stat, line, price, under):
+            seen.append((lg, name, stat, line, under))
+            return f"{name} ok"
+        rep = {"today": {"legs": [
+            dict(kind="prop", league="nfl", name="Justin Jefferson", market="Receiving Yards", line="60+", price="-400"),
+            dict(kind="prop", league="nhl", name="X", market="Shots on Goal", line="u2.5", label="X: u2.5 SOG"),
+            dict(kind="prop", league="nba", name="Y", market="Unknown", line="5+"),
+            dict(league="nba", label="Over 220.5 points")]}}
+        market = {"nfl": {"Receiving Yards": "receivingYards"}, "nhl": {"Shots on Goal": "shotsTotal"}}
+        ladder.add_season(rep, fn, market)
+        legs = rep["today"]["legs"]
+        self.assertEqual(legs[0]["season"], "Justin Jefferson ok")
+        self.assertEqual(seen[0], ("nfl", "Justin Jefferson", "receivingYards", "60", False))
+        self.assertEqual(seen[1][3:], ("2.5", True))
+        self.assertNotIn("season", legs[2])
+        self.assertNotIn("season", legs[3])
+
+    def test_failed_read_skipped(self):
+        rep = {"today": {"legs": [dict(kind="prop", league="nfl", name="A", market="Receiving Yards", line="5+")]}}
+        ladder.add_season(rep, lambda *a: 1 / 0, {"nfl": {"Receiving Yards": "receivingYards"}})
+        self.assertNotIn("season", rep["today"]["legs"][0])
+
+
 class SkipHalves(unittest.TestCase):
     def test_split_by_date(self):
         legs = {k: dict(label=f"Over {200 + i}.5 points", p=0.8, price="-200", gid=f"g{i}", status="won")

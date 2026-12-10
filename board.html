@@ -731,12 +731,14 @@ function noPropsNote(T){
 // players out or doubtful on either side of a ladder leg's game (ESPN injury
 // report, rebuild_board): context, not a rule
 function outsNote(L){
-  const O = (L || {}).outs, G = (L || {}).goalies;
+  const O = (L || {}).outs, G = (L || {}).goalies, S = (L || {}).season;
   let h = '';
   if(O && Object.keys(O).length)
     h += '<div class="sbn">Out tonight: ' + Object.keys(O).map(t => esc(t) + ' &mdash; ' + O[t].map(esc).join(', ')).join('; ') + '</div>';
   // NHL starters (ladder.add_goalies, DailyFaceoff): a backup in net is flagged -- context, not a rule
   if(G && G.length) h += '<div class="sbn">Goalies: ' + G.map(esc).join('; ') + '</div>';
+  // a prop leg's full-season and last-10 hits at the line (ladder.add_season, ESPN game log)
+  if(S) h += '<div class="sbn">Season check: ' + esc(S) + '</div>';
   return h;
 }
 // the ladder's ticket replayed on every saved card with props left out

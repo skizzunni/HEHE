@@ -422,6 +422,33 @@ def add_goalies(report, rows, rosters=None, book=None, note_fn=None):
     return report
 
 
+def add_season(report, report_fn=None, market=None):
+    """Each prop ladder leg's season check (prop_hits.report: full-season and last-10 hits at the
+    line): L["season"] = "Justin Jefferson receivingYards at least 60: season 9/13 (69%), ...".
+    Display only -- the Dec 8 standard is the full-season log, not the last 10 (Tkachuk 9/10 but
+    21/30), and the Ladder showed only its market's record. A failed read is skipped. Returns the report."""
+    legs = ((report or {}).get("today") or {}).get("legs") or []
+    props = [L for L in legs if L.get("kind") == "prop" and L.get("name") and L.get("line")]
+    if not props:
+        return report
+    if report_fn is None or market is None:
+        import prop_hits
+        report_fn = report_fn or prop_hits.report
+        market = market or prop_hits.MARKET
+    for L in props:
+        lg = str(L.get("league") or "").lower()
+        stat = (market.get(lg) or {}).get(L.get("market"))
+        if not stat:
+            continue
+        line = str(L["line"]).rstrip("+").lstrip("ou")
+        under = str(L["line"]).lower().startswith("u") or "under" in str(L.get("label") or "").lower()
+        try:
+            L["season"] = report_fn(lg, L["name"], stat, line, L.get("price"), under)
+        except Exception:
+            continue
+    return report
+
+
 def fine_type(L):
     """leg_type, with game-total overs/unders named by league ("nba over", "nhl under") so a
     replay can leave out one league's overs (2026-12-10: the rule-34 question on the Ladder)."""
