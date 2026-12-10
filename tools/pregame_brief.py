@@ -311,14 +311,23 @@ SECTIONS = (("Our number first, then the line", _slate),
             ("NHL legs with a backup in their own net (rule 11)", _own_backup))
 
 
-def brief(day, sections=SECTIONS):
+def _run(fn, day):
+    try:
+        return fn(day)
+    except Exception as e:                        # one dead feed must not sink the brief
+        return f"unavailable ({type(e).__name__})"
+
+
+def brief(day, sections=SECTIONS, workers=6):
+    """Sections run side by side, printed in order. Audit D Dec 10: one after another the
+    brief took ~225 s on the Dec 8 slate (five sections at 34-50 s, all waiting on feeds)
+    and a 200 s timeout cut it off."""
+    from concurrent.futures import ThreadPoolExecutor
     out = [f"Pre-game brief, {day} (as of {dt.datetime.now(ET):%I:%M %p} ET)"]
-    for title, fn in sections:
-        out += ["", f"## {title}"]
-        try:
-            out.append(fn(day))
-        except Exception as e:                    # one dead feed must not sink the brief
-            out.append(f"unavailable ({type(e).__name__})")
+    with ThreadPoolExecutor(max(1, workers)) as ex:
+        futs = [(title, ex.submit(_run, fn, day)) for title, fn in sections]
+        for title, f in futs:
+            out += ["", f"## {title}", f.result()]
     return "\n".join(out)
 
 

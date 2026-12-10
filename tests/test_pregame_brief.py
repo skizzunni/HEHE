@@ -211,6 +211,17 @@ class BackToBacks(unittest.TestCase):
                                "OTT (road) on the 2nd night of a back-to-back vs MTL, also on a back-to-back",
                                "MTL (home) on the 2nd night of a back-to-back vs OTT, also on a back-to-back"])
 
+class ParallelOrderTest(unittest.TestCase):
+    def test_sections_in_order_and_side_by_side(self):
+        import time
+        slow = lambda d: (time.sleep(0.3), "slow")[1]
+        t0 = time.time()
+        out = P.brief("2026-11-24", sections=(("A", slow), ("B", lambda d: "fast"), ("C", slow)))
+        self.assertLess(time.time() - t0, 0.55)           # the two slow ones overlapped
+        self.assertLess(out.index("## A"), out.index("## B"))
+        self.assertLess(out.index("## B"), out.index("## C"))
+        self.assertIn("## A\nslow", out)
+
 
 if __name__ == "__main__":
     unittest.main()
