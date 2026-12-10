@@ -15336,7 +15336,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T00:58:10+00:00",
+      "checked_at": "2026-12-10T01:06:53+00:00",
       "conf": 68,
       "dc": false,
       "gate": {
@@ -15453,7 +15453,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T00:58:10+00:00",
+      "checked_at": "2026-12-10T01:06:53+00:00",
       "conf": 62,
       "dc": false,
       "gate": {
@@ -15470,12 +15470,13 @@
       "price_ref": "35165202:0ML87612273_1",
       "prob_at": "2026-12-10T00:54:46+00:00",
       "rank": 3,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-10T02:30Z"
      },
      "dc": false,
-     "fp": "87463ea96cf8",
+     "fp": "1b77ec6623c8",
      "gate": {
       "ok": true,
       "what": "both goalies confirmed"
@@ -15524,10 +15525,15 @@
        "t": "2026-12-10T00:34:39+00:00",
        "to": 62,
        "why": "moved -3.8 pts since published"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-10T01:06:53+00:00",
+       "what": "both goalies confirmed"
       }
      ],
      "match": "SJ @ LA",
-     "news_at": "2026-12-09T23:03:14+00:00",
+     "news_at": "2026-12-10T01:06:53+00:00",
      "pick": "Los Angeles Kings",
      "price": "-218",
      "price_at": "2026-12-09T13:03:21+00:00",
@@ -15548,7 +15554,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T00:58:10+00:00",
+      "checked_at": "2026-12-10T01:06:53+00:00",
       "conf": 62,
       "dc": false,
       "gate": {
@@ -15594,9 +15600,11 @@
     "ucl": "2026-12-09T19:03:12+00:00"
    },
    "candidate_observations": {},
-   "frozen": [],
+   "frozen": [
+    "nhl"
+   ],
    "news": {
-    "nhl": "2026-12-09T23:03:14+00:00"
+    "nhl": "2026-12-10T01:06:53+00:00"
    }
   }
  }
