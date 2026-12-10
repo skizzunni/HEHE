@@ -2,16 +2,16 @@
  "beats_close": false,
  "enough": true,
  "last": {
-  "beat_close_pct": 57.3,
-  "brier_close": 0.1828,
-  "brier_published": 0.1893,
+  "beat_close_pct": 57.7,
+  "brier_close": 0.186,
+  "brier_published": 0.1936,
   "dates": [
-   "2026-12-03",
+   "2026-12-04",
    "2026-12-10"
   ],
-  "logloss_close": 0.5468,
-  "logloss_published": 0.5642,
-  "mean_clv_pts": 0.1,
+  "logloss_close": 0.5538,
+  "logloss_published": 0.5741,
+  "mean_clv_pts": 0.11,
   "n": 300
  },
  "market_is_model": true,
@@ -35547,6 +35547,15 @@
    "published": 0.734,
    "won": 1
   },
+  "uecl:401915734": {
+   "call": false,
+   "close": 0.6618,
+   "clv": -14.82,
+   "day": "2026-12-10",
+   "league": "uecl",
+   "published": 0.81,
+   "won": 1
+  },
   "uecl:401915737": {
    "call": false,
    "close": 0.7233,
@@ -35609,6 +35618,15 @@
    "league": "uecl",
    "published": 0.7,
    "won": 1
+  },
+  "uecl:401915797": {
+   "call": false,
+   "close": 0.7782,
+   "clv": 1.82,
+   "day": "2026-12-10",
+   "league": "uecl",
+   "published": 0.76,
+   "won": 0
   },
   "uecl:401915817": {
    "call": false,
@@ -35851,6 +35869,42 @@
    "day": "2026-10-22",
    "league": "uecl",
    "published": 0.82,
+   "won": 1
+  },
+  "uel:401915487": {
+   "call": false,
+   "close": 0.6664,
+   "clv": -16.36,
+   "day": "2026-12-10",
+   "league": "uel",
+   "published": 0.83,
+   "won": 0
+  },
+  "uel:401915494": {
+   "call": false,
+   "close": 0.8342,
+   "clv": 15.42,
+   "day": "2026-12-10",
+   "league": "uel",
+   "published": 0.68,
+   "won": 1
+  },
+  "uel:401915498": {
+   "call": false,
+   "close": 0.6875,
+   "clv": -0.25,
+   "day": "2026-12-10",
+   "league": "uel",
+   "published": 0.69,
+   "won": 1
+  },
+  "uel:401915511": {
+   "call": false,
+   "close": 0.6693,
+   "clv": 3.93,
+   "day": "2026-12-10",
+   "league": "uel",
+   "published": 0.63,
    "won": 1
   },
   "uel:401915522": {
@@ -37809,5 +37863,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-10T19:33+00:00"
+ "updated": "2026-12-10T19:39+00:00"
 }
