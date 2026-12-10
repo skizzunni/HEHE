@@ -141,12 +141,43 @@ def _teams(summary):
     return [(c.get("team") or {}).get("displayName") for c in comp.get("competitors") or []]
 
 
-def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_rosters, flag_fn=None):
-    """Rule 21 on every NHL leg: both starters Confirmed and neither a backup."""
+def last_night_starters(day, get=None):
+    """{team display name: the goalie who started for it the night before `day`} from ESPN box scores
+    (the first goalie listed for each team)."""
+    import datetime as dt
+    import prop_hits
+    get = get or prop_hits._get
+    prev = (dt.date.fromisoformat(day) - dt.timedelta(days=1)).strftime("%Y%m%d")
+    out = {}
+    for e in (get(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates={prev}") or {}).get("events") or []:
+        try:
+            box = get(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event={e['id']}") or {}
+        except Exception:
+            continue
+        for t in (box.get("boxscore") or {}).get("players") or []:
+            for st in t.get("statistics") or []:
+                if str(st.get("name") or "").lower().startswith("goal") and st.get("athletes"):
+                    out[(t.get("team") or {}).get("displayName")] = st["athletes"][0]["athlete"]["displayName"]
+    return out
+
+
+def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_rosters, flag_fn=None,
+                 last_fn=None):
+    """Rule 21 on every NHL leg: both starters Confirmed and neither a backup. Dec 10: also the goalie
+    who started last night (last_fn(day) -> {team: goalie}): Markstrom started at BOS on Dec 9 and was
+    confirmed again for Dec 10 while PIT's Silovs was fresh -- a team leg whose own goalie is on a
+    back-to-back comes off; the other side's tired goalie is a note. The real box scores are read only
+    when the real summary is used, so tests stay offline."""
     import nhl_goalies as NG
     nhl = [L for L in legs if L.get("lg") == "nhl" and L.get("id")]
     if not nhl:
         return []
+    if last_fn is None and summary is _summary:
+        last_fn = last_night_starters
+    try:
+        last = last_fn(day) if last_fn else {}
+    except Exception:
+        last = {}
     try:
         rows, rosters = rows_fn(day), rosters_fn()
     except Exception as e:
@@ -173,6 +204,12 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
                     except Exception:
                         f = ""
                     backup = "not the usual starter" in f or "NOT among" in f
+                    tm = row.get(side) or ""
+                    if g and last.get(tm) and NG.slug(last[tm]) == NG.slug(g):
+                        ours = tm.lower() in str(L.get("label") or "").lower() or (
+                            L.get("team") and str(L.get("team")).lower() in NG.slug(tm))
+                        notes.append(f"{tm} goalie {g} also started last night (back-to-back in net)"
+                                     + (": rule 21, off the ticket" if ours else " -- the other side's goalie is tired"))
                     if st != "Confirmed":
                         # Dec 7 audit D: Lankinen (VAN) was projected and not the usual starter, and the gate
                         # said only "waits" -- the build should know the leg is likely to come off

@@ -76,6 +76,28 @@ class GoalieTest(unittest.TestCase):
         self.assertEqual(len(f), 1)
         self.assertIn("waits for the confirmed starter -- PROJECTED BACKUP", f[0])
 
+    def test_goalie_back_to_back(self):
+        leg = {"label": "Winnipeg Jets ML -200", "lg": "nhl", "id": "401892875", "kind": "ml"}
+        last = lambda day: {"Winnipeg Jets": "Eric Comrie", "Anaheim Ducks": "John Gibson"}
+        f = G.goalie_flags([leg], "2026-12-06", lambda lg, gid: self.SUM, self.rows(), lambda: {},
+                           lambda g, r: "", last)
+        self.assertEqual(len(f), 1)
+        self.assertIn("Eric Comrie also started last night (back-to-back in net): rule 21, off the ticket", f[0])
+        other = dict(leg, label="Anaheim Ducks ML -200")
+        f = G.goalie_flags([other], "2026-12-06", lambda lg, gid: self.SUM, self.rows(), lambda: {},
+                           lambda g, r: "", last)
+        self.assertIn("the other side's goalie is tired", f[0])
+
+    def test_last_night_starters(self):
+        def get(url):
+            if "scoreboard" in url:
+                self.assertIn("dates=20261209", url)
+                return {"events": [{"id": "9"}]}
+            return {"boxscore": {"players": [{"team": {"displayName": "Florida Panthers"}, "statistics": [
+                {"name": "forwards", "athletes": [{"athlete": {"displayName": "A"}}]},
+                {"name": "goalies", "athletes": [{"athlete": {"displayName": "Jacob Markstrom"}}]}]}]}}
+        self.assertEqual(G.last_night_starters("2026-12-10", get), {"Florida Panthers": "Jacob Markstrom"})
+
     def test_both_usual_and_confirmed_pass(self):
         self.assertEqual(self.run_(self.rows()), [])
 
