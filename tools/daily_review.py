@@ -1656,6 +1656,32 @@ def locks_soccer_line(legs=None):
             + (f" Short in both halves: {', '.join(short)}." if short else ""))
 
 
+def _total_side(x):
+    l = str(x.get("label") or "").lower()
+    return "over" if l.startswith("over") or " over " in l else ("under" if l.startswith("under") or " under " in l else None)
+
+
+def locks_total_side_line(legs=None, min_half=8):
+    """Locks + Safe Locks game and team totals by league and over / under,
+    both date halves: the pairs short of stated in both halves. Information
+    only. 2026-12-09 (Ladder's NHL totals legs): NBA overs 78% then 84% vs
+    83% / 85% (z -1.0 / -0.4, 153 legs) the only pair short both ways; NHL
+    overs 94% / 85% vs 87% / 83%, NHL unders 86% / 90% vs 87% / 88%."""
+    import ladder
+    H = _halves_by([x for x in (legs if legs is not None else _all_lock_legs()) or []
+                    if ladder.leg_type(x) in ("total", "team total") and _total_side(x)],
+                   lambda x: f"{str(x.get('league') or '').upper()} {_total_side(x)}s", min_half)
+    if H is None:
+        return None
+    short = sorted(((k, r) for k, r in H if all(w < said for w, said, _ in r)),
+                   key=lambda kv: sum(w - said for w, said, _ in kv[1]))
+    if not short:
+        return f"Locks totals by league and side: none of {len(H)} short of stated in both halves."
+    return ("Locks totals by league and side, short in both halves: " + "; ".join(
+        f"{k} {round(r[0][0])}% then {round(r[1][0])}% (vs {round(r[0][1])}%, {round(r[1][1])}%; {r[0][2] + r[1][2]} legs)"
+        for k, r in short) + f" -- of {len(H)}; information only.")
+
+
 def locks_league_type_line(legs=None, min_half=4):
     """Locks + Safe Locks legs by league AND bet type, both date halves: the
     pairs short of stated in both halves, worst first (an empty list says
@@ -3051,6 +3077,8 @@ def words(r, fit):
         out.append(r["lock_league_types"])
     if r.get("lock_soccer"):
         out.append(r["lock_soccer"])
+    if r.get("lock_total_sides"):
+        out.append(r["lock_total_sides"])
     if r.get("lock_prop_markets"):
         out.append(r["lock_prop_markets"])
     if r.get("every_game_types"):
@@ -3282,6 +3310,7 @@ def _main():
     log[today.isoformat()]["lock_types"] = locks_type_line()
     log[today.isoformat()]["lock_league_types"] = locks_league_type_line()
     log[today.isoformat()]["lock_soccer"] = locks_soccer_line()
+    log[today.isoformat()]["lock_total_sides"] = locks_total_side_line()
     log[today.isoformat()]["lock_leagues"] = locks_league_line()
     log[today.isoformat()]["lock_prop_markets"] = locks_prop_market_line()
     log[today.isoformat()]["priced_calibration"] = priced_calibration_line()

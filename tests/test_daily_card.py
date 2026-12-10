@@ -227,6 +227,22 @@ class LocksSoccerLine(unittest.TestCase):
         self.assertIsNone(daily_review.locks_soccer_line(legs[:10]))
 
 
+class LocksTotalSideLine(unittest.TestCase):
+    def test_short_side_named(self):
+        import daily_review
+        legs = []
+        for i in range(48):
+            d = f"2026-11-{1 + i % 24:02d}"
+            legs.append(dict(league="nba", label="Over 220.5 points", spec={"t": "over"}, kind="game", p=0.8, date=d,
+                             status="won" if i % 2 else "lost"))
+            legs.append(dict(league="nba", label="Under 230.5 points", spec={"t": "under"}, kind="game", p=0.8, date=d,
+                             status="won"))
+        out = daily_review.locks_total_side_line(legs)
+        self.assertTrue(out.startswith("Locks totals by league and side, short in both halves: NBA overs 50% then 50%"), out)
+        self.assertNotIn("unders", out)
+        self.assertIsNone(daily_review.locks_total_side_line(legs[:10]))
+
+
 class SwitchedLine(unittest.TestCase):
     def test_only_switched_picks(self):
         import daily_review
