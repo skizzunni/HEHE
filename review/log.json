@@ -26932,9 +26932,9 @@
  },
  "2026-12-09": {
   "clv": {
-   "avg": 0.92,
-   "beat": 60.0,
-   "n": 20
+   "avg": 0.99,
+   "beat": 61.9,
+   "n": 21
   },
   "day": "2026-12-09",
   "leaks_14d": [],
@@ -26944,10 +26944,11 @@
     "Over 4.5 goals (Toronto Maple Leafs at Dallas Stars) Toronto Maple Leafs 0 - Dallas Stars 3",
     "VfB Stuttgart or draw (Lille at VfB Stuttgart) Lille 1 - VfB Stuttgart 0",
     "Stoke City or draw (Stoke City at Lincoln City) Stoke City 0 - Lincoln City 2",
+    "BYU Cougars to win (Utah State Aggies at BYU Cougars) Utah State Aggies 95 - BYU Cougars 82",
     "Arsenal or draw (Real Madrid at Arsenal) Real Madrid 4 - Arsenal 2"
    ],
    "n": 11,
-   "open": 2,
+   "open": 1,
    "plays": {
     "best": [
      2,
@@ -26962,7 +26963,7 @@
    "close game": 43,
    "coin flip": 15,
    "drawn": 8,
-   "favourite lost": 45,
+   "favourite lost": 46,
    "price moved against it": 11,
    "upset": 18
   },
@@ -27074,15 +27075,36 @@
      "close game"
     ],
     "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 68% \u00b7 favourite lost \u00b7 close game"
+   },
+   {
+    "against_market": false,
+    "league": "ncaab",
+    "like": {
+     "n": 23,
+     "said": 64,
+     "won": 15
+    },
+    "match": "USU @ BYU",
+    "pick": "BYU Cougars",
+    "price": "-194",
+    "said": 64,
+    "score": {
+     "BYU Cougars": 82,
+     "Utah State Aggies": 95
+    },
+    "tags": [
+     "favourite lost"
+    ],
+    "why": "margin 13 \u00b7 the book had my side favoured too \u00b7 called at 64% \u00b7 favourite lost"
    }
   ],
   "lottery": [],
   "picks": {
-   "hit": 75.0,
-   "lost": 5,
-   "n": 20,
-   "roi": 2.8,
-   "said": 70.2,
+   "hit": 71.4,
+   "lost": 6,
+   "n": 21,
+   "roi": -2.1,
+   "said": 69.9,
    "won": 15
   },
   "picks_by_league": {
@@ -27111,11 +27133,11 @@
     "won": 1
    },
    "ncaab": {
-    "hit": 100.0,
-    "lost": 0,
-    "n": 2,
-    "roi": 58.6,
-    "said": 61.0,
+    "hit": 66.7,
+    "lost": 1,
+    "n": 3,
+    "roi": 5.8,
+    "said": 62.0,
     "won": 2
    },
    "nhl": {
@@ -27171,21 +27193,23 @@
    "n": 0
   },
   "sweep": {
-   "as_bad_pct": 76.1,
-   "as_good_pct": 42.1,
+   "as_bad_pct": 64.5,
+   "as_good_pct": 54.5,
    "broke_on": "efl1 Stoke City or draw at 72%",
    "coin_flips": 0,
    "expected_by_league": {
     "efl1": 1.2,
+    "ncaab": 1.1,
     "ucl": 2.5
    },
-   "expected_losses": 6.0,
-   "lost": 5,
+   "expected_losses": 6.3,
+   "lost": 6,
    "lost_by_league": {
     "efl1": 1,
+    "ncaab": 1,
     "ucl": 4
    },
-   "open": 2,
+   "open": 1,
    "won": 15
   },
   "vs_market_14d": {
@@ -27193,10 +27217,10 @@
     "n": 0
    },
    "agree": {
-    "hit": 75.7,
-    "lost": 78,
-    "n": 321,
-    "roi": 2.0,
+    "hit": 75.5,
+    "lost": 79,
+    "n": 322,
+    "roi": 1.7,
     "said": 70.9,
     "won": 243
    }
@@ -27963,14 +27987,14 @@
      ],
      [
       87,
-      101,
-      84.9
+      102,
+      84.7
      ]
     ],
-    "hit": 87.1,
-    "n": 202,
+    "hit": 86.7,
+    "n": 203,
     "name": "daily calls",
-    "said": 84.7
+    "said": 84.6
    },
    {
     "flag": false,
@@ -27992,23 +28016,23 @@
     "said": 87.4
    },
    {
-    "flag": false,
+    "flag": true,
     "halves": [
      [
-      159,
-      394,
+      164,
+      409,
       44.4
      ],
      [
-      96,
-      233,
-      45.0
+      91,
+      219,
+      45.1
      ]
     ],
-    "hit": 40.7,
-    "n": 627,
+    "hit": 40.6,
+    "n": 628,
     "name": "value bets",
-    "said": 44.6
+    "said": 44.7
    },
    {
     "flag": false,
@@ -28032,8 +28056,8 @@
   ],
   "b2b": "Back-to-backs, board record so far: NHL on the tired side 7/14 vs 57%, against it 26/40 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.",
   "big_files": [],
-  "board_bands": "Board picks by stated chance, by half: 50-60% 119/202 (z +1.2) then 131/221 (z +1.3); 60-70% 279/404 (z +1.4) then 258/379 (z +1.0); 70-80% 345/433 (z +2.7) then 347/462 (z +0.4); 80-90% 173/207 (z +0.2) then 200/240 (z -0.0); 90%+ 45/48 (z -0.8) then 67/70 (z +0.0).",
-  "board_leagues": "Board picks by league, weakest first, by half: FRA 17/20 (z +1.4) then 15/26 (z -1.8); GER2 16/19 (z +1.2) then 15/25 (z -1.4); MLS 31/42 (z +0.2) then 16/26 (z -1.3) -- of 20 leagues; short in both halves: EPL, NCAAF.",
+  "board_bands": "Board picks by stated chance, by half: 50-60% 119/202 (z +1.2) then 131/221 (z +1.3); 60-70% 279/404 (z +1.4) then 258/380 (z +0.9); 70-80% 345/433 (z +2.7) then 347/462 (z +0.4); 80-90% 173/207 (z +0.2) then 200/240 (z -0.0); 90%+ 45/48 (z -0.8) then 67/70 (z +0.0).",
+  "board_leagues": "Board picks by league, weakest first, by half: FRA 17/20 (z +1.4) then 15/26 (z -1.8); GER2 16/19 (z +1.2) then 15/25 (z -1.4); MLS 31/42 (z +0.2) then 16/26 (z -1.3) -- of 20 leagues; short in both halves: EPL, NCAAF, NCAAB.",
   "board_roi": "Money at the taken price, $1 a pick, by date half: soccer win-or-draw -2.0% then -8.8% (n 961); NBA +4.8% then -2.5% (n 282); NHL -3.6% then +9.4% (n 328); NFL +6.9% then -5.9% (n 98); college football -1.1% then -4.4% (n 375) -- winning often is not winning money.",
   "both_sides": "Both sides of FanDuel's main prop lines: over 2189/4504 (49%, return -8.5%), under 2315/4504 (51%, return -4.7%); widest gap: nfl Passing Touchdowns, under 20/32 (+12.6%) vs over 12/32 (-31.5%) -- information only until a side holds in both date halves (tools/both_sides.py report).",
   "calls": {
@@ -28139,9 +28163,9 @@
   "lock_league_types": "Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 75% then 64% (vs 85%, 79%; 42 legs) -- of 12 pairs; information only.",
   "lock_leagues": "Locks by league, by half: NBA 85% then 84% (vs 83%, 84%); NHL 90% then 89% (vs 87%, 86%); NCAAF 84% then 79% (vs 81%, 78%); NFL 82% then 76% (vs 83%, 80%). Short in both halves: NFL.",
   "lock_prop_markets": "Locks props by market, by half: NBA Assists 18/24 then 17/21 (vs 87%, 78%); NFL Receiving Yards 12/14 then 12/20 (vs 88%, 79%). Short in both halves: NFL Receiving Yards.",
-  "lock_soccer": "Locks soccer vs US, by half: soccer 91% then 74% (vs 83%, 78%; z +1.3 / -0.5; 61 legs); US 86% then 84% (vs 84%, 84%; z +1.3 / +0.3; 919 legs).",
+  "lock_soccer": "Locks soccer vs US, by half: soccer 91% then 74% (vs 83%, 78%; z +1.3 / -0.5; 61 legs); US 86% then 84% (vs 84%, 84%; z +1.3 / +0.2; 920 legs).",
   "lock_total_sides": "Locks totals by league and side, short in both halves: NBA overs 78% then 84% (vs 83%, 85%; 153 legs) -- of 6; information only.",
-  "lock_types": "Locks by bet type, by half: win 88% then 71% (vs 82%, 77%); spread 89% then 90% (vs 84%, 84%); total 87% then 86% (vs 84%, 85%); team total 88% then 85% (vs 86%, 85%); prop 80% then 71% (vs 84%, 78%). Short in both halves: prop.",
+  "lock_types": "Locks by bet type, by half: win 88% then 70% (vs 82%, 77%); spread 89% then 90% (vs 84%, 84%); total 87% then 86% (vs 84%, 85%); team total 88% then 85% (vs 86%, 85%); prop 80% then 71% (vs 84%, 78%). Short in both halves: prop.",
   "locks": {
    "lost": [],
    "n": 0,
@@ -28154,7 +28178,7 @@
    "close game": 43,
    "coin flip": 15,
    "drawn": 8,
-   "favourite lost": 45,
+   "favourite lost": 46,
    "price moved against it": 11,
    "upset": 18
   },
@@ -28170,8 +28194,8 @@
   "pool_overall": "Pool game lines (one per game and bet type), every league, by half: 82.3% vs 82.4% (z -0.1) to 2026-11-22, then 85.0% vs 82.7% (z +1.4) on 1117 game lines.",
   "prereg": "Pre-registered test, college + NFL spreads getting 7-13.5 points: 323/367 (88% vs 81% stated) -- by game, one line each: 51/53 (96% vs 84%); fine -- the caution on this band is off (locks.apply_prereg). History at the main closing spread: dogs getting 7.5-14 covered 53% then 61% in the NFL (2023, 2024; n 30, 51) and 49% then 56% in college (n 105, 208).",
   "prereg_more": "Pre-registered tests also running: NFL spreads getting 14+ points (legs from 2026-11-14): 181/219 (83% vs 83% stated) -- by game, one line each: 23/27 (85% vs 83%); fine -- the caution on this band is off; college football team-total unders (legs from 2026-11-15): 949/1129 (84% vs 82% stated) -- by game, one line each: 51/64 (80% vs 82%); fine -- the caution on this band is off; NBA game overs (legs from 2026-11-24): 213/263 (81% vs 84% stated) -- by game, one line each: 14/18 (78% vs 82%); fine -- the caution on this band is off.",
-  "price_moves": "Board picks by price move after the call, by half: moved 6+ against 16/23 (z +0.5) then 16/23 (z +0.6); 3-6 against 54/84 (z -0.8) then 57/87 (z -0.2); steady 743/996 (z +2.6) then 709/978 (z +0.6); moved 3+ toward 175/216 (z +2.7) then 182/232 (z +2.0).",
-  "priced_calibration": "Priced-era picks by league, by half (split 2026-11-11): soccer or-draw 76% vs 74% (z +1.4) then 71% vs 74% (z -1.2); soccer win 83% vs 73% (z +3.2) then 74% vs 73% (z +0.4); NCAAF 72% vs 71% (z +0.2) then 71% vs 73% (z -0.3); NBA 73% vs 66% (z +1.8) then 68% vs 68% (z -0.1); NHL 62% vs 58% (z +0.9) then 66% vs 59% (z +1.7); NCAAB 88% vs 89% (z -0.2) then 81% vs 81% (z +0.0); NFL 81% vs 66% (z +2.2) then 66% vs 70% (z -0.5). None past the 99.5% bar in both halves.",
+  "price_moves": "Board picks by price move after the call, by half: moved 6+ against 16/23 (z +0.5) then 16/23 (z +0.6); 3-6 against 54/84 (z -0.8) then 57/87 (z -0.2); steady 743/997 (z +2.5) then 709/978 (z +0.6); moved 3+ toward 175/216 (z +2.7) then 182/232 (z +2.0).",
+  "priced_calibration": "Priced-era picks by league, by half (split 2026-11-11): soccer or-draw 76% vs 74% (z +1.4) then 71% vs 74% (z -1.2); soccer win 83% vs 73% (z +3.2) then 74% vs 73% (z +0.4); NCAAF 72% vs 71% (z +0.2) then 71% vs 73% (z -0.3); NBA 73% vs 66% (z +1.8) then 68% vs 68% (z -0.1); NHL 62% vs 58% (z +0.9) then 66% vs 59% (z +1.7); NCAAB 88% vs 89% (z -0.2) then 80% vs 81% (z -0.2); NFL 81% vs 66% (z +2.2) then 66% vs 70% (z -0.5). None past the 99.5% bar in both halves.",
   "prop_fair": "Props by the book's fair chance (won, by half; fair / our stated): 70-80% 78%, 75% (76% / 78%); 80-85% 86%, 85% (83% / 84%); 85-90% 85%, 82% (88% / 85%); 90%+ 84%, 86% (93% / 85%).",
   "props": {
    "fair": {
@@ -28216,19 +28240,19 @@
   "ufc": "UFC 2026-12-05: picks (the price favourite) 8-4; close fights (under 60%) 5 of 8; lost: Mateusz R\u0119becki (57%) lost to Elves Brener, Akbar Abdullaev (71%) lost to Mairon Santos, Islam Dulatov (58%) lost to Levan Chokheli, Israel Adesanya (59%) lost to Roman Kopylov.",
   "ufc_next": "Next UFC card 2026-12-12 (13 fights priced, 3 close): Damian Pinas 89%; Quentin Pasley 75%; Cody Haddon 75%; Ethyn Ewing 71%; Shanelle Dyer 70%; King Green 68%; Brandon Moreno 68%; Roque Concei\u00e7\u00e3o 66%; Sergei Pavlovich 63%; Chris Padilla 62%; Malcolm Wellmaker 59% (close); Michelle Montague 58% (close); Charles Oliveira 58% (close); favourites since 2021 by band: 80-100% won 88% (-0.1% a bet), 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).",
   "user_tickets": null,
-  "value_bands": "Value bets by fair chance, by half: 0-30% 12/64 (z +0.1) then 15/91 (z -0.4); 30-45% 18/43 (z +0.6) then 12/52 (z -2.2); 45-60% 65/156 (z -2.2) then 49/106 (z -1.1); 60-100% 39/50 (z +1.4) then 45/65 (z -1.0).",
-  "value_edges": "Value bets by stated edge, by half: under 2% 71/153 (z -0.2) then 78/174 (z -1.4); 2-4% 52/124 (z -0.2) then 38/114 (z -1.1); 4%+ 11/35 (z -1.4) then 5/27 (z -2.0).",
-  "value_leagues": "Value bets by league, by half: all 134/313 (z -0.8) then 121/314 (z -2.2); NBA 72/152 (z -0.5) then 64/164 (z -2.1); NCAAF 20/50 (z -0.8) then 25/54 (z +1.2); NHL 28/48 (z +0.6) then 17/45 (z -1.5); NCAAB 2/7 (z +0.2) then 9/34 (z -1.2).",
-  "value_prereg": "Pre-registered test, home-side value bets (finds from 2026-11-15, needs 60): 31/66 (47% vs 54.4% fair); away finds the same days 26/63 (41% vs 39% fair); SHORT by 5+ points -- propose dropping home value bets to the user.",
+  "value_bands": "Value bets by fair chance, by half: 0-30% 12/65 (z +0.1) then 15/90 (z -0.3); 30-45% 18/43 (z +0.6) then 12/52 (z -2.2); 45-60% 65/156 (z -2.2) then 49/106 (z -1.1); 60-100% 39/50 (z +1.4) then 45/66 (z -1.2).",
+  "value_edges": "Value bets by stated edge, by half: under 2% 71/153 (z -0.2) then 78/175 (z -1.5); 2-4% 52/124 (z -0.2) then 38/114 (z -1.1); 4%+ 11/35 (z -1.4) then 5/27 (z -2.0).",
+  "value_leagues": "Value bets by league, by half: all 134/314 (z -0.9) then 121/314 (z -2.3); NBA 72/152 (z -0.5) then 64/164 (z -2.1); NCAAF 20/50 (z -0.8) then 25/54 (z +1.2); NHL 28/48 (z +0.6) then 17/45 (z -1.5); NCAAB 2/8 (z +0.0) then 9/34 (z -1.5).",
+  "value_prereg": "Pre-registered test, home-side value bets (finds from 2026-11-15, needs 60): 31/67 (46% vs 54.6% fair); away finds the same days 26/63 (41% vs 39% fair); SHORT by 5+ points -- propose dropping home value bets to the user.",
   "vs_market_14d": {
    "against": {
     "n": 0
    },
    "agree": {
-    "hit": 75.7,
-    "lost": 78,
-    "n": 321,
-    "roi": 2.0,
+    "hit": 75.5,
+    "lost": 79,
+    "n": 322,
+    "roi": 1.7,
     "said": 70.9,
     "won": 243
    }
@@ -28246,10 +28270,10 @@
    "ncaab": {
     "fitted": 0.0,
     "held_out": false,
-    "logloss": 0.299,
-    "market_only": 0.299,
-    "model_40": 0.3281,
-    "n": 129,
+    "logloss": 0.3046,
+    "market_only": 0.3046,
+    "model_40": 0.3341,
+    "n": 130,
     "weight": 0.0
    },
    "ncaaf": {
@@ -28390,24 +28414,47 @@
       "close game"
      ],
      "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 68% \u00b7 favourite lost \u00b7 close game"
+    },
+    {
+     "against_market": false,
+     "league": "ncaab",
+     "like": {
+      "n": 23,
+      "said": 64,
+      "won": 15
+     },
+     "match": "USU @ BYU",
+     "pick": "BYU Cougars",
+     "price": "-194",
+     "said": 64,
+     "score": {
+      "BYU Cougars": 82,
+      "Utah State Aggies": 95
+     },
+     "tags": [
+      "favourite lost"
+     ],
+     "why": "margin 13 \u00b7 the book had my side favoured too \u00b7 called at 64% \u00b7 favourite lost"
     }
    ],
    "sweep": {
-    "as_bad_pct": 76.1,
-    "as_good_pct": 42.1,
+    "as_bad_pct": 64.5,
+    "as_good_pct": 54.5,
     "broke_on": "efl1 Stoke City or draw at 72%",
     "coin_flips": 0,
     "expected_by_league": {
      "efl1": 1.2,
+     "ncaab": 1.1,
      "ucl": 2.5
     },
-    "expected_losses": 6.0,
-    "lost": 5,
+    "expected_losses": 6.3,
+    "lost": 6,
     "lost_by_league": {
      "efl1": 1,
+     "ncaab": 1,
      "ucl": 4
     },
-    "open": 2,
+    "open": 1,
     "won": 15
    }
   }
