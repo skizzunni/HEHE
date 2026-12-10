@@ -73947,6 +73947,22 @@
   "price": "-800",
   "status": "open"
  },
+ "nba:401937115|n:jusuf nurkic|Assists|4+": {
+  "aid": null,
+  "date": "2026-12-10",
+  "edge": -1.0,
+  "gid": "nba:401937115",
+  "imp": 0.8824,
+  "label": "Jusuf Nurkic: 4+ Assists",
+  "league": "nba",
+  "line": "4+",
+  "market": "Assists",
+  "name": "Jusuf Nurkic",
+  "p": 0.8492,
+  "p_fair": 0.8735,
+  "price": "-750",
+  "status": "open"
+ },
  "nba:401937115|n:quentin grimes|Assists|2+": {
   "aid": null,
   "date": "2026-12-10",
@@ -134371,12 +134387,14 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brandt Clarke",
   "p": 0.8465,
   "p_fair": null,
   "price": "-1000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892893|n:kevin fiala|Shots on Goal|1+": {
   "aid": null,
@@ -134388,11 +134406,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kevin Fiala",
   "p": 0.8646,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892893|n:quinton byfield|Shots on Goal|1+": {
   "aid": null,
@@ -134404,12 +134424,14 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Quinton Byfield",
   "p": 0.871,
   "p_fair": null,
   "price": "-1450",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892893|n:quinton byfield|Shots on Goal|2+": {
   "aid": null,
@@ -134421,11 +134443,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Quinton Byfield",
   "p": 0.6532,
   "p_fair": null,
   "price": "-235",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892893|n:trevor moore|Shots on Goal|1+": {
   "aid": null,
@@ -134437,11 +134461,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Trevor Moore",
   "p": 0.8424,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892893|n:will smith|Shots on Goal|1+": {
   "aid": null,
@@ -134453,11 +134479,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Will Smith",
   "p": 0.8465,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892894|n:jack quinn|Shots on Goal|2+": {
   "aid": null,
