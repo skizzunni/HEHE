@@ -243,6 +243,22 @@ class LocksTotalSideLine(unittest.TestCase):
         self.assertIsNone(daily_review.locks_total_side_line(legs[:10]))
 
 
+class PropLocksLine(unittest.TestCase):
+    def test_short_market_named(self):
+        import daily_review
+        days, props = {}, {}
+        for i in range(40):
+            d = f"2026-11-{1 + i % 20:02d}"
+            for lg, mk, won in (("nhl", "Shots on Goal", i % 4 != 0), ("nba", "Points", True)):
+                k = f"{lg}:{i}|{mk}"
+                days.setdefault(d, {"legs": []})["legs"].append(dict(key=k, league=lg, market=mk, imp=0.95))
+                props[k] = dict(status="won" if won else "lost")
+        out = daily_review.prop_locks_line(days, props)
+        self.assertIn("NHL Shots on Goal", out)
+        self.assertTrue(out.endswith("both halves: NHL Shots on Goal."), out)
+        self.assertIsNone(daily_review.prop_locks_line({}, {}))
+
+
 class SwitchedLine(unittest.TestCase):
     def test_only_switched_picks(self):
         import daily_review

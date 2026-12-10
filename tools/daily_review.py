@@ -1707,6 +1707,42 @@ def locks_league_type_line(legs=None, min_half=4):
         for k, r in short[:4]) + f" -- of {len(H)} pairs; information only.")
 
 
+def prop_locks_line(days=None, props=None, min_half=8):
+    """The Prop Locks list (prop_locks.json, graded through props.json by key) by league x market,
+    both date halves, against FanDuel's implied price. Information only. 2026-12-10 audit B: 485/530
+    (92% then 91% vs 96% / 97%); NHL Shots on Goal 70/76 then 105/122 (92% / 86% vs 95%) the widest
+    gap, short in both halves; NBA Points 95% / 98% vs 99%."""
+    if days is None:
+        days = (load("prop_locks.json", {}) or {}).get("days") or {}
+    if props is None:
+        props = load("props.json", {})
+    G = []
+    for d in sorted(days):
+        for x in (days[d] or {}).get("legs") or []:
+            st = (props.get(x.get("key")) or {}).get("status")
+            if st in ("won", "lost") and x.get("imp"):
+                G.append((d, x, st))
+    if len(G) < 40:
+        return None
+    mid = sorted({d for d, _, _ in G})[len({d for d, _, _ in G}) // 2]
+    by = {}
+    for d, x, st in G:
+        a = by.setdefault(f"{str(x.get('league') or '').upper()} {x.get('market')}", ([0, 0, 0.0], [0, 0, 0.0]))[d >= mid]
+        a[0] += st == "won"
+        a[1] += 1
+        a[2] += x["imp"]
+    parts, short = [], []
+    for k, (A, B) in sorted(by.items(), key=lambda kv: -(kv[1][0][1] + kv[1][1][1])):
+        if A[1] < min_half or B[1] < min_half:
+            continue
+        parts.append(f"{k} {A[0]}/{A[1]} then {B[0]}/{B[1]} ({round(100 * A[0] / A[1])}% / {round(100 * B[0] / B[1])}%"
+                     f" vs {round(100 * A[2] / A[1])}% / {round(100 * B[2] / B[1])}%)")
+        if all(a[0] / a[1] < a[2] / a[1] - 0.05 for a in (A, B)):
+            short.append(k)
+    return ("Prop Locks by league and market, by half: " + "; ".join(parts) + "."
+            + (f" More than 5 points short of the price in both halves: {', '.join(short)}." if short else ""))
+
+
 def locks_prop_market_line(legs=None, min_half=3):
     """Locks + Safe Locks prop legs by league and market, both date halves
     against stated, for markets with min_half+ legs in each half: where the
@@ -3085,6 +3121,8 @@ def words(r, fit):
         out.append(r["lock_soccer"])
     if r.get("lock_total_sides"):
         out.append(r["lock_total_sides"])
+    if r.get("prop_locks"):
+        out.append(r["prop_locks"])
     if r.get("lock_prop_markets"):
         out.append(r["lock_prop_markets"])
     if r.get("every_game_types"):
@@ -3317,6 +3355,7 @@ def _main():
     log[today.isoformat()]["lock_league_types"] = locks_league_type_line()
     log[today.isoformat()]["lock_soccer"] = locks_soccer_line()
     log[today.isoformat()]["lock_total_sides"] = locks_total_side_line()
+    log[today.isoformat()]["prop_locks"] = prop_locks_line()
     log[today.isoformat()]["lock_leagues"] = locks_league_line()
     log[today.isoformat()]["lock_prop_markets"] = locks_prop_market_line()
     log[today.isoformat()]["priced_calibration"] = priced_calibration_line()
