@@ -580,6 +580,18 @@ class AddGoalies(unittest.TestCase):
         ladder.add_goalies(rep, [], {}, book={}, note_fn=lambda *a: "boom")
         self.assertNotIn("goalies", rep["today"]["legs"][0])
 
+class SkipHalves(unittest.TestCase):
+    def test_split_by_date(self):
+        legs = {k: dict(label=f"Over {200 + i}.5 points", p=0.8, price="-200", gid=f"g{i}", status="won")
+                for i, k in enumerate("abcd")}
+        book = dict(days={"2026-11-01": ["a", "b"], "2026-11-20": ["c", "d"]}, legs=legs)
+        out = ladder.skip_halves(book, ("total",))
+        self.assertEqual(out["mid"], "2026-11-20")
+        self.assertEqual(out["A"]["all"][1], 1)
+        self.assertEqual(out["B"]["all"][1], 1)
+        self.assertEqual(out["A"]["without"][1], 0)            # only totals on the card
+        self.assertIsNone(ladder.skip_halves({}))
+
 
 if __name__ == "__main__":
     unittest.main()

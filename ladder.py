@@ -444,6 +444,23 @@ def skip_compare(book, kinds=("prop",)):
     return out
 
 
+def skip_halves(book, kinds=("prop",)):
+    """skip_compare on each date half of the saved cards: {"mid": day, "A": {...}, "B": {...}}.
+    A kind is worth leaving out only if "without" cashes more in BOTH halves.
+    2026-12-09 (48 cards, split Nov 8; all 11/21 then 5/21): no totals 8/18 then 6/19, no wins
+    10/20 then 7/21, no props 11/21 then 5/22 -- each flips or ties; no spreads 12/22 then 6/21
+    is +1 each half, too few to act on. No change (README)."""
+    days = sorted((book or {}).get("days") or {})
+    if len(days) < 2:
+        return None
+    mid = days[len(days) // 2]
+    out = {"mid": mid}
+    for h in ("A", "B"):
+        sub = {"legs": book.get("legs") or {}, "days": {d: book["days"][d] for d in days if (d < mid) == (h == "A")}}
+        out[h] = skip_compare(sub, kinds)
+    return out
+
+
 def legs_by_type(legs):
     """Graded ladder legs by bet type: {type: dict(won, n, said)}."""
     out = {}
