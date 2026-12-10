@@ -562,6 +562,24 @@ class RunsLine(unittest.TestCase):
         with mock.patch.object(ladder, "report", lambda bk=None: dict(history=[])):
             self.assertIsNone(daily_review.runs_line())
 
+class AddGoalies(unittest.TestCase):
+    def test_nhl_leg_gets_both_starters(self):
+        rep = {"today": {"legs": [dict(league="nhl", gid="nhl:1", label="Under 7.5 goals"),
+                                  dict(league="nba", gid="nba:2", label="Over 220.5 points")]}}
+        book = {"legs": {"a": dict(gid="nhl:1", label="Under 7.5 goals", away="Detroit Red Wings", home="New Jersey Devils")}}
+        notes = {"Detroit Red Wings": " -- goalie: Daniil Tarasov (Confirmed) -- not the usual starter",
+                 "New Jersey Devils": " -- goalie: Jacob Markstrom (Confirmed)"}
+        ladder.add_goalies(rep, [{"x": 1}], {}, book=book, note_fn=lambda tm, rows, ro: notes.get(tm, ""))
+        L = rep["today"]["legs"]
+        self.assertEqual(L[0]["goalies"], ["Detroit Red Wings: Daniil Tarasov (Confirmed) -- not the usual starter",
+                                           "New Jersey Devils: Jacob Markstrom (Confirmed)"])
+        self.assertNotIn("goalies", L[1])
+
+    def test_no_rows_no_change(self):
+        rep = {"today": {"legs": [dict(league="nhl", gid="nhl:1", label="x", away="A", home="B")]}}
+        ladder.add_goalies(rep, [], {}, book={}, note_fn=lambda *a: "boom")
+        self.assertNotIn("goalies", rep["today"]["legs"][0])
+
 
 if __name__ == "__main__":
     unittest.main()

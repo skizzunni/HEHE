@@ -688,6 +688,13 @@ def snapshot():
                     ladder.mark_outs(((out.get("locks") or {}).get(slot_) or {}).get("locks"), INJ)
             except Exception as e_:
                 print(f"ladder injuries skipped ({e_})", file=sys.stderr)
+            try:                                # NHL starters on each ladder leg's game (display only)
+                sys.path.insert(0, os.path.join(HERE, "tools"))
+                import nhl_goalies
+                day_ = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date().isoformat()
+                ladder.add_goalies(out["ladder"], nhl_goalies.parse(nhl_goalies.fetch(day_)), nhl_goalies.team_goalies())
+            except Exception as e_:
+                print(f"ladder goalies skipped ({e_})", file=sys.stderr)
         except Exception as e_:
             print(f"ladder skipped ({e_})", file=sys.stderr)
         lk = out["locks"]["today"]

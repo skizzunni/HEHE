@@ -395,6 +395,33 @@ def add_outs(report, inj, book=None):
     return report
 
 
+def add_goalies(report, rows, rosters=None, book=None, note_fn=None):
+    """Each NHL ladder leg's listed starters (DailyFaceoff rows, nhl_goalies.leg_note):
+    L["goalies"] = ["Detroit Red Wings: Daniil Tarasov (Confirmed) -- not the usual starter ..."].
+    Display only -- 2026-12-09 the ladder died on Under 7.5 goals at 8 in a game
+    Detroit gave to its backup; rule 21 kept it off the sent ticket, the ladder
+    showed nothing. Returns the report."""
+    legs = ((report or {}).get("today") or {}).get("legs") or []
+    nhl = [L for L in legs if str(L.get("league") or "").lower() == "nhl"]
+    if not nhl or not rows:
+        return report
+    if note_fn is None:
+        import nhl_goalies
+        note_fn = nhl_goalies.leg_note
+    book = book if book is not None else locks.load()
+    idx = {(v.get("gid"), v.get("label")): v for v in (book.get("legs") or {}).values()}
+    for L in nhl:
+        src = L if (L.get("home") or L.get("away")) else idx.get((L.get("gid"), L.get("label"))) or {}
+        notes = []
+        for tm in (src.get("away"), src.get("home")):
+            n = note_fn(tm, rows, rosters) if tm else ""
+            if n:
+                notes.append(f"{tm}: " + n.replace(" -- goalie: ", "", 1))
+        if notes:
+            L["goalies"] = notes
+    return report
+
+
 def skip_compare(book, kinds=("prop",)):
     """The best-chance 2x-5x ticket replayed on every saved Locks card, as
     ranked and with `kinds` left out: {"all": [won, n, avg pays],
