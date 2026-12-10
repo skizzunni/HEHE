@@ -51,5 +51,18 @@ class TicketCheck(unittest.TestCase):
             CS.prop_hits.values, CS.log_for = orig, orig_log
 
 
+class LadderReplay(unittest.TestCase):
+    def test_failing_prop_left_out(self):
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        legs = {"p": dict(kind="prop", league="nba", name="A", market="Points", line="30+", price="-200",
+                          p=0.7, gid="g1", status="won"),
+                "w": dict(league="nba", label="Team X", price="-200", p=0.7, gid="g2", status="won")}
+        book = dict(days={"2026-11-01": ["p", "w"], "2026-11-20": ["p", "w"]}, legs=legs)
+        log = {"names": ["points"], "events": {}, "seasonTypes": []}
+        counts, out = CS.ladder_replay(book, log_fn=lambda lg, n, g: log)
+        self.assertEqual(counts[None], 1)              # too few games: not judged, stays in
+        self.assertEqual(out["A"]["without"], out["A"]["all"])
+
+
 if __name__ == "__main__":
     unittest.main()

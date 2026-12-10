@@ -182,6 +182,43 @@ def fmt(cut, tally):
     return "\n".join(lines)
 
 
+def ladder_replay(book, get=prop_hits._get, log_fn=None):
+    """The Ladder's best-chance ticket on every saved Locks card, as ranked and with NBA / NHL prop legs
+    that FAIL cushion (logs cut at each card's date) left out, by date halves (ladder.skip_halves).
+    Returns (counts {True/False/None: n}, halves). 2026-12-10 hourly: of 94 saved prop legs only 20 could
+    be judged (17 fail, 3 pass; the rest NFL / MLB / WNBA or under 10 games); as ranked 11/21 then 5/22,
+    without the failing props 11/21 then 5/23 -- no difference, no change."""
+    import ladder
+    log_fn = log_fn or log_for
+    first = {}
+    for d in sorted(book.get("days") or {}):
+        ks = book["days"][d]
+        for k in (ks.get("legs") if isinstance(ks, dict) else ks) or []:
+            first.setdefault(k, d)
+    marks = {}
+    for k, L in (book.get("legs") or {}).items():
+        lg = str(L.get("league") or "").lower()
+        stat = (prop_hits.MARKET.get(lg) or {}).get(L.get("market"))
+        ok = None
+        if L.get("kind") == "prop" and lg in ("nba", "nhl") and stat and L.get("name"):
+            try:
+                log = log_fn(lg, L["name"], get)
+                vals = prop_hits.values(log, stat) if log else []
+                day = L.get("date") or first.get(k) or ""
+                ok = passes([v for dd, v in vals if dd and dd < day], need(L["line"]))
+            except (KeyError, ValueError, TypeError):
+                ok = None
+        if L.get("kind") == "prop":
+            marks[k] = ok
+    counts = {x: list(marks.values()).count(x) for x in (True, False, None)}
+    ids = {id(L): k for k, L in (book.get("legs") or {}).items()}
+
+    def key(L):
+        k = L.get("key") or ids.get(id(L))
+        return "no cushion" if marks.get(k) is False else ladder.leg_type(L)
+    return counts, ladder.skip_halves(book, ("no cushion",), key)
+
+
 if __name__ == "__main__":
     props = json.load(open(os.path.join(HERE, "props.json")))
     if "--tickets" in sys.argv:
@@ -193,6 +230,10 @@ if __name__ == "__main__":
     if "--nfl" in sys.argv:
         print("== NFL overs, bad night from the last 6 games")
         print(fmt(*study(props, leagues=("nfl",), last=6)))
+        sys.exit(0)
+    if "--ladder" in sys.argv:
+        sys.path.insert(0, os.path.dirname(HERE))
+        print(json.dumps(ladder_replay(json.load(open(os.path.join(HERE, "locks.json"))))))
         sys.exit(0)
     if "--prop-locks" in sys.argv:
         print("== Prop Locks legs only")
