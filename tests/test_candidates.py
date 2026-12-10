@@ -380,5 +380,19 @@ class NflOutListTest(unittest.TestCase):
         self.assertIn("Out: none (nfl)", out[0][2])
 
 
+class FlagFirstTest(unittest.TestCase):
+    def test_flag_without_day_is_today(self):
+        import build_ticket as B
+        seen = []
+        real = B.resolve_day
+        B.resolve_day = lambda a: seen.append(a) or "2026-12-10"
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                C.main(["candidates.py", "--player", "Nobody"], lambda d: [], lambda *a: "ok", lambda lg, gid: {})
+        finally:
+            B.resolve_day = real
+        self.assertEqual(seen, [None])
+
+
 if __name__ == "__main__":
     unittest.main()

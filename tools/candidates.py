@@ -475,7 +475,8 @@ def moved(x, was):
 
 def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None):
     import build_ticket as B
-    day = B.resolve_day(argv[1] if len(argv) > 1 else None)
+    # Dec 10 audit C: "candidates.py --ml" (no day) crashed -- the day is optional, flags may come first
+    day = B.resolve_day(argv[1] if len(argv) > 1 and not str(argv[1]).startswith("--") else None)
     goalies = goalies or (lambda legs, d: G.goalie_flags(legs, d, summary))
     who = argv[argv.index("--player") + 1].lower() if "--player" in argv else None
     floor = CUSHION_FLOOR if "--cushion" in argv else None
