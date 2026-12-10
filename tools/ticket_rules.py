@@ -216,6 +216,17 @@ def ml_reason_notes(legs):
             for L in legs or [] if L.get("kind") == "ml" and not GAME_REASON.search(str(L.get("why") or ""))]
 
 
+TOTAL_KINDS = ("over", "under", "team_over", "team_under")
+
+
+def total_notes(legs):
+    """Audit A Dec 10, on watch: game totals and team totals on our sent tickets won 2 of 7 (Utah-LA and
+    Winnipeg-Vegas overs, the Indiana / Georgia team-total unders lost) -- each needs the pace / goalie /
+    weather case written out, not a season trend."""
+    return [f"note: {L.get('label')} -- totals / team totals on our tickets went 2 of 7; write the pace, goalie "
+            "or weather case for tonight" for L in legs or [] if L.get("kind") in TOTAL_KINDS]
+
+
 def notes(legs):
     """['note: ...'] that do not block: NFL receiving-yard props at 40+ yards. On watch, not a rule
     (Dec 9): the board's 40+ receiving lines since Oct 27 cashed 9 of 13 then 12 of 18 (69% / 67%
@@ -230,7 +241,7 @@ def notes(legs):
                 continue
             if big:
                 out.append(f"note: {L.get('label')} -- 40+ receiving lines ran 21 of 31 vs 81% stated; needs a plain case")
-    return out + ml_reason_notes(legs) + streak_notes(legs)
+    return out + ml_reason_notes(legs) + streak_notes(legs) + total_notes(legs)
 
 
 def check(folder):
