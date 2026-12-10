@@ -233,5 +233,25 @@ class UnderLabelTest(unittest.TestCase):
         self.assertFalse(H.is_under({"label": "Jalen Johnson: 6+ Rebounds -300", "line_text": "6+"}))
 
 
+class LabelOnlyTest(unittest.TestCase):
+    """Dec 10: label-only prop legs were skipped and the gate said every prop cleared."""
+
+    def test_from_label(self):
+        self.assertEqual(H.from_label(dict(lg="nba", label="Tyrese Maxey: 15+ Points")),
+                         ("Tyrese Maxey", "Points", "15"))
+        self.assertEqual(H.from_label(dict(lg="nfl", label="Hunter Henry: 20+ receiving yards -150 (80%)")),
+                         ("Hunter Henry", "Receiving Yards", "20"))
+        self.assertEqual(H.from_label(dict(lg="nba", label="Philadelphia 76ers ML -194")), (None, None, None))
+
+    def test_unreadable_prop_is_flagged_not_skipped(self):
+        import json, tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump([dict(lg="nba", kind="prop", label="Somebody scores a lot"),
+                       dict(lg="nba", kind="ml", label="Philadelphia 76ers ML -194")], f)
+        out = H.ticket(f.name, get=lambda u: {})
+        self.assertEqual(len(out), 1)
+        self.assertEqual(H.flagged(out), out)
+
+
 if __name__ == "__main__":
     unittest.main()

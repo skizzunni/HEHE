@@ -208,14 +208,36 @@ def is_under(L):
             or bool(re.search(r":\s*u\d", lab)))
 
 
+def from_label(L):
+    """(player, market, line) from a label such as "Tyrese Maxey: 15+ Points" or
+    "Hunter Henry: 20+ Receiving Yards" when the leg carries no player/market/line fields."""
+    m = re.match(r"\s*([^:]+):\s*(u?)(\d+(?:\.\d+)?)\+?\s+(.+?)\s*(?:[+-]\d{3,4})?\s*(?:\([^)]*\))?\s*$",
+                 str(L.get("label") or ""))
+    if not m:
+        return None, None, None
+    mk = m.group(4).strip()
+    known = {k.lower(): k for k in MARKET.get(L.get("lg")) or {}}
+    return m.group(1).strip(), known.get(mk.lower(), mk), m.group(3)
+
+
 def ticket(path, get=_get):
-    """report() for every player prop on a saved ticket (nhl/nba/nfl markets in MARKET)."""
+    """report() for every player prop on a saved ticket (nhl/nba/nfl markets in MARKET).
+    Dec 10: a ticket written with labels only ("Tyrese Maxey: 15+ Points") was skipped leg by
+    leg and the gate said every prop cleared -- labels are now read, and a prop leg that
+    still cannot be read is a flag, never a silent pass."""
     with open(path) as f:
         legs = json.load(f)
     out = []
     for L in legs:
+        if L.get("kind") != "prop":
+            continue
+        if not (L.get("player") and L.get("market") and L.get("line") is not None):
+            pl, mk, ln = from_label(L)
+            L = dict(L, player=L.get("player") or pl, market=L.get("market") or mk,
+                     line=L.get("line") if L.get("line") is not None else ln)
         stat = (MARKET.get(L.get("lg")) or {}).get(L.get("market"))
-        if L.get("kind") != "prop" or not stat or not L.get("player"):
+        if not stat or not L.get("player") or L.get("line") is None:
+            out.append(f"{L.get('label')}: not found (market or line not read)")
             continue
         under = is_under(L)
         try:
