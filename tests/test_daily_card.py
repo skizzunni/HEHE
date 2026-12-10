@@ -243,6 +243,18 @@ class LocksTotalSideLine(unittest.TestCase):
         self.assertIsNone(daily_review.locks_total_side_line(legs[:10]))
 
 
+class SeasonFlag(unittest.TestCase):
+    def test_flags_only(self):
+        import daily_review
+        bad = ("Justin Jefferson receivingYards at least 60: season 6/11 (55%), last 10 5/10 (50%), avg 76.9; "
+               "price -400 implies 80% -- SHORT: last 10 below the price; bad night 33 -- NO CUSHION: the line needs 60")
+        self.assertEqual(daily_review.season_flag(bad), "season 6/11 -- SHORT, NO CUSHION")
+        self.assertEqual(daily_review.season_flag("X points at least 10: season 20/20 (100%)"), "")
+        self.assertEqual(daily_review.season_flag(None), "")
+        leg = dict(label="Justin Jefferson: 60+ Receiving Yards", status="open", season=bad)
+        self.assertIn("season 6/11 -- SHORT, NO CUSHION", daily_review.leg_text(leg))
+
+
 class PropLocksLine(unittest.TestCase):
     def test_short_market_named(self):
         import daily_review

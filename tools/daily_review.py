@@ -2415,7 +2415,24 @@ def leg_text(L, mark=None):
     pr = L.get("prop_rec")
     if pr and pr.get("n") and st in (None, "open"):      # a prop leg's own history at a similar chance
         where.append(f"props like it {pr['won']}/{pr['n']}")
+    sc = season_flag(L.get("season")) if st in (None, "open") else ""
+    if sc:
+        where.append(sc)
     return f"{L['label']} ({'; '.join(where)})"
+
+
+def season_flag(text):
+    """A prop leg's season check (ladder.add_season) cut to what stops it, or "" when it passes:
+    "season 6/11 -- SHORT, NO CUSHION". 2026-12-10: the review showed the Ladder's Jefferson
+    60+ as "props like it 176/237" while his own season was 6/11."""
+    import re
+    if not text:
+        return ""
+    flags = re.findall(r" -- ([A-Z][A-Z ]+[A-Z])\b", str(text))
+    if not flags:
+        return ""
+    m = re.search(r"season (\d+/\d+)", str(text))
+    return f"season {m.group(1) if m else '?'} -- " + ", ".join(dict.fromkeys(flags))
 
 
 def now_text(legs):
@@ -2459,6 +2476,10 @@ def _report(book=None):
         return ladder.report(book)
     if "ladder" not in _CACHE:
         _CACHE["ladder"] = ladder.report()
+        try:                                # each prop leg's season check (display only)
+            ladder.add_season(_CACHE["ladder"])
+        except Exception:
+            pass
     return _CACHE["ladder"]
 
 
