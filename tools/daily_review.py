@@ -725,37 +725,43 @@ def research_picks_line(pattern=None, grade_fn=None):
     import glob
     pattern = pattern or os.path.join(ROOT, "work", "slate_*", "final_picks.json")
     files = sorted(glob.glob(pattern))
-    if not files:
+    # Dec 10: a no-ticket day (Dec 9) has passes but no picks list -- its passes went ungraded
+    passed = sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(pattern)), "*", "passed_picks.json")))
+    if not files and not passed:
         return None
-    try:
-        import grade_picks
-        grade_fn = grade_fn or grade_picks.main
-        tot = dict(won=0, lost=0, push=0, open=0, units=0.0)
-        for f in files:
-            _, _, s = grade_fn(f)
-            for k in tot:
-                tot[k] += s[k]
-    except Exception:
-        return None
-    done = tot["won"] + tot["lost"]
-    line = (f"Researched pick lists ({len(files)} saved): {tot['won']}-{tot['lost']}"
-            + (f"-{tot['push']}" if tot["push"] else "")
-            + (f" ({round(100 * tot['won'] / done)}%)" if done else "")
-            + f", {tot['open']} open, {tot['units']:+.2f} units at $1 a pick.")
+    line = ""
+    if files:
+        try:
+            import grade_picks
+            grade_fn = grade_fn or grade_picks.main
+            tot = dict(won=0, lost=0, push=0, open=0, units=0.0)
+            for f in files:
+                _, _, s = grade_fn(f)
+                for k in tot:
+                    tot[k] += s[k]
+        except Exception:
+            return None
+        done = tot["won"] + tot["lost"]
+        line = (f"Researched pick lists ({len(files)} saved): {tot['won']}-{tot['lost']}"
+                + (f"-{tot['push']}" if tot["push"] else "")
+                + (f" ({round(100 * tot['won'] / done)}%)" if done else "")
+                + f", {tot['open']} open, {tot['units']:+.2f} units at $1 a pick.")
     # the legs researched and then passed, held or withdrawn (passed_picks.json beside
     # each list): does the judgement add anything? 2026-11-23: picks 4-6 (-2.36),
     # passes 4-7 (-2.93) -- one night says nothing yet; this keeps the count.
-    passed = sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(pattern)), "*", "passed_picks.json")))
     if passed:
         pt = dict(won=0, lost=0, push=0, open=0, units=0.0)
         try:
+            if grade_fn is None:
+                import grade_picks
+                grade_fn = grade_picks.main
             for f in passed:
                 _, _, s = grade_fn(f)
                 for k in pt:
                     pt[k] += s[k]
         except Exception:
-            return line
-        line += (f" The ones passed, held or withdrawn: {pt['won']}-{pt['lost']}, {pt['units']:+.2f} units"
+            return line or None
+        line += ((" " if line else "") + f"The ones passed, held or withdrawn: {pt['won']}-{pt['lost']}, {pt['units']:+.2f} units"
                  " -- if they keep beating the picks, the filtering is costing money.")
     return line
 

@@ -604,6 +604,17 @@ class ResearchPassesTest(unittest.TestCase):
         self.assertIn("4-6 (40%)", line)
         self.assertIn("passed, held or withdrawn: 4-7, -2.93 units", line)
 
+    def test_passes_without_a_picks_list(self):
+        import tempfile
+        import daily_review
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "slate_dec09"))
+        open(os.path.join(d, "slate_dec09", "passed_picks.json"), "w").write("[]")
+        line = daily_review.research_picks_line(os.path.join(d, "slate_*", "final_picks.json"),
+                                                grade_fn=lambda f: (None, None, dict(won=7, lost=4, push=0, open=0, units=-0.63)))
+        self.assertEqual(line, "The ones passed, held or withdrawn: 7-4, -0.63 units -- if they keep beating the picks, "
+                               "the filtering is costing money.")
+
 
 if __name__ == "__main__":
     unittest.main()
