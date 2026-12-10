@@ -358,6 +358,27 @@ class ClippersMatchTest(unittest.TestCase):
     def test_fanduel_los_angeles_matches_espn_la(self):
         self.assertEqual(C._match_game({("Houston Rockets", "LA Clippers"): "9"}, "Houston Rockets", "Los Angeles Clippers"), "9")
 
+class NflOutListTest(unittest.TestCase):
+    def test_nfl_summary_and_weather(self):
+        asked = []
+        def summ(lg, gid):
+            asked.append(lg)
+            return {"injuries": [{"team": {"abbreviation": "MIN"}, "injuries": [
+                        {"athlete": {"displayName": "J. Jefferson"}, "status": "Out"}]}],
+                    "gameInfo": {"weather": {"temperature": 36, "gust": 6, "precipitation": 7}}}
+        out = C.out_list("1", summ, "nfl")
+        self.assertEqual(asked, ["nfl"])
+        self.assertEqual(out, "Out: MIN J. Jefferson; weather 36F, gust 6, precip 7%")
+        self.assertNotIn("weather", C.out_list("1", summ, "nba"))
+
+    def test_ml_candidates_reads_nfl(self):
+        rows = [dict(lg="nfl", game="Minnesota Vikings @ New England Patriots", ml={"Minnesota Vikings": ["-250", "r"]},
+                     total={"over": [39.5, "-110", "r"]})]
+        out = C.ml_candidates("2026-12-10", rows_fn=lambda d: rows,
+                              ids_fn=lambda lg, d: {("Minnesota Vikings", "New England Patriots"): "9"},
+                              injuries=lambda gid, lg="nba": f"Out: none ({lg})")
+        self.assertIn("Out: none (nfl)", out[0][2])
+
 
 if __name__ == "__main__":
     unittest.main()

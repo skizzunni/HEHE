@@ -216,11 +216,13 @@ def passed_list(found, day, teams_fn=espn_teams):
     return out
 
 
-def out_list(gid, summary=None):
-    """'Out: ATL Dort, McCollum; DTD: MEM Jerome' from the ESPN game summary (Dec 8: the build read it by hand)."""
+def out_list(gid, summary=None, lg="nba"):
+    """'Out: ATL Dort, McCollum; DTD: MEM Jerome' from the ESPN game summary (Dec 8: the build read it by hand).
+    NFL too (audit C Dec 10: Vikings @ Patriots had no injury list -- the summary was always asked for as NBA),
+    with the outdoor weather line when ESPN posts one."""
     summary = summary or G._summary
     try:
-        s = summary("nba", gid) or {}
+        s = summary(lg, gid) or {}
     except Exception:
         return "injury list not read"
     outs, dtd = [], []
@@ -229,7 +231,10 @@ def out_list(gid, summary=None):
         for i in t.get("injuries") or []:
             nm, st = (i.get("athlete") or {}).get("displayName", "?"), str(i.get("status") or "")
             (outs if st in ("Out", "Doubtful") else dtd).append(f"{ab} {nm}")
-    return "Out: " + (", ".join(outs) or "none") + ("; Questionable/DTD: " + ", ".join(dtd) if dtd else "")
+    w = (s.get("gameInfo") or {}).get("weather") or {}
+    wx = (f"; weather {w['temperature']}F, gust {w.get('gust', '?')}, precip {w.get('precipitation', '?')}%"
+          if lg == "nfl" and w.get("temperature") is not None else "")
+    return "Out: " + (", ".join(outs) or "none") + ("; Questionable/DTD: " + ", ".join(dtd) if dtd else "") + wx
 
 
 def _match_game(ids, away, home):
@@ -353,15 +358,22 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                         continue
                     if flags:
                         note += " (WAITS for goalies: " + "; ".join(f.split(" -- ", 1)[-1] for f in flags) + ")"
-            if r["lg"] == "nba" and injuries:
-                if "nba" not in ids:
+            if r["lg"] in ("nba", "nfl") and injuries:
+                lg_ = r["lg"]
+                if lg_ not in ids:
                     try:
-                        ids["nba"] = ids_fn("nba", day)
+                        ids[lg_] = ids_fn(lg_, day)
                     except Exception:
-                        ids["nba"] = {}
+                        ids[lg_] = {}
                 # audit C Dec 10: FanDuel "Los Angeles Clippers", ESPN "LA Clippers" -- the injury list went unread
-                gid = ids["nba"].get((away, home)) or _match_game(ids["nba"], away, home)
-                note += f" ({injuries(gid)})" if gid else " (injury list not read: no ESPN game found)"
+                gid = ids[lg_].get((away, home)) or _match_game(ids[lg_], away, home)
+                if not gid:
+                    note += " (injury list not read: no ESPN game found)"
+                else:
+                    try:
+                        note += f" ({injuries(gid, lg_)})"
+                    except TypeError:               # an older one-argument injuries function (NBA only)
+                        note += f" ({injuries(gid)})" if lg_ == "nba" else ""
             # rule 37 (Dec 9 hourly): college favourites at -186..-400 in games posted under 147.5 won 55/81 then
             # 55/85 vs 72% priced (z -0.93 / -1.59); 147.5+ level with the price -- Strong case only
             tot = ((r.get("total") or {}).get("over") or [None])[0]
@@ -482,7 +494,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
         print(f"{sum(len(x) for *_, x in found)} line(s) in the window")
         return 0
     if "--ml" in argv:
-        found = ml_candidates(day, goalies=goalies, injuries=lambda gid: out_list(gid, summary),
+        found = ml_candidates(day, goalies=goalies, injuries=lambda gid, lg="nba": out_list(gid, summary, lg),
                               absences=college_absences)
         print("Moneylines inside the -186..-400 window (rules 15/32). Each still needs a matchup reason "
               "(ticket_rules / send_gate) -- candidates, not picks")
