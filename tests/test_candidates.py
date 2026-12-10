@@ -391,6 +391,28 @@ class NflOutListTest(unittest.TestCase):
         self.assertIn("Out: none (nfl)", out[0][2])
 
 
+class VenueTest(unittest.TestCase):
+    def test_weak_home_favourite_flagged(self):
+        row = {"home": ("Orlando Magic", "11-10", "1-6"), "away": ("Chicago Bulls", "8-14", "4-6")}
+        n = C.venue_note(row, "Orlando Magic")
+        self.assertIn("VENUE: Orlando Magic home 1-6; Chicago Bulls road 4-6", n)
+        self.assertIn("WEAK AT HOME", n)
+        ok = {"home": ("LA Clippers", "5-17", "3-8"), "away": ("Houston Rockets", "18-5", "9-2")}
+        self.assertNotIn("WEAK", C.venue_note(ok, "Houston Rockets"))
+        self.assertIn("Houston Rockets road 9-2", C.venue_note(ok, "Houston Rockets"))
+        self.assertEqual(C.venue_note(None, "X"), "")
+
+    def test_records_from_scoreboard(self):
+        doc = {"events": [{"competitions": [{"competitors": [
+            {"homeAway": "home", "team": {"displayName": "Orlando Magic"},
+             "records": [{"type": "total", "summary": "11-10"}, {"type": "home", "summary": "1-6"}, {"type": "road", "summary": "10-4"}]},
+            {"homeAway": "away", "team": {"displayName": "Chicago Bulls"},
+             "records": [{"type": "total", "summary": "8-14"}, {"type": "home", "summary": "4-8"}, {"type": "road", "summary": "4-6"}]}]}]}]}
+        got = C.venue_records("nba", "2026-12-10", lambda url: doc)
+        self.assertEqual(got[("Chicago Bulls", "Orlando Magic")]["home"], ("Orlando Magic", "11-10", "1-6"))
+        self.assertEqual(got[("Chicago Bulls", "Orlando Magic")]["away"][2], "4-6")
+
+
 class FlagFirstTest(unittest.TestCase):
     def test_flag_without_day_is_today(self):
         import build_ticket as B

@@ -186,6 +186,50 @@ def espn_teams(lg, day, get=None):
     return out
 
 
+def venue_records(lg, day, get=None):
+    """{(away name, home name): {"home": (team, total, home record), "away": (team, total, road record)}}
+    from the ESPN scoreboard (records: total / home / road)."""
+    import prop_hits
+    get = get or prop_hits._get
+    d = get(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_SPORT[lg]}/scoreboard?dates={day.replace('-', '')}"
+            + ("&groups=50&limit=400" if lg in ("ncaab", "ncaaw") else "")) or {}
+    out = {}
+    for e in d.get("events") or []:
+        cs = e["competitions"][0].get("competitors") or []
+        row = {}
+        for x in cs:
+            ha = x.get("homeAway")
+            recs = {r.get("type"): r.get("summary") for r in x.get("records") or []}
+            row[ha] = ((x.get("team") or {}).get("displayName"), recs.get("total"), recs.get("home" if ha == "home" else "road"))
+        if "home" in row and "away" in row:
+            out[(row["away"][0], row["home"][0])] = row
+    return out
+
+
+def _wl(rec):
+    try:
+        w, l = (int(x) for x in str(rec).split("-")[:2])
+        return w, l
+    except (TypeError, ValueError):
+        return None
+
+
+def venue_note(row, team):
+    """' (VENUE: ORL home 1-6; CHI road 4-6 -- WEAK AT HOME: the favourite is under .500 here)'.
+    Dec 10 build redo: Magic -355 was drafted while Orlando was 1-6 at home (10-4 on the road) --
+    the checklist's home/road split was skipped by hand; now it is on every moneyline."""
+    if not row:
+        return ""
+    me = "home" if row["home"][0] == team or (row["home"][0] or "").startswith(team) else "away"
+    op = "away" if me == "home" else "home"
+    bit = (f" (VENUE: {row[me][0]} {'home' if me == 'home' else 'road'} {row[me][2]}; "
+           f"{row[op][0]} {'home' if op == 'home' else 'road'} {row[op][2]}")
+    wl = _wl(row[me][2])
+    if wl and sum(wl) >= 4 and wl[0] < wl[1]:
+        bit += f" -- WEAK {'AT HOME' if me == 'home' else 'ON THE ROAD'}: the favourite is under .500 here"
+    return bit + ")"
+
+
 ML_RE = re.compile(r"^(?:OFF: )?(.+?) ML ([+-]\d+)")
 
 
@@ -337,7 +381,7 @@ def college_absences(lg, gid, get=None):
     return "; ".join(f"{t.get('displayName') or t.get('id')}: " + ", ".join(m) for t, m in zip(teams, found) if m)
 
 
-def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=None, absences=None):
+def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=None, absences=None, venues=None):
     """Moneylines inside -186..-400 (rules 15/32), each with NEAR EDGE and, for NHL, the goalie state.
     Dec 8: the build picked moneylines by hand from slate_prices; every check now runs on the list."""
     import slate_prices
@@ -350,6 +394,21 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
             if p is None or not (T.FILLER <= p <= T.MID):
                 continue
             note = near_edge(price)
+            if venues and r["lg"] in ESPN_SPORT:
+                vk = "v:" + r["lg"]
+                if vk not in ids:
+                    try:
+                        ids[vk] = venues(r["lg"], day)
+                    except Exception:
+                        ids[vk] = {}
+                row_ = ids[vk].get((away, home))
+                if row_ is None:                           # FanDuel / ESPN name forms differ (college, Clippers)
+                    import fanduel as F_
+                    row_ = next((v for (a_, h_), v in ids[vk].items()
+                                 if a_ and h_ and F_.same_team(a_, away) and F_.same_team(h_, home)), None)
+                if row_:
+                    t_ = row_["home"][0] if team == home else row_["away"][0]
+                    note += venue_note(row_, t_)
             if r["lg"] == "nhl" and goalies:
                 if "nhl" not in ids:
                     try:
@@ -515,7 +574,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                 except Exception:
                     league_[lg_] = {}
             return league_[lg_]
-        found = ml_candidates(day, goalies=goalies,
+        found = ml_candidates(day, goalies=goalies, venues=venue_records,
                               injuries=lambda gid, lg="nba": out_list(gid, summary, lg,
                                                                       _league(lg) if lg in ("nba", "nhl", "nfl") else None),
                               absences=college_absences)
