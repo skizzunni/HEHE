@@ -2783,6 +2783,62 @@
    "tip": "10:00 PM",
    "venue": "FanDuel"
   },
+  "nba:401909456|away|Kalshi": {
+   "dec": 1.8265,
+   "ev": 0.0706,
+   "fair": 0.5861,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401909456",
+   "kind": "suspect",
+   "league": "nba",
+   "match": "SA @ BOS",
+   "price": "-121",
+   "seen": "2026-12-10T17:19:11+00:00",
+   "side": "away",
+   "start": "2026-12-12T01:00Z",
+   "team": "San Antonio Spurs",
+   "tip": "8:00 PM",
+   "venue": "Kalshi"
+  },
+  "nba:401909456|home|FanDuel": {
+   "dec": 2.3,
+   "ev": 0.022,
+   "fair": 0.4444,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401909456",
+   "kind": "value",
+   "league": "nba",
+   "match": "SA @ BOS",
+   "price": "+130",
+   "seen": "2026-12-10T17:19:11+00:00",
+   "side": "home",
+   "start": "2026-12-12T01:00Z",
+   "team": "Boston Celtics",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401909456|sure": {
+   "id": "nba:401909456",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "-121",
+     "stake_share": 0.5574,
+     "team": "San Antonio Spurs",
+     "venue": "Kalshi"
+    },
+    {
+     "price": "+130",
+     "stake_share": 0.4426,
+     "team": "Boston Celtics",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "SA @ BOS",
+   "profit": 0.018,
+   "seen": "2026-12-10T17:19:11+00:00"
+  },
   "nba:401909844|away|Kalshi": {
    "dec": 3.1776,
    "ev": 0.031,
