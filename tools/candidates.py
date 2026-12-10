@@ -216,21 +216,31 @@ def passed_list(found, day, teams_fn=espn_teams):
     return out
 
 
-def out_list(gid, summary=None, lg="nba"):
+def out_list(gid, summary=None, lg="nba", league=None):
     """'Out: ATL Dort, McCollum; DTD: MEM Jerome' from the ESPN game summary (Dec 8: the build read it by hand).
     NFL too (audit C Dec 10: Vikings @ Patriots had no injury list -- the summary was always asked for as NBA),
-    with the outdoor weather line when ESPN posts one."""
+    with the outdoor weather line when ESPN posts one. league: the league-wide injury report
+    (injuries.fetch: {team display name: [[player, status]]}) -- Dec 10 hourly: the game summary left
+    Anthony Edwards off Minnesota's list while the league report had him Out; players only there are added."""
     summary = summary or G._summary
     try:
         s = summary(lg, gid) or {}
     except Exception:
         return "injury list not read"
-    outs, dtd = [], []
+    outs, dtd, seen = [], [], set()
     for t in s.get("injuries") or []:
         ab = (t.get("team") or {}).get("abbreviation", "?")
         for i in t.get("injuries") or []:
             nm, st = (i.get("athlete") or {}).get("displayName", "?"), str(i.get("status") or "")
+            seen.add(nm)
             (outs if st in ("Out", "Doubtful") else dtd).append(f"{ab} {nm}")
+    comps = (((s.get("header") or {}).get("competitions") or [{}])[0] or {}).get("competitors") or []
+    for c in comps:
+        tm = c.get("team") or {}
+        for nm, st in (league or {}).get(tm.get("displayName"), []):
+            if nm and nm not in seen:
+                seen.add(nm)
+                (outs if st in ("Out", "Doubtful") else dtd).append(f"{tm.get('abbreviation', '?')} {nm}")
     w = (s.get("gameInfo") or {}).get("weather") or {}
     wx = (f"; weather {w['temperature']}F, gust {w.get('gust', '?')}, precip {w.get('precipitation', '?')}%"
           if lg == "nfl" and w.get("temperature") is not None else "")
@@ -495,7 +505,19 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
         print(f"{sum(len(x) for *_, x in found)} line(s) in the window")
         return 0
     if "--ml" in argv:
-        found = ml_candidates(day, goalies=goalies, injuries=lambda gid, lg="nba": out_list(gid, summary, lg),
+        league_ = {}
+
+        def _league(lg_):                          # the league-wide report, read once per league
+            if lg_ not in league_:
+                try:
+                    import injuries as INJ_
+                    league_[lg_] = INJ_.fetch({lg_: INJ_.PATHS[lg_]}).get(lg_) or {}
+                except Exception:
+                    league_[lg_] = {}
+            return league_[lg_]
+        found = ml_candidates(day, goalies=goalies,
+                              injuries=lambda gid, lg="nba": out_list(gid, summary, lg,
+                                                                      _league(lg) if lg in ("nba", "nhl", "nfl") else None),
                               absences=college_absences)
         print("Moneylines inside the -186..-400 window (rules 15/32). Each still needs a matchup reason "
               "(ticket_rules / send_gate) -- candidates, not picks")

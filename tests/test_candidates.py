@@ -371,6 +371,17 @@ class NflOutListTest(unittest.TestCase):
         self.assertEqual(out, "Out: MIN J. Jefferson; weather 36F, gust 6, precip 7%")
         self.assertNotIn("weather", C.out_list("1", summ, "nba"))
 
+    def test_league_report_fills_gaps(self):
+        summ = lambda lg, gid: {"injuries": [{"team": {"abbreviation": "MIN"}, "injuries": [
+                                    {"athlete": {"displayName": "LaMelo Ball"}, "status": "Out"}]}],
+                                "header": {"competitions": [{"competitors": [
+                                    {"team": {"displayName": "Minnesota Timberwolves", "abbreviation": "MIN"}},
+                                    {"team": {"displayName": "Sacramento Kings", "abbreviation": "SAC"}}]}]}}
+        league = {"Minnesota Timberwolves": [["LaMelo Ball", "Out"], ["Anthony Edwards", "Out"]],
+                  "Sacramento Kings": [["Keon Ellis", "Questionable"]], "Boston Celtics": [["X", "Out"]]}
+        out = C.out_list("1", summ, "nba", league)
+        self.assertEqual(out, "Out: MIN LaMelo Ball, MIN Anthony Edwards; Questionable/DTD: SAC Keon Ellis")
+
     def test_ml_candidates_reads_nfl(self):
         rows = [dict(lg="nfl", game="Minnesota Vikings @ New England Patriots", ml={"Minnesota Vikings": ["-250", "r"]},
                      total={"over": [39.5, "-110", "r"]})]
