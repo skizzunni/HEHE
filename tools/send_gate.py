@@ -70,10 +70,35 @@ def _summary(lg, gid):
     return live_legs.fetch(lg, gid)
 
 
-def status_flags(legs, summary=_summary):
-    """Player legs whose player is on the game's injury list (Out/Doubtful = off, Questionable = wait)."""
+def _league_report(lg, memo={}):
+    """ESPN's league-wide injury report for lg ({team: [[player, status]]}), read once per run."""
+    if lg not in memo:
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            import injuries
+            memo[lg] = injuries.fetch({lg: injuries.PATHS[lg]}).get(lg) or {} if lg in injuries.PATHS else {}
+        except Exception:
+            memo[lg] = {}
+    return memo[lg]
+
+
+def status_flags(legs, summary=_summary, league_fn=None):
+    """Player legs whose player is on the game's injury list (Out/Doubtful = off, Questionable = wait).
+    Dec 10 hourly: the game summary left Anthony Edwards off while ESPN's league-wide report had him
+    Out -- a player not on the summary list is looked up there too (league_fn(lg); the real report
+    only when the real summary is used, so tests stay offline)."""
     import live_legs
+    if league_fn is None and summary is _summary:
+        league_fn = _league_report
     out, cache = [], {}
+
+    def flag(L, name, status):
+        st = str(status or "").lower()
+        if st in OFF:
+            out.append(f"status: {L.get('label')} -- {name} is {status}: off the ticket")
+        elif st in WAIT:
+            out.append(f"status: {L.get('label')} -- {name} is {status}: not on a ticket sent "
+                       "now; a later ticket once his status is final")
     for L in legs:
         name = L.get("player")
         if not name or not L.get("id") or not L.get("lg"):
@@ -86,16 +111,18 @@ def status_flags(legs, summary=_summary):
             out.append(f"status: {L.get('label')} -- injury list not readable ({type(e).__name__}); check by hand")
             cache[k] = {}
             continue
+        found = False
         for t in cache[k].get("injuries") or []:
             for i in t.get("injuries") or []:
                 if not live_legs._same((i.get("athlete") or {}).get("displayName", ""), name):
                     continue
-                st = str(i.get("status") or "").lower()
-                if st in OFF:
-                    out.append(f"status: {L.get('label')} -- {name} is {i.get('status')}: off the ticket")
-                elif st in WAIT:
-                    out.append(f"status: {L.get('label')} -- {name} is {i.get('status')}: not on a ticket sent "
-                               "now; a later ticket once his status is final")
+                found = True
+                flag(L, name, i.get("status"))
+        if not found and league_fn:
+            for rows in (league_fn(L["lg"]) or {}).values():
+                for nm, st in rows:
+                    if nm and live_legs._same(nm, name):
+                        flag(L, name, st)
     return out
 
 

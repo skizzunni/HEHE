@@ -36,6 +36,16 @@ class StatusTest(unittest.TestCase):
         f = G.status_flags([{"label": "X 10+ -200", "player": "X", "lg": "nba", "id": "1"}], boom)
         self.assertIn("not readable", f[0])
 
+    def test_league_report_fills_gap(self):
+        leg = {"label": "Anthony Edwards: 25+ Points -250", "player": "Anthony Edwards", "lg": "nba", "id": "1"}
+        f = G.status_flags([leg], lambda lg, gid: {"injuries": []},
+                           lambda lg: {"Minnesota Timberwolves": [["Anthony Edwards", "Out"]]})
+        self.assertEqual(len(f), 1)
+        self.assertIn("Anthony Edwards is Out: off the ticket", f[0])
+        S = {"injuries": [{"injuries": [{"athlete": {"displayName": "Anthony Edwards"}, "status": "Questionable"}]}]}
+        f = G.status_flags([leg], lambda lg, gid: S, lambda lg: {"MIN": [["Anthony Edwards", "Out"]]})
+        self.assertEqual(len(f), 1)                    # the game's own list wins when it names him
+
 
 class GoalieTest(unittest.TestCase):
     SUM = {"header": {"competitions": [{"competitors": [{"team": {"displayName": "Winnipeg Jets"}},
