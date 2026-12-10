@@ -422,19 +422,18 @@ def add_goalies(report, rows, rosters=None, book=None, note_fn=None):
     return report
 
 
-def add_season(report, report_fn=None, market=None):
-    """Each prop ladder leg's season check (prop_hits.report: full-season and last-10 hits at the
-    line): L["season"] = "Justin Jefferson receivingYards at least 60: season 9/13 (69%), ...".
-    Display only -- the Dec 8 standard is the full-season log, not the last 10 (Tkachuk 9/10 but
-    21/30), and the Ladder showed only its market's record. A failed read is skipped. Returns the report."""
-    legs = ((report or {}).get("today") or {}).get("legs") or []
-    props = [L for L in legs if L.get("kind") == "prop" and L.get("name") and L.get("line")]
+def season_legs(legs, report_fn=None, market=None, cap=30, memo=None):
+    """L["season"] = prop_hits.report(...) on each open prop leg (any card: Ladder, Locks), up to `cap`
+    reads; memo shares reads across cards in one run. Display only; a failed read is skipped."""
+    props = [L for L in legs or [] if L.get("kind") == "prop" and L.get("name") and L.get("line")
+             and (L.get("status") in (None, "open"))]
     if not props:
-        return report
+        return legs
     if report_fn is None or market is None:
         import prop_hits
         report_fn = report_fn or prop_hits.report
         market = market or prop_hits.MARKET
+    memo = {} if memo is None else memo
     for L in props:
         lg = str(L.get("league") or "").lower()
         stat = (market.get(lg) or {}).get(L.get("market"))
@@ -442,10 +441,25 @@ def add_season(report, report_fn=None, market=None):
             continue
         line = str(L["line"]).rstrip("+").lstrip("ou")
         under = str(L["line"]).lower().startswith("u") or "under" in str(L.get("label") or "").lower()
-        try:
-            L["season"] = report_fn(lg, L["name"], stat, line, L.get("price"), under)
-        except Exception:
-            continue
+        k = (lg, L["name"], stat, line, under)
+        if k not in memo:
+            if len(memo) >= cap:
+                continue
+            try:
+                memo[k] = report_fn(lg, L["name"], stat, line, L.get("price"), under)
+            except Exception:
+                memo[k] = None
+        if memo[k]:
+            L["season"] = memo[k]
+    return legs
+
+
+def add_season(report, report_fn=None, market=None, memo=None):
+    """Each prop ladder leg's season check (prop_hits.report: full-season and last-10 hits at the
+    line): L["season"] = "Justin Jefferson receivingYards at least 60: season 6/11 (55%), ...".
+    Display only -- the Dec 8 standard is the full-season log, not the last 10 (Tkachuk 9/10 but
+    21/30), and the Ladder showed only its market's record. A failed read is skipped. Returns the report."""
+    season_legs(((report or {}).get("today") or {}).get("legs") or [], report_fn, market, memo=memo)
     return report
 
 

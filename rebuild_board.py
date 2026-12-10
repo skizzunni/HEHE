@@ -697,7 +697,9 @@ def snapshot():
                 print(f"ladder goalies skipped ({e_})", file=sys.stderr)
             try:                                # each prop leg's full-season check (display only)
                 sys.path.insert(0, os.path.join(HERE, "tools"))
-                ladder.add_season(out["ladder"])
+                memo_ = {}
+                ladder.add_season(out["ladder"], memo=memo_)
+                ladder.season_legs(((out.get("locks") or {}).get("today") or {}).get("locks"), memo=memo_)
             except Exception as e_:
                 print(f"ladder season checks skipped ({e_})", file=sys.stderr)
         except Exception as e_:

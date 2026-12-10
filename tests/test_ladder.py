@@ -607,6 +607,26 @@ class AddSeason(unittest.TestCase):
         self.assertNotIn("season", rep["today"]["legs"][0])
 
 
+class SeasonLegs(unittest.TestCase):
+    def test_memo_cap_and_settled(self):
+        calls = []
+
+        def fn(lg, name, stat, line, price, under):
+            calls.append(name)
+            return name + " ok"
+        market = {"nba": {"Points": "points"}}
+        mk = lambda n, **k: dict(dict(kind="prop", league="nba", name=n, market="Points", line="20+"), **k)
+        memo = {}
+        a = [mk("A"), mk("B", status="won")]
+        ladder.season_legs(a, fn, market, memo=memo)
+        b = [mk("A"), mk("C"), mk("D")]
+        ladder.season_legs(b, fn, market, cap=2, memo=memo)
+        self.assertEqual(calls, ["A", "C"])                  # A read once; settled B skipped; D past the cap
+        self.assertEqual(b[0]["season"], "A ok")
+        self.assertNotIn("season", a[1])
+        self.assertNotIn("season", b[2])
+
+
 class SkipHalves(unittest.TestCase):
     def test_split_by_date(self):
         legs = {k: dict(label=f"Over {200 + i}.5 points", p=0.8, price="-200", gid=f"g{i}", status="won")
