@@ -2,16 +2,16 @@
  "beats_close": false,
  "enough": true,
  "last": {
-  "beat_close_pct": 58.7,
-  "brier_close": 0.178,
-  "brier_published": 0.1857,
+  "beat_close_pct": 57.0,
+  "brier_close": 0.1828,
+  "brier_published": 0.1915,
   "dates": [
-   "2026-12-04",
+   "2026-12-05",
    "2026-12-10"
   ],
-  "logloss_close": 0.5356,
-  "logloss_published": 0.5562,
-  "mean_clv_pts": 0.25,
+  "logloss_close": 0.5455,
+  "logloss_published": 0.569,
+  "mean_clv_pts": 0.16,
   "n": 300
  },
  "market_is_model": true,
@@ -35547,6 +35547,42 @@
    "published": 0.734,
    "won": 1
   },
+  "uecl:401915628": {
+   "call": false,
+   "close": 0.6772,
+   "clv": 1.72,
+   "day": "2026-12-10",
+   "league": "uecl",
+   "published": 0.66,
+   "won": 0
+  },
+  "uecl:401915629": {
+   "call": false,
+   "close": 0.8183,
+   "clv": 2.83,
+   "day": "2026-12-10",
+   "league": "uecl",
+   "published": 0.79,
+   "won": 1
+  },
+  "uecl:401915630": {
+   "call": false,
+   "close": 0.6664,
+   "clv": -5.36,
+   "day": "2026-12-10",
+   "league": "uecl",
+   "published": 0.72,
+   "won": 0
+  },
+  "uecl:401915732": {
+   "call": false,
+   "close": 0.6725,
+   "clv": -16.75,
+   "day": "2026-12-10",
+   "league": "uecl",
+   "published": 0.84,
+   "won": 0
+  },
   "uecl:401915733": {
    "call": false,
    "close": 0.8053,
@@ -35645,6 +35681,42 @@
    "league": "uecl",
    "published": 0.7,
    "won": 1
+  },
+  "uecl:401915792": {
+   "call": false,
+   "close": 0.6402,
+   "clv": -4.98,
+   "day": "2026-12-10",
+   "league": "uecl",
+   "published": 0.69,
+   "won": 0
+  },
+  "uecl:401915793": {
+   "call": false,
+   "close": 0.8416,
+   "clv": 18.16,
+   "day": "2026-12-10",
+   "league": "uecl",
+   "published": 0.66,
+   "won": 1
+  },
+  "uecl:401915794": {
+   "call": false,
+   "close": 0.6585,
+   "clv": -8.15,
+   "day": "2026-12-10",
+   "league": "uecl",
+   "published": 0.74,
+   "won": 1
+  },
+  "uecl:401915795": {
+   "call": false,
+   "close": 0.7103,
+   "clv": -1.97,
+   "day": "2026-12-10",
+   "league": "uecl",
+   "published": 0.73,
+   "won": 0
   },
   "uecl:401915796": {
    "call": false,
@@ -35925,6 +35997,15 @@
    "published": 0.82,
    "won": 1
   },
+  "uel:401915485": {
+   "call": false,
+   "close": 0.6765,
+   "clv": -1.35,
+   "day": "2026-12-10",
+   "league": "uel",
+   "published": 0.69,
+   "won": 1
+  },
   "uel:401915486": {
    "call": false,
    "close": 0.6327,
@@ -35943,6 +36024,24 @@
    "published": 0.83,
    "won": 0
   },
+  "uel:401915489": {
+   "call": false,
+   "close": 0.6924,
+   "clv": -2.76,
+   "day": "2026-12-10",
+   "league": "uel",
+   "published": 0.72,
+   "won": 1
+  },
+  "uel:401915490": {
+   "call": false,
+   "close": 0.8676,
+   "clv": 4.76,
+   "day": "2026-12-10",
+   "league": "uel",
+   "published": 0.82,
+   "won": 1
+  },
   "uel:401915491": {
    "call": false,
    "close": 0.8981,
@@ -35950,6 +36049,15 @@
    "day": "2026-12-10",
    "league": "uel",
    "published": 0.84,
+   "won": 1
+  },
+  "uel:401915493": {
+   "call": false,
+   "close": 0.7719,
+   "clv": -1.81,
+   "day": "2026-12-10",
+   "league": "uel",
+   "published": 0.79,
    "won": 1
   },
   "uel:401915494": {
@@ -36013,6 +36121,15 @@
    "day": "2026-12-10",
    "league": "uel",
    "published": 0.67,
+   "won": 1
+  },
+  "uel:401915510": {
+   "call": false,
+   "close": 0.8192,
+   "clv": 1.92,
+   "day": "2026-12-10",
+   "league": "uel",
+   "published": 0.8,
    "won": 1
   },
   "uel:401915511": {
@@ -37980,5 +38097,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-10T21:53+00:00"
+ "updated": "2026-12-10T21:58+00:00"
 }
