@@ -212,6 +212,21 @@ class LocksLeagueTypeLine(unittest.TestCase):
         self.assertIsNone(daily_review.locks_league_type_line(legs[:10]))
 
 
+class LocksSoccerLine(unittest.TestCase):
+    def test_soccer_against_us(self):
+        import daily_review
+        legs = []
+        for i in range(48):
+            d = f"2026-11-{1 + i % 24:02d}"
+            legs.append(dict(league="ucl", label="Arsenal", kind="game", p=0.8, date=d, status="won" if i % 2 else "lost"))
+            legs.append(dict(league="nhl", label="Dallas Stars", kind="game", p=0.6, date=d, status="won"))
+        out = daily_review.locks_soccer_line(legs)
+        self.assertTrue(out.startswith("Locks soccer vs US, by half: soccer 50% then 50% (vs 80%, 80%;"), out)
+        self.assertIn("US 100% then 100%", out)
+        self.assertTrue(out.endswith("Short in both halves: soccer."), out)
+        self.assertIsNone(daily_review.locks_soccer_line(legs[:10]))
+
+
 class SwitchedLine(unittest.TestCase):
     def test_only_switched_picks(self):
         import daily_review

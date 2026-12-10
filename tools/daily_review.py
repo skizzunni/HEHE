@@ -1630,6 +1630,32 @@ def locks_type_line(legs=None):
             + (f" Short in both halves: {', '.join(short)}." if short else ""))
 
 
+US_LEAGUES = {"nba", "nhl", "nfl", "ncaaf", "ncaab", "ncaaw", "mlb", "wnba", "ufc"}
+
+
+def locks_soccer_line(legs=None):
+    """Locks + Safe Locks soccer legs against the US-league legs, both date
+    halves, with z. Information only. 2026-12-09 (four Champions League
+    "or draw" board losses in one night; user: "what's going on"): soccer
+    31/34 then 18/25 (91% / 72% vs 83% / 78%; z +1.3 / -0.7) -- ahead then
+    short, not short in both halves; US 86% / 85% vs 84% / 84%."""
+    import math
+    H = _halves_by(legs if legs is not None else _all_lock_legs(),
+                   lambda x: "US" if str(x.get("league") or "").lower() in US_LEAGUES else "soccer")
+    if H is None:
+        return None
+    def z(w, said, n):
+        q = said / 100
+        return (w - said) / 100 / math.sqrt(q * (1 - q) / n) if 0 < q < 1 and n else 0.0
+    parts = []
+    for k, r in sorted(H, key=lambda kv: kv[0] != "soccer"):
+        parts.append(f"{k} {round(r[0][0])}% then {round(r[1][0])}% (vs {round(r[0][1])}%, {round(r[1][1])}%; "
+                     f"z {z(*r[0]):+.1f} / {z(*r[1]):+.1f}; {r[0][2] + r[1][2]} legs)")
+    short = [k for k, r in H if all(w < said for w, said, _ in r)]
+    return ("Locks soccer vs US, by half: " + "; ".join(parts) + "."
+            + (f" Short in both halves: {', '.join(short)}." if short else ""))
+
+
 def locks_league_type_line(legs=None, min_half=4):
     """Locks + Safe Locks legs by league AND bet type, both date halves: the
     pairs short of stated in both halves, worst first (an empty list says
@@ -3023,6 +3049,8 @@ def words(r, fit):
         out.append(r["lock_leagues"])
     if r.get("lock_league_types"):
         out.append(r["lock_league_types"])
+    if r.get("lock_soccer"):
+        out.append(r["lock_soccer"])
     if r.get("lock_prop_markets"):
         out.append(r["lock_prop_markets"])
     if r.get("every_game_types"):
@@ -3253,6 +3281,7 @@ def _main():
     log[today.isoformat()]["draws"] = draw_rate_line(ledger)
     log[today.isoformat()]["lock_types"] = locks_type_line()
     log[today.isoformat()]["lock_league_types"] = locks_league_type_line()
+    log[today.isoformat()]["lock_soccer"] = locks_soccer_line()
     log[today.isoformat()]["lock_leagues"] = locks_league_line()
     log[today.isoformat()]["lock_prop_markets"] = locks_prop_market_line()
     log[today.isoformat()]["priced_calibration"] = priced_calibration_line()
