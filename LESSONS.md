@@ -83,6 +83,12 @@ have picked it, you shouldn't have added it."
    25/41 then 31/43 (61% / 72% vs ~77.6% priced), short in both halves, while -186..-299 home favourites ran ahead.
    A Lean at -300 or shorter at home stays off; candidates.py --ml marks HEAVY HOME. Road -186..-299 favourites
    also ran short (62% / 65% vs 70%, 41 games): weigh it in the adversarial case.
+42. **A record or a streak is not a game reason** (Dec 10 audit E). Of the 12 game legs we sent that lost (Dec 4-6),
+   most rested on records and streaks: WSH -205/-210 "TEN 1-10, lost 5 straight", CIN -355 "won 4 of 5", NYI "lost 4
+   of 5", the Indiana / Georgia team-total unders "held 10 of 12 to 24 or fewer". Our moneylines whose why named a
+   concrete absence won 8 of 9; the rest 9 of 14 (audit A). Every leg's why names a fact about THIS game -- who is out
+   (with the source), the goalie, rest / travel, or a matchup number for these two teams tonight. A record or streak
+   can sit beside it, never stand alone. ticket_rules notes a why that reads as a record / streak with no game fact.
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -646,3 +652,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-10 02:55, hourly: candidates --ml read no NFL injury list (out_list always asked ESPN for an NBA summary). out_list takes the league; NFL rows now carry Out / DTD and the weather line; tests. First run: MIN -245 at NE -- NE QB Drake Maye Out, NE A.J. Brown and TreVeyon Henderson Questionable; 36F, gust 6. A concrete absence case for the build to verify (backup QB, line move since Maye news).
 - 2026-12-10 03:25, D tool reliability (Dec 8 slate): recheck_ticket on a ticket whose games were final read the closing price and said "SA -410 now breaks rule 15: take it off" -- ml_check now says "game under way or final" for a started game; test. Also seen: pregame_brief 2026-12-08 ran past 200 s (not fixed this pass); lineup_watch / live_legs / ticket_rules clean.
 - 2026-12-10 03:55, hourly: pregame_brief ran its 13 sections one after another (~225 s on the Dec 8 slate; a 200 s timeout cut it off in audit D). Sections now run side by side, printed in order: 46 s, no section unavailable; test.
+- 2026-12-10 04:25, E checklist gaps: the 12 lost game legs we sent (Dec 4-6) mostly rested on records / streaks (WSH "TEN 1-10, lost 5 straight", CIN "won 4 of 5", NYI "lost 4 of 5", team-total unders on season trends) -- no checklist item caught that. Rule 42 (a record or streak is not a game reason); ticket_rules.streak_notes flags a why made of records / streaks with no game fact; "last night" now counts as rest; tests.

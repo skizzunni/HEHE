@@ -171,7 +171,15 @@ class UfcRules(unittest.TestCase):
         w = R.ml_reason_notes(legs)
         self.assertEqual(len(w), 1)
         self.assertIn("A ML -200", w[0])
-        self.assertEqual(len(R.notes(legs)), 1)
+        self.assertEqual(len(R.ml_reason_notes(legs)), 1)
+
+    def test_rule42_streak_note(self):
+        legs = [{"kind": "ml", "label": "WSH ML -205", "why": "TEN 1-10, lost 5 straight, 0-5 at home; WSH won 4 of 5"},
+                {"kind": "ml", "label": "NYI ML -178", "why": "SJ lost 4 of 5, played last night, 5th straight road game"},
+                {"kind": "team_under", "label": "IU u27.5", "why": "IU scored 27 or fewer in 6 of 8 vs real defenses"},
+                {"kind": "ml", "label": "SA ML", "why": "MEM without Grant and Jerome; SA 12-3"}]
+        got = R.streak_notes(legs)
+        self.assertEqual([g.split(" -- ")[0] for g in got], ["note: WSH ML -205", "note: IU u27.5"])
 
     def test_middle_band_note(self):
         card = {"bouts": [{"a": {"name": "A", "rec": "16-3-0", "ko": "12-1", "sub": "0-1"},

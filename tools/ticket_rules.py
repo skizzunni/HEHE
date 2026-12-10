@@ -193,7 +193,18 @@ BIG_REC = 40.0   # NFL receiving-yard milestone where the board's record ran sho
 
 
 GAME_REASON = re.compile(r"\bwithout\b|\bout\b|\bOut\b|injur|suspend|goalie|starts?\b|back-to-back|\bb2b\b|rest|"
-                         r"travel|scratch|ruled|missing|absen", re.I)
+                         r"travel|scratch|ruled|missing|absen|last night", re.I)
+STREAK = re.compile(r"\b\d+-\d+\b|\bwon \d+ of \d+|\blost \d+ of \d+|\b(?:won|lost) \d+ straight|\d+ of (?:its |their |the )?(?:last )?\d+|"
+                    r"all season|this season", re.I)
+
+
+def streak_notes(legs):
+    """Rule 42 (Dec 10 audit E): a game leg whose why is records / streaks with no game fact -- most of the
+    12 lost game legs we sent read that way (WSH 'TEN 1-10, lost 5 straight', CIN 'won 4 of 5')."""
+    return [f"note: {L.get('label')} -- rule 42: the why is a record / streak with no fact about this game "
+            "(who is out, goalie, rest, a matchup number for tonight)"
+            for L in legs or [] if L.get("kind") != "prop" and not L.get("player")
+            and STREAK.search(str(L.get("why") or "")) and not GAME_REASON.search(str(L.get("why") or ""))]
 
 
 def ml_reason_notes(legs):
@@ -219,7 +230,7 @@ def notes(legs):
                 continue
             if big:
                 out.append(f"note: {L.get('label')} -- 40+ receiving lines ran 21 of 31 vs 81% stated; needs a plain case")
-    return out + ml_reason_notes(legs)
+    return out + ml_reason_notes(legs) + streak_notes(legs)
 
 
 def check(folder):
