@@ -592,6 +592,17 @@ class SkipHalves(unittest.TestCase):
         self.assertEqual(out["A"]["without"][1], 0)            # only totals on the card
         self.assertIsNone(ladder.skip_halves({}))
 
+    def test_fine_type_by_league(self):
+        self.assertEqual(ladder.fine_type(dict(league="nba", label="Over 220.5 points")), "nba over")
+        self.assertEqual(ladder.fine_type(dict(league="nhl", label="Under 6.5 goals")), "nhl under")
+        self.assertEqual(ladder.fine_type(dict(kind="prop", label="X: 20+ Points")), "prop")
+        legs = {"a": dict(league="nba", label="Over 220.5 points", p=0.8, price="-200", gid="g1", status="won"),
+                "b": dict(league="nhl", label="Over 5.5 goals", p=0.8, price="-200", gid="g2", status="won")}
+        book = dict(days={"2026-11-01": ["a", "b"], "2026-11-20": ["a", "b"]}, legs=legs)
+        out = ladder.skip_halves(book, ("nba over",), ladder.fine_type)
+        self.assertEqual(out["A"]["all"][1], 1)
+        self.assertEqual(out["A"]["without"][1], 0)             # the NHL over alone pays under 2x
+
 
 if __name__ == "__main__":
     unittest.main()

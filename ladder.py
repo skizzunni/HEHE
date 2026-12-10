@@ -422,7 +422,17 @@ def add_goalies(report, rows, rosters=None, book=None, note_fn=None):
     return report
 
 
-def skip_compare(book, kinds=("prop",)):
+def fine_type(L):
+    """leg_type, with game-total overs/unders named by league ("nba over", "nhl under") so a
+    replay can leave out one league's overs (2026-12-10: the rule-34 question on the Ladder)."""
+    t = leg_type(L)
+    if t == "total":
+        side = "over" if str(L.get("label") or "").lower().startswith("over") else "under"
+        return f"{str(L.get('league') or '').lower()} {side}"
+    return t
+
+
+def skip_compare(book, kinds=("prop",), key=None):
     """The best-chance 2x-5x ticket replayed on every saved Locks card, as
     ranked and with `kinds` left out: {"all": [won, n, avg pays],
     "without": [won, n, avg pays], "kinds": [...]} over graded tickets."""
@@ -431,7 +441,8 @@ def skip_compare(book, kinds=("prop",)):
         keys = book["days"][d]
         keys = keys.get("legs") if isinstance(keys, dict) else keys
         legs = [dict(book["legs"][k], key=k) for k in keys or [] if k in book.get("legs", {})]
-        for lab, pool in (("all", legs), ("without", [x for x in legs if leg_type(x) not in kinds])):
+        key_ = key or leg_type
+        for lab, pool in (("all", legs), ("without", [x for x in legs if key_(x) not in kinds])):
             c = best_combo(pool)
             if c and all(x.get("status") in ("won", "lost") for x in c):
                 a = out[lab]
@@ -444,12 +455,14 @@ def skip_compare(book, kinds=("prop",)):
     return out
 
 
-def skip_halves(book, kinds=("prop",)):
+def skip_halves(book, kinds=("prop",), key=None):
     """skip_compare on each date half of the saved cards: {"mid": day, "A": {...}, "B": {...}}.
     A kind is worth leaving out only if "without" cashes more in BOTH halves.
     2026-12-09 (48 cards, split Nov 8; all 11/21 then 5/21): no totals 8/18 then 6/19, no wins
     10/20 then 7/21, no props 11/21 then 5/22 -- each flips or ties; no spreads 12/22 then 6/21
-    is +1 each half, too few to act on. No change (README)."""
+    is +1 each half, too few to act on. No change (README).
+    2026-12-10, key=fine_type, kinds=("nba over",): all 11/21 then 5/22, without NBA overs 10/21
+    then 7/21 -- flips; rule 34 stays on script tickets only (README)."""
     days = sorted((book or {}).get("days") or {})
     if len(days) < 2:
         return None
@@ -457,7 +470,7 @@ def skip_halves(book, kinds=("prop",)):
     out = {"mid": mid}
     for h in ("A", "B"):
         sub = {"legs": book.get("legs") or {}, "days": {d: book["days"][d] for d in days if (d < mid) == (h == "A")}}
-        out[h] = skip_compare(sub, kinds)
+        out[h] = skip_compare(sub, kinds, key)
     return out
 
 
