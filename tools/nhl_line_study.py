@@ -110,6 +110,11 @@ STUDIES = (
     ("rule 2: favourite -200 or more", lambda r: r["ml"] <= -200, lambda r: r["fw"], lambda r: r["pf"]),
     ("rule 1: both 3+ of last 5 under -> under", lambda r: (r["uh"] or 0) >= 3 and (r["ua"] or 0) >= 3 and r["res"],
      lambda r: r["res"] == "u", lambda r: r["pu"]),
+    # 2026-12-09: the Ladder's Under 7.5 died at 8 goals (NJ 6-1 up on Detroit's backup Tarasov)
+    ("under: either side starts its backup", lambda r: (r["fb"] or r["db"]) and r["res"],
+     lambda r: r["res"] == "u", lambda r: r["pu"]),
+    ("under: both regular starters", lambda r: not r["fb"] and not r["db"] and r["res"],
+     lambda r: r["res"] == "u", lambda r: r["pu"]),
 )
 
 
