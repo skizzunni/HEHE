@@ -70,7 +70,7 @@ Every script here, with the first paragraph of its own description.
 | `td_lab.py` | Touchdown lab: how accurate are anytime-TD chances, and can anything beat them? |
 | `ticket_backtest.py` | Whole-ticket backtest on the pick ledger's own games. |
 | `totals_lab.py` | Totals lab: do far unders and far overs hit equally often? |
-| `draw_league_study.py` | Straight-win soccer picks in high-draw leagues, walk-forward on the board ledger (draw rates fitted on one half, picks scored on the other). Rejected 2026-11-13. python tools/draw_league_study.py [ledger.json] [cut] |
+| `draw_league_study.py` | Straight-win soccer picks in high-draw leagues, walk-forward on the board ledger (draw rates fitted on one half, picks scored on the other). Rejected 2026-11-13. --uefa: European cups vs domestic soccer by half (no change, 2026-12-10). python tools/draw_league_study.py [ledger.json] [cut] |
 | `totals_study.py` | Overs and unders against the closing total, season by season, on tools/nba_history.py output (any league). Pushes dropped; returns are a flat $1 at the closing over / under price. python tools/totals_study.py... |
 | `ufc_card_research.py` | A UFC card fight by fight from ESPN: records, KO and submission wins-losses, last-5 significant strikes and accuracy, takedowns, knockdowns, days since the last fight, latest headline. Information only. python tools/ufc_card_research.py [YYYYMMDD] |
 | `ufc_tab.py` | The UFC tab (data/ufc.json): every bout on the next UFC cards with each fighter's research, streak, flags, headlines and FanDuel price; logs late swaps and big price moves against the last run; shows the hand-written picks in data/ufc_picks.json. Run daily before a card. python3 tools/ufc_tab.py [--cards N] |

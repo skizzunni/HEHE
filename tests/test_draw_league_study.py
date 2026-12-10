@@ -79,6 +79,22 @@ class DcSidesTest(unittest.TestCase):
         self.assertIsNone(d.dc_sides({}))
 
 
+class UefaTest(unittest.TestCase):
+    def test_cups_against_domestic_by_half(self):
+        L = {"uel:1": dict(dc=True, date="2026-11-01", conf=75, status="won"),
+             "uecl:2": dict(dc=True, date="2026-11-01", conf=75, status="lost"),
+             "ucl:3": dict(dc=False, date="2026-11-20", conf=70, status="lost"),
+             "epl:4": dict(dc=False, date="2026-11-20", conf=70, status="won"),
+             "nba:5": dict(date="2026-11-20", conf=70, status="won")}
+        r = d.uefa(L)
+        self.assertEqual(r["mid"], "2026-11-20")
+        self.assertEqual(r["uefa dc"]["A"][:3], [1, 2, 75.0])
+        self.assertEqual(r["uefa win"]["B"][:2], [0, 1])
+        self.assertEqual(r["domestic win"]["B"][:2], [1, 1])
+        self.assertIsNone(r["domestic dc"]["A"])
+        self.assertIsNone(d.uefa({}))
+
+
 class DcNightsTest(unittest.TestCase):
     def test_clustered_night_scores_over_one(self):
         L = {}

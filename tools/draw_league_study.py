@@ -7,6 +7,7 @@ picks scored on the other (both ways). Information only; no pick changes.
     python tools/draw_league_study.py --dc-league [ledger.json]   # by league, halves
     python tools/draw_league_study.py --dc-side [ledger.json]     # home / away, halves
     python tools/draw_league_study.py --dc-nights [ledger.json]   # same-night clustering
+    python tools/draw_league_study.py --uefa [ledger.json]        # European cups vs domestic, halves
 
 2026-11-13: rejected (README) -- the sign flips between halves and the
 flagged leagues barely overlap.
@@ -192,7 +193,44 @@ def dc_nights(L, min_k=3):
     return out
 
 
+UEFA = ("ucl", "uel", "uecl")
+
+
+def uefa(L):
+    """European club cups (Champions, Europa, Conference League) against domestic soccer,
+    straight win and "or draw", by date half (one split for all):
+    {"uefa dc": {"A": [won, n, stated %, z], "B": ...}, ...}. 2026-12-10 hourly, after 8 UEL/UECL
+    losses in one night: no change (README)."""
+    keyed = [(str(v.get("league") or k.split(":")[0]), v) for k, v in L.items()
+             if isinstance(v, dict) and v.get("dc") in (True, False) and v.get("status") in ("won", "lost")
+             and v.get("date") and v.get("conf") and not v.get("record_excluded")]
+    days = sorted({v["date"] for _, v in keyed})
+    if len(days) < 2:
+        return None
+    mid = days[len(days) // 2]
+    out = {"mid": mid}
+    for name, ok in (("uefa dc", lambda g, v: g in UEFA and v["dc"]), ("uefa win", lambda g, v: g in UEFA and not v["dc"]),
+                     ("domestic dc", lambda g, v: g not in UEFA and v["dc"]),
+                     ("domestic win", lambda g, v: g not in UEFA and not v["dc"])):
+        row = {}
+        for h in ("A", "B"):
+            ss = [v for g, v in keyed if ok(g, v) and (v["date"] < mid) == (h == "A")]
+            if not ss:
+                row[h] = None
+                continue
+            w = sum(v["status"] == "won" for v in ss)
+            q = sum(v["conf"] for v in ss) / len(ss) / 100
+            sd = (q * (1 - q) / len(ss)) ** 0.5 if 0 < q < 1 else None
+            row[h] = [w, len(ss), round(100 * q, 1), round((w / len(ss) - q) / sd, 1) if sd else None]
+        out[name] = row
+    return out
+
+
 if __name__ == "__main__":
+    if "--uefa" in sys.argv:
+        args = [a for a in sys.argv[1:] if a != "--uefa"]
+        print(json.dumps(uefa(json.load(open(args[0] if args else "ledger.json"))), indent=1))
+        sys.exit(0)
     if "--dc-nights" in sys.argv:
         args = [a for a in sys.argv[1:] if a != "--dc-nights"]
         print(json.dumps(dc_nights(json.load(open(args[0] if args else "ledger.json"))), indent=1))
