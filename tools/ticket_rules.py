@@ -81,7 +81,8 @@ def _total_line(L):
 def ufc_conflicts(card, picks_card):
     """['rule 36: ...'] for UFC link tickets whose legs on one bout cannot all land (Dec 9 audit E): two
     fighters to win, a KO/submission with 'goes the distance', a decision with 'does not go the distance',
-    under 1.5 rounds with a decision or 'goes the distance'. Legs are data/ufc_picks.json "Fighter:play"."""
+    under 1.5 rounds with a decision or 'goes the distance'. Two legs that can both land on one bout are
+    still rule 43 (Dec 10 audit A: one leg per fight). Legs are data/ufc_picks.json "Fighter:play"."""
     import ufc_tab as U
     out = []
     placed = set(picks_card.get("_placed") or ())
@@ -105,6 +106,8 @@ def ufc_conflicts(card, picks_card):
             bad |= "under-1.5" in plays and "points" in plays
             if bad:
                 out.append(f"rule 36: {label}: legs on one bout cannot all land ({', '.join(f'{n}:{p}' for n, p in ps)})")
+            elif len(ps) > 1:
+                out.append(f"rule 43: {label}: one leg per fight ({', '.join(f'{n}:{p}' for n, p in ps)})")
     return out
 
 

@@ -316,8 +316,10 @@ class Rule36Test(unittest.TestCase):
         self.assertEqual(len(R.ufc_conflicts(card, bad)), 1)
         two = {"_link_legs": {"Core": ["Damian Pinas", "Chris Ewert:ko"]}}
         self.assertEqual(len(R.ufc_conflicts(card, two)), 1)
-        ok = {"_link_legs": {"Core": ["Damian Pinas:ko", "Cody Haddon:points", "Cody Haddon:distance"]}}
+        ok = {"_link_legs": {"Core": ["Damian Pinas:ko", "Cody Haddon:points"]}}
         self.assertEqual(R.ufc_conflicts(card, ok), [])
+        same = {"_link_legs": {"Core": ["Damian Pinas:ko", "Cody Haddon:points", "Cody Haddon:distance"]}}
+        self.assertEqual([x[:7] for x in R.ufc_conflicts(card, same)], ["rule 43"])
         placed = dict(bad, _placed=["Core"])
         self.assertEqual(R.ufc_conflicts(card, placed), [])
 

@@ -89,6 +89,12 @@ have picked it, you shouldn't have added it."
    concrete absence won 8 of 9; the rest 9 of 14 (audit A). Every leg's why names a fact about THIS game -- who is out
    (with the source), the goalie, rest / travel, or a matchup number for these two teams tonight. A record or streak
    can sit beside it, never stand alone. ticket_rules notes a why that reads as a record / streak with no game fact.
+43. **One leg per fight on the UFC link** (Dec 10 audit A). Dec 5 card, "Full card" link: ML 4/6, no-distance 4/10,
+   distance 0/2, under-1.5 0/2. Where we stacked two legs on one fight they failed together or split: Dulatov and
+   Letho Duclos no-distance + under-1.5 lost both; Tuchalov and Andrusca won the ML and lost the method leg; Rebecki
+   lost the ML and won the method leg; only Jafel Filho landed both. A second leg on the same bout adds no new
+   information, just a second way to lose. Pick the one best leg per fight. ticket_rules.ufc_conflicts flags it.
+
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -655,3 +661,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-10 04:25, E checklist gaps: the 12 lost game legs we sent (Dec 4-6) mostly rested on records / streaks (WSH "TEN 1-10, lost 5 straight", CIN "won 4 of 5", NYI "lost 4 of 5", team-total unders on season trends) -- no checklist item caught that. Rule 42 (a record or streak is not a game reason); ticket_rules.streak_notes flags a why made of records / streaks with no game fact; "last night" now counts as rest; tests.
 - 2026-12-10 05:25, B board ledger: Prop Locks (prop_locks.json, 530 graded via props.json) by league x market -- NHL Shots on Goal 92% then 86% vs 95% implied (short both halves, 3 then 9 points); NBA Points 95% / 98% vs 99%. On watch; daily_review.prop_locks_line prints it daily (flags a market 5+ points short in both halves); test; README row.
 - 2026-12-10 05:55, hourly: ticket_rules.total_notes -- a game total / team total on a ticket gets a note (on our tickets 2 of 7: UTA-LA and WPG-VGK overs, IU and UGA team-total unders lost); asks for the pace / goalie / weather case for tonight; test.
+- 2026-12-10 06:25, A graded legs: Dec 5 UFC link legs ML 4/6, no-distance 4/10, distance 0/2, under-1.5 0/2; two legs on one fight landed together once in 6. Rule 43 (one leg per fight); ticket_rules.ufc_conflicts flags it; test.
