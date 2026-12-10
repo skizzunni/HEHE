@@ -66,6 +66,15 @@ class MlCheckTest(unittest.TestCase):
                 dict(id="9", home="DEN", away="DAL", home_ml=-324, away_ml=260, market_home=0.73)]
         self.assertEqual(R.ml_check(legs, rows), [("BOS ML", "DraftKings now -550 (was -453), 83% no-vig, the market rates it more likely (81.9% -> 84.6%)")])
 
+    def test_started_game_not_told_to_come_off(self):
+        import datetime as dt
+        legs = [dict(kind="ml", id="8", team="SA", price="-370", label="SA ML")]
+        rows = [dict(id="8", home="SA", away="MEM", home_ml=-410, away_ml=320, market_home=0.8, start="2026-12-09T00:30Z")]
+        now = dt.datetime(2026, 12, 10, 8, 0, tzinfo=dt.timezone.utc)
+        self.assertEqual(R.ml_check(legs, rows, now), [("SA ML", "game under way or final -- price moves no longer apply")])
+        early = dt.datetime(2026, 12, 8, 20, 0, tzinfo=dt.timezone.utc)
+        self.assertIn("take it off", R.ml_check(legs, rows, early)[0][1])
+
 
 class UnsubmittedTest(unittest.TestCase):
     def test_pending_teams_are_named(self):

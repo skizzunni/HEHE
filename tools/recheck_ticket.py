@@ -177,9 +177,11 @@ def rule_breaks(label, kind, now, was=None):
     return ""
 
 
-def ml_check(legs, rows):
+def ml_check(legs, rows, now=None):
     """[(label, note)] for moneyline legs whose DraftKings price (ESPN) has
-    moved since the ticket, with the no-vig chance now. rows: slate_sheet rows."""
+    moved since the ticket, with the no-vig chance now. rows: slate_sheet rows.
+    Audit D Dec 10: run after the games, it read each final's closing price and
+    said 'take it off' -- a started game now gets one 'under way or final' line."""
     out = []
     by = {str(r.get("id")): r for r in rows or []}
     for L in legs:
@@ -187,6 +189,9 @@ def ml_check(legs, rows):
             continue
         r = by.get(str(L.get("id")))
         if not r or r.get("home_ml") is None or r.get("away_ml") is None:
+            continue
+        if r.get("start") and _hours_to({str(L.get("id")): r["start"]}, L.get("id"), now) < 0:
+            out.append((L.get("label"), "game under way or final -- price moves no longer apply"))
             continue
         home = L.get("team") == r.get("home")
         now = r["home_ml"] if home else r["away_ml"]
