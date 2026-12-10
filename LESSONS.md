@@ -94,6 +94,12 @@ have picked it, you shouldn't have added it."
    Letho Duclos no-distance + under-1.5 lost both; Tuchalov and Andrusca won the ML and lost the method leg; Rebecki
    lost the ML and won the method leg; only Jafel Filho landed both. A second leg on the same bout adds no new
    information, just a second way to lose. Pick the one best leg per fight. ticket_rules.ufc_conflicts flags it.
+44. **A ticket every day; "Strong only" is gone** (Dec 10 night, user: "I can't be going like every day with no picks").
+   Dec 9 and Dec 10 had no ticket because a Strong-only bar sat on top of every hard check. The ticket is now the
+   best 1-4 legs that pass EVERY hard check and checklist item (injuries from both ESPN feeds, new vs old absences,
+   goalies incl. last night's starter, venue split, rest, price window), each with its game case and risk. No
+   ticket only when no leg on the slate passes the hard checks. A 12:35 PM research pass drafts it; 3:35 re-checks
+   and sends by 4:00. Never send a leg because of pressure: the rushed Dec 10 Magic -355 was 1-6 at home.
 
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
