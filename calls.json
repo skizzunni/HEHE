@@ -15562,7 +15562,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -15574,10 +15574,10 @@
       "match": "SELA @ CAL",
       "pick": "California Golden Bears",
       "price": "-4300",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35171267:0ML87627294_1",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -15612,7 +15612,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 91,
       "dc": false,
       "gate": {
@@ -15624,10 +15624,10 @@
       "match": "LBSU @ ILST",
       "pick": "Illinois State Redbirds",
       "price": "-1180",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35171256:0ML87627283_1",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": 2,
       "ready": true,
       "side": "home",
@@ -15662,7 +15662,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -15674,10 +15674,10 @@
       "match": "MIN @ SAC",
       "pick": "Minnesota Timberwolves",
       "price": "-408",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35162756:0ML87606050_3",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": 3,
       "ready": true,
       "side": "away",
@@ -15712,33 +15712,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (3 listed)"
       },
       "id": "nba:401937117",
       "league": "nba",
       "match": "HOU @ LAC",
       "pick": "Houston Rockets",
       "price": "-405",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35162757:0ML87606051_3",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": 4,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-11T03:30Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "a6e3c4d8283c",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (3 listed)"
      },
      "id": "nba:401937117",
      "league": "nba",
@@ -15747,10 +15747,15 @@
        "event": "news",
        "t": "2026-12-10T13:34:23+00:00",
        "what": "injury report not fetched or game summary unverifiable"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-10T13:39:27+00:00",
+       "what": "injury report checked (3 listed)"
       }
      ],
      "match": "HOU @ LAC",
-     "news_at": "2026-12-10T13:34:23+00:00",
+     "news_at": "2026-12-10T13:39:27+00:00",
      "pick": "Houston Rockets",
      "price": "-405",
      "price_at": "2026-12-10T13:03:11+00:00",
@@ -15771,7 +15776,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 68,
       "dc": false,
       "gate": {
@@ -15783,10 +15788,10 @@
       "match": "NSH @ VAN",
       "pick": "Nashville Predators",
       "price": "-238",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35166258:0ML87614874_3",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": 5,
       "ready": false,
       "reason": "awaiting confirmed goalies (0 of 2)",
@@ -15815,8 +15820,8 @@
     }
    ],
    "candidate_news": {
-    "nba": "2026-12-10T13:34:23+00:00",
-    "uel": "2026-12-10T13:34:23+00:00"
+    "nba": "2026-12-10T13:39:27+00:00",
+    "uel": "2026-12-10T13:39:27+00:00"
    },
    "candidate_observations": {
     "nba:401937116": {
@@ -15827,7 +15832,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -15839,10 +15844,10 @@
       "match": "MIN @ SAC",
       "pick": "Minnesota Timberwolves",
       "price": "-408",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35162756:0ML87606050_3",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -15859,7 +15864,7 @@
      "match": "MIN @ SAC",
      "pick": "Minnesota Timberwolves",
      "price": "-408",
-     "price_at": "2026-12-10T13:34:00+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35162756:0ML87606050_3",
      "side": "away",
@@ -15874,48 +15879,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (3 listed)"
       },
       "id": "nba:401937117",
       "league": "nba",
       "match": "HOU @ LAC",
       "pick": "Houston Rockets",
       "price": "-405",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35162757:0ML87606051_3",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-11T03:30Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "a6e3c4d8283c",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (3 listed)"
      },
      "id": "nba:401937117",
      "league": "nba",
      "log": [
       {
        "event": "news",
-       "t": "2026-12-10T13:34:23+00:00",
-       "what": "injury report not fetched or game summary unverifiable"
+       "t": "2026-12-10T13:39:27+00:00",
+       "what": "injury report checked (3 listed)"
       }
      ],
      "match": "HOU @ LAC",
-     "news_at": "2026-12-10T13:34:23+00:00",
+     "news_at": "2026-12-10T13:39:27+00:00",
      "pick": "Houston Rockets",
      "price": "-405",
-     "price_at": "2026-12-10T13:34:00+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35162757:0ML87606051_3",
      "side": "away",
@@ -15930,7 +15935,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 90,
       "dc": false,
       "gate": {
@@ -15942,10 +15947,10 @@
       "match": "BRY @ FOR",
       "pick": "Fordham Rams",
       "price": "-960",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35171254:0ML87627281_1",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -15962,7 +15967,7 @@
      "match": "BRY @ FOR",
      "pick": "Fordham Rams",
      "price": "-960",
-     "price_at": "2026-12-10T13:34:00+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35171254:0ML87627281_1",
      "side": "home",
@@ -15977,7 +15982,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 75,
       "dc": false,
       "gate": {
@@ -15989,10 +15994,10 @@
       "match": "AF @ APSU",
       "pick": "Austin Peay Governors",
       "price": "-322",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35171262:0ML87627289_1",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -16009,7 +16014,7 @@
      "match": "AF @ APSU",
      "pick": "Austin Peay Governors",
      "price": "-322",
-     "price_at": "2026-12-10T13:34:00+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35171262:0ML87627289_1",
      "side": "home",
@@ -16024,7 +16029,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -16036,10 +16041,10 @@
       "match": "SELA @ CAL",
       "pick": "California Golden Bears",
       "price": "-4300",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35171267:0ML87627294_1",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -16056,7 +16061,7 @@
      "match": "SELA @ CAL",
      "pick": "California Golden Bears",
      "price": "-4300",
-     "price_at": "2026-12-10T13:34:00+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35171267:0ML87627294_1",
      "side": "home",
@@ -16071,7 +16076,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 86,
       "dc": false,
       "gate": {
@@ -16083,10 +16088,10 @@
       "match": "UNCA @ STMN",
       "pick": "St. Thomas Tommies",
       "price": "-670",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35171265:0ML87627292_1",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -16103,7 +16108,7 @@
      "match": "UNCA @ STMN",
      "pick": "St. Thomas Tommies",
      "price": "-670",
-     "price_at": "2026-12-10T13:34:00+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35171265:0ML87627292_1",
      "side": "home",
@@ -16118,7 +16123,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 86,
       "dc": false,
       "gate": {
@@ -16130,10 +16135,10 @@
       "match": "NICH @ RICE",
       "pick": "Rice Owls",
       "price": "-690",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35171264:0ML87627291_1",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -16150,7 +16155,7 @@
      "match": "NICH @ RICE",
      "pick": "Rice Owls",
      "price": "-690",
-     "price_at": "2026-12-10T13:34:00+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35171264:0ML87627291_1",
      "side": "home",
@@ -16165,7 +16170,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 91,
       "dc": false,
       "gate": {
@@ -16177,10 +16182,10 @@
       "match": "LBSU @ ILST",
       "pick": "Illinois State Redbirds",
       "price": "-1180",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35171256:0ML87627283_1",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -16197,7 +16202,7 @@
      "match": "LBSU @ ILST",
      "pick": "Illinois State Redbirds",
      "price": "-1180",
-     "price_at": "2026-12-10T13:34:00+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35171256:0ML87627283_1",
      "side": "home",
@@ -16208,12 +16213,12 @@
      "book": "FanDuel",
      "calib": "raw no-vig (calibration failed its untouched test)",
      "close": true,
-     "conf": 80,
+     "conf": 79,
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
-      "conf": 80,
+      "checked_at": "2026-12-10T13:39:27+00:00",
+      "conf": 79,
       "dc": true,
       "gate": {
        "ok": false,
@@ -16224,10 +16229,10 @@
       "match": "ZAL @ EGN",
       "pick": "Egnatia or draw",
       "price": "-500",
-      "price_at": "2026-12-10T13:29:08+00:00",
+      "price_at": "2026-12-10T13:30:12+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199756425:20609989",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16245,7 +16250,7 @@
      "match": "ZAL @ EGN",
      "pick": "Egnatia or draw",
      "price": "-500",
-     "price_at": "2026-12-10T13:29:08+00:00",
+     "price_at": "2026-12-10T13:30:12+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199756425:20609989",
      "side": "home",
@@ -16260,7 +16265,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 84,
       "dc": true,
       "gate": {
@@ -16272,10 +16277,10 @@
       "match": "MON @ BHA",
       "pick": "Brighton & Hove Albion or draw",
       "price": "-800",
-      "price_at": "2026-12-10T13:29:08+00:00",
+      "price_at": "2026-12-10T13:30:12+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199756640:13473193",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16293,7 +16298,7 @@
      "match": "MON @ BHA",
      "pick": "Brighton & Hove Albion or draw",
      "price": "-800",
-     "price_at": "2026-12-10T13:29:08+00:00",
+     "price_at": "2026-12-10T13:30:12+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199756640:13473193",
      "side": "home",
@@ -16308,7 +16313,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 80,
       "dc": true,
       "gate": {
@@ -16320,10 +16325,10 @@
       "match": "PAO @ SCF",
       "pick": "SC Freiburg or draw",
       "price": "-550",
-      "price_at": "2026-12-10T13:29:08+00:00",
+      "price_at": "2026-12-10T13:30:10+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199742970:13041259",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16341,7 +16346,7 @@
      "match": "PAO @ SCF",
      "pick": "SC Freiburg or draw",
      "price": "-550",
-     "price_at": "2026-12-10T13:29:08+00:00",
+     "price_at": "2026-12-10T13:30:10+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199742970:13041259",
      "side": "home",
@@ -16356,7 +16361,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 77,
       "dc": true,
       "gate": {
@@ -16368,10 +16373,10 @@
       "match": "CSKA @ KUPS",
       "pick": "CSKA Sofia or draw",
       "price": "-450",
-      "price_at": "2026-12-10T13:29:08+00:00",
+      "price_at": "2026-12-10T13:30:10+00:00",
       "price_market": "double_chance",
       "price_ref": "736.200004766:13728567",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16389,7 +16394,7 @@
      "match": "CSKA @ KUPS",
      "pick": "CSKA Sofia or draw",
      "price": "-450",
-     "price_at": "2026-12-10T13:29:08+00:00",
+     "price_at": "2026-12-10T13:30:10+00:00",
      "price_market": "double_chance",
      "price_ref": "736.200004766:13728567",
      "side": "away",
@@ -16404,7 +16409,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 79,
       "dc": false,
       "gate": {
@@ -16416,10 +16421,10 @@
       "match": "IDE @ GET",
       "pick": "Getafe",
       "price": "-475",
-      "price_at": "2026-12-10T13:34:00+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35104261:0ML87459852_1",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16437,7 +16442,7 @@
      "match": "IDE @ GET",
      "pick": "Getafe",
      "price": "-475",
-     "price_at": "2026-12-10T13:34:00+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35104261:0ML87459852_1",
      "side": "home",
@@ -16452,7 +16457,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 84,
       "dc": true,
       "gate": {
@@ -16464,10 +16469,10 @@
       "match": "BBL @ HOM",
       "pick": "Heart of Midlothian or draw",
       "price": "-700",
-      "price_at": "2026-12-10T13:25:18+00:00",
+      "price_at": "2026-12-10T13:35:43+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199756018:13441360",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16485,7 +16490,7 @@
      "match": "BBL @ HOM",
      "pick": "Heart of Midlothian or draw",
      "price": "-700",
-     "price_at": "2026-12-10T13:25:18+00:00",
+     "price_at": "2026-12-10T13:35:43+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199756018:13441360",
      "side": "home",
@@ -16500,7 +16505,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 79,
       "dc": true,
       "gate": {
@@ -16512,10 +16517,10 @@
       "match": "SCB @ SKBR",
       "pick": "Braga or draw",
       "price": "-550",
-      "price_at": "2026-12-10T13:29:08+00:00",
+      "price_at": "2026-12-10T13:30:11+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199742338:22018711",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16533,7 +16538,7 @@
      "match": "SCB @ SKBR",
      "pick": "Braga or draw",
      "price": "-550",
-     "price_at": "2026-12-10T13:29:08+00:00",
+     "price_at": "2026-12-10T13:30:11+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199742338:22018711",
      "side": "away",
@@ -16548,7 +16553,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 79,
       "dc": true,
       "gate": {
@@ -16560,10 +16565,10 @@
       "match": "LUG @ KBH",
       "pick": "F.C. K\u00f8benhavn or draw",
       "price": "-500",
-      "price_at": "2026-12-10T13:29:08+00:00",
+      "price_at": "2026-12-10T13:30:10+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199742756:13424656",
-      "prob_at": "2026-12-10T13:34:00+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16581,7 +16586,7 @@
      "match": "LUG @ KBH",
      "pick": "F.C. K\u00f8benhavn or draw",
      "price": "-500",
-     "price_at": "2026-12-10T13:29:08+00:00",
+     "price_at": "2026-12-10T13:30:10+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199742756:13424656",
      "side": "home",
@@ -16596,7 +16601,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 85,
       "dc": true,
       "gate": {
@@ -16608,10 +16613,10 @@
       "match": "OLY @ NKC",
       "pick": "Olympiacos or draw",
       "price": "-900",
-      "price_at": "2026-12-10T13:29:08+00:00",
+      "price_at": "2026-12-10T13:30:06+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199582489:21861784",
-      "prob_at": "2026-12-10T13:34:02+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16619,7 +16624,7 @@
       "start": "2026-12-10T17:45Z"
      },
      "dc": true,
-     "fp": "6acf459eb5a7",
+     "fp": "2c2c8c3c4e99",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed XIs"
@@ -16629,15 +16634,15 @@
      "log": [
       {
        "event": "news",
-       "t": "2026-12-10T13:34:23+00:00",
+       "t": "2026-12-10T13:39:27+00:00",
        "what": "awaiting confirmed XIs"
       }
      ],
      "match": "OLY @ NKC",
-     "news_at": "2026-12-10T13:34:23+00:00",
+     "news_at": "2026-12-10T13:39:27+00:00",
      "pick": "Olympiacos or draw",
      "price": "-900",
-     "price_at": "2026-12-10T13:29:08+00:00",
+     "price_at": "2026-12-10T13:30:06+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199582489:21861784",
      "side": "away",
@@ -16652,7 +16657,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 84,
       "dc": false,
       "gate": {
@@ -16664,10 +16669,10 @@
       "match": "TOR @ RSO",
       "pick": "Real Sociedad",
       "price": "-700",
-      "price_at": "2026-12-10T13:34:02+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35097704:0ML87443131_1",
-      "prob_at": "2026-12-10T13:34:02+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16675,7 +16680,7 @@
       "start": "2026-12-10T20:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "a4c8e7720e2c",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed XIs"
@@ -16685,15 +16690,15 @@
      "log": [
       {
        "event": "news",
-       "t": "2026-12-10T13:34:23+00:00",
+       "t": "2026-12-10T13:39:27+00:00",
        "what": "awaiting confirmed XIs"
       }
      ],
      "match": "TOR @ RSO",
-     "news_at": "2026-12-10T13:34:23+00:00",
+     "news_at": "2026-12-10T13:39:27+00:00",
      "pick": "Real Sociedad",
      "price": "-700",
-     "price_at": "2026-12-10T13:34:02+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35097704:0ML87443131_1",
      "side": "home",
@@ -16708,7 +16713,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 87,
       "dc": false,
       "gate": {
@@ -16720,10 +16725,10 @@
       "match": "OFI @ SLB",
       "pick": "Benfica",
       "price": "-1000",
-      "price_at": "2026-12-10T13:34:02+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35097698:0ML87443125_1",
-      "prob_at": "2026-12-10T13:34:02+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16731,7 +16736,7 @@
       "start": "2026-12-10T20:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "b2cc4c1411aa",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed XIs"
@@ -16741,15 +16746,15 @@
      "log": [
       {
        "event": "news",
-       "t": "2026-12-10T13:34:23+00:00",
+       "t": "2026-12-10T13:39:27+00:00",
        "what": "awaiting confirmed XIs"
       }
      ],
      "match": "OFI @ SLB",
-     "news_at": "2026-12-10T13:34:23+00:00",
+     "news_at": "2026-12-10T13:39:27+00:00",
      "pick": "Benfica",
      "price": "-1000",
-     "price_at": "2026-12-10T13:34:02+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35097698:0ML87443125_1",
      "side": "home",
@@ -16764,7 +16769,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 77,
       "dc": true,
       "gate": {
@@ -16776,10 +16781,10 @@
       "match": "SUN @ MIL",
       "pick": "AC Milan or draw",
       "price": "-450",
-      "price_at": "2026-12-10T13:29:08+00:00",
+      "price_at": "2026-12-10T13:30:07+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199586724:13501627",
-      "prob_at": "2026-12-10T13:34:02+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16787,7 +16792,7 @@
       "start": "2026-12-10T20:00Z"
      },
      "dc": true,
-     "fp": "6acf459eb5a7",
+     "fp": "8490ab37baa9",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed XIs"
@@ -16797,15 +16802,15 @@
      "log": [
       {
        "event": "news",
-       "t": "2026-12-10T13:34:23+00:00",
+       "t": "2026-12-10T13:39:27+00:00",
        "what": "awaiting confirmed XIs"
       }
      ],
      "match": "SUN @ MIL",
-     "news_at": "2026-12-10T13:34:23+00:00",
+     "news_at": "2026-12-10T13:39:27+00:00",
      "pick": "AC Milan or draw",
      "price": "-450",
-     "price_at": "2026-12-10T13:29:08+00:00",
+     "price_at": "2026-12-10T13:30:07+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199586724:13501627",
      "side": "home",
@@ -16820,7 +16825,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 79,
       "dc": true,
       "gate": {
@@ -16832,10 +16837,10 @@
       "match": "CRY @ JAG",
       "pick": "Crystal Palace or draw",
       "price": "-550",
-      "price_at": "2026-12-10T13:29:08+00:00",
+      "price_at": "2026-12-10T13:30:05+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199581503:13473002",
-      "prob_at": "2026-12-10T13:34:02+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16843,7 +16848,7 @@
       "start": "2026-12-10T17:45Z"
      },
      "dc": true,
-     "fp": "6acf459eb5a7",
+     "fp": "4748178bed23",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed XIs"
@@ -16853,15 +16858,15 @@
      "log": [
       {
        "event": "news",
-       "t": "2026-12-10T13:34:23+00:00",
+       "t": "2026-12-10T13:39:27+00:00",
        "what": "awaiting confirmed XIs"
       }
      ],
      "match": "CRY @ JAG",
-     "news_at": "2026-12-10T13:34:23+00:00",
+     "news_at": "2026-12-10T13:39:27+00:00",
      "pick": "Crystal Palace or draw",
      "price": "-550",
-     "price_at": "2026-12-10T13:29:08+00:00",
+     "price_at": "2026-12-10T13:30:05+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199581503:13473002",
      "side": "away",
@@ -16876,7 +16881,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 77,
       "dc": true,
       "gate": {
@@ -16888,10 +16893,10 @@
       "match": "DZG @ REN",
       "pick": "Stade Rennais or draw",
       "price": "-450",
-      "price_at": "2026-12-10T13:29:08+00:00",
+      "price_at": "2026-12-10T13:30:07+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199582129:13475385",
-      "prob_at": "2026-12-10T13:34:02+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16899,7 +16904,7 @@
       "start": "2026-12-10T17:45Z"
      },
      "dc": true,
-     "fp": "6acf459eb5a7",
+     "fp": "a3cf120c7cdc",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed XIs"
@@ -16909,15 +16914,15 @@
      "log": [
       {
        "event": "news",
-       "t": "2026-12-10T13:34:23+00:00",
+       "t": "2026-12-10T13:39:27+00:00",
        "what": "awaiting confirmed XIs"
       }
      ],
      "match": "DZG @ REN",
-     "news_at": "2026-12-10T13:34:23+00:00",
+     "news_at": "2026-12-10T13:39:27+00:00",
      "pick": "Stade Rennais or draw",
      "price": "-450",
-     "price_at": "2026-12-10T13:29:08+00:00",
+     "price_at": "2026-12-10T13:30:07+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199582129:13475385",
      "side": "home",
@@ -16932,7 +16937,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -16944,10 +16949,10 @@
       "match": "JUV @ HBE",
       "pick": "Juventus",
       "price": "-380",
-      "price_at": "2026-12-10T13:34:02+00:00",
+      "price_at": "2026-12-10T13:39:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35097692:0ML87443118_3",
-      "prob_at": "2026-12-10T13:34:02+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16955,7 +16960,7 @@
       "start": "2026-12-10T17:45Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "ce07cf78272e",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed XIs"
@@ -16965,15 +16970,15 @@
      "log": [
       {
        "event": "news",
-       "t": "2026-12-10T13:34:23+00:00",
+       "t": "2026-12-10T13:39:27+00:00",
        "what": "awaiting confirmed XIs"
       }
      ],
      "match": "JUV @ HBE",
-     "news_at": "2026-12-10T13:34:23+00:00",
+     "news_at": "2026-12-10T13:39:27+00:00",
      "pick": "Juventus",
      "price": "-380",
-     "price_at": "2026-12-10T13:34:02+00:00",
+     "price_at": "2026-12-10T13:39:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35097692:0ML87443118_3",
      "side": "away",
@@ -16988,7 +16993,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T13:34:23+00:00",
+      "checked_at": "2026-12-10T13:39:27+00:00",
       "conf": 79,
       "dc": true,
       "gate": {
@@ -17000,10 +17005,10 @@
       "match": "LSK @ LEV",
       "pick": "Levski Sofia or draw",
       "price": "-550",
-      "price_at": "2026-12-10T13:29:08+00:00",
+      "price_at": "2026-12-10T13:30:08+00:00",
       "price_market": "double_chance",
       "price_ref": "736.199586973:21908894",
-      "prob_at": "2026-12-10T13:34:02+00:00",
+      "prob_at": "2026-12-10T13:39:05+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -17011,7 +17016,7 @@
       "start": "2026-12-10T20:00Z"
      },
      "dc": true,
-     "fp": "6acf459eb5a7",
+     "fp": "f92a992888a5",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed XIs"
@@ -17021,15 +17026,15 @@
      "log": [
       {
        "event": "news",
-       "t": "2026-12-10T13:34:23+00:00",
+       "t": "2026-12-10T13:39:27+00:00",
        "what": "awaiting confirmed XIs"
       }
      ],
      "match": "LSK @ LEV",
-     "news_at": "2026-12-10T13:34:23+00:00",
+     "news_at": "2026-12-10T13:39:27+00:00",
      "pick": "Levski Sofia or draw",
      "price": "-550",
-     "price_at": "2026-12-10T13:29:08+00:00",
+     "price_at": "2026-12-10T13:30:08+00:00",
      "price_market": "double_chance",
      "price_ref": "736.199586973:21908894",
      "side": "home",
@@ -17041,7 +17046,7 @@
     "nba"
    ],
    "news": {
-    "nba": "2026-12-10T13:34:23+00:00"
+    "nba": "2026-12-10T13:39:27+00:00"
    },
    "shadow": {
     "pool": [
