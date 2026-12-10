@@ -354,6 +354,10 @@ class PassedListTest(unittest.TestCase):
         self.assertEqual(out[0]["team"], "BYU")
         self.assertEqual(out[0]["id"], "401")
 
+class ClippersMatchTest(unittest.TestCase):
+    def test_fanduel_los_angeles_matches_espn_la(self):
+        self.assertEqual(C._match_game({("Houston Rockets", "LA Clippers"): "9"}, "Houston Rockets", "Los Angeles Clippers"), "9")
+
 
 if __name__ == "__main__":
     unittest.main()

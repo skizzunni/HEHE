@@ -248,7 +248,8 @@ def _match_game(ids, away, home):
 
 
 # FanDuel school name -> ESPN's, where the two share no prefix (Dec 9: 8 of 37 college games did not match)
-COLLEGE_ALIAS = {"Sam Houston State": "Sam Houston", "UMKC": "Kansas City", "American": "American University",
+COLLEGE_ALIAS = {"Los Angeles Clippers": "LA Clippers",       # pro too (audit C Dec 10); applied by _match_game
+                 "Sam Houston State": "Sam Houston", "UMKC": "Kansas City", "American": "American University",
                  "GW Revolutionaries": "George Washington", "Citadel": "The Citadel",
                  "SIU-Edwardsville": "SIU Edwardsville", "UMass": "Massachusetts",
                  "SE Missouri St": "Southeast Missouri State", "CSU Northridge": "Cal State Northridge"}
@@ -340,7 +341,7 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                         ids["nhl"] = ids_fn("nhl", day)
                     except Exception:
                         ids["nhl"] = {}
-                gid = ids["nhl"].get((away, home))
+                gid = ids["nhl"].get((away, home)) or _match_game(ids["nhl"], away, home)
                 if not gid:
                     note += " (goalie check not run: no ESPN game found)"
                 else:
@@ -358,7 +359,8 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                         ids["nba"] = ids_fn("nba", day)
                     except Exception:
                         ids["nba"] = {}
-                gid = ids["nba"].get((away, home))
+                # audit C Dec 10: FanDuel "Los Angeles Clippers", ESPN "LA Clippers" -- the injury list went unread
+                gid = ids["nba"].get((away, home)) or _match_game(ids["nba"], away, home)
                 note += f" ({injuries(gid)})" if gid else " (injury list not read: no ESPN game found)"
             # rule 37 (Dec 9 hourly): college favourites at -186..-400 in games posted under 147.5 won 55/81 then
             # 55/85 vs 72% priced (z -0.93 / -1.59); 147.5+ level with the price -- Strong case only
