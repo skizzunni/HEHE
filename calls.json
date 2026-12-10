@@ -15336,7 +15336,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T00:29:22+00:00",
+      "checked_at": "2026-12-10T00:34:39+00:00",
       "conf": 68,
       "dc": false,
       "gate": {
@@ -15348,10 +15348,10 @@
       "match": "USU @ BYU",
       "pick": "BYU Cougars",
       "price": "-229",
-      "price_at": "2026-12-10T00:29:02+00:00",
+      "price_at": "2026-12-10T00:34:15+00:00",
       "price_market": "moneyline",
       "price_ref": "35166120:0ML87614252_1",
-      "prob_at": "2026-12-10T00:29:02+00:00",
+      "prob_at": "2026-12-10T00:34:15+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -15448,13 +15448,13 @@
      "book": "DraftKings",
      "calib": "raw no-vig (calibration failed its untouched test)",
      "close": true,
-     "conf": 66,
+     "conf": 62,
      "conf_first": 66,
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T00:29:22+00:00",
-      "conf": 66,
+      "checked_at": "2026-12-10T00:34:39+00:00",
+      "conf": 62,
       "dc": false,
       "gate": {
        "ok": true,
@@ -15464,11 +15464,11 @@
       "league": "nhl",
       "match": "SJ @ LA",
       "pick": "Los Angeles Kings",
-      "price": "-218",
-      "price_at": "2026-12-10T00:29:02+00:00",
+      "price": "-185",
+      "price_at": "2026-12-10T00:34:16+00:00",
       "price_market": "moneyline",
       "price_ref": "35165202:0ML87612273_1",
-      "prob_at": "2026-12-10T00:29:02+00:00",
+      "prob_at": "2026-12-10T00:34:16+00:00",
       "rank": 3,
       "ready": true,
       "side": "home",
@@ -15517,6 +15517,13 @@
        "event": "news",
        "t": "2026-12-09T23:03:14+00:00",
        "what": "both goalies confirmed"
+      },
+      {
+       "event": "re-derived",
+       "from_": 66,
+       "t": "2026-12-10T00:34:39+00:00",
+       "to": 62,
+       "why": "moved -3.8 pts since published"
       }
      ],
      "match": "SJ @ LA",
@@ -15541,7 +15548,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T00:29:22+00:00",
+      "checked_at": "2026-12-10T00:34:39+00:00",
       "conf": 62,
       "dc": false,
       "gate": {
@@ -15553,10 +15560,10 @@
       "match": "MSU @ MD",
       "pick": "Michigan State Spartans",
       "price": "-180",
-      "price_at": "2026-12-10T00:29:02+00:00",
+      "price_at": "2026-12-10T00:34:15+00:00",
       "price_market": "moneyline",
       "price_ref": "35166125:0ML87614256_3",
-      "prob_at": "2026-12-10T00:29:02+00:00",
+      "prob_at": "2026-12-10T00:34:15+00:00",
       "rank": 4,
       "ready": true,
       "side": "away",
@@ -15586,104 +15593,7 @@
    "candidate_news": {
     "ucl": "2026-12-09T19:03:12+00:00"
    },
-   "candidate_observations": {
-    "col:401937810": {
-     "book": "FanDuel",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 77,
-     "current": {
-      "book": "FanDuel",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T00:29:22+00:00",
-      "conf": 77,
-      "dc": true,
-      "gate": {
-       "ok": false,
-       "what": "awaiting confirmed XIs"
-      },
-      "id": "col:401937810",
-      "league": "col",
-      "match": "DIM @ SFE",
-      "pick": "Independiente Santa Fe or draw",
-      "price": "-450",
-      "price_at": "2026-12-10T00:24:20+00:00",
-      "price_market": "double_chance",
-      "price_ref": "736.201111529:21786362",
-      "prob_at": "2026-12-10T00:29:03+00:00",
-      "rank": null,
-      "ready": false,
-      "reason": "awaiting confirmed XIs",
-      "side": "home",
-      "start": "2026-12-10T00:30Z"
-     },
-     "dc": true,
-     "fp": "6acf459eb5a7",
-     "gate": {
-      "ok": false,
-      "what": "awaiting confirmed XIs"
-     },
-     "id": "col:401937810",
-     "league": "col",
-     "match": "DIM @ SFE",
-     "pick": "Independiente Santa Fe or draw",
-     "price": "-450",
-     "price_at": "2026-12-10T00:24:20+00:00",
-     "price_market": "double_chance",
-     "price_ref": "736.201111529:21786362",
-     "side": "home",
-     "start": "2026-12-10T00:30Z",
-     "tip": "7:30 PM"
-    },
-    "col:401937813": {
-     "book": "FanDuel",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 81,
-     "current": {
-      "book": "FanDuel",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-10T00:29:22+00:00",
-      "conf": 81,
-      "dc": true,
-      "gate": {
-       "ok": false,
-       "what": "awaiting confirmed XIs"
-      },
-      "id": "col:401937813",
-      "league": "col",
-      "match": "CAL @ NAL",
-      "pick": "Atl\u00e9tico Nacional or draw",
-      "price": "-600",
-      "price_at": "2026-12-10T00:24:20+00:00",
-      "price_market": "double_chance",
-      "price_ref": "736.201113410:25160103",
-      "prob_at": "2026-12-10T00:29:03+00:00",
-      "rank": null,
-      "ready": false,
-      "reason": "awaiting confirmed XIs",
-      "side": "home",
-      "start": "2026-12-10T00:30Z"
-     },
-     "dc": true,
-     "fp": "6acf459eb5a7",
-     "gate": {
-      "ok": false,
-      "what": "awaiting confirmed XIs"
-     },
-     "id": "col:401937813",
-     "league": "col",
-     "match": "CAL @ NAL",
-     "pick": "Atl\u00e9tico Nacional or draw",
-     "price": "-600",
-     "price_at": "2026-12-10T00:24:20+00:00",
-     "price_market": "double_chance",
-     "price_ref": "736.201113410:25160103",
-     "side": "home",
-     "start": "2026-12-10T00:30Z",
-     "tip": "7:30 PM"
-    }
-   },
+   "candidate_observations": {},
    "frozen": [],
    "news": {
     "nhl": "2026-12-09T23:03:14+00:00"
