@@ -31,6 +31,7 @@ goalie for NHL, blowout minutes). Dec 7 pre-work did this by hand for 251 props 
     python3 tools/candidates.py 2026-12-08 --ml        # moneylines in the window, goalie state, NEAR EDGE
                                                                     # each one fails (a leg's price drifted out)
 """
+import json
 import os
 import re
 import sys
@@ -167,6 +168,51 @@ def espn_ids(lg, day, get=None):
     for e in d.get("events") or []:
         c = {x.get("homeAway"): (x.get("team") or {}).get("displayName") for x in (e["competitions"][0].get("competitors") or [])}
         out[(c.get("away"), c.get("home"))] = str(e.get("id"))
+    return out
+
+
+def espn_teams(lg, day, get=None):
+    """{(away name, home name): (ESPN event id, {display name: abbreviation})} from the scoreboard."""
+    import prop_hits
+    get = get or prop_hits._get
+    d = get(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_SPORT[lg]}/scoreboard?dates={day.replace('-', '')}"
+            + ("&groups=50&limit=400" if lg in ("ncaab", "ncaaw") else "")) or {}
+    out = {}
+    for e in d.get("events") or []:
+        cs = e["competitions"][0].get("competitors") or []
+        c = {x.get("homeAway"): (x.get("team") or {}) for x in cs}
+        out[((c.get("away") or {}).get("displayName"), (c.get("home") or {}).get("displayName"))] = (
+            str(e.get("id")), {t.get("displayName"): t.get("abbreviation") for t in c.values()})
+    return out
+
+
+ML_RE = re.compile(r"^(?:OFF: )?(.+?) ML ([+-]\d+)")
+
+
+def passed_list(found, day, teams_fn=espn_teams):
+    """The --ml candidates as a grade_picks list (work/slate_X/passed_picks.json), so the
+    daily review can grade the moneylines the build left off. 2026-12-09: no ticket; BYU
+    -215 was passed and lost 95-82 at home -- the passes were not being graded at all."""
+    out, cache = [], {}
+    for lg, game, x in found:
+        m = ML_RE.match(x)
+        if not m:
+            continue
+        team, price = m.group(1), int(m.group(2))
+        if lg not in cache:
+            try:
+                cache[lg] = teams_fn(lg, day)
+            except Exception:
+                cache[lg] = {}
+        away, _, home = game.partition(" @ ")
+        hit = cache[lg].get((away, home))
+        if not hit:     # college slates say "BYU", ESPN says "BYU Cougars"
+            hit = next((v for (a, h), v in cache[lg].items() if a and h and a.startswith(away + " ")
+                        and h.startswith(home + " ")), None)
+        gid, abbr = hit or (None, {})
+        code = abbr.get(team) or next((c for n, c in abbr.items() if n and n.startswith(team + " ")), None)
+        if gid and code:
+            out.append(dict(label=f"{team} ML {price} [pass]", id=gid, lg=lg, kind="ml", team=code, price=price))
     return out
 
 
@@ -441,6 +487,12 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
             for g in gone:
                 print(f"## {g}: LEFT THE WINDOW since the earlier run (was {before[g][0]} ML {before[g][1]})")
         print(f"{sum(not x.startswith('OFF:') for _, _, x in found)} moneyline(s) in the window")
+        if "--passed" in argv:          # the build's passes, for the daily review to grade
+            out_ = argv[argv.index("--passed") + 1]
+            P = passed_list(found, day)
+            with open(out_, "w") as f:
+                json.dump(P, f, indent=1)
+            print(f"wrote {len(P)} passed moneyline(s) to {out_}")
         return 0
     n = ok = 0
     # Dec 7 study (README): room did not beat the price on 260 props -- say so on every run

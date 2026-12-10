@@ -323,6 +323,25 @@ class SinceTest(unittest.TestCase):
         self.assertEqual(C.moved("Michigan ML -210", before["Michigan @ Rutgers"]), "")
         self.assertEqual(C.moved("Rutgers ML -210", before["Michigan @ Rutgers"]), "")
 
+class PassedListTest(unittest.TestCase):
+    def test_writes_grade_picks_rows(self):
+        found = [("ncaab", "Utah State @ BYU", "BYU ML -215 (no regular missing from the last games)"),
+                 ("nhl", "Detroit Red Wings @ New Jersey Devils", "OFF: New Jersey Devils ML -200 -- backup"),
+                 ("ncaab", "Nowhere @ Gone", "Gone ML -250")]
+        teams = {"ncaab": {("Utah State", "BYU"): ("401", {"BYU": "BYU", "Utah State": "USU"})},
+                 "nhl": {("Detroit Red Wings", "New Jersey Devils"): ("402", {"New Jersey Devils": "NJ"})}}
+        out = C.passed_list(found, "2026-12-09", teams_fn=lambda lg, day: teams[lg])
+        self.assertEqual(out, [
+            dict(label="BYU ML -215 [pass]", id="401", lg="ncaab", kind="ml", team="BYU", price=-215),
+            dict(label="New Jersey Devils ML -200 [pass]", id="402", lg="nhl", kind="ml", team="NJ", price=-200)])
+
+    def test_college_short_names(self):
+        found = [("ncaab", "Utah State @ BYU", "BYU ML -215")]
+        teams = {("Utah State Aggies", "BYU Cougars"): ("401", {"BYU Cougars": "BYU", "Utah State Aggies": "USU"})}
+        out = C.passed_list(found, "2026-12-09", teams_fn=lambda lg, day: teams)
+        self.assertEqual(out[0]["team"], "BYU")
+        self.assertEqual(out[0]["id"], "401")
+
 
 if __name__ == "__main__":
     unittest.main()
