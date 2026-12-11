@@ -281,6 +281,11 @@ def check(folder):
             b += [f"rule 39: touchdown leg ({L.get('label', '?')}) is never a floor leg"
                   for L in legs if L.get("floor") is True and ("touchdown" in str(L.get("market") or "").lower()
                                                                or re.search(r"\b(TD|TDs|touchdown)\b", str(L.get("label") or ""), re.I))]
+            # Dec 11: the sent Dec 10 v6 saved its props with no team, so send_gate's blowout check could not
+            # run on them; a leg with no lg or game id skips every live check (status, goalie, total, blowout)
+            b += [f"rule 39: {L.get('label', '?')} is missing {', '.join(m)} -- save it so every gate check runs"
+                  for L in legs for m in [[k for k in ("lg", "id") + (("team",) if L.get("kind") == "prop" or L.get("player") else ())
+                                           if not str(L.get(k) or "").strip()]] if m]
             # Dec 11 (cushion_study --band, 784 props): floor legs at -186..-400 won 61 of 82, about 1 in 4
             # still misses, so each extra leg costs the ticket -- the script ticket is the BEST 3-6 legs
             if len(legs) > MAX_SCRIPT_LEGS:

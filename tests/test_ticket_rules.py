@@ -144,7 +144,7 @@ class UfcRules(unittest.TestCase):
 
     def test_rule39_no_props_on_script_ticket(self):
         legs = [{"lg": "nhl", "id": "1", "kind": "ml", "team": "DAL", "label": "Dallas ML -198", "price": "-198"},
-                {"lg": "nba", "id": "2", "kind": "prop", "player": "X", "label": "X: 20+ Points -250", "price": "-250"}]
+                {"lg": "nba", "id": "2", "kind": "prop", "player": "X", "team": "BOS", "label": "X: 20+ Points -250", "price": "-250"}]
         with tempfile.TemporaryDirectory() as d:
             for n in ("ticket_script.json", "ticket_safe.json"):
                 with open(os.path.join(d, n), "w") as f:
@@ -172,6 +172,17 @@ class UfcRules(unittest.TestCase):
                 json.dump(legs, f)
             got = R.check(d)
         self.assertTrue(any("has no FanDuel price" in x for x in got["ticket_script.json"]))
+
+    def test_rule39_legs_need_ids(self):
+        legs = [{"lg": "nba", "id": "1", "kind": "ml", "team": "PHI", "label": "PHI ML -194", "price": "-194"},
+                {"lg": "nba", "id": "1", "kind": "prop", "label": "Tyrese Maxey: 15+ Points", "floor": True, "price": "-300"},
+                {"kind": "ml", "team": "MIN", "label": "MIN ML -240", "price": "-240"}]
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "ticket_script.json"), "w") as f:
+                json.dump(legs, f)
+            got = [x for x in R.check(d)["ticket_script.json"] if "save it so every gate check runs" in x]
+        self.assertEqual(got, ["rule 39: Tyrese Maxey: 15+ Points is missing team -- save it so every gate check runs",
+                               "rule 39: MIN ML -240 is missing lg, id -- save it so every gate check runs"])
 
     def test_rule39_leg_cap(self):
         leg = {"lg": "nhl", "id": "1", "kind": "ml", "team": "DAL", "label": "Dallas ML -198", "price": "-198"}
