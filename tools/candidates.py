@@ -441,7 +441,20 @@ def college_absences(lg, gid, get=None):
     return "; ".join(f"{t.get('displayName') or t.get('id')}: " + ", ".join(m) for t, m in zip(teams, found) if m)
 
 
-def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=None, absences=None, venues=None):
+def b2b_note(team, opp, last):
+    """' (BACK-TO-BACK: X played last night, goalie Y started)' for NHL teams in last ({team: goalie}).
+    Dec 11 audit C: Calgary and the Islanders both played Dec 10 and nothing on the list said so."""
+    import fanduel as F_
+    bits = []
+    for t in (team, opp):
+        g = next((v for k, v in (last or {}).items() if F_.same_team(k, t)), None)
+        if g:
+            bits.append(f"{t} played last night ({g} started)")
+    return f" (BACK-TO-BACK: {'; '.join(bits)})" if bits else ""
+
+
+def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=None, absences=None, venues=None,
+                  last_night=None):
     """Moneylines inside -186..-400 (rules 15/32), each with NEAR EDGE and, for NHL, the goalie state.
     Dec 8: the build picked moneylines by hand from slate_prices; every check now runs on the list."""
     import slate_prices
@@ -469,6 +482,13 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                 if row_:
                     t_ = row_["home"][0] if team == home else row_["away"][0]
                     note += venue_note(row_, t_)
+            if r["lg"] == "nhl" and last_night:
+                if "last" not in ids:
+                    try:
+                        ids["last"] = last_night(day)
+                    except Exception:
+                        ids["last"] = {}
+                note += b2b_note(team, away if team == home else home, ids["last"])
             if r["lg"] == "nhl" and goalies:
                 if "nhl" not in ids:
                     try:
@@ -634,7 +654,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                 except Exception:
                     league_[lg_] = {}
             return league_[lg_]
-        found = ml_candidates(day, goalies=goalies, venues=venue_records,
+        found = ml_candidates(day, goalies=goalies, venues=venue_records, last_night=G.last_night_starters,
                               injuries=lambda gid, lg="nba": out_list(gid, summary, lg,
                                                                       _league(lg) if lg in ("nba", "nhl", "nfl") else None,
                                                                       recent_players if lg in ("nba", "nfl") else None),

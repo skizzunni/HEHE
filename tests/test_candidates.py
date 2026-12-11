@@ -445,5 +445,13 @@ class AbsenceAgeTest(unittest.TestCase):
         self.assertNotIn("absences", C.out_list("1", summary=lambda lg, gid: s))
 
 
+class B2BNoteTest(unittest.TestCase):
+    def test_note_names_teams_that_played(self):
+        last = {"Calgary Flames": "Dustin Wolf", "New York Islanders": "Ilya Sorokin"}
+        self.assertEqual(C.b2b_note("Philadelphia Flyers", "Calgary Flames", last),
+                         " (BACK-TO-BACK: Calgary Flames played last night (Dustin Wolf started))")
+        self.assertEqual(C.b2b_note("Detroit Red Wings", "New York Rangers", last), "")
+
+
 if __name__ == "__main__":
     unittest.main()
