@@ -82,6 +82,33 @@ def _league_report(lg, memo={}):
     return memo[lg]
 
 
+def questionable_case_flags(legs, summary=_summary):
+    """Team legs whose written case names a player who is still Questionable / Day-To-Day.
+    Dec 10: LAL -245's why read "Markkanen Questionable after missing their last 3"; he played 29 minutes,
+    scored 24, and Utah won 120-119. A case that leans on a player being out waits for his final status."""
+    import live_legs
+    out, cache = [], {}
+    for L in legs:
+        if L.get("player") or L.get("kind") == "prop" or not L.get("why") or not L.get("id") or not L.get("lg"):
+            continue
+        k = (L["lg"], str(L["id"]).split(":")[-1])
+        try:
+            if k not in cache:
+                cache[k] = summary(*k) or {}
+        except Exception:
+            cache[k] = {}
+        why = str(L["why"]).lower()
+        for t in cache[k].get("injuries") or []:
+            for i in t.get("injuries") or []:
+                nm = (i.get("athlete") or {}).get("displayName", "")
+                st = str(i.get("status") or "").lower()
+                last = live_legs._key(nm).split(" ")[-1] if nm else ""
+                if st in WAIT and last and len(last) > 2 and last in why:
+                    out.append(f"questionable: {L.get('label')} -- the case names {nm}, still {i.get('status')}: "
+                               "wait for his final status (Dec 10 LAL: Markkanen played, Utah won)")
+    return out
+
+
 def status_flags(legs, summary=_summary, league_fn=None):
     """Player legs whose player is on the game's injury list (Out/Doubtful = off, Questionable = wait).
     Dec 10 hourly: the game summary left Anthony Edwards off while ESPN's league-wide report had him
@@ -358,6 +385,7 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     out += blowout_flags(legs, summary)
     out += nfl_flags(legs, summary)
     out += low_total_flags(legs, summary)
+    out += questionable_case_flags(legs, summary)
     out += (goalies or (lambda legs, day: goalie_flags(legs, day, summary)))(legs, _day(path))
     out += why_flags(legs)
     return out

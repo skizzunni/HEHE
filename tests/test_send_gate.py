@@ -218,5 +218,18 @@ class LowTotalTest(unittest.TestCase):
         self.assertEqual(G.low_total_flags(legs, summary=lambda lg, gid: {"pickcenter": [{"overUnder": 47.5}]}), [])
 
 
+class QuestionableCaseTest(unittest.TestCase):
+    def test_case_naming_questionable_player(self):
+        s = {"injuries": [{"injuries": [{"athlete": {"displayName": "Lauri Markkanen"}, "status": "Questionable"},
+                                        {"athlete": {"displayName": "Svi Mykhailiuk"}, "status": "Out"}]}]}
+        legs = [dict(lg="nba", id="1", kind="ml", team="LAL", label="LAL ML -245",
+                     why="Utah without Mykhailiuk; Markkanen Questionable after missing 3")]
+        out = G.questionable_case_flags(legs, summary=lambda lg, gid: s)
+        self.assertEqual(len(out), 1)
+        self.assertIn("Lauri Markkanen", out[0])
+        legs[0]["why"] = "Utah without Mykhailiuk"
+        self.assertEqual(G.questionable_case_flags(legs, summary=lambda lg, gid: s), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -319,6 +319,17 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-10, daily ticket v3 (sent 4:20 PM): Lakers ML -245 vs Jazz (lost 119-120)
+- **What we said:** Utah without Jaren Jackson Jr., Mykhailiuk and Green; Markkanen Questionable after missing
+  their last 3; LAL home 8-2, UTA road 3-8; LAL -6.5. Risk named: Luka out (new), Markkanen may return.
+- **What happened:** Markkanen played 29 minutes, 24 points. LAL led by 18 and was up 96-87 after three; Utah won
+  the 4th 33-18. LAL shot 7 of 35 from three and 28 of 42 at the line (14 free throws missed); Reaves 34.
+- **What broke:** the case leaned on a player still listed Questionable, and he played. With Luka out the Lakers'
+  margin was thin; the absence that made the price worth taking was not final at send time.
+- **What changes:** send_gate.questionable_case_flags -- a team leg whose written case names a player still
+  Questionable / Day-To-Day is flagged until his status is final (test). A Questionable player in the "why" is a
+  risk, not a reason.
+
 ### 2026-12-10, user's 13-leg SGP, Vikings @ Patriots (MIN won 10-9; total 39.5, finished 19): 7 hit, 5 lost, 1 ungraded
 - **What we said:** checked every leg before kick-off; flagged Addison 30+ and Raridon 2+ as the weakest and said
   Stevenson 50+ and the Patriots catches legs pull against a Vikings ML (NE behind = fewer runs).
@@ -728,3 +739,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-11 02:55, hourly: ticket_rules rule 39 now flags a floor leg saved without its FanDuel price (the Dec 10 floor legs had none, so cushion_study --tickets could not score them against the market); test. Board Dec 10 final 50-20; no new losses since 00:55.
 - 2026-12-11 03:25, B board ledger: NHL/NBA picks by stated band, date halves -- the 55-65% bands I blamed for Dec 10 beat their stated chance in BOTH halves (NHL 55-60% 68%/66% vs 57%; NBA 55-60% 67%/77% vs 57%). The Dec 10 "close-priced favourites keep losing" line was a one-night read, not a pattern; corrected in README. NBA 70-80% short in the later half only (64% vs 75%) -- on watch.
 - 2026-12-11 03:55, hourly: tools/band_halves.py -- board picks by league x stated band, split per band at its median date, SHORT BOTH HALVES flag; test; tools/README row. First run: no NHL/NBA/college band short in both halves (NHL 50-55% 41% then 61% vs 52%; NBA 70-80% 74% then 64% vs 73-75%, on watch).
+- 2026-12-11 04:25, A graded legs (Dec 1-10, re-graded with live_legs): NBA moneylines 3/8 (PHI -118, POR -172, ORL -355, LAL -245, PHI -194 lost), NBA points props 20/38, NFL rushing 3/7, NFL TDs 1/4; NFL receiving yards 14/19 the best market. The Lakers ticket lost 119-120 after Markkanen (Questionable in our why) played -- post-mortem; send_gate.questionable_case_flags added with a test. NBA moneylines go on the ticket only with a NEW absence that is final (Out), never a Questionable one.
