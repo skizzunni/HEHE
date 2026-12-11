@@ -140,6 +140,11 @@ class PropHits(unittest.TestCase):
             H.values = lambda log, stat: [("d", 250.0)] * 10 + [("d", 150.0)] * 2
             self.assertNotIn("NO CUSHION", H.report("nfl", "X", "passingYards", 200, get=get))
             self.assertIn("NO CUSHION", H.report("nfl", "X", "passingYards", 200, get=get, floor=True))
+            self.assertNotIn("STRICT FLOOR", H.report("nfl", "X", "passingYards", 200, get=get, floor=True))
+            H.values = lambda log, stat: [("d", 250.0)] * 20
+            self.assertIn("STRICT FLOOR", H.report("nfl", "X", "passingYards", 200, get=get, floor=True))
+            H.values = lambda log, stat: [("d", 250.0)] * 9 + [("d", 199.0)] + [("d", 250.0)] * 10
+            self.assertNotIn("STRICT FLOOR", H.report("nfl", "X", "passingYards", 200, get=get, floor=True))
         finally:
             H.values = orig
 

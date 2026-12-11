@@ -188,6 +188,10 @@ def report(lg, name, stat, line, price=None, under=False, get=_get, floor=False)
         need = line if line == int(line) else int(line) + 1
         bad = sorted(vals[:10])[1]
         s += f"; bad night (2nd-lowest of last 10) {bad:g}"
+        if sorted(vals[:10])[0] >= need and h / n >= 0.95:
+            # rule 39 (Dec 11): rank these first -- the stricter cut (lowest of last 10, season 95%+) was ahead of
+            # its price in both date halves on a small sample (3/3 then 11/14, README cushion re-run); not an edge yet
+            s += "; STRICT FLOOR (lowest of last 10 clears, season 95%+)"
         if bad < need or h / n < 0.90:
             s += (f" -- NO CUSHION: the line needs {need:g}, his bad night is {bad:g} and his season clears it "
                   f"{h / n:.0%} (needs 90%+, Dec 8 cushion rule)")
