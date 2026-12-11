@@ -16014,7 +16014,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-11T22:18:33+00:00",
+      "checked_at": "2026-12-11T22:23:41+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -16026,10 +16026,10 @@
       "match": "NYI @ CAR",
       "pick": "Carolina Hurricanes",
       "price": "-395",
-      "price_at": "2026-12-11T22:18:14+00:00",
+      "price_at": "2026-12-11T22:23:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35166260:0ML87614879_1",
-      "prob_at": "2026-12-11T22:18:14+00:00",
+      "prob_at": "2026-12-11T22:23:19+00:00",
       "rank": 1,
       "ready": false,
       "reason": "awaiting confirmed goalies (1 of 2)",
@@ -16037,7 +16037,7 @@
       "start": "2026-12-12T00:00Z"
      },
      "dc": false,
-     "fp": "c22c354c762b",
+     "fp": "d083aa58d10a",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed goalies (1 of 2)"
@@ -16179,10 +16179,15 @@
        "event": "news",
        "t": "2026-12-11T22:13:29+00:00",
        "what": "awaiting confirmed goalies (1 of 2)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-11T22:23:41+00:00",
+       "what": "awaiting confirmed goalies (1 of 2)"
       }
      ],
      "match": "NYI @ CAR",
-     "news_at": "2026-12-11T22:13:29+00:00",
+     "news_at": "2026-12-11T22:23:41+00:00",
      "pick": "Carolina Hurricanes",
      "price": "-395",
      "price_at": "2026-12-11T13:02:53+00:00",
@@ -16203,7 +16208,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-11T22:18:33+00:00",
+      "checked_at": "2026-12-11T22:23:41+00:00",
       "conf": 64,
       "dc": false,
       "gate": {
@@ -16215,17 +16220,18 @@
       "match": "CGY @ PHI",
       "pick": "Philadelphia Flyers",
       "price": "-205",
-      "price_at": "2026-12-11T22:18:14+00:00",
+      "price_at": "2026-12-11T22:23:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35166264:0ML87614883_1",
-      "prob_at": "2026-12-11T22:18:14+00:00",
+      "prob_at": "2026-12-11T22:23:19+00:00",
       "rank": 2,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-12T00:00Z"
      },
      "dc": false,
-     "fp": "981423a5f0bb",
+     "fp": "1ad70acd3031",
      "gate": {
       "ok": true,
       "what": "both goalies confirmed"
@@ -16367,10 +16373,15 @@
        "event": "news",
        "t": "2026-12-11T22:13:29+00:00",
        "what": "both goalies confirmed"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-11T22:23:41+00:00",
+       "what": "both goalies confirmed"
       }
      ],
      "match": "CGY @ PHI",
-     "news_at": "2026-12-11T22:13:29+00:00",
+     "news_at": "2026-12-11T22:23:41+00:00",
      "pick": "Philadelphia Flyers",
      "price": "-192",
      "price_at": "2026-12-11T13:02:53+00:00",
@@ -16391,7 +16402,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-11T22:18:33+00:00",
+      "checked_at": "2026-12-11T22:23:41+00:00",
       "conf": 60,
       "dc": false,
       "gate": {
@@ -16403,10 +16414,10 @@
       "match": "TENN @ PUR",
       "pick": "Tennessee Volunteers",
       "price": "-161",
-      "price_at": "2026-12-11T22:18:14+00:00",
+      "price_at": "2026-12-11T22:23:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35174542:0ML87635768_3",
-      "prob_at": "2026-12-11T22:18:14+00:00",
+      "prob_at": "2026-12-11T22:23:19+00:00",
       "rank": 3,
       "ready": true,
       "side": "away",
@@ -16450,7 +16461,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-11T22:18:33+00:00",
+      "checked_at": "2026-12-11T22:23:41+00:00",
       "conf": 54,
       "dc": false,
       "gate": {
@@ -16462,10 +16473,10 @@
       "match": "SA @ BOS",
       "pick": "San Antonio Spurs",
       "price": "-130",
-      "price_at": "2026-12-11T22:18:14+00:00",
+      "price_at": "2026-12-11T22:23:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35167101:0ML87616543_3",
-      "prob_at": "2026-12-11T22:18:14+00:00",
+      "prob_at": "2026-12-11T22:23:19+00:00",
       "rank": 4,
       "ready": true,
       "side": "away",
@@ -16518,7 +16529,7 @@
    "candidate_news": {
     "esp": "2026-12-11T19:09:12+00:00",
     "fra": "2026-12-11T18:54:36+00:00",
-    "nhl": "2026-12-11T22:13:29+00:00"
+    "nhl": "2026-12-11T22:23:41+00:00"
    },
    "candidate_observations": {
     "nhl:401892907": {
@@ -16529,7 +16540,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-11T22:18:33+00:00",
+      "checked_at": "2026-12-11T22:23:41+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -16541,10 +16552,10 @@
       "match": "NYI @ CAR",
       "pick": "Carolina Hurricanes",
       "price": "-395",
-      "price_at": "2026-12-11T22:18:14+00:00",
+      "price_at": "2026-12-11T22:23:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35166260:0ML87614879_1",
-      "prob_at": "2026-12-11T22:18:14+00:00",
+      "prob_at": "2026-12-11T22:23:19+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed goalies (1 of 2)",
@@ -16552,18 +16563,25 @@
       "start": "2026-12-12T00:00Z"
      },
      "dc": false,
-     "fp": "c22c354c762b",
+     "fp": "d083aa58d10a",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed goalies (1 of 2)"
      },
      "id": "nhl:401892907",
      "league": "nhl",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-11T22:23:41+00:00",
+       "what": "awaiting confirmed goalies (1 of 2)"
+      }
+     ],
      "match": "NYI @ CAR",
-     "news_at": "2026-12-11T22:13:29+00:00",
+     "news_at": "2026-12-11T22:23:41+00:00",
      "pick": "Carolina Hurricanes",
      "price": "-395",
-     "price_at": "2026-12-11T22:18:14+00:00",
+     "price_at": "2026-12-11T22:23:19+00:00",
      "price_market": "moneyline",
      "price_ref": "35166260:0ML87614879_1",
      "side": "home",
@@ -16571,10 +16589,12 @@
      "tip": "7:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nhl"
+   ],
    "news": {
     "nba": "2026-12-11T18:23:46+00:00",
-    "nhl": "2026-12-11T22:13:29+00:00"
+    "nhl": "2026-12-11T22:23:41+00:00"
    }
   }
  }
