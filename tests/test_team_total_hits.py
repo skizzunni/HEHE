@@ -24,6 +24,20 @@ class TeamTotalTest(unittest.TestCase):
         self.assertTrue(T.report(rows, "game-over", 5.5).startswith("game-over 5.5: season 2 of 3"))
         self.assertEqual(T.report([], "over", 1), "no finished games")
 
+    def test_line_note(self):
+        teams = {"sports": [{"leagues": [{"teams": [{"team": {"displayName": "Carolina Hurricanes", "abbreviation": "CAR"}},
+                                                    {"team": {"displayName": "New York Islanders", "abbreviation": "NYI"}}]}]}]}
+        sched = {"events": [game(5, 1), game(1, 2), game(4, 3)]}
+        get = lambda u: teams if u.endswith("/teams") else sched  # noqa: E731
+        T.abbr.__defaults__[1].clear()
+        n = T.line_note("nhl", "New York Islanders @ Carolina Hurricanes", "Carolina Hurricanes Alt Total Goals: Over 3.5 -196", get)
+        self.assertEqual(n, " (season 2 of 3 (67%), last 10 2 of 3; price -196 implies 66%)")
+        n = T.line_note("nhl", "New York Islanders @ Carolina Hurricanes", "Alternate Total Goals: Under 7.5 -300", get)
+        self.assertIn("CAR games season 3 of 3", n)
+        self.assertEqual(T.line_note("nfl", "x @ y", "Over 40.5 -200", get), "")
+        self.assertEqual(T.line_note("nhl", "x @ y", "Rangers +1.5 -250", get), "")
+        T.abbr.__defaults__[1].clear()
+
 
 if __name__ == "__main__":
     unittest.main()

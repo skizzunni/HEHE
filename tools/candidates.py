@@ -559,7 +559,7 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
     return out
 
 
-def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None):
+def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None, note_fn=None):
     """Every non-moneyline game line inside -186..-400 (Dec 9, user: "think about all lines"): the main
     spread and total, alternate spreads and totals, and team totals, from FanDuel. Rule 34 (no NBA
     game-total over) is applied; each line is a candidate, not a pick. Alternates are posted on game
@@ -597,6 +597,9 @@ def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None):
                 continue                                         # rule 34: no NBA game-total over
             keep.append((p, text + near_edge(price)))
         keep.sort(key=lambda x: -x[0])
+        if note_fn:
+            # Dec 11: the totals' season counts were done by hand at midday (CAR 4+ goals 18 of 30 at -196)
+            keep = [(p, t + note_fn(lg, game, t)) for p, t in keep]
         out.append((lg, game, len(alts), [t for _, t in keep]))
     return out
 
@@ -634,7 +637,8 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
         print(f"--cushion: lines from {CUSHION_FLOOR} to {T.MID}, past rule 15's {T.FILLER} -- the user's call; "
               "cushion legs past -400 won 358/426 against about 88% priced (README 2026-12-08)")
     if "--lines" in argv:
-        found = line_candidates(day)
+        import team_total_hits
+        found = line_candidates(day, note_fn=team_total_hits.line_note)
         print("Spreads, totals, alternates and team totals inside the -186..-400 window (rules 15/32; rule 34 "
               "drops NBA game-total overs). Each still needs a matchup reason -- candidates, not picks")
         for lg, game, n_alt, xs in found:

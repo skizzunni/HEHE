@@ -41,6 +41,44 @@ def scores(lg, team, get=_get):
     return out
 
 
+def abbr(lg, name, get=_get, memo={}):
+    """ESPN abbreviation for a team display name ('Carolina Hurricanes' -> 'CAR'), None when not found."""
+    if lg not in memo:
+        d = get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORT[lg]}/teams")
+        teams = [t.get("team") or {} for lg_ in (d.get("sports") or []) for L in lg_.get("leagues") or []
+                 for t in L.get("teams") or []]
+        memo[lg] = {str(t.get("displayName", "")).lower(): t.get("abbreviation") for t in teams}
+    return memo[lg].get(str(name).lower())
+
+
+def line_note(lg, game, text, get=_get):
+    """' (season 18 of 30, last 10 6 of 10 -- SHORT)' for a candidates --lines text such as
+    'Carolina Hurricanes Alt Total Goals: Over 3.5 -196' (that team's own total) or
+    'Alternate Total Points: Under 219.5 -188' / 'Under 214.5 -110' (the game total, from each team's games).
+    '' for anything else or when a schedule can't be read."""
+    import re
+    if lg not in ("nba", "nhl"):
+        return ""
+    m = re.match(r"\s*(?:(.+?) Alt Total \w+: |Alternate Total \w+: )?(Over|Under) ([\d.]+) ([+-]\d+)", text)
+    if not m:
+        return ""
+    team, side, line, price = m.groups()
+    try:
+        if team:
+            a = abbr(lg, team, get)
+            return f" ({report(scores(lg, a, get), side.lower(), line, price).split(': ', 1)[1]})" if a else ""
+        parts, short = [], False
+        for nm in game.split(" @ "):
+            a = abbr(lg, nm, get)
+            r = report(scores(lg, a, get), "game-" + side.lower(), line, price) if a else ""
+            if ": " in r:
+                parts.append(f"{a} games " + r.split(": ", 1)[1].split("; price")[0])
+                short = short or " -- SHORT" in r
+        return f" ({'; '.join(parts)}{' -- SHORT' if short else ''})" if parts else ""
+    except Exception:
+        return ""
+
+
 def value(row, side):
     mine, theirs = row
     return {"over": mine, "under": mine, "allowed-over": theirs, "allowed-under": theirs}.get(side, mine + theirs)
