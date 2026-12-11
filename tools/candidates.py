@@ -112,6 +112,7 @@ def check(L, report=H.report, summary=G._summary):
     except Exception as e:
         return f"log check failed ({type(e).__name__})"
     L["room"] = room(r, L["price"])
+    L["strict"] = "STRICT FLOOR" in r       # rule 39: rank these first (prop_hits tag)
     bad = H.flagged([r])
     if bad:
         return bad[0]
@@ -711,13 +712,15 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
             if not why:
                 nt = " (team unknown: blowout check not run -- save team before send)" \
                     if lg == "nba" and not L.get("team") else ""
-                passed.append((L.get("room"), L["label"] + near_edge(L["price"]) + G.near_blowout(L, summary) + nt + note))
+                passed.append((L.get("room"), ("STRICT " if L.get("strict") else "") + L["label"] + near_edge(L["price"])
+                               + G.near_blowout(L, summary) + nt + note, bool(L.get("strict"))))
             elif who:
                 print(f"   fails: {L['label']} -- {why}")
-        passed.sort(key=lambda x: -999 if x[0] is None else -x[0])
+        # Dec 11: STRICT FLOOR legs first (rule 39: the build takes the best 3-6), then by room
+        passed.sort(key=lambda x: (not x[2], -999 if x[0] is None else -x[0]))
         ok += len(passed)
         print(f"## {g.get('match')} ({lg}): {len(passed)} candidate(s)")
-        for r, x in passed:
+        for r, x, _ in passed:
             print(f"   {'  ?  ' if r is None else f'{r:+.2f}'} {x}")
     print(f"{ok} of {n} props in the {floor or T.FILLER} to {T.MID} window clear the roster, log, injury and blowout checks -- candidates, not picks")
     return 0

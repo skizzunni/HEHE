@@ -106,6 +106,23 @@ class RoomTest(unittest.TestCase):
         self.assertIn("Dec 8 cushion rule", out.splitlines()[1])
 
 
+class StrictFirstTest(unittest.TestCase):
+    def test_strict_floor_listed_first(self):
+        g = [{"id": "nba:1", "match": "GS @ NO", "props": [
+            {"name": "High Room", "market": "Points", "line": "10+", "price": "-300"},
+            {"name": "Strict Leg", "market": "Points", "line": "10+", "price": "-300"}]}]
+
+        def report(lg, name, stat, line, price, under):
+            r = "8/10" if name == "Strict Leg" else "10/10"
+            tag = "; STRICT FLOOR (lowest of last 10 clears, season 95%+)" if name == "Strict Leg" else ""
+            return f"{name}: season 20/20 (100%), last 10 {r} (x), avg 15{tag}"
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            C.main(["candidates.py", "2026-12-07"], lambda d: g, report, lambda lg, gid: {"injuries": []})
+        out = buf.getvalue()
+        self.assertLess(out.index("STRICT Strict Leg"), out.index("High Room"))
+
+
 class PlayerTest(unittest.TestCase):
     def test_player_lists_every_line_with_why(self):
         g = [{"id": "nfl:1", "match": "DAL @ SEA", "props": [
