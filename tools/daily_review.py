@@ -2869,6 +2869,11 @@ def review_day(day, ledger, locks, lottery, props):
                            if lost_e else None))
     sweep.update(day_rarity(todays))     # losses expected so far, how unusual
     sweep["coin_flips"] = sum((e.get("conf") or 0) < 60 for e in lost_e)   # losses called under 60%
+    # Dec 11: the user bets American games only; a board broken by soccer said nothing about them
+    am = [e for e in todays if e.get("league") in NOT_SOCCER]
+    sweep["american"] = dict(won=sum(e["status"] == "won" for e in am), lost=sum(e["status"] == "lost" for e in am),
+                             open=sum(1 for e in ledger.values() if record_priced(e) and e.get("status") == "open"
+                                      and (e.get("date") or "") == day and e.get("league") in NOT_SOCCER))
     # the last 14 days, to tell a bad night from a leak
     since = (dt.date.fromisoformat(day) - dt.timedelta(days=14)).isoformat()
     recent = [e for e in graded if since <= day_of(e) <= day and not exhibition(e) and record_priced(e)]
@@ -3121,7 +3126,16 @@ def sweep_line(sw):
             + ("; losses by league: " + ", ".join(f"{k} {v} ({(sw.get('expected_by_league') or {}).get(k, 0):g} expected)"
                                                   for k, v in sw["lost_by_league"].items())
                if sw.get("lost") and sw.get("lost_by_league") else "")
-            + _one_sport(sw) + ".")
+            + _one_sport(sw) + american_clause(sw) + ".")
+
+
+def american_clause(sw):
+    """'; American games 6-0, 3 open (clean)' -- the part of the board the user bets."""
+    a = sw.get("american") or {}
+    if not (a.get("won") or a.get("lost") or a.get("open")):
+        return ""
+    return (f"; American games {a.get('won', 0)}-{a.get('lost', 0)}, {a.get('open', 0)} open"
+            + (" (clean)" if not a.get("lost") else ""))
 
 
 def _one_sport(sw, min_lost=4):
