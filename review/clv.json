@@ -4,13 +4,13 @@
  "last": {
   "beat_close_pct": 59.0,
   "brier_close": 0.1821,
-  "brier_published": 0.1883,
+  "brier_published": 0.1882,
   "dates": [
    "2026-12-05",
    "2026-12-11"
   ],
-  "logloss_close": 0.5428,
-  "logloss_published": 0.5594,
+  "logloss_close": 0.5427,
+  "logloss_published": 0.5592,
   "mean_clv_pts": 0.38,
   "n": 300
  },
@@ -1174,6 +1174,15 @@
    "league": "aus",
    "published": 0.685,
    "record_excluded": "unpriced_or_unverifiable",
+   "won": 1
+  },
+  "aut:401881726": {
+   "call": false,
+   "close": 0.7081,
+   "clv": 0.81,
+   "day": "2026-12-11",
+   "league": "aut",
+   "published": 0.7,
    "won": 1
   },
   "aut:401881732": {
@@ -38529,5 +38538,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-11T20:20+00:00"
+ "updated": "2026-12-11T20:25+00:00"
 }
