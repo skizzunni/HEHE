@@ -103,11 +103,24 @@ def official_rows(parsed):
     return out
 
 
-def questionable_case_flags(legs, summary=_summary):
+def game_teams(summary):
+    """{team display names} of the game in an ESPN summary (header competitors)."""
+    out = set()
+    for c in ((summary or {}).get("header") or {}).get("competitions") or []:
+        for t in c.get("competitors") or []:
+            nm = (t.get("team") or {}).get("displayName")
+            if nm:
+                out.add(nm)
+    return out
+
+
+def questionable_case_flags(legs, summary=_summary, league_fn=None):
     """Team legs whose written case names a player who is still Questionable / Day-To-Day.
     Dec 10: LAL -245's why read "Markkanen Questionable after missing their last 3"; he played 29 minutes,
     scored 24, and Utah won 120-119. A case that leans on a player being out waits for his final status."""
     import live_legs
+    if league_fn is None and summary is _summary:
+        league_fn = _league_report
     out, cache = [], {}
     for L in legs:
         if L.get("player") or L.get("kind") == "prop" or not L.get("why") or not L.get("id") or not L.get("lg"):
@@ -119,14 +132,25 @@ def questionable_case_flags(legs, summary=_summary):
         except Exception:
             cache[k] = {}
         why = str(L["why"]).lower()
-        for t in cache[k].get("injuries") or []:
-            for i in t.get("injuries") or []:
-                nm = (i.get("athlete") or {}).get("displayName", "")
-                st = str(i.get("status") or "").lower()
-                last = live_legs._key(nm).split(" ")[-1] if nm else ""
-                if st in WAIT and last and len(last) > 2 and last in why:
-                    out.append(f"questionable: {L.get('label')} -- the case names {nm}, still {i.get('status')}: "
-                               "wait for his final status (Dec 10 LAL: Markkanen played, Utah won)")
+        # Dec 11 hourly: also the league lists (ESPN's and, for the NBA, the official report) -- a player
+        # missing from the game summary's list was never matched against the case
+        rows = [((i.get("athlete") or {}).get("displayName", ""), i.get("status"))
+                for t in cache[k].get("injuries") or [] for i in t.get("injuries") or []]
+        teams = game_teams(cache[k])
+        if league_fn and teams:
+            # only the two teams in this game: a league list matched on a last name alone would flag a
+            # "Johnson" on any roster
+            rows += [(nm, st) for team, rs in (league_fn(L["lg"]) or {}).items()
+                     if team.split(": ")[-1] in teams for nm, st in rs]
+        seen = set()
+        for nm, status in rows:
+            st = str(status or "").lower()
+            last = live_legs._key(nm).split(" ")[-1] if nm else ""
+            if nm in seen or st not in WAIT or len(last) <= 2 or not re.search(rf"\b{re.escape(last)}\b", why):
+                continue
+            seen.add(nm)
+            out.append(f"questionable: {L.get('label')} -- the case names {nm}, still {status}: "
+                       "wait for his final status (Dec 10 LAL: Markkanen played, Utah won)")
     return out
 
 

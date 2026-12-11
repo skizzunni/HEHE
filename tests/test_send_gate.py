@@ -260,6 +260,19 @@ class QuestionableCaseTest(unittest.TestCase):
         legs[0]["why"] = "Utah without Mykhailiuk"
         self.assertEqual(G.questionable_case_flags(legs, summary=lambda lg, gid: s), [])
 
+    def test_case_checked_against_league_lists_for_this_game_only(self):
+        s = {"injuries": [], "header": {"competitions": [{"competitors": [
+            {"team": {"displayName": "San Antonio Spurs"}}, {"team": {"displayName": "Boston Celtics"}}]}]}}
+        league = {"NBA official: San Antonio Spurs": [["Victor Wembanyama", "Questionable"]],
+                  "Utah Jazz": [["Isaiah Collier", "Questionable"]]}
+        legs = [dict(lg="nba", id="1", kind="ml", team="BOS", label="BOS ML -200",
+                     why="Wembanyama questionable, Collier irrelevant")]
+        out = G.questionable_case_flags(legs, summary=lambda lg, gid: s, league_fn=lambda lg: league)
+        self.assertEqual(len(out), 1)
+        self.assertIn("Victor Wembanyama", out[0])
+        legs[0]["why"] = "Wembanyamas"   # whole word only
+        self.assertEqual(G.questionable_case_flags(legs, summary=lambda lg, gid: s, league_fn=lambda lg: league), [])
+
 
 if __name__ == "__main__":
     unittest.main()
