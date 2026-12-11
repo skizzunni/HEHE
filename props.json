@@ -2313,7 +2313,8 @@
   "p": 0.8539,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "ita:401874775|325056|Goalkeeper Saves|2+": {
   "aid": "325056",
@@ -2329,7 +2330,8 @@
   "p": 0.8433,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "ita:401874779|295476|Goalkeeper Saves|2+": {
   "aid": "295476",
@@ -17852,6 +17854,22 @@
   "p": 0.8504,
   "p_fair": 0.9081,
   "price": "-1000",
+  "status": "open"
+ },
+ "nba:401909456|n:victor wembanyama|Threes Made|1+": {
+  "aid": null,
+  "date": "2026-12-11",
+  "edge": -2.9,
+  "gid": "nba:401909456",
+  "imp": 0.9231,
+  "label": "Victor Wembanyama: 1+ Threes Made",
+  "league": "nba",
+  "line": "1+",
+  "market": "Threes Made",
+  "name": "Victor Wembanyama",
+  "p": 0.8469,
+  "p_fair": 0.8968,
+  "price": "-1200",
   "status": "open"
  },
  "nba:401909834|n:cj mccollum|Assists|2+": {
@@ -138150,6 +138168,22 @@
   "prop_lock": true,
   "status": "open"
  },
+ "nhl:401892907|n:jordan staal|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-11",
+  "edge": null,
+  "gid": "nhl:401892907",
+  "imp": 0.9167,
+  "label": "Jordan Staal: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Jordan Staal",
+  "p": 0.8535,
+  "p_fair": null,
+  "price": "-1100",
+  "status": "open"
+ },
  "nhl:401892907|n:logan stankoven|Shots on Goal|1+": {
   "aid": null,
   "date": "2026-12-11",
@@ -138229,6 +138263,22 @@
   "p": 0.8102,
   "p_fair": null,
   "price": "-670",
+  "status": "open"
+ },
+ "nhl:401892907|n:taylor hall|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-11",
+  "edge": null,
+  "gid": "nhl:401892907",
+  "imp": 0.9231,
+  "label": "Taylor Hall: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Taylor Hall",
+  "p": 0.8595,
+  "p_fair": null,
+  "price": "-1200",
   "status": "open"
  },
  "nhl:401892908|n:adrian kempe|Shots on Goal|2+": {
