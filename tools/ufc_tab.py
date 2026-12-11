@@ -225,7 +225,9 @@ def changes(old_card, new_card, when):
                 was = next((o.get("price") for o in (old[k]["a"], old[k]["b"]) if o["name"] == nm), None)
                 c0, c1 = _cents(was), _cents(b[s].get("price"))
                 if c0 is not None and c1 is not None and abs(c1 - c0) >= MOVE:
-                    out.append(dict(at=when, what=f"{nm} price {was} -> {b[s]['price']}"))
+                    # Dec 11: "Pinas price -1600 -> -900" read as news; say which way the money went
+                    way = "shortened: money on him" if c1 < c0 else "drifted: money on his opponent"
+                    out.append(dict(at=when, what=f"{nm} price {was} -> {b[s]['price']} ({way})"))
     return out
 
 

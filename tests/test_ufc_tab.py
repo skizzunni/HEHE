@@ -50,8 +50,8 @@ class UfcTabTest(unittest.TestCase):
         what = [c["what"] for c in U.changes(old, new, "t")]
         self.assertIn("Shara Magomedov is off the card", what)
         self.assertIn("new bout: Israel Adesanya vs Roman Kopylov", what)
-        self.assertIn("Bruno Silva price +120 -> +200", what)
-        self.assertIn("Jafel Filho price -140 -> -240", what)
+        self.assertIn("Bruno Silva price +120 -> +200 (drifted: money on his opponent)", what)
+        self.assertIn("Jafel Filho price -140 -> -240 (shortened: money on him)", what)
         self.assertEqual(U.changes(None, new, "t"), [])
 
     def test_pick_split_into_grade_why_and_play(self):
