@@ -243,6 +243,26 @@ class LabelOnlyProps(unittest.TestCase):
         (g,) = L.legs(d)
         self.assertEqual((g["player"], g["market"], g["line"]), ("Hunter Henry", "Receiving Yards", "20"))
 
+class UserSlips(unittest.TestCase):
+    """Dec 10: the user's own SGP was saved but never tracked."""
+
+    def test_slip_leg_forms(self):
+        sl = dict(espn_id="9", lg="nfl")
+        self.assertEqual(L.slip_leg("Rhamondre Stevenson anytime TD", sl)["market"], "Anytime Touchdown Scorer")
+        g = L.slip_leg("Eli Raridon 2+ receptions", sl)
+        self.assertEqual((g["player"], g["market"], g["line"], g["id"]), ("Eli Raridon", "Receptions", "2", "9"))
+        self.assertEqual(L.slip_leg("Jordan Addison 30+ rec yds", sl)["market"], "Receiving Yards")
+        self.assertEqual(L.slip_leg("MIN ML", sl)["team"], "MIN")
+        self.assertIsNone(L.slip_leg("something odd", sl))
+
+    def test_slips_read_into_legs(self):
+        import json, tempfile
+        d = tempfile.mkdtemp()
+        with open(os.path.join(d, "user_slip_x.json"), "w") as f:
+            json.dump(dict(espn_id="9", lg="nfl", legs=["MIN ML", "Tommy DeVito 15+ rush yds"]), f)
+        self.assertEqual(len(L.slips(d)["user_slip_x.json"]), 2)
+        self.assertEqual([x["kind"] for x in L.legs(d)], ["ml", "prop"])
+
 
 if __name__ == "__main__":
     unittest.main()

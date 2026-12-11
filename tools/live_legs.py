@@ -298,6 +298,41 @@ def with_label_fields(L):
                 line=L.get("line") if L.get("line") is not None else ln)
 
 
+SLIP_MARKET = {"rec yds": "Receiving Yards", "receiving yards": "Receiving Yards", "rush yds": "Rushing Yards",
+               "rushing yards": "Rushing Yards", "pass yds": "Passing Yards", "passing yards": "Passing Yards",
+               "receptions": "Receptions", "points": "Points", "rebounds": "Rebounds", "assists": "Assists"}
+
+
+def slip_leg(text, slip):
+    """A leg dict from one line of a user's slip ("Eli Raridon 2+ receptions", "Rhamondre Stevenson anytime TD",
+    "MIN ML"), or None. Dec 10: the user's own 13-leg SGP was saved but never tracked or graded."""
+    import re
+    base = dict(lg=slip.get("lg") or "nfl", id=str(slip.get("espn_id") or ""), label=text)
+    m = re.match(r"^\s*(.+?)\s+anytime\s+TD\s*$", text, re.I)
+    if m:
+        return dict(base, kind="prop", player=m.group(1), market="Anytime Touchdown Scorer", line=1)
+    m = re.match(r"^\s*(.+?)\s+(\d+(?:\.\d+)?)\+\s+(.+?)\s*$", text)
+    if m and m.group(3).lower() in SLIP_MARKET:
+        return dict(base, kind="prop", player=m.group(1), market=SLIP_MARKET[m.group(3).lower()], line=m.group(2))
+    m = re.match(r"^\s*([A-Z]{2,4})\s+ML\s*$", text)
+    if m:
+        return dict(base, kind="ml", team=m.group(1))
+    return None
+
+
+def slips(folder):
+    """{file name: [leg dicts]} for the user's own slips saved in the slate folder (user_slip*.json)."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(folder, "user_slip*.json"))):
+        try:
+            with open(p) as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            continue
+        out[os.path.basename(p)] = [x for x in (slip_leg(t, d) for t in d.get("legs") or []) if x]
+    return out
+
+
 def legs(folder):
     seen, out = set(), []
     for p in sorted(glob.glob(os.path.join(folder, "ticket_script*.json"))):
@@ -308,6 +343,12 @@ def legs(folder):
             continue
         for L in rows:
             L = with_label_fields(L)
+            key = leg_key(L)
+            if key and key not in seen and L.get("lg") in SPORT:
+                seen.add(key)
+                out.append(L)
+    for rows in slips(folder).values():
+        for L in rows:
             key = leg_key(L)
             if key and key not in seen and L.get("lg") in SPORT:
                 seen.add(key)
@@ -349,8 +390,10 @@ def ticket_lines(folder, state_of):
                 rows = json.load(f)
         except (OSError, ValueError):
             continue
-        st = [state_of.get(leg_key(L), "") for L in rows]
+        st = [state_of.get(leg_key(with_label_fields(L)), "") for L in rows]
         out.append(f"{name}{'' if name in now else ' (replaced)'}: {tally(st)}")
+    for name, rows in slips(folder).items():
+        out.append(f"{name} (user's slip): {tally([state_of.get(leg_key(L), '') for L in rows])}")
     return out
 
 
