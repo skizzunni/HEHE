@@ -74794,11 +74794,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Aaron Gordon",
   "p": 0.7641,
   "p_fair": 0.855,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 7.0
  },
  "nba:401937114|n:brandin podziemski|Pts + Ast|15+": {
   "aid": null,
@@ -74810,11 +74812,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Brandin Podziemski",
   "p": 0.7547,
   "p_fair": 0.8106,
   "price": "-380",
-  "status": "open"
+  "status": "won",
+  "value": 30.0
  },
  "nba:401937114|n:draymond green|Assists|4+": {
   "aid": null,
@@ -74826,11 +74830,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Draymond Green",
   "p": 0.8518,
   "p_fair": 0.8694,
   "price": "-770",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401937114|n:jamal murray|Points|15+": {
   "aid": null,
@@ -74842,11 +74848,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Jamal Murray",
   "p": 0.8496,
   "p_fair": 0.8763,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 17.0
  },
  "nba:401937114|n:nikola jokic|Pts + Reb + Ast|35+": {
   "aid": null,
@@ -74858,11 +74866,13 @@
   "league": "nba",
   "line": "35+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Nikola Jokic",
   "p": 0.8504,
   "p_fair": 0.8428,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 30.0
  },
  "nba:401937114|n:nikola jokic|Rebounds|8+": {
   "aid": null,
@@ -74874,11 +74884,13 @@
   "league": "nba",
   "line": "8+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Nikola Jokic",
   "p": 0.8511,
   "p_fair": 0.9103,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 5.0
  },
  "nba:401937114|n:stephen curry|Points|10+": {
   "aid": null,
@@ -74889,11 +74901,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Stephen Curry",
   "p": 0.8723,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 23.0
  },
  "nba:401937114|n:stephen curry|Reb + Ast|5+": {
   "aid": null,
@@ -74905,11 +74919,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Stephen Curry",
   "p": 0.8531,
   "p_fair": 0.8778,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401937115|n:ace bailey|Rebounds|4+": {
   "aid": null,
