@@ -247,6 +247,9 @@ def notes(legs):
     return out + ml_reason_notes(legs) + streak_notes(legs) + total_notes(legs)
 
 
+MAX_SCRIPT_LEGS = 6
+
+
 def check(folder):
     """{ticket file: [broken rules]} for every hand-built ticket in the folder (one-game scripts skipped).
     Dec 6: was ticket_script* only -- a combined or window ticket saved under any other name (the Dec 6
@@ -278,6 +281,10 @@ def check(folder):
             b += [f"rule 39: touchdown leg ({L.get('label', '?')}) is never a floor leg"
                   for L in legs if L.get("floor") is True and ("touchdown" in str(L.get("market") or "").lower()
                                                                or re.search(r"\b(TD|TDs|touchdown)\b", str(L.get("label") or ""), re.I))]
+            # Dec 11 (cushion_study --band, 784 props): floor legs at -186..-400 won 61 of 82, about 1 in 4
+            # still misses, so each extra leg costs the ticket -- the script ticket is the BEST 3-6 legs
+            if len(legs) > MAX_SCRIPT_LEGS:
+                b += [f"rule 39: {len(legs)} legs on the script ticket -- keep the best {MAX_SCRIPT_LEGS} (floor legs miss about 1 in 4 at this price)"]
         if b:
             res[name] = b
     return res

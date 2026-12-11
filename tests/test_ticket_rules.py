@@ -173,6 +173,19 @@ class UfcRules(unittest.TestCase):
             got = R.check(d)
         self.assertTrue(any("has no FanDuel price" in x for x in got["ticket_script.json"]))
 
+    def test_rule39_leg_cap(self):
+        leg = {"lg": "nhl", "id": "1", "kind": "ml", "team": "DAL", "label": "Dallas ML -198", "price": "-198"}
+        for n, want in ((6, False), (7, True)):
+            legs = [dict(leg, id=str(i), team=f"T{i}", label=f"T{i} ML -198") for i in range(n)]
+            with tempfile.TemporaryDirectory() as d:
+                for f in ("ticket_script.json", "ticket_safe.json"):
+                    with open(os.path.join(d, f), "w") as fh:
+                        json.dump(legs, fh)
+                got = R.check(d)
+            cap = [x for x in got.get("ticket_script.json", []) if "legs on the script ticket" in x]
+            self.assertEqual(bool(cap), want)
+            self.assertFalse(any("legs on the script ticket" in x for x in got.get("ticket_safe.json", [])))
+
     def test_big_receiving_note(self):
         legs = [{"lg": "nfl", "market": "Receiving Yards", "line": 40.0, "line_text": "40+", "label": "Kelce 40+ -182"},
                 {"lg": "nfl", "market": "Receiving Yards", "line": 25.0, "line_text": "25+", "label": "X 25+"},
