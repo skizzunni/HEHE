@@ -315,6 +315,19 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-10, user's 13-leg SGP, Vikings @ Patriots (MIN won 10-9; total 39.5, finished 19): 7 hit, 5 lost, 1 ungraded
+- **What we said:** checked every leg before kick-off; flagged Addison 30+ and Raridon 2+ as the weakest and said
+  Stevenson 50+ and the Patriots catches legs pull against a Vikings ML (NE behind = fewer runs).
+- **What happened:** one touchdown all game (Mason 3-yd run), five field goals. NE 193 total yards, 0 of 1 in the red
+  zone; MIN 3 of 13 on third down, 3 turnovers. Lost: Stevenson TD, Jefferson TD, Stevenson 50+ rush (34 on 13),
+  Mason 40+ rush (38), DeVito 15+ rush (3); Raridon 0 catches (not in the box score). Hit: MIN ML, Cousins 200+ (260),
+  Jefferson 70+ (83), Hockenson 40+ (48), Jones 30+ (31), Henry 20+ (43), Addison 30+ (60).
+- **What broke:** a 39.5 total said this was a low-scoring game, and six legs needed scoring or a big run game from
+  it: two touchdowns and four rushing/catch lines at the player's normal output. The receiving legs at floor lines
+  (Henry, Hockenson, Jefferson 70+ was the exception that held) and the QB yards hit; the run game and TDs did not.
+- **What changes:** rule 39 now flags any touchdown leg as never a floor leg (ticket_rules, test). For games with a
+  total under 42: no TD legs, and rushing lines only at the back's floor, not his average.
+
 ### 2026-12-10, evening 7-leg NBA+NFL ticket (v6, user asked for picks at 6:30 PM): 76ers ML -194 (lost 93-110 to DET): lost
 - **What we said:** Detroit without Cunningham, Duren, Prince, Reed, Green (official report); Embiid, Maxey, Edgecombe
   playing; PHI home 10-3. Risk: DET road 8-3, price near the -186 edge.
@@ -703,3 +716,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-10 21:55, hourly: 7-leg ticket lost on PHI ML (93-110); post-mortem written. candidates --ml Out lists now say which absences are OLD (missed the team's last 3) vs NEW, from box scores (recent_players/absence_age); tests.
 - 2026-12-10 22:55, hourly: the user's own slips were saved (user_slip*.json) but live_legs/postmortem_facts never read them -- 0b's "the user's own slips" had no tool. live_legs now parses slip lines ("X anytime TD", "X 2+ receptions", "X 30+ rec yds", "MIN ML") and tallies each slip; the ticket tally also reads label-only props (v6 showed 0 in while 4 had hit); tests. Live: SGP 6 in, 0 out, 7 to go at 10-9 MIN, 5:49 4th -- both TD legs, Stevenson 50+, Mason 40+, DeVito 15+ still need it.
 - 2026-12-10 23:55: user showed winning alt-line parlays (4+ rebounds, 15+ yards, 2+ receptions across 3-4 games) and asked for these. Rule 39 changed: props allowed on the script ticket as floor legs only (prop_hits clean, floor=true); ticket_rules updated with test; daily build prompt updated to build a floor-line parlay.
+- 2026-12-11 00:55, hourly: post-mortem for the user's 13-leg MIN@NE SGP (lost 5 legs in a 10-9 game: both TDs, three rushing lines, Raridon 0 catches). ticket_rules rule 39 now flags touchdown legs as never floor; test. Lakers ticket live, up 89-74 in the 3rd.

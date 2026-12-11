@@ -270,6 +270,11 @@ def check(folder):
         if name.startswith("ticket_script"):
             b += [f"rule 39: player prop on the script ticket ({L.get('label', '?')}) is not a floor leg -- run prop_hits and mark floor only if it clears"
                   for L in legs if (L.get("player") or L.get("kind") == "prop") and L.get("floor") is not True]
+            # a touchdown is never a floor leg, floor=true or not (Dec 10: the user's SGP lost both TD legs in a
+            # 10-9 game with one touchdown)
+            b += [f"rule 39: touchdown leg ({L.get('label', '?')}) is never a floor leg"
+                  for L in legs if L.get("floor") is True and ("touchdown" in str(L.get("market") or "").lower()
+                                                               or re.search(r"\b(TD|TDs|touchdown)\b", str(L.get("label") or ""), re.I))]
         if b:
             res[name] = b
     return res
