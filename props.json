@@ -17566,6 +17566,22 @@
   "status": "won",
   "value": 7.0
  },
+ "nba:401909456|n:deaaron fox|Pts + Reb + Ast|15+": {
+  "aid": null,
+  "date": "2026-12-11",
+  "edge": 1.2,
+  "gid": "nba:401909456",
+  "imp": 0.9167,
+  "label": "De'Aaron Fox: 15+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "15+",
+  "market": "Pts + Reb + Ast",
+  "name": "De'Aaron Fox",
+  "p": 0.8543,
+  "p_fair": 0.928,
+  "price": "-1100",
+  "status": "open"
+ },
  "nba:401909456|n:mitchell robinson|Rebounds|4+": {
   "aid": null,
   "date": "2026-12-11",
@@ -17628,6 +17644,22 @@
   "p": 0.8461,
   "p_fair": 0.8927,
   "price": "-1200",
+  "status": "open"
+ },
+ "nba:401909456|n:stephon castle|Pts + Reb + Ast|20+": {
+  "aid": null,
+  "date": "2026-12-11",
+  "edge": -0.5,
+  "gid": "nba:401909456",
+  "imp": 0.9167,
+  "label": "Stephon Castle: 20+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "20+",
+  "market": "Pts + Reb + Ast",
+  "name": "Stephon Castle",
+  "p": 0.8543,
+  "p_fair": 0.9124,
+  "price": "-1100",
   "status": "open"
  },
  "nba:401909456|n:stephon castle|Threes Made|1+": {
@@ -74835,6 +74867,7 @@
   "p": 0.8518,
   "p_fair": 0.8694,
   "price": "-770",
+  "rechecked": "ungradable",
   "status": "ungradable",
   "void_why": "schema_error"
  },
@@ -75208,11 +75241,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Ayo Dosunmu",
   "p": 0.8563,
   "p_fair": 0.8916,
   "price": "-1400",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nba:401937116|n:darius acuff|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -75224,11 +75259,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Darius Acuff Jr.",
   "p": 0.8504,
   "p_fair": 0.8791,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 44.0
  },
  "nba:401937116|n:deandre hunter|Pts + Ast|10+": {
   "aid": null,
@@ -75240,11 +75277,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "De'Andre Hunter",
   "p": 0.8482,
   "p_fair": 0.924,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 26.0
  },
  "nba:401937116|n:domantas sabonis|Points|5+": {
   "aid": null,
@@ -75255,11 +75294,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Domantas Sabonis",
   "p": 0.8723,
   "price": "-9000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401937116|n:domantas sabonis|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -75271,11 +75312,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Domantas Sabonis",
   "p": 0.8575,
   "p_fair": 0.9135,
   "price": "-1100",
-  "status": "open"
+  "status": "lost",
+  "value": 19.0
  },
  "nba:401937116|n:jaden mcdaniels|Assists|2+": {
   "aid": null,
@@ -75287,11 +75330,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Jaden McDaniels",
   "p": 0.8422,
   "p_fair": 0.8461,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401937116|n:jaden mcdaniels|Pts + Ast|15+": {
   "aid": null,
@@ -75303,11 +75348,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Jaden McDaniels",
   "p": 0.8482,
   "p_fair": 0.874,
   "price": "-800",
-  "status": "open"
+  "status": "lost",
+  "value": 14.0
  },
  "nba:401937116|n:jaden mcdaniels|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -75319,11 +75366,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Jaden McDaniels",
   "p": 0.8504,
   "p_fair": 0.8876,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 19.0
  },
  "nba:401937116|n:jonathan kuminga|Points|10+": {
   "aid": null,
@@ -75335,11 +75384,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Jonathan Kuminga",
   "p": 0.8496,
   "p_fair": 0.9041,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 9.0
  },
  "nba:401937116|n:rudy gobert|Points|5+": {
   "aid": null,
@@ -75351,11 +75402,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Rudy Gobert",
   "p": 0.8496,
   "p_fair": 0.9523,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 11.0
  },
  "nba:401937116|n:rudy gobert|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -75367,11 +75420,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Rudy Gobert",
   "p": 0.8504,
   "p_fair": 0.9115,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 25.0
  },
  "nba:401937116|n:terrence shannon|Points|10+": {
   "aid": null,
@@ -75383,11 +75438,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Terrence Shannon Jr.",
   "p": 0.8456,
   "p_fair": 0.896,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401938680|n:ausar thompson|Reb + Ast|10+": {
   "aid": null,
