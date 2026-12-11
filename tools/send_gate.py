@@ -388,6 +388,9 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     out += questionable_case_flags(legs, summary)
     out += (goalies or (lambda legs, day: goalie_flags(legs, day, summary)))(legs, _day(path))
     out += why_flags(legs)
+    # Dec 11 audit D: rule 39 (floor legs, price saved, 6-leg cap) lived only in ticket_rules.check, so
+    # gambly_link's gate passed a script ticket with unmarked props
+    out += [x for x in ticket_rules.check(path).get(os.path.basename(path), []) if x not in out]
     return out
 
 

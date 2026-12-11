@@ -198,6 +198,19 @@ class GateTest(unittest.TestCase):
                 self.assertEqual(G.main(["send_gate.py", ok], logs, NOINJ, NOG), 0)
                 self.assertEqual(G.main(["send_gate.py", bad, ok], logs, NOINJ, NOG), 1)
 
+    def test_gate_runs_rule39_on_script_tickets(self):
+        prop = dict(SOG, id="9", why="x")
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "ticket_script.json")
+            with open(p, "w") as f:
+                json.dump([prop], f)
+            flags = G.gate(p, lambda p: [], NOINJ, NOG)
+            self.assertTrue(any(x.startswith("rule 39") and "not a floor leg" in x for x in flags))
+            q = os.path.join(d, "other.json")
+            with open(q, "w") as f:
+                json.dump([prop], f)
+            self.assertFalse(any(x.startswith("rule 39") for x in G.gate(q, lambda p: [], NOINJ, NOG)))
+
     def test_folder_uses_current_tickets_only(self):
         with tempfile.TemporaryDirectory() as d:
             for n in ("ticket_script_night.json", "ticket_script_night_v2.json"):

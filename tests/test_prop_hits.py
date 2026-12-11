@@ -131,6 +131,18 @@ class PropHits(unittest.TestCase):
         self.assertAlmostEqual(H.attempt_model(log, "2"), 0.66304, places=4)
         self.assertIsNone(H.attempt_model({"names": ["points"]}, "2"))
 
+    def test_floor_leg_without_price_still_gets_cushion_check(self):
+        def get(url):
+            return {"items": [{"id": "7", "displayName": "X", "league": "nfl"}]} if "search" in url else {}
+        orig = H.values
+        try:
+            # 10 of 12 at 200+ (83%), the Dec 10 Jefferson shape
+            H.values = lambda log, stat: [("d", 250.0)] * 10 + [("d", 150.0)] * 2
+            self.assertNotIn("NO CUSHION", H.report("nfl", "X", "passingYards", 200, get=get))
+            self.assertIn("NO CUSHION", H.report("nfl", "X", "passingYards", 200, get=get, floor=True))
+        finally:
+            H.values = orig
+
     def test_whole_line_over_checks_the_average_too(self):
         def mk(_):
             def get(url):

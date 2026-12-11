@@ -17,6 +17,7 @@ points, totalRebounds, assists, threePointFieldGoalsMade-... for NBA). A line
 with .5 is "over the line"; a whole number N is "N or more" (FanDuel's 1+/3+).
 """
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -138,7 +139,7 @@ def hits(vals, line, under=False):
     return sum(ok(v) for v in vals), len(vals)
 
 
-def report(lg, name, stat, line, price=None, under=False, get=_get):
+def report(lg, name, stat, line, price=None, under=False, get=_get, floor=False):
     pid = find(lg, name, get)
     if not pid:
         return f"{name}: not found in ESPN {lg}"
@@ -178,7 +179,9 @@ def report(lg, name, stat, line, price=None, under=False, get=_get):
                 # build check (e), Dec 6 post-mortem: VanVleet 2+ -330 read 9/10 in the log but the model
                 # said 77% against 77% implied -- no room -- and he went 1 for 6
                 s += " -- NO MODEL ROOM: the shot model is not above the price (build check e)"
-    if not under and price is not None and n >= 10:
+    # Dec 11 audit D: a floor leg saved without its price skipped this check, so the sent Dec 10 ticket's
+    # Cousins 200+ (season 86%) and Jefferson 40+ (83%) read "every prop leg clears" -- floor is a log test
+    if not under and (price is not None or floor) and n >= 10:
         # Dec 8 cushion rule (README, tools/cushion_study.py): at -186..-400, props whose line sat above the
         # player's bad night (2nd-lowest of the last 10) or that his season cleared under 90% of the time won
         # 461/646, short of their price in both date halves; legs with the cushion ran level with it
@@ -241,7 +244,8 @@ def ticket(path, get=_get):
             continue
         under = is_under(L)
         try:
-            out.append(report(L["lg"], L["player"], stat, L["line"], L.get("price"), under, get))
+            out.append(report(L["lg"], L["player"], stat, L["line"], L.get("price"), under, get,
+                              floor=L.get("floor") is True or os.path.basename(path).startswith("ticket_script")))
         except Exception as e:                    # one dead feed: say so, keep going
             out.append(f"{L['player']}: check failed ({type(e).__name__})")
     return out
