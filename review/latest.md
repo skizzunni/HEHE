@@ -58,7 +58,7 @@ Next UFC card 2026-12-12 (13 fights priced, 3 close): Damian Pinas 89%; Cody Had
 Props priced -2500 or shorter, by half: 194/210 (92.4% vs 87.4% stated, z +2.2) then 204/210 (97.1% vs 87.2% stated, z +4.3) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING props ufc Goes the distance (No side only): 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 62.1% hit vs 79.1% stated on 29 (by half 10/15 then 8/14, 67% / 57% vs 80% / 78% stated; short in both halves); all 1148 saved NFL prop lines 871/1148 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
-Board sweep: 0-0, 22 open -- still clean.
+Board sweep: 0-0, 23 open -- still clean.
 Why picks lost (14 days): favourite lost 60, close game 55, upset 21, coin flip 21, blowout 17, price moved against it 15, drawn 10.
 Yesterday (2026-12-10): board 52-23, sweep broken by uecl Braga or draw at 78%; 22.7 losses expected, 23 came in (52% chance of that many or more); tickets: ladder lost, 10-leg cashed, 2x every-game cashed.
 - LOST uecl Braga or draw at 78% (-500), Braga 0 - SK Brann 1: margin 1 · the book had my side favoured too · called at 78% · upset · close game; picks like it: 12 of 12 (100% vs 80% stated)
