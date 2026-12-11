@@ -383,12 +383,30 @@ def ufc_refresh(event, run=None, picks_path=PICKS, card_path=None):
             for k, v in ((P.get(str(event)) or {}).get("_link_legs") or {}).items()}
 
 
+def gate_flags(path, gate=None):
+    """send_gate's flag lines for a ticket file ([] when it clears)."""
+    if gate is None:
+        import send_gate
+        gate = send_gate.gate
+    return list(gate(path))
+
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__)
         return 2
     cmd = argv[1]
     if cmd == "ticket":
+        # Dec 10: a rushed 7-leg ticket got its link without send_gate ever running (it would
+        # have flagged rule 13, four legs from one NFL game). The link now waits on the gate;
+        # --force (the user asked for that ticket as is) builds it anyway and prints the flags.
+        flags = gate_flags(argv[2])
+        if flags:
+            for x in flags:
+                print("gate: " + x)
+            if "--force" not in argv:
+                print("no link: send_gate flagged the ticket -- fix it, or --force when the user asked for it as is")
+                return 1
         url, why = ticket(argv[2])
     elif cmd == "ufc":
         url, why = ufc(argv[2], argv[3], argv[4:])

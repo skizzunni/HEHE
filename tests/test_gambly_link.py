@@ -232,5 +232,30 @@ class GamblyLink(unittest.TestCase):
         self._tmp(go)
 
 
+class GateFirstTest(unittest.TestCase):
+    """Dec 10: a ticket link was built without send_gate running."""
+
+    def _run(self, flags, argv):
+        made = []
+        old_gate, old_ticket = G.gate_flags, G.ticket
+        G.gate_flags = lambda path: flags
+        G.ticket = lambda path: made.append(path) or ("https://gambly.com/share-bet/x", "")
+        try:
+            return G.main(argv), made
+        finally:
+            G.gate_flags, G.ticket = old_gate, old_ticket
+
+    def test_flagged_ticket_gets_no_link(self):
+        rc, made = self._run(["rule 13: 4 legs from one nfl game"], ["g", "ticket", "t.json"])
+        self.assertEqual((rc, made), (1, []))
+
+    def test_force_builds_and_clear_builds(self):
+        self.assertEqual(self._run(["rule 13"], ["g", "ticket", "t.json", "--force"]), (0, ["t.json"]))
+        self.assertEqual(self._run([], ["g", "ticket", "t.json"]), (0, ["t.json"]))
+
+    def test_gate_flags_uses_gate(self):
+        self.assertEqual(G.gate_flags("t.json", gate=lambda p: iter(["x " + p])), ["x t.json"])
+
+
 if __name__ == "__main__":
     unittest.main()
