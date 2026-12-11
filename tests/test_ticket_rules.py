@@ -166,6 +166,12 @@ class UfcRules(unittest.TestCase):
             got = R.check(d)
         self.assertEqual([x for x in got["ticket_script.json"] if x.startswith("rule 39")],
                          ["rule 39: touchdown leg (X anytime TD +120) is never a floor leg"])
+        legs[1].pop("price")
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "ticket_script.json"), "w") as f:
+                json.dump(legs, f)
+            got = R.check(d)
+        self.assertTrue(any("has no FanDuel price" in x for x in got["ticket_script.json"]))
 
     def test_big_receiving_note(self):
         legs = [{"lg": "nfl", "market": "Receiving Yards", "line": 40.0, "line_text": "40+", "label": "Kelce 40+ -182"},

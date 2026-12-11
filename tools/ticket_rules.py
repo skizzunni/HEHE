@@ -270,6 +270,9 @@ def check(folder):
         if name.startswith("ticket_script"):
             b += [f"rule 39: player prop on the script ticket ({L.get('label', '?')}) is not a floor leg -- run prop_hits and mark floor only if it clears"
                   for L in legs if (L.get("player") or L.get("kind") == "prop") and L.get("floor") is not True]
+            # Dec 11: the Dec 10 floor legs were saved without prices, so cushion_study --tickets could not score them
+            b += [f"rule 39: floor leg ({L.get('label', '?')}) has no FanDuel price saved -- add it so the leg can be scored"
+                  for L in legs if L.get("floor") is True and not str(L.get("price") or "").strip()]
             # a touchdown is never a floor leg, floor=true or not (Dec 10: the user's SGP lost both TD legs in a
             # 10-9 game with one touchdown)
             b += [f"rule 39: touchdown leg ({L.get('label', '?')}) is never a floor leg"
