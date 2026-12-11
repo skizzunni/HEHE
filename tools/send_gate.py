@@ -420,6 +420,40 @@ def _day(path):
     return f"{dt.date.today().year}-{mon:02d}-{m.group(2)}"
 
 
+def total_hit_flags(legs, summary=_summary, note_fn=None):
+    """NBA/NHL team-total and game-total legs whose season or last-10 count is under the price
+    (team_total_hits.line_note). Dec 11: every SA@BOS alt under and the LA/PHI/CAR team totals were SHORT."""
+    if note_fn is None:
+        import team_total_hits
+        note_fn = team_total_hits.line_note
+    out = []
+    for L in legs:
+        if L.get("lg") not in ("nba", "nhl") or L.get("player") or L.get("kind") == "prop":
+            continue
+        text = str(L.get("label") or "")
+        if not re.search(r"\b(Over|Under)\b", text):
+            continue
+        if price := str(L.get("price") or "").strip():
+            if not re.search(r"[+-]\d{3,4}\s*$", text):
+                text = f"{text} {price}"
+        game = L.get("game") or ""
+        if not game and L.get("id"):
+            try:
+                hdr = (summary(L["lg"], str(L["id"]).split(":")[-1]) or {}).get("header") or {}
+                cs = ((hdr.get("competitions") or [{}])[0]).get("competitors") or []
+                names = {c.get("homeAway"): (c.get("team") or {}).get("displayName") for c in cs}
+                game = f"{names.get('away')} @ {names.get('home')}"
+            except Exception:
+                game = ""
+        try:
+            n = note_fn(L["lg"], game, text)
+        except Exception:
+            n = ""
+        if " -- SHORT" in n:
+            out.append(f"total: {L.get('label')} -- season count under the price{n}")
+    return out
+
+
 def with_player(legs):
     """Legs with player/market/line filled from the label for props saved label-only ("Tyrese Maxey: 15+
     Points"). Dec 11 audit E: the Dec 10 v6 props carried no player field, so the status (Out / Questionable)
@@ -447,6 +481,7 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     out += low_total_flags(legs, summary)
     out += questionable_case_flags(legs, summary)
     out += (goalies or (lambda legs, day: goalie_flags(legs, day, summary)))(legs, _day(path))
+    out += total_hit_flags(legs, summary)
     out += why_flags(legs)
     # Dec 11 audit D: rule 39 (floor legs, price saved, 6-leg cap) lived only in ticket_rules.check, so
     # gambly_link's gate passed a script ticket with unmarked props

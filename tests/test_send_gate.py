@@ -228,6 +228,20 @@ class GateTest(unittest.TestCase):
         flags = G.status_flags(L, lambda lg, gid: {"injuries": []}, league_fn=lambda lg: rows)
         self.assertEqual(flags, ["status: Jayden Quaintance: 4+ Rebounds -- Jayden Quaintance is Out: off the ticket"])
 
+    def test_total_hit_flags(self):
+        legs = [{"lg": "nhl", "id": "1", "kind": "total", "label": "Carolina Hurricanes Alt Total Goals: Over 3.5", "price": "-196",
+                 "game": "New York Islanders @ Carolina Hurricanes"},
+                {"lg": "nhl", "id": "1", "kind": "ml", "label": "CAR ML -430"}]
+        seen = []
+
+        def note(lg, game, text):
+            seen.append((game, text))
+            return " (season 18 of 30 -- SHORT: x)" if "Over 3.5" in text else ""
+        flags = G.total_hit_flags(legs, lambda lg, gid: {}, note)
+        self.assertEqual(len(flags), 1)
+        self.assertIn("Carolina Hurricanes Alt Total Goals: Over 3.5", flags[0])
+        self.assertEqual(seen[0], ("New York Islanders @ Carolina Hurricanes", "Carolina Hurricanes Alt Total Goals: Over 3.5 -196"))
+
     def test_folder_uses_current_tickets_only(self):
         with tempfile.TemporaryDirectory() as d:
             for n in ("ticket_script_night.json", "ticket_script_night_v2.json"):
