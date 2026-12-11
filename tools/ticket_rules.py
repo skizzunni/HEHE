@@ -264,10 +264,12 @@ def check(folder):
         except (OSError, ValueError):
             continue
         b = broken(legs)
-        # rule 39 (Dec 9): our own prop legs went 54/95 (57% vs 65% priced) -- the script ticket sends none
+        # rule 39 (Dec 9, changed Dec 10 night at the user's ask: "Make these for me" -- floor-line prop
+        # parlays). A prop on the script ticket must be a FLOOR leg: marked floor=true only after
+        # prop_hits clears it (no SHORT / NO CUSHION / THIN / SMALL SAMPLE); send_gate re-runs prop_hits.
         if name.startswith("ticket_script"):
-            b += [f"rule 39: player prop on the script ticket ({L.get('label', '?')}) -- props are off until one beats its price"
-                  for L in legs if L.get("player") or L.get("kind") == "prop"]
+            b += [f"rule 39: player prop on the script ticket ({L.get('label', '?')}) is not a floor leg -- run prop_hits and mark floor only if it clears"
+                  for L in legs if (L.get("player") or L.get("kind") == "prop") and L.get("floor") is not True]
         if b:
             res[name] = b
     return res

@@ -70,11 +70,13 @@ have picked it, you shouldn't have added it."
    on a 10+ underdog won 122/155 then 128/163 (78.7% / 78.5% vs 84% stated); on a 10+ favourite 85% / 80% vs 84%;
    everything else at the price. send_gate.blowout_flags (checklist item 4) now stops it, at the final check too,
    on the current spread -- so a star ruled Out that turns his team into a 10+ dog takes his teammates' overs off.
-39. **No player props on the script ticket for now** (Dec 9, user: "the record is still bad ... improve it much
-   better"). Every graded leg we sent: props 54/95 (57% vs 65% priced) -- NBA 56%, NFL 57%, NHL 58%, short in
-   every league -- while moneylines went 17/23 (74% vs 70%). The cushion did not fix it (passes 4/7, fails 13/19).
-   Tickets are moneylines, spreads and totals that pass rules 15/32/36/37 until a prop rule beats its price on our
-   own legs over two separate stretches. The board still shows props; this is about what we send.
+39. **Props on the script ticket only as FLOOR legs** (changed Dec 10 night; user, showing winning alt-line
+   parlays: "Make these for me"). Was: no props at all (Dec 9: our sent prop legs went 54/95, 57% vs 65% priced,
+   and the cushion passed 4/7). Now a prop goes on only when prop_hits clears it -- line at or below the player's
+   bad-night number, full season 90%+, no SHORT / NO CUSHION / THIN / SMALL SAMPLE -- and the leg is saved with
+   floor=true (ticket_rules rule 39 flags any prop without it). Dec 10 evening: six floor legs went 6/6 (Maxey
+   15+, Embiid 10+, Reaves 15+, Cousins 200+, Jefferson 40+, Henry 20+); the ticket died on a moneyline. Touchdowns
+   and lines at a player's normal output are not floor legs. Watch: re-count our floor legs weekly against price.
 40. **An ESPN/BPI edge is not a case** (Dec 9 hourly). 345 college favourites at -186..-400: when ESPN's pre-game
    chance sat 5+ points above the price they won 66.7% then 70.3% vs 70-72% priced -- no better than the rest.
    A Strong college pick needs a game reason (matchup, absences, rest, form against real teams); "BPI 83 vs 77
@@ -700,3 +702,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-10 20:55, hourly: live_legs (and postmortem_facts, which grades through it) read every label-only prop on the 7-leg ticket as "not tracked" -- a lost prop would never have reached a post-mortem. legs() now fills player/market/line from the label (prop_hits.from_label); live now: Maxey 17 HIT, Embiid 14 HIT, Cousins 110 at half-way, Jefferson 20, PHI trailing 75-92 early 4th; tests.
 - 2026-12-10 21:55, hourly: 7-leg ticket lost on PHI ML (93-110); post-mortem written. candidates --ml Out lists now say which absences are OLD (missed the team's last 3) vs NEW, from box scores (recent_players/absence_age); tests.
 - 2026-12-10 22:55, hourly: the user's own slips were saved (user_slip*.json) but live_legs/postmortem_facts never read them -- 0b's "the user's own slips" had no tool. live_legs now parses slip lines ("X anytime TD", "X 2+ receptions", "X 30+ rec yds", "MIN ML") and tallies each slip; the ticket tally also reads label-only props (v6 showed 0 in while 4 had hit); tests. Live: SGP 6 in, 0 out, 7 to go at 10-9 MIN, 5:49 4th -- both TD legs, Stevenson 50+, Mason 40+, DeVito 15+ still need it.
+- 2026-12-10 23:55: user showed winning alt-line parlays (4+ rebounds, 15+ yards, 2+ receptions across 3-4 games) and asked for these. Rule 39 changed: props allowed on the script ticket as floor legs only (prop_hits clean, floor=true); ticket_rules updated with test; daily build prompt updated to build a floor-line parlay.
