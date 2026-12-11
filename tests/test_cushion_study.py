@@ -32,6 +32,20 @@ class Rows(unittest.TestCase):
         self.assertIsNone(CS.passes([12] * 5, 10))
 
 
+class StrictAndHeavy(unittest.TestCase):
+    def test_strict_needs_lowest_and_95(self):
+        self.assertIsNone(CS.strict([9] * 9, 5))
+        self.assertTrue(CS.strict([6] * 20, 5))
+        self.assertFalse(CS.strict([6] * 9 + [4] + [6] * 10, 5))         # lowest of last 10 under the line
+        self.assertFalse(CS.strict([6] * 10 + [4] * 2, 5))               # season 10 of 12, under 95%
+
+    def test_heavy_rows_only_past_400(self):
+        props = {str(i): dict(league="nba", status="won", line="5+", market=m, price=p, name="X", date="2026-11-01")
+                 for i, (p, m) in enumerate((("-300", "Points"), ("-500", "Points"), ("-1500", "Points")))}
+        got = [x["price"] for x in CS.rows(props, heavy=True) if x["market"] in CS.prop_hits.MARKET["nba"]]
+        self.assertEqual(got, ["-500"] if "Points" in CS.prop_hits.MARKET["nba"] else [])
+
+
 class TicketCheck(unittest.TestCase):
     def test_counts_passes_and_fails(self):
         logs = {"A": [("2026-11-%02d" % (i + 1), 30) for i in range(12)],      # always 30: passes 20+

@@ -9,6 +9,7 @@ the implied price), z per half. Adopt only if ahead in both halves.
     python3 tools/cushion_study.py [--band]      # --band: only -186..-400, the ticket window
     python3 tools/cushion_study.py --prop-locks  # only the board's Prop Locks legs (Dec 8)
     python3 tools/cushion_study.py --tickets     # the script tickets' own sent prop overs (Dec 9 audit A)
+    python3 tools/cushion_study.py --heavy       # -401..-1200 legs, cushion and STRICT cuts (Dec 11)
     python3 tools/cushion_study.py --nfl         # NFL overs, bad night = 2nd-lowest of the last 6 (Dec 8)
 """
 import json
@@ -66,7 +67,7 @@ def log_for(lg, name, get):
     return log
 
 
-def rows(props, band=False, locks_only=False, leagues=("nba", "nhl")):
+def rows(props, band=False, locks_only=False, leagues=("nba", "nhl"), heavy=False):
     out = []
     for x in props.values():
         if locks_only and not x.get("prop_lock"):
@@ -76,7 +77,7 @@ def rows(props, band=False, locks_only=False, leagues=("nba", "nhl")):
         if x.get("league") not in leagues or x.get("status") not in ("won", "lost"):
             continue
         a = american(x.get("price"))
-        if a is None or (band and not -400 <= a <= -186):
+        if a is None or (band and not -400 <= a <= -186) or (heavy and not -1200 <= a < -400):
             continue
         if x.get("market") not in prop_hits.MARKET[x["league"]]:
             continue
@@ -84,8 +85,17 @@ def rows(props, band=False, locks_only=False, leagues=("nba", "nhl")):
     return out
 
 
-def study(props, get=prop_hits._get, band=False, locks_only=False, leagues=("nba", "nhl"), last=10):
-    rs = rows(props, band, locks_only, leagues)
+def strict(prior, n_need, last=10):
+    """Rule 39's stricter cut (prop_hits STRICT FLOOR): the LOWEST of the last 10 reaches the line
+    and the season clears it 95%+."""
+    if len(prior) < last:
+        return None
+    return min(prior[:last]) >= n_need and sum(v >= n_need for v in prior) / len(prior) >= 0.95
+
+
+def study(props, get=prop_hits._get, band=False, locks_only=False, leagues=("nba", "nhl"), last=10,
+          heavy=False, strict_cut=False):
+    rs = rows(props, band, locks_only, leagues, heavy)
     dates = sorted(x["date"] for x in rs)
     cut = dates[len(dates) // 2] if dates else ""
     tally = {}                           # (half, passes) -> [won, n, expected, var]
@@ -98,7 +108,7 @@ def study(props, get=prop_hits._get, band=False, locks_only=False, leagues=("nba
             continue
         prior = [v for d, v in vals if d and d < x["date"]]
         try:
-            ok = passes(prior, need(x["line"]), last=last)
+            ok = strict(prior, need(x["line"]), last) if strict_cut else passes(prior, need(x["line"]), last=last)
         except ValueError:
             continue
         if ok is None:
@@ -238,6 +248,12 @@ if __name__ == "__main__":
     if "--prop-locks" in sys.argv:
         print("== Prop Locks legs only")
         print(fmt(*study(props, locks_only=True)))
+        sys.exit(0)
+    if "--heavy" in sys.argv:
+        # Dec 11: the only clean floors on a one-game NBA night sat at -670..-1000, past rule 15's -400
+        for sc in (False, True):
+            print("== -401..-1200, " + ("STRICT cut (lowest of last 10, season 95%+)" if sc else "cushion cut"))
+            print(fmt(*study(props, heavy=True, strict_cut=sc)))
         sys.exit(0)
     for band in ((True,) if "--band" in sys.argv else (False, True)):
         print("== " + ("-186..-400 only" if band else "all prices"))
