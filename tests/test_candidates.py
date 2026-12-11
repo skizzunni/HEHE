@@ -162,6 +162,12 @@ class CushionModeTest(unittest.TestCase):
         self.assertFalse(C.in_window("nba", dict(price="-1800", line="30+", market="Pts + Reb + Ast"), C.CUSHION_FLOOR))
         self.assertTrue(C.in_window("nba", dict(price="-300", line="20+", market="Points")))
 
+    def test_heavy_note(self):
+        self.assertIn("PAST -400", C.heavy_note("-670"))
+        self.assertEqual(C.heavy_note("-400"), "")
+        self.assertEqual(C.heavy_note("-250"), "")
+        self.assertEqual(C.heavy_note("x"), "")
+
 
 class MoneylineModeTest(unittest.TestCase):
     """Dec 8: --ml lists window moneylines with NEAR EDGE and the NHL goalie state."""

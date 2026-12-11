@@ -100,6 +100,12 @@ def room(text, price):
     return min(h / n, h10 / n10) - H.implied(price)
 
 
+def heavy_note(price):
+    """' (PAST -400 ...)' for a line shorter than rule 15's -400 (Dec 11 cushion_study --heavy)."""
+    p = _price(price)
+    return " (PAST -400: short of its price in both halves, not a ticket leg)" if p is not None and p < T.FILLER else ""
+
+
 def check(L, report=H.report, summary=G._summary):
     """'' when the leg passes roster, log, status and blowout, else the first reason it does not."""
     if L.get("roster") is not None and not L.get("team"):
@@ -634,8 +640,9 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
     who = argv[argv.index("--player") + 1].lower() if "--player" in argv else None
     floor = CUSHION_FLOOR if "--cushion" in argv else None
     if floor:
-        print(f"--cushion: lines from {CUSHION_FLOOR} to {T.MID}, past rule 15's {T.FILLER} -- the user's call; "
-              "cushion legs past -400 won 358/426 against about 88% priced (README 2026-12-08)")
+        print(f"--cushion: lines from {CUSHION_FLOOR} to {T.MID}, past rule 15's {T.FILLER} -- NOT ticket legs: "
+              "floor legs at -401..-1200 ran short of their price in both halves, the strict cut too "
+              "(178/213, 84% vs ~90% priced; README 2026-12-11 cushion_study --heavy)")
     if "--lines" in argv:
         import team_total_hits
         found = line_candidates(day, note_fn=team_total_hits.line_note)
@@ -716,7 +723,8 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
             if not why:
                 nt = " (team unknown: blowout check not run -- save team before send)" \
                     if lg == "nba" and not L.get("team") else ""
-                passed.append((L.get("room"), ("STRICT " if L.get("strict") else "") + L["label"] + near_edge(L["price"])
+                passed.append((L.get("room"), ("STRICT " if L.get("strict") else "") + L["label"] + heavy_note(L["price"])
+                               + near_edge(L["price"])
                                + G.near_blowout(L, summary) + nt + note, bool(L.get("strict"))))
             elif who:
                 print(f"   fails: {L['label']} -- {why}")
