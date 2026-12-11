@@ -13,10 +13,10 @@ Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 7
 Soccer or-draw picks by side: home 75% vs 74% stated on 664 (halves 78%, 72%); away 73% vs 73% stated on 330 (halves 73%, 73%). Straight wins: 68% vs 67% stated on 369; 72 of 119 losses were draws. With full price history: 79% vs 73% stated on 214 (halves 80% vs 73%, 78% vs 73%); older picks without it: 52% vs 59% on 155.
 NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Calgary Flames (away, played yesterday) v Philadelphia Flyers (rested) -- the board has the rested side; New York Islanders (away, played yesterday) v Carolina Hurricanes (rested) -- the board has the rested side. Board record so far: picks on the tired side 7/14 vs 57% stated; against the tired side 27/41 vs 62% stated.
 Soccer draws on the board: 23% of 1986 games; most in EFL3 41% of 37, AUS 39% of 31, JPN 31% of 89, URU 31% of 45, DEN 30% of 33 -- where a straight win most often loses to a draw.
-Locks by bet type, by half: win 88% then 69% (vs 82%, 77%); spread 89% then 90% (vs 84%, 84%); total 87% then 86% (vs 84%, 85%); team total 88% then 86% (vs 86%, 85%); prop 80% then 70% (vs 84%, 78%). Short in both halves: prop.
-Locks by league, by half: NBA 85% then 83% (vs 83%, 84%); NHL 90% then 89% (vs 87%, 86%); NCAAF 84% then 79% (vs 81%, 78%); NFL 82% then 77% (vs 83%, 80%). Short in both halves: NFL.
-Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 75% then 65% (vs 85%, 79%; 43 legs); NBA prop 82% then 74% (vs 84%, 77%; 58 legs) -- of 12 pairs; information only.
-Locks soccer vs US, by half: soccer 91% then 74% (vs 83%, 77%; z +1.3 / -0.4; 65 legs); US 86% then 84% (vs 84%, 84%; z +1.3 / +0.1; 944 legs).
+Locks by bet type, by half: win 89% then 66% (vs 82%, 76%); spread 89% then 89% (vs 84%, 84%); total 87% then 86% (vs 84%, 85%); team total 89% then 85% (vs 86%, 85%); prop 77% then 74% (vs 83%, 78%). Short in both halves: prop.
+Locks by league, by half: NBA 84% then 83% (vs 83%, 84%); NHL 90% then 89% (vs 87%, 86%); NCAAF 84% then 79% (vs 81%, 78%); NFL 81% then 79% (vs 83%, 80%). Short in both halves: NFL.
+Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 71% then 68% (vs 84%, 79%; 43 legs); NBA prop 80% then 76% (vs 84%, 77%; 58 legs) -- of 11 pairs; information only.
+Locks soccer vs US, by half: soccer 92% then 70% (vs 82%, 77%; z +1.5 / -0.9; 66 legs); US 86% then 84% (vs 84%, 84%; z +1.2 / +0.2; 944 legs).
 Locks totals by league and side, short in both halves: NBA overs 80% then 83% (vs 83%, 85%; 161 legs) -- of 6; information only.
 Prop Locks by league and market, by half: NBA Points 80/84 then 122/124 (95% / 98% vs 99% / 99%); NHL Shots on Goal 70/76 then 108/125 (92% / 86% vs 95% / 95%).
 NFL saved prop lines by market and price, by half: Receiving Yards past -400 107/122 then 94/114 (vs 105.0 / 97.1); Receiving Yards -350..-400 79/100 then 93/132 (vs 78.8 / 104.0); Receptions past -400 67/74 then 76/93 (vs 63.0 / 79.2); Rushing Yards past -400 40/45 then 33/41 (vs 38.2 / 34.9); Receptions -350..-400 26/34 then 36/45 (vs 26.0 / 35.1); Passing Yards past -400 26/32 then 33/37 (vs 27.3 / 31.5).
@@ -91,7 +91,7 @@ Yesterday (2026-12-10): board 52-23, sweep broken by uecl Braga or draw at 78%; 
 - LOST nba Denver Nuggets at 54% (-130), Denver Nuggets 117 - Golden State Warriors 142: margin 25 · the book had my side favoured too · called at 54% · coin flip · blowout; picks like it: 53 of 86 (62% vs 55% stated)
 - LOST nba Minnesota Timberwolves at 78% (-440), Minnesota Timberwolves 106 - Sacramento Kings 109: margin 3 · the book had my side favoured too · called at 78% · upset · close game; picks like it: 55 of 69 (80% vs 78% stated)
 - LOST nba Los Angeles Lakers at 68% (-243), Los Angeles Lakers 119 - Utah Jazz 120: margin 1 · the book had my side favoured too · called at 68% · favourite lost · close game; picks like it: 59 of 86 (69% vs 68% stated)
-Locks 2/11 won, 8 open; Best play top 2 (57%) open; lost: Hamburg SV or draw (Schalke 04 at Hamburg SV) Schalke 04 3 - Hamburg SV 1.
+Locks 2/11 won, 7 open; Best play top 2 (57%) open; lost: Hamburg SV or draw (Schalke 04 at Hamburg SV) Schalke 04 3 - Hamburg SV 1; Wrexham or draw (Wrexham at Bolton Wanderers) Wrexham 0 - Bolton Wanderers 1.
 Safe Locks 1/6 won, 5 open; Winners parlay top 2 (85%) open; Best play top 5 (64%) open.
 Ladder-consistency props (all time): 3657/4426 won (82.6%) vs 86.3% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 Props 4/4 vs 84.0% claimed.
