@@ -198,6 +198,10 @@ def player_points(summ, name):
     return None
 
 
+NO_STAT = ("CHECK: not in the final box score -- 0 if he played (an over LOST), void if he was inactive; "
+           "read the slip")
+
+
 def leg_state(leg, summ):
     status, final, scores, state = game(summ)
     share = None if final else elapsed(summ, leg.get("lg"))
@@ -247,7 +251,7 @@ def leg_state(leg, summ):
         st = stat if stat in NHL_KEYS else NHL_MARKET.get(leg.get("market"), "")
         got = nhl_stat(summ, leg.get("player"), st)
         if got is None:
-            return f"not in box score ({status})"
+            return f"{NO_STAT} ({status})" if final else f"not in box score ({status})"
         n, toi = got
         need = float(leg["line"])
         need = need if need == int(need) else int(need) + 1     # 2.5 shots = 3 or more
@@ -256,7 +260,8 @@ def leg_state(leg, summ):
     if kind == "prop" and leg.get("lg") in ("nfl", "ncaaf") and leg.get("market") in NFL_MARKET:
         n = nfl_stat(summ, leg.get("player"), leg.get("market"))
         if n is None:
-            return f"not in box score ({status})" if final or state != "pre" else f"not started ({status})"
+            return (f"{NO_STAT} ({status})" if final else f"not in box score ({status})" if state != "pre"
+                    else f"not started ({status})")
         need = float(leg["line"])
         unit = "TD" if leg.get("market") == "Anytime Touchdown Scorer" else leg.get("market").lower()
         if under:
@@ -268,7 +273,7 @@ def leg_state(leg, summ):
     if kind == "prop" and stat and all(p in KEYS for p in stat.split("+")):
         got = player_stat(summ, leg.get("player"), stat)
         if got is None:
-            return f"not in box score ({status})"
+            return f"{NO_STAT} ({status})" if final else f"not in box score ({status})"
         pts, mins = got
         need = float(leg["line"])
         unit = "pts" if stat == "PTS" else stat
@@ -372,7 +377,9 @@ def tally(states):
     """'3 in, 1 out, 7 to go' from leg_state lines: WON/HIT count in, LOST out."""
     won = sum(s.startswith(("WON", "HIT")) for s in states)
     lost = sum(s.startswith("LOST") for s in states)
-    return f"{won} in, {lost} out, {len(states) - won - lost} to go" + (" -- ticket is dead" if lost else "")
+    chk = sum(s.startswith("CHECK") for s in states)
+    return (f"{won} in, {lost} out, {len(states) - won - lost - chk} to go" + (f", {chk} to check (no stat line)" if chk else "")
+            + (" -- ticket is dead" if lost else ""))
 
 
 def ticket_lines(folder, state_of):

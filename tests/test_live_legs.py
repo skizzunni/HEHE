@@ -31,7 +31,8 @@ class LiveLegs(unittest.TestCase):
         both = dict(rush, market="Rushing + Receiving Yards", line=120.0)
         self.assertTrue(L.leg_state(both, s).startswith("LOST: 118"))
         nobody = dict(rush, player="Nobody")
-        self.assertTrue(L.leg_state(nobody, s).startswith("not in box score"))
+        self.assertTrue(L.leg_state(nobody, s).startswith("CHECK: not in the final box score"))   # Dec 11: Raridon
+        self.assertEqual(L.tally(["HIT", "CHECK: x", "LOST"]), "1 in, 1 out, 0 to go, 1 to check (no stat line) -- ticket is dead")
 
     def test_pace(self):
         s = summ(60, 50, detail="0:00 - 2nd")
