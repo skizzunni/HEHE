@@ -89,7 +89,7 @@ Yesterday (2026-12-10): board 52-23, sweep broken by uecl Braga or draw at 78%; 
 - LOST nba Minnesota Timberwolves at 78% (-440), Minnesota Timberwolves 106 - Sacramento Kings 109: margin 3 · the book had my side favoured too · called at 78% · upset · close game; picks like it: 55 of 69 (80% vs 78% stated)
 - LOST nba Los Angeles Lakers at 68% (-243), Los Angeles Lakers 119 - Utah Jazz 120: margin 1 · the book had my side favoured too · called at 68% · favourite lost · close game; picks like it: 59 of 86 (69% vs 68% stated)
 Locks 0/11 won, 11 open; Best play top 2 (57%) open.
-Safe Locks 0/5 won, 5 open; Winners parlay top 2 (85%) open; Best play top 5 (64%) open.
+Safe Locks 0/6 won, 6 open; Winners parlay top 2 (85%) open; Best play top 5 (64%) open.
 Ladder-consistency props (all time): 3657/4426 won (82.6%) vs 86.3% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
