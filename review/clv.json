@@ -3,14 +3,14 @@
  "enough": true,
  "last": {
   "beat_close_pct": 58.7,
-  "brier_close": 0.1829,
-  "brier_published": 0.1894,
+  "brier_close": 0.1841,
+  "brier_published": 0.1907,
   "dates": [
    "2026-12-05",
    "2026-12-10"
   ],
-  "logloss_close": 0.5449,
-  "logloss_published": 0.5624,
+  "logloss_close": 0.5475,
+  "logloss_published": 0.5651,
   "mean_clv_pts": 0.33,
   "n": 300
  },
@@ -19072,6 +19072,15 @@
    "day": "2026-12-10",
    "league": "nba",
    "published": 0.51,
+   "won": 0
+  },
+  "nba:401937115": {
+   "call": false,
+   "close": 0.68,
+   "clv": 0.0,
+   "day": "2026-12-10",
+   "league": "nba",
+   "published": 0.68,
    "won": 0
   },
   "nba:401937116": {
@@ -38457,5 +38466,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-11T05:44+00:00"
+ "updated": "2026-12-11T05:49+00:00"
 }
