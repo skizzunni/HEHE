@@ -224,6 +224,25 @@ class MainPaths(unittest.TestCase):
                 self.assertEqual(L.main(["x", p], get=lambda *a: summ(100, 90, state="post", done=True)), 0)
             self.assertIn("PHI ML -200", out.getvalue())
 
+class LabelOnlyProps(unittest.TestCase):
+    """Dec 10: label-only prop legs read "not tracked" live."""
+
+    def test_label_fills_fields(self):
+        g = L.with_label_fields(dict(lg="nba", kind="prop", label="Tyrese Maxey: 15+ Points"))
+        self.assertEqual((g["player"], g["market"], g["line"]), ("Tyrese Maxey", "Points", "15"))
+        ml = dict(lg="nba", kind="ml", label="Philadelphia 76ers ML -194")
+        self.assertIs(L.with_label_fields(ml), ml)
+        full = dict(lg="nba", kind="prop", label="x", player="A B", market="Points", line=10)
+        self.assertIs(L.with_label_fields(full), full)
+
+    def test_legs_reads_label_only_ticket(self):
+        import json, tempfile
+        d = tempfile.mkdtemp()
+        with open(os.path.join(d, "ticket_script.json"), "w") as f:
+            json.dump([dict(lg="nfl", kind="prop", id="1", label="Hunter Henry: 20+ Receiving Yards")], f)
+        (g,) = L.legs(d)
+        self.assertEqual((g["player"], g["market"], g["line"]), ("Hunter Henry", "Receiving Yards", "20"))
+
 
 if __name__ == "__main__":
     unittest.main()

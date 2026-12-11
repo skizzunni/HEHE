@@ -286,6 +286,18 @@ def fetch(lg, gid):
         return json.load(r)
 
 
+def with_label_fields(L):
+    """A prop leg saved with a label only ("Tyrese Maxey: 15+ Points") gets player / market /
+    line from the label (prop_hits.from_label). Dec 10: every prop on the 7-leg ticket read
+    "not tracked" live because those fields were missing."""
+    if L.get("kind") != "prop" or (L.get("player") and L.get("market") and L.get("line") is not None):
+        return L
+    import prop_hits
+    pl, mk, ln = prop_hits.from_label(L)
+    return dict(L, player=L.get("player") or pl, market=L.get("market") or mk,
+                line=L.get("line") if L.get("line") is not None else ln)
+
+
 def legs(folder):
     seen, out = set(), []
     for p in sorted(glob.glob(os.path.join(folder, "ticket_script*.json"))):
@@ -295,6 +307,7 @@ def legs(folder):
         except (OSError, ValueError):
             continue
         for L in rows:
+            L = with_label_fields(L)
             key = leg_key(L)
             if key and key not in seen and L.get("lg") in SPORT:
                 seen.add(key)
