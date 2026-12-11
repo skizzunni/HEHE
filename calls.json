@@ -15658,30 +15658,7 @@
      "close": true,
      "conf": 77,
      "conf_first": 77,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-11T03:27:20+00:00",
-      "conf": 77,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (3 listed)"
-      },
-      "id": "nba:401937117",
-      "league": "nba",
-      "match": "HOU @ LAC",
-      "pick": "Houston Rockets",
-      "price": "-405",
-      "price_at": "2026-12-11T03:26:58+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35162757:0ML87606051_3",
-      "prob_at": "2026-12-11T03:26:58+00:00",
-      "rank": 4,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-11T03:30Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "a6e3c4d8283c",
      "gate": {
@@ -15805,57 +15782,9 @@
     "nba": "2026-12-10T20:47:45+00:00",
     "uel": "2026-12-10T19:26:17+00:00"
    },
-   "candidate_observations": {
-    "nba:401937117": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 77,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-11T03:27:20+00:00",
-      "conf": 77,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (3 listed)"
-      },
-      "id": "nba:401937117",
-      "league": "nba",
-      "match": "HOU @ LAC",
-      "pick": "Houston Rockets",
-      "price": "-405",
-      "price_at": "2026-12-11T03:26:58+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35162757:0ML87606051_3",
-      "prob_at": "2026-12-11T03:26:58+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-11T03:30Z"
-     },
-     "dc": false,
-     "fp": "a6e3c4d8283c",
-     "gate": {
-      "ok": true,
-      "what": "injury report checked (3 listed)"
-     },
-     "id": "nba:401937117",
-     "league": "nba",
-     "match": "HOU @ LAC",
-     "news_at": "2026-12-10T20:47:45+00:00",
-     "pick": "Houston Rockets",
-     "price": "-405",
-     "price_at": "2026-12-11T03:26:58+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35162757:0ML87606051_3",
-     "side": "away",
-     "start": "2026-12-11T03:30Z",
-     "tip": "10:30 PM"
-    }
-   },
+   "candidate_observations": {},
    "frozen": [
+    "nba",
     "nhl"
    ],
    "news": {
