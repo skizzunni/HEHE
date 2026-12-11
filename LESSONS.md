@@ -313,6 +313,18 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-10, evening 7-leg NBA+NFL ticket (v6, user asked for picks at 6:30 PM): 76ers ML -194 (lost 93-110 to DET): lost
+- **What we said:** Detroit without Cunningham, Duren, Prince, Reed, Green (official report); Embiid, Maxey, Edgecombe
+  playing; PHI home 10-3. Risk: DET road 8-3, price near the -186 edge.
+- **What happened:** DET led 95% of the game, by as many as 29. PHI 3 of 20 from three, 17 turnovers (DET 13 steals,
+  23 fast-break points to 8). Maxey 19 and Embiid 14 cleared their props; the moneyline sank the ticket.
+- **What broke:** the reason was absences that were not news. Cunningham, Duren and Prince had already missed DET's
+  last games (DET beat MEM without them), so -194 already priced a Detroit without them -- there was no edge left
+  in "Detroit is short-handed". The leg was picked in a 20-minute rush and send_gate never ran.
+- **What changes:** candidates --ml now tags each Out player OLD (missed the team's last 3, already in the price) or
+  NEW; a moneyline whose case is only OLD absences is not a reason (rule 44's checklist: absences must be new since
+  the last game). gambly_link ticket now runs send_gate first (shipped 19:55).
+
 ### 2026-12-07, main script v5 (5 legs): Derik Queen 10+ Pts + Ast -240 (had 9; GS won 120-119)
 - **What we said:** 10+ P+A in 20 of 23 (avg 14); NO thin up front.
 - **What happened:** 7 pts, 2 ast in 15 min off the bench (1-5 FG, 3 fouls) in a one-point game. One short.
@@ -686,3 +698,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-10 18:55 (19:00 pass), hourly: prop_hits --ticket printed "every prop leg clears its game log" on tonight's 7-leg NBA+NFL ticket without checking one leg -- the legs carried labels only ("Tyrese Maxey: 15+ Points"), and a leg without player/market/line was skipped. Labels are now read, and a prop leg it still cannot read is a flag (exit 1), never a pass; tests. Rerun on the ticket: Maxey 15+ 22/23, Reaves 15+ 17/17, Cousins 200+ 11/13, Jefferson 40+ 9/11, Henry 20+ 11/12 -- matches the hand check. Lesson: a gate that read nothing must not say pass.
 - 2026-12-10 19:55, hourly: tonight's 7-leg NBA+NFL link (ticket_script_v6) was built without send_gate; run after, it flags rule 13 (4 legs from MIN@NE: Vikings ML, Cousins 200+, Jefferson 40+, Henry 20+) and two moneylines with no written why (Maye-out and Price-inactive notes are old news). gambly_link.py ticket now runs send_gate first and makes no link while it flags; --force only when the user asked for the ticket as is; tests.
 - 2026-12-10 20:55, hourly: live_legs (and postmortem_facts, which grades through it) read every label-only prop on the 7-leg ticket as "not tracked" -- a lost prop would never have reached a post-mortem. legs() now fills player/market/line from the label (prop_hits.from_label); live now: Maxey 17 HIT, Embiid 14 HIT, Cousins 110 at half-way, Jefferson 20, PHI trailing 75-92 early 4th; tests.
+- 2026-12-10 21:55, hourly: 7-leg ticket lost on PHI ML (93-110); post-mortem written. candidates --ml Out lists now say which absences are OLD (missed the team's last 3) vs NEW, from box scores (recent_players/absence_age); tests.

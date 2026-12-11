@@ -427,5 +427,23 @@ class FlagFirstTest(unittest.TestCase):
         self.assertEqual(seen, [None])
 
 
+class AbsenceAgeTest(unittest.TestCase):
+    """Dec 10: PHI -194 leaned on Detroit absences that were already in the price."""
+
+    def test_old_and_new(self):
+        played = [{"X"}, {"X", "C"}, {"X", "C", "D"}]          # newest first
+        r = C.absence_age(["A", "C", "D"], played)
+        self.assertEqual(r, "OLD (missed the last 3, already in the price): A; NEW: C (missed last 1), D (missed last 2)")
+        self.assertEqual(C.absence_age(["A"], []), "")
+
+    def test_out_list_adds_ages(self):
+        s = {"injuries": [{"team": {"abbreviation": "DET"}, "injuries": [{"athlete": {"displayName": "Cade"}, "status": "Out"}]}],
+             "header": {"competitions": [{"competitors": [{"team": {"abbreviation": "DET", "id": "8"}},
+                                                          {"team": {"abbreviation": "PHI", "id": "20"}}]}]}}
+        r = C.out_list("1", summary=lambda lg, gid: s, recent=lambda lg, tid: [{"Ivey"}, {"Ivey"}])
+        self.assertIn("absences: DET OLD (missed the last 2, already in the price): Cade", r)
+        self.assertNotIn("absences", C.out_list("1", summary=lambda lg, gid: s))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -260,7 +260,53 @@ def passed_list(found, day, teams_fn=espn_teams):
     return out
 
 
-def out_list(gid, summary=None, lg="nba", league=None):
+def recent_players(lg, team_id, get=None, n=3):
+    """[set of names who played] for each of the team's last n finished games, newest first."""
+    import prop_hits
+    get = get or prop_hits._get
+    base = f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_SPORT[lg]}"
+    sched = get(f"{base}/teams/{team_id}/schedule") or {}
+    done = [e for e in sched.get("events") or []
+            if ((e.get("competitions") or [{}])[0].get("status") or {}).get("type", {}).get("completed")]
+    out = []
+    for e in reversed(done[-n:]):
+        box = (get(f"{base}/summary?event={e['id']}") or {}).get("boxscore") or {}
+        names = set()
+        for t in box.get("players") or []:
+            if str((t.get("team") or {}).get("id")) != str(team_id):
+                continue
+            for st in t.get("statistics") or []:
+                for a in st.get("athletes") or []:
+                    if a.get("stats") and not a.get("didNotPlay"):
+                        names.add((a.get("athlete") or {}).get("displayName"))
+        out.append(names)
+    return out
+
+
+def absence_age(outs, played):
+    """'OLD (missed the last 3, already in the price): A, B; NEW: C' for one team's Out names, given
+    recent_players() for that team. Dec 10: PHI -194 was sent on "Detroit without Cunningham and Duren",
+    both already out for DET's last games (DET beat MEM without them); DET won 110-93."""
+    if not played:
+        return ""
+    old, new = [], []
+    for nm in outs:
+        missed = 0
+        for g in played:
+            if nm in g:
+                break
+            missed += 1
+        (old if missed == len(played) else new).append(nm if missed == len(played) or not missed
+                                                         else f"{nm} (missed last {missed})")
+    parts = []
+    if old:
+        parts.append(f"OLD (missed the last {len(played)}, already in the price): " + ", ".join(old))
+    if new:
+        parts.append("NEW: " + ", ".join(new))
+    return "; ".join(parts)
+
+
+def out_list(gid, summary=None, lg="nba", league=None, recent=None):
     """'Out: ATL Dort, McCollum; DTD: MEM Jerome' from the ESPN game summary (Dec 8: the build read it by hand).
     NFL too (audit C Dec 10: Vikings @ Patriots had no injury list -- the summary was always asked for as NBA),
     with the outdoor weather line when ESPN posts one. league: the league-wide injury report
@@ -285,10 +331,24 @@ def out_list(gid, summary=None, lg="nba", league=None):
             if nm and nm not in seen:
                 seen.add(nm)
                 (outs if st in ("Out", "Doubtful") else dtd).append(f"{tm.get('abbreviation', '?')} {nm}")
+    age = []
+    if recent:                                    # Dec 10: is each absence news, or already priced?
+        for c in comps:
+            tm = c.get("team") or {}
+            mine = [o.split(" ", 1)[1] for o in outs if o.split(" ", 1)[0] == tm.get("abbreviation")]
+            if not mine or not tm.get("id"):
+                continue
+            try:
+                a = absence_age(mine, recent(lg, tm["id"]))
+            except Exception:
+                a = ""
+            if a:
+                age.append(f"{tm.get('abbreviation')} {a}")
     w = (s.get("gameInfo") or {}).get("weather") or {}
     wx = (f"; weather {w['temperature']}F, gust {w.get('gust', '?')}, precip {w.get('precipitation', '?')}%"
           if lg == "nfl" and w.get("temperature") is not None else "")
-    return "Out: " + (", ".join(outs) or "none") + ("; Questionable/DTD: " + ", ".join(dtd) if dtd else "") + wx
+    return ("Out: " + (", ".join(outs) or "none") + ("; Questionable/DTD: " + ", ".join(dtd) if dtd else "") + wx
+            + ("; absences: " + " | ".join(age) if age else ""))
 
 
 def _match_game(ids, away, home):
@@ -576,7 +636,8 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
             return league_[lg_]
         found = ml_candidates(day, goalies=goalies, venues=venue_records,
                               injuries=lambda gid, lg="nba": out_list(gid, summary, lg,
-                                                                      _league(lg) if lg in ("nba", "nhl", "nfl") else None),
+                                                                      _league(lg) if lg in ("nba", "nhl", "nfl") else None,
+                                                                      recent_players if lg in ("nba", "nfl") else None),
                               absences=college_absences)
         print("Moneylines inside the -186..-400 window (rules 15/32). Each still needs a matchup reason "
               "(ticket_rules / send_gate) -- candidates, not picks")
