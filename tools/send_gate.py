@@ -79,7 +79,28 @@ def _league_report(lg, memo={}):
             memo[lg] = injuries.fetch({lg: injuries.PATHS[lg]}).get(lg) or {} if lg in injuries.PATHS else {}
         except Exception:
             memo[lg] = {}
+        if lg == "nba":
+            try:
+                import nba_injury_report
+                memo[lg] = dict(memo[lg], **official_rows(nba_injury_report.parse(nba_injury_report.latest()[1])))
+            except Exception:
+                pass
     return memo[lg]
+
+
+def official_rows(parsed):
+    """{"NBA official: team": [[First Last, status]]} from nba_injury_report.parse.
+    Dec 11 audit C: ESPN had five Spurs on its list for SA@BOS; the league's 7:15 AM report also had
+    Jayden Quaintance Out -- a player on the official report only was never checked."""
+    out = {}
+    for r in (parsed or {}).get("rows") or []:
+        nm = str(r.get("player") or "")
+        if "," in nm:
+            last, first = nm.split(",", 1)
+            nm = f"{first.strip()} {last.strip()}"
+        if nm and r.get("status"):
+            out.setdefault(f"NBA official: {r.get('team')}", []).append([nm, r["status"]])
+    return out
 
 
 def questionable_case_flags(legs, summary=_summary):
@@ -150,7 +171,7 @@ def status_flags(legs, summary=_summary, league_fn=None):
                 for nm, st in rows:
                     if nm and live_legs._same(nm, name):
                         flag(L, name, st)
-    return out
+    return list(dict.fromkeys(out))   # ESPN's league list and the official NBA report can both name him
 
 
 def _goalie_rows(day):

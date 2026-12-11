@@ -220,6 +220,14 @@ class GateTest(unittest.TestCase):
         flags = G.blowout_flags(legs, lambda lg, gid: {})
         self.assertTrue(any("Tyrese Maxey" in x and "without its team" in x for x in flags))
 
+    def test_official_nba_report_rows(self):
+        rows = G.official_rows({"rows": [{"team": "San Antonio Spurs", "player": "Quaintance, Jayden", "status": "Out"},
+                                         {"team": "San Antonio Spurs", "player": "Wembanyama, Victor", "status": "Questionable"}]})
+        self.assertEqual(rows, {"NBA official: San Antonio Spurs": [["Jayden Quaintance", "Out"], ["Victor Wembanyama", "Questionable"]]})
+        L = [{"lg": "nba", "id": "1", "player": "Jayden Quaintance", "label": "Jayden Quaintance: 4+ Rebounds"}]
+        flags = G.status_flags(L, lambda lg, gid: {"injuries": []}, league_fn=lambda lg: rows)
+        self.assertEqual(flags, ["status: Jayden Quaintance: 4+ Rebounds -- Jayden Quaintance is Out: off the ticket"])
+
     def test_folder_uses_current_tickets_only(self):
         with tempfile.TemporaryDirectory() as d:
             for n in ("ticket_script_night.json", "ticket_script_night_v2.json"):
