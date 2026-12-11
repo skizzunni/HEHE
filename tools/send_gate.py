@@ -375,10 +375,25 @@ def _day(path):
     return f"{dt.date.today().year}-{mon:02d}-{m.group(2)}"
 
 
+def with_player(legs):
+    """Legs with player/market/line filled from the label for props saved label-only ("Tyrese Maxey: 15+
+    Points"). Dec 11 audit E: the Dec 10 v6 props carried no player field, so the status (Out / Questionable)
+    and blowout checks skipped all five of them in silence."""
+    out = []
+    for L in legs:
+        if L.get("kind") == "prop" and not L.get("player"):
+            pl, mk, ln = prop_hits.from_label(L)
+            if pl:
+                L = dict(L, player=pl, market=L.get("market") or mk,
+                         line=L.get("line") if L.get("line") is not None else ln)
+        out.append(L)
+    return out
+
+
 def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     """[flag lines] for one ticket file."""
     with open(path) as f:
-        legs = json.load(f)
+        legs = with_player(json.load(f))
     out = list(ticket_rules.broken(legs))
     out += [f"log: {x}" for x in prop_hits.flagged(logs(path))]
     out += status_flags(legs, summary)

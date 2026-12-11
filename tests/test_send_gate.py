@@ -211,6 +211,15 @@ class GateTest(unittest.TestCase):
                 json.dump([prop], f)
             self.assertFalse(any(x.startswith("rule 39") for x in G.gate(q, lambda p: [], NOINJ, NOG)))
 
+    def test_label_only_props_get_player_checks(self):
+        legs = G.with_player([{"label": "Tyrese Maxey: 15+ Points", "kind": "prop", "lg": "nba", "id": "1"},
+                              {"label": "Philadelphia 76ers ML -194", "kind": "ml", "lg": "nba", "id": "1"}])
+        self.assertEqual(legs[0]["player"], "Tyrese Maxey")
+        self.assertNotIn("player", legs[1])
+        # the blowout check now sees him (and asks for his team) instead of skipping the leg
+        flags = G.blowout_flags(legs, lambda lg, gid: {})
+        self.assertTrue(any("Tyrese Maxey" in x and "without its team" in x for x in flags))
+
     def test_folder_uses_current_tickets_only(self):
         with tempfile.TemporaryDirectory() as d:
             for n in ("ticket_script_night.json", "ticket_script_night_v2.json"):
