@@ -205,5 +205,18 @@ class GateTest(unittest.TestCase):
             self.assertEqual([os.path.basename(p) for p in G.targets([d])], ["ticket_script_night_v2.json"])
 
 
+class LowTotalTest(unittest.TestCase):
+    def test_rushing_and_td_flagged_under_42(self):
+        s = {"pickcenter": [{"overUnder": 39.5}]}
+        legs = [dict(lg="nfl", kind="prop", id="1", label="Jordan Mason: 40+ Rushing Yards", market="Rushing Yards"),
+                dict(lg="nfl", kind="prop", id="1", label="Rhamondre Stevenson anytime TD", market="Anytime Touchdown Scorer"),
+                dict(lg="nfl", kind="prop", id="1", label="Hunter Henry: 20+ Receiving Yards", market="Receiving Yards"),
+                dict(lg="nfl", kind="ml", id="1", label="MIN ML", team="MIN")]
+        out = G.low_total_flags(legs, summary=lambda lg, gid: s)
+        self.assertEqual(len(out), 2)
+        self.assertIn("39.5", out[0])
+        self.assertEqual(G.low_total_flags(legs, summary=lambda lg, gid: {"pickcenter": [{"overUnder": 47.5}]}), [])
+
+
 if __name__ == "__main__":
     unittest.main()

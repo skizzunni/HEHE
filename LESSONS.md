@@ -77,6 +77,10 @@ have picked it, you shouldn't have added it."
    floor=true (ticket_rules rule 39 flags any prop without it). Dec 10 evening: six floor legs went 6/6 (Maxey
    15+, Embiid 10+, Reaves 15+, Cousins 200+, Jefferson 40+, Henry 20+); the ticket died on a moneyline. Touchdowns
    and lines at a player's normal output are not floor legs. Watch: re-count our floor legs weekly against price.
+   Dec 11 (cushion_study --band, 784 props): board floor legs at -186..-400 won 61 of 82 -- level with their price,
+   about 1 in 4 still misses. So the ticket is the BEST 3-6 legs, not 6-12 (user: "it's not ab how many legs there r,
+   but the picks itself"); prefer the stricter cut (at or below the LOWEST of the last 10, season 95%+); every leg
+   saved with its FanDuel price.
 40. **An ESPN/BPI edge is not a case** (Dec 9 hourly). 345 college favourites at -186..-400: when ESPN's pre-game
    chance sat 5+ points above the price they won 66.7% then 70.3% vs 70-72% priced -- no better than the rest.
    A Strong college pick needs a game reason (matchup, absences, rest, form against real teams); "BPI 83 vs 77
@@ -718,3 +722,5 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-10 23:55: user showed winning alt-line parlays (4+ rebounds, 15+ yards, 2+ receptions across 3-4 games) and asked for these. Rule 39 changed: props allowed on the script ticket as floor legs only (prop_hits clean, floor=true); ticket_rules updated with test; daily build prompt updated to build a floor-line parlay.
 - 2026-12-11 00:55, hourly: post-mortem for the user's 13-leg MIN@NE SGP (lost 5 legs in a 10-9 game: both TDs, three rushing lines, Raridon 0 catches). ticket_rules rule 39 now flags touchdown legs as never floor; test. Lakers ticket live, up 89-74 in the 3rd.
 - 2026-12-11 00:25, D tool reliability (Dec 10 slate): live_legs left Eli Raridon 2+ receptions as "not in box score" after the final whistle -- a finished leg that never graded (counted "to go" on a dead slip). A player with no stat line in a final game now reads CHECK (0 if he played = an over lost; void if inactive -- read the slip), and the tally counts "to check"; NHL/NBA/NFL props alike; test. live_legs / prop_hits / send_gate / gambly_link otherwise clean on the Dec 10 tickets.
+- 2026-12-11 00:55, hourly: cushion_study --band re-run (784 props): floor legs at -186..-400 won 61 of 82 (74%) vs 63.7 expected -- level with price, short of it if anything; failing legs well short (z -3.0 / -2.5). Rule 39 floor legs are a filter, not an edge; the build now takes the best 3-6 floor legs (trigger updated), and every ticket leg must carry its FanDuel price so --tickets can score it. README row.
+- 2026-12-11 01:25, E checklist gaps (Dec 10 losses): the 76ers -194 loss is now covered (OLD vs NEW absences, gambly gate); the user's SGP lost both TD legs and three rushing lines in a 39.5-total game and no checklist item read the total for player legs. send_gate.low_total_flags: NFL/college rushing or TD prop in a game with a total under 42 is flagged; test. Rule 39 text now carries the 3-6 leg guidance (61 of 82 floor legs, level with price) -- the 3:35 build reads it first.

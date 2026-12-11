@@ -303,6 +303,31 @@ def nfl_flags(legs, summary=_summary):
     return [f"nfl: {lab} -- {note}" for lab, note in RC.nfl_qb_flags(nfl, one) + RC.nfl_inactive_flags(nfl, one)]
 
 
+LOW_TOTAL = 42.0
+
+
+def low_total_flags(legs, summary=_summary):
+    """Dec 11 audit E: the user's Dec 10 SGP lost both TD legs and three rushing lines in a 10-9 game whose total
+    was 39.5 -- no checklist item looked at the total for player legs. An NFL / college football rushing or
+    touchdown prop in a game with a total under 42 is flagged (LESSONS rule 39)."""
+    out = []
+    for L in legs:
+        if L.get("lg") not in ("nfl", "ncaaf") or L.get("kind") != "prop":
+            continue
+        mk = f"{L.get('market') or ''} {L.get('label') or ''}".lower()
+        if not ("rush" in mk or "touchdown" in mk or re.search(r"\btds?\b", mk)):
+            continue
+        try:
+            s = summary(L["lg"], str(L.get("id")).split(":")[-1]) or {}
+        except Exception:
+            continue
+        tot = next((p.get("overUnder") for p in s.get("pickcenter") or [] if p.get("overUnder") is not None), None)
+        if tot is not None and float(tot) < LOW_TOTAL:
+            out.append(f"low total: {L.get('label')} -- game total {float(tot):g} is under {LOW_TOTAL:g}; "
+                       "no rushing or TD legs there (rule 39)")
+    return out
+
+
 def targets(args):
     files = []
     for a in args:
@@ -332,6 +357,7 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     out += status_flags(legs, summary)
     out += blowout_flags(legs, summary)
     out += nfl_flags(legs, summary)
+    out += low_total_flags(legs, summary)
     out += (goalies or (lambda legs, day: goalie_flags(legs, day, summary)))(legs, _day(path))
     out += why_flags(legs)
     return out
