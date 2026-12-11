@@ -148,6 +148,14 @@ class PropHits(unittest.TestCase):
         finally:
             H.values = orig
 
+    def test_send_lines(self):
+        lines = ["Tyrese Maxey points at least 15: season 23/24 (96%), last 10 9/10 (90%), avg 24.5; bad night 15",
+                 "Austin Reaves points at least 15: season 18/18 (100%), last 10 10/10 (100%), avg 24.5; STRICT FLOOR (x)",
+                 "X: not found in ESPN nba"]
+        self.assertEqual(H.send_lines(lines), [
+            "Tyrese Maxey 15+ points: 23 of 24 this season, 9 of last 10",
+            "Austin Reaves 15+ points: 18 of 18 this season, 10 of last 10 (strict floor)"])
+
     def test_whole_line_over_checks_the_average_too(self):
         def mk(_):
             def get(url):

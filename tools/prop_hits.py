@@ -264,6 +264,21 @@ def flagged(lines):
     return [x for x in lines if any(f in x for f in FLAGS)]
 
 
+def send_lines(lines):
+    """'Tyrese Maxey 15+ points: 23 of 24 this season, 9 of last 10' from report lines -- the count the
+    user is sent per leg (Dec 10: counts were typed by hand into the send)."""
+    out = []
+    for x in lines:
+        m = re.match(r"(.+?) (\w+) (at least|over|under) ([\d.]+): season (\d+)/(\d+) \(\d+%\), last 10 (\d+)/(\d+)", x)
+        if not m:
+            continue
+        name, stat, side, line, h, n, h10, n10 = m.groups()
+        ln = f"{float(line):g}+" if side == "at least" else f"{side} {float(line):g}"
+        out.append(f"{name} {ln} {stat}: {h} of {n} this season, {h10} of last {n10}"
+                   + (" (strict floor)" if "STRICT FLOOR" in x else ""))
+    return out
+
+
 def main(argv):
     if "--ticket" in argv:
         lines = ticket(argv[argv.index("--ticket") + 1])
@@ -273,6 +288,12 @@ def main(argv):
         # Dec 6 audit D: the flags were text only and the command exited 0 either way, so a
         # build gating on the exit code passed Tatum's and Jerome's AVG ABOVE LINE unders
         print(f"{len(bad)} prop leg(s) flagged -- swap or drop before sending" if bad else "every prop leg clears its game log")
+        st = sum("STRICT FLOOR" in x for x in lines)
+        print(f"strict floor: {st} of {len(lines)} prop leg(s)")
+        if not bad:
+            # the season count the send message carries per leg ("22 of 23"), straight from the log
+            for x in send_lines(lines):
+                print("send: " + x)
         return 1 if bad else 0
     args = [a for a in argv[1:] if not a.startswith("--")]
     if len(args) < 4:
