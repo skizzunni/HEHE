@@ -46,6 +46,18 @@ class TeamTotalTest(unittest.TestCase):
         self.assertIn("season 2 of 3", T.line_note("nba", "x @ y", "Alternate Spread: Carolina Hurricanes (-0.5) -200", get))
         T.abbr.__defaults__[1].clear()
 
+    def test_school_prefix(self):
+        teams = {"sports": [{"leagues": [{"teams": [
+            {"team": {"displayName": "Prairie View A&M Panthers", "location": "Prairie View A&M", "abbreviation": "PV"}},
+            {"team": {"displayName": "Texas Longhorns", "location": "Texas", "abbreviation": "TEX"}},
+            {"team": {"displayName": "Texas Tech Red Raiders", "location": "Texas Tech", "abbreviation": "TTU"}}]}]}]}
+        T.abbr.__defaults__[1].clear()
+        get = lambda u: teams  # noqa: E731
+        self.assertEqual(T.abbr("ncaaf", "Prairie View", get), "PV")
+        self.assertEqual(T.abbr("ncaaf", "Texas", get), "TEX")       # exact beats prefix
+        self.assertIsNone(T.abbr("ncaaf", "Tex", get))                # not a whole word
+        T.abbr.__defaults__[1].clear()
+
     def test_college_school_name(self):
         # FanDuel's "Mercer Bears +27.5" and "Alternate Spread: Mercer (+27.5)" both find ESPN's MER
         teams = {"sports": [{"leagues": [{"teams": [{"team": {"displayName": "Mercer Bears", "location": "Mercer",

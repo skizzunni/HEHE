@@ -56,7 +56,12 @@ def abbr(lg, name, get=_get, memo={}):
         # FanDuel names a college team by school ("Prairie View", "Mercer"): the ESPN location counts too
         memo[lg] = {str(t.get("location", "")).lower(): t.get("abbreviation") for t in teams if t.get("location")}
         memo[lg].update({str(t.get("displayName", "")).lower(): t.get("abbreviation") for t in teams})
-    return memo[lg].get(str(name).lower())
+    key = str(name).lower()
+    if key in memo[lg]:
+        return memo[lg][key]
+    # "Prairie View" (FanDuel) vs "Prairie View A&M" (ESPN): one ESPN name that starts with it, word-wise
+    hit = {v for k, v in memo[lg].items() if k.startswith(key + " ")}
+    return hit.pop() if len(hit) == 1 else None
 
 
 def line_note(lg, game, text, get=_get):
