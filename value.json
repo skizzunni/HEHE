@@ -12271,6 +12271,7 @@
    "seen": "2026-12-10T18:42:05+00:00",
    "side": "away",
    "start": "2026-12-12T01:00Z",
+   "status": "lost",
    "team": "Tennessee Volunteers",
    "tip": "8:00 PM",
    "venue": "FanDuel"
@@ -14728,6 +14729,29 @@
    "side": "away",
    "start": "2026-12-12T19:00Z",
    "team": "Penn State Nittany Lions",
+   "tip": "2:00 PM",
+   "venue": "Kalshi"
+  },
+  "ncaab:401921888|{\"line\": 174.5, \"t\": \"under\"}|Kalshi": {
+   "dec": 2.0101,
+   "dk": "-114",
+   "ev": 0.0233,
+   "fair": 0.5091,
+   "fair_source": "DraftKings (Shin)",
+   "id": "ncaab:401921888",
+   "kind": "single",
+   "league": "ncaab",
+   "market": "under",
+   "match": "PSU @ ILL",
+   "price": "+101",
+   "seen": "2026-12-12T03:06:10+00:00",
+   "side": "{\"line\": 174.5, \"t\": \"under\"}",
+   "spec": {
+    "line": 174.5,
+    "t": "under"
+   },
+   "start": "2026-12-12T19:00Z",
+   "team": "under 174.5",
    "tip": "2:00 PM",
    "venue": "Kalshi"
   },
@@ -26054,6 +26078,30 @@
    "team": "Los Angeles Kings -1.5",
    "tip": "10:00 PM",
    "venue": "FanDuel"
+  },
+  "nhl:401892920|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Los Angeles Kings\"}|Kalshi": {
+   "dec": 2.0101,
+   "dk": "-112",
+   "ev": 0.0142,
+   "fair": 0.5045,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892920",
+   "kind": "single",
+   "league": "nhl",
+   "market": "spread",
+   "match": "VAN @ LA",
+   "price": "+101",
+   "seen": "2026-12-12T03:06:10+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Los Angeles Kings\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Los Angeles Kings"
+   },
+   "start": "2026-12-13T03:00Z",
+   "team": "Los Angeles Kings -1.5",
+   "tip": "10:00 PM",
+   "venue": "Kalshi"
   },
   "nor:401843366|away|FanDuel": {
    "dec": 3.0,
