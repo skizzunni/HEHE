@@ -21,7 +21,9 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prop_hits import implied  # noqa: E402
 
-SPORT = {"nhl": "hockey/nhl", "nba": "basketball/nba", "nfl": "football/nfl"}
+SPORT = {"nhl": "hockey/nhl", "nba": "basketball/nba", "nfl": "football/nfl",
+         # Dec 11: the late ticket's Mercer +27.5 was counted by hand; college lines get the same count
+         "ncaaf": "football/college-football", "ncaab": "basketball/mens-college-basketball"}
 SIDES = ("over", "under", "allowed-over", "allowed-under", "game-over", "game-under", "cover")
 
 
@@ -48,10 +50,12 @@ def scores(lg, team, get=_get):
 def abbr(lg, name, get=_get, memo={}):
     """ESPN abbreviation for a team display name ('Carolina Hurricanes' -> 'CAR'), None when not found."""
     if lg not in memo:
-        d = get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORT[lg]}/teams")
+        d = get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORT[lg]}/teams?limit=1000")
         teams = [t.get("team") or {} for lg_ in (d.get("sports") or []) for L in lg_.get("leagues") or []
                  for t in L.get("teams") or []]
-        memo[lg] = {str(t.get("displayName", "")).lower(): t.get("abbreviation") for t in teams}
+        # FanDuel names a college team by school ("Prairie View", "Mercer"): the ESPN location counts too
+        memo[lg] = {str(t.get("location", "")).lower(): t.get("abbreviation") for t in teams if t.get("location")}
+        memo[lg].update({str(t.get("displayName", "")).lower(): t.get("abbreviation") for t in teams})
     return memo[lg].get(str(name).lower())
 
 
@@ -61,7 +65,7 @@ def line_note(lg, game, text, get=_get):
     'Alternate Total Points: Under 219.5 -188' / 'Under 214.5 -110' (the game total, from each team's games).
     '' for anything else or when a schedule can't be read."""
     import re
-    if lg not in ("nba", "nhl"):
+    if lg not in ("nba", "nhl", "ncaab", "ncaaf"):
         return ""
     m = re.match(r"\s*(?:(.+?) Alt Total \w+: |Alternate Total \w+: )?(Over|Under) ([\d.]+) ([+-]\d+)", text)
     if not m:

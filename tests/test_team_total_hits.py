@@ -6,9 +6,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import team_total_hits as T  # noqa: E402
 
 
-def game(me, them, done=True):
+def game(me, them, team="CAR", done=True):
     return {"competitions": [{"status": {"type": {"completed": done}}, "competitors": [
-        {"team": {"abbreviation": "CAR"}, "score": {"value": me}},
+        {"team": {"abbreviation": team}, "score": {"value": me}},
         {"team": {"abbreviation": "NYI"}, "score": {"value": them}}]}]}
 
 
@@ -29,7 +29,7 @@ class TeamTotalTest(unittest.TestCase):
         teams = {"sports": [{"leagues": [{"teams": [{"team": {"displayName": "Carolina Hurricanes", "abbreviation": "CAR"}},
                                                     {"team": {"displayName": "New York Islanders", "abbreviation": "NYI"}}]}]}]}
         sched = {"events": [game(5, 1), game(1, 2), game(4, 3)]}
-        get = lambda u: teams if u.endswith("/teams") else sched  # noqa: E731
+        get = lambda u: teams if "/teams?" in u else sched  # noqa: E731
         T.abbr.__defaults__[1].clear()
         n = T.line_note("nhl", "New York Islanders @ Carolina Hurricanes", "Carolina Hurricanes Alt Total Goals: Over 3.5 -196", get)
         self.assertEqual(n, " (season 2 of 3 (67%), last 10 2 of 3; price -196 implies 66%)")
@@ -44,6 +44,17 @@ class TeamTotalTest(unittest.TestCase):
         self.assertIn("season 1 of 3", n)
         self.assertIn("SHORT", n)
         self.assertIn("season 2 of 3", T.line_note("nba", "x @ y", "Alternate Spread: Carolina Hurricanes (-0.5) -200", get))
+        T.abbr.__defaults__[1].clear()
+
+    def test_college_school_name(self):
+        # FanDuel's "Mercer Bears +27.5" and "Alternate Spread: Mercer (+27.5)" both find ESPN's MER
+        teams = {"sports": [{"leagues": [{"teams": [{"team": {"displayName": "Mercer Bears", "location": "Mercer",
+                                                              "abbreviation": "MER"}}]}]}]}
+        rows = {"events": [game(17, 14, "MER"), game(11, 44, "MER"), game(55, 14, "MER")]}
+        get = lambda u: teams if "/teams?" in u else rows  # noqa: E731
+        T.abbr.__defaults__[1].clear()
+        self.assertIn("season 2 of 3", T.line_note("ncaaf", "x @ y", "Mercer Bears +27.5 -320", get))
+        self.assertIn("season 2 of 3", T.line_note("ncaaf", "x @ y", "Alternate Spread: Mercer (+27.5) -320", get))
         T.abbr.__defaults__[1].clear()
 
 
