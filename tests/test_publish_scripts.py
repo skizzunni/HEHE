@@ -17,6 +17,15 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertIn("long shot", P.NAMES["sgp_long.json"])
         self.assertIn("sgp_long.json", G.TICKETS)
 
+    def test_sgp_read_by_one_script_rule_not_ticket_rules(self):
+        d = tempfile.mkdtemp()
+        leg = {"lg": "nba", "id": "9", "kind": "prop", "team": "PHI", "market": "Points", "side": "under", "line": "22.5"}
+        legs = [dict(leg, label="A: Under 22.5 Points -130", player="A", price="-130"),
+                dict(leg, label="B: Under 9.5 Points -112", player="B", price="-112"),
+                dict(leg, label="C: Under 1.5 Threes Made -225", player="C", price="-225")]
+        json.dump(legs, open(os.path.join(d, "sgp_long.json"), "w"))
+        self.assertNotIn("sgp_long.json", P.blocked(d))
+
     def test_saved_tickets_posted_unchanged_with_game_payout_and_record(self):
         d = tempfile.mkdtemp()
         folder = os.path.join(d, "slate_dec02")

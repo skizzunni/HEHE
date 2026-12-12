@@ -1,10 +1,250 @@
 {
- "day": "12-11",
- "built": "2026-12-11 20:37 UTC",
- "tickets": [],
- "none": "No leg passed every check: the only NBA game (SA@BOS) has its clean floors priced -670 to -1000 (rule 15); every NHL game has a backup goalie (rule 21); every NBA/NHL total is short of its price on the season count; college moneylines had no matchup case.",
+ "day": "12-12",
+ "built": "2026-12-12 12:36 UTC",
+ "tickets": [
+  {
+   "name": "Script ticket",
+   "game": "4 games",
+   "pays": "3.3",
+   "legs": [
+    {
+     "label": "Tyrese Maxey: 4+ Assists",
+     "price": "-320",
+     "result": "",
+     "note": "",
+     "why": "4+ assists in all 24 games this season and 10 of his last 10 (5.6 a game); his worst of the last 10 is 4. Orlando's guards pressure the ball, but he runs Philly's offense every night. Risk: early foul trouble",
+     "cushion": "bad night 4, line needs 4",
+     "watch": {
+      "where": "",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910092/magic-76ers"
+     }
+    },
+    {
+     "label": "Stephen Curry: 20+ Points",
+     "price": "-320",
+     "result": "",
+     "note": "",
+     "why": "20+ in 11 of 12 games this season (29.0 a game), 9 of his last 10; the 2nd-lowest of his last 10 is 23. Cleveland is a 2.5-point favourite in a 233.5 total, so this is a close, fast game and he plays full minutes. Risk: Cleveland's size runs him off the line",
+     "cushion": "bad night 23, line needs 20",
+     "watch": {
+      "where": "",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910093/warriors-cavaliers"
+     }
+    },
+    {
+     "label": "Youngstown State +20.5 alternate spread vs South Dakota State college football",
+     "price": "-230",
+     "result": "",
+     "note": "",
+     "why": "game: 35F with 30 mph gusts forecast at Brookings -- wind keeps the score down, which helps a +20.5 dog; no injuries listed for either side. Matchup: Youngstown scored 20+ in 11 of 12 (20 on this field in a 27-20 loss to SDSU in Sep); SDSU's defense gave up 27 to Weber State last week. Peer record 1-1 vs opponents winning 75%+; only loss by 21+ was at FBS Kentucky. Main line SDSU -13.5, so +20.5 is 7 points past it. Risk: SDSU won their last four by 26+",
+     "watch": {
+      "where": "ESPN",
+      "url": "https://www.espn.com/college-football/game/_/gameId/401934112/youngstown-st-s-dakota-st"
+     }
+    },
+    {
+     "label": "UNC Wilmington ML",
+     "price": "-295",
+     "result": "",
+     "note": "",
+     "why": "peer record: 7-0 vs opponents rated at Georgia Southern's level or better (beat East Carolina, Kent State, St. Thomas, Princeton, Liberty, Marshall, Valparaiso; margins 3, 18, 9, 2, 3, 11, 10). Rated 2.5 vs Georgia Southern's -5.9 (8.4 points better) against a defense that ranks low on BPI; no regular missing. Risk: road game, and three of the seven wins were by 3 or less",
+     "watch": {
+      "where": "ESPN+",
+      "url": "https://www.espn.com/mens-college-basketball/game/_/gameId/401921035/unc-wilmington-ga-southern"
+     }
+    }
+   ],
+   "result": "open",
+   "starts": "2026-12-12T17:00Z",
+   "split": "PHI 1, GS 1, YSU 1, UNCW 1",
+   "src": [
+    {
+     "label": "Tyrese Maxey: 4+ Assists -320",
+     "id": "401910092",
+     "lg": "nba",
+     "kind": "prop",
+     "player": "Tyrese Maxey",
+     "team": "PHI",
+     "market": "Assists",
+     "line": "4",
+     "price": "-320",
+     "floor": true,
+     "why": "4+ assists in all 24 games this season and 10 of his last 10 (5.6 a game); his worst of the last 10 is 4. Orlando's guards pressure the ball, but he runs Philly's offense every night. Risk: early foul trouble"
+    },
+    {
+     "label": "Stephen Curry: 20+ Points -320",
+     "id": "401910093",
+     "lg": "nba",
+     "kind": "prop",
+     "player": "Stephen Curry",
+     "team": "GS",
+     "market": "Points",
+     "line": "20",
+     "price": "-320",
+     "floor": true,
+     "why": "20+ in 11 of 12 games this season (29.0 a game), 9 of his last 10; the 2nd-lowest of his last 10 is 23. Cleveland is a 2.5-point favourite in a 233.5 total, so this is a close, fast game and he plays full minutes. Risk: Cleveland's size runs him off the line"
+    },
+    {
+     "label": "Youngstown State +20.5 alternate spread vs South Dakota State college football -230",
+     "id": "401934112",
+     "lg": "ncaaf",
+     "kind": "spread",
+     "team": "YSU",
+     "line": "20.5",
+     "price": "-230",
+     "why": "game: 35F with 30 mph gusts forecast at Brookings -- wind keeps the score down, which helps a +20.5 dog; no injuries listed for either side. Matchup: Youngstown scored 20+ in 11 of 12 (20 on this field in a 27-20 loss to SDSU in Sep); SDSU's defense gave up 27 to Weber State last week. Peer record 1-1 vs opponents winning 75%+; only loss by 21+ was at FBS Kentucky. Main line SDSU -13.5, so +20.5 is 7 points past it. Risk: SDSU won their last four by 26+"
+    },
+    {
+     "label": "UNC Wilmington ML -295",
+     "id": "401921035",
+     "lg": "ncaab",
+     "kind": "ml",
+     "team": "UNCW",
+     "price": "-295",
+     "why": "peer record: 7-0 vs opponents rated at Georgia Southern's level or better (beat East Carolina, Kent State, St. Thomas, Princeton, Liberty, Marshall, Valparaiso; margins 3, 18, 9, 2, 3, 11, 10). Rated 2.5 vs Georgia Southern's -5.9 (8.4 points better) against a defense that ranks low on BPI; no regular missing. Risk: road game, and three of the seven wins were by 3 or less"
+    }
+   ],
+   "gambly": "https://gambly.com/share-bet/GVP8xFJ3fUiabIpGLg2UpQ",
+   "gambly_at": "2026-12-12 12:35 UTC"
+  },
+  {
+   "name": "Big-payout same-game slip (long shot)",
+   "game": "ORL @ PHI, Sat 7:30 PM ET",
+   "pays": "12.8",
+   "legs": [
+    {
+     "label": "Orlando Magic @ Philadelphia 76ers Under 215.5",
+     "price": "-112",
+     "result": "",
+     "note": "",
+     "why": "the slow-game script: Orlando games went under 221.5 in 14 of 22 (9 of the last 10)",
+     "watch": {
+      "where": "",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910092/magic-76ers"
+     }
+    },
+    {
+     "label": "Franz Wagner: Under 1.5 Threes Made",
+     "price": "-225",
+     "result": "",
+     "note": "",
+     "why": "in games under 215.5 he stayed under 1.5 threes 11 of 12",
+     "cushion": "bad night 0, line needs 2 -- NO CUSHION",
+     "watch": {
+      "where": "",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910092/magic-76ers"
+     }
+    },
+    {
+     "label": "Joel Embiid: Under 22.5 Points",
+     "price": "-130",
+     "result": "",
+     "note": "",
+     "why": "in games under 215.5 he stayed under 22.5 in 6 of 7",
+     "cushion": "bad night 14, line needs 23 -- NO CUSHION",
+     "watch": {
+      "where": "",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910092/magic-76ers"
+     }
+    },
+    {
+     "label": "Kentavious Caldwell-Pope: Under 1.5 Threes Made",
+     "price": "-250",
+     "result": "",
+     "note": "",
+     "why": "in games under 215.5 he stayed under 1.5 threes 8 of 10",
+     "cushion": "bad night 1, line needs 2 -- NO CUSHION",
+     "watch": {
+      "where": "",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910092/magic-76ers"
+     }
+    },
+    {
+     "label": "Jalen Suggs: Under 9.5 Points",
+     "price": "-112",
+     "result": "",
+     "note": "",
+     "why": "in games under 215.5 he stayed under 9.5 in 6 of 9",
+     "cushion": "bad night 4, line needs 10 -- NO CUSHION",
+     "watch": {
+      "where": "",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910092/magic-76ers"
+     }
+    }
+   ],
+   "result": "open",
+   "starts": "2026-12-13T00:30Z",
+   "split": "ORL 3, PHI 1",
+   "src": [
+    {
+     "label": "Orlando Magic @ Philadelphia 76ers Under 215.5 -112",
+     "id": "401910092",
+     "lg": "nba",
+     "kind": "total",
+     "side": "under",
+     "line": "215.5",
+     "price": "-112",
+     "why": "the slow-game script: Orlando games went under 221.5 in 14 of 22 (9 of the last 10)"
+    },
+    {
+     "label": "Franz Wagner: Under 1.5 Threes Made -225",
+     "id": "401910092",
+     "lg": "nba",
+     "kind": "prop",
+     "player": "Franz Wagner",
+     "team": "ORL",
+     "market": "Threes Made",
+     "line": "1.5",
+     "side": "under",
+     "price": "-225",
+     "why": "in games under 215.5 he stayed under 1.5 threes 11 of 12"
+    },
+    {
+     "label": "Joel Embiid: Under 22.5 Points -130",
+     "id": "401910092",
+     "lg": "nba",
+     "kind": "prop",
+     "player": "Joel Embiid",
+     "team": "PHI",
+     "market": "Points",
+     "line": "22.5",
+     "side": "under",
+     "price": "-130",
+     "why": "in games under 215.5 he stayed under 22.5 in 6 of 7"
+    },
+    {
+     "label": "Kentavious Caldwell-Pope: Under 1.5 Threes Made -250",
+     "id": "401910092",
+     "lg": "nba",
+     "kind": "prop",
+     "player": "Kentavious Caldwell-Pope",
+     "team": "ORL",
+     "market": "Threes Made",
+     "line": "1.5",
+     "side": "under",
+     "price": "-250",
+     "why": "in games under 215.5 he stayed under 1.5 threes 8 of 10"
+    },
+    {
+     "label": "Jalen Suggs: Under 9.5 Points -112",
+     "id": "401910092",
+     "lg": "nba",
+     "kind": "prop",
+     "player": "Jalen Suggs",
+     "team": "ORL",
+     "market": "Points",
+     "line": "9.5",
+     "side": "under",
+     "price": "-112",
+     "why": "in games under 215.5 he stayed under 9.5 in 6 of 9"
+    }
+   ],
+   "gambly": "https://gambly.com/share-bet/wXICG17DG0iaNh76565yXw",
+   "gambly_at": "2026-12-12 12:36 UTC"
+  }
+ ],
  "record": [
-  "script tickets cashed: 1 of 18 settled",
+  "script tickets cashed: 1 of 19 settled",
   "12-01 script: 2/6 legs, would have paid about 34x, game went under by 3.5; missed: Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-01 script, big: 1/6 legs, would have paid about 55x, game went under by 3.5; missed: Mitchell 30+ Points, Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-02 script: 5/7 legs, would have paid about 36x, game went over by 21.5; missed: Reaves 20+ Points, Williamson 20+ Points",
@@ -22,8 +262,14 @@
   "12-05 script: 3/6 legs, would have paid about 12x; missed: Tkachuk 1+ Points, Indiana Hoosiers team total Under 27.5 -142, Georgia Bulldogs team total Under 28.5 -170",
   "12-05 script, big: 4/11 legs, would have paid about 178x; missed: Tkachuk 1+ Points, Indiana Hoosiers team total Under 27.5 -142, Georgia Bulldogs team total Under 28.5 -170, Tatum u25.5 Points, Cooley 1+ Points, Johnson 1+ Points, Ek 3+ Shots on Goal",
   "12-07 script: 5/8 legs, would have paid about 13x; missed: Smith-Njigba 100+ Receiving Yards, Mitchell 20+ Pts + Ast, Queen 10+ Pts + Ast",
-  "12-08 script: 4/4 legs, paid about 4x -- CASHED"
+  "12-08 script: 4/4 legs, paid about 4x -- CASHED",
+  "12-10 script: 1/2 legs, would have paid about 2x; missed: Orlando Magic ML -355"
  ],
- "injuries": null,
- "misses": []
+ "injuries": [],
+ "misses": [
+  "141 lost legs:",
+  "by market: nhl Shots on Goal 29, nba Points 23, nfl Receiving Yards 14, nba Assists 12, nba Pts + Ast 8, nfl Passing Yards 8, nba Pts + Reb + Ast 7, nba ml 7, nba Reb + Ast 6, nba Rebounds 6, nfl Receptions 5, nfl ml 3, nhl Points 3, nba Pts + Reb 2, ncaaf team_under 2, nfl Rushing Yards 2, nba Threes Made 1, nfl Anytime Touchdown Scorer 1, nfl Passing Touchdowns 1, nhl ml 1",
+  "games those legs were in went: under 87, over 52, unknown 2",
+  "Script legs lost: 37 -- by 1-2: 18, by 3-5: 5, by 6+: 14"
+ ]
 }

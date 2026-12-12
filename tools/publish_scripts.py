@@ -646,7 +646,10 @@ def blocked(folder):
                 legs = json.load(f)
         except (OSError, ValueError):
             continue
-        b = ticket_rules.broken(legs) + send_gate.why_flags(legs) + ungradable(legs)
+        # rule 45: the same-game slip is one game by design -- read it with sgp_broken (one game, one
+        # script), not the ticket rules (rule 13's two-per-game, rule 32's price band)
+        rules = ticket_rules.sgp_broken if n.startswith("sgp_") else ticket_rules.broken
+        b = rules(legs) + (send_gate.why_flags(legs) if not n.startswith("sgp_") else []) + ungradable(legs)
         if b:
             res[n] = b
     return res
