@@ -9,6 +9,24 @@ import recheck_ticket as R  # noqa: E402
 
 
 class RecheckTest(unittest.TestCase):
+    def test_line_key_for_legs_saved_without_line_text(self):
+        K = R.line_key
+        self.assertEqual(K({"label": "Tyrese Maxey: 4+ Assists -320", "line": "4", "kind": "prop"}), "4+")
+        self.assertEqual(K({"label": "Jalen Suggs: Under 9.5 Points -112", "line": "9.5", "side": "under"}), "u9.5")
+        self.assertEqual(K({"label": "Jalen Suggs: Over 9.5 Points -128", "line": "9.5"}), "9.5")
+        self.assertEqual(K({"line_text": "25+", "line": "25"}), "25+")
+        legs = [{"kind": "prop", "player": "Tyrese Maxey", "market": "Assists", "line": "4", "price": "-320",
+                 "label": "Tyrese Maxey: 4+ Assists -320"}]
+        self.assertEqual(R.price_check(legs, {("Tyrese Maxey", "Assists", "4+"): "-330"})[0][1][:22], "FanDuel now -330 (was ")
+        # a posted leg followed by a pulled one: the clock must survive the first leg
+        import datetime as dt
+        legs2 = legs + [{"kind": "prop", "player": "Joel Embiid", "market": "Points", "line": "22.5", "side": "under",
+                         "price": "-130", "id": "9", "label": "Joel Embiid: Under 22.5 Points -130"}]
+        out = R.price_check(legs2, {("Tyrese Maxey", "Assists", "4+"): "-330"}, {"9": "2026-12-13T00:40:00Z"},
+                            now=dt.datetime(2026, 12, 12, 16, 0, tzinfo=dt.timezone.utc))
+        self.assertEqual(len(out), 2)
+        self.assertIn("not posted", out[1][1])
+
     def test_flags_newly_hurt_players_and_team_absences(self):
         legs = [dict(lg="nba", kind="prop", player="Paul Reed", label="Paul Reed: 4+ Rebounds"),
                 dict(lg="nba", kind="prop", player="Ausar Thompson", label="Ausar Thompson: 15+ PRA"),

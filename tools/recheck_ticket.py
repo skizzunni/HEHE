@@ -87,6 +87,23 @@ def recheck_nhl(legs, lineups, espn_injured=None):
 PULL_HOURS = 2
 
 
+def line_key(L):
+    """FanDuel's line text for a saved prop leg ('4+', '9.5' for an over, 'u9.5' for an under). Dec 12: legs
+    saved with line + side and no line_text read 'not posted' for all six props on the day's two tickets
+    while every one was up at FanDuel."""
+    if L.get("line_text"):
+        return L.get("line_text")
+    import ticket_rules
+    line = str(L.get("line") or "").strip()
+    if not line:
+        return None
+    line = line.rstrip("+")
+    if ticket_rules.is_under(L):
+        return "u" + line
+    lab = str(L.get("label") or "")
+    return line + "+" if re.search(r"\b" + re.escape(line) + r"\+", lab) else line
+
+
 def price_check(legs, current, starts=None, now=None):
     """[(label, note)] for prop legs whose line is no longer posted, or whose
     price has moved, at FanDuel. current: {(player, market, line_text): price}.
@@ -96,7 +113,7 @@ def price_check(legs, current, starts=None, now=None):
     for L in legs:
         if L.get("kind") != "prop":
             continue
-        key = (L.get("player"), L.get("market"), L.get("line_text"))
+        key = (L.get("player"), L.get("market"), line_key(L))
         if key not in current:
             if _hours_to(starts, L.get("id"), now) > PULL_HOURS:
                 # 2026-11-27: at 10:53 AM ET six lines were down; 20 minutes later
@@ -109,14 +126,16 @@ def price_check(legs, current, starts=None, now=None):
                 out.append((L.get("label"), "this line is no longer posted at FanDuel (pulled -- often a late scratch "
                                             "in the game being repriced; see game news)"))
             continue
-        now, was = current[key], L.get("price")
+        # Dec 12: this was `now, was = ...`, overwriting the clock with a price string -- the next leg's
+        # _hours_to() crashed, main() swallowed it, and the whole price check printed "no leg affected"
+        price_now, was = current[key], L.get("price")
         try:
-            moved = float(str(now).replace("+", "")) != float(str(was).replace("+", ""))
+            moved = float(str(price_now).replace("+", "")) != float(str(was).replace("+", ""))
         except (TypeError, ValueError):
             moved = False
         if moved:
-            out.append((L.get("label"), f"FanDuel now {now} (was {was}){_direction(was, now)}"
-                                         f"{rule_breaks(L.get('label'), 'prop', now, was)}"))
+            out.append((L.get("label"), f"FanDuel now {price_now} (was {was}){_direction(was, price_now)}"
+                                         f"{rule_breaks(L.get('label'), 'prop', price_now, was)}"))
     return out
 
 
@@ -248,7 +267,7 @@ def snapshot(legs, current, rows):
     snap = {}
     for L in legs:
         if L.get("kind") == "prop":
-            snap[L.get("label")] = current.get((L.get("player"), L.get("market"), L.get("line_text")))
+            snap[L.get("label")] = current.get((L.get("player"), L.get("market"), line_key(L)))
         elif L.get("kind") == "ml":
             r = by.get(str(L.get("id"))) or {}
             snap[L.get("label")] = r.get("home_ml") if L.get("team") == r.get("home") else r.get("away_ml")
