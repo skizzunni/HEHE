@@ -107,6 +107,13 @@ have picked it, you shouldn't have added it."
    ticket only when no leg on the slate passes the hard checks. A 12:35 PM research pass drafts it; 3:35 re-checks
    and sends by 4:00. Never send a leg because of pressure: the rushed Dec 10 Magic -355 was 1-6 at home.
 
+45. **Two things a day: the ticket AND a big-payout same-game slip** (Dec 11 night, user posted a 9-leg SAS@BOS
+   SGP, +48260 boosted, 4 of 9 hit: "I need these kind of slips from you ... maybe bet under or something"). Keep
+   the 3-6 leg ticket by 4 PM; also build ONE high-payout SGP on the best-read game, legs that all follow the same
+   game script, and use unders when the script is slow. That night the game went 84-94 (178 vs a 213.5 total): every
+   PTS+AST/PTS+REB over on a slow-game player died (Tatum 21/32.5, Castle 20/25, Fox 8/20, Pritchard 9/18.5, Queta
+   12/17.5); the legs that hit were Wembanyama 44 PR, White 21 PA, Vassell 19 PR and Fox under 1.5 threes (1).
+
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -318,6 +325,18 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    in both halves (away 25/28 and 20/23). That ban is lifted: such a leg is judged like any other (matchup reason, rule
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
+
+### 2026-12-11, late ticket (sent 7:50 PM): Wichita State ML -275 vs Kansas State (lost 69-75)
+- **What we said:** Wichita's offense scored 85+ in 7 of 10; K-State gave up 98-104 to Gonzaga, Alabama, Michigan
+  and lost at home to Cal Baptist; neutral floor in Kansas City. Risk named: K-State crowd in KC.
+- **What happened:** Wichita shot 27 of 68 (40%) and scored 69; K-State shot 49% with 21 assists, 36 paint points
+  and 8 blocks. Rechsteiner 19, Malovec 21. Wichita led by 10 at most; the game went 144 vs 154.5. The other legs:
+  Fox under 1.5 threes won (1), Mercer +27.5 was 3-24 at half.
+- **What broke:** Wichita's 85+ games came against Fresno, Austin Peay, Florida A&M-type schedules (113, 91, 97
+  points); against high-major teams it scored 86 at USC (lost), 73 at Kentucky, 79 at Loyola. The case used a
+  season scoring average built on weak opponents; K-State's bad losses were to top-15 teams.
+- **What changes:** a college favourite's case must come from its results against opponents of the same level
+  (high-major vs high-major), not its season average. "Neutral" in the opponent's state counts as a road game.
 
 ### 2026-12-10, daily ticket v3 (sent 4:20 PM): Lakers ML -245 vs Jazz (lost 119-120)
 - **What we said:** Utah without Jaren Jackson Jr., Mykhailiuk and Green; Markkanen Questionable after missing
