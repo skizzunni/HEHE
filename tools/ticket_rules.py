@@ -300,6 +300,37 @@ def sgp_broken(legs):
     return out
 
 
+GRADED = ("ml", "spread", "over", "under", "team_over", "team_under", "prop")
+
+
+def ungradable(path):
+    """['grading: ...'] for legs the site's grader (grade_picks) cannot settle, read as it reads them
+    (after its own fixes for text lines and side-carrying totals). Dec 12: a text line blanked the whole
+    ticket on the site, and the slip's game total and under props would have settled wrong or never."""
+    import grade_picks as G
+    try:
+        legs = G.load(path)
+    except (OSError, ValueError):
+        return []
+    out = []
+    for L in legs:
+        k, name = L.get("kind"), L.get("label", "?")
+        if k not in GRADED:
+            out.append(f"grading: {name} has kind {k!r} -- the grader reads only {', '.join(GRADED)}")
+            continue
+        if k != "ml" and not isinstance(L.get("line"), (int, float)):
+            out.append(f"grading: {name} has no number for its line ({L.get('line')!r})")
+        if k in ("ml", "spread", "team_over", "team_under") and not L.get("team"):
+            out.append(f"grading: {name} has no team saved")
+        if k == "prop" and not L.get("player"):
+            out.append(f"grading: {name} has no player saved")
+        if k == "prop" and "under" in str(name).lower() and not str(L.get("line_text") or "").startswith("u"):
+            out.append(f"grading: {name} reads as an under but is saved as an over (set side: under)")
+        if not L.get("id") or not L.get("lg"):
+            out.append(f"grading: {name} has no lg / game id saved")
+    return out
+
+
 def check(folder):
     """{ticket file: [broken rules]} for every hand-built ticket in the folder (one-game scripts skipped).
     Dec 6: was ticket_script* only -- a combined or window ticket saved under any other name (the Dec 6
@@ -313,7 +344,7 @@ def check(folder):
         if name.startswith("sgp_"):
             try:
                 with open(p) as f:
-                    b = sgp_broken(json.load(f))
+                    b = sgp_broken(json.load(f)) + ungradable(p)
             except (OSError, ValueError):
                 continue
             if b:
@@ -326,7 +357,7 @@ def check(folder):
                 legs = json.load(f)
         except (OSError, ValueError):
             continue
-        b = broken(legs)
+        b = broken(legs) + ungradable(p)
         # rule 39 (Dec 9, changed Dec 10 night at the user's ask: "Make these for me" -- floor-line prop
         # parlays). A prop on the script ticket must be a FLOOR leg: marked floor=true only after
         # prop_hits clears it (no SHORT / NO CUSHION / THIN / SMALL SAMPLE); send_gate re-runs prop_hits.

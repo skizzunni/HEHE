@@ -424,5 +424,35 @@ class WeatherNoteTest(unittest.TestCase):
         self.assertFalse(any("leans on weather" in x for x in R.notes([{"label": "x", "why": "lost by 7 here"}])))
 
 
+class UngradableTest(unittest.TestCase):
+    def _run(self, legs):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "ticket_script.json")
+            json.dump(legs, open(path, "w"))
+            return R.ungradable(path)
+
+    def test_dec10_prop_with_no_player_or_line_is_flagged(self):
+        out = self._run([dict(label="Tyrese Maxey: 15+ Points", id="1", lg="nba", kind="prop")])
+        self.assertTrue(any("no number for its line" in x for x in out))
+        self.assertTrue(any("no player" in x for x in out))
+
+    def test_text_lines_and_side_totals_pass(self):
+        out = self._run([dict(label="YSU +20.5", id="1", lg="ncaaf", kind="spread", team="YSU", line="20.5"),
+                         dict(label="Under 213.5", id="2", lg="nba", kind="total", side="under", line="213.5"),
+                         dict(label="Wagner: Under 1.5 Threes", id="2", lg="nba", kind="prop", player="Franz Wagner",
+                              market="Threes Made", side="under", line="1.5"),
+                         dict(label="UNCW ML", id="3", lg="ncaab", kind="ml", team="UNCW")])
+        self.assertEqual(out, [])
+
+    def test_under_label_saved_as_over_and_unknown_kind(self):
+        out = self._run([dict(label="Embiid: Under 20.5 Points", id="2", lg="nba", kind="prop", player="Joel Embiid",
+                              market="Points", line=20.5),
+                         dict(label="Something", id="2", lg="nba", kind="total", line=200)])
+        self.assertTrue(any("saved as an over" in x for x in out))
+        self.assertTrue(any("has kind 'total'" in x for x in out))
+
+
 if __name__ == "__main__":
     unittest.main()
