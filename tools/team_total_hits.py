@@ -6,6 +6,10 @@ hand from ESPN schedules -- CAR 18 of 30 (60% vs 66% priced), LA 15 of 28. One c
   python3 tools/team_total_hits.py nhl car over 3.5 -196          # Carolina's own goals
   python3 tools/team_total_hits.py nhl sj allowed-over 2.5 -230   # goals San Jose allows
   python3 tools/team_total_hits.py nba sa game-under 226.5 -390   # both teams' points
+  python3 tools/team_total_hits.py nhl sj cover 1.5 -230          # puck line / spread: SJ +1.5
+
+Dec 11 night: San Jose +1.5 (-230) was checked by hand -- the Sharks had lost by 2+ in 7 of their last 10;
+candidates --lines now prints that count next to every NBA/NHL spread and puck line.
 
 SHORT when the season or last-10 rate is under the price (the same test prop_hits uses).
 """
@@ -18,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from prop_hits import implied  # noqa: E402
 
 SPORT = {"nhl": "hockey/nhl", "nba": "basketball/nba", "nfl": "football/nfl"}
-SIDES = ("over", "under", "allowed-over", "allowed-under", "game-over", "game-under")
+SIDES = ("over", "under", "allowed-over", "allowed-under", "game-over", "game-under", "cover")
 
 
 def _get(u):
@@ -61,7 +65,15 @@ def line_note(lg, game, text, get=_get):
         return ""
     m = re.match(r"\s*(?:(.+?) Alt Total \w+: |Alternate Total \w+: )?(Over|Under) ([\d.]+) ([+-]\d+)", text)
     if not m:
-        return ""
+        # a spread / puck line: 'San Jose Sharks +1.5 -230', 'Alternate Puck Line: San Jose Sharks +1.5 -235'
+        c = re.match(r"\s*(?:Alternate (?:Puck Line|Spread): )?(.+?) \(?([+-][\d.]+)\)? ([+-]\d+)\s*$", text)
+        if not c:
+            return ""
+        try:
+            a = abbr(lg, c.group(1), get)
+            return f" ({report(scores(lg, a, get), 'cover', c.group(2), c.group(3)).split(': ', 1)[1]})" if a else ""
+        except Exception:
+            return ""
     team, side, line, price = m.groups()
     try:
         if team:
@@ -87,12 +99,16 @@ def value(row, side):
 def report(rows, side, line, price=None):
     line = float(line)
     under = side.endswith("under")
-    hit = [(value(r, side) < line) if under else (value(r, side) > line) for r in rows]
+    if side == "cover":       # the team with the points: won, or lost by less than the line
+        hit = [r[0] - r[1] + line > 0 for r in rows]
+    else:
+        hit = [(value(r, side) < line) if under else (value(r, side) > line) for r in rows]
     if not hit:
         return "no finished games"
     h, n = sum(hit), len(hit)
     h10, n10 = sum(hit[-10:]), len(hit[-10:])
-    s = f"{side} {line:g}: season {h} of {n} ({h / n:.0%}), last 10 {h10} of {n10}"
+    s = f"{side} {line:+g}" if side == "cover" else f"{side} {line:g}"
+    s += f": season {h} of {n} ({h / n:.0%}), last 10 {h10} of {n10}"
     if price is not None:
         p = implied(price)
         s += f"; price {price} implies {p:.0%}"

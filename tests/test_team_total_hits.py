@@ -23,6 +23,7 @@ class TeamTotalTest(unittest.TestCase):
         self.assertTrue(T.report(rows, "allowed-under", 2.5).startswith("allowed-under 2.5: season 2 of 3"))
         self.assertTrue(T.report(rows, "game-over", 5.5).startswith("game-over 5.5: season 2 of 3"))
         self.assertEqual(T.report([], "over", 1), "no finished games")
+        self.assertTrue(T.report(rows, "cover", 1.5).startswith("cover +1.5: season"))
 
     def test_line_note(self):
         teams = {"sports": [{"leagues": [{"teams": [{"team": {"displayName": "Carolina Hurricanes", "abbreviation": "CAR"}},
@@ -36,6 +37,13 @@ class TeamTotalTest(unittest.TestCase):
         self.assertIn("CAR games season 3 of 3", n)
         self.assertEqual(T.line_note("nfl", "x @ y", "Over 40.5 -200", get), "")
         self.assertEqual(T.line_note("nhl", "x @ y", "Rangers +1.5 -250", get), "")
+        # Dec 11: puck lines / spreads -- CAR 5-1, 1-2, 4-3: +1.5 covers all 3, -1.5 only the 5-1 win
+        n = T.line_note("nhl", "x @ y", "Alternate Puck Line: Carolina Hurricanes +1.5 -235", get)
+        self.assertEqual(n, " (season 3 of 3 (100%), last 10 3 of 3; price -235 implies 70%)")
+        n = T.line_note("nhl", "x @ y", "Carolina Hurricanes -1.5 -150", get)
+        self.assertIn("season 1 of 3", n)
+        self.assertIn("SHORT", n)
+        self.assertIn("season 2 of 3", T.line_note("nba", "x @ y", "Alternate Spread: Carolina Hurricanes (-0.5) -200", get))
         T.abbr.__defaults__[1].clear()
 
 
