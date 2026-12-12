@@ -140510,6 +140510,22 @@
   "price": "-1450",
   "status": "open"
  },
+ "nhl:401892916|n:brad marchand|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-12",
+  "edge": null,
+  "gid": "nhl:401892916",
+  "imp": 0.9048,
+  "label": "Brad Marchand: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Brad Marchand",
+  "p": 0.8432,
+  "p_fair": null,
+  "price": "-950",
+  "status": "open"
+ },
  "nhl:401892916|n:carter verhaeghe|Shots on Goal|1+": {
   "aid": null,
   "date": "2026-12-12",
@@ -145387,7 +145403,8 @@
   "p": 0.5934,
   "p_fair": null,
   "price": "-162",
-  "status": "open"
+  "status": "lost",
+  "value": 15.0
  },
  "ufc:401938971|n:shanelle dyer|Winner|win": {
   "aid": null,
