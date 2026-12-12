@@ -17,6 +17,16 @@ def summ(h, a, state="in", done=False, detail="5:00 - 2nd", pts=None):
 
 
 class LiveLegs(unittest.TestCase):
+    def test_big_alt_spread_dog_and_game_under(self):
+        # Dec 12 ticket shapes: Youngstown +20.5 (saved with a long label) and the SGP's game under 215.5
+        dog = {"kind": "spread", "team": "ATL", "line": "20.5", "lg": "ncaaf",
+               "label": "Youngstown State +20.5 alternate spread vs South Dakota State college football -230"}
+        self.assertTrue(L.leg_state(dog, summ(40, 20, "post", True, "Final")).startswith("WON by 0.5"))
+        self.assertTrue(L.leg_state(dog, summ(41, 20, "post", True, "Final")).startswith("LOST"))
+        under = {"kind": "total", "side": "under", "line": "215.5", "lg": "nba"}
+        self.assertTrue(L.leg_state(under, summ(110, 100, "post", True, "Final")).startswith("WON"))
+        self.assertTrue(L.leg_state(under, summ(110, 106, "post", True, "Final")).startswith("LOST"))
+
     def test_nfl_props(self):
         s = summ(21, 17, state="post", done=True, detail="Final")
         s["boxscore"] = {"players": [{"statistics": [
