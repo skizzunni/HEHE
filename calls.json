@@ -16404,13 +16404,13 @@
      "book": "DraftKings",
      "calib": "raw no-vig (calibration failed its untouched test)",
      "close": true,
-     "conf": 59,
+     "conf": 62,
      "conf_first": 56,
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-12T00:45:14+00:00",
-      "conf": 61,
+      "checked_at": "2026-12-12T00:50:19+00:00",
+      "conf": 62,
       "dc": false,
       "gate": {
        "ok": true,
@@ -16420,11 +16420,11 @@
       "league": "ncaab",
       "match": "TENN @ PUR",
       "pick": "Tennessee Volunteers",
-      "price": "-169",
-      "price_at": "2026-12-12T00:44:53+00:00",
+      "price": "-179",
+      "price_at": "2026-12-12T00:49:59+00:00",
       "price_market": "moneyline",
       "price_ref": "35174542:0ML87635768_3",
-      "prob_at": "2026-12-12T00:44:53+00:00",
+      "prob_at": "2026-12-12T00:49:59+00:00",
       "rank": 3,
       "ready": true,
       "side": "away",
@@ -16445,6 +16445,13 @@
        "t": "2026-12-11T18:03:11+00:00",
        "to": 59,
        "why": "moved +3.4 pts since published"
+      },
+      {
+       "event": "re-derived",
+       "from_": 59,
+       "t": "2026-12-12T00:50:19+00:00",
+       "to": 62,
+       "why": "moved +3.1 pts since published"
       }
      ],
      "match": "TENN @ PUR",
@@ -16463,13 +16470,13 @@
      "book": "DraftKings",
      "calib": "raw no-vig (calibration failed its untouched test)",
      "close": true,
-     "conf": 54,
+     "conf": 57,
      "conf_first": 54,
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-12T00:45:14+00:00",
-      "conf": 56,
+      "checked_at": "2026-12-12T00:50:19+00:00",
+      "conf": 57,
       "dc": false,
       "gate": {
        "ok": true,
@@ -16479,14 +16486,13 @@
       "league": "nba",
       "match": "SA @ BOS",
       "pick": "San Antonio Spurs",
-      "price": "-142",
-      "price_at": "2026-12-12T00:44:53+00:00",
+      "price": "-148",
+      "price_at": "2026-12-12T00:49:59+00:00",
       "price_market": "moneyline",
       "price_ref": "35167101:0ML87616543_3",
-      "prob_at": "2026-12-12T00:44:53+00:00",
+      "prob_at": "2026-12-12T00:49:59+00:00",
       "rank": 4,
-      "ready": false,
-      "reason": "awaiting this game's price after its lineup/news change",
+      "ready": true,
       "side": "away",
       "start": "2026-12-12T01:00Z"
      },
@@ -16523,6 +16529,13 @@
        "event": "news",
        "t": "2026-12-12T00:45:14+00:00",
        "what": "injury report checked (4 listed)"
+      },
+      {
+       "event": "re-derived",
+       "from_": 54,
+       "t": "2026-12-12T00:50:19+00:00",
+       "to": 57,
+       "why": "moved +3.2 pts since published"
       }
      ],
      "match": "SA @ BOS",
@@ -16545,9 +16558,7 @@
     "nhl": "2026-12-11T23:46:45+00:00"
    },
    "candidate_observations": {},
-   "frozen": [
-    "nba"
-   ],
+   "frozen": [],
    "news": {
     "nba": "2026-12-12T00:45:14+00:00",
     "nhl": "2026-12-11T23:46:45+00:00"
