@@ -20,6 +20,12 @@ class PicksRecord(unittest.TestCase):
         self.assertIn("behind", P.summary([("a", "-300", "lost"), ("b", "-300", "lost")]))
         self.assertEqual(P.summary([]), "no settled picks yet")
 
+    def test_unpriced_legs_not_counted_as_zero(self):
+        s = P.summary([("a", "-300", "won"), ("b", None, "won"), ("c", "", "lost")])
+        self.assertIn("the 1 with a price won 1, about 0.8 expected", s)
+        self.assertIn("2 saved without a price (1 won) not judged", s)
+        self.assertIn("nothing to judge", P.summary([("b", None, "won")]))
+
 
 class Pulled(unittest.TestCase):
     def test_replaced_only_legs_are_kept_apart(self):

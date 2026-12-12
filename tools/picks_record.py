@@ -68,15 +68,26 @@ def record(folder, get=L.fetch, pulled=False):
 
 
 def summary(rows):
+    """Dec 12 audit A: legs saved without a price (the Dec 10 floor legs) counted as 0 expected wins, so
+    Dec 10 read '6 of 7 vs 1.4 expected -- ahead'. Only priced legs are judged against their prices; the
+    unpriced ones are counted apart."""
     won = sum(r[2] == "won" for r in rows)
-    chances = [implied(r[1]) for r in rows]
-    exp = sum(c for c in chances if c is not None)
     n = len(rows)
     if not n:
         return "no settled picks yet"
-    verdict = ("ahead of their prices" if won > exp + 0.5 else "behind their prices" if won < exp - 0.5
+    priced = [(r, implied(r[1])) for r in rows if implied(r[1]) is not None]
+    head = f"{won} won, {n - won} lost of {n} settled"
+    if not priced:
+        return head + "; no prices saved, so nothing to judge them against"
+    pw = sum(r[2] == "won" for r, _ in priced)
+    exp = sum(c for _, c in priced)
+    verdict = ("ahead of their prices" if pw > exp + 0.5 else "behind their prices" if pw < exp - 0.5
                else "level with their prices")
-    return f"{won} won, {n - won} lost of {n} settled; the prices said about {exp:.1f} wins -- {verdict}"
+    if len(priced) == n:
+        return f"{head}; the prices said about {exp:.1f} wins -- {verdict}"
+    up = [r for r in rows if implied(r[1]) is None]
+    return (f"{head}; the {len(priced)} with a price won {pw}, about {exp:.1f} expected -- {verdict}; "
+            f"{len(up)} saved without a price ({sum(r[2] == 'won' for r in up)} won) not judged")
 
 
 def main(argv):
