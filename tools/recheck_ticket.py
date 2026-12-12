@@ -213,16 +213,17 @@ def ml_check(legs, rows, now=None):
             out.append((L.get("label"), "game under way or final -- price moves no longer apply"))
             continue
         home = L.get("team") == r.get("home")
-        now = r["home_ml"] if home else r["away_ml"]
+        # Dec 12: was `now = ...` -- the same clock-overwrite bug as price_check
+        price_now = r["home_ml"] if home else r["away_ml"]
         try:
-            moved = float(now) != float(str(L.get("price")).replace("+", ""))
+            moved = float(price_now) != float(str(L.get("price")).replace("+", ""))
         except (TypeError, ValueError):
             continue
         if moved:
             mh = r.get("market_home")
             p = "" if mh is None else f", {round(100 * (mh if home else 1 - mh))}% no-vig"
-            out.append((L.get("label"), f"DraftKings now {int(now):+d} (was {L.get('price')}){p}"
-                                         f"{_direction(L.get('price'), now)}{rule_breaks(L.get('label'), 'ml', now, L.get('price'))}"))
+            out.append((L.get("label"), f"DraftKings now {int(price_now):+d} (was {L.get('price')}){p}"
+                                         f"{_direction(L.get('price'), price_now)}{rule_breaks(L.get('label'), 'ml', price_now, L.get('price'))}"))
     return out
 
 
@@ -269,7 +270,11 @@ def snapshot(legs, current, rows):
         if L.get("kind") == "prop":
             snap[L.get("label")] = current.get((L.get("player"), L.get("market"), line_key(L)))
         elif L.get("kind") == "ml":
+            # Dec 12: UNC Wilmington (college -- no slate_sheet row) read "not posted" all day; a winner whose
+            # game has no priced row was not checked, so it gets no entry rather than a None
             r = by.get(str(L.get("id"))) or {}
+            if L.get("team") not in (r.get("home"), r.get("away")) or r.get("home_ml") is None:
+                continue
             snap[L.get("label")] = r.get("home_ml") if L.get("team") == r.get("home") else r.get("away_ml")
     return snap
 

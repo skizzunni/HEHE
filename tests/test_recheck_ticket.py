@@ -201,6 +201,19 @@ class PriceCheckFailureTest(unittest.TestCase):
         self.assertNotIn("no leg affected", out)
 
 
+class MlRecheckTest(unittest.TestCase):
+    def test_two_moneylines_and_unpriced_college_game(self):
+        import datetime as dt
+        rows = [dict(id="1", home="BOS", away="NYK", home_ml=-200, away_ml=170, start="2026-12-13T00:00:00Z"),
+                dict(id="2", home="MIA", away="ATL", home_ml=-250, away_ml=200, start="2026-12-13T00:30:00Z")]
+        legs = [dict(kind="ml", id="1", team="BOS", price="-190", label="BOS ML -190"),
+                dict(kind="ml", id="2", team="MIA", price="-240", label="MIA ML -240"),
+                dict(kind="ml", id="3", team="UNCW", price="-295", label="UNCW ML -295")]
+        out = R.ml_check(legs, rows, now=dt.datetime(2026, 12, 12, 17, 0, tzinfo=dt.timezone.utc))
+        self.assertEqual([o[0] for o in out], ["BOS ML -190", "MIA ML -240"])
+        self.assertNotIn("UNCW ML -295", R.snapshot(legs, {}, rows))
+
+
 class AllWinTest(unittest.TestCase):
     def test_current_price_bands(self):
         kept = [dict(kind="prop", lg="nhl", label="Hertl", price="-1300"), dict(kind="ml", label="BOS", price="-453")]
