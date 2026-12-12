@@ -5740,3 +5740,12 @@ user; otherwise the concern is dropped. The review prints its count (prereg_more
 honest. Game-total unders ran a little short both times, 55/62 then 56/63 (88.7%, 88.9% vs 91.7%,
 92.1%; z -0.85 / -0.94): far from the bar, on watch since the 10-leg leans on them. Overs, spreads, team
 totals and NBA / NHL lines on par.
+
+## Rejected: dropping board college-basketball picks called 50-70% (2026-12-12)
+Dec 11 the board lost four college favourites called 56-62% (Tennessee, Lamar, William & Mary, and the Wichita
+leg that was also on the late ticket). ledger.json, settled ncaab picks, split by date at Nov 17:
+- called 50-70%: 8 of 12 then 15 of 32 (7.5 / 19.0 stated) -- short in the second half only
+- called 70-80%: 6/8 then 5/6; called 80%+: 51/53 then 35/36 (both halves on or above stated)
+- home picks under 75%: 7/9 then 5/14 (5.9 / 8.2); road under 75%: 4/6 then 10/19 (3.7 / 11.4)
+Not adopted: the first half is on or ahead of stated in every cut, so no filter holds in both halves. On watch;
+these bands are never ticket legs anyway (the ticket's window is -186..-400, about 65-80%).
