@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12 23:44 UTC",
+ "built": "2026-12-12 23:48 UTC",
  "cards": [
   {
    "id": "600061401",
@@ -1601,8 +1601,8 @@
        "lost last fight",
        "opponent on 5-fight win streak"
       ],
-      "price": "+146",
-      "ref": "736.201106175:43203263"
+      "price": "-125",
+      "ref": "736.201834813:43203263"
      },
      "b": {
       "name": "Michelle Montague",
@@ -1641,86 +1641,57 @@
       ],
       "streak": "W5",
       "flags": [],
-      "price": "-188",
-      "ref": "736.201106175:43203261"
+      "price": "+100",
+      "ref": "736.201834813:43203261"
      },
      "markets": {
-      "ends": [
-       [
-        "KO/TKO",
-        "+700",
-        "736.201617891:7156228"
-       ],
-       [
-        "Submission",
-        "+260",
-        "736.201617891:7156230"
-       ],
-       [
-        "Points",
-        "-220",
-        "736.201617891:12351129"
-       ]
-      ],
-      "rounds": [
-       [
-        "Over 2.5",
-        "-260",
-        "736.201617893:10968684"
-       ],
-       [
-        "Under 2.5",
-        "+205",
-        "736.201617893:10968685"
-       ]
-      ],
       "method": [
        [
-        "Michelle Montague by Points",
-        "+185",
-        "736.201617882:89076753"
-       ],
-       [
         "Jacqueline Cavalcanti by Points",
-        "+190",
-        "736.201617882:60018505"
-       ],
-       [
-        "Michelle Montague by Submission",
-        "+280",
-        "736.201617882:89076756"
+        "+120",
+        "736.201834821:60018505"
        ],
        [
         "Jacqueline Cavalcanti by KO/TKO",
-        "+1100",
-        "736.201617882:60018516"
+        "+290",
+        "736.201834821:60018516"
+       ],
+       [
+        "Michelle Montague by Points",
+        "+290",
+        "736.201834821:89076753"
        ],
        [
         "Michelle Montague by KO/TKO",
-        "+1500",
-        "736.201617882:89076764"
+        "+700",
+        "736.201834821:89076764"
+       ],
+       [
+        "Michelle Montague by Submission",
+        "+1800",
+        "736.201834821:89076756"
        ],
        [
         "Jacqueline Cavalcanti by Submission",
-        "+3000",
-        "736.201617882:60018511"
+        "+4500",
+        "736.201834821:60018511"
        ],
        [
         "Draw",
-        "+5000",
-        "736.201617882:8348388"
+        "+5500",
+        "736.201834821:8348388"
        ]
       ],
       "distance": [
        [
         "Yes",
-        "-215",
-        "736.201617889:7156226"
+        "-210",
+        "736.201834812:7156226"
        ],
        [
         "No",
-        "+164",
-        "736.201617889:7675406"
+        "+140",
+        "736.201834812:7675406"
        ]
       ]
      },
@@ -1788,7 +1759,7 @@
        "W",
        "W"
       ],
-      "rec": "10-4-0",
+      "rec": "10-3-0",
       "ko": "6-1",
       "sub": "2-1",
       "ssl": 28.0,
@@ -2063,10 +2034,10 @@
       },
       {
        "text": "Jacqueline Cavalcanti vs Michelle Montague: goes the distance",
-       "price": "-215"
+       "price": "-210"
       }
      ],
-     "pays": 32.4
+     "pays": 32.7
     }
    },
    "changes": [
@@ -2153,6 +2124,14 @@
     {
      "at": "2026-12-12 23:28 UTC",
      "what": "Malcolm Wellmaker price -1000 -> -340 (drifted: money on his opponent)"
+    },
+    {
+     "at": "2026-12-12 23:48 UTC",
+     "what": "Jacqueline Cavalcanti price +146 -> -125 (shortened: money on him)"
+    },
+    {
+     "at": "2026-12-12 23:48 UTC",
+     "what": "Michelle Montague price -188 -> +100 (drifted: money on his opponent)"
     }
    ]
   },
