@@ -203,6 +203,15 @@ class GamblyLink(unittest.TestCase):
         fav = {"label": "East Carolina -3.5 -250", "kind": "spread", "price": "-250"}
         self.assertEqual(G.want(fav)["points"], 3.5)
 
+    def test_college_nickname_matches_school_on_slip(self):
+        # Dec 11: FanDuel names "Wichita State" / "Mercer"; the ticket says "... Shockers ML" / "Mercer Bears +27.5"
+        wich = {"label": "Wichita State Shockers ML -275", "kind": "ml", "price": "-275"}
+        mer = {"label": "Mercer Bears +27.5 -320", "kind": "spread", "line": "27.5", "price": "-320"}
+        ok = slip([("Wichita State", -275.0, None, None, None), ("Mercer", -320.0, 27.5, "n/a", None)])
+        self.assertEqual(G.check(ok, [wich, mer]), "")
+        other = slip([("Kansas State", -275.0, None, None, None), ("Mercer", -320.0, 27.5, "n/a", None)])
+        self.assertIn("Wichita State Shockers: not on the slip", G.check(other, [wich, mer]))
+
     def test_ufc_method_play(self):
         def go(d):
             card = d / "ufc.json"

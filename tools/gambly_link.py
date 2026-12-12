@@ -109,6 +109,16 @@ def _last(name):
     return w[-1] if w else ""
 
 
+def _team_in(name, who):
+    """A college team leg names the nickname ("Wichita State Shockers ML", "Mercer Bears +27.5") but
+    the FanDuel slip names the school only ("Wichita State", "Mercer"); Dec 11 a 3-leg ticket that
+    FanDuel matched perfectly was refused as "not on the slip". The slip's words, all of them in
+    the ticket's name, count as the same team."""
+    gw = re.findall(r"[a-z]+", _fold(who).lower())
+    nw = set(re.findall(r"[a-z]+", _fold(name).lower()))
+    return bool(gw) and all(x in nw for x in gw)
+
+
 def _cents(p):
     try:
         v = int(float(str(p).replace("+", "")))
@@ -201,7 +211,7 @@ def check(saved, legs, within=WITHIN_H):
         # (Dec 5: two totals written this way were refused as "not on the slip")
         nw += [x for t in re.findall(r"\b[A-Z]{2,3}\b", str(w["name"])) if t in NHL_ABBR
                for x in re.findall(r"[a-z]+", NHL_ABBR[t].lower())]
-        return _last(w["name"]) in gw or bool(gw and gw[-1] in nw)
+        return _last(w["name"]) in gw or bool(gw and gw[-1] in nw) or _team_in(w["name"], g["who"])
 
     for w in W:
         # the same FanDuel selection when the ticket knows it, else same player/team + line.
@@ -214,8 +224,8 @@ def check(saved, legs, within=WITHIN_H):
             hit = next((g for g in left if str(g["ref"] or "").rsplit(":", 1)[-1] == sel
                         and named(w, g) and line_ok(w, g)), None)
         if hit is None and not w.get("ref"):
-            hit = next((g for g in left if _last(w["name"]) in re.findall(r"[a-z]+", g["who"].lower())
-                        and line_ok(w, g)), None)
+            hit = next((g for g in left if (_last(w["name"]) in re.findall(r"[a-z]+", g["who"].lower())
+                                            or _team_in(w["name"], g["who"])) and line_ok(w, g)), None)
         if hit is None:
             bad.append(f"{w['name']}: not on the slip")
             continue
