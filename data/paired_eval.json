@@ -7,20 +7,20 @@
    "baseline": "the pick as published (hand-set model weights in NFL/WNBA/MLB/tennis)",
    "proposal": "the same-time market favourite (tested weight 0)",
    "same": "one pick per game, same game, same price",
-   "untouched_from": "2026-10-17",
+   "untouched_from": "2026-10-18",
    "result": {
     "all": {
      "days": 48,
-     "picks": 1253,
-     "old_won": 879,
-     "new_won": 878,
-     "diff": -1,
+     "picks": 1177,
+     "old_won": 827,
+     "new_won": 827,
+     "diff": 0,
      "ci95_diff": [
-      -3,
+      0,
       0
      ],
      "new_won_old_missed": 1,
-     "old_won_new_missed": 2,
+     "old_won_new_missed": 1,
      "promote": false,
      "examples_new": [
       {
@@ -31,12 +31,6 @@
       }
      ],
      "examples_old": [
-      {
-       "day": "2026-10-17",
-       "old": "Air Force Falcons",
-       "game": "ncaaf:401864524",
-       "won": true
-      },
       {
        "day": "2026-10-18",
        "old": "Green Bay Packers",
@@ -74,17 +68,17 @@
      "promote": false
     },
     "ncaaf": {
-     "days": 30,
-     "picks": 369,
-     "old_won": 265,
-     "new_won": 264,
-     "diff": -1,
+     "days": 29,
+     "picks": 320,
+     "old_won": 229,
+     "new_won": 229,
+     "diff": 0,
      "ci95_diff": [
-      -3,
+      0,
       0
      ],
      "new_won_old_missed": 0,
-     "old_won_new_missed": 1,
+     "old_won_new_missed": 0,
      "promote": false
     },
     "nfl": {
@@ -103,23 +97,9 @@
     },
     "nhl": {
      "days": 46,
-     "picks": 327,
-     "old_won": 208,
-     "new_won": 208,
-     "diff": 0,
-     "ci95_diff": [
-      0,
-      0
-     ],
-     "new_won_old_missed": 0,
-     "old_won_new_missed": 0,
-     "promote": false
-    },
-    "ufc": {
-     "days": 1,
-     "picks": 13,
-     "old_won": 7,
-     "new_won": 7,
+     "picks": 314,
+     "old_won": 200,
+     "new_won": 200,
      "diff": 0,
      "ci95_diff": [
       0,
@@ -130,10 +110,10 @@
      "promote": false
     },
     "wnba": {
-     "days": 7,
-     "picks": 7,
-     "old_won": 4,
-     "new_won": 4,
+     "days": 6,
+     "picks": 6,
+     "old_won": 3,
+     "new_won": 3,
      "diff": 0,
      "ci95_diff": [
       0,
