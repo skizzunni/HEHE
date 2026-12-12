@@ -16406,30 +16406,7 @@
      "close": true,
      "conf": 62,
      "conf_first": 56,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-12T00:58:23+00:00",
-      "conf": 62,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaab:401906856",
-      "league": "ncaab",
-      "match": "TENN @ PUR",
-      "pick": "Tennessee Volunteers",
-      "price": "-179",
-      "price_at": "2026-12-12T00:55:03+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35174542:0ML87635768_3",
-      "prob_at": "2026-12-12T00:55:03+00:00",
-      "rank": 3,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-12T01:00Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "6acf459eb5a7",
      "gate": {
@@ -16472,30 +16449,7 @@
      "close": true,
      "conf": 57,
      "conf_first": 54,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-12T00:58:23+00:00",
-      "conf": 57,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (4 listed)"
-      },
-      "id": "nba:401909456",
-      "league": "nba",
-      "match": "SA @ BOS",
-      "pick": "San Antonio Spurs",
-      "price": "-148",
-      "price_at": "2026-12-12T00:55:03+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35167101:0ML87616543_3",
-      "prob_at": "2026-12-12T00:55:03+00:00",
-      "rank": 4,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-12T01:00Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "2013233448a2",
      "gate": {
@@ -16558,7 +16512,9 @@
     "nhl": "2026-12-11T23:46:45+00:00"
    },
    "candidate_observations": {},
-   "frozen": [],
+   "frozen": [
+    "nba"
+   ],
    "news": {
     "nba": "2026-12-12T00:45:14+00:00",
     "nhl": "2026-12-11T23:46:45+00:00"
