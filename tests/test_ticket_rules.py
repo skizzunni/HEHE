@@ -409,5 +409,13 @@ class SgpTest(unittest.TestCase):
         self.assertIn("sgp_long.json", R.check(d))
 
 
+class HomeFavNoteTest(unittest.TestCase):
+    def test_nba_home_fav_note(self):
+        legs = [{"lg": "nba", "kind": "ml", "side": "home", "price": "-250", "label": "BOS ML"}]
+        self.assertTrue(any("NBA home favourites" in x for x in R.notes(legs)))
+        legs[0]["side"] = "away"
+        self.assertFalse(any("NBA home favourites" in x for x in R.notes(legs)))
+
+
 if __name__ == "__main__":
     unittest.main()

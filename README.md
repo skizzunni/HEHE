@@ -22,6 +22,7 @@ are in the dated notes below.
 
 | Idea | Sport | Games | Verdict |
 |---|---|---|---|
+| Home vs road favourites at 65-80% (about -186..-400), board moneylines in ledger.json split by date (2026-12-12 audit B) | NHL / NBA / NCAAF / NFL | 56 / 60 / 74 / 21 home | **NBA home favourites short in both halves** (19/30 then 20/30 vs 21.8 / 21.2) -> ticket_rules note: needs a case beyond home court. NHL home favourites ahead in both halves (22/28 then 23/28 vs 19.7 / 19.7, z about +1.0 / +1.4) -- favoured, not yet a rule. NHL road 7/13 then 11/13, NCAAF road 16/31 then 25/32, NFL too few: split by half, no call |
 | My own picks with prices hidden, where they disagree with the market | all | 111 (30 days) | Behind: right 35 of 111, -21% a bet |
 | Back-to-backs, rest gaps, tired favourites | NBA | 3,695 | Priced in; rejected |
 | Back-to-back team vs a rested one | NHL | 3,843 | Short of its price every season, but betting it lost in 2023-24: **on watch** |

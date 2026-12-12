@@ -251,6 +251,15 @@ def notes(legs):
                 continue
             if big:
                 out.append(f"note: {L.get('label')} -- 40+ receiving lines ran 21 of 31 vs 81% stated; needs a plain case")
+        # Dec 12 audit B (ledger.json, settled board moneylines at 65-80% / about -186..-400, split by date):
+        # NBA HOME favourites 19/30 then 20/30 vs 21.8 / 21.2 their prices said -- short in both halves.
+        # A note, not a block: the leg needs a case beyond the home edge (an absence, rest, matchup)
+        side = L.get("side") or L.get("myside")
+        p = _price(L.get("price"))
+        if (L.get("lg") == "nba" and L.get("kind") == "ml" and side == "home" and p is not None
+                and -400 <= p <= -186):
+            out.append(f"note: {L.get('label')} -- NBA home favourites at this price won 39 of 60 vs 43.0 "
+                       "expected (short in both halves); needs a case beyond home court")
     return out + ml_reason_notes(legs) + streak_notes(legs) + total_notes(legs)
 
 
