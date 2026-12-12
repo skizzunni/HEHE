@@ -246,7 +246,11 @@ def leg_state(leg, summ):
     stat = COMBO.get(stat, stat)
     if not stat and leg.get("lg") in ("nba", "ncaab", "ncaaw", "wnba"):
         stat = NBA_MARKET.get(leg.get("market"), "")
-    under = str(leg.get("line_text") or "").strip().lower().startswith("u")
+    # Dec 12 audit D: "De'Aaron Fox: under 1.5 Threes Made" (side "under", no line_text) was graded as an
+    # over -- 1 three read LOST although the under won. Any of the under forms counts (prop_hits.is_under).
+    import prop_hits
+    under = (str(leg.get("line_text") or "").strip().lower().startswith("u") or leg.get("side") == "under"
+             or prop_hits.is_under(leg))
     if kind == "prop" and leg.get("lg") == "nhl":
         st = stat if stat in NHL_KEYS else NHL_MARKET.get(leg.get("market"), "")
         got = nhl_stat(summ, leg.get("player"), st)

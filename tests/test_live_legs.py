@@ -133,6 +133,13 @@ class TeamTotalsAndUnders(unittest.TestCase):
                          "line_text": "u25.5", "line": 25.5}, self.SUMM)
         self.assertTrue(s.startswith("7.5 to spare: 18 pts in 30 min"), s)
 
+    def test_under_prop_from_side_or_label(self):
+        # Dec 12 audit D: Fox "under 1.5 Threes Made" (side "under", no line_text) was graded as an over
+        for extra in ({"side": "under"}, {"label": "Jayson Tatum: under 25.5 Points -150"}):
+            leg = dict({"lg": "nba", "kind": "prop", "player": "Jayson Tatum", "stat": "PTS", "line": 25.5}, **extra)
+            s = L.leg_state(leg, self.SUMM)
+            self.assertTrue(s.startswith("7.5 to spare: 18 pts in 30 min"), s)
+
 
 class NameMatch(unittest.TestCase):
     def test_dots_accents_and_suffixes_do_not_decide(self):
