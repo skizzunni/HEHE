@@ -326,6 +326,17 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-11, late ticket: Mercer +27.5 -320 at Montana State (lost 3-45)
+- **What we said:** Mercer 11-2, only loss by 28+ was FBS Georgia Tech; Montana State won 9 of 13 by 27 or less;
+  main line MSU -17.5, so 10 points of cushion.
+- **What happened:** Montana State ran for 285 yards (505 total, 24 first downs); Mercer scored 3 and had 12 first
+  downs. 24-3 at half, 45-3 final.
+- **What broke:** the count mixed MSU's whole season (FBS road games, conference games) with Mercer's results
+  against a SoCon schedule; in an FCS playoff at Bozeman the gap between the two was bigger than either team's
+  record showed. The same error as the Wichita leg the same night: results against weaker opposition carried the case.
+- **What changes:** rule 37/41 college: a playoff or cross-conference spread needs the dog's results against
+  opponents of the favourite's level; Mercer's only one (Georgia Tech) was a 33-point loss -- that was the read.
+
 ### 2026-12-11, late ticket (sent 7:50 PM): Wichita State ML -275 vs Kansas State (lost 69-75)
 - **What we said:** Wichita's offense scored 85+ in 7 of 10; K-State gave up 98-104 to Gonzaga, Alabama, Michigan
   and lost at home to Cal Baptist; neutral floor in Kansas City. Risk named: K-State crowd in KC.
