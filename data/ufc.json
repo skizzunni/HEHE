@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12 23:19 UTC",
+ "built": "2026-12-12 23:22 UTC",
  "cards": [
   {
    "id": "600061401",
@@ -1738,7 +1738,7 @@
      "a": {
       "name": "John Yannis",
       "age": 32,
-      "reach": "70\"",
+      "reach": "70.5\"",
       "results": [
        "L",
        "W",
@@ -1774,7 +1774,7 @@
       "flags": [
        "lost last fight"
       ],
-      "price": "+230",
+      "price": "+550",
       "ref": "736.201834823:86669179"
      },
      "b": {
@@ -1817,56 +1817,56 @@
        "lost last fight",
        "lost 3 of last 5"
       ],
-      "price": "-300",
+      "price": "-1000",
       "ref": "736.201834823:73068445"
      },
      "markets": {
       "method": [
        [
-        "Malcolm Wellmaker by KO/TKO",
-        "+165",
-        "736.201834822:82911061"
-       ],
-       [
         "Malcolm Wellmaker by Points",
-        "+165",
+        "-160",
         "736.201834822:82911060"
        ],
        [
+        "Malcolm Wellmaker by KO/TKO",
+        "+250",
+        "736.201834822:82911061"
+       ],
+       [
         "John Yannis by KO/TKO",
-        "+600",
+        "+1200",
         "736.201834822:86715812"
        ],
        [
         "John Yannis by Points",
-        "+700",
+        "+1200",
         "736.201834822:86715800"
        ],
        [
         "Malcolm Wellmaker by Submission",
-        "+1100",
+        "+1800",
         "736.201834822:82911065"
-       ],
-       [
-        "John Yannis by Submission",
-        "+2700",
-        "736.201834822:86715806"
        ],
        [
         "Draw",
         "+5500",
         "736.201834822:8348388"
+       ],
+       [
+        "John Yannis by Submission",
+        "+5500",
+        "736.201834822:86715806"
        ]
       ],
       "distance": [
        [
         "Yes",
-        "-105",
+        "-210",
         "736.201834824:7156226"
        ],
        [
         "No",
-        "-140",
+        "+140",
         "736.201834824:7675406"
        ]
       ]
@@ -2067,10 +2067,10 @@
     }
    ],
    "links": {
-    "UFC card": "https://gambly.com/share-bet/nOqg0R98tkSi6ivTY6targ"
+    "UFC card": "https://gambly.com/share-bet/yh-1X_oWUk6t1mzz0Wo-RQ"
    },
    "links_at": {
-    "UFC card": "2026-12-12 20:01 UTC"
+    "UFC card": "2026-12-12 23:15 UTC"
    },
    "link_legs": {
     "UFC card": {
@@ -2114,21 +2114,9 @@
       {
        "text": "Jacqueline Cavalcanti vs Michelle Montague: goes the distance",
        "price": "-210"
-      },
-      {
-       "text": "John Yannis vs Malcolm Wellmaker: doesn't go the distance",
-       "price": "-140"
-      },
-      {
-       "text": "Shanelle Dyer to win vs Angela Hill",
-       "price": null
-      },
-      {
-       "text": "Roque Concei\u00e7\u00e3o to win vs Nilson Rojas",
-       "price": null
       }
      ],
-     "pays": null
+     "pays": 32.7
     }
    },
    "changes": [
@@ -2199,6 +2187,14 @@
     {
      "at": "2026-12-12 23:19 UTC",
      "what": "Malcolm Wellmaker price -162 -> -300 (shortened: money on him)"
+    },
+    {
+     "at": "2026-12-12 23:22 UTC",
+     "what": "John Yannis price +230 -> +550 (drifted: money on his opponent)"
+    },
+    {
+     "at": "2026-12-12 23:22 UTC",
+     "what": "Malcolm Wellmaker price -300 -> -1000 (shortened: money on him)"
     }
    ]
   },
