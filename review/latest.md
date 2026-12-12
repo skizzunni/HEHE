@@ -57,7 +57,7 @@ Back-to-backs, board record so far: NHL on the tired side 7/14 vs 57%, against i
 Ladder games, players out or doubtful: MIL @ MEM: Milwaukee Bucks without Kyle Kuzma, Myles Turner; Memphis Grizzlies without Ty Jerome, Cameron Boozer, GG Jackson, Richie Saunders | Golden State Warriors at Cleveland Cavaliers: Golden State Warriors without Draymond Green, Moses Moody, Jimmy Butler III, Kristaps Porzingis; Cleveland Cavaliers without Norchad Omier, Nae'Qwan Tomlin.
 UFC 2026-12-05: picks (the price favourite) 8-4; close fights (under 60%) 5 of 8; lost: Mateusz Rębecki (57%) lost to Elves Brener, Akbar Abdullaev (71%) lost to Mairon Santos, Islam Dulatov (58%) lost to Levan Chokheli, Israel Adesanya (59%) lost to Roman Kopylov.
 Next UFC card 2026-12-12 (13 fights priced, 3 close): Damian Pinas 87%; Cody Haddon 77%; Quentin Pasley 76%; Shanelle Dyer 72%; Ethyn Ewing 69%; Brandon Moreno 68%; King Green 66%; Roque Conceição 66%; Chris Padilla 61%; Sergei Pavlovich 61%; Malcolm Wellmaker 59% (close); Michelle Montague 59% (close); Charles Oliveira 59% (close); favourites since 2021 by band: 80-100% won 88% (-0.1% a bet), 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
-Props priced -2500 or shorter, by half: 196/212 (92.5% vs 87.4% stated, z +2.2) then 207/213 (97.2% vs 87.2% stated, z +4.4) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
+Props priced -2500 or shorter, by half: 197/213 (92.5% vs 87.4% stated, z +2.3) then 206/213 (96.7% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING props ufc Goes the distance (No side only): 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 62.1% hit vs 79.1% stated on 29 (by half 10/15 then 8/14, 67% / 57% vs 80% / 78% stated; short in both halves); all 1148 saved NFL prop lines 871/1148 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
 TRAILING value bets: 40.8% hit vs 44.7% stated on 642 (by half 172/425 then 90/217, 40% / 41% vs 44% / 45% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/37 against 4.7 expected (README 2026-11-27, caution)
@@ -88,7 +88,7 @@ Yesterday (2026-12-11): board 15-10, sweep broken by aus Adelaide United FC or d
 Locks 0/11 won, 10 open; Best play top 2 (58%) open; lost: RB Leipzig or draw (RB Leipzig at FC Cologne) RB Leipzig 1 - FC Cologne 4.
 Safe Locks 0/11 won, 11 open; Winners parlay top 3 (80%) open; Best play top 9 (51%) open.
 Ladder-consistency props (all time): 3670/4440 won (82.7%) vs 86.3% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
-Props 3/3 vs 84.2% claimed.
+Props 3/4 vs 84.1% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=296), ncaab 0.00 (n=147), ncaaf 0.00 (n=372), nfl 0.00 (n=98), nhl 0.00 (n=334)
