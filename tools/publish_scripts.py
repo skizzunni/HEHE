@@ -17,7 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 
-ORDER = ("ticket_script.json", "ticket_script_v2.json", "ticket_script_big.json", "ticket_script_big_v2.json",
+ORDER = ("ticket_script.json", "sgp_long.json", "ticket_script_v2.json", "ticket_script_big.json", "ticket_script_big_v2.json",
          "ticket_script_big_v3.json",
          # 2026-12-06: window tickets, each bet ~20 min before its games start
          "ticket_script_1pm.json", "ticket_script_1pm_v2.json", "ticket_script_4pm.json", "ticket_script_4pm_v2.json",
@@ -28,7 +28,9 @@ ORDER = ("ticket_script.json", "ticket_script_v2.json", "ticket_script_big.json"
          # 2026-12-04: the main script is now one leg per game across the slate (handicapped);
          # the old single-game build is saved as ticket_script_game*.json
          "ticket_script_game.json", "ticket_script_game_big.json", "ticket_script_game_all.json")
-NAMES = {"ticket_script.json": "Script ticket", "ticket_script_big.json": "Script ticket, big",
+NAMES = {"ticket_script.json": "Script ticket",
+         # rule 45 (Dec 11 night): the daily big-payout same-game slip, posted next to the ticket
+         "sgp_long.json": "Big-payout same-game slip (long shot)", "ticket_script_big.json": "Script ticket, big",
          # a pregame rebuild (rule 11) or a leg a new rule takes off: saved beside the original, never over it
          "ticket_script_v2.json": "Script ticket, rebuilt", "ticket_script_big_v2.json": "Script ticket, big, rebuilt",
          "ticket_script_1k.json": "Script ticket, $5 to $1k",

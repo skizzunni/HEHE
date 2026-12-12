@@ -10,6 +10,13 @@ import publish_scripts as P  # noqa: E402
 
 
 class PublishScriptsTest(unittest.TestCase):
+    def test_sgp_slip_is_posted_and_linked(self):
+        # rule 45 (Dec 11 night): the big-payout same-game slip goes up next to the ticket, with its own link
+        import gambly_link as G
+        self.assertEqual(P.ORDER[:2], ("ticket_script.json", "sgp_long.json"))
+        self.assertIn("long shot", P.NAMES["sgp_long.json"])
+        self.assertIn("sgp_long.json", G.TICKETS)
+
     def test_saved_tickets_posted_unchanged_with_game_payout_and_record(self):
         d = tempfile.mkdtemp()
         folder = os.path.join(d, "slate_dec02")

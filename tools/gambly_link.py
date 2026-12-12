@@ -8,6 +8,8 @@ available. Gambly can build shareable links".
     python3 tools/gambly_link.py ticket work/slate_dec04/ticket_script.json
         -> writes the link next to the ticket (ticket_script.json.gambly);
            publish_scripts puts it on the Scripts tab
+    python3 tools/gambly_link.py sgp work/slate_dec12/sgp_long.json
+        -> the big-payout same-game slip's link (rule 45: one game, many legs, no send_gate)
     python3 tools/gambly_link.py refresh work/slate_dec04
         -> rebuilds every script ticket's link (again before the first game)
     python3 tools/gambly_link.py ufc-refresh <ESPN event id>
@@ -45,7 +47,7 @@ PICKS = os.path.join(ROOT, "data", "ufc_picks.json")
 UFC = os.path.join(ROOT, "data", "ufc.json")
 FANDUEL = "2"                     # Gambly's book id for FanDuel
 SHARE = "https://gambly.com/share-bet/{}"
-TICKETS = ("ticket_script.json", "ticket_script_v2.json", "ticket_script_big.json", "ticket_script_big_v2.json", "ticket_script_1k.json",
+TICKETS = ("ticket_script.json", "sgp_long.json", "ticket_script_v2.json", "ticket_script_big.json", "ticket_script_big_v2.json", "ticket_script_1k.json",
            "ticket_script_game.json", "ticket_script_game_big.json")
 
 
@@ -417,6 +419,10 @@ def main(argv):
             if "--force" not in argv:
                 print("no link: send_gate flagged the ticket -- fix it, or --force when the user asked for it as is")
                 return 1
+        url, why = ticket(argv[2])
+    elif cmd == "sgp":
+        # rule 45: the big-payout same-game slip. Many legs from one game by design, so send_gate's
+        # rule 13 does not apply; the link still needs FanDuel's perfect match on every leg and price
         url, why = ticket(argv[2])
     elif cmd == "ufc":
         url, why = ufc(argv[2], argv[3], argv[4:])
