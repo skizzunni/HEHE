@@ -359,7 +359,25 @@ def load(path):
                 gone |= set(json.load(f))
         except (OSError, ValueError):
             pass
-    return [L for L in legs if L.get("label") not in gone]
+    keep = [L for L in legs if L.get("label") not in gone]
+    for L in keep:
+        # 2026-12-12: the script ticket saved "line": "20.5" (text); the spread
+        # math raised and the whole ticket graded blank on the site (YSU had won)
+        if isinstance(L.get("line"), str):
+            try:
+                L["line"] = float(L["line"].replace("+", ""))
+            except ValueError:
+                pass
+        # same day: the same-game slip saved {"kind": "total", "side": "under"}
+        # (never settled: no team) and under props with no line_text (board_prop
+        # read them as "20.5+", i.e. as overs) -- say the side the grader reads
+        side = str(L.get("side") or "").lower()
+        if L.get("kind") == "total" and side in ("over", "under"):
+            L["kind"] = side
+        if L.get("kind") == "prop" and side == "under" and not L.get("line_text") \
+                and isinstance(L.get("line"), (int, float)):
+            L["line_text"] = f"u{L['line']:g}"
+    return keep
 
 
 def payout(price):

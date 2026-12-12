@@ -574,5 +574,36 @@ class DnpReasonTest(unittest.TestCase):
         self.assertEqual(G._dnp_reason(box, "Jalen Duren"), " (in the box score with no minutes)")
         self.assertEqual(G._dnp_reason(box, "Kevin Huerter"), " (not in the box score at all)")
 
+
+
+class TextLineTest(unittest.TestCase):
+    def test_line_saved_as_text_still_grades(self):
+        # 2026-12-12: "line": "20.5" crashed the spread math; the site showed every leg blank
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "ticket_script.json")
+            json.dump([dict(label="YSU +20.5", kind="spread", team="YSU", line="+20.5"),
+                       dict(label="Maxey 4+", kind="prop", line="4"),
+                       dict(label="odd", kind="ml", line="n/a")], open(path, "w"))
+            legs = G.load(path)
+        self.assertEqual([L["line"] for L in legs], [20.5, 4.0, "n/a"])
+        self.assertEqual(G.grade(legs[0], {"YSU": 23.0, "SDST": 33.0}, True), "won")
+
+    def test_slip_under_total_and_under_prop_read_as_unders(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "sgp_long.json")
+            json.dump([dict(label="Under 213.5", kind="total", side="under", line="213.5"),
+                       dict(label="Wagner u1.5 threes", kind="prop", market="Threes Made", side="under", line="1.5"),
+                       dict(label="Maxey 4+", kind="prop", market="Assists", line="4")], open(path, "w"))
+            legs = G.load(path)
+        self.assertEqual(legs[0]["kind"], "under")
+        self.assertEqual(G.grade(legs[0], {"ORL": 100.0, "PHI": 105.0}, True), "won")
+        self.assertEqual(legs[1]["line_text"], "u1.5")
+        self.assertNotIn("line_text", legs[2])
+
+
 if __name__ == "__main__":
     unittest.main()
