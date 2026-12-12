@@ -120,6 +120,10 @@ have picked it, you shouldn't have added it."
    the leg's why must quote it, and close wins (by 2-4) count as close, not as proof. send_gate flags a college
    ML/spread whose why has no peer record.
 
+47. **A UFC leg carries its FanDuel price and a win over the other fighter's level** (Dec 12, Dyer-Hill
+   post-mortem). A winner with no saved price is not a leg: the price is the first check. "Strong" needs a win
+   over a fighter of the opponent's level, not age or the opponent's losses to better fighters.
+
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -331,6 +335,18 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    in both halves (away 25/28 and 20/23). That ban is lifted: such a leg is judged like any other (matchup reason, rule
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
+
+### 2026-12-12, UFC 335 card link (13 legs): Shanelle Dyer to win vs Angela Hill (lost, unanimous decision 28-29 x3)
+- **What we said:** "Strong: 25 and never stopped vs a 41-year-old Hill who has lost 3 of 5."
+- **What happened:** Hill won all three rounds on all three cards, 29-28. No knockdown and no finish: Dyer's
+  power (6 of 8 wins by KO) never landed clean on a 35-fight veteran who has been finished only rarely.
+- **What broke:** two things. The case was age and Hill's recent losses, not the matchup: Dyer's 8 wins came
+  against regional and low-level opposition, Hill's losses against ranked fighters -- the same error as the
+  Wichita and Mercer legs on Dec 11 (results against weaker opposition carried the case). And the leg went on
+  the link with NO FanDuel price saved (link_legs price null; the link's pays was null too), so nobody checked
+  what the market thought of the fight before calling it Strong.
+- **What changes:** rule 47 below. The link refresh also never dropped finished fights, so after the loss it
+  could not rebuild the rest of the card (FanDuel matched 11 of 13); it now drops fights that have begun.
 
 ### 2026-12-11, late ticket: Mercer +27.5 -320 at Montana State (lost 3-45)
 - **What we said:** Mercer 11-2, only loss by 28+ was FBS Georgia Tech; Montana State won 9 of 13 by 27 or less;

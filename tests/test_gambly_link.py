@@ -273,5 +273,24 @@ class GateFirstTest(unittest.TestCase):
         self.assertEqual(G.gate_flags("t.json", gate=lambda p: iter(["x " + p])), ["x t.json"])
 
 
+class UfcRefreshDropsBegunFightsTest(unittest.TestCase):
+    def test_finished_and_walkout_fights_leave_the_slip(self):
+        def comp(state, a, b):
+            return {"status": {"type": {"state": state}},
+                    "competitors": [{"athlete": {"displayName": a}}, {"athlete": {"displayName": b}}]}
+        sb = {"events": [{"id": "600061401", "competitions": [
+            comp("post", "Angela Hill", "Shanelle Dyer"), comp("post", "Roque Concei\u00e7\u00e3o", "Nilson Rojas"),
+            comp("in", "John Yannis", "Malcolm Wellmaker"), comp("pre", "Charles Oliveira", "Diego Lopes")]}]}
+        begun = G.begun_fighters("600061401", get=lambda u: sb)
+        legs = ["Charles Oliveira", "Malcolm Wellmaker:no-distance", "Shanelle Dyer", "Roque Conceicao"]
+        self.assertEqual(G.live_legs(legs, begun), ["Charles Oliveira"])
+
+    def test_unreadable_scoreboard_keeps_every_leg(self):
+        def boom(u):
+            raise OSError("down")
+        self.assertEqual(G.live_legs(["A", "B:distance"], G.begun_fighters("1", get=boom)),
+                         ["A", "B:distance"])
+
+
 if __name__ == "__main__":
     unittest.main()

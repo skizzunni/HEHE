@@ -32,6 +32,7 @@ old link down.
 """
 import datetime as dt
 import json
+import urllib.request
 import os
 import re
 import subprocess
@@ -393,10 +394,41 @@ def ufc(event, label, fighters, run=None, picks_path=PICKS, card_path=None):
     return url, why
 
 
-def ufc_refresh(event, run=None, picks_path=PICKS, card_path=None):
+def begun_fighters(event, get=None):
+    """Names in the event's fights that are no longer 'pre' on ESPN (in progress, walkouts, or over).
+    Dec 12: the refresh kept Dyer (lost) and Conceicao (won) on the slip; FanDuel had taken both fights
+    down, so the rebuild matched 11 of 13 and made no link at all for the fights still to come."""
+    url = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard"
+    try:
+        d = get(url) if get else json.load(urllib.request.urlopen(url, timeout=30))
+    except Exception:
+        return set()
+    out = set()
+    for e in d.get("events") or []:
+        if str(e.get("id")) != str(event):
+            continue
+        for c in e.get("competitions") or []:
+            if (c.get("status") or {}).get("type", {}).get("state") != "pre":
+                out |= {x["athlete"]["displayName"] for x in c.get("competitors") or [] if x.get("athlete")}
+    return out
+
+
+def live_legs(legs, begun):
+    """The link's legs less those on fights that have begun (a leg reads 'Fighter' or 'Fighter:play')."""
+    gone = {_fold(n) for n in begun}
+    return [L for L in legs if _fold(L.split(":")[0]) not in gone]
+
+
+def _fold(name):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c)).lower().strip()
+
+
+def ufc_refresh(event, run=None, picks_path=PICKS, card_path=None, get=None):
     with open(picks_path) as fh:
         P = json.load(fh)
-    return {k: ufc(event, k, v, run, picks_path, card_path)
+    begun = begun_fighters(event, get)
+    return {k: ufc(event, k, live_legs(v, begun), run, picks_path, card_path)
             for k, v in ((P.get(str(event)) or {}).get("_link_legs") or {}).items()}
 
 
