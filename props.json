@@ -138731,11 +138731,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Adrian Kempe",
   "p": 0.7294,
   "p_fair": null,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892908|n:kevin fiala|Shots on Goal|1+": {
   "aid": null,
@@ -138747,11 +138749,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kevin Fiala",
   "p": 0.8501,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892908|n:macklin celebrini|Shots on Goal|2+": {
   "aid": null,
@@ -138763,11 +138767,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Macklin Celebrini",
   "p": 0.8359,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892908|n:macklin celebrini|Shots on Goal|3+": {
   "aid": null,
@@ -138779,11 +138785,13 @@
   "league": "nhl",
   "line": "3+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Macklin Celebrini",
   "p": 0.6651,
   "p_fair": null,
   "price": "-250",
-  "status": "open"
+  "status": "lost",
+  "value": 2.0
  },
  "nhl:401892908|n:quinton byfield|Shots on Goal|1+": {
   "aid": null,
@@ -138800,7 +138808,9 @@
   "p_fair": null,
   "price": "-950",
   "prop_lock": true,
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401892908|n:tyler toffoli|Shots on Goal|1+": {
   "aid": null,
@@ -138812,11 +138822,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tyler Toffoli",
   "p": 0.838,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892908|n:will smith|Shots on Goal|1+": {
   "aid": null,
@@ -138828,12 +138840,14 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Will Smith",
   "p": 0.8654,
   "p_fair": null,
   "price": "-1300",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892909|n:jj peterka|Shots on Goal|2+": {
   "aid": null,
