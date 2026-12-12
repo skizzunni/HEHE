@@ -431,6 +431,15 @@ class HomeFavTagTest(unittest.TestCase):
         self.assertIn("NBA HOME FAV", out[0][2])
 
 
+class LinesSinceTest(unittest.TestCase):
+    def test_line_moves_since_earlier_run(self):
+        txt = "## A @ B (nba): 2 line(s)\n   Alternate Total Points: Under 215.5 -112\n   Under 213.5 -150 (NEAR EDGE)\n"
+        b = C.earlier_lines(txt)
+        self.assertEqual(C.line_moved("A @ B", "Alternate Total Points: Under 215.5 -140", b), " (was -112 at the earlier run)")
+        self.assertEqual(C.line_moved("A @ B", "Under 213.5 -150 (NEAR EDGE)", b), "")
+        self.assertEqual(C.line_moved("A @ B", "Under 211.5 -120", b), " (NEW since the earlier run)")
+
+
 class VenueTest(unittest.TestCase):
     def test_weak_home_favourite_flagged(self):
         row = {"home": ("Orlando Magic", "11-10", "1-6"), "away": ("Chicago Bulls", "8-14", "4-6")}

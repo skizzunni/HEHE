@@ -26,7 +26,7 @@ goalie for NHL, blowout minutes). Dec 7 pre-work did this by hand for 251 props 
 
     python3 tools/candidates.py 2026-12-07 > work/slate_dec07/candidates.txt
     python3 tools/candidates.py 2026-12-07 --player "Ryan Flournoy"   # every line of his in the window, and why
-    python3 tools/candidates.py 2026-12-09 --lines     # spreads, totals, alternates, team totals in the window
+    python3 tools/candidates.py 2026-12-09 --lines [--since earlier_lines.txt]   # spreads, totals, alternates, team totals; + moves
     python3 tools/candidates.py 2026-12-09 --ml --since work/slate_dec09/ml_candidates_2300.txt   # + moves since
     python3 tools/candidates.py 2026-12-08 --ml        # moneylines in the window, goalie state, NEAR EDGE
                                                                     # each one fails (a leg's price drifted out)
@@ -652,6 +652,35 @@ def earlier_prices(text):
     return out
 
 
+_LINE = re.compile(r"^(.+?) ([+-]\d{3,4})(?: \(|$)")
+
+
+def earlier_lines(text):
+    """{(game, line text): price} from an earlier --lines run (Dec 12: the slip's game total fell 215.5 -> 213.5
+    between the 7:30 build and 2 PM with nothing saying so)."""
+    out, game = {}, None
+    for ln in text.splitlines():
+        if ln.startswith("## "):
+            game = ln[3:].split(" (")[0]
+            continue
+        m = _LINE.match(ln.strip())
+        if game and m:
+            out[(game, m.group(1))] = m.group(2)
+    return out
+
+
+def line_moved(game, x, before):
+    """' (was -205 at the earlier run)' for a line whose price moved; ' (NEW since the earlier run)' for a line
+    that was not there; '' otherwise."""
+    m = _LINE.match(x)
+    if not before or not m:
+        return ""
+    was = before.get((game, m.group(1)))
+    if was is None:
+        return " (NEW since the earlier run)" if any(g == game for g, _ in before) else ""
+    return "" if was == m.group(2) else f" (was {was} at the earlier run)"
+
+
 def moved(x, was):
     """' (was -210 at the earlier run, 10 cents shorter)' for a candidate whose price moved; '' when not."""
     m = re.match(r"(?:OFF: )?(.+?) ML ([+-]\d+)", x)
@@ -677,11 +706,12 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
         found = line_candidates(day, note_fn=team_total_hits.line_note)
         print("Spreads, totals, alternates and team totals inside the -186..-400 window (rules 15/32; rule 34 "
               "drops NBA game-total overs). Each still needs a matchup reason -- candidates, not picks")
+        before = earlier_lines(open(argv[argv.index("--since") + 1]).read()) if "--since" in argv else {}
         for lg, game, n_alt, xs in found:
             print(f"## {game} ({lg}): {len(xs)} line(s); {n_alt} alternate line(s) posted"
                   + ("" if n_alt else " -- alternates not posted yet, run again on game day"))
             for x in xs:
-                print(f"   {x}")
+                print(f"   {x}{line_moved(game, x, before)}")
         print(f"{sum(len(x) for *_, x in found)} line(s) in the window")
         return 0
     if "--ml" in argv:
