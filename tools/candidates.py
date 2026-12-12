@@ -461,7 +461,7 @@ def b2b_note(team, opp, last):
 
 
 def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=None, absences=None, venues=None,
-                  last_night=None):
+                  last_night=None, peers=None):
     """Moneylines inside -186..-400 (rules 15/32), each with NEAR EDGE and, for NHL, the goalie state.
     Dec 8: the build picked moneylines by hand from slate_prices; every check now runs on the list."""
     import slate_prices
@@ -561,8 +561,31 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                 else:
                     a = absences(r["lg"], gid)
                     note += f" (recent absences -- {a})" if a else " (no regular missing from the last games)"
+            # Dec 11: Wichita -275 and Mercer +27.5 lost on cases built against weaker opponents --
+            # a college favourite shows its record vs opponents of tonight's level (tools/peer_results.py)
+            if r["lg"] in ("ncaab", "ncaaf") and peers:
+                opp = home if team.strip() == away.strip() else away
+                try:
+                    note += f" (peers: {peers(r['lg'], team.strip(), opp.replace('(W)', '').strip())})"
+                except Exception:
+                    pass
             out.append((r["lg"], r["game"], f"{team} ML {price}{note}"))
     return out
+
+
+def peer_note(memo={}):
+    """peers(lg, team, opponent) for ml_candidates, ESPN ratings read once per league."""
+    import peer_results as PR
+
+    def peers(lg, team, opp):
+        if lg not in memo:
+            memo[lg] = PR.ratings(lg)
+        R = memo[lg]
+        t, o = PR.find(R, team), PR.find(R, opp)
+        if not t or not o:
+            return "not rated"
+        return PR.peers(R, PR.results(lg, t), R[o][1])
+    return peers
 
 
 def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None, note_fn=None):
@@ -670,7 +693,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                               injuries=lambda gid, lg="nba": out_list(gid, summary, lg,
                                                                       _league(lg) if lg in ("nba", "nhl", "nfl") else None,
                                                                       recent_players if lg in ("nba", "nfl") else None),
-                              absences=college_absences)
+                              absences=college_absences, peers=peer_note())
         print("Moneylines inside the -186..-400 window (rules 15/32). Each still needs a matchup reason "
               "(ticket_rules / send_gate) -- candidates, not picks")
         before = earlier_prices(open(argv[argv.index("--since") + 1]).read()) if "--since" in argv else {}

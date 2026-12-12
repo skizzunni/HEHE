@@ -414,6 +414,16 @@ class NflOutListTest(unittest.TestCase):
         self.assertIn("Out: none (nfl)", out[0][2])
 
 
+    def test_ml_candidates_college_peers(self):
+        rows = [dict(lg="ncaab", game="Wichita State Shockers @ Kansas State Wildcats",
+                     ml={"Wichita State Shockers": ["-275", "r"]})]
+        got = []
+        out = C.ml_candidates("2026-12-11", rows_fn=lambda d: rows,
+                              peers=lambda lg, t, o: got.append((lg, t, o)) or "4-1 vs opponents rated -0.3+")
+        self.assertEqual(got, [("ncaab", "Wichita State Shockers", "Kansas State Wildcats")])
+        self.assertIn("(peers: 4-1 vs opponents rated -0.3+)", out[0][2])
+
+
 class VenueTest(unittest.TestCase):
     def test_weak_home_favourite_flagged(self):
         row = {"home": ("Orlando Magic", "11-10", "1-6"), "away": ("Chicago Bulls", "8-14", "4-6")}
