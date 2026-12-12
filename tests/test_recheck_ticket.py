@@ -214,6 +214,16 @@ class MlRecheckTest(unittest.TestCase):
         self.assertNotIn("UNCW ML -295", R.snapshot(legs, {}, rows))
 
 
+class TotalCheckTest(unittest.TestCase):
+    def test_main_total_moved(self):
+        rows = [{"game": "Orlando Magic @ Philadelphia 76ers", "total": {"under": [213.5, "-112", "r"], "over": [213.5, "-108", "r"]}}]
+        legs = [{"kind": "total", "side": "under", "line": "215.5", "label": "Orlando Magic @ Philadelphia 76ers Under 215.5 -112"}]
+        out = R.total_check(legs, rows)
+        self.assertIn("now 213.5", out[0][1])
+        legs[0]["line"] = "213.5"
+        self.assertEqual(R.total_check(legs, rows), [])
+
+
 class AllWinTest(unittest.TestCase):
     def test_current_price_bands(self):
         kept = [dict(kind="prop", lg="nhl", label="Hertl", price="-1300"), dict(kind="ml", label="BOS", price="-453")]

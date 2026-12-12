@@ -227,6 +227,29 @@ def ml_check(legs, rows, now=None):
     return out
 
 
+def total_check(legs, fd_rows):
+    """[(label, note)] for game-total legs whose FanDuel main total has moved off the saved line. Dec 12: the
+    same-game slip's 'Under 215.5' sat on the main total market; by 2 PM the main total was 213.5, so the slip's
+    selection no longer meant 215.5 and nothing re-checked a total leg. fd_rows: slate_prices.rows()."""
+    out = []
+    for L in legs:
+        if L.get("kind") != "total" or L.get("side") not in ("over", "under"):
+            continue
+        lab = str(L.get("label") or "")
+        r = next((r for r in fd_rows or [] if lab.startswith(r.get("game") or "\0")), None)
+        main = ((r or {}).get("total") or {}).get(L["side"])
+        if not main:
+            continue
+        try:
+            moved = float(main[0]) != float(L.get("line"))
+        except (TypeError, ValueError):
+            continue
+        if moved:
+            out.append((lab, f"FanDuel's main total is now {main[0]:g} ({L['side']} {main[1]}) -- the saved "
+                             f"{L.get('line')} is an alternate line now; rebuild the leg and its link"))
+    return out
+
+
 def saved_files(path):
     """[(file name, what)] of the 2x and ladder saved with this ticket."""
     stem = os.path.splitext(os.path.basename(path))[0]
@@ -586,6 +609,9 @@ def main(path, day, final=False):
         current = {(p["name"], p.get("market"), str(p.get("line"))): p.get("price") for g in pg for p in g["props"]}
         starts = {str(r.get("id")): r.get("start") for r in rows}
         prices = (price_check(legs, current, starts) if current else []) + ml_check(legs, rows) + script_flags(legs, rows)
+        if any(L.get("kind") == "total" for L in legs):
+            import slate_prices
+            prices += total_check(legs, slate_prices.rows(day))
         snap = snapshot(legs, current, rows)
         try:
             log_prices(path, legs, current, rows)

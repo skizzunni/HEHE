@@ -1,6 +1,6 @@
 {
  "day": "12-12",
- "built": "2026-12-12 16:09 UTC",
+ "built": "2026-12-12 18:58 UTC",
  "tickets": [
   {
    "name": "Script ticket",
@@ -35,11 +35,11 @@
      "label": "Youngstown State +20.5 alternate spread vs South Dakota State college football",
      "price": "-230",
      "result": "",
-     "note": "",
+     "note": "so far: SDST 27, YSU 17 (Halftime, SDST 27 - YSU 17)",
      "why": "game: 35F with 30 mph gusts forecast at Brookings -- wind keeps the score down, which helps a +20.5 dog; no injuries listed for either side. Matchup: Youngstown scored 20+ in 11 of 12 (20 on this field in a 27-20 loss to SDSU in Sep); SDSU's defense gave up 27 to Weber State last week. Peer record 1-1 vs opponents winning 75%+; only loss by 21+ was at FBS Kentucky. Main line SDSU -13.5, so +20.5 is 7 points past it. Risk: SDSU won their last four by 26+",
      "watch": {
       "where": "ESPN",
-      "url": "https://www.espn.com/college-football/game/_/gameId/401934112/youngstown-st-s-dakota-st"
+      "url": "https://www.espn.com/college-football/game?gameId=401934112"
      }
     },
     {
@@ -108,16 +108,16 @@
    "gambly_at": "2026-12-12 12:35 UTC"
   },
   {
-   "name": "Big-payout same-game slip (long shot), rebuilt (v2)",
+   "name": "Big-payout same-game slip (long shot), rebuilt (v3)",
    "game": "ORL @ PHI, Sat 7:30 PM ET",
-   "pays": "15.3",
+   "pays": "15.0",
    "legs": [
     {
-     "label": "Orlando Magic @ Philadelphia 76ers Under 215.5",
+     "label": "Orlando Magic @ Philadelphia 76ers Under 213.5",
      "price": "-112",
      "result": "",
      "note": "",
-     "why": "the slow-game script: Orlando games went under 221.5 in 14 of 22 (9 of the last 10)",
+     "why": "the slow-game script: Orlando games went under 221.5 in 14 of 22 (9 of the last 10); the total has dropped from 215.5 to 213.5 since the morning",
      "watch": {
       "where": "",
       "url": "https://www.espn.com/nba/game/_/gameId/401910092/magic-76ers"
@@ -137,7 +137,7 @@
     },
     {
      "label": "Joel Embiid: Under 21.5 Points",
-     "price": "+102",
+     "price": "-104",
      "result": "",
      "note": "",
      "why": "in games under 215.5 he stayed under 21.5 in 6 of 7 (line moved from 22.5 this morning)",
@@ -161,7 +161,7 @@
     },
     {
      "label": "Jalen Suggs: Under 9.5 Points",
-     "price": "-104",
+     "price": "-102",
      "result": "",
      "note": "",
      "why": "in games under 215.5 he stayed under 9.5 in 6 of 9",
@@ -177,14 +177,14 @@
    "split": "ORL 3, PHI 1",
    "src": [
     {
-     "label": "Orlando Magic @ Philadelphia 76ers Under 215.5 -112",
+     "label": "Orlando Magic @ Philadelphia 76ers Under 213.5 -112",
      "id": "401910092",
      "lg": "nba",
      "kind": "total",
      "side": "under",
-     "line": "215.5",
+     "line": "213.5",
      "price": "-112",
-     "why": "the slow-game script: Orlando games went under 221.5 in 14 of 22 (9 of the last 10)"
+     "why": "the slow-game script: Orlando games went under 221.5 in 14 of 22 (9 of the last 10); the total has dropped from 215.5 to 213.5 since the morning"
     },
     {
      "label": "Franz Wagner: Under 1.5 Threes Made -220",
@@ -200,7 +200,7 @@
      "why": "in games under 215.5 he stayed under 1.5 threes 11 of 12"
     },
     {
-     "label": "Joel Embiid: Under 21.5 Points +102",
+     "label": "Joel Embiid: Under 21.5 Points -104",
      "id": "401910092",
      "lg": "nba",
      "kind": "prop",
@@ -209,7 +209,7 @@
      "market": "Points",
      "line": "21.5",
      "side": "under",
-     "price": "+102",
+     "price": "-104",
      "why": "in games under 215.5 he stayed under 21.5 in 6 of 7 (line moved from 22.5 this morning)"
     },
     {
@@ -226,7 +226,7 @@
      "why": "in games under 215.5 he stayed under 1.5 threes 8 of 10"
     },
     {
-     "label": "Jalen Suggs: Under 9.5 Points -104",
+     "label": "Jalen Suggs: Under 9.5 Points -102",
      "id": "401910092",
      "lg": "nba",
      "kind": "prop",
@@ -235,12 +235,12 @@
      "market": "Points",
      "line": "9.5",
      "side": "under",
-     "price": "-104",
+     "price": "-102",
      "why": "in games under 215.5 he stayed under 9.5 in 6 of 9"
     }
    ],
-   "gambly": "https://gambly.com/share-bet/W-eUHl8vN0S6WVU30NudMw",
-   "gambly_at": "2026-12-12 16:05 UTC"
+   "gambly": "https://gambly.com/share-bet/OgwdI9QAeECMuErXArN-vQ",
+   "gambly_at": "2026-12-12 18:57 UTC"
   }
  ],
  "record": [
