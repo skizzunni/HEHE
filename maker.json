@@ -25062,6 +25062,111 @@
    "ticker": "KXNFLGAME-26DEC10MINNE-MIN",
    "won": 1
   },
+  "KXNFLGAME-26DEC13BUFGB-BUF|YES": {
+   "ask": 0.57,
+   "bid": 0.56,
+   "cost": 0.5644,
+   "edge": 0.0097,
+   "fair": 0.5699,
+   "id": "nfl:401873122",
+   "label": "Buffalo Bills",
+   "league": "nfl",
+   "match": "BUF @ GB",
+   "posted": "2026-12-12T05:00:57+00:00",
+   "queue": 553852.23,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Buffalo Bills"
+   },
+   "start": "2026-12-14T01:20Z",
+   "status": "open",
+   "ticker": "KXNFLGAME-26DEC13BUFGB-BUF"
+  },
+  "KXNFLGAME-26DEC13LACLV-LV|YES": {
+   "ask": 0.61,
+   "bid": 0.6,
+   "cost": 0.6042,
+   "edge": 0.0094,
+   "fair": 0.6099,
+   "id": "nfl:401873118",
+   "label": "Las Vegas Raiders",
+   "league": "nfl",
+   "match": "LAC @ LV",
+   "posted": "2026-12-12T05:00:57+00:00",
+   "queue": 21531.36,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Las Vegas Raiders"
+   },
+   "start": "2026-12-13T21:05Z",
+   "status": "open",
+   "ticker": "KXNFLGAME-26DEC13LACLV-LV"
+  },
+  "KXNFLGAME-26DEC13LARSF-SF|YES": {
+   "ask": 0.71,
+   "bid": 0.7,
+   "cost": 0.7037,
+   "edge": 0.003,
+   "fair": 0.7058,
+   "id": "nfl:401873120",
+   "label": "San Francisco 49ers",
+   "league": "nfl",
+   "match": "LAR @ SF",
+   "posted": "2026-12-12T05:00:57+00:00",
+   "queue": 1007.16,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "San Francisco 49ers"
+   },
+   "start": "2026-12-13T21:25Z",
+   "status": "open",
+   "ticker": "KXNFLGAME-26DEC13LARSF-SF"
+  },
+  "KXNFLGAME-26DEC13NYGSEA-SEA|YES": {
+   "ask": 0.8,
+   "bid": 0.79,
+   "cost": 0.793,
+   "edge": 0.0103,
+   "fair": 0.8011,
+   "id": "nfl:401873121",
+   "label": "Seattle Seahawks",
+   "league": "nfl",
+   "match": "NYG @ SEA",
+   "posted": "2026-12-12T05:00:57+00:00",
+   "queue": 66655.57,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Seattle Seahawks"
+   },
+   "start": "2026-12-13T21:25Z",
+   "status": "open",
+   "ticker": "KXNFLGAME-26DEC13NYGSEA-SEA"
+  },
+  "KXNFLGAME-26DEC13TENDET-DET|YES": {
+   "ask": 0.81,
+   "bid": 0.8,
+   "cost": 0.8028,
+   "edge": 0.0471,
+   "fair": 0.8406,
+   "id": "nfl:401873117",
+   "label": "Detroit Lions",
+   "league": "nfl",
+   "match": "TEN @ DET",
+   "posted": "2026-12-12T05:00:57+00:00",
+   "queue": 110458.01,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Detroit Lions"
+   },
+   "start": "2026-12-13T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLGAME-26DEC13TENDET-DET"
+  },
   "KXNFLGAME-26NOV01ARIDAL-DAL|YES": {
    "ask": 0.75,
    "bid": 0.74,
@@ -26884,6 +26989,28 @@
    "status": "graded",
    "ticker": "KXNFLSPREAD-26DEC10MINNE-MIN5",
    "won": 0
+  },
+  "KXNFLSPREAD-26DEC13TBBAL-BAL3|YES": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0048,
+   "fair": 0.5068,
+   "id": "nfl:401873116",
+   "label": "Baltimore Ravens -2.5",
+   "league": "nfl",
+   "match": "TB @ BAL",
+   "posted": "2026-12-12T05:00:57+00:00",
+   "queue": 445257.71,
+   "side": "YES",
+   "spec": {
+    "line": -2.5,
+    "t": "spread",
+    "team": "Baltimore Ravens"
+   },
+   "start": "2026-12-13T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLSPREAD-26DEC13TBBAL-BAL3"
   },
   "KXNFLSPREAD-26NOV01ATLTB-TB3|NO": {
    "ask": 0.51,
@@ -28730,6 +28857,90 @@
    "status": "graded",
    "ticker": "KXNFLTOTAL-26DEC10MINNE-40",
    "won": 0
+  },
+  "KXNFLTOTAL-26DEC13BUFGB-51|YES": {
+   "ask": 0.52,
+   "bid": 0.51,
+   "cost": 0.5144,
+   "edge": 0.0097,
+   "fair": 0.5194,
+   "id": "nfl:401873122",
+   "label": "over 50.5",
+   "league": "nfl",
+   "match": "BUF @ GB",
+   "posted": "2026-12-12T05:00:57+00:00",
+   "queue": 59127.1,
+   "side": "YES",
+   "spec": {
+    "line": 50.5,
+    "t": "over"
+   },
+   "start": "2026-12-14T01:20Z",
+   "status": "open",
+   "ticker": "KXNFLTOTAL-26DEC13BUFGB-51"
+  },
+  "KXNFLTOTAL-26DEC13CHIMIA-41|YES": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0071,
+   "fair": 0.508,
+   "id": "nfl:401873111",
+   "label": "over 40.5",
+   "league": "nfl",
+   "match": "CHI @ MIA",
+   "posted": "2026-12-12T05:00:57+00:00",
+   "queue": 34086.73,
+   "side": "YES",
+   "spec": {
+    "line": 40.5,
+    "t": "over"
+   },
+   "start": "2026-12-13T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLTOTAL-26DEC13CHIMIA-41"
+  },
+  "KXNFLTOTAL-26DEC13NOCAR-46|NO": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0026,
+   "fair": 0.5057,
+   "id": "nfl:401873115",
+   "label": "under 45.5",
+   "league": "nfl",
+   "match": "NO @ CAR",
+   "posted": "2026-12-12T05:00:57+00:00",
+   "queue": 114896.0,
+   "side": "NO",
+   "spec": {
+    "line": 45.5,
+    "t": "under"
+   },
+   "start": "2026-12-13T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLTOTAL-26DEC13NOCAR-46"
+  },
+  "KXNFLTOTAL-26DEC13TBBAL-44|NO": {
+   "ask": 0.52,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0026,
+   "fair": 0.5057,
+   "id": "nfl:401873116",
+   "label": "under 43.5",
+   "league": "nfl",
+   "match": "TB @ BAL",
+   "posted": "2026-12-12T05:00:57+00:00",
+   "queue": 26708.07,
+   "side": "NO",
+   "spec": {
+    "line": 43.5,
+    "t": "under"
+   },
+   "start": "2026-12-13T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLTOTAL-26DEC13TBBAL-44"
   },
   "KXNFLTOTAL-26NOV01ARIDAL-55|NO": {
    "ask": 0.51,
