@@ -396,6 +396,11 @@ class SgpTest(unittest.TestCase):
         self.assertTrue(any("spans 2 games" in x for x in b), b)
         self.assertTrue(any("opposite script" in x for x in b), b)
 
+    def test_game_over_with_player_under(self):
+        legs = [self.leg(kind="total", label="Over 213.5", side="over"),
+                self.leg(kind="prop", player="A", team="SA", label="A Under 24.5 Points", side="under")]
+        self.assertTrue(any("game over and a player under" in x for x in R.sgp_broken(legs)))
+
     def test_folder_check_reads_sgp(self):
         import tempfile
         d = tempfile.mkdtemp()

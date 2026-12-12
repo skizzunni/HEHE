@@ -271,6 +271,11 @@ def sgp_broken(legs):
         out.append("rule 45: a leg has no game id saved -- save lg and id so the checks run")
     out += [x for x in broken([dict(L, id=None) for L in legs]) if not x.startswith(("rule 13", "rule 15", "rule 28", "rule 32", "rule 12"))]
     out += [x for x in broken(legs) if x.startswith(("rule 36", "opposite script"))]
+    # the mirror (Dec 12 hourly): a game over with a player under bets against its own script too
+    for (lg, gid) in sorted(games):
+        g = [L for L in legs if (L.get("lg"), str(L.get("id"))) == (lg, gid)]
+        if any(_kind(L) == "over" for L in g) and any(L.get("kind") == "prop" and is_under(L) for L in g):
+            out.append(f"opposite script: a game over and a player under in one {lg} game ({g[0].get('label', '?')} ...)")
     return out
 
 
