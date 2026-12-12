@@ -13,10 +13,10 @@ Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 7
 Soccer or-draw picks by side: home 75% vs 74% stated on 686 (halves 78%, 72%); away 73% vs 73% stated on 344 (halves 73%, 73%). Straight wins: 68% vs 67% stated on 374; 74 of 121 losses were draws. With full price history: 79% vs 73% stated on 219 (halves 80% vs 73%, 77% vs 73%); older picks without it: 52% vs 59% on 155.
 NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Detroit Red Wings (home, played yesterday) v Florida Panthers (rested) -- the board has the rested side; Los Angeles Kings (home, played yesterday) v Vancouver Canucks (rested) -- the board has the tired side. Board record so far: picks on the tired side 7/14 vs 57% stated; against the tired side 29/43 vs 63% stated.
 Soccer draws on the board: 23% of 2034 games; most in EFL3 41% of 37, AUS 35% of 34, URU 31% of 45, JPN 30% of 92, DEN 30% of 33 -- where a straight win most often loses to a draw.
-Locks by bet type, by half: win 89% then 66% (vs 82%, 76%); spread 89% then 89% (vs 84%, 84%); total 87% then 85% (vs 84%, 85%); team total 89% then 86% (vs 86%, 85%); prop 77% then 74% (vs 83%, 78%). Short in both halves: prop.
+Locks by bet type, by half: win 89% then 66% (vs 82%, 76%); spread 89% then 90% (vs 84%, 84%); total 87% then 85% (vs 84%, 85%); team total 89% then 86% (vs 86%, 85%); prop 77% then 74% (vs 83%, 78%). Short in both halves: prop.
 Locks by league, by half: NBA 84% then 83% (vs 83%, 84%); NHL 90% then 89% (vs 87%, 86%); NCAAF 84% then 79% (vs 81%, 78%); NFL 81% then 79% (vs 83%, 80%). Short in both halves: NFL.
 Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 71% then 68% (vs 84%, 79%; 43 legs); NBA prop 80% then 76% (vs 84%, 77%; 58 legs) -- of 11 pairs; information only.
-Locks soccer vs US, by half: soccer 92% then 70% (vs 82%, 77%; z +1.5 / -0.9; 69 legs); US 86% then 84% (vs 84%, 84%; z +1.2 / +0.3; 956 legs).
+Locks soccer vs US, by half: soccer 92% then 70% (vs 82%, 77%; z +1.5 / -0.9; 69 legs); US 86% then 84% (vs 84%, 84%; z +1.2 / +0.4; 957 legs).
 Locks totals by league and side, short in both halves: NBA overs 80% then 82% (vs 83%, 85%; 162 legs) -- of 6; information only.
 Prop Locks by league and market, by half: NHL Shots on Goal 75/81 then 111/128 (93% / 87% vs 95% / 95%); NBA Points 88/92 then 115/117 (96% / 98% vs 99% / 99%).
 NFL saved prop lines by market and price, by half: Receiving Yards past -400 107/122 then 94/114 (vs 105.0 / 97.1); Receiving Yards -350..-400 79/100 then 93/132 (vs 78.8 / 104.0); Receptions past -400 67/74 then 76/93 (vs 63.0 / 79.2); Rushing Yards past -400 40/45 then 33/41 (vs 38.2 / 34.9); Receptions -350..-400 26/34 then 36/45 (vs 26.0 / 35.1); Passing Yards past -400 26/32 then 33/37 (vs 27.3 / 31.5).
@@ -52,11 +52,13 @@ Ladder leg types on the saved pools, one line per game, by half: NBA under 83% t
 Injuries at tip-off (448 games, 31 days, early read): my side more out: 1st 49/72 68% vs 64% | 2nd 54/82 66% vs 62%; even: 1st 38/59 64% vs 63% | 2nd 41/67 61% vs 62%; their side more out: 1st 67/82 82% vs 66% | 2nd 58/86 67% vs 66%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 87% then 86% vs 93%, 93% stated (15+21).
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/10 vs 65% stated (2.6% by luck; about 1.9 of 71 teams expected this far behind by chance); NHL Detroit Red Wings 3/11 vs 54% stated (7.2% by luck; about 5.1 of 71 teams expected this far behind by chance); NBA New York Knicks 11/21 vs 69% stated (8.6% by luck; about 6.1 of 71 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 21-5, 14 open; swept 5 of 50 past days (last 2026-12-07) | 80%+ today 10-0, 6 open; swept 17 of 48 past days (last 2026-12-11).
+High-chance sweep: 70%+ today 21-5, 14 open; swept 5 of 50 past days (last 2026-12-07) | 80%+ today 10-0, 7 open; swept 17 of 48 past days (last 2026-12-11).
 Back-to-backs, board record so far: NHL on the tired side 7/14 vs 57%, against it 29/43 vs 63%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
 Ladder games, players out or doubtful: MIL @ MEM: Milwaukee Bucks without Kyle Kuzma, Myles Turner; Memphis Grizzlies without Ty Jerome, Cameron Boozer, GG Jackson, Richie Saunders | Golden State Warriors at Cleveland Cavaliers: Golden State Warriors without Draymond Green, Moses Moody, Jimmy Butler III, Kristaps Porzingis; Cleveland Cavaliers without Norchad Omier, Nae'Qwan Tomlin.
 UFC 2026-12-05: picks (the price favourite) 8-4; close fights (under 60%) 5 of 8; lost: Mateusz Rębecki (57%) lost to Elves Brener, Akbar Abdullaev (71%) lost to Mairon Santos, Islam Dulatov (58%) lost to Levan Chokheli, Israel Adesanya (59%) lost to Roman Kopylov.
-Next UFC card 2026-12-12 (13 fights priced, 3 close): Damian Pinas 87%; Cody Haddon 77%; Quentin Pasley 76%; Shanelle Dyer 72%; Ethyn Ewing 69%; Brandon Moreno 69%; King Green 66%; Roque Conceição 66%; Chris Padilla 61%; Sergei Pavlovich 61%; Malcolm Wellmaker 59% (close); Michelle Montague 59% (close); Charles Oliveira 59% (close); favourites since 2021 by band: 80-100% won 88% (-0.1% a bet), 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
+Next UFC card 2026-12-12 (13 fights priced, 3 close): Damian Pinas 87%; Cody Haddon 77%; Quentin Pasley 76%; Shanelle Dyer 72%; Ethyn Ewing 69%; Brandon Moreno 69%; King Green 66%; Roque Conceição 66%; Sergei Pavlovich 61%; Chris Padilla 61%; Malcolm Wellmaker 59% (close); Michelle Montague 59% (close); Charles Oliveira 59% (close); favourites since 2021 by band: 80-100% won 88% (-0.1% a bet), 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
+STALE GRADER: no 'Grade the ledger' commit in the fetched history -- is the board workflow running?
+Not yet graded by the board, from ESPN: Would settle 1: 1 won, 0 lost (preview only, nothing saved); by day played: 2026-12-12 1-0
 Props priced -2500 or shorter, by half: 197/213 (92.5% vs 87.4% stated, z +2.3) then 206/213 (96.7% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING props ufc Goes the distance (No side only): 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 62.1% hit vs 79.1% stated on 29 (by half 10/15 then 8/14, 67% / 57% vs 80% / 78% stated; short in both halves); all 1148 saved NFL prop lines 871/1148 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
@@ -85,10 +87,10 @@ Yesterday (2026-12-11): board 15-10, sweep broken by aus Adelaide United FC or d
 - LOST nba San Antonio Spurs at 57% (-148), Boston Celtics 94 - San Antonio Spurs 84: margin 10 · the book had my side favoured too · called at 57% · coin flip; picks like it: 65 of 109 (60% vs 57% stated)
 - LOST aus Auckland FC or draw at 70% (-300), Auckland FC 0 - Sydney FC 1: margin 1 · the book had my side favoured too · called at 70% · favourite lost · close game; picks like it: 18 of 19 (95% vs 69% stated)
 - LOST nhl Los Angeles Kings at 54% (-130), Los Angeles Kings 2 - San Jose Sharks 5: margin 3 · the book had my side favoured too · called at 54% · coin flip · blowout; picks like it: 127 of 214 (59% vs 55% stated)
-Locks 1/11 won, 9 open; Best play top 2 (58%) open; lost: RB Leipzig or draw (RB Leipzig at FC Cologne) RB Leipzig 1 - FC Cologne 4.
+Locks 2/11 won, 8 open; Best play top 2 (58%) open; lost: RB Leipzig or draw (RB Leipzig at FC Cologne) RB Leipzig 1 - FC Cologne 4.
 Safe Locks 1/11 won, 10 open; Winners parlay top 3 (80%) open; Best play top 9 (51%) open.
 Ladder-consistency props (all time): 3670/4440 won (82.7%) vs 86.3% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
-Props 9/10 vs 82.9% claimed.
+Props 12/14 vs 81.2% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=296), ncaab 0.00 (n=147), ncaaf 0.00 (n=372), nfl 0.00 (n=98), nhl 0.00 (n=335)
