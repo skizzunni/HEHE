@@ -343,9 +343,10 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - **What happened:** Wichita shot 27 of 68 (40%) and scored 69; K-State shot 49% with 21 assists, 36 paint points
   and 8 blocks. Rechsteiner 19, Malovec 21. Wichita led by 10 at most; the game went 144 vs 154.5. The other legs:
   Fox under 1.5 threes won (1), Mercer +27.5 was 3-24 at half.
-- **What broke:** Wichita's 85+ games came against Fresno, Austin Peay, Florida A&M-type schedules (113, 91, 97
-  points); against high-major teams it scored 86 at USC (lost), 73 at Kentucky, 79 at Loyola. The case used a
-  season scoring average built on weak opponents; K-State's bad losses were to top-15 teams.
+- **What broke:** the case leaned on a season scoring average (85+ in 7 of 10) padded by low-majors (113, 91, 97
+  points). Corrected Dec 12 00:25 with tools/peer_results.py: against opponents rated at K-State's level or better
+  Wichita was 4-1 before tonight, but two of the wins were by 2 and 4 (Kentucky 73-71, Loyola 79-75) and the loss
+  was USC 86-93 -- close games, not the 73% the -275 price asked for. K-State was 1-4 against Wichita's level.
 - **What changes:** a college favourite's case must come from its results against opponents of the same level
   (high-major vs high-major), not its season average. "Neutral" in the opponent's state counts as a road game.
 
@@ -795,3 +796,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-12 03:55: UFC 335 link rebuilt with a leg on every fight (user: alternatives for all fights). Green-Gordon moved from Green ML -225 to doesn't go the distance -170: Gordon stopped in 23% of fights (rule 19's 20%+ band), and Green is 40 off a loss. 'Fight ends by KO/TKO' (Pavlovich-Pereira -400) cannot be built on Gambly (no slip), so Pavlovich ML stays. Weakest legs named to the user: Wellmaker-Yannis no-distance (both 13-15% stopped), Oliveira -148.
 - 2026-12-12 03:55 hourly: team_total_hits.abbr falls back to the one ESPN name that starts with FanDuel's school name word-wise ('Prairie View' -> 'Prairie View A&M'); Prairie View +13.5 now reads 9 of 13, last 10 8 of 10 -- SHORT vs 70%. Test. Late ticket lost (Wichita 69-75, post-mortem above); user's SAS@BOS SGP 4/9 logged (rule 45).
 - 2026-12-12 04:55 hourly: tools/script_split.py -- a player's line split by game script (slow vs fast games by both teams' points) from his ESPN log, for rule 45's same-game slip. On the user's Dec 11 slip, Tatum o32.5 PTS+AST read 5 of 11 in slow games. Test, README row.
+- 2026-12-12 00:25, A graded legs (Dec 11 late ticket): both college team legs lost on cases built from results vs weaker opponents. Shipped tools/peer_results.py (a college team's results vs opponents rated at tonight's opponent's level or better, ESPN BPI/FPI; FBS-only for football) + test + README row; it corrected the Wichita post-mortem (4-1 vs peers but wins by 2 and 4). Rule: a college leg names its peer record and margins.
