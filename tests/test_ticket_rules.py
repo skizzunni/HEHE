@@ -417,5 +417,12 @@ class HomeFavNoteTest(unittest.TestCase):
         self.assertFalse(any("NBA home favourites" in x for x in R.notes(legs)))
 
 
+class WeatherNoteTest(unittest.TestCase):
+    def test_weather_why_noted(self):
+        legs = [{"label": "YSU +20.5 -230", "kind": "spread", "why": "35F with 30 mph gusts keeps the score down"}]
+        self.assertTrue(any("weather" in x for x in R.notes(legs)))
+        self.assertFalse(any("leans on weather" in x for x in R.notes([{"label": "x", "why": "lost by 7 here"}])))
+
+
 if __name__ == "__main__":
     unittest.main()

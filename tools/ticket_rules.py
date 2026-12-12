@@ -260,7 +260,19 @@ def notes(legs):
                 and -400 <= p <= -186):
             out.append(f"note: {L.get('label')} -- NBA home favourites at this price won 39 of 60 vs 43.0 "
                        "expected (short in both halves); needs a case beyond home court")
-    return out + ml_reason_notes(legs) + streak_notes(legs) + total_notes(legs)
+    return out + ml_reason_notes(legs) + streak_notes(legs) + total_notes(legs) + weather_notes(legs)
+
+
+WEATHER = re.compile(r"\bwind|\bgusts?\b|\brain\b|\bsnow|\bweather|\bmph\b", re.I)
+
+
+def weather_notes(legs):
+    """Dec 12 hourly: the Dec 12 ticket's Youngstown +20.5 why leaned on '30 mph gusts keep the score down'
+    -- but README's weather study rejected it (NFL wind 15+ / rain unders +35% / +45% then -23% / -27%;
+    passing props no worse in bad weather). Weather is not a reason for a spread, total or prop leg."""
+    return [f"note: {L.get('label')} -- the why leans on weather; weather unders and props were rejected in "
+            "both directions (README) -- give a reason that tested, or drop the weather words"
+            for L in legs or [] if WEATHER.search(str(L.get("why") or ""))]
 
 
 MAX_SCRIPT_LEGS = 6
