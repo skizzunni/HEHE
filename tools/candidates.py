@@ -530,6 +530,12 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                         note += f" ({injuries(gid, lg_)})"
                     except TypeError:               # an older one-argument injuries function (NBA only)
                         note += f" ({injuries(gid)})" if lg_ == "nba" else ""
+            # Dec 12 audit B (ledger.json, 65-80% board moneylines, date halves): NBA home favourites 39/60 vs 43.0
+            # (short both halves); NHL home favourites 45/56 vs 39.4 (ahead both halves) -- tag both for the build
+            if r["lg"] == "nba" and team == home:
+                note += " (NBA HOME FAV: 39/60 vs 43.0 at this price -- needs a case beyond home court)"
+            elif r["lg"] == "nhl" and team == home:
+                note += " (NHL home fav: 45/56 vs 39.4 at this price, ahead in both halves)"
             # rule 37 (Dec 9 hourly): college favourites at -186..-400 in games posted under 147.5 won 55/81 then
             # 55/85 vs 72% priced (z -0.93 / -1.59); 147.5+ level with the price -- Strong case only
             tot = ((r.get("total") or {}).get("over") or [None])[0]

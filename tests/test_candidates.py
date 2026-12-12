@@ -424,6 +424,13 @@ class NflOutListTest(unittest.TestCase):
         self.assertIn("(peers: 4-1 vs opponents rated -0.3+)", out[0][2])
 
 
+class HomeFavTagTest(unittest.TestCase):
+    def test_nba_home_fav_tagged(self):
+        rows = [dict(lg="nba", game="Chicago Bulls @ Boston Celtics", ml={"Boston Celtics": ["-250", "r"]})]
+        out = C.ml_candidates("2026-12-12", rows_fn=lambda d: rows)
+        self.assertIn("NBA HOME FAV", out[0][2])
+
+
 class VenueTest(unittest.TestCase):
     def test_weak_home_favourite_flagged(self):
         row = {"home": ("Orlando Magic", "11-10", "1-6"), "away": ("Chicago Bulls", "8-14", "4-6")}
