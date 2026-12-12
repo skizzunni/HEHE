@@ -12,6 +12,11 @@ class PeerResultsTest(unittest.TestCase):
              "3": ("Kentucky Wildcats", 15.0), "4": ("Florida A&M Rattlers", -12.0)}
         self.assertEqual(P.find(R, "Wichita State"), "1")
         self.assertIsNone(P.find(R, "State"))
+        R2 = {"5": ("Oklahoma Sooners", 9.0), "6": ("Oklahoma State Cowboys", 7.0),
+              "7": ("New Mexico Lobos", 8.0), "8": ("New Mexico State Aggies", -2.0)}
+        self.assertEqual(P.find(R2, "Oklahoma"), "5")
+        self.assertEqual(P.find(R2, "Oklahoma State"), "6")
+        self.assertEqual(P.find(R2, "New Mexico"), "7")
         games = [("3", "Kentucky Wildcats", 73, 71), ("4", "Florida A&M Rattlers", 113, 60), ("9", "Unrated", 50, 40)]
         self.assertEqual(P.peers(R, games, 2.7), "1-0 vs opponents rated -0.3+ (W 73-71 Kentucky Wildcats)")
         self.assertEqual(P.peers(R, games, 20.0), "none vs opponents rated 17.0+")

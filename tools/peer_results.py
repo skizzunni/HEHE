@@ -35,9 +35,17 @@ def ratings(lg, get=_get):
 
 def find(R, name):
     n = name.lower()
-    hit = [i for i, (dn, _) in R.items() if dn.lower() == n] or \
-          [i for i, (dn, _) in R.items() if dn.lower().startswith(n + " ")]
-    return hit[0] if len(hit) == 1 else None
+    hit = [i for i, (dn, _) in R.items() if dn.lower() == n]
+    if hit:
+        return hit[0]
+    # "Oklahoma" starts both "Oklahoma Sooners" and "Oklahoma State Cowboys" (Dec 12 audit C: Oklahoma,
+    # Missouri and New Mexico read "not rated"); the school is the name plus the fewest extra words
+    pre = [(len(dn.split()) - len(n.split()), i) for i, (dn, _) in R.items() if dn.lower().startswith(n + " ")]
+    if not pre:
+        return None
+    least = min(k for k, _ in pre)
+    best = [i for k, i in pre if k == least]
+    return best[0] if len(best) == 1 else None
 
 
 def results(lg, tid, get=_get):
