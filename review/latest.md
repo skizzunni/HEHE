@@ -59,7 +59,7 @@ Props priced -2500 or shorter, by half: 195/211 (92.4% vs 87.4% stated, z +2.2) 
 TRAILING props ufc Goes the distance (No side only): 58.8% hit vs 79.7% stated on 17 (by half 6/8 then 4/9, 75% / 44% vs 78% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 62.1% hit vs 79.1% stated on 29 (by half 10/15 then 8/14, 67% / 57% vs 80% / 78% stated; short in both halves); all 1148 saved NFL prop lines 871/1148 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
 TRAILING value bets: 40.8% hit vs 44.7% stated on 642 (by half 172/425 then 90/217, 40% / 41% vs 44% / 45% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/37 against 4.7 expected (README 2026-11-27, caution)
-Board sweep: 0-0, 83 open -- still clean; American games 0-0, 33 open (clean).
+Board sweep: 0-0, 84 open -- still clean; American games 0-0, 33 open (clean).
 Why picks lost (14 days): favourite lost 65, close game 58, coin flip 23, upset 22, blowout 18, price moved against it 15, drawn 12.
 Yesterday (2026-12-11): board 15-8 so far, 2 still ungraded, sweep broken by aus Adelaide United FC or draw at 69%; 6.8 losses expected, 8 came in (35.8% chance of that many or more); tickets: ladder cashed.
 - LOST aus Adelaide United FC or draw at 69% (-270), Adelaide United FC 0 - Macarthur FC 1: margin 1 · the book had my side favoured too · called at 69% · favourite lost · close game; picks like it: 18 of 18 (100% vs 68% stated)
