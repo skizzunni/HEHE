@@ -378,5 +378,31 @@ class IsUnderTest(unittest.TestCase):
         leg = {"lg": "nhl", "kind": "prop", "market": "Shots on Goal", "side": "under", "label": "X: 2.5 Shots on Goal"}
         self.assertFalse(any("rule 31" in x for x in TR.broken([leg])))
 
+class SgpTest(unittest.TestCase):
+    def leg(self, **k):
+        return dict({"lg": "nba", "id": "1", "label": "x", "price": "-250"}, **k)
+
+    def test_clean_one_game_script(self):
+        legs = [self.leg(kind="total", label="Under 213.5", side="under"),
+                self.leg(kind="prop", player="A", team="SA", label="A Under 24.5 Points", side="under"),
+                self.leg(kind="ml", team="BOS", label="BOS ML")]
+        self.assertEqual(R.sgp_broken(legs), [])
+
+    def test_two_games_and_opposite_script(self):
+        legs = [self.leg(kind="total", label="Under 213.5", side="under"),
+                self.leg(kind="prop", player="A", team="SA", label="A 25+ Points"),
+                self.leg(id="2", kind="ml", team="NYK", label="NYK ML")]
+        b = R.sgp_broken(legs)
+        self.assertTrue(any("spans 2 games" in x for x in b), b)
+        self.assertTrue(any("opposite script" in x for x in b), b)
+
+    def test_folder_check_reads_sgp(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        with open(os.path.join(d, "sgp_long.json"), "w") as f:
+            json.dump([self.leg(kind="ml", team="SA", label="SA ML"), self.leg(kind="ml", team="BOS", label="BOS ML")], f)
+        self.assertIn("sgp_long.json", R.check(d))
+
+
 if __name__ == "__main__":
     unittest.main()

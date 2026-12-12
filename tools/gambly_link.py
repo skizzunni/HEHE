@@ -422,7 +422,16 @@ def main(argv):
         url, why = ticket(argv[2])
     elif cmd == "sgp":
         # rule 45: the big-payout same-game slip. Many legs from one game by design, so send_gate's
-        # rule 13 does not apply; the link still needs FanDuel's perfect match on every leg and price
+        # rule 13 does not apply; the link still needs FanDuel's perfect match on every leg and price,
+        # and every leg must follow one script (ticket_rules.sgp_broken)
+        import ticket_rules
+        with open(argv[2]) as f:
+            flags = ticket_rules.sgp_broken(json.load(f))
+        for x in flags:
+            print("gate: " + x)
+        if flags and "--force" not in argv:
+            print("no link: the same-game slip breaks one script -- fix it, or --force when the user asked for it as is")
+            return 1
         url, why = ticket(argv[2])
     elif cmd == "ufc":
         url, why = ufc(argv[2], argv[3], argv[4:])

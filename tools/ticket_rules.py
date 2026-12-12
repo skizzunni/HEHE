@@ -257,15 +257,42 @@ def notes(legs):
 MAX_SCRIPT_LEGS = 6
 
 
+def sgp_broken(legs):
+    """Rule 45 (Dec 12 hourly): the big-payout same-game slip had no coded check -- check() only globbed
+    ticket_*.json, so sgp_long.json went out unread. Many legs from one game is the point (rule 13 does not
+    apply), but every leg must follow ONE script: one game, no legs needing both teams to win, no over and
+    under that cannot both land, and no player over beside a game under (the Dec 11 SAS@BOS slip: the game
+    went 178 under 213.5 and the player overs died with it)."""
+    out = []
+    games = {(L.get("lg"), str(L.get("id"))) for L in legs if L.get("id")}
+    if len(games) > 1:
+        out.append(f"rule 45: the same-game slip spans {len(games)} games -- one game only")
+    if any(not L.get("id") for L in legs):
+        out.append("rule 45: a leg has no game id saved -- save lg and id so the checks run")
+    out += [x for x in broken([dict(L, id=None) for L in legs]) if not x.startswith(("rule 13", "rule 15", "rule 28", "rule 32", "rule 12"))]
+    out += [x for x in broken(legs) if x.startswith(("rule 36", "opposite script"))]
+    return out
+
+
 def check(folder):
     """{ticket file: [broken rules]} for every hand-built ticket in the folder (one-game scripts skipped).
     Dec 6: was ticket_script* only -- a combined or window ticket saved under any other name (the Dec 6
     build adds window and combined tickets) would have gone out unchecked."""
     res = {}
     # Dec 8 audit D: given a ticket FILE, the folder glob found nothing and the run printed "tickets OK"
-    paths = [folder] if os.path.isfile(folder) else sorted(glob.glob(os.path.join(folder, "ticket_*.json")))
+    paths = [folder] if os.path.isfile(folder) else sorted(glob.glob(os.path.join(folder, "ticket_*.json"))
+                                                             + glob.glob(os.path.join(folder, "sgp_*.json")))
     for p in paths:
         name = os.path.basename(p)
+        if name.startswith("sgp_"):
+            try:
+                with open(p) as f:
+                    b = sgp_broken(json.load(f))
+            except (OSError, ValueError):
+                continue
+            if b:
+                res[name] = b
+            continue
         if name.startswith(("ticket_script_game", "ticket_user")) or name in NOT_SENT_BY_HAND:
             continue
         try:
@@ -484,7 +511,7 @@ def main(argv):
     for name, b in res.items():
         for x in b:
             print(f"{name}: {x}")
-    print("tickets OK by every coded rule (12, 13, 15, 23, 28, 31, 32, 33, 36, 39, same/opposite script, UFC 12/19/20)" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
+    print("tickets OK by every coded rule (12, 13, 15, 23, 28, 31, 32, 33, 36, 39, same/opposite script, 45 same-game slip, UFC 12/19/20)" if not res else f"{len(res)} ticket(s) break a rule -- rebuild before sending")
     return 1 if res else 0
 
 
