@@ -2,16 +2,16 @@
  "beats_close": false,
  "enough": true,
  "last": {
-  "beat_close_pct": 58.7,
-  "brier_close": 0.184,
-  "brier_published": 0.1895,
+  "beat_close_pct": 59.0,
+  "brier_close": 0.1858,
+  "brier_published": 0.1914,
   "dates": [
    "2026-12-05",
    "2026-12-12"
   ],
-  "logloss_close": 0.5487,
-  "logloss_published": 0.5639,
-  "mean_clv_pts": 0.38,
+  "logloss_close": 0.5527,
+  "logloss_published": 0.5681,
+  "mean_clv_pts": 0.4,
   "n": 300
  },
  "market_is_model": true,
@@ -8386,6 +8386,15 @@
    "published": 0.63,
    "won": 0
   },
+  "ger2:401885023": {
+   "call": false,
+   "close": 0.7266,
+   "clv": 0.66,
+   "day": "2026-12-12",
+   "league": "ger2",
+   "published": 0.72,
+   "won": 1
+  },
   "ger2:401885024": {
    "call": false,
    "close": 0.7945,
@@ -8403,6 +8412,24 @@
    "league": "ger2",
    "published": 0.74,
    "won": 1
+  },
+  "ger2:401885026": {
+   "call": false,
+   "close": 0.6878,
+   "clv": 4.78,
+   "day": "2026-12-12",
+   "league": "ger2",
+   "published": 0.64,
+   "won": 1
+  },
+  "ger2:401885029": {
+   "call": false,
+   "close": 0.7167,
+   "clv": 0.67,
+   "day": "2026-12-12",
+   "league": "ger2",
+   "published": 0.71,
+   "won": 0
   },
   "ger2:401885030": {
    "call": false,
@@ -38745,5 +38772,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-12T13:54+00:00"
+ "updated": "2026-12-12T14:03+00:00"
 }
