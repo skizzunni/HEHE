@@ -350,7 +350,8 @@ def star_out_flags(legs, team_out_fn):
     one short. Not a cut (no study yet): it says re-check the CURRENT spread and team total before sending."""
     out, cache = [], {}
     for L in legs:
-        if L.get("lg") != "nba" or not L.get("team") or str(L.get("line_text") or "").lower().startswith("u"):
+        import ticket_rules as T
+        if L.get("lg") != "nba" or not L.get("team") or T.is_under(L):
             continue
         t = L["team"]
         if t not in cache:

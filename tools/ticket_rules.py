@@ -46,6 +46,15 @@ MID = -186      # rule 32: a leg longer than this (under 65% implied) is off a s
 FILLER = -400     # rule 15: no "Curry 1+ three" legs -- shorter than this is filler, not a pick
 
 
+
+def is_under(L):
+    """Every way an under is saved: line_text "u2.5", side "under", "under" in the label, or "Name: u2.5 ..."
+    (Dec 12 audit: live_legs graded Fox "under 1.5 Threes Made" -- side "under", no line_text -- as an over;
+    these checks read line_text only)."""
+    lab = str(L.get("label") or "").lower()
+    return (str(L.get("line_text") or "").strip().lower().startswith("u") or L.get("side") == "under"
+            or "under" in lab or bool(re.search(r":\s*u\d", lab)))
+
 def _price(p):
     try:
         return float(str(p).replace("+", ""))
@@ -130,8 +139,7 @@ def broken(legs):
     for (lg, gid), n in sorted(by_game.items()):
         g = [L for L in legs if (L.get("lg"), str(L.get("id"))) == (lg, gid)]
         kinds = {_kind(L) for L in g}
-        player_over = any(L.get("kind") == "prop" and not str(L.get("line_text") or "").lower().startswith("u")
-                          and "under" not in str(L.get("label")).lower() for L in g)
+        player_over = any(L.get("kind") == "prop" and not is_under(L) for L in g)
         if "over" in kinds and player_over:
             out.append(f"same script: a game over and a player over in one {lg} game ({g[0].get('label', '?')} ...)")
         # Dec 5 post-mortem (Kent Johnson 1+ point with the CBJ@NSH under): a player over in a game we
@@ -168,8 +176,7 @@ def broken(legs):
         if (L.get("lg") == "nhl" and L.get("kind") == "prop"
                 and (L.get("market") == "Shots on Goal" or L.get("stat") == "SOG"
                      or "Shots on Goal" in str(L.get("label")))
-                and not str(L.get("line_text") or "").lower().startswith("u")
-                and "under" not in str(L.get("label")).lower()):
+                and not is_under(L)):
             # rule 31 (Dec 6 post-mortem, Scheifele 2+ -170: 8/10 cleared rule 18's room check, 0 shots)
             out.append(f"rule 31: NHL shots-on-goal over {L.get('label')} -- off the ticket; use his points leg or leave it")
         # rule 32 (Dec 7 audit A): plus money is rule 28 and moneylines closer than -150 are rule 12
@@ -237,7 +244,7 @@ def notes(legs):
     markets into line buckets, so it may be chance until more weeks agree."""
     out = []
     for L in legs or []:
-        if L.get("lg") == "nfl" and L.get("market") == "Receiving Yards" and not str(L.get("line_text", "")).startswith("u"):
+        if L.get("lg") == "nfl" and L.get("market") == "Receiving Yards" and not is_under(L):
             try:
                 big = float(L.get("line")) >= BIG_REC
             except (TypeError, ValueError):

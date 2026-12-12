@@ -367,5 +367,16 @@ class Rule36Test(unittest.TestCase):
         self.assertEqual(R.ufc_conflicts(card, placed), [])
 
 
+class IsUnderTest(unittest.TestCase):
+    def test_every_under_form(self):
+        import ticket_rules as TR
+        for L in ({"line_text": "u2.5"}, {"side": "under"}, {"label": "De'Aaron Fox: under 1.5 Threes Made -205"},
+                  {"label": "Derrick White: u2.5 Threes Made"}):
+            self.assertTrue(TR.is_under(L), L)
+        self.assertFalse(TR.is_under({"label": "Tyrese Maxey: 4+ Assists -330"}))
+        # rule 31 (NHL shots over) must not fire on an under saved with side only
+        leg = {"lg": "nhl", "kind": "prop", "market": "Shots on Goal", "side": "under", "label": "X: 2.5 Shots on Goal"}
+        self.assertFalse(any("rule 31" in x for x in TR.broken([leg])))
+
 if __name__ == "__main__":
     unittest.main()
