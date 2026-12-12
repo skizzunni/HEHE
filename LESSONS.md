@@ -121,7 +121,8 @@ have picked it, you shouldn't have added it."
    ML/spread whose why has no peer record.
 
 47. **A UFC leg carries its FanDuel price and a win over the other fighter's level** (Dec 12, Dyer-Hill
-   post-mortem). A winner with no saved price is not a leg: the price is the first check. "Strong" needs a win
+   post-mortem; Dyer was -220). A leg saved with no price is not a leg: the saved price is what the payout and
+   the window rules are checked on. "Strong" needs a win
    over a fighter of the opponent's level, not age or the opponent's losses to better fighters.
 
 ## Cushion, from the user's own winning slips (Dec 8)
@@ -342,9 +343,10 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
   power (6 of 8 wins by KO) never landed clean on a 35-fight veteran who has been finished only rarely.
 - **What broke:** two things. The case was age and Hill's recent losses, not the matchup: Dyer's 8 wins came
   against regional and low-level opposition, Hill's losses against ranked fighters -- the same error as the
-  Wichita and Mercer legs on Dec 11 (results against weaker opposition carried the case). And the leg went on
-  the link with NO FanDuel price saved (link_legs price null; the link's pays was null too), so nobody checked
-  what the market thought of the fight before calling it Strong.
+  Wichita and Mercer legs on Dec 11 (results against weaker opposition carried the case). FanDuel had Dyer
+  -220 before the fight (ufc.json change log: -220 -> +360 in-fight), so the market agreed with the pick; but the
+  link's saved leg had no price (link_legs price null, pays null), so the card's stated payout was never checked.
+  (Corrected 23:45: the first version of this entry said the market was never checked -- it was -220.)
 - **What changes:** rule 47 below. The link refresh also never dropped finished fights, so after the loss it
   could not rebuild the rest of the card (FanDuel matched 11 of 13); it now drops fights that have begun.
 
