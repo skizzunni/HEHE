@@ -70957,6 +70957,38 @@
   "status": "won",
   "value": 28.0
  },
+ "nba:401910090|n:cam spencer|Pts + Ast|20+": {
+  "aid": null,
+  "date": "2026-12-12",
+  "edge": -3.1,
+  "gid": "nba:401910090",
+  "imp": 0.7917,
+  "label": "Cam Spencer: 20+ Pts + Ast",
+  "league": "nba",
+  "line": "20+",
+  "market": "Pts + Ast",
+  "name": "Cam Spencer",
+  "p": 0.754,
+  "p_fair": 0.767,
+  "price": "-380",
+  "status": "open"
+ },
+ "nba:401910090|n:cam spencer|Pts + Reb + Ast|20+": {
+  "aid": null,
+  "date": "2026-12-12",
+  "edge": -1.4,
+  "gid": "nba:401910090",
+  "imp": 0.9091,
+  "label": "Cam Spencer: 20+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "20+",
+  "market": "Pts + Reb + Ast",
+  "name": "Cam Spencer",
+  "p": 0.8472,
+  "p_fair": 0.8967,
+  "price": "-1000",
+  "status": "open"
+ },
  "nba:401910090|n:jaime jaquez|Reb + Ast|5+": {
   "aid": null,
   "date": "2026-12-12",
@@ -71051,6 +71083,22 @@
   "p": 0.8543,
   "p_fair": 0.9361,
   "price": "-1100",
+  "status": "open"
+ },
+ "nba:401910093|n:evan mobley|Rebounds|4+": {
+  "aid": null,
+  "date": "2026-12-12",
+  "edge": 0.1,
+  "gid": "nba:401910093",
+  "imp": 0.9091,
+  "label": "Evan Mobley: 4+ Rebounds",
+  "league": "nba",
+  "line": "4+",
+  "market": "Rebounds",
+  "name": "Evan Mobley",
+  "p": 0.8512,
+  "p_fair": 0.9103,
+  "price": "-1000",
   "status": "open"
  },
  "nba:401910093|n:peyton watson|Reb + Ast|5+": {
@@ -143265,6 +143313,22 @@
   "price": "-138",
   "status": "lost",
   "value": 9.02
+ },
+ "ufc:401936998|n:michelle montague|Winner|win": {
+  "aid": null,
+  "date": "2026-12-12",
+  "edge": null,
+  "gid": "ufc:401936998",
+  "imp": 0.6183,
+  "label": "Michelle Montague to win",
+  "league": "ufc",
+  "line": "win",
+  "market": "Winner",
+  "name": "Michelle Montague",
+  "p": 0.5934,
+  "p_fair": null,
+  "price": "-162",
+  "status": "open"
  },
  "ufc:401937586|n:anvarbek daniyalbekov|Winner|win": {
   "aid": null,
