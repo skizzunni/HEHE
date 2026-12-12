@@ -59,6 +59,11 @@ def leg_text(L):
     s = s.replace(":", "")
     if L.get("kind") == "ml" and "moneyline" not in s.lower():
         s = re.sub(r"\s+ML$", "", s) + " moneyline"
+    # Dec 12 build: "Youngstown State +20.5" went to Youngstown State's BASKETBALL game (+17.5) the same day;
+    # a college game leg names its sport so the slip lands on the right game
+    sport = {"ncaaf": "college football", "ncaab": "college basketball"}.get(L.get("lg"))
+    if sport and L.get("kind") != "prop" and "college" not in s.lower():
+        s = s.strip() + f" ({sport})"
     return s.strip()
 
 

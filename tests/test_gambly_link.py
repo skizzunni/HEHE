@@ -175,6 +175,13 @@ class GamblyLink(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             f(pathlib.Path(d))
 
+    def test_college_game_leg_names_its_sport(self):
+        self.assertEqual(G.leg_text({"label": "Youngstown State +20.5 -230", "lg": "ncaaf", "kind": "spread"}),
+                         "Youngstown State +20.5 (college football)")
+        self.assertEqual(G.leg_text({"label": "UNC Wilmington ML -295", "lg": "ncaab", "kind": "ml"}),
+                         "UNC Wilmington moneyline (college basketball)")
+        self.assertEqual(G.leg_text({"label": "Celtics ML -200", "lg": "nba", "kind": "ml"}), "Celtics moneyline")
+
     def test_leg_text_and_name(self):
         _text()
 
