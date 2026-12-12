@@ -423,10 +423,27 @@ def _once(get):
     seen = {}
 
     def fetch(u):
+        if get is None and u in _FINAL:
+            return _FINAL[u]
         if u not in seen:
             seen[u] = (get or _fetch)(u)
+            if get is None and _is_final(seen[u]):
+                _FINAL[u] = seen[u]
         return seen[u]
     return fetch
+
+
+# A finished game's ESPN summary never changes: kept for the whole process, so one publish that grades 53
+# saved tickets reads each finished game once (Dec 12: 616 summary reads, 104 s in near_misses alone).
+# Live and upcoming games are still read fresh every round.
+_FINAL = {}
+
+
+def _is_final(d):
+    try:
+        return bool(d["header"]["competitions"][0]["status"]["type"]["completed"])
+    except (KeyError, IndexError, TypeError):
+        return False
 
 
 def _fetch(u):

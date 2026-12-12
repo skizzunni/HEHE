@@ -604,6 +604,23 @@ class TextLineTest(unittest.TestCase):
         self.assertEqual(legs[1]["line_text"], "u1.5")
         self.assertNotIn("line_text", legs[2])
 
+class FinalCacheTest(unittest.TestCase):
+    def test_finished_game_read_once_live_game_read_every_round(self):
+        from unittest import mock
+        done = {"header": {"competitions": [{"status": {"type": {"completed": True}}}]}}
+        live = {"header": {"competitions": [{"status": {"type": {"completed": False}}}]}}
+        calls = []
+
+        def fake(u):
+            calls.append(u)
+            return done if u == "final" else live
+        with mock.patch.object(G, "_fetch", fake), mock.patch.object(G, "_FINAL", {}):
+            for _ in range(3):
+                f = G._once(None)
+                f("final"), f("live"), f("live")
+        self.assertEqual(calls.count("final"), 1)
+        self.assertEqual(calls.count("live"), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
