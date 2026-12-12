@@ -421,7 +421,7 @@ def current(folder):
     pregame check -- a superseded ticket and its old Gambly link left on the Scripts tab could be
     bet by mistake)."""
     names = list(ORDER)
-    on_disk = sorted(f for f in os.listdir(folder) if re.fullmatch(r"ticket_script\w*_v\d+\.json", f)) \
+    on_disk = sorted(f for f in os.listdir(folder) if re.fullmatch(r"(?:ticket_script|sgp_long)\w*_v\d+\.json", f)) \
         if os.path.isdir(folder) else []
     names += [f for f in on_disk if f not in names]
     top = {}

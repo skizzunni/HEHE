@@ -17,6 +17,12 @@ class PublishScriptsTest(unittest.TestCase):
         self.assertIn("long shot", P.NAMES["sgp_long.json"])
         self.assertIn("sgp_long.json", G.TICKETS)
 
+    def test_sgp_rebuild_replaces_the_first_slip(self):
+        d = tempfile.mkdtemp()
+        for n in ("ticket_script.json", "sgp_long.json", "sgp_long_v2.json"):
+            open(os.path.join(d, n), "w").write("[]")
+        self.assertEqual(P.current(d), ["ticket_script.json", "sgp_long_v2.json"])
+
     def test_sgp_read_by_one_script_rule_not_ticket_rules(self):
         d = tempfile.mkdtemp()
         leg = {"lg": "nba", "id": "9", "kind": "prop", "team": "PHI", "market": "Points", "side": "under", "line": "22.5"}

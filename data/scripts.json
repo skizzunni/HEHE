@@ -1,6 +1,6 @@
 {
  "day": "12-12",
- "built": "2026-12-12 12:36 UTC",
+ "built": "2026-12-12 16:09 UTC",
  "tickets": [
   {
    "name": "Script ticket",
@@ -108,9 +108,9 @@
    "gambly_at": "2026-12-12 12:35 UTC"
   },
   {
-   "name": "Big-payout same-game slip (long shot)",
+   "name": "Big-payout same-game slip (long shot), rebuilt (v2)",
    "game": "ORL @ PHI, Sat 7:30 PM ET",
-   "pays": "12.8",
+   "pays": "15.3",
    "legs": [
     {
      "label": "Orlando Magic @ Philadelphia 76ers Under 215.5",
@@ -125,7 +125,7 @@
     },
     {
      "label": "Franz Wagner: Under 1.5 Threes Made",
-     "price": "-225",
+     "price": "-220",
      "result": "",
      "note": "",
      "why": "in games under 215.5 he stayed under 1.5 threes 11 of 12",
@@ -136,12 +136,12 @@
      }
     },
     {
-     "label": "Joel Embiid: Under 22.5 Points",
-     "price": "-130",
+     "label": "Joel Embiid: Under 21.5 Points",
+     "price": "+102",
      "result": "",
      "note": "",
-     "why": "in games under 215.5 he stayed under 22.5 in 6 of 7",
-     "cushion": "bad night 14, line needs 23 -- NO CUSHION",
+     "why": "in games under 215.5 he stayed under 21.5 in 6 of 7 (line moved from 22.5 this morning)",
+     "cushion": "bad night 14, line needs 22 -- NO CUSHION",
      "watch": {
       "where": "",
       "url": "https://www.espn.com/nba/game/_/gameId/401910092/magic-76ers"
@@ -161,7 +161,7 @@
     },
     {
      "label": "Jalen Suggs: Under 9.5 Points",
-     "price": "-112",
+     "price": "-104",
      "result": "",
      "note": "",
      "why": "in games under 215.5 he stayed under 9.5 in 6 of 9",
@@ -187,7 +187,7 @@
      "why": "the slow-game script: Orlando games went under 221.5 in 14 of 22 (9 of the last 10)"
     },
     {
-     "label": "Franz Wagner: Under 1.5 Threes Made -225",
+     "label": "Franz Wagner: Under 1.5 Threes Made -220",
      "id": "401910092",
      "lg": "nba",
      "kind": "prop",
@@ -196,21 +196,21 @@
      "market": "Threes Made",
      "line": "1.5",
      "side": "under",
-     "price": "-225",
+     "price": "-220",
      "why": "in games under 215.5 he stayed under 1.5 threes 11 of 12"
     },
     {
-     "label": "Joel Embiid: Under 22.5 Points -130",
+     "label": "Joel Embiid: Under 21.5 Points +102",
      "id": "401910092",
      "lg": "nba",
      "kind": "prop",
      "player": "Joel Embiid",
      "team": "PHI",
      "market": "Points",
-     "line": "22.5",
+     "line": "21.5",
      "side": "under",
-     "price": "-130",
-     "why": "in games under 215.5 he stayed under 22.5 in 6 of 7"
+     "price": "+102",
+     "why": "in games under 215.5 he stayed under 21.5 in 6 of 7 (line moved from 22.5 this morning)"
     },
     {
      "label": "Kentavious Caldwell-Pope: Under 1.5 Threes Made -250",
@@ -226,7 +226,7 @@
      "why": "in games under 215.5 he stayed under 1.5 threes 8 of 10"
     },
     {
-     "label": "Jalen Suggs: Under 9.5 Points -112",
+     "label": "Jalen Suggs: Under 9.5 Points -104",
      "id": "401910092",
      "lg": "nba",
      "kind": "prop",
@@ -235,12 +235,12 @@
      "market": "Points",
      "line": "9.5",
      "side": "under",
-     "price": "-112",
+     "price": "-104",
      "why": "in games under 215.5 he stayed under 9.5 in 6 of 9"
     }
    ],
-   "gambly": "https://gambly.com/share-bet/wXICG17DG0iaNh76565yXw",
-   "gambly_at": "2026-12-12 12:36 UTC"
+   "gambly": "https://gambly.com/share-bet/W-eUHl8vN0S6WVU30NudMw",
+   "gambly_at": "2026-12-12 16:05 UTC"
   }
  ],
  "record": [
