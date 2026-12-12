@@ -21,6 +21,26 @@ class PeerResultsTest(unittest.TestCase):
         self.assertEqual(P.peers(R, games, 2.7), "1-0 vs opponents rated -0.3+ (W 73-71 Kentucky Wildcats)")
         self.assertEqual(P.peers(R, games, 20.0), "none vs opponents rated 17.0+")
 
+    def test_record_peers_for_unrated_teams(self):
+        teams = {"sports": [{"leagues": [{"teams": [{"team": {"id": 1, "displayName": "South Carolina State Bulldogs"}},
+                                                    {"team": {"id": 2, "displayName": "Prairie View A&M Panthers"}},
+                                                    {"team": {"id": 3, "displayName": "Good Team"}},
+                                                    {"team": {"id": 4, "displayName": "Bad Team"}}]}]}]}
+        rec = {"2": "8-4", "3": "9-3", "4": "1-11"}
+        game = lambda oid, a, b: {"competitions": [{"status": {"type": {"completed": True}}, "competitors": [  # noqa: E731
+            {"team": {"id": 1, "displayName": "SC State"}, "score": {"value": a}},
+            {"team": {"id": oid, "displayName": "Good Team" if oid == 3 else "Bad Team"}, "score": {"value": b}}]}]}
+
+        def get(u):
+            if "teams?limit" in u:
+                return teams
+            if u.endswith("/schedule"):
+                return {"events": [game(3, 21, 24), game(4, 66, 0)]}
+            tid = u.rsplit("/", 1)[1]
+            return {"team": {"record": {"items": [{"summary": rec.get(tid, "0-0")}]}}}
+        self.assertEqual(P.record_peers("ncaaf", "South Carolina State", "Prairie View", get),
+                         "0-1 vs opponents winning 57%+ (by record; L 21-24 Good Team)")
+
     def test_ratings(self):
         d = {"teams": [{"team": {"id": 1, "displayName": "A"}, "categories": [{"name": "bpi", "values": [5.5, 1]}]},
                        {"team": {"id": 2, "displayName": "B"}, "categories": [{"name": "bpi", "values": [None]}]}]}

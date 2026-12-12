@@ -583,7 +583,7 @@ def peer_note(memo={}):
         R = memo[lg]
         t, o = PR.find(R, team), PR.find(R, opp)
         if not t or not o:
-            return "not rated"
+            return PR.record_peers(lg, team, opp)
         return PR.peers(R, PR.results(lg, t), R[o][1])
     return peers
 

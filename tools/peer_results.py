@@ -75,6 +75,46 @@ def peers(R, games, opp_rating, slack=SLACK):
         f"{'W' if a > b else 'L'} {a:g}-{b:g} {n}" for n, a, b in got) + ")"
 
 
+def team_ids(lg, get=_get):
+    """{display name: id} for every ESPN team in the sport (FCS and low-majors included)."""
+    d = get(f"https://site.api.espn.com/apis/site/v2/sports/{PATH[lg]}/teams?limit=1000")
+    teams = [t.get("team") or {} for s in d.get("sports") or [] for L in s.get("leagues") or [] for t in L.get("teams") or []]
+    return {t.get("displayName", ""): str(t.get("id")) for t in teams if t.get("id")}
+
+
+def win_pct(lg, tid, get=_get):
+    try:
+        t = get(f"https://site.api.espn.com/apis/site/v2/sports/{PATH[lg]}/teams/{tid}").get("team") or {}
+        w, l = (int(x) for x in str(((t.get("record") or {}).get("items") or [{}])[0].get("summary", "")).split("-")[:2])
+        return w / (w + l) if w + l else None
+    except (ValueError, TypeError, AttributeError):
+        return None
+
+
+def record_peers(lg, team, opp, get=_get, slack=0.10):
+    """For teams ESPN does not rate (FCS): results vs opponents whose win % now is within 10 points of
+    tonight's opponent's or better. Dec 12 audit: South Carolina State, Tarleton State and SFA read 'not rated'."""
+    ids = team_ids(lg, get)
+    R = {i: (n, 0.0) for n, i in ids.items()}
+    t, o = find(R, team), find(R, opp)
+    if not t or not o:
+        return "not found"
+    cut = win_pct(lg, o, get)
+    if cut is None:
+        return "no record for the opponent"
+    games = results(lg, t, get)
+    got = []
+    for oid, n, a, b in games:
+        p = win_pct(lg, oid, get)
+        if p is not None and p >= cut - slack:
+            got.append((n, a, b))
+    if not got:
+        return f"none vs opponents winning {cut - slack:.0%}+ (by record)"
+    w = sum(1 for _, a, b in got if a > b)
+    return f"{w}-{len(got) - w} vs opponents winning {cut - slack:.0%}+ (by record; " + ", ".join(
+        f"{'W' if a > b else 'L'} {a:g}-{b:g} {n}" for n, a, b in got) + ")"
+
+
 def main(argv, get=_get):
     if len(argv) < 4 or argv[1] not in PATH:
         print(__doc__)
@@ -83,8 +123,8 @@ def main(argv, get=_get):
     R = ratings(lg, get)
     t, o = find(R, team), find(R, opp)
     if not t or not o:
-        print(f"not rated: {team if not t else opp} (ESPN rates FBS football only)")
-        return 1
+        print(f"{team} vs {opp}: {record_peers(lg, team, opp, get)}")
+        return 0
     print(f"{R[t][0]} ({R[t][1]:.1f}) vs {R[o][0]} ({R[o][1]:.1f}): {peers(R, results(lg, t, get), R[o][1])}")
     return 0
 
