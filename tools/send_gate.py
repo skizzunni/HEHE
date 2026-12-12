@@ -58,6 +58,15 @@ def why_flags(legs):
             out.append(f"why: {L.get('label')} has no reason written -- a moneyline needs a matchup reason")
         elif not MATCHUP.search(why):
             out.append(f"why: {L.get('label')} -- \"{why}\" is a record, not a matchup reason (check (f))")
+    # Dec 12 audit E (Dec 11 post-mortems: Wichita -275 and Mercer +27.5 both lost on cases built against weaker
+    # opponents): a college moneyline or spread names its record vs opponents of tonight's level --
+    # tools/peer_results.py (candidates --ml prints it as "peers: ...")
+    for L in legs:
+        if L.get("lg") in ("ncaab", "ncaaf") and L.get("kind") in ("ml", "spread"):
+            why = str(L.get("why") or "")
+            if not re.search(r"peer|vs opponents|against opponents", why, re.I):
+                out.append(f"why: {L.get('label')} -- a college leg needs its record vs opponents of tonight's "
+                           f"level (tools/peer_results.py), not its season numbers")
     return out
 
 

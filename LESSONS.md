@@ -114,6 +114,12 @@ have picked it, you shouldn't have added it."
    PTS+AST/PTS+REB over on a slow-game player died (Tatum 21/32.5, Castle 20/25, Fox 8/20, Pritchard 9/18.5, Queta
    12/17.5); the legs that hit were Wembanyama 44 PR, White 21 PA, Vassell 19 PR and Fox under 1.5 threes (1).
 
+46. **A college leg names its record vs opponents of tonight's level** (Dec 12 audit E, from the Dec 11 Wichita
+   and Mercer post-mortems). Season averages and records built on low-major/FCS-weak schedules carried both cases.
+   `python3 tools/peer_results.py <ncaab|ncaaf> "<team>" "<opponent>"` (candidates --ml prints it as "peers:");
+   the leg's why must quote it, and close wins (by 2-4) count as close, not as proof. send_gate flags a college
+   ML/spread whose why has no peer record.
+
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -804,3 +810,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-12 02:55 hourly: peer_results falls back to opponents' records for teams ESPN does not rate (FCS football: SC State, Tarleton State, SFA read 'not rated' at 2:25): results vs opponents winning within 10 points of tonight's opponent's win % or better; candidates --ml uses it. Test. Board 15-8, no new results.
 - 2026-12-12 03:25, D tool reliability (Dec 11 late ticket): live_legs graded 'De'Aaron Fox: under 1.5 Threes Made' (side under, no line_text) as an over -- 1 three read LOST, and picks_record said 0 of 3; the under WON. live_legs now reads every under form (side, label, line_text via prop_hits.is_under). The late ticket was 1 of 3 (Fox won; Wichita and Mercer lost), as reported in chat. Test.
 - 2026-12-12 03:55 hourly: after audit D's live_legs fix, the same blind spot sat in ticket_rules (same-script check, rule 31 NHL shots, big receiving-yards check) and recheck_ticket's blowout check -- they read an under only from line_text. One helper ticket_rules.is_under (line_text, side, label 'under' or 'Name: u2.5') now backs all four, so today's same-game unders are never treated as overs. Test. Board 15-8, no new results.
+- 2026-12-12 04:25, E checklist gaps (last 7 days): the Dec 11 college losses (Wichita ML, Mercer +27.5) had no checklist item -- check (f) passed Wichita's why on 'offense'/'defense' words. New rule 46 + send_gate.why_flags: a college ML or spread needs its record vs opponents of tonight's level (peer_results) in the why. Test.

@@ -171,6 +171,15 @@ class WhyTest(unittest.TestCase):
         self.assertEqual(len(f), 1)
         self.assertIn("Edmonton", f[0])
 
+    def test_college_leg_needs_peer_record(self):
+        wich = {"label": "Wichita State Shockers ML -275", "kind": "ml", "lg": "ncaab",
+                "why": "matchup: Wichita's offense scored 85+ in 7 of 10 vs a K-State defense allowing 100"}
+        self.assertTrue(any("record vs opponents of tonight's level" in x for x in G.why_flags([wich])))
+        ok = dict(wich, why=wich["why"] + "; peers: 4-1 vs opponents rated -0.3+")
+        self.assertEqual(G.why_flags([ok]), [])
+        mer = {"label": "Mercer Bears +27.5 -320", "kind": "spread", "lg": "ncaaf", "why": "Mercer 11-2"}
+        self.assertTrue(any("record vs opponents" in x for x in G.why_flags([mer])))
+
     def test_missing_why(self):
         self.assertIn("no reason", G.why_flags([{"label": "X ML -200", "kind": "ml"}])[0])
 
