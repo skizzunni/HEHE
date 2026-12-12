@@ -273,6 +273,24 @@ class GateFirstTest(unittest.TestCase):
         self.assertEqual(G.gate_flags("t.json", gate=lambda p: iter(["x " + p])), ["x t.json"])
 
 
+class UfcUnpricedLegTest(unittest.TestCase):
+    def test_leg_with_no_saved_price_gets_no_link(self):
+        # rule 47 (Dec 12): Dyer went on the card link with price null
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            card = d / "ufc.json"
+            card.write_text(json.dumps({"cards": [{"id": "9", "bouts": [
+                {"a": {"name": "Angela Hill", "price": None}, "b": {"name": "Shanelle Dyer", "price": None, "ref": None}},
+                {"a": {"name": "Charles Oliveira", "price": "-162", "ref": "1:1"}, "b": {"name": "Diego Lopes"}}]}]}))
+            asked = []
+            url, why = G.ufc("9", "UFC card", ["Charles Oliveira", "Shanelle Dyer"], run=lambda a: asked.append(a),
+                             picks_path=str(d / "p.json"), card_path=str(card))
+            self.assertIsNone(url)
+            self.assertIn("Shanelle Dyer", why)
+            self.assertIn("rule 47", why)
+            self.assertEqual(asked, [])
+
+
 class UfcRefreshDropsBegunFightsTest(unittest.TestCase):
     def test_finished_and_walkout_fights_leave_the_slip(self):
         def comp(state, a, b):

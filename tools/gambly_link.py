@@ -377,7 +377,13 @@ def ufc(event, label, fighters, run=None, picks_path=PICKS, card_path=None):
             continue
         texts.append(f"{name} to win vs {o}" if o else f"{name} to win")
         legs.append(dict(name=name, ref=me.get("ref"), price=me.get("price")))
-    url, why, saved = link(ask_for(texts), legs, run, within=UFC_WITHIN_H)
+    # rule 47 (Dec 12, Dyer-Hill): Dyer and Conceicao went on the card link with no saved price, so the
+    # 20-cent check and the stated payout skipped them. A leg with no FanDuel price is not a leg.
+    unpriced = [L["name"] for L in legs if L.get("price") in (None, "")]
+    if unpriced:
+        url, why, saved = None, "no FanDuel price saved for " + ", ".join(unpriced) + " (rule 47) -- rerun ufc_tab.py", None
+    else:
+        url, why, saved = link(ask_for(texts), legs, run, within=UFC_WITHIN_H)
     P = {}
     if os.path.exists(picks_path):
         with open(picks_path) as fh:
