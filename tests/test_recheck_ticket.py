@@ -178,6 +178,29 @@ class MainEndToEndTest(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(d, "price_log.jsonl")))
 
 
+class PriceCheckFailureTest(unittest.TestCase):
+    def test_a_crash_is_said_not_hidden(self):
+        import tempfile
+        from unittest import mock
+        import key_absences as K
+        import nba_injury_report as NR
+        import slate_sheet
+        d = tempfile.mkdtemp()
+        path = os.path.join(d, "ticket_script.json")
+        json.dump([dict(lg="nba", id="8", kind="prop", player="A", market="Points", line="10", price="-300",
+                        label="A: 10+ Points -300")], open(path, "w"))
+
+        def boom(day):
+            raise TypeError("bad clock")
+        with mock.patch.object(NR, "latest", lambda: ("u", "txt")), \
+                mock.patch.object(NR, "parse", lambda t: {"asof": "x", "rows": []}), \
+                mock.patch.object(K, "recent_minutes", lambda a, d: {}), \
+                mock.patch.object(slate_sheet, "main", boom):
+            out = R.main(path, "2026-12-12")
+        self.assertIn("PRICE CHECK DID NOT RUN", out)
+        self.assertNotIn("no leg affected", out)
+
+
 class AllWinTest(unittest.TestCase):
     def test_current_price_bands(self):
         kept = [dict(kind="prop", lg="nhl", label="Hertl", price="-1300"), dict(kind="ml", label="BOS", price="-453")]

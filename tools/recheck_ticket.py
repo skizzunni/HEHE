@@ -587,8 +587,11 @@ def main(path, day, final=False):
         except OSError:
             pass
         prices_ok = bool(current)
-    except Exception:
-        prices, rows, snap, prices_ok = [], [], None, False
+    except Exception as e:
+        # Dec 12: a crash here (price_check's clock bug) printed "no leg affected" -- say the price check did
+        # not run, so a silent failure never reads as a clean ticket
+        prices, rows, snap, prices_ok = [("all legs", f"PRICE CHECK DID NOT RUN ({type(e).__name__}: {e}) -- FanDuel "
+                                                "prices and pulled lines were NOT checked; re-run before sending")], [], None, False
     inj = espn_nhl_injured() if any(L.get("lg") == "nhl" for L in legs) else None
     def nfl_summary(gid):
         return json.load(urllib.request.urlopen(
