@@ -54,7 +54,7 @@ Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/10 vs 65% s
 High-chance sweep: 70%+ today 29-7, 4 open; swept 5 of 50 past days (last 2026-12-07) | 80%+ today 16-0, 1 open; swept 17 of 48 past days (last 2026-12-11).
 Back-to-backs, board record so far: NHL on the tired side 7/14 vs 57%, against it 29/43 vs 63%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
 UFC 2026-12-05: picks (the price favourite) 8-4; close fights (under 60%) 5 of 8; lost: Mateusz Rębecki (57%) lost to Elves Brener, Akbar Abdullaev (71%) lost to Mairon Santos, Islam Dulatov (58%) lost to Levan Chokheli, Israel Adesanya (59%) lost to Roman Kopylov.
-Next UFC card 2026-12-12 (10 fights priced, 3 close): Damian Pinas 87%; Cody Haddon 77%; Shanelle Dyer 71%; Ethyn Ewing 70%; Brandon Moreno 70%; King Green 66%; Sergei Pavlovich 63%; Chris Padilla 60% (close); Michelle Montague 59% (close); Charles Oliveira 59% (close); favourites since 2021 by band: 80-100% won 88% (-0.1% a bet), 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
+Next UFC card 2026-12-12 (13 fights priced, 4 close): Damian Pinas 87%; Quentin Pasley 77%; Cody Haddon 77%; Shanelle Dyer 71%; Ethyn Ewing 70%; Brandon Moreno 70%; King Green 66%; Roque Conceição 66%; Sergei Pavlovich 63%; Chris Padilla 60% (close); Malcolm Wellmaker 59% (close); Michelle Montague 59% (close); Charles Oliveira 59% (close); favourites since 2021 by band: 80-100% won 88% (-0.1% a bet), 70-80% won 78% (-0.4% a bet), 60-70% won 65% (-4.6% a bet), 50-60% won 56% (-3.6% a bet).
 Props priced -2500 or shorter, by half: 198/214 (92.5% vs 87.4% stated, z +2.3) then 207/214 (96.7% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING props ufc Goes the distance (No side only): 61.1% hit vs 80.2% stated on 18 (by half 7/11 then 4/7, 64% / 57% vs 80% / 81% stated; short in both halves)
 TRAILING locks nfl prop: 62.1% hit vs 79.1% stated on 29 (by half 10/15 then 8/14, 67% / 57% vs 80% / 78% stated; short in both halves); all 1148 saved NFL prop lines 871/1148 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
@@ -94,7 +94,7 @@ Yesterday (2026-12-11): board 15-10, sweep broken by aus Adelaide United FC or d
 Locks 3/11 won, 6 open; Best play top 2 (58%) open; lost: RB Leipzig or draw (RB Leipzig at FC Cologne) RB Leipzig 1 - FC Cologne 4; Strasbourg or draw (Strasbourg at Angers) Strasbourg 0 - Angers 1.
 Safe Locks 3/11 won, 8 open; Winners parlay top 3 (80%) open; Best play top 9 (51%) open.
 Ladder-consistency props (all time): 3681/4453 won (82.7%) vs 86.3% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
-Props 43/51 vs 79.5% claimed.
+Props 44/52 vs 79.4% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=297), ncaab 0.00 (n=153), ncaaf 0.00 (n=373), nfl 0.00 (n=98), nhl 0.00 (n=338)
