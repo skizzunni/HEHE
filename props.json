@@ -4227,7 +4227,8 @@
   "p": 0.8711,
   "p_fair": null,
   "price": "-3000",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "mls:761876|n:st louis city sc|Team Total Goals|3.5": {
   "aid": null,
@@ -71964,6 +71965,22 @@
   "price": "-770",
   "status": "open"
  },
+ "nba:401910095|n:collin gillespie|Pts + Reb + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-12",
+  "edge": 4.9,
+  "gid": "nba:401910095",
+  "imp": 0.9091,
+  "label": "Collin Gillespie: 10+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Reb + Ast",
+  "name": "Collin Gillespie",
+  "p": 0.8465,
+  "p_fair": 0.9537,
+  "price": "-1000",
+  "status": "open"
+ },
  "nba:401910095|n:collin gillespie|Threes Made|1+": {
   "aid": null,
   "date": "2026-12-12",
@@ -72026,6 +72043,22 @@
   "p": 0.8466,
   "p_fair": 0.8754,
   "price": "-800",
+  "status": "open"
+ },
+ "nba:401910095|n:jaden mcdaniels|Pts + Reb + Ast|20+": {
+  "aid": null,
+  "date": "2026-12-12",
+  "edge": -1.9,
+  "gid": "nba:401910095",
+  "imp": 0.9091,
+  "label": "Jaden McDaniels: 20+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "20+",
+  "market": "Pts + Reb + Ast",
+  "name": "Jaden McDaniels",
+  "p": 0.8465,
+  "p_fair": 0.8922,
+  "price": "-1000",
   "status": "open"
  },
  "nba:401910095|n:jonathan kuminga|Assists|2+": {
