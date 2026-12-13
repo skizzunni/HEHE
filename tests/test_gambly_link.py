@@ -310,5 +310,18 @@ class UfcRefreshDropsBegunFightsTest(unittest.TestCase):
                          ["A", "B:distance"])
 
 
+class AnytimeTdNotSpreadTest(unittest.TestCase):
+    """Dec 13: an anytime-TD prop saved with line 1.0 read as a spread and missed every slip leg."""
+
+    def test_prop_line_is_not_a_spread(self):
+        w = G.want(dict(label="James Cook: anytime TD -150", kind="prop", line=1.0, price="-150"))
+        self.assertNotEqual(w.get("side"), "spread")
+        self.assertIsNone(w.get("points"))
+
+    def test_spread_still_reads_its_number(self):
+        w = G.want(dict(label="San Jose Sharks +1.5 -220", kind="spread", line=1.5, price="-220"))
+        self.assertEqual((w["points"], w["side"]), (1.5, "spread"))
+
+
 if __name__ == "__main__":
     unittest.main()

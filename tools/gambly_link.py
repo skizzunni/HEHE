@@ -166,7 +166,9 @@ def want(L):
     # a spread / puck line ("San Jose Sharks +1.5 -220"): the slip must carry the same number. The team's
     # selection id is the same on the main and every alternate spread (Dec 9 audit D), so without this an
     # alternate -3.5 leg would pass against a slip holding the main -7.5
-    if L.get("kind") == "spread" or (L.get("line") is not None and "points" not in w):
+    # Dec 13: an anytime-TD prop (line 1.0, no "N+" in its label) read as a spread of 1 and every leg came
+    # back "not on the slip" -- a prop's line comes from its label, never the spread branch
+    if L.get("kind") == "spread" or (L.get("line") is not None and "points" not in w and L.get("kind") != "prop"):
         m = re.search(r"\s([+-]\d{1,2}(?:\.\d)?)\s+[+-]\d{3,4}\b", s)
         line = float(m.group(1)) if m else L.get("line")
         if line is not None:
