@@ -71371,11 +71371,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.8512,
   "p_fair": 0.9051,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910091|n:brandon miller|Reb + Ast|5+": {
   "aid": null,
@@ -71387,11 +71389,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Brandon Miller",
   "p": 0.8505,
   "p_fair": 0.8735,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910091|n:grayson allen|Assists|2+": {
   "aid": null,
@@ -71403,11 +71407,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Grayson Allen",
   "p": 0.851,
   "p_fair": 0.8505,
   "price": "-770",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nba:401910091|n:kyshawn george|Points|5+": {
   "aid": null,
@@ -71418,11 +71424,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Kyshawn George",
   "p": 0.8722,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 12.0
  },
  "nba:401910091|n:moussa diabat|Points|5+": {
   "aid": null,
@@ -71434,11 +71442,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Moussa Diabat\u00e9",
   "p": 0.8512,
   "p_fair": 0.9523,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 11.0
  },
  "nba:401910091|n:moussa diabat|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -71450,11 +71460,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Moussa Diabat\u00e9",
   "p": 0.8543,
   "p_fair": 0.9225,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 22.0
  },
  "nba:401910091|n:naz reid|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -71466,11 +71478,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Naz Reid",
   "p": 0.8543,
   "p_fair": 0.9073,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 23.0
  },
  "nba:401910091|n:naz reid|Threes Made|1+": {
   "aid": null,
@@ -71482,11 +71496,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Naz Reid",
   "p": 0.8484,
   "p_fair": 0.8924,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910091|n:trae young|Assists|6+": {
   "aid": null,
@@ -71498,11 +71514,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Assists",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.851,
   "p_fair": 0.8595,
   "price": "-770",
-  "status": "open"
+  "status": "lost",
+  "value": 4.0
  },
  "nba:401910091|n:trae young|Points|10+": {
   "aid": null,
@@ -71514,11 +71532,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8512,
   "p_fair": 0.9109,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401910092|n:anthony black|Points|5+": {
   "aid": null,
@@ -140485,11 +140505,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Beckett Sennecke",
   "p": 0.7033,
   "p_fair": null,
   "price": "-310",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892913|n:braden schneider|Shots on Goal|1+": {
   "aid": null,
@@ -140501,11 +140523,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Braden Schneider",
   "p": 0.7258,
   "p_fair": null,
   "price": "-355",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892913|n:cutter gauthier|Shots on Goal|2+": {
   "aid": null,
@@ -140517,11 +140541,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Cutter Gauthier",
   "p": 0.8527,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892913|n:jack quinn|Shots on Goal|2+": {
   "aid": null,
@@ -140533,11 +140559,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Jack Quinn",
   "p": 0.7258,
   "p_fair": null,
   "price": "-355",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892913|n:jackson lacombe|Shots on Goal|1+": {
   "aid": null,
@@ -140549,11 +140577,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Jackson LaCombe",
   "p": 0.7437,
   "p_fair": null,
   "price": "-395",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892913|n:leo carlsson|Shots on Goal|1+": {
   "aid": null,
@@ -140565,11 +140595,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Leo Carlsson",
   "p": 0.8372,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892913|n:mikael granlund|Shots on Goal|1+": {
   "aid": null,
@@ -140581,11 +140613,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mikael Granlund",
   "p": 0.8457,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892913|n:zach benson|Shots on Goal|1+": {
   "aid": null,
@@ -140597,11 +140631,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Zach Benson",
   "p": 0.8638,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892914|n:darren raddysh|Shots on Goal|2+": {
   "aid": null,
