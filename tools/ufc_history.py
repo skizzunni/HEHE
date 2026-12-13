@@ -27,6 +27,22 @@ def get(url, tries=3):
             time.sleep(2 ** i)
 
 
+METHODS = {"Decision": "Decision", "Kotko": "KO/TKO", "Submission": "Submission"}
+
+
+def method_of(details):
+    """'KO/TKO' / 'Submission' / 'Decision' from ESPN's play details, which
+    carry the result as 'Unofficial Winner Kotko' (sic, KO/TKO) and the like;
+    None when ESPN gives no such detail (no contest, older cards)."""
+    for d in details:
+        t = (d.get("type") or {}).get("text") or ""
+        if t.startswith("Unofficial Winner "):
+            m = METHODS.get(t[len("Unofficial Winner "):].strip())
+            if m:
+                return m
+    return None
+
+
 def fights(sb):
     """[(competition id, record)] from one scoreboard payload."""
     out = []
@@ -40,8 +56,9 @@ def fights(sb):
                       won=bool(x.get("winner")),
                       record=next((r.get("summary") for r in x.get("records") or [] if r.get("type") == "total"), None))
                  for x in cs]
-            res = next((d.get("type", {}).get("text") for d in c.get("details") or []
-                        if d.get("type", {}).get("text", "").startswith(("KO", "TKO", "Sub", "Dec", "U-Dec", "S-Dec", "M-Dec"))), None)
+            # the result comes from 'Unofficial Winner ...'; the old prefix match
+            # took play events such as 'Submission Attempt' for the result
+            res = method_of(c.get("details") or [])
             out.append((c.get("id"), dict(date=(c.get("date") or ev.get("date") or "")[:10], event=ev.get("name"), eid=ev.get("id"),
                                          a=a[0], b=a[1], round=st.get("period"), clock=st.get("displayClock"),
                                          rounds=((c.get("format") or {}).get("regulation") or {}).get("periods"),
