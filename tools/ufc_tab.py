@@ -130,8 +130,11 @@ def event_for(name, opp, prices):
 
 
 def cards(today, n, fetch):
-    end = today + dt.timedelta(days=60)
-    d = fetch(SB_RANGE.format(today.strftime("%Y%m%d"), end.strftime("%Y%m%d"))) or {}
+    # Dec 12: UFC 335 started 22:00 UTC; at 00:00 UTC the range began on Dec 13 and the live card fell off
+    # the tab, so the main-card link rebuild had no prices. Start a day back; the 'post' filter drops
+    # finished cards.
+    start, end = today - dt.timedelta(days=1), today + dt.timedelta(days=60)
+    d = fetch(SB_RANGE.format(start.strftime("%Y%m%d"), end.strftime("%Y%m%d"))) or {}
     evs = sorted(d.get("events") or [], key=lambda e: e.get("date") or "")
     return [e for e in evs if (e.get("status") or {}).get("type", {}).get("state") != "post"][:n]
 

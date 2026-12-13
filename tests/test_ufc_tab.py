@@ -91,5 +91,17 @@ class ShouldWriteTest(unittest.TestCase):
         self.assertTrue(U.should_write({"cards": []}, {}))
 
 
+class LiveCardAcrossMidnightTest(unittest.TestCase):
+    def test_card_that_started_yesterday_utc_stays_while_live(self):
+        # Dec 12: UFC 335 began 22:00 UTC; after 00:00 UTC it fell off the tab mid-event
+        import datetime as dt
+        asked = []
+        evs = {"events": [{"id": "335", "date": "2026-12-12T22:00Z", "status": {"type": {"state": "in"}}},
+                          {"id": "334", "date": "2026-12-05T22:00Z", "status": {"type": {"state": "post"}}}]}
+        got = U.cards(dt.date(2026, 12, 13), 2, lambda u: asked.append(u) or evs)
+        self.assertIn("dates=20261212-", asked[0])
+        self.assertEqual([e["id"] for e in got], ["335"])
+
+
 if __name__ == "__main__":
     unittest.main()
