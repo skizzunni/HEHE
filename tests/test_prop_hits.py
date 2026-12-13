@@ -246,6 +246,14 @@ class CushionTest(unittest.TestCase):
         self.assertIn("NO CUSHION", self.run_with([2] * 12, "3"))
         self.assertNotIn("bad night", self.run_with([0] * 12, "1.5", price=None))
 
+    def test_line_on_bad_night_is_at_the_edge(self):
+        # Dec 13 audit (Maxey 4+): lowest 1, 2nd-lowest exactly the line -> caution, not a block
+        s = self.run_with([3, 4, 2, 5, 3, 1, 4, 3, 6, 4, 3, 2, 3, 3, 4, 3, 2, 5, 4, 3], "1.5")
+        self.assertIn("AT THE EDGE", s)
+        self.assertNotIn("NO CUSHION", s)
+        self.assertFalse(H.flagged([s]))
+        self.assertNotIn("AT THE EDGE", self.run_with([3] * 12, "1.5"))   # room to spare
+
 
 class UnderLabelTest(unittest.TestCase):
     """Dec 8: candidates.py labels an under "Derrick White: u2.5 Threes Made -188" with no "under" word;

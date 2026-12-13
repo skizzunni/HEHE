@@ -192,6 +192,10 @@ def report(lg, name, stat, line, price=None, under=False, get=_get, floor=False)
             # rule 39 (Dec 11): rank these first -- the stricter cut (lowest of last 10, season 95%+) was ahead of
             # its price in both date halves on a small sample (3/3 then 11/14, README cushion re-run); not an edge yet
             s += "; STRICT FLOOR (lowest of last 10 clears, season 95%+)"
+        if bad == need and h / n >= 0.90 and sorted(vals[:10])[0] < need:
+            # Dec 13 audit E (Maxey 4+ ast -320, bad night 4, had 2): cushion passes whose line sits exactly on
+            # the bad night ran short of their price in both halves (30/41 vs 31.7 exp, 26/35 vs 27.3)
+            s += f"; AT THE EDGE: his bad night is exactly the line ({need:g}), no spare (Dec 13 audit)"
         if bad < need or h / n < 0.90:
             s += (f" -- NO CUSHION: the line needs {need:g}, his bad night is {bad:g} and his season clears it "
                   f"{h / n:.0%} (needs 90%+, Dec 8 cushion rule)")
