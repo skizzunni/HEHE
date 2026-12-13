@@ -1,6 +1,6 @@
 {
  "day": "12-12",
- "built": "2026-12-12 23:00 UTC",
+ "built": "2026-12-13 00:20 UTC",
  "tickets": [
   {
    "name": "Script ticket",
@@ -31,8 +31,8 @@
     {
      "label": "UNC Wilmington ML",
      "price": "-295",
-     "result": "open",
-     "note": "so far: GASO 32, UNCW 37 (Halftime, GASO 32 - UNCW 37)",
+     "result": "won",
+     "note": "GASO 68, UNCW 78",
      "why": "peer record: 7-0 vs opponents rated at Georgia Southern's level or better (beat East Carolina, Kent State, St. Thomas, Princeton, Liberty, Marshall, Valparaiso; margins 3, 18, 9, 2, 3, 11, 10). Rated 2.5 vs Georgia Southern's -5.9 (8.4 points better) against a defense that ranks low on BPI; no regular missing. Risk: road game, and three of the seven wins were by 3 or less"
     }
    ],
@@ -90,16 +90,17 @@
    "gambly_at": "2026-12-12 12:35 UTC"
   },
   {
-   "name": "Big-payout same-game slip (long shot), rebuilt (v4)",
+   "name": "Big-payout same-game slip (long shot), rebuilt (v5)",
    "game": "ORL @ PHI, Sat 7:30 PM ET",
-   "pays": "15.4",
+   "pays": "7.8",
    "legs": [
     {
-     "label": "Orlando Magic @ Philadelphia 76ers Under 213.5",
-     "price": "-112",
+     "label": "Orlando Magic @ Philadelphia 76ers Under 212.5",
+     "price": "-108",
      "result": "",
      "note": "",
-     "why": "the slow-game script: Orlando games went under 221.5 in 14 of 22 (9 of the last 10); the total has dropped from 215.5 to 213.5 since the morning",
+     "why": "the slow-game script: Orlando games went under 221.5 in 14 of 22 (9 of the last 10); the total has dropped from 215.5 to 213.5 since the morning; main total now 212.5",
+     "fd": "736.202015886:7017824",
      "watch": {
       "where": "",
       "url": "https://www.espn.com/nba/game/_/gameId/401910092/magic-76ers"
@@ -112,18 +113,6 @@
      "note": "",
      "why": "in games under 215.5 he stayed under 1.5 threes 11 of 12",
      "cushion": "bad night 0, line needs 2 -- NO CUSHION",
-     "watch": {
-      "where": "",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910092/magic-76ers"
-     }
-    },
-    {
-     "label": "Joel Embiid: Under 20.5 Points",
-     "price": "+102",
-     "result": "",
-     "note": "",
-     "why": "in games under 213.5 he stayed under 20.5 in 5 of 6 (line moved 22.5 -> 21.5 -> 20.5 today)",
-     "cushion": "bad night 14, line needs 21 -- NO CUSHION",
      "watch": {
       "where": "",
       "url": "https://www.espn.com/nba/game/_/gameId/401910092/magic-76ers"
@@ -156,17 +145,18 @@
    ],
    "result": "open",
    "starts": "2026-12-13T00:30Z",
-   "split": "ORL 3, PHI 1",
+   "split": "ORL 3",
    "src": [
     {
-     "label": "Orlando Magic @ Philadelphia 76ers Under 213.5 -112",
+     "label": "Orlando Magic @ Philadelphia 76ers Under 212.5 -108",
      "id": "401910092",
      "lg": "nba",
      "kind": "total",
      "side": "under",
-     "line": "213.5",
-     "price": "-112",
-     "why": "the slow-game script: Orlando games went under 221.5 in 14 of 22 (9 of the last 10); the total has dropped from 215.5 to 213.5 since the morning"
+     "line": "212.5",
+     "price": "-108",
+     "why": "the slow-game script: Orlando games went under 221.5 in 14 of 22 (9 of the last 10); the total has dropped from 215.5 to 213.5 since the morning; main total now 212.5",
+     "fd": "736.202015886:7017824"
     },
     {
      "label": "Franz Wagner: Under 1.5 Threes Made -220",
@@ -180,19 +170,6 @@
      "side": "under",
      "price": "-220",
      "why": "in games under 215.5 he stayed under 1.5 threes 11 of 12"
-    },
-    {
-     "label": "Joel Embiid: Under 20.5 Points +102",
-     "id": "401910092",
-     "lg": "nba",
-     "kind": "prop",
-     "player": "Joel Embiid",
-     "team": "PHI",
-     "market": "Points",
-     "line": "20.5",
-     "side": "under",
-     "price": "+102",
-     "why": "in games under 213.5 he stayed under 20.5 in 5 of 6 (line moved 22.5 -> 21.5 -> 20.5 today)"
     },
     {
      "label": "Kentavious Caldwell-Pope: Under 1.5 Threes Made -250",
@@ -221,8 +198,8 @@
      "why": "in games under 215.5 he stayed under 9.5 in 6 of 9"
     }
    ],
-   "gambly": "https://gambly.com/share-bet/pFtkoq37h0qTV0IKXpTtKg",
-   "gambly_at": "2026-12-12 20:39 UTC"
+   "gambly": "https://gambly.com/share-bet/cd5S5ehsbEC24X8CoEKtjw",
+   "gambly_at": "2026-12-13 00:20 UTC"
   }
  ],
  "record": [
