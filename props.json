@@ -73291,11 +73291,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Aday Mara",
   "p": 0.8512,
   "p_fair": 0.9608,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 17.0
  },
  "nba:401910099|n:aday mara|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -73307,11 +73309,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Aday Mara",
   "p": 0.8527,
   "p_fair": 0.9392,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 33.0
  },
  "nba:401910099|n:ajay mitchell|Reb + Ast|5+": {
   "aid": null,
@@ -73323,11 +73327,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Ajay Mitchell",
   "p": 0.8515,
   "p_fair": 0.8735,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "nba:401910099|n:alex caruso|Assists|2+": {
   "aid": null,
@@ -73339,11 +73345,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Alex Caruso",
   "p": 0.7692,
   "p_fair": 0.7677,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910099|n:jakobe walter|Points|5+": {
   "aid": null,
@@ -73355,11 +73363,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Ja'Kobe Walter",
   "p": 0.8496,
   "p_fair": 0.9534,
   "price": "-980",
-  "status": "open"
+  "status": "won",
+  "value": 21.0
  },
  "nba:401910099|n:rj barrett|Assists|2+": {
   "aid": null,
@@ -73371,11 +73381,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "RJ Barrett",
   "p": 0.851,
   "p_fair": 0.855,
   "price": "-770",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910099|n:rj barrett|Points|10+": {
   "aid": null,
@@ -73387,11 +73399,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "RJ Barrett",
   "p": 0.8512,
   "p_fair": 0.9132,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401910099|n:scottie barnes|Assists|4+": {
   "aid": null,
@@ -73403,11 +73417,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Scottie Barnes",
   "p": 0.851,
   "p_fair": 0.86,
   "price": "-770",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nba:401910099|n:scottie barnes|Rebounds|4+": {
   "aid": null,
@@ -73419,11 +73435,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Scottie Barnes",
   "p": 0.8504,
   "p_fair": 0.8968,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 14.0
  },
  "nba:401910099|n:shai gilgeous alexander|Assists|2+": {
   "aid": null,
@@ -73434,11 +73452,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Shai Gilgeous-Alexander",
   "p": 0.872,
   "price": "-7000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910099|n:shai gilgeous alexander|Assists|4+": {
   "aid": null,
@@ -73450,11 +73470,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Shai Gilgeous-Alexander",
   "p": 0.7692,
   "p_fair": 0.7723,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910099|n:shai gilgeous alexander|Pts + Reb + Ast|30+": {
   "aid": null,
@@ -73466,11 +73488,13 @@
   "league": "nba",
   "line": "30+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Shai Gilgeous-Alexander",
   "p": 0.8527,
   "p_fair": 0.8614,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 37.0
  },
  "nba:401910100|n:andrew nembhard|Assists|4+": {
   "aid": null,
@@ -102722,6 +102746,22 @@
   "p": 0.8361,
   "p_fair": 0.8169,
   "price": "-550",
+  "status": "open"
+ },
+ "nfl:401873122|n:matthew golden|Receiving Yards|40+": {
+  "aid": null,
+  "date": "2026-12-13",
+  "edge": -14.0,
+  "gid": "nfl:401873122",
+  "imp": 0.8667,
+  "label": "Matthew Golden: 40+ Receiving Yards",
+  "league": "nfl",
+  "line": "40+",
+  "market": "Receiving Yards",
+  "name": "Matthew Golden",
+  "p": 0.8422,
+  "p_fair": 0.7456,
+  "price": "-650",
   "status": "open"
  },
  "nfl:401873122|n:savion williams|Receptions|1+": {
