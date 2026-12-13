@@ -2,6 +2,7 @@
 
     python3 tools/goal_line.py KC            # every completed regular-season game
     python3 tools/goal_line.py BUF --last 6  # only the last 6 games
+    python3 tools/goal_line.py --ticket work/slate_dec13/ticket_td8.json   # every anytime-TD leg
 
 Reads each completed game's ESPN play-by-play (summary drives) and counts, for
 plays the team ran from the opponent's 5-yard line or closer: carries, targets
@@ -117,7 +118,65 @@ def report(team, last=None, fetch=None):
     return lines
 
 
+def short(name):
+    """'Kenneth Walker III' -> 'K.Walker' (the play-by-play spelling)."""
+    parts = [p for p in re.sub(r"\b(Jr|Sr|II|III|IV)\b\.?", "", name or "").replace(".", " ").split() if p]
+    return f"{parts[0][0]}.{parts[-1]}" if len(parts) >= 2 else (name or "")
+
+
+def teams_of(gid, fetch=None):
+    d = (fetch or (lambda g: get(SUMMARY.format(g))))(gid)
+    comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
+    return [((c.get("team") or {}).get("abbreviation") or "") for c in comp.get("competitors") or []]
+
+
+def leg_line(player, team_rows):
+    """One line for an anytime-TD leg from {team: report rows' tally}."""
+    key = short(player)
+    for team, (by, (rtd, ptd, n)) in team_rows.items():
+        hit = next((v for k, v in by.items() if k.lower() == key.lower()), None)
+        if hit:
+            c, t, td = hit
+            share = 100 * (c + t) / n if n else 0
+            return (f"{player} ({team}): {c} carries + {t} targets inside the 5 of {n} team plays ({share:.0f}%), {td} TD; "
+                    f"{team} TDs from there {rtd} rushing / {ptd} passing")
+    teams = "/".join(team_rows) or "?"
+    return f"{player}: no plays inside the 5 found for {teams} -- not a goal-line player this season"
+
+
+def ticket(path, fetch_team=None, fetch_teams=None):
+    """Goal-line line for every anytime-TD leg of a ticket file."""
+    with open(path) as fh:
+        legs = json.load(fh)
+    legs = legs.get("legs", legs) if isinstance(legs, dict) else legs
+    cache, out = {}, []
+    for L in legs:
+        text = (str(L.get("market")) + " " + str(L.get("label"))).lower()
+        if not ("touchdown" in text or "anytime td" in text) or not L.get("player"):
+            continue
+        rows = {}
+        for tm in (fetch_teams or teams_of)(L.get("id")):
+            if tm not in cache:
+                cache[tm] = (fetch_team or _team_tally)(tm)
+            rows[tm] = cache[tm]
+        out.append(leg_line(L["player"], rows))
+    return out or ["no anytime-TD legs in " + path]
+
+
+def _team_tally(team):
+    rows = []
+    for gid in game_ids(team):
+        try:
+            rows += plays_inside(get(SUMMARY.format(gid)), team)
+        except Exception:
+            continue
+    return tally(rows)
+
+
 if __name__ == "__main__":
+    if "--ticket" in sys.argv:
+        print("\n".join(ticket(sys.argv[sys.argv.index("--ticket") + 1])))
+        sys.exit(0)
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     last = int(sys.argv[sys.argv.index("--last") + 1]) if "--last" in sys.argv else None
     if last:

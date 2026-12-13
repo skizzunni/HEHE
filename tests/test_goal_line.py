@@ -47,5 +47,28 @@ class GoalLine(unittest.TestCase):
         self.assertEqual(G.game_ids("CIN", sched), ["1", "2"])
 
 
+class TicketMode(unittest.TestCase):
+    def test_short(self):
+        self.assertEqual(G.short("Kenneth Walker III"), "K.Walker")
+        self.assertEqual(G.short("Jaxon Smith-Njigba"), "J.Smith-Njigba")
+        self.assertEqual(G.short("A.J. Brown"), "A.Brown")
+
+    def test_ticket_lines(self):
+        import json, tempfile
+        legs = [{"label": "Kenneth Walker III: anytime TD -185", "player": "Kenneth Walker III", "id": "g1",
+                 "market": "Anytime Touchdown Scorer"},
+                {"label": "SF ML -245", "kind": "ml", "id": "g2"},
+                {"label": "Nobody Here: anytime TD +300", "player": "Nobody Here", "id": "g1"}]
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            json.dump(legs, fh)
+        tallies = {"KC": ({"K.Walker": [15, 2, 6]}, (7, 6, 34)), "CIN": ({}, (0, 0, 0))}
+        out = G.ticket(fh.name, fetch_team=lambda t: tallies[t], fetch_teams=lambda g: ["KC", "CIN"])
+        os.unlink(fh.name)
+        self.assertEqual(len(out), 2)
+        self.assertIn("15 carries + 2 targets inside the 5 of 34 team plays (50%)", out[0])
+        self.assertIn("7 rushing / 6 passing", out[0])
+        self.assertIn("not a goal-line player", out[1])
+
+
 if __name__ == "__main__":
     unittest.main()
