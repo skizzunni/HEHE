@@ -313,6 +313,9 @@ def absence_age(outs, played):
     return "; ".join(parts)
 
 
+OUT_STATUS = ("Out", "Doubtful", "Injured Reserve", "Suspension", "Physically Unable to Perform")
+
+
 def out_list(gid, summary=None, lg="nba", league=None, recent=None):
     """'Out: ATL Dort, McCollum; DTD: MEM Jerome' from the ESPN game summary (Dec 8: the build read it by hand).
     NFL too (audit C Dec 10: Vikings @ Patriots had no injury list -- the summary was always asked for as NBA),
@@ -324,13 +327,19 @@ def out_list(gid, summary=None, lg="nba", league=None, recent=None):
         s = summary(lg, gid) or {}
     except Exception:
         return "injury list not read"
-    outs, dtd, seen = [], [], set()
+    outs, dtd, seen, qbs = [], [], set(), []
     for t in s.get("injuries") or []:
         ab = (t.get("team") or {}).get("abbreviation", "?")
         for i in t.get("injuries") or []:
-            nm, st = (i.get("athlete") or {}).get("displayName", "?"), str(i.get("status") or "")
+            a_ = i.get("athlete") or {}
+            nm, st = a_.get("displayName", "?"), str(i.get("status") or "")
             seen.add(nm)
-            (outs if st in ("Out", "Doubtful") else dtd).append(f"{ab} {nm}")
+            # Dec 13 audit C: ESPN's NFL list says "Injured Reserve" -- those players were printed as
+            # Questionable/DTD beside the real game-time decisions
+            gone = st in OUT_STATUS
+            (outs if gone else dtd).append(f"{ab} {nm}")
+            if gone and lg == "nfl" and ((a_.get("position") or {}).get("abbreviation") == "QB"):
+                qbs.append(f"{ab} {nm}")
     comps = (((s.get("header") or {}).get("competitions") or [{}])[0] or {}).get("competitors") or []
     for c in comps:
         tm = c.get("team") or {}
@@ -354,7 +363,9 @@ def out_list(gid, summary=None, lg="nba", league=None, recent=None):
     w = (s.get("gameInfo") or {}).get("weather") or {}
     wx = (f"; weather {w['temperature']}F, gust {w.get('gust', '?')}, precip {w.get('precipitation', '?')}%"
           if lg == "nfl" and w.get("temperature") is not None else "")
-    return ("Out: " + (", ".join(outs) or "none") + ("; Questionable/DTD: " + ", ".join(dtd) if dtd else "") + wx
+    # Dec 13 audit C: NO's Tyler Shough (QB) sat in a list of 10 names -- a quarterback out is the first thing to read
+    qb = ("; QB OUT: " + ", ".join(qbs)) if qbs else ""
+    return ("Out: " + (", ".join(outs) or "none") + ("; Questionable/DTD: " + ", ".join(dtd) if dtd else "") + qb + wx
             + ("; absences: " + " | ".join(age) if age else ""))
 
 

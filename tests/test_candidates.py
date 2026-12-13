@@ -547,5 +547,18 @@ class JustOutTest(unittest.TestCase):
         self.assertEqual(C.ml_candidates("2026-12-13", rows_fn=far, ids_fn=lambda lg, d: {}), [])
 
 
+class NflOutListTest(unittest.TestCase):
+    def test_ir_is_out_and_qb_named(self):
+        summ = {"injuries": [{"team": {"abbreviation": "NO"}, "injuries": [
+            {"athlete": {"displayName": "Tyler Shough", "position": {"abbreviation": "QB"}}, "status": "Out"},
+            {"athlete": {"displayName": "Jaycee Horn", "position": {"abbreviation": "CB"}}, "status": "Injured Reserve"},
+            {"athlete": {"displayName": "Carl Granderson", "position": {"abbreviation": "DE"}}, "status": "Questionable"}]}]}
+        got = C.out_list("1", lambda lg, gid: summ, lg="nfl")
+        self.assertIn("Out: NO Tyler Shough, NO Jaycee Horn", got)
+        self.assertIn("Questionable/DTD: NO Carl Granderson", got)
+        self.assertIn("QB OUT: NO Tyler Shough", got)
+        self.assertNotIn("QB OUT", C.out_list("1", lambda lg, gid: summ, lg="nba"))
+
+
 if __name__ == "__main__":
     unittest.main()
