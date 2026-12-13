@@ -362,6 +362,9 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - **What happened:** Yannis-Wellmaker went the full 15 minutes (Yannis by decision); Cavalcanti-Montague ended in
   round 2 (Montague by KO); Pasley was knocked out by Tafa in round 1; Green-Gordon went the distance (Gordon by
   decision). Conceicao, Haddon, Ewing, Pinas and Moreno won; Padilla-Hooper had no winner (low blow).
+- **Main card:** Pavlovich was knocked out by Pereira (round 2) and Oliveira by Lopes (KO) -- both picked at
+  -162/-166, i.e. near-even fights called as winners. Final winner-pick record 6-6 with one no contest
+  (W Conceicao, Montague, Haddon, Ewing, Pinas, Moreno; L Dyer, Wellmaker, Pasley, Green, Pavlovich, Oliveira).
 - **What broke:** the distance/no-distance plays were made on finish rates in bands the study had already flagged
   as weak (Wellmaker 15%, the 10-20% band 2/7 on the board), and Pasley's "Strong" rested on Tafa's losses to
   better fighters -- the same error as Dyer. Three of the five losers were method/distance plays, not winners.
