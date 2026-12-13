@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 02:58 UTC",
+ "built": "2026-12-13 03:02 UTC",
  "cards": [
   {
    "id": "600061401",
@@ -569,7 +569,7 @@
        "lost last fight",
        "age 40"
       ],
-      "price": "-155",
+      "price": "-600",
       "ref": "736.201834870:80736899"
      },
      "b": {
@@ -613,51 +613,19 @@
        "lost 4 of last 5",
        "age 38"
       ],
-      "price": "+115",
+      "price": "+400",
       "ref": "736.201834870:13007856"
      },
      "markets": {
-      "method": [
-       [
-        "King Green by KO/TKO",
-        "+165",
-        "736.201834861:80915452"
-       ],
-       [
-        "Jared Gordon by KO/TKO",
-        "+290",
-        "736.201834861:22082943"
-       ],
-       [
-        "King Green by Points",
-        "+420",
-        "736.201834861:80915468"
-       ],
-       [
-        "Jared Gordon by Points",
-        "+420",
-        "736.201834861:15724390"
-       ],
-       [
-        "King Green by Submission",
-        "+950",
-        "736.201834861:80915463"
-       ],
-       [
-        "Jared Gordon by Submission",
-        "+1800",
-        "736.201834861:13048887"
-       ]
-      ],
       "distance": [
        [
         "Yes",
-        "+165",
+        "-115",
         "736.201834866:7156226"
        ],
        [
         "No",
-        "-240",
+        "-125",
         "736.201834866:7675406"
        ]
       ]
@@ -684,8 +652,8 @@
        "L",
        "W"
       ],
-      "rec": "9-2-0",
-      "ko": "7-1",
+      "rec": "9-3-0",
+      "ko": "7-2",
       "sub": "0-0",
       "ssl": null,
       "acc": null,
@@ -727,8 +695,8 @@
        "W",
        "W"
       ],
-      "rec": "11-1-0",
-      "ko": "10-0",
+      "rec": "12-1-0",
+      "ko": "11-0",
       "sub": "1-0",
       "ssl": 15.5,
       "acc": 63.91752577319588,
@@ -1542,7 +1510,7 @@
       },
       {
        "text": "King Green vs Jared Gordon: doesn't go the distance",
-       "price": "-240"
+       "price": "-125"
       },
       {
        "text": "Damian Pinas to win vs Chris Ewert",
@@ -1604,6 +1572,14 @@
     {
      "at": "2026-12-13 02:58 UTC",
      "what": "Jared Gordon price +170 -> +115 (shortened: money on him)"
+    },
+    {
+     "at": "2026-12-13 03:02 UTC",
+     "what": "King Green price -155 -> -600 (shortened: money on him)"
+    },
+    {
+     "at": "2026-12-13 03:02 UTC",
+     "what": "Jared Gordon price +115 -> +400 (drifted: money on his opponent)"
     }
    ]
   },

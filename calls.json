@@ -16641,33 +16641,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-13T02:55:46+00:00",
+      "checked_at": "2026-12-13T02:59:50+00:00",
       "conf": 69,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "awaiting confirmed goalies (1 of 2)"
+       "ok": true,
+       "what": "both goalies confirmed"
       },
       "id": "nhl:401892920",
       "league": "nhl",
       "match": "VAN @ LA",
       "pick": "Los Angeles Kings",
       "price": "-258",
-      "price_at": "2026-12-13T02:55:26+00:00",
+      "price_at": "2026-12-13T02:59:31+00:00",
       "price_market": "moneyline",
       "price_ref": "35175578:0ML87651015_1",
-      "prob_at": "2026-12-13T02:55:26+00:00",
+      "prob_at": "2026-12-13T02:59:31+00:00",
       "rank": 4,
       "ready": false,
-      "reason": "awaiting confirmed goalies (1 of 2)",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-13T03:00Z"
      },
      "dc": false,
-     "fp": "32f39629dbdb",
+     "fp": "548ce2125841",
      "gate": {
-      "ok": false,
-      "what": "awaiting confirmed goalies (1 of 2)"
+      "ok": true,
+      "what": "both goalies confirmed"
      },
      "id": "nhl:401892920",
      "league": "nhl",
@@ -16706,10 +16706,15 @@
        "event": "news",
        "t": "2026-12-13T01:26:45+00:00",
        "what": "awaiting confirmed goalies (1 of 2)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-13T02:59:50+00:00",
+       "what": "both goalies confirmed"
       }
      ],
      "match": "VAN @ LA",
-     "news_at": "2026-12-13T01:26:45+00:00",
+     "news_at": "2026-12-13T02:59:50+00:00",
      "pick": "Los Angeles Kings",
      "price": "-265",
      "price_at": "2026-12-12T12:59:48+00:00",
@@ -16800,7 +16805,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-13T02:55:46+00:00",
+      "checked_at": "2026-12-13T02:59:50+00:00",
       "conf": 77,
       "dc": true,
       "gate": {
@@ -16815,7 +16820,7 @@
       "price_at": "2026-12-13T02:50:36+00:00",
       "price_market": "double_chance",
       "price_ref": "736.201140539:22974676",
-      "prob_at": "2026-12-13T02:55:26+00:00",
+      "prob_at": "2026-12-13T02:59:31+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16841,19 +16846,21 @@
      "tip": "11:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nhl"
+   ],
    "news": {
     "nba": "2026-12-12T21:39:30+00:00",
-    "nhl": "2026-12-13T01:26:45+00:00"
+    "nhl": "2026-12-13T02:59:50+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-12T14:21:55+00:00",
     "best_ceiling": 1.811,
-    "checks": 165,
-    "last": "2026-12-13T02:55:46+00:00",
+    "checks": 166,
+    "last": "2026-12-13T02:59:50+00:00",
     "max_ready": 11,
     "reasons": {
-     "awaiting confirmed XIs": 969,
+     "awaiting confirmed XIs": 970,
      "awaiting this game's price after its lineup/news change": 31,
      "injury report not fetched or game summary unverifiable": 1
     }
