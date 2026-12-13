@@ -100,7 +100,7 @@ Yesterday (2026-12-11): board 15-10, sweep broken by aus Adelaide United FC or d
 Locks 4/11 won, 3 open; Best play top 2 (58%) lost; lost: Over 211.5 points (New York Knicks at Miami Heat) New York Knicks 98 - Miami Heat 104; RB Leipzig or draw (RB Leipzig at FC Cologne) RB Leipzig 1 - FC Cologne 4; Strasbourg or draw (Strasbourg at Angers) Strasbourg 0 - Angers 1; Over 205.5 points (Charlotte Hornets at Washington Wizards) Charlotte Hornets 96 - Washington Wizards 90.
 Safe Locks 8/11 won, 3 open; Winners parlay top 3 (80%) open; Best play top 9 (51%) open.
 Ladder-consistency props (all time): 3706/4485 won (82.6%) vs 86.3% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
-Props 104/134 vs 81.0% claimed.
+Props 105/135 vs 81.0% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=301), ncaab 0.00 (n=156), ncaaf 0.00 (n=373), nfl 0.00 (n=98), nhl 0.00 (n=344)
