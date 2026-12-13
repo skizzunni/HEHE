@@ -5760,3 +5760,11 @@ leg that was also on the late ticket). ledger.json, settled ncaab picks, split b
 - home picks under 75%: 7/9 then 5/14 (5.9 / 8.2); road under 75%: 4/6 then 10/19 (3.7 / 11.4)
 Not adopted: the first half is on or ahead of stated in every cut, so no filter holds in both halves. On watch;
 these bands are never ticket legs anyway (the ticket's window is -186..-400, about 65-80%).
+
+UFC style study (2026-12-13, `tools/ufc_style_study.py`): fight methods filled for all 2,868 fights since 2022 (`ufc_history.py --fill`; the old field had no method on 2,597 and mislabelled 255 'Submission Attempt' fights). Walk-forward, only earlier fights, split at 2024-07-28, against the base rate of the same outcome:
+- 2+ earlier KO losses vs an opponent with a KO win: KO'd 8/23 (35%) then 58/199 (29%) vs base 16% / 18%.
+- KO'd in the last fight vs an opponent with a KO win: KO'd 20/83 (24%) then 58/195 (30%) vs 16% / 18%.
+- 1+ sub loss vs an opponent with a sub win: submitted 14/67 (21%) then 35/196 (18%) vs 10% / 8%.
+- Both 70%+ decisions (3+ fights each): decision 3/5 then 28/39 (72%) vs 48% / 47% (first half too few).
+- Both 30% or fewer decisions: ends early 15/20 (75%) then 37/63 (59%) vs 52% / 53%.
+All above base in both halves, so the styles are real -- but there are no saved method/rounds prices to test them against, and the book prices styles too. Status: a required part of every UFC fight case (how each fighter has won and lost), NOT a pick rule on its own; no method or distance leg on this alone. Not adopted as a rule. Next: save FanDuel method/rounds prices per card so this can be tested against the price. UFC 335 check: Hill (91% decisions) went to decision; Cavalcanti/Montague (both 100% decisions) ended by KO -- the flags are leans, not locks.
