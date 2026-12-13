@@ -432,8 +432,13 @@ def unsubmitted(rep, mmdd, legs, rows):
     return sorted({t for d, _, t in rep.get("not_submitted") or [] if d == mmdd and (not names or t in names)})
 
 
-def text(flags, asof=None, pending=()):
+def text(flags, asof=None, pending=(), leagues=None):
     head = f"Ticket re-check against the official NBA injury report{f' of {asof}' if asof else ''}:"
+    if leagues is not None and "nba" not in leagues:
+        # Dec 13 hourly: the 8-leg NFL anytime-TD ticket printed "the official NBA injury report" -- its legs are
+        # checked against ESPN's NFL injury report and FanDuel's prices
+        names = sorted(x.upper() for x in leagues if x)
+        head = f"Ticket re-check ({', '.join(names)}) against ESPN's injury report and FanDuel's prices:"
     wait = [f"  {t}: report NOT YET SUBMITTED -- its players' statuses are not in; check again" for t in pending]
     if not flags and not wait:
         return head + " no leg affected."
@@ -679,7 +684,7 @@ def main(path, day, final=False):
                          + [out] + ([ph] if ph else [])
                          + (["Game news (either team, top minutes):"] + [f"  {n}" for n in news] if news else []))
     ph = pull_history(path)
-    return text(allf, rep.get("asof"), pending) + (f"\n{ph}" if ph else "") + (
+    return text(allf, rep.get("asof"), pending, {L.get("lg") for L in legs}) + (f"\n{ph}" if ph else "") + (
         "\nGame news (either team, top minutes):\n" + "\n".join(f"  {n}" for n in news) if news else "")
 
 

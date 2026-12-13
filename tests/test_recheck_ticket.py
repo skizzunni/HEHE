@@ -665,5 +665,12 @@ class StarOutTest(unittest.TestCase):
         self.assertIn("CURRENT spread", f[0][1])
 
 
+class HeadLeagueTest(unittest.TestCase):
+    def test_nfl_only_ticket_does_not_name_the_nba_report(self):
+        self.assertNotIn("NBA", R.text([], "x", (), {"nfl"}))
+        self.assertIn("NBA injury report", R.text([], "x", (), {"nba", "nfl"}))
+        self.assertIn("NBA injury report", R.text([], "x"))
+
+
 if __name__ == "__main__":
     unittest.main()
