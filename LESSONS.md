@@ -125,6 +125,14 @@ have picked it, you shouldn't have added it."
    the window rules are checked on. "Strong" needs a win
    over a fighter of the opponent's level, not age or the opponent's losses to better fighters.
 
+48. **Build the ticket from what has made money, and look past the main line** (Dec 13, user: "fix my picks";
+   "bc one line doesnt go ur way doesnt mean another doesnt exist, ur j being lazy"). README 2026-12-13: only NHL
+   favourites at -186..-399, college football favourites at -100..-149 and NFL favourites at -186..-249 (level)
+   made money at their price in both date halves; NBA favourites, NBA floor props and college basketball did not.
+   The ticket's legs come from those groups first. When a team's main line is outside the window or the read
+   is weak, check every line on that game (alt spread, puck line, team total, game total, the other side)
+   before giving the game up -- and say which line was taken and why.
+
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
