@@ -454,5 +454,14 @@ class UngradableTest(unittest.TestCase):
         self.assertTrue(any("has kind 'total'" in x for x in out))
 
 
+class SellNoteTest(unittest.TestCase):
+    def test_lock_safe_strict_are_flagged(self):
+        legs = [dict(label="Maxey 4+ AST", why="STRICT floor, 24 of 24"), dict(label="A", why="safest leg on the card"),
+                dict(label="B", why="won 11 of 12; Cleveland is a 2.5-point favourite"),
+                dict(label="C", why="a lock"), dict(label="D", why="blocks 2 shots a game")]
+        got = R.sell_notes(legs)
+        self.assertEqual([x.split(" -- ")[0] for x in got], ["note: Maxey 4+ AST", "note: A", "note: C"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -260,7 +260,7 @@ def notes(legs):
                 and -400 <= p <= -186):
             out.append(f"note: {L.get('label')} -- NBA home favourites at this price won 39 of 60 vs 43.0 "
                        "expected (short in both halves); needs a case beyond home court")
-    return out + ml_reason_notes(legs) + streak_notes(legs) + total_notes(legs) + weather_notes(legs)
+    return out + ml_reason_notes(legs) + streak_notes(legs) + total_notes(legs) + weather_notes(legs) + sell_notes(legs)
 
 
 WEATHER = re.compile(r"\bwind|\bgusts?\b|\brain\b|\bsnow|\bweather|\bmph\b", re.I)
@@ -273,6 +273,18 @@ def weather_notes(legs):
     return [f"note: {L.get('label')} -- the why leans on weather; weather unders and props were rejected in "
             "both directions (README) -- give a reason that tested, or drop the weather words"
             for L in legs or [] if WEATHER.search(str(L.get("why") or ""))]
+
+
+SELL = re.compile(r"\block|\bsafe(st)?\b|\bstrict\b|\bguarantee|\bcan'?t lose|\bsure thing|\bfree money", re.I)
+
+
+def sell_notes(legs):
+    """Dec 12 night (Maxey 4+ assists, 'STRICT floor', 24 of 24, had 2): the user, "stop selling me". A floor
+    leg at -186..-400 is a fair price, not an edge (README 2026-12-11: about 1 in 4 misses), so no why may
+    call a leg a lock, safe, strict or guaranteed."""
+    return [f"note: {L.get('label')} -- the why sells it ('{SELL.search(str(L.get('why') or '')).group(0)}'); "
+            "say the record and the price, not lock / safe / strict"
+            for L in legs or [] if SELL.search(str(L.get("why") or ""))]
 
 
 MAX_SCRIPT_LEGS = 6
