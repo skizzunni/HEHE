@@ -316,6 +316,31 @@ def should_write(new, prev):
     return bouts(new) > 0 or bouts(prev) == 0
 
 
+MARKETS = os.path.join(ROOT, "data", "ufc_markets.json")
+
+
+def archive_markets(d, book):
+    """Keep the latest pre-fight FanDuel prices of every bout (moneyline and
+    the method / distance / rounds markets) in book, keyed by ESPN bout id.
+    Each build overwrites a bout's entry while it is still 'pre', so what is
+    left after the fight is the last price before it -- the price a method or
+    distance edge must beat (README 2026-12-13, UFC style study). A bout that
+    has started is never overwritten. Returns how many entries were written."""
+    n = 0
+    for c in (d or {}).get("cards") or []:
+        for b in c.get("bouts") or []:
+            if b.get("state") != "pre" or not (b.get("markets") or b["a"].get("price")):
+                continue
+            book[str(b["id"])] = dict(
+                card=c.get("name"), date=(c.get("date") or "")[:10], start=b.get("start"),
+                a=b["a"].get("name"), b=b["b"].get("name"),
+                ml={b["a"].get("name"): b["a"].get("price"), b["b"].get("name"): b["b"].get("price")},
+                markets={k: [r[:2] for r in v] for k, v in (b.get("markets") or {}).items()},
+                at=d.get("built"))
+            n += 1
+    return n
+
+
 def main(argv):
     n = int(argv[argv.index("--cards") + 1]) if "--cards" in argv else 2
     prev = json.load(open(OUT)) if os.path.exists(OUT) else {}
@@ -326,6 +351,12 @@ def main(argv):
         print(f"no cards read (ESPN down?) -- kept {OUT} as built {prev.get('built')}")
         return prev
     json.dump(d, open(OUT, "w"), indent=1)
+    try:
+        book = json.load(open(MARKETS)) if os.path.exists(MARKETS) else {}
+        if archive_markets(d, book):
+            json.dump(book, open(MARKETS, "w"), indent=0, sort_keys=True)
+    except (OSError, ValueError) as ex:
+        print(f"ufc market archive skipped: {type(ex).__name__}")
     for c in d["cards"]:
         print(f"{c['name']} ({c['date']}, {c['venue']}): {len(c['bouts'])} bouts, "
               f"{sum(1 for b in c['bouts'] if b['a'].get('price'))} priced, {sum(1 for b in c['bouts'] if b.get('pick'))} picked")

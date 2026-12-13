@@ -103,5 +103,35 @@ class LiveCardAcrossMidnightTest(unittest.TestCase):
         self.assertEqual([e["id"] for e in got], ["335"])
 
 
+
+class ArchiveMarkets(unittest.TestCase):
+    def card(self, state, price, markets):
+        return {"built": "2027-01-16 20:00 UTC", "cards": [{"name": "UFC FN", "date": "2027-01-16T22:00Z", "bouts": [
+            {"id": 7, "start": "2027-01-17T01:00Z", "state": state,
+             "a": {"name": "A", "price": price}, "b": {"name": "B", "price": "+150"},
+             "markets": markets}]}]}
+
+    def test_keeps_latest_pre_fight_prices(self):
+        book = {}
+        mk = {"distance": [["Yes", "-150", "1:2"], ["No", "+120", "1:3"]]}
+        self.assertEqual(U.archive_markets(self.card("pre", "-180", mk), book), 1)
+        e = book["7"]
+        self.assertEqual(e["ml"], {"A": "-180", "B": "+150"})
+        self.assertEqual(e["markets"]["distance"], [["Yes", "-150"], ["No", "+120"]])   # selection ids dropped
+        self.assertEqual(e["date"], "2027-01-16")
+        U.archive_markets(self.card("pre", "-200", mk), book)
+        self.assertEqual(book["7"]["ml"]["A"], "-200")
+
+    def test_started_fight_never_overwritten(self):
+        book = {"7": {"ml": {"A": "-200"}}}
+        self.assertEqual(U.archive_markets(self.card("in", "+400", {}), book), 0)
+        self.assertEqual(book["7"]["ml"]["A"], "-200")
+
+    def test_unpriced_bout_skipped(self):
+        book = {}
+        self.assertEqual(U.archive_markets(self.card("pre", None, {}), book), 0)
+        self.assertEqual(book, {})
+
+
 if __name__ == "__main__":
     unittest.main()
