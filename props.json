@@ -72015,11 +72015,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Bones Hyland",
   "p": 0.8472,
   "p_fair": 0.923,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401910095|n:collin gillespie|Assists|2+": {
   "aid": null,
@@ -72031,11 +72033,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Collin Gillespie",
   "p": 0.851,
   "p_fair": 0.8615,
   "price": "-770",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910095|n:collin gillespie|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -72047,11 +72051,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Collin Gillespie",
   "p": 0.8465,
   "p_fair": 0.9537,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401910095|n:collin gillespie|Threes Made|1+": {
   "aid": null,
@@ -72063,11 +72069,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Collin Gillespie",
   "p": 0.8484,
   "p_fair": 0.8968,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910095|n:dejounte murray|Points|5+": {
   "aid": null,
@@ -72079,11 +72087,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Dejounte Murray",
   "p": 0.8472,
   "p_fair": 0.9613,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "nba:401910095|n:jaden mcdaniels|Assists|2+": {
   "aid": null,
@@ -72095,11 +72105,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Jaden McDaniels",
   "p": 0.8547,
   "p_fair": 0.8662,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910095|n:jaden mcdaniels|Pts + Ast|15+": {
   "aid": null,
@@ -72111,11 +72123,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Jaden McDaniels",
   "p": 0.8466,
   "p_fair": 0.8754,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 15.0
  },
  "nba:401910095|n:jaden mcdaniels|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -72127,11 +72141,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Jaden McDaniels",
   "p": 0.8465,
   "p_fair": 0.8922,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 19.0
  },
  "nba:401910095|n:jonathan kuminga|Assists|2+": {
   "aid": null,
@@ -72143,11 +72159,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Jonathan Kuminga",
   "p": 0.7692,
   "p_fair": 0.7702,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910095|n:jonathan kuminga|Points|10+": {
   "aid": null,
@@ -72159,11 +72177,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Jonathan Kuminga",
   "p": 0.8512,
   "p_fair": 0.9065,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 25.0
  },
  "nba:401910095|n:miles bridges|Pts + Ast|10+": {
   "aid": null,
@@ -72175,11 +72195,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Miles Bridges",
   "p": 0.8474,
   "p_fair": 0.9151,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401910095|n:rudy gobert|Points|5+": {
   "aid": null,
@@ -72191,11 +72213,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Rudy Gobert",
   "p": 0.8496,
   "p_fair": 0.9529,
   "price": "-980",
-  "status": "open"
+  "status": "won",
+  "value": 12.0
  },
  "nba:401910095|n:terrence shannon|Points|5+": {
   "aid": null,
@@ -72210,7 +72234,9 @@
   "p": 0.8722,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910096|n:aaron gordon|Pts + Ast|10+": {
   "aid": null,
