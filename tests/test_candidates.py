@@ -506,6 +506,7 @@ class Rule48TagTest(unittest.TestCase):
     def test_groups(self):
         self.assertIn("RULE 48", C.rule48_tag("nhl", -250))
         self.assertIn("RULE 48", C.rule48_tag("nfl", -200))
+        self.assertIn("needs a game reason", C.rule48_tag("nfl", -245, home=True))
         self.assertIn("NFL -250..-399: not a rule-48 group", C.rule48_tag("nfl", -300))
         self.assertEqual(C.rule48_tag("nfl", -450), "")
         self.assertIn("RULE 48", C.rule48_tag("ncaaf", -120))

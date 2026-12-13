@@ -518,6 +518,11 @@ def rule48_tag(lg, p, home=None):
             return " (RULE 48 group, but NHL ROAD favourites split: 5/10 -2.7u then 14/17 +3.1u -- needs a game reason)"
         return " (RULE 48: NHL favourites at -186..-399 made money both halves, 87/111 +13.2u; home 46/58 +7.7u)"
     if lg == "nfl" and -249 <= p <= -186:
+        # Dec 13 hourly, a second source (ESPN closing moneylines, 61 NFL games 2023-26, split at 2026): favourites
+        # here won 9/18 then 29/43 against 12.2 / 29.3 implied, home favourites 4/10 then 13/21 -- short, small
+        if home:
+            return (" (RULE 48: NFL favourites at this price level with the price on the board; but closing-line"
+                    " home favourites here won 17/31 vs 21.1 implied -- needs a game reason)")
         return " (RULE 48: NFL favourites at this price level with the price both halves)"
     if lg == "ncaaf" and -149 <= p <= -100:
         return " (RULE 48: college football favourites at this price made money both halves, 67/109 +9.7u)"
