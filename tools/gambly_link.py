@@ -58,6 +58,12 @@ def leg_text(L):
     s = re.sub(r"\s*\([^)]*\)\s*$", "", s)              # trailing (46%)
     s = re.sub(r"\s+[+-]\d{3,4}\s*$", "", s)            # trailing price
     s = s.replace(":", "")
+    # Dec 13 slip B: "GB Packers Under 27.5 Team Total" came back "not on the slip"; the same leg as
+    # "Green Bay Packers Team Total Under 27.5" matched. A team total is asked for in that order from
+    # its fields, whatever the label says
+    if L.get("kind") in ("team_under", "team_over") and L.get("team") and L.get("line") is not None:
+        side = "Under" if L["kind"] == "team_under" else "Over"
+        return f'{L["team"]} Team Total {side} {float(L["line"]):g}'
     if L.get("kind") == "ml" and "moneyline" not in s.lower():
         s = re.sub(r"\s+ML$", "", s) + " moneyline"
     # Dec 12 build: "Youngstown State +20.5" went to Youngstown State's BASKETBALL game (+17.5) the same day;

@@ -313,6 +313,15 @@ class UfcRefreshDropsBegunFightsTest(unittest.TestCase):
 class AnytimeTdNotSpreadTest(unittest.TestCase):
     """Dec 13: an anytime-TD prop saved with line 1.0 read as a spread and missed every slip leg."""
 
+    def test_team_total_ask_text_from_fields(self):
+        L = {"label": "GB Packers Under 27.5 Team Total -186", "kind": "team_under",
+             "team": "Green Bay Packers", "line": 27.5, "price": "-186"}
+        self.assertEqual(G.leg_text(L), "Green Bay Packers Team Total Under 27.5")
+        L2 = dict(L, kind="team_over", line=21)
+        self.assertEqual(G.leg_text(L2), "Green Bay Packers Team Total Over 21")
+        self.assertEqual(G.want(L)["side"], "under")
+        self.assertEqual(G.want(L)["points"], 27.5)
+
     def test_prop_line_is_not_a_spread(self):
         w = G.want(dict(label="James Cook: anytime TD -150", kind="prop", line=1.0, price="-150"))
         self.assertNotEqual(w.get("side"), "spread")
