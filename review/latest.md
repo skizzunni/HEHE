@@ -51,7 +51,7 @@ Home and away picks, by half: NBA home 70% vs 67% then 64% vs 69%, away 79% vs 6
 Injuries at tip-off (465 games, 31 days, early read): my side more out: 1st 53/76 70% vs 63% | 2nd 53/83 64% vs 62%; even: 1st 40/66 61% vs 63% | 2nd 41/64 64% vs 63%; their side more out: 1st 69/87 79% vs 66% | 2nd 62/89 70% vs 65%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 87% then 86% vs 93%, 93% stated (15+21).
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/10 vs 65% stated (2.6% by luck; about 1.9 of 72 teams expected this far behind by chance); NHL Detroit Red Wings 3/11 vs 54% stated (7.2% by luck; about 5.1 of 72 teams expected this far behind by chance); NBA New York Knicks 11/21 vs 69% stated (8.6% by luck; about 6.2 of 72 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 0-0, 46 open; swept 5 of 50 past days (last 2026-12-07) | 80%+ today 0-0, 20 open; swept 18 of 49 past days (last 2026-12-12).
+High-chance sweep: 70%+ today 0-0, 47 open; swept 5 of 50 past days (last 2026-12-07) | 80%+ today 0-0, 21 open; swept 18 of 49 past days (last 2026-12-12).
 Back-to-backs, board record so far: NHL on the tired side 7/14 vs 57%, against it 30/44 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
 UFC 2026-12-12: picks (the price favourite) 6-6; close fights (under 60%) 1 of 2; lost: Shanelle Dyer (71%) lost to Angela Hill, Malcolm Wellmaker (59%) lost to John Yannis, Quentin Pasley (77%) lost to Junior Tafa, King Green (66%) lost to Jared Gordon, Sergei Pavlovich (60%) lost to Alex Pereira, Charles Oliveira (60%) lost to Diego Lopes.
 Props priced -2500 or shorter, by half: 201/217 (92.6% vs 87.4% stated, z +2.3) then 210/217 (96.8% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
@@ -59,7 +59,7 @@ STUCK 6 record(s) open a week after their game -- grading is broken: lottery 202
 TRAILING locks nba over: 64.9% hit vs 75.5% stated on 77 (by half 23/34 then 27/43, 68% / 63% vs 75% / 76% stated; short in both halves)
 TRAILING locks nfl prop: 62.1% hit vs 79.1% stated on 29 (by half 10/15 then 8/14, 67% / 57% vs 80% / 78% stated; short in both halves); all 1148 saved NFL prop lines 871/1148 (76% vs 75% stated) -- the pool is on par, so this looks like a small-sample slump on the few Locks take
 TRAILING value bets: 40.8% hit vs 44.8% stated on 647 (by half 172/425 then 92/222, 40% / 41% vs 44% / 45% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/37 against 4.7 expected (README 2026-11-27, caution)
-Board sweep: 0-0, 77 open -- still clean; American games 0-0, 26 open (clean).
+Board sweep: 0-0, 78 open -- still clean; American games 0-0, 27 open (clean).
 Why picks lost (14 days): favourite lost 79, close game 71, coin flip 32, upset 26, blowout 24, price moved against it 21, drawn 15.
 Yesterday (2026-12-12): board 59-25 so far, 4 still ungraded, sweep broken by jpn Vissel Kobe or draw at 71%; 24.8 losses expected, 25 came in (52.2% chance of that many or more); tickets: ladder lost.
 - LOST jpn Vissel Kobe or draw at 71% (-300), Shimizu S-Pulse 3 - Vissel Kobe 2: margin 1 · the book had my side favoured too · called at 71% · favourite lost · close game · price moved against it (4 pts); picks like it: 20 of 32 (62% vs 71% stated)
