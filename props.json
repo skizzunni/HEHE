@@ -3177,7 +3177,8 @@
   "p": 0.872,
   "p_fair": null,
   "price": "-3000",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "ita:401875008|204082|Goalkeeper Saves|1+": {
   "aid": "204082",
@@ -72779,6 +72780,22 @@
   "price": "-900",
   "status": "open"
  },
+ "nba:401910098|n:dayron sharpe|Assists|2+": {
+  "aid": null,
+  "date": "2026-12-13",
+  "edge": -1.9,
+  "gid": "nba:401910098",
+  "imp": 0.8851,
+  "label": "Day'Ron Sharpe: 2+ Assists",
+  "league": "nba",
+  "line": "2+",
+  "market": "Assists",
+  "name": "Day'Ron Sharpe",
+  "p": 0.851,
+  "p_fair": 0.8682,
+  "price": "-770",
+  "status": "open"
+ },
  "nba:401910098|n:derrick white|Pts + Reb + Ast|15+": {
   "aid": null,
   "date": "2026-12-13",
@@ -100314,6 +100331,22 @@
   "p": 0.8512,
   "p_fair": 0.8242,
   "price": "-1000",
+  "status": "open"
+ },
+ "nfl:401873116|n:jacoby brissett|Passing Yards|200+": {
+  "aid": null,
+  "date": "2026-12-13",
+  "edge": -7.6,
+  "gid": "nfl:401873116",
+  "imp": 0.7826,
+  "label": "Jacoby Brissett: 200+ Passing Yards",
+  "league": "nfl",
+  "line": "200+",
+  "market": "Passing Yards",
+  "name": "Jacoby Brissett",
+  "p": 0.7658,
+  "p_fair": 0.7228,
+  "price": "-360",
   "status": "open"
  },
  "nfl:401873116|n:jalen mcmillan|Receptions|1+": {
@@ -143598,6 +143631,22 @@
   "status": "won",
   "value": 2.0
  },
+ "nhl:401892922|n:andrei svechnikov|Shots on Goal|2+": {
+  "aid": null,
+  "date": "2026-12-13",
+  "edge": null,
+  "gid": "nhl:401892922",
+  "imp": 0.798,
+  "label": "Andrei Svechnikov: 2+ Shots on Goal",
+  "league": "nhl",
+  "line": "2+",
+  "market": "Shots on Goal",
+  "name": "Andrei Svechnikov",
+  "p": 0.7416,
+  "p_fair": null,
+  "price": "-395",
+  "status": "open"
+ },
  "nhl:401892922|n:casey mittelstadt|Shots on Goal|1+": {
   "aid": null,
   "date": "2026-12-13",
@@ -143644,6 +143693,22 @@
   "p": 0.872,
   "p_fair": null,
   "price": "-2200",
+  "status": "open"
+ },
+ "nhl:401892922|n:jj peterka|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-13",
+  "edge": null,
+  "gid": "nhl:401892922",
+  "imp": 0.8969,
+  "label": "JJ Peterka: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "JJ Peterka",
+  "p": 0.8336,
+  "p_fair": null,
+  "price": "-870",
   "status": "open"
  },
  "nhl:401892922|n:seth jarvis|Shots on Goal|1+": {
