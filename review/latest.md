@@ -94,7 +94,7 @@ Yesterday (2026-12-11): board 15-10, sweep broken by aus Adelaide United FC or d
 Locks 2/11 won, 7 open; Best play top 2 (58%) open; lost: RB Leipzig or draw (RB Leipzig at FC Cologne) RB Leipzig 1 - FC Cologne 4; Strasbourg or draw (Strasbourg at Angers) Strasbourg 0 - Angers 1.
 Safe Locks 2/11 won, 9 open; Winners parlay top 3 (80%) open; Best play top 9 (51%) open.
 Ladder-consistency props (all time): 3670/4440 won (82.7%) vs 86.3% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
-Props 29/34 vs 79.2% claimed.
+Props 30/35 vs 78.7% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=296), ncaab 0.00 (n=153), ncaaf 0.00 (n=373), nfl 0.00 (n=98), nhl 0.00 (n=338)
