@@ -11144,6 +11144,23 @@
    "tip": "9:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910098|away|Kalshi": {
+   "dec": 1.3992,
+   "ev": 0.0189,
+   "fair": 0.7282,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910098",
+   "kind": "value",
+   "league": "nba",
+   "match": "BOS @ BKN",
+   "price": "-251",
+   "seen": "2026-12-13T18:34:35+00:00",
+   "side": "away",
+   "start": "2026-12-13T20:00Z",
+   "team": "Boston Celtics",
+   "tip": "3:00 PM",
+   "venue": "Kalshi"
+  },
   "nba:401910098|home|FanDuel": {
    "dec": 4.2,
    "ev": 0.0114,
@@ -11177,6 +11194,28 @@
    "team": "Brooklyn Nets",
    "tip": "3:00 PM",
    "venue": "Kalshi"
+  },
+  "nba:401910098|sure": {
+   "id": "nba:401910098",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "-251",
+     "stake_share": 0.7207,
+     "team": "Boston Celtics",
+     "venue": "Kalshi"
+    },
+    {
+     "price": "+261",
+     "stake_share": 0.2793,
+     "team": "Brooklyn Nets",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "BOS @ BKN",
+   "profit": 0.0084,
+   "seen": "2026-12-13T18:34:35+00:00"
   },
   "nba:401910099|{\"line\": -5.5, \"t\": \"spread\", \"team\": \"Oklahoma City Thunder\"}|Kalshi": {
    "dec": 2.0947,
