@@ -4,6 +4,7 @@ clock, scheduled rounds and the result text. Saved to ufc_history.json, keyed
 by competition id, so a re-run only adds new fights.
 
     python tools/ufc_history.py 2015 2026
+    python tools/ufc_history.py --fill   # methods for older cards (core API)
 """
 import json
 import os
@@ -41,6 +42,48 @@ def method_of(details):
             if m:
                 return m
     return None
+
+
+CORE_STATUS = ("https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/{}"
+               "/competitions/{}/status")
+
+
+def method_from_core(result):
+    """Map the core API's status.result ('Decision - Unanimous', 'KO/TKO',
+    'Submission', ...) to the same three names; anything else (DQ, no
+    contest, overturned) keeps ESPN's short name."""
+    if not result:
+        return None
+    n = (result.get("name") or "").lower()
+    if n.startswith(("ko", "tko")):
+        return "KO/TKO"
+    if n.startswith("submission"):
+        return "Submission"
+    if n.startswith("decision"):
+        return "Decision"
+    return result.get("shortDisplayName") or result.get("displayName")
+
+
+def fill_methods(book, fetch=None, pause=0.1):
+    """Fill 'result' on fights the scoreboard left blank (cards before mid
+    2025 carry no 'Unofficial Winner' detail) from each competition's core
+    status. Returns how many were filled."""
+    fetch = fetch or get
+    n = 0
+    for cid, v in book.items():
+        if v.get("result") or not v.get("eid"):
+            continue
+        try:
+            st = fetch(CORE_STATUS.format(v["eid"], cid))
+        except Exception:
+            continue
+        m = method_from_core(st.get("result"))
+        if m:
+            v["result"] = m
+            n += 1
+        if pause:
+            time.sleep(pause)
+    return n
 
 
 def fights(sb):
@@ -92,4 +135,11 @@ def main(y0, y1):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), int(sys.argv[2]))
+    if sys.argv[1:2] == ["--fill"]:
+        with open(OUT) as fh:
+            book = json.load(fh)
+        print(fill_methods(book), "methods filled")
+        with open(OUT, "w") as fh:
+            json.dump(book, fh)
+    else:
+        main(int(sys.argv[1]), int(sys.argv[2]))

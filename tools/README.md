@@ -100,6 +100,7 @@ Every script here, with the first paragraph of its own description.
 | `ufc_study_rating.py` | UFC study: walk-forward Elo rating vs DraftKings prices (ufc_history.json from tools/ufc_history.py + ufc_enrich.py). Run: python tools/ufc_study_rating.py |
 | `ufc_study_stats.py` | UFC study: market price + rolling fight stats (strike differential, takedowns, win rate, reach, age), fit on the first half of fights, tested on the second at real prices. Run: python tools/ufc_study_stats.py |
 | `ufc_distance_study.py` | The board's graded UFC 'does not go the distance' props split by the more-stopped fighter's earlier UFC stoppage share (20% cut), by date halves. Run: python3 tools/ufc_distance_study.py |
+| `ufc_style_study.py` | Walk-forward UFC style questions (earlier KO / sub losses vs the opponent's KO / sub wins, decision shares) against the base rate of the same outcome, by date halves. Needs ufc_history.json with methods (`ufc_history.py --fill`). Run: python3 tools/ufc_style_study.py |
 | `weather_lab.py` | Weather lab: does kickoff weather beat the closing total? |
 | `whole_ticket.py` | Whole-ticket backtest: does the optimizer cash more tickets than the baseline at the same payout target? Individual hit rates do not count here. |
 | `check.sh` | Everything a change must pass before it is committed. Exits non-zero on the first failure, so `tools/check.sh && git commit ...` cannot commit past a failing test (2026-11-05: a pipe into `tail` hid a failing unit test). |

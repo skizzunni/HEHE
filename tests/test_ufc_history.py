@@ -35,5 +35,28 @@ class MethodOf(unittest.TestCase):
         self.assertEqual(rec["result"], "KO/TKO")
 
 
+class CoreFill(unittest.TestCase):
+    def test_method_from_core(self):
+        self.assertEqual(U.method_from_core({"name": "decision---unanimous"}), "Decision")
+        self.assertEqual(U.method_from_core({"name": "decision---split"}), "Decision")
+        self.assertEqual(U.method_from_core({"name": "ko-tko"}), "KO/TKO")
+        self.assertEqual(U.method_from_core({"name": "tko-doctor-stoppage"}), "KO/TKO")
+        self.assertEqual(U.method_from_core({"name": "submission"}), "Submission")
+        self.assertEqual(U.method_from_core({"name": "no-contest", "shortDisplayName": "NC"}), "NC")
+        self.assertIsNone(U.method_from_core(None))
+
+    def test_fill_only_blanks(self):
+        book = {"c1": {"eid": "e1", "result": None}, "c2": {"eid": "e2", "result": "KO/TKO"}}
+        seen = []
+
+        def fetch(url):
+            seen.append(url)
+            return {"result": {"name": "submission"}}
+        self.assertEqual(U.fill_methods(book, fetch=fetch, pause=0), 1)
+        self.assertEqual(book["c1"]["result"], "Submission")
+        self.assertEqual(len(seen), 1)
+        self.assertIn("events/e1/competitions/c1/status", seen[0])
+
+
 if __name__ == "__main__":
     unittest.main()
