@@ -47,6 +47,15 @@ MATCHUP = re.compile(
     r"weather|wind|\bqb\b|quarterback|offensive line|o-line|matchup", re.I)
 
 
+def _own_team_total(L, tm):
+    """True for a team-total leg (team_under / team_over) on team tm."""
+    if L.get("kind") not in ("team_under", "team_over") or not tm:
+        return False
+    import nhl_goalies as NG
+    lab = str(L.get("label") or "").lower()
+    return tm.lower() in lab or bool(L.get("team") and str(L.get("team")).lower() in NG.slug(tm))
+
+
 def why_flags(legs):
     """Moneyline legs whose 'why' gives no matchup reason (check (f))."""
     out = []
@@ -276,7 +285,7 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
             row = next((r for r in rows if {NG.slug(r.get("away")), NG.slug(r.get("home"))}
                         == {NG.slug(t) for t in teams if t}), None) if teams else None
             if not row:
-                notes.append("no DailyFaceoff starters for this game: waits for a by-hand goalie check")
+                notes.append(("", "no DailyFaceoff starters for this game: waits for a by-hand goalie check"))
             else:
                 for side in ("away", "home"):
                     g, st = row.get(side + "_goalie"), row.get(side + "_status") or "Unconfirmed"
@@ -289,18 +298,20 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
                     if g and last.get(tm) and NG.slug(last[tm]) == NG.slug(g):
                         ours = tm.lower() in str(L.get("label") or "").lower() or (
                             L.get("team") and str(L.get("team")).lower() in NG.slug(tm))
-                        notes.append(f"{tm} goalie {g} also started last night (back-to-back in net)"
-                                     + (": rule 21, off the ticket" if ours else " -- the other side's goalie is tired"))
+                        notes.append((tm, f"{tm} goalie {g} also started last night (back-to-back in net)"
+                                      + (": rule 21, off the ticket" if ours else " -- the other side's goalie is tired")))
                     if st != "Confirmed":
                         # Dec 7 audit D: Lankinen (VAN) was projected and not the usual starter, and the gate
                         # said only "waits" -- the build should know the leg is likely to come off
-                        notes.append(f"{row.get(side)} goalie {g or '?'} is {st}: waits for the confirmed starter"
-                                     + (f" -- PROJECTED BACKUP{f}: rule 21 takes it off if confirmed" if backup else ""))
+                        notes.append((tm, f"{row.get(side)} goalie {g or '?'} is {st}: waits for the confirmed starter"
+                                      + (f" -- PROJECTED BACKUP{f}: rule 21 takes it off if confirmed" if backup else "")))
                         continue
                     if backup:
-                        notes.append(f"{row.get(side)} starts {g}{f}: rule 21, off the ticket")
+                        notes.append((tm, f"{row.get(side)} starts {g}{f}: rule 21, off the ticket"))
             seen[gid] = notes
-        out += [f"goalie: {L.get('label')} -- {n}" for n in seen[gid]]
+        # Dec 13 build: "Columbus Blue Jackets team total Under 3.5" waited on Columbus's own goalie -- a team's
+        # goals depend on the OTHER net, so a team-total leg reads only the opponent's goalie
+        out += [f"goalie: {L.get('label')} -- {n}" for tm, n in seen[gid] if not _own_team_total(L, tm)]
     return out
 
 

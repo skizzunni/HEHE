@@ -88,6 +88,17 @@ class GoalieTest(unittest.TestCase):
                            lambda g, r: "", last)
         self.assertIn("the other side's goalie is tired", f[0])
 
+    def test_team_total_reads_only_the_other_net(self):
+        # Dec 13 build: a team-total under waited on its own goalie
+        flag = lambda g, r: " -- not the usual starter (3 starts; X has 20)" if g == "Eric Comrie" else ""
+        leg = {"label": "Winnipeg Jets Alt Total Goals: Under 3.5 -215", "lg": "nhl", "id": "401892875",
+               "kind": "team_under", "team": "WPG"}
+        f = G.goalie_flags([leg], "2026-12-06", lambda lg, gid: self.SUM, self.rows(away_st="Likely"), lambda: {}, flag)
+        self.assertEqual(f, [])
+        other = dict(leg, label="Anaheim Ducks Alt Total Goals: Under 3.5 -215", team="ANA")
+        f = G.goalie_flags([other], "2026-12-06", lambda lg, gid: self.SUM, self.rows(away_st="Likely"), lambda: {}, flag)
+        self.assertIn("PROJECTED BACKUP", f[0])
+
     def test_last_night_starters(self):
         def get(url):
             if "scoreboard" in url:
