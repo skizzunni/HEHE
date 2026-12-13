@@ -72253,6 +72253,22 @@
   "price": "-850",
   "status": "open"
  },
+ "nba:401910097|n:ja morant|Assists|4+": {
+  "aid": null,
+  "date": "2026-12-12",
+  "edge": -2.7,
+  "gid": "nba:401910097",
+  "imp": 0.8851,
+  "label": "Ja Morant: 4+ Assists",
+  "league": "nba",
+  "line": "4+",
+  "market": "Assists",
+  "name": "Ja Morant",
+  "p": 0.851,
+  "p_fair": 0.8613,
+  "price": "-770",
+  "status": "open"
+ },
  "nba:401910097|n:ja morant|Pts + Reb + Ast|20+": {
   "aid": null,
   "date": "2026-12-12",
@@ -144540,7 +144556,8 @@
   "p_fair": null,
   "price": "-1600",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.43
  },
  "ufc:401930356|n:quentin pasley|Winner|win": {
   "aid": null,
@@ -144556,7 +144573,8 @@
   "p": 0.7402,
   "p_fair": null,
   "price": "-335",
-  "status": "open"
+  "status": "lost",
+  "value": 1.43
  },
  "ufc:401930357|n:abubakar vagaev|Winner|win": {
   "aid": null,
