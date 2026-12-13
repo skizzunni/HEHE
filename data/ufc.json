@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 02:17 UTC",
+ "built": "2026-12-13 02:23 UTC",
  "cards": [
   {
    "id": "600061401",
@@ -747,7 +747,7 @@
        "opponent on 5-fight win streak",
        "gives up 4.5\" of reach"
       ],
-      "price": "+640",
+      "price": "+600",
       "ref": "736.201229159:105938143"
      },
      "b": {
@@ -787,36 +787,36 @@
       ],
       "streak": "W5",
       "flags": [],
-      "price": "-950",
+      "price": "-1100",
       "ref": "736.201229159:89279705"
      },
      "markets": {
       "ends": [
        [
         "KO/TKO",
-        "-550",
+        "-600",
         "736.201454084:7156228"
        ],
        [
         "Submission",
-        "+750",
+        "+800",
         "736.201454084:7156230"
        ],
        [
         "Points",
-        "+750",
+        "+900",
         "736.201454084:12351129"
        ]
       ],
       "method": [
        [
         "Damian Pinas by KO/TKO",
-        "-370",
+        "-425",
         "736.201454089:89322107"
        ],
        [
         "Damian Pinas by Submission",
-        "+850",
+        "+950",
         "736.201454089:89322119"
        ],
        [
@@ -826,12 +826,12 @@
        ],
        [
         "Damian Pinas by Points",
-        "+1200",
+        "+1400",
         "736.201454089:89322098"
        ],
        [
         "Chris Ewert by Points",
-        "+2000",
+        "+2500",
         "736.201454089:105980513"
        ],
        [
@@ -848,12 +848,12 @@
       "distance": [
        [
         "Yes",
-        "+750",
+        "+830",
         "736.201454088:7156226"
        ],
        [
         "No",
-        "-1600",
+        "-2000",
         "736.201454088:7675406"
        ]
       ]
@@ -1647,10 +1647,10 @@
       },
       {
        "text": "Damian Pinas to win vs Chris Ewert",
-       "price": "-950"
+       "price": "-1100"
       }
      ],
-     "pays": 6.5
+     "pays": 6.4
     }
    },
    "changes": [
@@ -1681,6 +1681,14 @@
     {
      "at": "2026-12-13 02:12 UTC",
      "what": "Damian Pinas price -900 -> -950 (shortened: money on him)"
+    },
+    {
+     "at": "2026-12-13 02:23 UTC",
+     "what": "Chris Ewert price +640 -> +600 (shortened: money on him)"
+    },
+    {
+     "at": "2026-12-13 02:23 UTC",
+     "what": "Damian Pinas price -950 -> -1100 (shortened: money on him)"
     }
    ]
   },
