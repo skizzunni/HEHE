@@ -514,5 +514,14 @@ class Rule48TagTest(unittest.TestCase):
         self.assertIn("home 46/58", C.rule48_tag("nhl", -220, home=True))
 
 
+class CollegeAliasDec13Test(unittest.TestCase):
+    def test_app_state_and_uno_match_espn(self):
+        ids = {("East Carolina Pirates", "App State Mountaineers"): "1", ("LSU New Orleans Privateers", "Grambling Tigers"): "2",
+               ("New Orleans Pelicans", "Sacramento Kings"): "3"}
+        self.assertEqual(C._match_game(ids, "East Carolina", "Appalachian State"), "1")
+        self.assertEqual(C._match_game(ids, "New Orleans", "Grambling"), "2")
+        self.assertEqual(C._match_game(ids, "New Orleans Pelicans", "Sacramento Kings"), "3")
+
+
 if __name__ == "__main__":
     unittest.main()

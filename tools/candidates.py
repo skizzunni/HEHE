@@ -378,7 +378,9 @@ COLLEGE_ALIAS = {"Los Angeles Clippers": "LA Clippers",       # pro too (audit C
                  "Sam Houston State": "Sam Houston", "UMKC": "Kansas City", "American": "American University",
                  "GW Revolutionaries": "George Washington", "Citadel": "The Citadel",
                  "SIU-Edwardsville": "SIU Edwardsville", "UMass": "Massachusetts",
-                 "SE Missouri St": "Southeast Missouri State", "CSU Northridge": "Cal State Northridge"}
+                 "SE Missouri St": "Southeast Missouri State", "CSU Northridge": "Cal State Northridge",
+                 # Dec 13 audit: two games had no injury/absence check ("no ESPN game found")
+                 "Appalachian State": "App State", "New Orleans": "LSU New Orleans"}
 
 
 def missing_regulars(lg, team_id, get=None, n=5, min_avg=20.0):
