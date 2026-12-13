@@ -70,5 +70,22 @@ class TicketMode(unittest.TestCase):
         self.assertIn("not a goal-line player", out[1])
 
 
+class Cache(unittest.TestCase):
+    def test_final_games_cached_live_games_not(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        calls = []
+
+        def fetch(url, done=True):
+            calls.append(url)
+            return {"header": {"competitions": [{"status": {"type": {"completed": done}}}]}, "drives": {"previous": []}}
+        G.summary("g1", fetch=fetch, cache=d)
+        G.summary("g1", fetch=fetch, cache=d)
+        self.assertEqual(len(calls), 1)
+        G.summary("g2", fetch=lambda u: fetch(u, done=False), cache=d)
+        G.summary("g2", fetch=lambda u: fetch(u, done=False), cache=d)
+        self.assertEqual(len(calls), 3)
+
+
 if __name__ == "__main__":
     unittest.main()

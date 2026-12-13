@@ -13,6 +13,7 @@ their short touchdowns -- a back's anytime-TD case needs his share of the
 goal-line work, not only his TD rate. Read only.
 """
 import json
+import os
 import re
 import sys
 import time
@@ -36,6 +37,33 @@ def get(url, tries=3):
             if i == tries - 1:
                 raise
             time.sleep(2 ** i)
+
+
+CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "espn_cache", "nfl_summary")
+
+
+def summary(gid, fetch=None, cache=CACHE):
+    """A completed game's ESPN summary, cached on disk: a final game's
+    play-by-play never changes, so a second team or ticket run reads it from
+    data/espn_cache (gitignored) instead of the network. Games not final are
+    never cached."""
+    path = os.path.join(cache, f"{gid}.json") if cache else None
+    if path and os.path.exists(path):
+        try:
+            with open(path) as fh:
+                return json.load(fh)
+        except (OSError, ValueError):
+            pass
+    d = (fetch or get)(SUMMARY.format(gid))
+    comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
+    if path and ((comp.get("status") or {}).get("type") or {}).get("completed"):
+        try:
+            os.makedirs(cache, exist_ok=True)
+            with open(path, "w") as fh:
+                json.dump({"header": d.get("header"), "drives": d.get("drives")}, fh)
+        except OSError:
+            pass
+    return d
 
 
 def _clean(text):
@@ -100,7 +128,7 @@ def game_ids(team, sched=None):
 
 
 def report(team, last=None, fetch=None):
-    fetch = fetch or (lambda gid: get(SUMMARY.format(gid)))
+    fetch = fetch or summary
     ids = game_ids(team)
     if last:
         ids = ids[-last:]
@@ -125,7 +153,7 @@ def short(name):
 
 
 def teams_of(gid, fetch=None):
-    d = (fetch or (lambda g: get(SUMMARY.format(g))))(gid)
+    d = (fetch or summary)(gid)
     comp = ((d.get("header") or {}).get("competitions") or [{}])[0]
     return [((c.get("team") or {}).get("abbreviation") or "") for c in comp.get("competitors") or []]
 
@@ -167,7 +195,7 @@ def _team_tally(team):
     rows = []
     for gid in game_ids(team):
         try:
-            rows += plays_inside(get(SUMMARY.format(gid)), team)
+            rows += plays_inside(summary(gid), team)
         except Exception:
             continue
     return tally(rows)
