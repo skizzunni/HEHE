@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 02:29 UTC",
+ "built": "2026-12-13 02:34 UTC",
  "cards": [
   {
    "id": "600061401",
@@ -527,7 +527,7 @@
      "id": "401938585",
      "wc": "Catch Weight",
      "start": "2026-12-13T02:00Z",
-     "state": "pre",
+     "state": "in",
      "winner": null,
      "a": {
       "name": "King Green",
@@ -705,8 +705,8 @@
      "id": "401938150",
      "wc": "Light Heavyweight",
      "start": "2026-12-13T02:00Z",
-     "state": "in",
-     "winner": null,
+     "state": "post",
+     "winner": "Damian Pinas",
      "a": {
       "name": "Chris Ewert",
       "age": 33,
@@ -747,8 +747,8 @@
        "opponent on 5-fight win streak",
        "gives up 4.5\" of reach"
       ],
-      "price": "+250",
-      "ref": "736.201834867:87087161"
+      "price": null,
+      "ref": null
      },
      "b": {
       "name": "Damian Pinas",
@@ -787,60 +787,10 @@
       ],
       "streak": "W5",
       "flags": [],
-      "price": "-340",
-      "ref": "736.201834867:89279705"
+      "price": null,
+      "ref": null
      },
-     "markets": {
-      "method": [
-       [
-        "Damian Pinas by KO/TKO",
-        null,
-        "736.201834854:89322107"
-       ],
-       [
-        "Christopher Ewert by KO/TKO",
-        null,
-        "736.201834854:87145275"
-       ],
-       [
-        "Christopher Ewert by Points",
-        null,
-        "736.201834854:87145274"
-       ],
-       [
-        "Damian Pinas by Submission",
-        null,
-        "736.201834854:89322119"
-       ],
-       [
-        "Damian Pinas by Points",
-        null,
-        "736.201834854:89322098"
-       ],
-       [
-        "Christopher Ewert by Submission",
-        null,
-        "736.201834854:87145284"
-       ],
-       [
-        "Draw",
-        null,
-        "736.201834854:8348388"
-       ]
-      ],
-      "distance": [
-       [
-        "Yes",
-        null,
-        "736.201834845:7156226"
-       ],
-       [
-        "No",
-        null,
-        "736.201834845:7675406"
-       ]
-      ]
-     },
+     "markets": {},
      "pick": "Damian Pinas",
      "why": "5-fight streak, 24, 4.5\" reach vs a short-notice UFC debutant -- price -900 is past the window",
      "grade": "Lean",
@@ -1630,10 +1580,10 @@
       },
       {
        "text": "Damian Pinas to win vs Chris Ewert",
-       "price": "-340"
+       "price": null
       }
      ],
-     "pays": 7.6
+     "pays": null
     }
    },
    "changes": [
