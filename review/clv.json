@@ -3,15 +3,15 @@
  "enough": true,
  "last": {
   "beat_close_pct": 59.7,
-  "brier_close": 0.1866,
-  "brier_published": 0.1938,
+  "brier_close": 0.1853,
+  "brier_published": 0.1927,
   "dates": [
    "2026-12-06",
    "2026-12-13"
   ],
-  "logloss_close": 0.5507,
-  "logloss_published": 0.5702,
-  "mean_clv_pts": 0.47,
+  "logloss_close": 0.5481,
+  "logloss_published": 0.5678,
+  "mean_clv_pts": 0.48,
   "n": 300
  },
  "market_is_model": true,
@@ -10878,6 +10878,15 @@
    "day": "2026-12-12",
    "league": "jpn",
    "published": 0.79,
+   "won": 1
+  },
+  "jpn:401877505": {
+   "call": false,
+   "close": 0.7335,
+   "clv": 2.35,
+   "day": "2026-12-13",
+   "league": "jpn",
+   "published": 0.71,
    "won": 1
   },
   "jpn:401877506": {
@@ -39501,5 +39510,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-13T07:01+00:00"
+ "updated": "2026-12-13T07:07+00:00"
 }
