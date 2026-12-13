@@ -651,5 +651,12 @@ class SkipHalves(unittest.TestCase):
         self.assertEqual(out["A"]["without"][1], 0)             # the NHL over alone pays under 2x
 
 
+class SportGroupTest(unittest.TestCase):
+    def test_soccer_and_american_legs(self):
+        self.assertEqual(ladder.sport_group({"league": "fra", "label": "Strasbourg or draw"}), "soccer")
+        self.assertEqual(ladder.sport_group({"league": "nba", "kind": "prop", "market": "Points"}), "us")
+        self.assertEqual(ladder.sport_group({"league": "ncaaf"}), "us")
+
+
 if __name__ == "__main__":
     unittest.main()

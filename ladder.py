@@ -473,6 +473,17 @@ def fine_type(L):
     return t
 
 
+AMERICAN = ("nba", "nhl", "nfl", "mlb", "ncaab", "ncaaf", "wnba", "ufc", "atp", "wta")
+
+
+def sport_group(L):
+    """'soccer' or 'us' for a ladder leg -- the key for skip_halves(book, ("soccer",), sport_group).
+    2026-12-12 (the Dec 11 run died on Strasbourg or draw; the user: no soccer): 45 cards, split Nov 9 --
+    as ranked 11/22 then 6/23, without soccer legs 10/21 then 5/23. One cash fewer in each half: soccer
+    stays on the Ladder (README); the no-soccer rule is for the script tickets."""
+    return "us" if locks.kind_key(L)[0] in AMERICAN else "soccer"
+
+
 def skip_compare(book, kinds=("prop",), key=None):
     """The best-chance 2x-5x ticket replayed on every saved Locks card, as
     ranked and with `kinds` left out: {"all": [won, n, avg pays],
