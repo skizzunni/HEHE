@@ -25112,6 +25112,27 @@
    "ticker": "KXNFLGAME-26DEC10MINNE-MIN",
    "won": 1
   },
+  "KXNFLGAME-26DEC13ATLCLE-CLE|YES": {
+   "ask": 0.63,
+   "bid": 0.62,
+   "cost": 0.6242,
+   "edge": 0.0014,
+   "fair": 0.6251,
+   "id": "nfl:401873110",
+   "label": "Cleveland Browns",
+   "league": "nfl",
+   "match": "ATL @ CLE",
+   "posted": "2026-12-13T17:35:18+00:00",
+   "queue": 310403.72,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Cleveland Browns"
+   },
+   "start": "2026-12-13T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLGAME-26DEC13ATLCLE-CLE"
+  },
   "KXNFLGAME-26DEC13BUFGB-BUF|YES": {
    "ask": 0.57,
    "bid": 0.56,
@@ -25258,6 +25279,27 @@
    "start": "2026-12-13T21:25Z",
    "status": "open",
    "ticker": "KXNFLGAME-26DEC13LARSF-SF"
+  },
+  "KXNFLGAME-26DEC13NOCAR-CAR|YES": {
+   "ask": 0.71,
+   "bid": 0.7,
+   "cost": 0.7037,
+   "edge": 0.0181,
+   "fair": 0.7164,
+   "id": "nfl:401873115",
+   "label": "Carolina Panthers",
+   "league": "nfl",
+   "match": "NO @ CAR",
+   "posted": "2026-12-13T17:35:18+00:00",
+   "queue": 681654.67,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Carolina Panthers"
+   },
+   "start": "2026-12-13T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLGAME-26DEC13NOCAR-CAR"
   },
   "KXNFLGAME-26DEC13NYGSEA-SEA|YES": {
    "ask": 0.8,
@@ -29519,6 +29561,27 @@
    "spec": {
     "line": 43.5,
     "t": "under"
+   },
+   "start": "2026-12-13T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLTOTAL-26DEC13TBBAL-44"
+  },
+  "KXNFLTOTAL-26DEC13TBBAL-44|YES": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0183,
+   "fair": 0.5136,
+   "id": "nfl:401873116",
+   "label": "over 43.5",
+   "league": "nfl",
+   "match": "TB @ BAL",
+   "posted": "2026-12-13T17:35:18+00:00",
+   "queue": 568174.15,
+   "side": "YES",
+   "spec": {
+    "line": 43.5,
+    "t": "over"
    },
    "start": "2026-12-13T18:00Z",
    "status": "open",
