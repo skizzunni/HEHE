@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 01:43 UTC",
+ "built": "2026-12-13 01:48 UTC",
  "cards": [
   {
    "id": "600061401",
@@ -910,7 +910,7 @@
        "lost 3 of last 5",
        "opponent on 5-fight win streak"
       ],
-      "price": "+290",
+      "price": "+550",
       "ref": "736.201834831:23475762"
      },
      "b": {
@@ -950,40 +950,40 @@
       ],
       "streak": "W5",
       "flags": [],
-      "price": "-470",
+      "price": "-1000",
       "ref": "736.201834831:91205630"
      },
      "markets": {
       "method": [
        [
         "Ethyn Ewing by Points",
-        "-105",
+        "-260",
         "736.201834825:91230014"
        ],
        [
         "Ethyn Ewing by KO/TKO",
-        "+210",
+        "+290",
         "736.201834825:91230021"
        ],
        [
-        "Kyler Phillips by KO/TKO",
-        "+420",
-        "736.201834825:28031743"
-       ],
-       [
         "Kyler Phillips by Points",
-        "+2200",
+        "+800",
         "736.201834825:28031744"
        ],
        [
-        "Ethyn Ewing by Submission",
-        "+5500",
-        "736.201834825:91230009"
+        "Kyler Phillips by KO/TKO",
+        "+2700",
+        "736.201834825:28031743"
        ],
        [
         "Kyler Phillips by Submission",
         "+3000",
         "736.201834825:28031742"
+       ],
+       [
+        "Ethyn Ewing by Submission",
+        "+5500",
+        "736.201834825:91230009"
        ],
        [
         "Draw",
@@ -994,12 +994,12 @@
       "distance": [
        [
         "Yes",
-        "-115",
+        "-380",
         "736.201834827:7156226"
        ],
        [
         "No",
-        "-115",
+        "+240",
         "736.201834827:7675406"
        ]
       ]
@@ -1711,6 +1711,14 @@
     {
      "at": "2026-12-13 01:43 UTC",
      "what": "Ethyn Ewing price -270 -> -470 (shortened: money on him)"
+    },
+    {
+     "at": "2026-12-13 01:48 UTC",
+     "what": "Kyler Phillips price +290 -> +550 (drifted: money on his opponent)"
+    },
+    {
+     "at": "2026-12-13 01:48 UTC",
+     "what": "Ethyn Ewing price -470 -> -1000 (shortened: money on him)"
     }
    ]
   },
