@@ -120,6 +120,9 @@ def ufc_conflicts(card, picks_card):
     return out
 
 
+NBA_MAX = 1
+
+
 def broken(legs):
     """['rule N: ...'] for one ticket's legs."""
     out = []
@@ -191,6 +194,12 @@ def broken(legs):
                 out.append(f"rule 33: soccer leg {L.get('label')} has no side saved -- save side home/away")
         if p is not None and p < FILLER:
             out.append(f"rule 15: filler leg shorter than {FILLER} {L.get('label')}")
+    # rule 49 (Dec 13 audit A): the script tickets' NBA legs won 18/38 then 14/24 against 21.5 / 17.1 implied --
+    # short in both halves, as the board's NBA favourites and props are (rule 48); one NBA leg per ticket at most
+    nba = [L.get("label", "?") for L in legs if L.get("lg") == "nba"]
+    if len(nba) > NBA_MAX:
+        out.append(f"rule 49: {len(nba)} NBA legs ({nba[0]} ...) -- the scripts' NBA legs ran short of their price in "
+                   f"both halves; keep at most {NBA_MAX}")
     return out
 
 
@@ -302,7 +311,7 @@ def sgp_broken(legs):
         out.append(f"rule 45: the same-game slip spans {len(games)} games -- one game only")
     if any(not L.get("id") for L in legs):
         out.append("rule 45: a leg has no game id saved -- save lg and id so the checks run")
-    out += [x for x in broken([dict(L, id=None) for L in legs]) if not x.startswith(("rule 13", "rule 15", "rule 28", "rule 32", "rule 12"))]
+    out += [x for x in broken([dict(L, id=None) for L in legs]) if not x.startswith(("rule 13", "rule 15", "rule 28", "rule 32", "rule 12", "rule 49"))]
     out += [x for x in broken(legs) if x.startswith(("rule 36", "opposite script"))]
     # the mirror (Dec 12 hourly): a game over with a player under bets against its own script too
     for (lg, gid) in sorted(games):

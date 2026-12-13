@@ -133,6 +133,11 @@ have picked it, you shouldn't have added it."
    is weak, check every line on that game (alt spread, puck line, team total, game total, the other side)
    before giving the game up -- and say which line was taken and why.
 
+49. **At most one NBA leg on a ticket** (Dec 13 audit A: every graded script-ticket leg, Nov 26 - Dec 12, 125 legs,
+   split Dec 5). The NBA legs won 18/38 then 14/24 against 21.5 / 17.1 implied -- short in both halves (-3.5 / -3.1
+   legs); NFL legs -0.8 / -1.3 and NHL +0.6 / -0.8 ran about level. The board says the same (rule 48: NBA favourites
+   and NBA props never made money in either half). Coded: ticket_rules.py "rule 49" (more than one NBA leg is flagged).
+
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -913,3 +918,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-13 03:25 ET audit B: NFL alternate spreads/totals vs price on 1,300 games 2021-26 (README): big-favourite buy-downs short both halves (CHI -10.5 62%/63% vs 70%, DET -3.5 70%/64% vs 77%, SEA -4.5 61%/58% vs 71%); dropped from today's draft. candidates.py --lines now tags them BUY-DOWN; test.
 - 2026-12-13 04:25 ET audit D: ran recheck_ticket / live_legs on the Dec 13 slate. live_legs read only ticket_script* + sgp, so the user's ticket_td8.json (8 anytime TDs) printed 'no legs found' -- now every ticket_*.json is tracked (TD legs grade right: Nov 26 ticket re-checked); test. Recheck: Hubbard -190 -> -185, Walker -185 -> -180, Henry -170 -> -165, Irving -155 -> -150 (small, no action).
 - 2026-12-13 05:25 ET audit C/D: slate re-check before the 11:45 build -- recheck on the user's TD ticket told them to 'take off' Hubbard (-190 -> -185, 'now breaks rule 32') though the list was theirs and 7 of 8 legs sit outside the script window by design; the price rules now apply to ticket_script / sgp files only, other tickets get the move; test.
+- 2026-12-13 06:25 ET audit A: re-graded all 125 settled script-ticket legs (live_legs) by league x kind, split Dec 5: NBA short both halves (18/38 vs 21.5, 14/24 vs 17.1); everything else level or split. New rule 49 (one NBA leg per ticket max) coded in ticket_rules.broken (not on the same-game slip); tests.

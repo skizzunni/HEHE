@@ -42,7 +42,7 @@ class TicketRules(unittest.TestCase):
         b = R.broken([{"label": "Jalen Johnson: 25+ Points +136", "kind": "prop", "price": "+136", "id": "1", "lg": "nba"},
                       {"label": "Utah @ LA Over 6.5 +104", "kind": "over", "price": "+104", "id": "2", "lg": "nhl"},
                       {"label": "Bey: 15+ Points -205", "kind": "prop", "price": "-205", "id": "3", "lg": "nba"}])
-        self.assertEqual([x.split(" -- ")[0] for x in b],
+        self.assertEqual([x.split(" -- ")[0] for x in b if not x.startswith("rule 49")],
                          ["rule 28: plus-money leg Jalen Johnson: 25+ Points +136",
                           "rule 28: plus-money leg Utah @ LA Over 6.5 +104"])
 
@@ -65,7 +65,7 @@ class TicketRules(unittest.TestCase):
                       {"label": "Buffalo Sabres ML -210", "kind": "ml", "price": "-210", "id": "5", "lg": "nhl"}])
         self.assertEqual([x.split(" is priced")[0] for x in b if x.startswith("rule 32")],
                          ["rule 32: Tyrese Maxey: 25+ Points -125", "rule 32: New York Islanders ML -178"])
-        self.assertEqual([x for x in b if not x.startswith("rule 32")], ["rule 12: close moneyline Philadelphia 76ers ML -118"])
+        self.assertEqual([x for x in b if not x.startswith(("rule 32", "rule 49"))], ["rule 12: close moneyline Philadelphia 76ers ML -118"])
 
     def test_game_under_and_player_over_contradict(self):
         under = {"label": "CBJ @ NSH Under 5.5 -120", "kind": "under", "id": "7", "lg": "nhl", "price": "-120"}
@@ -92,7 +92,7 @@ class TicketRules(unittest.TestCase):
 
     def test_per_game_cap(self):
         legs = [{"label": f"P{i}: 20+ Points", "kind": "prop", "id": "9", "lg": "nba"} for i in range(3)]
-        self.assertEqual(len(R.broken(legs[:2])), 0)
+        self.assertEqual([x for x in R.broken(legs[:2]) if not x.startswith("rule 49")], [])
         self.assertTrue(R.broken(legs)[0].startswith("rule 13: 3 legs from one nba game"))
 
     def test_folder_skips_one_game_scripts(self):
@@ -461,6 +461,17 @@ class SellNoteTest(unittest.TestCase):
                 dict(label="C", why="a lock"), dict(label="D", why="blocks 2 shots a game")]
         got = R.sell_notes(legs)
         self.assertEqual([x.split(" -- ")[0] for x in got], ["note: Maxey 4+ AST", "note: A", "note: C"])
+
+
+class NbaCapTest(unittest.TestCase):
+    """Rule 49 (Dec 13 audit A): the scripts' NBA legs ran short of their price in both halves."""
+
+    def test_two_nba_legs_flagged_one_is_fine(self):
+        a = {"label": "Curry: 20+ Points -320", "kind": "prop", "price": "-320", "id": "1", "lg": "nba", "player": "Curry"}
+        b = dict(a, label="Maxey: 4+ Assists -320", id="2", player="Maxey")
+        nhl = {"label": "Carolina Hurricanes ML -260", "kind": "ml", "price": "-260", "id": "3", "lg": "nhl"}
+        self.assertFalse([x for x in R.broken([a, nhl]) if x.startswith("rule 49")])
+        self.assertTrue([x for x in R.broken([a, b, nhl]) if x.startswith("rule 49: 2 NBA legs")])
 
 
 if __name__ == "__main__":
