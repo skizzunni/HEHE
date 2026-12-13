@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 03:02 UTC",
+ "built": "2026-12-13 03:07 UTC",
  "cards": [
   {
    "id": "600061401",
@@ -569,7 +569,7 @@
        "lost last fight",
        "age 40"
       ],
-      "price": "-600",
+      "price": "+100",
       "ref": "736.201834870:80736899"
      },
      "b": {
@@ -613,19 +613,19 @@
        "lost 4 of last 5",
        "age 38"
       ],
-      "price": "+400",
+      "price": "-125",
       "ref": "736.201834870:13007856"
      },
      "markets": {
       "distance": [
        [
         "Yes",
-        "-115",
+        null,
         "736.201834866:7156226"
        ],
        [
         "No",
-        "-125",
+        null,
         "736.201834866:7675406"
        ]
       ]
@@ -1510,7 +1510,7 @@
       },
       {
        "text": "King Green vs Jared Gordon: doesn't go the distance",
-       "price": "-125"
+       "price": null
       },
       {
        "text": "Damian Pinas to win vs Chris Ewert",
@@ -1580,6 +1580,14 @@
     {
      "at": "2026-12-13 03:02 UTC",
      "what": "Jared Gordon price +115 -> +400 (drifted: money on his opponent)"
+    },
+    {
+     "at": "2026-12-13 03:07 UTC",
+     "what": "King Green price -600 -> +100 (drifted: money on his opponent)"
+    },
+    {
+     "at": "2026-12-13 03:07 UTC",
+     "what": "Jared Gordon price +400 -> -125 (shortened: money on him)"
     }
    ]
   },
