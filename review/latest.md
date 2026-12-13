@@ -53,7 +53,7 @@ Lessons from losses (short in both halves -- candidates to test, not rules): NCA
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/10 vs 65% stated (2.6% by luck; about 1.9 of 72 teams expected this far behind by chance); NHL Detroit Red Wings 3/11 vs 54% stated (7.2% by luck; about 5.1 of 72 teams expected this far behind by chance); NBA New York Knicks 11/21 vs 69% stated (8.6% by luck; about 6.2 of 72 teams expected this far behind by chance).
 High-chance sweep: 70%+ today 23-10, 21 open; swept 5 of 51 past days (last 2026-12-07) | 80%+ today 13-4, 9 open; swept 18 of 49 past days (last 2026-12-12).
 Back-to-backs, board record so far: NHL on the tired side 7/15 vs 58%, against it 30/44 vs 62%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
-Ladder games, players out or doubtful: Detroit Pistons at Indiana Pacers: Detroit Pistons without Paul Reed, Javonte Green, Jalen Duren, Cade Cunningham, Taurean Prince; Indiana Pacers without Johnny Furphy, Quenton Jackson, Ben Sheppard | Toronto Raptors at Oklahoma City Thunder: Toronto Raptors without Collin Murray-Boyles, Kawhi Leonard, Trayce Jackson-Davis; Oklahoma City Thunder without Isaiah Hartenstein, Jalen Williams, Thomas Sorber, Cason Wallace, Chet Holmgren | New Orleans Pelicans at Sacramento Kings: New Orleans Pelicans without Karlo Matkovic, Bennedict Mathurin; Sacramento Kings without Ben Simmons.
+Ladder games, players out or doubtful: Detroit Pistons at Indiana Pacers: Detroit Pistons without Paul Reed, Javonte Green, Jalen Duren, Cade Cunningham, Taurean Prince; Indiana Pacers without Tyrese Haliburton, Johnny Furphy, Quenton Jackson, Ben Sheppard | Toronto Raptors at Oklahoma City Thunder: Toronto Raptors without Collin Murray-Boyles, Kawhi Leonard, Trayce Jackson-Davis; Oklahoma City Thunder without Isaiah Hartenstein, Jalen Williams, Thomas Sorber, Cason Wallace, Chet Holmgren | New Orleans Pelicans at Sacramento Kings: New Orleans Pelicans without Karlo Matkovic, Bennedict Mathurin; Sacramento Kings without Ben Simmons.
 UFC 2026-12-12: picks (the price favourite) 6-6; close fights (under 60%) 1 of 2; lost: Shanelle Dyer (71%) lost to Angela Hill, Malcolm Wellmaker (59%) lost to John Yannis, Quentin Pasley (77%) lost to Junior Tafa, King Green (66%) lost to Jared Gordon, Sergei Pavlovich (60%) lost to Alex Pereira, Charles Oliveira (60%) lost to Diego Lopes.
 Props priced -2500 or shorter, by half: 203/219 (92.7% vs 87.4% stated, z +2.4) then 212/220 (96.4% vs 87.2% stated, z +4.1) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING locks nba over: 65.4% hit vs 75.5% stated on 78 (by half 23/34 then 28/44, 68% / 64% vs 75% / 76% stated; short in both halves)
@@ -106,7 +106,7 @@ Yesterday (2026-12-12): board 61-27, sweep broken by jpn Vissel Kobe or draw at 
 Locks 0/11 won, 11 open; Best play top 2 (61%) open.
 Safe Locks 0/11 won, 11 open; Winners parlay top 3 (80%) open; Best play top 8 (53%) open.
 Ladder-consistency props (all time): 3731/4518 won (82.6%) vs 86.3% fair, 87.5% price, 83.5% stated on the board (heavy props capped).
-Props 8/11 vs 82.9% claimed.
+Props 9/12 vs 82.5% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): none qualified
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=304), ncaab 0.00 (n=157), ncaaf 0.00 (n=373), nfl 0.00 (n=98), nhl 0.00 (n=347)

@@ -2163,7 +2163,8 @@
   "p": 0.7837,
   "p_fair": null,
   "price": "-575",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "ger:401884706|206114|Goalkeeper Saves|1+": {
   "aid": "206114",
@@ -73444,6 +73445,22 @@
   "price": "-750",
   "status": "open"
  },
+ "nba:401910100|n:andrew nembhard|Pts + Reb + Ast|15+": {
+  "aid": null,
+  "date": "2026-12-13",
+  "edge": 0.1,
+  "gid": "nba:401910100",
+  "imp": 0.9167,
+  "label": "Andrew Nembhard: 15+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "15+",
+  "market": "Pts + Reb + Ast",
+  "name": "Andrew Nembhard",
+  "p": 0.8527,
+  "p_fair": 0.918,
+  "price": "-1100",
+  "status": "open"
+ },
  "nba:401910100|n:ausar thompson|Assists|4+": {
   "aid": null,
   "date": "2026-12-13",
@@ -102183,6 +102200,22 @@
   "name": "Malik Nabers",
   "p": 0.8517,
   "p_fair": 0.7714,
+  "price": "-750",
+  "status": "open"
+ },
+ "nfl:401873121|n:rashid shaheed|Receptions|1+": {
+  "aid": null,
+  "date": "2026-12-13",
+  "edge": -3.1,
+  "gid": "nfl:401873121",
+  "imp": 0.8824,
+  "label": "Rashid Shaheed: 1+ Receptions",
+  "league": "nfl",
+  "line": "1+",
+  "market": "Receptions",
+  "name": "Rashid Shaheed",
+  "p": 0.86,
+  "p_fair": 0.8551,
   "price": "-750",
   "status": "open"
  },
