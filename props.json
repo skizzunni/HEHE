@@ -140729,11 +140729,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Connor McDavid",
   "p": 0.7384,
   "p_fair": null,
   "price": "-385",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892915|n:drake batherson|Shots on Goal|1+": {
   "aid": null,
@@ -140745,11 +140747,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Drake Batherson",
   "p": 0.8416,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892915|n:dylan cozens|Shots on Goal|2+": {
   "aid": null,
@@ -140761,11 +140765,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Dylan Cozens",
   "p": 0.6854,
   "p_fair": null,
   "price": "-280",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892915|n:evan bouchard|Shots on Goal|2+": {
   "aid": null,
@@ -140777,11 +140783,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Evan Bouchard",
   "p": 0.6954,
   "p_fair": null,
   "price": "-295",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892915|n:shane pinto|Shots on Goal|1+": {
   "aid": null,
@@ -140793,11 +140801,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Shane Pinto",
   "p": 0.8535,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892915|n:tim sttzle|Shots on Goal|1+": {
   "aid": null,
@@ -140809,11 +140819,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tim St\u00fctzle",
   "p": 0.871,
   "p_fair": null,
   "price": "-1450",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892916|n:brad marchand|Shots on Goal|1+": {
   "aid": null,
@@ -141427,6 +141439,22 @@
   "p": 0.733,
   "p_fair": null,
   "price": "-370",
+  "status": "open"
+ },
+ "nhl:401892921|n:steven stamkos|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-12",
+  "edge": null,
+  "gid": "nhl:401892921",
+  "imp": 0.9524,
+  "label": "Steven Stamkos: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Steven Stamkos",
+  "p": 0.8726,
+  "p_fair": null,
+  "price": "-2000",
   "status": "open"
  },
  "nhl:401892921|n:vince dunn|Shots on Goal|1+": {
