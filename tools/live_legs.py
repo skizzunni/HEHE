@@ -342,9 +342,19 @@ def slips(folder):
     return out
 
 
+def _slip_files(folder):
+    """The current same-game slip (sgp_long*, newest _vN only). Dec 12: ticket_lines listed the slip but legs()
+    read only ticket_script*, so the slip always printed '0 in, 0 out, 4 to go' whatever the game did."""
+    try:
+        import publish_scripts as P
+        return [os.path.join(folder, n) for n in P.current(folder) if n.startswith("sgp")]
+    except Exception:
+        return []
+
+
 def legs(folder):
     seen, out = set(), []
-    for p in sorted(glob.glob(os.path.join(folder, "ticket_script*.json"))):
+    for p in sorted(glob.glob(os.path.join(folder, "ticket_script*.json"))) + _slip_files(folder):
         try:
             with open(p) as f:
                 rows = json.load(f)

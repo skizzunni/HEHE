@@ -282,5 +282,25 @@ class UserSlips(unittest.TestCase):
         self.assertEqual([x["kind"] for x in L.legs(d)], ["ml", "prop"])
 
 
+class SlipLegsReadTest(unittest.TestCase):
+    def test_current_slip_legs_are_tracked_and_old_versions_are_not(self):
+        # Dec 12: the slip always read '0 in, 0 out, 4 to go' -- legs() never loaded sgp_long*
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            json.dump([dict(label="UNCW ML", lg="ncaab", id="1", kind="ml", team="UNCW")],
+                      open(os.path.join(d, "ticket_script.json"), "w"))
+            json.dump([dict(label="Joel Embiid: Under 20.5 Points", lg="nba", id="2", kind="prop",
+                            player="Joel Embiid", market="Points", side="under", line="20.5")],
+                      open(os.path.join(d, "sgp_long_v4.json"), "w"))
+            json.dump([dict(label="Jalen Suggs: Under 9.5 Points", lg="nba", id="2", kind="prop",
+                            player="Jalen Suggs", market="Points", side="under", line="9.5")],
+                      open(os.path.join(d, "sgp_long_v5.json"), "w"))
+            labels = [x["label"] for x in L.legs(d)]
+        self.assertIn("Jalen Suggs: Under 9.5 Points", labels)
+        self.assertNotIn("Joel Embiid: Under 20.5 Points", labels)
+        self.assertIn("UNCW ML", labels)
+
+
 if __name__ == "__main__":
     unittest.main()
