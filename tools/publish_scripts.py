@@ -421,7 +421,9 @@ def current(folder):
     pregame check -- a superseded ticket and its old Gambly link left on the Scripts tab could be
     bet by mistake)."""
     names = list(ORDER)
-    on_disk = sorted(f for f in os.listdir(folder) if re.fullmatch(r"(?:ticket_script|sgp_long)\w*_v\d+\.json", f)) \
+    on_disk = sorted(f for f in os.listdir(folder) if re.fullmatch(r"(?:ticket_script|sgp_long)\w*_v\d+\.json", f)
+                     # Dec 13: the user's own anytime-TD ticket (ticket_td8.json) had its Gambly link only in chat
+                     or re.fullmatch(r"ticket_td\w*\.json", f)) \
         if os.path.isdir(folder) else []
     names += [f for f in on_disk if f not in names]
     top = {}
@@ -435,6 +437,8 @@ def current(folder):
 def name_of(name):
     if name in NAMES:
         return NAMES[name]
+    if name.startswith("ticket_td"):
+        return "Anytime TD ticket (the list you asked for)"
     b, v = _base(name)
     return f"{NAMES.get(b + '.json', b)}, rebuilt (v{v})" if v > 1 else name
 
@@ -648,6 +652,13 @@ def blocked(folder):
             continue
         # rule 45: the same-game slip is one game by design -- read it with sgp_broken (one game, one
         # script), not the ticket rules (rule 13's two-per-game, rule 32's price band)
+        if n.startswith("ticket_td"):
+            # the list the user asked for (Dec 13: 8 anytime TDs, priced -120..-190 by their choice): the script
+            # rules are not theirs to meet, but every leg must still grade
+            b = ungradable(legs)
+            if b:
+                res[n] = b
+            continue
         rules = ticket_rules.sgp_broken if n.startswith("sgp_") else ticket_rules.broken
         b = rules(legs) + (send_gate.why_flags(legs) if not n.startswith("sgp_") else []) + ungradable(legs)
         if b:

@@ -420,5 +420,22 @@ class WatchNoteTest(unittest.TestCase):
         self.assertIsNone(P.watch_note({"lg": "nba", "id": "3"}, fetch=bad))
 
 
+class TdTicketListedTest(unittest.TestCase):
+    def test_ticket_td_is_published(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "ticket_td8.json"), "w").write("[]")
+            self.assertIn("ticket_td8.json", P.current(d))
+        self.assertIn("Anytime TD", P.name_of("ticket_td8.json"))
+
+    def test_td_ticket_is_not_held_to_the_script_rules(self):
+        import tempfile
+        leg = dict(label="Jaxon Smith-Njigba: anytime TD -120", id="1", lg="nfl", kind="prop", player="Jaxon Smith-Njigba",
+                   stat="TD", market="Anytime Touchdown Scorer", line=1.0, line_text="1+", price="-120")
+        with tempfile.TemporaryDirectory() as d:
+            json.dump([leg], open(os.path.join(d, "ticket_td8.json"), "w"))
+            self.assertEqual(P.blocked(d), {})
+
+
 if __name__ == "__main__":
     unittest.main()
