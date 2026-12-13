@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 03:16 UTC",
+ "built": "2026-12-13 03:22 UTC",
  "cards": [
   {
    "id": "600061401",
@@ -357,7 +357,7 @@
      "id": "401913651",
      "wc": "Flyweight",
      "start": "2026-12-13T02:00Z",
-     "state": "pre",
+     "state": "in",
      "winner": null,
      "a": {
       "name": "Brandon Moreno",
@@ -527,8 +527,8 @@
      "id": "401938585",
      "wc": "Catch Weight",
      "start": "2026-12-13T02:00Z",
-     "state": "in",
-     "winner": null,
+     "state": "post",
+     "winner": "Jared Gordon",
      "a": {
       "name": "King Green",
       "age": 40,
@@ -731,19 +731,19 @@
        "L",
        "L",
        "L",
-       "L",
+       "W",
        "W"
       ],
       "rec": "12-6-0",
       "ko": "5-0",
       "sub": "2-0",
-      "ssl": 63.8,
-      "acc": 36.25,
-      "td": 2.2,
-      "tda": 6.0,
-      "kd": 0,
+      "ssl": 61.8,
+      "acc": 37.91411042944785,
+      "td": 2.4,
+      "tda": 5.4,
+      "kd": 1.0,
       "n": 5,
-      "days_off": 1,
+      "days_off": 239,
       "news": [
        {
         "h": "UFC 318 fight grades: Did Poirier vs. Holloway live up to the hype?",
@@ -758,10 +758,10 @@
         "d": "2024-03-08"
        }
       ],
-      "streak": "L4",
+      "streak": "L3",
       "flags": [
        "lost last fight",
-       "lost 4 of last 5",
+       "lost 3 of last 5",
        "opponent on 5-fight win streak"
       ],
       "price": null,
@@ -781,13 +781,13 @@
       "rec": "11-2-0",
       "ko": "8-0",
       "sub": "0-1",
-      "ssl": 109.33333333333333,
-      "acc": 53.42019543973941,
-      "td": 1.0,
-      "tda": 1.6666666666666667,
+      "ssl": 99.5,
+      "acc": 55.27777777777778,
+      "td": 1.5,
+      "tda": 2.5,
       "kd": 1.0,
       "n": 5,
-      "days_off": 1,
+      "days_off": 253,
       "news": [
        {
         "h": "UFC 335 preview, picks for Oliveira vs. Lopes and Pereira vs. Pavlovich",
@@ -863,22 +863,22 @@
       "age": 27,
       "reach": "74\"",
       "results": [
-       "D",
        "W",
        "L",
        "L",
+       "W",
        "W"
       ],
       "rec": "17-5-1",
       "ko": "4-3",
       "sub": "9-0",
-      "ssl": 15.6,
-      "acc": 37.68115942028986,
-      "td": 2.0,
-      "tda": 4.8,
+      "ssl": 12.4,
+      "acc": 34.44444444444444,
+      "td": 2.4,
+      "tda": 5.2,
       "kd": 0,
       "n": 5,
-      "days_off": 1,
+      "days_off": 148,
       "news": [
        {
         "h": "UFC 314 grades high for an exciting main card and surprising prelims",
@@ -893,7 +893,7 @@
         "d": "2024-12-08"
        }
       ],
-      "streak": "D1",
+      "streak": "W1",
       "flags": [],
       "price": null,
       "ref": null
@@ -1010,22 +1010,22 @@
       "age": 30,
       "reach": "75\"",
       "results": [
-       "W",
        "L",
        "W",
        "L",
-       "L"
+       "L",
+       "W"
       ],
       "rec": "8-6-0",
       "ko": "8-2",
       "sub": "0-3",
-      "ssl": 19.2,
-      "acc": 54.857142857142854,
+      "ssl": 30.8,
+      "acc": 56.0,
       "td": 0.0,
       "tda": 0.0,
-      "kd": 2.0,
+      "kd": 1.0,
       "n": 5,
-      "days_off": 1,
+      "days_off": 190,
       "news": [
        {
         "h": "UFC 325 fight grades: Why Volkanovski vs. Lopes didn't earn an A",
@@ -1040,8 +1040,9 @@
         "d": "2024-08-18"
        }
       ],
-      "streak": "W1",
+      "streak": "L1",
       "flags": [
+       "lost last fight",
        "lost 3 of last 5",
        "opponent on 4-fight win streak"
       ],
