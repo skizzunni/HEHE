@@ -560,5 +560,20 @@ class NflOutListTest(unittest.TestCase):
         self.assertNotIn("QB OUT", C.out_list("1", lambda lg, gid: summ, lg="nba"))
 
 
+class NflHistTest(unittest.TestCase):
+    rows = ([[2022, 9.5, 14, 44.0, 40]] * 8 + [[2022, 9.5, 2, 44.0, 50]] * 4
+            + [[2025, 9.5, 10, 44.0, 38]] * 9 + [[2025, 9.5, -3, 44.0, 52]] * 3)
+
+    def test_spread_and_total_by_half(self):
+        main = {"Detroit Lions": -9.5, "Tennessee Titans": 9.5}
+        s = C.nfl_hist("spread", "Detroit Lions", None, -3.5, "-330", main, 44.0, rows=self.rows)
+        self.assertIn("2021-23 8/12 67% | 2024-26 9/12 75%", s)
+        self.assertIn("SHORT BOTH", s)                                 # 77% implied
+        u = C.nfl_hist("total", None, "under", 47.5, "-150", main, 44.0, rows=self.rows)
+        self.assertIn("AHEAD BOTH", u)                                 # 8/12 then 9/12 vs 60%
+        self.assertEqual(C.nfl_hist("spread", "Nobody", None, 3.5, "-200", main, 44.0, rows=self.rows), "")
+        self.assertEqual(C.nfl_hist("spread", "Detroit Lions", None, -3.5, "-330", main, 44.0, rows=self.rows[:5]), "")
+
+
 if __name__ == "__main__":
     unittest.main()

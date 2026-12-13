@@ -633,6 +633,56 @@ def peer_note(memo={}):
     return peers
 
 
+_HIST = None
+
+
+def _hist_rows():
+    global _HIST
+    if _HIST is None:
+        try:
+            with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data",
+                                   "nfl_lines_history.json")) as f:
+                _HIST = json.load(f)["rows"]
+        except (OSError, ValueError, KeyError):
+            _HIST = []
+    return _HIST
+
+
+def nfl_hist(kind, team, side, line, price, main, main_total, rows=None):
+    """' (HIST: 2021-23 a/b x% | 2024-26 c/d y% vs z% implied)' for an NFL alt spread or alt game total: how often
+    games with the same closing spread (+-1) or total (+-2) cleared this line, by half (README 2026-12-13: FanDuel
+    prices these about right; a line ahead in BOTH halves is worth a look, one short in both is not a leg)."""
+    rows = _hist_rows() if rows is None else rows
+    try:
+        line, p = float(line), _price(price)
+    except (TypeError, ValueError):
+        return ""
+    if not rows or p is None:
+        return ""
+    imp = -p / (-p + 100) if p < 0 else 100 / (p + 100)
+    if kind == "spread" and main.get(team) is not None:
+        m = float(main[team])
+        fav = m < 0
+        sel = lambda r: abs(r[1] - abs(m)) <= 1.0
+        hit = lambda r: (r[2] if fav else -r[2]) > -line
+    elif kind == "total" and main_total is not None and side in ("over", "under"):
+        d = line - float(main_total)
+        sel = lambda r: r[3] is not None and abs(r[3] - float(main_total)) <= 2.0
+        hit = lambda r: (r[4] > r[3] + d) if side == "over" else (r[4] < r[3] + d)
+    else:
+        return ""
+    parts, rates = [], []
+    for name, seasons in (("2021-23", (2021, 2022, 2023)), ("2024-26", (2024, 2025, 2026))):
+        g = [r for r in rows if r[0] in seasons and sel(r)]
+        if len(g) < 10:
+            return ""
+        w = sum(hit(r) for r in g)
+        rates.append(w / len(g))
+        parts.append(f"{name} {w}/{len(g)} {w / len(g):.0%}")
+    tag = " AHEAD BOTH" if min(rates) > imp else " SHORT BOTH" if max(rates) < imp else ""
+    return f" (HIST: {' | '.join(parts)} vs {imp:.0%} implied{tag})"
+
+
 def buy_down(lg, kind, team, line, main):
     """' (BUY-DOWN ...)' for an NFL alternate spread that takes 3+ points off a favourite of 6.5+, else ''.
     README 2026-12-13 (1,300 NFL games, 2021-23 vs 2024-26): -16.5 bought to -10.5 (-235, 70%) covered 62% / 63%,
@@ -681,8 +731,10 @@ def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None, note_fn=None)
         except Exception:
             alts = []
         main = {t: v[0] for t, v in (r.get("spread") or {}).items()}
+        mtot = ((r.get("total") or {}).get("over") or [None])[0]
         for kind, _team, side, _line, _ref, price, where in alts:
-            found.append((price, f"{where} {price}" + buy_down(lg, kind, _team, _line, main),
+            found.append((price, f"{where} {price}" + buy_down(lg, kind, _team, _line, main)
+                          + (nfl_hist(kind, _team, side, _line, price, main, mtot) if lg == "nfl" else ""),
                           kind == "total" and side == "over"))
         keep = []
         for price, text, game_over in found:
