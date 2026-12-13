@@ -11282,6 +11282,28 @@
    "tip": "5:00 PM",
    "venue": "FanDuel"
   },
+  "nba:401910100|sure": {
+   "id": "nba:401910100",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "+116",
+     "stake_share": 0.4722,
+     "team": "Detroit Pistons",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "-107",
+     "stake_share": 0.5278,
+     "team": "Indiana Pacers",
+     "venue": "Kalshi"
+    }
+   ],
+   "match": "DET @ IND",
+   "profit": 0.0199,
+   "seen": "2026-12-13T20:20:27+00:00"
+  },
   "nba:401910101|{\"line\": -11.5, \"t\": \"spread\", \"team\": \"Houston Rockets\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
@@ -29638,6 +29660,26 @@
    "prob": 0.3602,
    "seen": "2026-11-23T18:24:47+00:00",
    "status": "won",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910100:away": {
+   "ev": 0.0221,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0221,
+     "fair": 0.4732,
+     "id": "nba:401910100",
+     "price": "+116",
+     "side": "away",
+     "spec": null,
+     "team": "Detroit Pistons"
+    }
+   ],
+   "payout": 2.16,
+   "prob": 0.4732,
+   "seen": "2026-12-13T20:20:27+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
