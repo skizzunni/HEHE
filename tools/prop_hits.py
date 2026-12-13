@@ -168,6 +168,12 @@ def report(lg, name, stat, line, price=None, under=False, get=_get, floor=False)
             # rule 27 (Dec 6 board audit): NBA assists overs priced -150 to -400 hit 71% then 71%
             # against 77% then 78% implied, short in both date halves
             s += " -- THIN: NBA assists overs run short of their price (LESSONS rule 27), needs last 10 10+ points above it"
+        if (lg == "nfl" and "Touchdowns" in stat and not under and line < 1 and implied(price) >= 0.40
+                and h / n < implied(price)):
+            # Dec 13 hourly (data/td_history.json, 254 graded anytime TDs at 40%+ implied, split Nov 8): a scorer
+            # whose season TD rate sat under the price hit 20/45 then 26/59 (44% / 44% vs 51% / 52%) -- short
+            # both halves; at or above it ran level (28/52 then 39/73)
+            s += f" -- TD RATE UNDER PRICE: scored in {h / n:.0%} of games vs {implied(price):.0%} implied (Dec 13 study)"
     if price is not None and n < SMALL:
         # rule 29 (Dec 6: McCarthy U1.5 TDs "7/7" at -265 threw 2): a short log can't show room over the price
         s += f" -- SMALL SAMPLE: {n} games in his log, a check needs {SMALL}+ (LESSONS rule 29)"

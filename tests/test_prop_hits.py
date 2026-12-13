@@ -286,5 +286,28 @@ class LabelOnlyTest(unittest.TestCase):
         self.assertEqual(H.flagged(out), out)
 
 
+class TdRateTest(unittest.TestCase):
+    """Dec 13: anytime-TD scorers whose season TD rate sat under the price ran short both halves."""
+
+    def run_with(self, vals, price):
+        get = lambda url: ({"items": [{"id": "7", "displayName": "Some Back", "league": "nfl"}]}
+                           if "search" in url else LOG)
+        orig = H.values
+        try:
+            H.values = lambda log, stat: [("d", v) for v in vals]
+            return H.report("nfl", "Some Back", "rushingTouchdowns+receivingTouchdowns", "0.5", price, get=get)
+        finally:
+            H.values = orig
+
+    def test_flags_rate_under_price(self):
+        s = self.run_with([1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0], "-150")     # 5/12 = 42% vs 60%
+        self.assertIn("TD RATE UNDER PRICE", s)
+        self.assertTrue(H.flagged([s]))
+
+    def test_rate_over_price_and_long_prices_pass(self):
+        self.assertNotIn("TD RATE", self.run_with([1] * 11 + [0], "-150"))
+        self.assertNotIn("TD RATE", self.run_with([1, 0, 0, 0] * 3, "+250"))  # under 40% implied: not studied
+
+
 if __name__ == "__main__":
     unittest.main()
