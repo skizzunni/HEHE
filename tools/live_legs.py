@@ -352,9 +352,17 @@ def _slip_files(folder):
         return []
 
 
+def _extra_tickets(folder):
+    """Other sent tickets in the folder (ticket_td8.json, ticket_td.json ...). Dec 13 audit D: the user's 8-leg
+    anytime-TD ticket was saved as ticket_td8.json and live_legs printed 'no legs found' for the slate."""
+    return [p for p in sorted(glob.glob(os.path.join(folder, "ticket_*.json")))
+            if not os.path.basename(p).startswith("ticket_script")]
+
+
 def legs(folder):
     seen, out = set(), []
-    for p in sorted(glob.glob(os.path.join(folder, "ticket_script*.json"))) + _slip_files(folder):
+    for p in (sorted(glob.glob(os.path.join(folder, "ticket_script*.json"))) + _slip_files(folder)
+              + _extra_tickets(folder)):
         try:
             with open(p) as f:
                 rows = json.load(f)

@@ -302,5 +302,18 @@ class SlipLegsReadTest(unittest.TestCase):
         self.assertIn("UNCW ML", labels)
 
 
+class ExtraTicketTest(unittest.TestCase):
+    def test_other_ticket_files_are_tracked(self):
+        # Dec 13 audit D: the user's ticket_td8.json printed 'no legs found'
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            json.dump([dict(label="James Cook: anytime TD -150", lg="nfl", id="9", kind="prop", player="James Cook",
+                            stat="TD", market="Anytime Touchdown Scorer", line=1.0, line_text="1+", price="-150")],
+                      open(os.path.join(d, "ticket_td8.json"), "w"))
+            labels = [x["label"] for x in L.legs(d)]
+        self.assertEqual(labels, ["James Cook: anytime TD -150"])
+
+
 if __name__ == "__main__":
     unittest.main()
