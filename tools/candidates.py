@@ -493,6 +493,12 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
         away, home = r["game"].split(" @ ")
         for team, (price, _ref) in r["ml"].items():
             p = _price(price)
+            if p is not None and r["lg"] in ("nhl", "nfl") and JUST_OUT <= p < T.FILLER:
+                # Dec 13: CAR -420 vs BOS (an NHL home favourite, rule 48's best group) dropped off the list in
+                # silence 20 cents past -400 -- name it so the build re-checks the price before giving it up
+                out.append((r["lg"], r["game"], f"JUST OUT: {team} ML {price} -- {abs(p - T.FILLER):g} cents past "
+                            f"{T.FILLER:g} (rule 15); re-check at the build, and its puck line / alt lines in --lines"))
+                continue
             if p is None or not (T.FILLER <= p <= T.MID):
                 continue
             note = near_edge(price) + rule48_tag(r["lg"], p, home=(team == home))
@@ -631,6 +637,9 @@ def buy_down(lg, kind, team, line, main):
         return (f" (BUY-DOWN: {m:+g} bought to {line:+g} -- big-favourite buy-downs covered under their price in "
                 f"both halves, README 2026-12-13; needs a game reason)")
     return ""
+
+
+JUST_OUT = -450
 
 
 def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None, note_fn=None):
@@ -780,7 +789,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
             gone = sorted(set(before) - {g for _, g, _ in found})
             for g in gone:
                 print(f"## {g}: LEFT THE WINDOW since the earlier run (was {before[g][0]} ML {before[g][1]})")
-        print(f"{sum(not x.startswith('OFF:') for _, _, x in found)} moneyline(s) in the window")
+        print(f"{sum(not x.startswith(('OFF:', 'JUST OUT:')) for _, _, x in found)} moneyline(s) in the window")
         if "--passed" in argv:          # the build's passes, for the daily review to grade
             out_ = argv[argv.index("--passed") + 1]
             P = passed_list(found, day)

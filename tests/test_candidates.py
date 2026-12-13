@@ -536,5 +536,16 @@ class BuyDownTest(unittest.TestCase):
         self.assertEqual(C.buy_down("nba", "spread", "Detroit Lions", -3.5, main), "")
 
 
+class JustOutTest(unittest.TestCase):
+    def test_nhl_favourite_just_past_400_is_named(self):
+        rows = lambda d: [dict(lg="nhl", game="Boston Bruins @ Carolina Hurricanes",
+                               ml={"Carolina Hurricanes": ["-420", "r"], "Boston Bruins": ["+320", "r"]}),
+                          dict(lg="nba", game="A @ B", ml={"B": ["-430", "r"]})]
+        got = C.ml_candidates("2026-12-13", rows_fn=rows, ids_fn=lambda lg, d: {})
+        self.assertEqual([x[2][:40] for x in got], ["JUST OUT: Carolina Hurricanes ML -420 --"])
+        far = lambda d: [dict(lg="nhl", game="X @ Y", ml={"Y": ["-600", "r"]})]
+        self.assertEqual(C.ml_candidates("2026-12-13", rows_fn=far, ids_fn=lambda lg, d: {}), [])
+
+
 if __name__ == "__main__":
     unittest.main()
