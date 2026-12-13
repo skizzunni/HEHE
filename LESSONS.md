@@ -355,12 +355,14 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - **What happened:** Hubbard (3), Henry, Coleman (a 4-yard TD with the game late) scored; McCaffrey, Smith-Njigba and Cook still to play at the check.
   Walker: 19 carries, 59 yards (3.1 a carry), 3 catches; KC's two TDs were Mahomes passes (Kelce, Cyrus Allen) in a 30-20 loss at CIN.
   Irving: 17 carries, 48 yards (2.8), 4 catches for 10; TB's five TDs were four Mayfield passes and a fumble return in a 33-32 win at BAL.
-- **What broke:** both backs were stuffed (under 3.1 a carry) and their teams scored through the air at the goal line. The README's
-  anytime-TD study already said these prices run short (44% season rate vs 51-52% implied, both halves; price-band re-run today: no band
-  ahead in both halves) -- an 8-leg TD list needs 8 of 8 from legs that each run a few points short of their price.
-- **What changes:** to build (not yet in the tools): a TD-list leg should show the back's goal-line share (carries inside the 5, from
-  play-by-play), not only his season TD rate; a back whose team throws its short TDs (KC, TB here) is a pass-catcher risk and named as such. The list is still the
-  user's call; the shortfall is stated with it.
+- **What broke:** both backs were stuffed (under 3.1 a carry) and their teams scored through the air today. The goal-line check
+  (tools/goal_line.py, added after this) says the picks were not wrong on role: Walker had 50% of KC's plays inside the 5 this season
+  (15 carries, 6 TDs; KC 7 rushing / 6 passing TDs from there), Irving 33% of TB's (9 carries, 5 TDs). The real problem is the price:
+  the README's anytime-TD study says these run short (44% season rate vs 51-52% implied, both halves; today's price-band re-run: no
+  band ahead in both halves), and an 8-leg list needs 8 of 8.
+- **What changes:** every TD-list leg now gets its team's goal-line split from tools/goal_line.py (who gets the carries and targets inside
+  the 5, and whether the team runs or throws its short TDs), shown with the leg. The list is still the user's call; the price shortfall
+  is stated with it.
 
 ### 2026-12-12, daily ticket: Tyrese Maxey 4+ assists -320 (lost, 2 assists; PHI lost 100-118 to ORL)
 - **What we said:** 4+ in all 24 games, worst of the last 10 was 4 -- the STRICT floor; "he runs Philly's offense".
@@ -944,3 +946,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-13 15:40 ET build: no second ticket A (user's one all-day ticket stands; SF inactives Cooks/Cowing, Deebo and Evans active, SF -238). Slip B on BUF@GB SNF: the passing-under script failed every log check (Allen/Love/WR unders all SHORT, averages over the lines) and was dropped; built the Bills ground script instead -- Cook 70+ rush, Allen U1.5 pass TDs, Shakir 25+ rec, BUF +3.5, GB team total U27.5 (gate: one line per player, no game under with player overs). Link I6bv50RVpUy5PWLdVbhMKQ.
 - 2026-12-13 15:55 ET hourly: gambly_link asks for team totals from the leg's fields ('<Team> Team Total Under N'), since the slip-B label order came back 'not on the slip'; test. Ticket A: ATL@CLE 27-13 with 0:59 left (Under 46.5); LAR@SF kicking off.
 - 2026-12-13 16:55 ET hourly: post-mortem for the TD ticket (Walker 59 yds / Irving 48 yds, no TD; KC and TB scored through the air); Coleman scored late, Hubbard x3, Henry. Ticket A: ATL@CLE Under 46.5 won (27-13 final, 40); SF and BUF@GB to play.
+- 2026-12-13 17:10 ET: tools/goal_line.py (team goal-line usage from ESPN play-by-play: carries/targets/TDs inside the 5) + tests; TD post-mortem corrected with it (Walker 50% of KC's inside-5 plays, Irving 33% -- role was right, the price is the shortfall). BUF: Allen 9 / Cook 7 of BUF's 19 rushing TDs from inside the 5, 2 passing -- fits slip B's Allen U1.5 pass TDs.
