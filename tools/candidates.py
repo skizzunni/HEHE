@@ -460,13 +460,17 @@ def b2b_note(team, opp, last):
     return f" (BACK-TO-BACK: {'; '.join(bits)})" if bits else ""
 
 
-def rule48_tag(lg, p):
+def rule48_tag(lg, p, home=None):
     """' (RULE 48: ...)' when a moneyline falls in a group that made money at its own price in both date halves
     of 4,074 settled board picks (README 2026-12-13), '' otherwise. NBA and college basketball favourites did not."""
     if p is None:
         return ""
     if lg == "nhl" and -399 <= p <= -186:
-        return " (RULE 48: NHL favourites at -186..-399 made money both halves, 87/111 +13.2u)"
+        # Dec 13 hourly split by side: home 13/17 +1.8u then 33/41 +5.9u (both halves); road 5/10 -2.7u then
+        # 14/17 +3.1u (one half) -- the home side carries the group
+        if home is False:
+            return " (RULE 48 group, but NHL ROAD favourites split: 5/10 -2.7u then 14/17 +3.1u -- needs a game reason)"
+        return " (RULE 48: NHL favourites at -186..-399 made money both halves, 87/111 +13.2u; home 46/58 +7.7u)"
     if lg == "nfl" and -249 <= p <= -186:
         return " (RULE 48: NFL favourites at this price level with the price both halves)"
     if lg == "ncaaf" and -149 <= p <= -100:
@@ -489,7 +493,7 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
             p = _price(price)
             if p is None or not (T.FILLER <= p <= T.MID):
                 continue
-            note = near_edge(price) + rule48_tag(r["lg"], p)
+            note = near_edge(price) + rule48_tag(r["lg"], p, home=(team == home))
             if venues and r["lg"] in ESPN_SPORT:
                 vk = "v:" + r["lg"]
                 if vk not in ids:

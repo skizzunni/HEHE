@@ -510,6 +510,8 @@ class Rule48TagTest(unittest.TestCase):
         self.assertIn("RULE 48", C.rule48_tag("ncaaf", -120))
         self.assertIn("not a rule-48 group", C.rule48_tag("nba", -250))
         self.assertEqual(C.rule48_tag("nhl", None), "")
+        self.assertIn("ROAD favourites split", C.rule48_tag("nhl", -220, home=False))
+        self.assertIn("home 46/58", C.rule48_tag("nhl", -220, home=True))
 
 
 if __name__ == "__main__":
