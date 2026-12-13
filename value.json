@@ -11178,6 +11178,23 @@
    "tip": "6:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910103|away|FanDuel": {
+   "dec": 1.6757,
+   "ev": 0.0125,
+   "fair": 0.6042,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910103",
+   "kind": "value",
+   "league": "nba",
+   "match": "NO @ SAC",
+   "price": "-148",
+   "seen": "2026-12-13T01:27:10+00:00",
+   "side": "away",
+   "start": "2026-12-14T02:00Z",
+   "team": "New Orleans Pelicans",
+   "tip": "9:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401937079|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Atlanta Hawks\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
@@ -12507,6 +12524,7 @@
     "team": "Miami Hurricanes"
    },
    "start": "2026-12-12T22:30Z",
+   "status": "lost",
    "team": "Miami Hurricanes +1.5",
    "tip": "5:30 PM",
    "venue": "FanDuel"
@@ -12530,6 +12548,7 @@
     "t": "over"
    },
    "start": "2026-12-12T22:30Z",
+   "status": "won",
    "team": "over 154.5",
    "tip": "5:30 PM",
    "venue": "Kalshi"

@@ -16641,7 +16641,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-13T01:21:32+00:00",
+      "checked_at": "2026-12-13T01:26:45+00:00",
       "conf": 69,
       "dc": false,
       "gate": {
@@ -16653,10 +16653,10 @@
       "match": "VAN @ LA",
       "pick": "Los Angeles Kings",
       "price": "-258",
-      "price_at": "2026-12-13T01:21:13+00:00",
+      "price_at": "2026-12-13T01:26:17+00:00",
       "price_market": "moneyline",
       "price_ref": "35175578:0ML87651015_1",
-      "prob_at": "2026-12-13T01:21:13+00:00",
+      "prob_at": "2026-12-13T01:26:17+00:00",
       "rank": 4,
       "ready": false,
       "reason": "awaiting confirmed goalies (1 of 2)",
@@ -16664,7 +16664,7 @@
       "start": "2026-12-13T03:00Z"
      },
      "dc": false,
-     "fp": "a2ab7982529f",
+     "fp": "32f39629dbdb",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed goalies (1 of 2)"
@@ -16701,10 +16701,15 @@
        "event": "news",
        "t": "2026-12-12T21:29:16+00:00",
        "what": "awaiting confirmed goalies (1 of 2)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-13T01:26:45+00:00",
+       "what": "awaiting confirmed goalies (1 of 2)"
       }
      ],
      "match": "VAN @ LA",
-     "news_at": "2026-12-12T21:29:16+00:00",
+     "news_at": "2026-12-13T01:26:45+00:00",
      "pick": "Los Angeles Kings",
      "price": "-265",
      "price_at": "2026-12-12T12:59:48+00:00",
@@ -16783,7 +16788,7 @@
     "fra": "2026-12-12T18:58:43+00:00",
     "ger": "2026-12-12T14:11:32+00:00",
     "ita": "2026-12-12T18:58:43+00:00",
-    "mls": "2026-12-12T16:13:14+00:00",
+    "mls": "2026-12-13T01:26:45+00:00",
     "nba": "2026-12-12T14:11:32+00:00"
    },
    "candidate_observations": {
@@ -16795,7 +16800,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-13T01:21:32+00:00",
+      "checked_at": "2026-12-13T01:26:45+00:00",
       "conf": 77,
       "dc": true,
       "gate": {
@@ -16807,10 +16812,10 @@
       "match": "VVN @ YOK",
       "pick": "Yokohama F. Marinos or draw",
       "price": "-475",
-      "price_at": "2026-12-13T01:16:28+00:00",
+      "price_at": "2026-12-13T01:26:43+00:00",
       "price_market": "double_chance",
       "price_ref": "736.201140539:22974676",
-      "prob_at": "2026-12-13T01:21:13+00:00",
+      "prob_at": "2026-12-13T01:26:22+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -16828,7 +16833,7 @@
      "match": "VVN @ YOK",
      "pick": "Yokohama F. Marinos or draw",
      "price": "-475",
-     "price_at": "2026-12-13T01:16:28+00:00",
+     "price_at": "2026-12-13T01:26:43+00:00",
      "price_market": "double_chance",
      "price_ref": "736.201140539:22974676",
      "side": "home",
@@ -16843,41 +16848,48 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-13T01:21:32+00:00",
+      "checked_at": "2026-12-13T01:26:45+00:00",
       "conf": 82,
       "dc": true,
       "gate": {
-       "ok": false,
-       "what": "awaiting confirmed XIs"
+       "ok": true,
+       "what": "both XIs confirmed"
       },
       "id": "mls:401938810",
       "league": "mls",
       "match": "STL @ VAN",
       "pick": "Vancouver Whitecaps or draw",
       "price": "-700",
-      "price_at": "2026-12-13T01:16:28+00:00",
+      "price_at": "2026-12-13T01:26:43+00:00",
       "price_market": "double_chance",
       "price_ref": "736.201269980:13130798",
-      "prob_at": "2026-12-13T01:21:13+00:00",
+      "prob_at": "2026-12-13T01:26:17+00:00",
       "rank": null,
       "ready": false,
-      "reason": "awaiting confirmed XIs",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-13T02:00Z"
      },
      "dc": true,
-     "fp": "33649fed3d46",
+     "fp": "0208cd7a70ec",
      "gate": {
-      "ok": false,
-      "what": "awaiting confirmed XIs"
+      "ok": true,
+      "what": "both XIs confirmed"
      },
      "id": "mls:401938810",
      "league": "mls",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-13T01:26:45+00:00",
+       "what": "both XIs confirmed"
+      }
+     ],
      "match": "STL @ VAN",
-     "news_at": "2026-12-12T16:13:14+00:00",
+     "news_at": "2026-12-13T01:26:45+00:00",
      "pick": "Vancouver Whitecaps or draw",
      "price": "-700",
-     "price_at": "2026-12-13T01:16:28+00:00",
+     "price_at": "2026-12-13T01:26:43+00:00",
      "price_market": "double_chance",
      "price_ref": "736.201269980:13130798",
      "side": "home",
@@ -16885,20 +16897,22 @@
      "tip": "9:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nhl"
+   ],
    "news": {
     "nba": "2026-12-12T21:39:30+00:00",
-    "nhl": "2026-12-12T23:51:39+00:00"
+    "nhl": "2026-12-13T01:26:45+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-12T14:21:55+00:00",
     "best_ceiling": 1.811,
-    "checks": 146,
-    "last": "2026-12-13T01:21:32+00:00",
+    "checks": 147,
+    "last": "2026-12-13T01:26:45+00:00",
     "max_ready": 11,
     "reasons": {
-     "awaiting confirmed XIs": 950,
-     "awaiting this game's price after its lineup/news change": 28,
+     "awaiting confirmed XIs": 951,
+     "awaiting this game's price after its lineup/news change": 29,
      "injury report not fetched or game summary unverifiable": 1
     }
    }
