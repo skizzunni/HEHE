@@ -337,6 +337,38 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-12, daily ticket: Tyrese Maxey 4+ assists -320 (lost, 2 assists; PHI lost 100-118 to ORL)
+- **What we said:** 4+ in all 24 games, worst of the last 10 was 4 -- the STRICT floor; "he runs Philly's offense".
+- **What happened:** Maxey scored 29 on 15-of-18 free throws in 34 minutes and had 2 assists. VJ Edgecombe (6) and
+  Embiid (5) handled the passing; PHI trailed by 20+ late. Curry 20+ hit (24), YSU and UNCW won: 3 of 4, lost on the
+  "safest" leg.
+- **What broke:** a 24-for-24 streak was read as a floor. Assists depend on teammates making shots (PHI 41%, 9 of 29
+  threes) and on who brings the ball up; with Edgecombe handling and Maxey hunting fouls, the role the streak rested
+  on changed for one night. The board's own study already said floor legs at -186..-400 are priced fairly, not an
+  edge (README 2026-12-11: about 1 in 4 still misses).
+- **What changes:** no new rule -- the rule already says it; the change is how it is told to the user. A floor
+  leg is never called "safe" or "strict" in chat: it is a -320 bet that misses about one night in four.
+
+### 2026-12-12, same-game slip v5 (ORL @ PHI unders): 1 of 4 (Wagner u1.5 threes won)
+- **What we said:** a slow game (Orlando unders 14 of 22, total dropping 215.5 -> 212.5); Orlando's guards
+  quiet in slow games.
+- **What happened:** 218 points (ORL 118 on 29 assists, 16 of 39 threes). Suggs 22 points on 5 of 12 threes,
+  Caldwell-Pope 3 threes; Wagner did not attempt a three.
+- **What broke:** every leg leaned on one read (slow game). When Orlando shot 41% from three the whole slip went
+  together -- correlated legs are a single bet, which is the point of a same-game slip and also why it pays +677.
+- **What changes:** the slip stays labelled a long shot, never a pick to count on (user, Dec 12: stop selling).
+
+### 2026-12-12, UFC 335 legs after Dyer: Wellmaker no-distance, Montague distance, Pasley, King Green no-distance
+- **What happened:** Yannis-Wellmaker went the full 15 minutes (Yannis by decision); Cavalcanti-Montague ended in
+  round 2 (Montague by KO); Pasley was knocked out by Tafa in round 1; Green-Gordon went the distance (Gordon by
+  decision). Conceicao, Haddon, Ewing, Pinas and Moreno won; Padilla-Hooper had no winner (low blow).
+- **What broke:** the distance/no-distance plays were made on finish rates in bands the study had already flagged
+  as weak (Wellmaker 15%, the 10-20% band 2/7 on the board), and Pasley's "Strong" rested on Tafa's losses to
+  better fighters -- the same error as Dyer. Three of the five losers were method/distance plays, not winners.
+- **What changes:** rule 47 (price + a win over the opponent's level). The 10-20% stopped band for no-distance
+  plays is now 2 of 8 on the board with Wellmaker -- still too few fights for a tested rule, so ufc_middle keeps
+  noting it; a leg that draws that note needs another reason or it is not played.
+
 ### 2026-12-12, UFC 335 card link (13 legs): Shanelle Dyer to win vs Angela Hill (lost, unanimous decision 28-29 x3)
 - **What we said:** "Strong: 25 and never stopped vs a 41-year-old Hill who has lost 3 of 5."
 - **What happened:** Hill won all three rounds on all three cards, 29-28. No knockdown and no finish: Dyer's
