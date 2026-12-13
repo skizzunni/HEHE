@@ -616,6 +616,23 @@ def peer_note(memo={}):
     return peers
 
 
+def buy_down(lg, kind, team, line, main):
+    """' (BUY-DOWN ...)' for an NFL alternate spread that takes 3+ points off a favourite of 6.5+, else ''.
+    README 2026-12-13 (1,300 NFL games, 2021-23 vs 2024-26): -16.5 bought to -10.5 (-235, 70%) covered 62% / 63%,
+    -9.5 to -3.5 (-330, 77%) 70% / 64%, -8.5 to -4.5 (-250, 71%) 61% / 58% -- short of the price both halves."""
+    m = main.get(team)
+    if lg != "nfl" or kind != "spread" or m is None or line is None:
+        return ""
+    try:
+        m, line = float(m), float(line)
+    except (TypeError, ValueError):
+        return ""
+    if m <= -6.5 and line - m >= 3:
+        return (f" (BUY-DOWN: {m:+g} bought to {line:+g} -- big-favourite buy-downs covered under their price in "
+                f"both halves, README 2026-12-13; needs a game reason)")
+    return ""
+
+
 def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None, note_fn=None):
     """Every non-moneyline game line inside -186..-400 (Dec 9, user: "think about all lines"): the main
     spread and total, alternate spreads and totals, and team totals, from FanDuel. Rule 34 (no NBA
@@ -643,8 +660,10 @@ def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None, note_fn=None)
             alts = alts_fn(g) if g else []
         except Exception:
             alts = []
+        main = {t: v[0] for t, v in (r.get("spread") or {}).items()}
         for kind, _team, side, _line, _ref, price, where in alts:
-            found.append((price, f"{where} {price}", kind == "total" and side == "over"))
+            found.append((price, f"{where} {price}" + buy_down(lg, kind, _team, _line, main),
+                          kind == "total" and side == "over"))
         keep = []
         for price, text, game_over in found:
             p = _price(price)

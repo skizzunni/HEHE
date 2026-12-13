@@ -523,5 +523,18 @@ class CollegeAliasDec13Test(unittest.TestCase):
         self.assertEqual(C._match_game(ids, "New Orleans Pelicans", "Sacramento Kings"), "3")
 
 
+class BuyDownTest(unittest.TestCase):
+    """Dec 13: big NFL favourites' alt spreads bought down covered under their price both halves (README)."""
+
+    def test_tags(self):
+        main = {"Detroit Lions": -9.5, "Tennessee Titans": 9.5, "Buffalo Bills": -2.5}
+        self.assertIn("BUY-DOWN", C.buy_down("nfl", "spread", "Detroit Lions", -3.5, main))
+        self.assertEqual(C.buy_down("nfl", "spread", "Detroit Lions", -7.5, main), "")      # only 2 points
+        self.assertEqual(C.buy_down("nfl", "spread", "Buffalo Bills", 3.5, main), "")       # small favourite
+        self.assertEqual(C.buy_down("nfl", "spread", "Tennessee Titans", 14.5, main), "")   # the dog
+        self.assertEqual(C.buy_down("nfl", "total", "Detroit Lions", -3.5, main), "")
+        self.assertEqual(C.buy_down("nba", "spread", "Detroit Lions", -3.5, main), "")
+
+
 if __name__ == "__main__":
     unittest.main()
