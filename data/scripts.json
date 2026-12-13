@@ -1,6 +1,6 @@
 {
  "day": "12-13",
- "built": "2026-12-13 16:53 UTC",
+ "built": "2026-12-13 20:40 UTC",
  "tickets": [
   {
    "name": "Script ticket, rebuilt",
@@ -22,11 +22,11 @@
      "label": "Atlanta Falcons @ Cleveland Browns Alternate Total Points: Under 46.5",
      "price": "-390",
      "result": "",
-     "note": "",
+     "note": "so far: CLE 27, ATL 6 (3:47 - 4th Quarter, CLE 27 - ATL 6)",
      "why": "The main total is 37.5, so this gives 9 points of room in the lowest-total game of the day. Games closing near 37.5 stayed under 46.5 in 82% then 79% of games (2021-23, 2024-26) against 80% priced. Risk: one defensive or return touchdown in a game this low can swing it; the price sits at the -400 limit",
      "watch": {
       "where": "CBS",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873110/falcons-browns",
+      "url": "https://www.espn.com/nfl/game?gameId=401873110",
       "free": true
      }
     },
@@ -79,6 +79,149 @@
    "gambly_at": "2026-12-13 16:53 UTC"
   },
   {
+   "name": "Big-payout same-game slip (long shot), rebuilt (v3)",
+   "game": "BUF @ GB, Sun 8:20 PM ET",
+   "pays": "5.8",
+   "legs": [
+    {
+     "label": "James Cook: 70+ Rushing Yards",
+     "price": "-330",
+     "result": "",
+     "note": "",
+     "why": "the ground script in 26F and gusts: 70+ in 10 of 12 (9 of last 10), bad night 75, avg 102.5",
+     "fd": "736.201403336:42291310",
+     "cushion": "bad night 75, line needs 70 -- NO CUSHION",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
+      "free": true
+     }
+    },
+    {
+     "label": "Josh Allen: Under 1.5 Passing Touchdowns",
+     "price": "-160",
+     "result": "",
+     "note": "",
+     "why": "same script: Cook takes the goal-line work; Allen 1 or fewer passing TDs in 7 of the last 10, avg 1.3",
+     "fd": "736.201400245:16503661",
+     "cushion": "bad night 0, line needs 2 -- NO CUSHION",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
+      "free": true
+     }
+    },
+    {
+     "label": "Khalil Shakir: 25+ Receiving Yards",
+     "price": "-340",
+     "result": "",
+     "note": "",
+     "why": "the short-pass outlet in wind: 25+ in 11 of 12 (9 of last 10), bad night 26",
+     "fd": "736.201723058:51729172",
+     "cushion": "bad night 26, line needs 25",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
+      "free": true
+     }
+    },
+    {
+     "label": "Buffalo Bills +3.5",
+     "price": "-265",
+     "result": "",
+     "note": "",
+     "why": "the Bills control it on the ground; main line BUF -2.5, so +3.5 covers a Bills win or a loss by 3 or fewer (alt spread level with its price in both halves)",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
+      "free": true
+     }
+    },
+    {
+     "label": "Green Bay Packers Team Total Under 27.5",
+     "price": "-186",
+     "result": "",
+     "note": "",
+     "why": "the same script from the other side: the Bills' run game shortens the game, Jacobs (Questionable) and two GB guards Questionable",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
+      "free": true
+     }
+    }
+   ],
+   "result": "open",
+   "starts": "2026-12-14T01:20Z",
+   "split": "BUF 3, Buffalo Bills 1, Green Bay Packers 1",
+   "src": [
+    {
+     "label": "James Cook: 70+ Rushing Yards -330",
+     "id": "401873122",
+     "lg": "nfl",
+     "kind": "prop",
+     "player": "James Cook",
+     "team": "BUF",
+     "market": "Rushing Yards",
+     "line": 70,
+     "price": "-330",
+     "floor": true,
+     "fd": "736.201403336:42291310",
+     "why": "the ground script in 26F and gusts: 70+ in 10 of 12 (9 of last 10), bad night 75, avg 102.5"
+    },
+    {
+     "label": "Josh Allen: Under 1.5 Passing Touchdowns -160",
+     "id": "401873122",
+     "lg": "nfl",
+     "kind": "prop",
+     "player": "Josh Allen",
+     "team": "BUF",
+     "market": "Passing Touchdowns",
+     "line": 1.5,
+     "side": "under",
+     "price": "-160",
+     "fd": "736.201400245:16503661",
+     "why": "same script: Cook takes the goal-line work; Allen 1 or fewer passing TDs in 7 of the last 10, avg 1.3"
+    },
+    {
+     "label": "Khalil Shakir: 25+ Receiving Yards -340",
+     "id": "401873122",
+     "lg": "nfl",
+     "kind": "prop",
+     "player": "Khalil Shakir",
+     "team": "BUF",
+     "market": "Receiving Yards",
+     "line": 25,
+     "price": "-340",
+     "floor": true,
+     "fd": "736.201723058:51729172",
+     "why": "the short-pass outlet in wind: 25+ in 11 of 12 (9 of last 10), bad night 26"
+    },
+    {
+     "label": "Buffalo Bills +3.5 -265",
+     "id": "401873122",
+     "lg": "nfl",
+     "kind": "spread",
+     "team": "Buffalo Bills",
+     "line": 3.5,
+     "price": "-265",
+     "why": "the Bills control it on the ground; main line BUF -2.5, so +3.5 covers a Bills win or a loss by 3 or fewer (alt spread level with its price in both halves)"
+    },
+    {
+     "label": "Green Bay Packers Team Total Under 27.5 -186",
+     "id": "401873122",
+     "lg": "nfl",
+     "kind": "team_under",
+     "team": "Green Bay Packers",
+     "line": 27.5,
+     "side": "under",
+     "price": "-186",
+     "why": "the same script from the other side: the Bills' run game shortens the game, Jacobs (Questionable) and two GB guards Questionable"
+    }
+   ],
+   "gambly": "https://gambly.com/share-bet/I6bv50RVpUy5PWLdVbhMKQ",
+   "gambly_at": "2026-12-13 20:39 UTC"
+  },
+  {
    "name": "Anytime TD ticket (the list you asked for)",
    "game": "7 games",
    "pays": "49.8",
@@ -88,8 +231,6 @@
      "price": "-175",
      "result": "",
      "note": "",
-     "now": "-195",
-     "moved": "shorter",
      "cushion": "bad night 1, line needs 1",
      "watch": {
       "where": "Fox",
@@ -101,8 +242,6 @@
      "price": "-150",
      "result": "",
      "note": "",
-     "now": "-165",
-     "moved": "shorter",
      "cushion": "bad night 1, line needs 1",
      "watch": {
       "where": "NBC",
@@ -114,13 +253,11 @@
      "label": "Chuba Hubbard: anytime TD",
      "price": "-190",
      "result": "",
-     "note": "",
-     "now": "-210",
-     "moved": "shorter",
+     "note": "so far: had 2 (11:03 - 4th Quarter, CAR 42 - NO 35) -- scored, this leg is in",
      "cushion": "bad night 0, line needs 1 -- NO CUSHION",
      "watch": {
       "where": "CBS",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873115/saints-panthers",
+      "url": "https://www.espn.com/nfl/game?gameId=401873115",
       "free": true
      }
     },
@@ -128,49 +265,42 @@
      "label": "Kenneth Walker III: anytime TD",
      "price": "-185",
      "result": "",
-     "note": "",
-     "now": "-195",
-     "moved": "shorter",
+     "note": "so far: had 0 (9:58 - 4th Quarter, CIN 23 - KC 20)",
      "watch": {
       "where": "Fox",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873119/chiefs-bengals"
+      "url": "https://www.espn.com/nfl/game?gameId=401873119"
      }
     },
     {
      "label": "Derrick Henry: anytime TD",
      "price": "-170",
      "result": "",
-     "note": "",
-     "now": "-165",
-     "moved": "longer",
+     "note": "so far: had 1 (10:00 - 4th Quarter, BAL 30 - TB 21) -- scored, this leg is in",
      "cushion": "bad night 0, line needs 1 -- NO CUSHION",
      "watch": {
       "where": "Fox",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873116/buccaneers-ravens"
+      "url": "https://www.espn.com/nfl/game?gameId=401873116"
      }
     },
     {
      "label": "Bucky Irving: anytime TD",
      "price": "-155",
      "result": "",
-     "note": "",
-     "now": "-165",
-     "moved": "shorter",
+     "note": "so far: had 0 (10:00 - 4th Quarter, BAL 30 - TB 21)",
      "cushion": "bad night 0, line needs 1 -- NO CUSHION",
      "watch": {
       "where": "Fox",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873116/buccaneers-ravens"
+      "url": "https://www.espn.com/nfl/game?gameId=401873116"
      }
     },
     {
      "label": "Jonah Coleman: anytime TD",
      "price": "-145",
      "result": "",
-     "note": "",
-     "now": "",
+     "note": "so far: had 0 (12:30 - 4th Quarter, NYJ 15 - DEN 13)",
      "watch": {
       "where": "CBS",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873112/broncos-jets",
+      "url": "https://www.espn.com/nfl/game?gameId=401873112",
       "free": true
      }
     },
@@ -179,8 +309,6 @@
      "price": "-120",
      "result": "",
      "note": "",
-     "now": "-115",
-     "moved": "longer",
      "cushion": "bad night 0, line needs 1 -- NO CUSHION",
      "watch": {
       "where": "Fox",
@@ -190,7 +318,6 @@
    ],
    "result": "open",
    "starts": "2026-12-13T18:00Z",
-   "pays_now": "44.2",
    "src": [
     {
      "label": "Christian McCaffrey: anytime TD -175",
