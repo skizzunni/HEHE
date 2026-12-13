@@ -100791,11 +100791,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Jacory Croskey-Merritt",
   "p": 0.4465,
   "p_fair": null,
   "price": "-125",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873113|n:jawhar jordan|Rushing Yards|5+": {
   "aid": null,
@@ -100807,11 +100809,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Jawhar Jordan",
   "p": 0.8512,
   "p_fair": 0.9247,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 29.0
  },
  "nfl:401873113|n:jayden daniels|Rushing Yards|10+": {
   "aid": null,
@@ -100823,11 +100827,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Jayden Daniels",
   "p": 0.8512,
   "p_fair": 0.8873,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 75.0
  },
  "nfl:401873113|n:marlin klein|Receptions|1+": {
   "aid": null,
@@ -100839,11 +100845,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Marlin Klein",
   "p": 0.7797,
   "p_fair": 0.7764,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nfl:401873113|n:marvin harrison|Receiving Yards|15+": {
   "aid": null,
@@ -100855,11 +100863,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Marvin Harrison Jr.",
   "p": 0.7683,
   "p_fair": 0.7732,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 38.0
  },
  "nfl:401873113|n:marvin harrison|Receptions|2+": {
   "aid": null,
@@ -100871,11 +100881,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Marvin Harrison Jr.",
   "p": 0.7716,
   "p_fair": 0.7571,
   "price": "-380",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873113|n:stefon diggs|Receiving Yards|30+": {
   "aid": null,
@@ -100887,11 +100899,13 @@
   "league": "nfl",
   "line": "30+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Stefon Diggs",
   "p": 0.7722,
   "p_fair": 0.7238,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 48.0
  },
  "nfl:401873113|n:stefon diggs|Receptions|4+": {
   "aid": null,
@@ -100903,11 +100917,13 @@
   "league": "nfl",
   "line": "4+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Stefon Diggs",
   "p": 0.7581,
   "p_fair": 0.7535,
   "price": "-350",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nfl:401873113|n:treylon burks|Receiving Yards|15+": {
   "aid": null,
@@ -100919,11 +100935,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Treylon Burks",
   "p": 0.7722,
   "p_fair": 0.7911,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nfl:401873113|n:woody marks|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -100935,11 +100953,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Woody Marks",
   "p": 0.376,
   "p_fair": null,
   "price": "+110",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873113|n:xavier hutchinson|Receiving Yards|10+": {
   "aid": null,
@@ -100951,11 +100971,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Xavier Hutchinson",
   "p": 0.8517,
   "p_fair": 0.844,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 47.0
  },
  "nfl:401873114|n:anthony richardson|Rushing Yards|20+": {
   "aid": null,
@@ -101590,6 +101612,7 @@
   "p": 0.7499,
   "p_fair": null,
   "price": "-650",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -102068,6 +102091,22 @@
   "price": "-1100",
   "status": "open"
  },
+ "nfl:401873120|n:brock purdy|Rushing Yards|5+": {
+  "aid": null,
+  "date": "2026-12-13",
+  "edge": 1.9,
+  "gid": "nfl:401873120",
+  "imp": 0.8947,
+  "label": "Brock Purdy: 5+ Rushing Yards",
+  "league": "nfl",
+  "line": "5+",
+  "market": "Rushing Yards",
+  "name": "Brock Purdy",
+  "p": 0.8433,
+  "p_fair": 0.9116,
+  "price": "-850",
+  "status": "open"
+ },
  "nfl:401873120|n:christian mccaffrey|Anytime Touchdown Scorer|1+": {
   "aid": null,
   "date": "2026-12-13",
@@ -102449,6 +102488,22 @@
   "p": 0.4737,
   "p_fair": null,
   "price": "-160",
+  "status": "open"
+ },
+ "nfl:401873122|n:savion williams|Receptions|1+": {
+  "aid": null,
+  "date": "2026-12-13",
+  "edge": -3.2,
+  "gid": "nfl:401873122",
+  "imp": 0.8571,
+  "label": "Savion Williams: 1+ Receptions",
+  "league": "nfl",
+  "line": "1+",
+  "market": "Receptions",
+  "name": "Savion Williams",
+  "p": 0.8412,
+  "p_fair": 0.8297,
+  "price": "-600",
   "status": "open"
  },
  "nfl:401873122|n:tucker kraft|Receptions|2+": {

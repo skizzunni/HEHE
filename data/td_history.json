@@ -40646,6 +40646,7 @@
 "name": "Atlanta Defense",
 "p": 0.1154,
 "price": "+600",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -40722,6 +40723,7 @@
 "name": "Chris Blair",
 "p": 0.0285,
 "price": "+2700",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -40732,6 +40734,7 @@
 "name": "Cleveland Defense",
 "p": 0.1007,
 "price": "+700",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -40764,6 +40767,7 @@
 "name": "Dillon Bell",
 "p": 0.0332,
 "price": "+2200",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -40807,6 +40811,7 @@
 "name": "Hassan Haskins",
 "p": 0.0285,
 "price": "+2700",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -40817,6 +40822,7 @@
 "name": "Isaiah Bond",
 "p": 0.0272,
 "price": "+2700",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -40838,6 +40844,7 @@
 "name": "Jamarion Miller",
 "p": 0.0307,
 "price": "+2500",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -40925,6 +40932,7 @@
 "name": "Nick Muse",
 "p": 0.0235,
 "price": "+3300",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -40935,6 +40943,7 @@
 "name": "Olamide Zaccheaus",
 "p": 0.0421,
 "price": "+1800",
+"rechecked": "void",
 "status": "void",
 "total": 37.5
 },
@@ -41864,7 +41873,8 @@
 "name": "Austin Ekeler",
 "p": 0.1109,
 "price": "+600",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 44.5
 },
 "nfl:401873113|Ben Sinnott": {
@@ -41874,7 +41884,7 @@
 "name": "Ben Sinnott",
 "p": 0.0513,
 "price": "+1400",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873113|Brandon Aiyuk": {
@@ -41884,7 +41894,7 @@
 "name": "Brandon Aiyuk",
 "p": 0.098,
 "price": "+700",
-"status": "open",
+"status": "void",
 "total": 45.5
 },
 "nfl:401873113|Brevin Jordan": {
@@ -41894,7 +41904,7 @@
 "name": "Brevin Jordan",
 "p": 0.0416,
 "price": "+1700",
-"status": "open",
+"status": "void",
 "total": 45.5
 },
 "nfl:401873113|C.J. Stroud": {
@@ -41904,7 +41914,8 @@
 "name": "C.J. Stroud",
 "p": 0.0813,
 "price": "+850",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Cade Stover": {
@@ -41914,7 +41925,8 @@
 "name": "Cade Stover",
 "p": 0.0701,
 "price": "+1000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Calen Bullock": {
@@ -41924,7 +41936,8 @@
 "name": "Calen Bullock",
 "p": 0.0137,
 "price": "+5500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Chigoziem Okonkwo": {
@@ -41934,7 +41947,8 @@
 "name": "Chigoziem Okonkwo",
 "p": 0.1969,
 "price": "+300",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Colson Yankoff": {
@@ -41944,7 +41958,8 @@
 "name": "Colson Yankoff",
 "p": 0.0213,
 "price": "+3500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Dalton Schultz": {
@@ -41954,7 +41969,8 @@
 "name": "Dalton Schultz",
 "p": 0.1418,
 "price": "+450",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Derek Stingley Jr.": {
@@ -41964,7 +41980,8 @@
 "name": "Derek Stingley Jr.",
 "p": 0.0247,
 "price": "+3000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Dyami Brown": {
@@ -41974,7 +41991,7 @@
 "name": "Dyami Brown",
 "p": 0.1033,
 "price": "+650",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873113|Emari Demercado": {
@@ -41984,7 +42001,7 @@
 "name": "Emari Demercado",
 "p": 0.0549,
 "price": "+1300",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873113|Foster Moreau": {
@@ -41994,7 +42011,7 @@
 "name": "Foster Moreau",
 "p": 0.0549,
 "price": "+1300",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873113|Frankie Luvu": {
@@ -42004,7 +42021,8 @@
 "name": "Frankie Luvu",
 "p": 0.0108,
 "price": "+7000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Henry To'oTo'o": {
@@ -42014,7 +42032,8 @@
 "name": "Henry To'oTo'o",
 "p": 0.0116,
 "price": "+6500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Houston Defense": {
@@ -42024,7 +42043,7 @@
 "name": "Houston Defense",
 "p": 0.1033,
 "price": "+650",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873113|Jacory Croskey-Merritt": {
@@ -42034,7 +42053,8 @@
 "name": "Jacory Croskey-Merritt",
 "p": 0.4518,
 "price": "-120",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Jaden Bradley": {
@@ -42044,7 +42064,7 @@
 "name": "Jaden Bradley",
 "p": 0.0273,
 "price": "+2700",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873113|Jalen Pitre": {
@@ -42054,7 +42074,8 @@
 "name": "Jalen Pitre",
 "p": 0.0187,
 "price": "+4000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Jawhar Jordan": {
@@ -42064,7 +42085,8 @@
 "name": "Jawhar Jordan",
 "p": 0.1343,
 "price": "+480",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Jayden Daniels": {
@@ -42074,7 +42096,8 @@
 "name": "Jayden Daniels",
 "p": 0.1785,
 "price": "+340",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|John Bates": {
@@ -42084,7 +42107,8 @@
 "name": "John Bates",
 "p": 0.0295,
 "price": "+2500",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 44.5
 },
 "nfl:401873113|Josh Kelly": {
@@ -42094,7 +42118,7 @@
 "name": "Josh Kelly",
 "p": 0.0356,
 "price": "+2000",
-"status": "open",
+"status": "void",
 "total": 45.5
 },
 "nfl:401873113|Kamari Lassiter": {
@@ -42104,7 +42128,8 @@
 "name": "Kamari Lassiter",
 "p": 0.0247,
 "price": "+3000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Marlin Klein": {
@@ -42114,7 +42139,8 @@
 "name": "Marlin Klein",
 "p": 0.1109,
 "price": "+600",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Marvin Harrison Jr.": {
@@ -42124,7 +42150,8 @@
 "name": "Marvin Harrison Jr.",
 "p": 0.1828,
 "price": "+330",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Nick Cross": {
@@ -42134,7 +42161,8 @@
 "name": "Nick Cross",
 "p": 0.0137,
 "price": "+5500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Nico Collins": {
@@ -42144,7 +42172,8 @@
 "name": "Nico Collins",
 "p": 0.3296,
 "price": "+145",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Nikko Remigio": {
@@ -42154,7 +42183,8 @@
 "name": "Nikko Remigio",
 "p": 0.0365,
 "price": "+2000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Rachaad White": {
@@ -42164,7 +42194,8 @@
 "name": "Rachaad White",
 "p": 0.0642,
 "price": "+1100",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Rasul Douglas": {
@@ -42174,7 +42205,7 @@
 "name": "Rasul Douglas",
 "p": 0.0166,
 "price": "+4500",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873113|Robert Henry": {
@@ -42184,7 +42215,7 @@
 "name": "Robert Henry",
 "p": 0.0266,
 "price": "+2700",
-"status": "open",
+"status": "void",
 "total": 45.5
 },
 "nfl:401873113|Sonny Styles": {
@@ -42194,7 +42225,8 @@
 "name": "Sonny Styles",
 "p": 0.0108,
 "price": "+7000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Stefon Diggs": {
@@ -42204,7 +42236,8 @@
 "name": "Stefon Diggs",
 "p": 0.2569,
 "price": "+210",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Tank Dell": {
@@ -42214,7 +42247,8 @@
 "name": "Tank Dell",
 "p": 0.1597,
 "price": "+390",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Trey Amos": {
@@ -42224,7 +42258,8 @@
 "name": "Trey Amos",
 "p": 0.0108,
 "price": "+7000",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Treylon Burks": {
@@ -42234,7 +42269,8 @@
 "name": "Treylon Burks",
 "p": 0.1446,
 "price": "+440",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Van Jefferson": {
@@ -42244,7 +42280,8 @@
 "name": "Van Jefferson",
 "p": 0.091,
 "price": "+750",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Washington Defense": {
@@ -42254,7 +42291,7 @@
 "name": "Washington Defense",
 "p": 0.0701,
 "price": "+1000",
-"status": "open",
+"status": "void",
 "total": 44.5
 },
 "nfl:401873113|Will Anderson Jr.": {
@@ -42264,7 +42301,8 @@
 "name": "Will Anderson Jr.",
 "p": 0.0101,
 "price": "+7500",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Woody Marks": {
@@ -42274,7 +42312,8 @@
 "name": "Woody Marks",
 "p": 0.3527,
 "price": "+130",
-"status": "open",
+"status": "lost",
+"tds": 0,
 "total": 44.5
 },
 "nfl:401873113|Xavier Hutchinson": {
@@ -42284,7 +42323,8 @@
 "name": "Xavier Hutchinson",
 "p": 0.192,
 "price": "+310",
-"status": "open",
+"status": "won",
+"tds": 1.0,
 "total": 44.5
 },
 "nfl:401873114|AJ Haulcy": {
@@ -43554,6 +43594,7 @@
 "name": "Brock Wright",
 "p": 0.0795,
 "price": "+800",
+"rechecked": "void",
 "status": "void",
 "total": 53.5
 },
@@ -43652,6 +43693,7 @@
 "name": "David Martin-Robinson",
 "p": 0.0208,
 "price": "+3300",
+"rechecked": "void",
 "status": "void",
 "total": 53.5
 },
@@ -43662,6 +43704,7 @@
 "name": "DeAndre Carter",
 "p": 0.0367,
 "price": "+1800",
+"rechecked": "void",
 "status": "void",
 "total": 53.5
 },
@@ -43683,6 +43726,7 @@
 "name": "Detroit Defense",
 "p": 0.1028,
 "price": "+600",
+"rechecked": "void",
 "status": "void",
 "total": 53.5
 },
@@ -43770,6 +43814,7 @@
 "name": "Jahmyr Gibbs",
 "p": 0.7458,
 "price": "-600",
+"rechecked": "void",
 "status": "void",
 "total": 53.5
 },
@@ -43813,6 +43858,7 @@
 "name": "K.J. Osborn",
 "p": 0.0208,
 "price": "+3300",
+"rechecked": "void",
 "status": "void",
 "total": 53.5
 },
@@ -43900,6 +43946,7 @@
 "name": "Tennessee Defense",
 "p": 0.0842,
 "price": "+750",
+"rechecked": "void",
 "status": "void",
 "total": 53.5
 },
@@ -43921,6 +43968,7 @@
 "name": "Tyler Conklin",
 "p": 0.0648,
 "price": "+1000",
+"rechecked": "void",
 "status": "void",
 "total": 53.5
 },
