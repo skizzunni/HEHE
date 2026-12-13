@@ -1,7 +1,83 @@
 {
  "day": "12-13",
- "built": "2026-12-13 10:56 UTC",
+ "built": "2026-12-13 16:53 UTC",
  "tickets": [
+  {
+   "name": "Script ticket, rebuilt",
+   "game": "ATL @ CLE, Sun 1:00 PM ET, LAR @ SF, Sun 4:25 PM ET, BUF @ GB, Sun 8:20 PM ET",
+   "pays": "2.3",
+   "legs": [
+    {
+     "label": "San Francisco 49ers ML",
+     "price": "-245",
+     "result": "",
+     "note": "",
+     "why": "San Francisco is 7-0 at home; the Rams are without linebacker Omar Speights and safety Josh Wallace. Board picks on NFL favourites at -186..-249 have broken even at their price. Risk: the Rams are 4-1 on the road, two of San Francisco's receivers are questionable (re-checked at the 4:25 inactives), and home favourites at this price have won less often than priced at closing lines (17 of 31)",
+     "watch": {
+      "where": "Fox",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873120/rams-49ers"
+     }
+    },
+    {
+     "label": "Atlanta Falcons @ Cleveland Browns Alternate Total Points: Under 46.5",
+     "price": "-390",
+     "result": "",
+     "note": "",
+     "why": "The main total is 37.5, so this gives 9 points of room in the lowest-total game of the day. Games closing near 37.5 stayed under 46.5 in 82% then 79% of games (2021-23, 2024-26) against 80% priced. Risk: one defensive or return touchdown in a game this low can swing it; the price sits at the -400 limit",
+     "watch": {
+      "where": "CBS",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873110/falcons-browns",
+      "free": true
+     }
+    },
+    {
+     "label": "Buffalo Bills @ Green Bay Packers Alternate Total Points: Under 59.5",
+     "price": "-310",
+     "result": "",
+     "note": "",
+     "why": "The main total is 50.5, so this gives 9 points of room. Games closing near 50 stayed under 59.5 in 77% then 79% of games (2021-23, 2024-26) against 76% priced -- ahead in both halves. 26F with 13 mph gusts in Green Bay. Risk: two quarterbacks who can each score 30 in a shootout",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
+      "free": true
+     }
+    }
+   ],
+   "result": "open",
+   "starts": "2026-12-13T18:00Z",
+   "split": "SF 1",
+   "src": [
+    {
+     "label": "San Francisco 49ers ML -245",
+     "id": "401873120",
+     "lg": "nfl",
+     "kind": "ml",
+     "team": "SF",
+     "price": "-245",
+     "why": "San Francisco is 7-0 at home; the Rams are without linebacker Omar Speights and safety Josh Wallace. Board picks on NFL favourites at -186..-249 have broken even at their price. Risk: the Rams are 4-1 on the road, two of San Francisco's receivers are questionable (re-checked at the 4:25 inactives), and home favourites at this price have won less often than priced at closing lines (17 of 31)"
+    },
+    {
+     "label": "Atlanta Falcons @ Cleveland Browns Alternate Total Points: Under 46.5 -390",
+     "id": "401873110",
+     "lg": "nfl",
+     "kind": "under",
+     "line": 46.5,
+     "price": "-390",
+     "why": "The main total is 37.5, so this gives 9 points of room in the lowest-total game of the day. Games closing near 37.5 stayed under 46.5 in 82% then 79% of games (2021-23, 2024-26) against 80% priced. Risk: one defensive or return touchdown in a game this low can swing it; the price sits at the -400 limit"
+    },
+    {
+     "label": "Buffalo Bills @ Green Bay Packers Alternate Total Points: Under 59.5 -310",
+     "id": "401873122",
+     "lg": "nfl",
+     "kind": "under",
+     "line": 59.5,
+     "price": "-310",
+     "why": "The main total is 50.5, so this gives 9 points of room. Games closing near 50 stayed under 59.5 in 77% then 79% of games (2021-23, 2024-26) against 76% priced -- ahead in both halves. 26F with 13 mph gusts in Green Bay. Risk: two quarterbacks who can each score 30 in a shootout"
+    }
+   ],
+   "gambly": "https://gambly.com/share-bet/gtpZhSq1uE6gfEmMhnOTqA",
+   "gambly_at": "2026-12-13 16:53 UTC"
+  },
   {
    "name": "Anytime TD ticket (the list you asked for)",
    "game": "7 games",
@@ -12,7 +88,8 @@
      "price": "-175",
      "result": "",
      "note": "",
-     "now": "",
+     "now": "-195",
+     "moved": "shorter",
      "cushion": "bad night 1, line needs 1",
      "watch": {
       "where": "Fox",
@@ -24,7 +101,8 @@
      "price": "-150",
      "result": "",
      "note": "",
-     "now": "",
+     "now": "-165",
+     "moved": "shorter",
      "cushion": "bad night 1, line needs 1",
      "watch": {
       "where": "NBC",
@@ -37,8 +115,8 @@
      "price": "-190",
      "result": "",
      "note": "",
-     "now": "-185",
-     "moved": "longer",
+     "now": "-210",
+     "moved": "shorter",
      "cushion": "bad night 0, line needs 1 -- NO CUSHION",
      "watch": {
       "where": "CBS",
@@ -51,8 +129,8 @@
      "price": "-185",
      "result": "",
      "note": "",
-     "now": "-180",
-     "moved": "longer",
+     "now": "-195",
+     "moved": "shorter",
      "watch": {
       "where": "Fox",
       "url": "https://www.espn.com/nfl/game/_/gameId/401873119/chiefs-bengals"
@@ -76,8 +154,8 @@
      "price": "-155",
      "result": "",
      "note": "",
-     "now": "-150",
-     "moved": "longer",
+     "now": "-165",
+     "moved": "shorter",
      "cushion": "bad night 0, line needs 1 -- NO CUSHION",
      "watch": {
       "where": "Fox",
@@ -101,7 +179,8 @@
      "price": "-120",
      "result": "",
      "note": "",
-     "now": "",
+     "now": "-115",
+     "moved": "longer",
      "cushion": "bad night 0, line needs 1 -- NO CUSHION",
      "watch": {
       "where": "Fox",
@@ -111,7 +190,7 @@
    ],
    "result": "open",
    "starts": "2026-12-13T18:00Z",
-   "pays_now": "52.0",
+   "pays_now": "44.2",
    "src": [
     {
      "label": "Christian McCaffrey: anytime TD -175",
