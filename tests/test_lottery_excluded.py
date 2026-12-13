@@ -46,5 +46,15 @@ class RetiredTest(unittest.TestCase):
         self.assertNotIn('"lottery"', more)
 
 
+class GradedAfterRetiredTest(unittest.TestCase):
+    """Dec 13: retiring the builder also skipped grading; the Dec 7 card's legs sat open (STUCK)."""
+
+    def test_grade_runs_before_the_retired_gate(self):
+        src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rebuild_board.py")).read()
+        g, r = src.find("lottery.grade(ledger._final)"), src.find("if lottery.RETIRED")
+        self.assertTrue(0 <= g < r)
+        self.assertEqual(src.count("lottery.grade("), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

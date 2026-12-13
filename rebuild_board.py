@@ -844,6 +844,14 @@ def snapshot():
     # The lottery: $1 tickets built to pay ~$10,000, from game lines and props.
     # Retired Dec 8 2026 at the user's word: 286 tickets, 0 hits -- 8-14 near-even legs
     # stacked is the opposite of the cushion rule (LESSONS). lottery.json keeps the record.
+    # Dec 13 hourly: the retirement also skipped grading, so the last card's Dec 7 SNF legs (Darnold,
+    # Dallas to win) sat open as STUCK; the record keeps settling after the builder stops
+    try:
+        lottery.grade(ledger._final)
+    except Exception:
+        import traceback
+        sys.stderr.write("lottery grading failed -- board still rebuilt:\n")
+        traceback.print_exc()
     try:
         if lottery.RETIRED:
             raise StopIteration
@@ -856,7 +864,6 @@ def snapshot():
                                             ((out.get("props") or {}).get(s_) or {}).get("games"),
                                             day=days_[s_], KB=_kb)
                           for s_ in ("today", "tomorrow")}
-        lottery.grade(ledger._final)
         if locks.card_time():
             lottery.record(out["lottery"]["today"], days_["today"])
             fz = lottery.frozen(days_["today"])
