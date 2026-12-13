@@ -559,6 +559,17 @@ class NflOutListTest(unittest.TestCase):
         self.assertIn("QB OUT: NO Tyler Shough", got)
         self.assertNotIn("QB OUT", C.out_list("1", lambda lg, gid: summ, lg="nba"))
 
+    def test_league_report_only_qb(self):
+        summ = {"injuries": [], "header": {"competitions": [{"competitors": [
+            {"team": {"displayName": "New Orleans Saints", "abbreviation": "NO"}}]}]}}
+        league = {"New Orleans Saints": [["Tyler Shough", "Out"], ["Barion Brown", "Out"]]}
+        feed = lambda: {"injuries": [{"injuries": [
+            {"athlete": {"displayName": "Tyler Shough", "position": {"abbreviation": "QB"}}},
+            {"athlete": {"displayName": "Barion Brown", "position": {"abbreviation": "WR"}}}]}]}
+        got = C.out_list("1", lambda lg, gid: summ, lg="nfl", league=league, qb_fetch=feed)
+        self.assertIn("QB OUT: NO Tyler Shough", got)
+        self.assertNotIn("Barion Brown;", got.split("QB OUT")[1])
+
 
 class NflHistTest(unittest.TestCase):
     rows = ([[2022, 9.5, 14, 44.0, 40]] * 8 + [[2022, 9.5, 2, 44.0, 50]] * 4

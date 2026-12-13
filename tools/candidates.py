@@ -313,10 +313,37 @@ def absence_age(outs, played):
     return "; ".join(parts)
 
 
+_QBS = None
+
+
+def nfl_qbs(fetch=None):
+    """Names of NFL quarterbacks ESPN's league injury feed lists, cached for the run."""
+    global _QBS
+    if fetch is None and _QBS is not None:
+        return _QBS
+    try:
+        if fetch is None:
+            import urllib.request
+            with urllib.request.urlopen("https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+                                        timeout=20) as r:
+                doc = json.load(r)
+        else:
+            doc = fetch()
+        got = {(i.get("athlete") or {}).get("displayName") for t in (doc or {}).get("injuries") or []
+               for i in t.get("injuries") or []
+               if (((i.get("athlete") or {}).get("position") or {}).get("abbreviation")) == "QB"}
+    except Exception:
+        got = set()
+    got.discard(None)
+    if fetch is None:
+        _QBS = got
+    return got
+
+
 OUT_STATUS = ("Out", "Doubtful", "Injured Reserve", "Suspension", "Physically Unable to Perform")
 
 
-def out_list(gid, summary=None, lg="nba", league=None, recent=None):
+def out_list(gid, summary=None, lg="nba", league=None, recent=None, qb_fetch=None):
     """'Out: ATL Dort, McCollum; DTD: MEM Jerome' from the ESPN game summary (Dec 8: the build read it by hand).
     NFL too (audit C Dec 10: Vikings @ Patriots had no injury list -- the summary was always asked for as NBA),
     with the outdoor weather line when ESPN posts one. league: the league-wide injury report
@@ -341,12 +368,18 @@ def out_list(gid, summary=None, lg="nba", league=None, recent=None):
             if gone and lg == "nfl" and ((a_.get("position") or {}).get("abbreviation") == "QB"):
                 qbs.append(f"{ab} {nm}")
     comps = (((s.get("header") or {}).get("competitions") or [{}])[0] or {}).get("competitors") or []
+    qb_names = nfl_qbs(qb_fetch) if lg == "nfl" and league else set()
     for c in comps:
         tm = c.get("team") or {}
         for nm, st in (league or {}).get(tm.get("displayName"), []):
             if nm and nm not in seen:
                 seen.add(nm)
-                (outs if st in ("Out", "Doubtful") else dtd).append(f"{tm.get('abbreviation', '?')} {nm}")
+                gone = st in OUT_STATUS
+                (outs if gone else dtd).append(f"{tm.get('abbreviation', '?')} {nm}")
+                # Dec 13 hourly: NO's Tyler Shough (QB, Out) came only from the league report, which carries
+                # no position -- the league feed's positions name him
+                if gone and nm in qb_names:
+                    qbs.append(f"{tm.get('abbreviation', '?')} {nm}")
     age = []
     if recent:                                    # Dec 10: is each absence news, or already priced?
         for c in comps:
