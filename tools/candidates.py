@@ -521,6 +521,9 @@ def rule48_tag(lg, p, home=None):
         return " (RULE 48: NFL favourites at this price level with the price both halves)"
     if lg == "ncaaf" and -149 <= p <= -100:
         return " (RULE 48: college football favourites at this price made money both halves, 67/109 +9.7u)"
+    if lg == "nfl" and -399 <= p <= -250:
+        # Dec 13 hourly (ledger.json, split Oct 31): 3/4 -0.1u then 12/16 -0.1u -- level, and too few to call a group
+        return " (NFL -250..-399: not a rule-48 group -- 15/20 board picks, level with the price; needs a game reason)"
     if lg in ("nba", "ncaab"):
         return " (not a rule-48 group: these favourites did not beat their price -- needs a game reason)"
     return ""
