@@ -350,6 +350,18 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-13, anytime-TD ticket (8 legs, the user's list): Kenneth Walker III -185 and Bucky Irving -155 (no TD) -- lost, 2 of 8 legs missed
+- **What we said:** the top 8 anytime scorers on the slate by price and season TD rate; Walker as KC's lead back, Irving as TB's.
+- **What happened:** Hubbard (3), Henry, Coleman (a 4-yard TD with the game late) scored; McCaffrey, Smith-Njigba and Cook still to play at the check.
+  Walker: 19 carries, 59 yards (3.1 a carry), 3 catches; KC's two TDs were Mahomes passes (Kelce, Cyrus Allen) in a 30-20 loss at CIN.
+  Irving: 17 carries, 48 yards (2.8), 4 catches for 10; TB's five TDs were four Mayfield passes and a fumble return in a 33-32 win at BAL.
+- **What broke:** both backs were stuffed (under 3.1 a carry) and their teams scored through the air at the goal line. The README's
+  anytime-TD study already said these prices run short (44% season rate vs 51-52% implied, both halves; price-band re-run today: no band
+  ahead in both halves) -- an 8-leg TD list needs 8 of 8 from legs that each run a few points short of their price.
+- **What changes:** to build (not yet in the tools): a TD-list leg should show the back's goal-line share (carries inside the 5, from
+  play-by-play), not only his season TD rate; a back whose team throws its short TDs (KC, TB here) is a pass-catcher risk and named as such. The list is still the
+  user's call; the shortfall is stated with it.
+
 ### 2026-12-12, daily ticket: Tyrese Maxey 4+ assists -320 (lost, 2 assists; PHI lost 100-118 to ORL)
 - **What we said:** 4+ in all 24 games, worst of the last 10 was 4 -- the STRICT floor; "he runs Philly's offense".
 - **What happened:** Maxey scored 29 on 15-of-18 free throws in 34 minutes and had 2 assists. VJ Edgecombe (6) and
@@ -931,3 +943,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-13 14:55 ET hourly: UFC closing-price archive shipped (data/ufc_markets.json, ufc_tab.archive_markets + board.yml add; seeded 20 bouts from Dec 5 / Dec 12); tests. Next: test the style flags against these prices as cards land. Ticket A: ATL@CLE was 24-6 late 3rd at 46.5 under (30 pts) -- live.
 - 2026-12-13 15:40 ET build: no second ticket A (user's one all-day ticket stands; SF inactives Cooks/Cowing, Deebo and Evans active, SF -238). Slip B on BUF@GB SNF: the passing-under script failed every log check (Allen/Love/WR unders all SHORT, averages over the lines) and was dropped; built the Bills ground script instead -- Cook 70+ rush, Allen U1.5 pass TDs, Shakir 25+ rec, BUF +3.5, GB team total U27.5 (gate: one line per player, no game under with player overs). Link I6bv50RVpUy5PWLdVbhMKQ.
 - 2026-12-13 15:55 ET hourly: gambly_link asks for team totals from the leg's fields ('<Team> Team Total Under N'), since the slip-B label order came back 'not on the slip'; test. Ticket A: ATL@CLE 27-13 with 0:59 left (Under 46.5); LAR@SF kicking off.
+- 2026-12-13 16:55 ET hourly: post-mortem for the TD ticket (Walker 59 yds / Irving 48 yds, no TD; KC and TB scored through the air); Coleman scored late, Hubbard x3, Henry. Ticket A: ATL@CLE Under 46.5 won (27-13 final, 40); SF and BUF@GB to play.
