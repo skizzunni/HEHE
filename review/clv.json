@@ -3,14 +3,14 @@
  "enough": true,
  "last": {
   "beat_close_pct": 59.7,
-  "brier_close": 0.1865,
-  "brier_published": 0.1937,
+  "brier_close": 0.1866,
+  "brier_published": 0.1938,
   "dates": [
    "2026-12-06",
-   "2026-12-12"
+   "2026-12-13"
   ],
-  "logloss_close": 0.5505,
-  "logloss_published": 0.5699,
+  "logloss_close": 0.5507,
+  "logloss_published": 0.5702,
   "mean_clv_pts": 0.47,
   "n": 300
  },
@@ -10878,6 +10878,15 @@
    "day": "2026-12-12",
    "league": "jpn",
    "published": 0.79,
+   "won": 1
+  },
+  "jpn:401877506": {
+   "call": false,
+   "close": 0.8208,
+   "clv": 5.08,
+   "day": "2026-12-13",
+   "league": "jpn",
+   "published": 0.77,
    "won": 1
   },
   "jpn:401877507": {
@@ -39492,5 +39501,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-13T06:56+00:00"
+ "updated": "2026-12-13T07:01+00:00"
 }
