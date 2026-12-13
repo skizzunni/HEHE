@@ -19014,6 +19014,23 @@
    "tip": "1:00 PM",
    "venue": "Kalshi"
   },
+  "nfl:401873121|away|FanDuel": {
+   "dec": 4.85,
+   "ev": 0.01,
+   "fair": 0.2083,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nfl:401873121",
+   "kind": "value",
+   "league": "nfl",
+   "match": "NYG @ SEA",
+   "price": "+385",
+   "seen": "2026-12-13T15:25:43+00:00",
+   "side": "away",
+   "start": "2026-12-13T21:25Z",
+   "team": "New York Giants",
+   "tip": "4:25 PM",
+   "venue": "FanDuel"
+  },
   "nhl:401891809|away|Kalshi": {
    "dec": 3.7994,
    "ev": 0.0218,
@@ -30547,6 +30564,26 @@
    "prob": 0.2775,
    "seen": "2026-12-07T06:03:27+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nfl:401873121:away": {
+   "ev": 0.0103,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.01,
+     "fair": 0.2083,
+     "id": "nfl:401873121",
+     "price": "+385",
+     "side": "away",
+     "spec": null,
+     "team": "New York Giants"
+    }
+   ],
+   "payout": 4.85,
+   "prob": 0.2083,
+   "seen": "2026-12-13T15:25:43+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
