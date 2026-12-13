@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 04:20 UTC",
+ "built": "2026-12-13 04:24 UTC",
  "cards": [
   {
    "id": "600061401",
@@ -221,7 +221,7 @@
       ],
       "streak": "W3",
       "flags": [],
-      "price": "+135",
+      "price": "-150",
       "ref": "736.201834847:21722486"
      },
      "b": {
@@ -265,7 +265,7 @@
        "age 39",
        "gives up 5\" of reach"
       ],
-      "price": "-190",
+      "price": "+110",
       "ref": "736.201834847:15473795"
      },
      "markets": {
@@ -277,28 +277,28 @@
        ],
        [
         "Alex Pereira by KO/TKO",
-        "+165",
+        "+300",
         "736.201834863:41589139"
        ],
        [
         "Alex Pereira by Points",
-        "+290",
+        "+330",
         "736.201834863:41589133"
        ],
        [
         "Sergei Pavlovich by Points",
-        "+1200",
+        "+330",
         "736.201834863:21780264"
-       ],
-       [
-        "Alex Pereira by Submission",
-        "+1800",
-        "736.201834863:41589135"
        ],
        [
         "Sergei Pavlovich by Submission",
         "+2200",
         "736.201834863:21780265"
+       ],
+       [
+        "Alex Pereira by Submission",
+        "+2200",
+        "736.201834863:41589135"
        ],
        [
         "Draw",
@@ -309,12 +309,12 @@
       "distance": [
        [
         "Yes",
-        "+210",
+        "+125",
         "736.201834849:7156226"
        ],
        [
         "No",
-        "-310",
+        "-175",
         "736.201834849:7675406"
        ]
       ]
@@ -1382,7 +1382,7 @@
       },
       {
        "text": "Sergei Pavlovich to win vs Alex Pereira",
-       "price": "+135"
+       "price": "-150"
       },
       {
        "text": "Brandon Moreno to win vs Charles Johnson",
@@ -1508,6 +1508,14 @@
     {
      "at": "2026-12-13 04:20 UTC",
      "what": "Alex Pereira price +136 -> -190 (shortened: money on him)"
+    },
+    {
+     "at": "2026-12-13 04:24 UTC",
+     "what": "Sergei Pavlovich price +135 -> -150 (shortened: money on him)"
+    },
+    {
+     "at": "2026-12-13 04:24 UTC",
+     "what": "Alex Pereira price -190 -> +110 (drifted: money on his opponent)"
     }
    ]
   },
