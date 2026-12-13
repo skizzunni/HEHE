@@ -334,7 +334,8 @@
   "p": 0.7622,
   "p_fair": null,
   "price": "-650",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "epl:401879209|196176|Goalkeeper Saves|1+": {
   "aid": "196176",
@@ -73405,6 +73406,22 @@
   "name": "Alperen Sengun",
   "p": 0.8512,
   "p_fair": 0.8582,
+  "price": "-1000",
+  "status": "open"
+ },
+ "nba:401910101|n:alperen sengun|Rebounds|6+": {
+  "aid": null,
+  "date": "2026-12-13",
+  "edge": -0.0,
+  "gid": "nba:401910101",
+  "imp": 0.9091,
+  "label": "Alperen Sengun: 6+ Rebounds",
+  "league": "nba",
+  "line": "6+",
+  "market": "Rebounds",
+  "name": "Alperen Sengun",
+  "p": 0.8504,
+  "p_fair": 0.9091,
   "price": "-1000",
   "status": "open"
  },
