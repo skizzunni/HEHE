@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 03:07 UTC",
+ "built": "2026-12-13 03:12 UTC",
  "cards": [
   {
    "id": "600061401",
@@ -569,7 +569,7 @@
        "lost last fight",
        "age 40"
       ],
-      "price": "+100",
+      "price": "+1100",
       "ref": "736.201834870:80736899"
      },
      "b": {
@@ -613,23 +613,10 @@
        "lost 4 of last 5",
        "age 38"
       ],
-      "price": "-125",
+      "price": "-6000",
       "ref": "736.201834870:13007856"
      },
-     "markets": {
-      "distance": [
-       [
-        "Yes",
-        null,
-        "736.201834866:7156226"
-       ],
-       [
-        "No",
-        null,
-        "736.201834866:7675406"
-       ]
-      ]
-     },
+     "markets": {},
      "pick": "King Green",
      "why": "Gordon has lost 3 straight (4 of 5), but Green is 40 and lost his last",
      "grade": "Lean",
@@ -1588,6 +1575,14 @@
     {
      "at": "2026-12-13 03:07 UTC",
      "what": "Jared Gordon price +400 -> -125 (shortened: money on him)"
+    },
+    {
+     "at": "2026-12-13 03:12 UTC",
+     "what": "King Green price +100 -> +1100 (drifted: money on his opponent)"
+    },
+    {
+     "at": "2026-12-13 03:12 UTC",
+     "what": "Jared Gordon price -125 -> -6000 (shortened: money on him)"
     }
    ]
   },
