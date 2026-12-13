@@ -16996,100 +16996,61 @@
     "esp": "2026-12-13T19:09:23+00:00",
     "ger": "2026-12-13T17:45:10+00:00",
     "ita": "2026-12-13T16:25:12+00:00",
-    "nba": "2026-12-13T18:23:53+00:00",
+    "nba": "2026-12-13T23:34:46+00:00",
     "nfl": "2026-12-13T20:15:09+00:00",
     "nhl": "2026-12-13T17:29:50+00:00"
    },
    "candidate_observations": {
-    "col:401940753": {
-     "book": "FanDuel",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 79,
-     "current": {
-      "book": "FanDuel",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-13T23:29:28+00:00",
-      "conf": 79,
-      "dc": true,
-      "gate": {
-       "ok": false,
-       "what": "awaiting confirmed XIs"
-      },
-      "id": "col:401940753",
-      "league": "col",
-      "match": "BUC @ SFE",
-      "pick": "Independiente Santa Fe or draw",
-      "price": "-550",
-      "price_at": "2026-12-13T23:29:28+00:00",
-      "price_market": "double_chance",
-      "price_ref": "736.201899689:21786362",
-      "prob_at": "2026-12-13T23:29:07+00:00",
-      "rank": null,
-      "ready": false,
-      "reason": "awaiting confirmed XIs",
-      "side": "home",
-      "start": "2026-12-13T23:30Z"
-     },
-     "dc": true,
-     "fp": "6acf459eb5a7",
-     "gate": {
-      "ok": false,
-      "what": "awaiting confirmed XIs"
-     },
-     "id": "col:401940753",
-     "league": "col",
-     "match": "BUC @ SFE",
-     "pick": "Independiente Santa Fe or draw",
-     "price": "-550",
-     "price_at": "2026-12-13T23:29:28+00:00",
-     "price_market": "double_chance",
-     "price_ref": "736.201899689:21786362",
-     "side": "home",
-     "start": "2026-12-13T23:30Z",
-     "tip": "6:30 PM"
-    },
     "nba:401910102": {
      "book": "DraftKings",
      "calib": "raw no-vig (calibration failed its untouched test)",
      "close": true,
-     "conf": 75,
+     "conf": 78,
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-13T23:29:28+00:00",
-      "conf": 75,
+      "checked_at": "2026-12-13T23:34:46+00:00",
+      "conf": 78,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (8 listed)"
+       "what": "injury report checked (7 listed)"
       },
       "id": "nba:401910102",
       "league": "nba",
       "match": "LAC @ SA",
       "pick": "San Antonio Spurs",
-      "price": "-356",
-      "price_at": "2026-12-13T23:29:06+00:00",
+      "price": "-420",
+      "price_at": "2026-12-13T23:34:22+00:00",
       "price_market": "moneyline",
       "price_ref": "35178623:0ML87645603_1",
-      "prob_at": "2026-12-13T23:29:06+00:00",
+      "prob_at": "2026-12-13T23:34:22+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-14T00:00Z"
      },
      "dc": false,
-     "fp": "8a914ab62177",
+     "fp": "56a346efab11",
      "gate": {
       "ok": true,
-      "what": "injury report checked (8 listed)"
+      "what": "injury report checked (7 listed)"
      },
      "id": "nba:401910102",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-13T23:34:46+00:00",
+       "what": "injury report checked (7 listed)"
+      }
+     ],
      "match": "LAC @ SA",
+     "news_at": "2026-12-13T23:34:46+00:00",
      "pick": "San Antonio Spurs",
-     "price": "-356",
-     "price_at": "2026-12-13T23:29:06+00:00",
+     "price": "-420",
+     "price_at": "2026-12-13T23:34:22+00:00",
      "price_market": "moneyline",
      "price_ref": "35178623:0ML87645603_1",
      "side": "home",
@@ -17104,7 +17065,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-13T23:29:28+00:00",
+      "checked_at": "2026-12-13T23:34:46+00:00",
       "conf": 82,
       "dc": false,
       "gate": {
@@ -17116,10 +17077,10 @@
       "match": "UCLA @ WASH",
       "pick": "UCLA Bruins",
       "price": "-485",
-      "price_at": "2026-12-13T23:29:06+00:00",
+      "price_at": "2026-12-13T23:34:21+00:00",
       "price_market": "moneyline",
       "price_ref": "35186948:0ML87665807_3",
-      "prob_at": "2026-12-13T23:29:06+00:00",
+      "prob_at": "2026-12-13T23:34:21+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -17136,7 +17097,7 @@
      "match": "UCLA @ WASH",
      "pick": "UCLA Bruins",
      "price": "-485",
-     "price_at": "2026-12-13T23:29:06+00:00",
+     "price_at": "2026-12-13T23:34:21+00:00",
      "price_market": "moneyline",
      "price_ref": "35186948:0ML87665807_3",
      "side": "away",
@@ -17152,14 +17113,14 @@
    "shadow_watch": {
     "best_at": "2026-12-13T16:45:42+00:00",
     "best_ceiling": 1.849,
-    "checks": 126,
-    "last": "2026-12-13T23:29:28+00:00",
+    "checks": 127,
+    "last": "2026-12-13T23:34:46+00:00",
     "max_ready": 9,
     "reasons": {
      "awaiting confirmed XIs": 885,
      "awaiting confirmed goalies (0 of 2)": 36,
      "awaiting confirmed goalies (1 of 2)": 17,
-     "awaiting this game's price after its lineup/news change": 28
+     "awaiting this game's price after its lineup/news change": 29
     }
    }
   }
