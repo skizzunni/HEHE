@@ -561,6 +561,13 @@ class RuleBreaks(unittest.TestCase):
         legs = [dict(kind="prop", label="Maxey 25+ -200", player="Maxey", market="Points", line_text="25+", price="-200")]
         self.assertIn("now breaks rule 32", R.price_check(legs, {("Maxey", "Points", "25+"): "-175"})[0][1])
         self.assertIn("rule 32", R.rule_breaks("x", "ml", -170))
+
+    def test_a_user_asked_list_gets_the_move_not_the_order(self):
+        # Dec 13: ticket_td8.json (the user's own 8 anytime TDs) -- no "take it off" for a 5-cent drift
+        legs = [dict(kind="prop", label="Maxey 25+ -200", player="Maxey", market="Points", line_text="25+", price="-200")]
+        note = R.price_check(legs, {("Maxey", "Points", "25+"): "-175"}, rules=False)[0][1]
+        self.assertIn("FanDuel now -175", note)
+        self.assertNotIn("rule 32", note)
         self.assertIn('candidates.py <date> --player "Ryan Flournoy"',
                       R.rule_breaks("Ryan Flournoy: 20+ Receiving Yards -188", "prop", -182))
         self.assertNotIn("candidates.py", R.rule_breaks("x", "ml", -170))

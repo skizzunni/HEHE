@@ -104,7 +104,7 @@ def line_key(L):
     return line + "+" if re.search(r"\b" + re.escape(line) + r"\+", lab) else line
 
 
-def price_check(legs, current, starts=None, now=None, status_of=None):
+def price_check(legs, current, starts=None, now=None, status_of=None, rules=True):
     """[(label, note)] for prop legs whose line is no longer posted, or whose
     price has moved, at FanDuel. current: {(player, market, line_text): price}.
     2026-11-24: told the user four legs had gone from FanDuel when they were
@@ -142,7 +142,7 @@ def price_check(legs, current, starts=None, now=None, status_of=None):
             moved = False
         if moved:
             out.append((L.get("label"), f"FanDuel now {price_now} (was {was}){_direction(was, price_now)}"
-                                         f"{rule_breaks(L.get('label'), 'prop', price_now, was)}"))
+                                         f"{rule_breaks(L.get('label'), 'prop', price_now, was) if rules else ''}"))
     return out
 
 
@@ -622,7 +622,11 @@ def main(path, day, final=False):
         starts = {str(r.get("id")): r.get("start") for r in rows}
         # the report's status only when it was read: an empty report says nothing about who is off it
         off = (lambda n: K.status_of(n, status)) if status else None
-        prices = (price_check(legs, current, starts, status_of=off) if current else []) + ml_check(legs, rows) + script_flags(legs, rows)
+        # Dec 13 audit: a list the user asked for (ticket_td8.json: 8 anytime TDs, 7 of them priced outside the
+        # script window on purpose) got "now breaks rule 32 ... take it off" for one leg that drifted 5 cents --
+        # the price rules are for the script tickets; other tickets get the move, not the order
+        rules = os.path.basename(path).startswith(("ticket_script", "sgp"))
+        prices = (price_check(legs, current, starts, status_of=off, rules=rules) if current else []) + ml_check(legs, rows) + script_flags(legs, rows)
         if any(L.get("kind") == "total" for L in legs):
             import slate_prices
             prices += total_check(legs, slate_prices.rows(day))
