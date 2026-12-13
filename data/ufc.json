@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13 03:50 UTC",
+ "built": "2026-12-13 03:54 UTC",
  "cards": [
   {
    "id": "600061401",
@@ -182,7 +182,7 @@
      "id": "401928327",
      "wc": "Heavyweight",
      "start": "2026-12-13T02:00Z",
-     "state": "pre",
+     "state": "in",
      "winner": null,
      "a": {
       "name": "Sergei Pavlovich",
@@ -357,8 +357,8 @@
      "id": "401913651",
      "wc": "Flyweight",
      "start": "2026-12-13T02:00Z",
-     "state": "in",
-     "winner": null,
+     "state": "post",
+     "winner": "Brandon Moreno",
      "a": {
       "name": "Brandon Moreno",
       "age": 33,
@@ -396,8 +396,8 @@
       ],
       "streak": "W1",
       "flags": [],
-      "price": "-4000",
-      "ref": "736.201834880:11860536"
+      "price": null,
+      "ref": null
      },
      "b": {
       "name": "Charles Johnson",
@@ -436,8 +436,8 @@
       ],
       "streak": "W1",
       "flags": [],
-      "price": "+1800",
-      "ref": "736.201834880:44802572"
+      "price": null,
+      "ref": null
      },
      "markets": {},
      "pick": "Brandon Moreno",
@@ -504,7 +504,7 @@
        "W",
        "L"
       ],
-      "rec": "21-10-0",
+      "rec": "22-10-0",
       "ko": "8-5",
       "sub": "2-2",
       "ssl": 48.0,
@@ -658,11 +658,11 @@
       "rec": "12-6-0",
       "ko": "5-0",
       "sub": "2-0",
-      "ssl": 61.8,
-      "acc": 37.91411042944785,
-      "td": 2.4,
-      "tda": 5.4,
-      "kd": 1.0,
+      "ssl": 63.8,
+      "acc": 36.25,
+      "td": 2.2,
+      "tda": 6.0,
+      "kd": 0,
       "n": 5,
       "days_off": 1,
       "news": [
@@ -744,9 +744,9 @@
       "age": 31,
       "reach": "74\"",
       "results": [
-       "W",
        "D",
        "W",
+       "D",
        "W",
        "W"
       ],
@@ -759,7 +759,7 @@
       "tda": 2.6,
       "kd": 1.0,
       "n": 5,
-      "days_off": 113,
+      "days_off": 1,
       "news": [
        {
         "h": "Fight grades: UFC 327 raises the bar for upcoming events",
@@ -774,7 +774,7 @@
         "d": "2026-12-10"
        }
       ],
-      "streak": "W1",
+      "streak": "D1",
       "flags": [],
       "price": null,
       "ref": null
@@ -784,10 +784,10 @@
       "age": 27,
       "reach": "74\"",
       "results": [
+       "D",
        "W",
        "L",
        "L",
-       "W",
        "W"
       ],
       "rec": "17-5-1",
@@ -799,7 +799,7 @@
       "tda": 4.8,
       "kd": 0,
       "n": 5,
-      "days_off": 148,
+      "days_off": 1,
       "news": [
        {
         "h": "UFC 314 grades high for an exciting main card and surprising prelims",
@@ -814,7 +814,7 @@
         "d": "2024-12-08"
        }
       ],
-      "streak": "W1",
+      "streak": "D1",
       "flags": [],
       "price": null,
       "ref": null
@@ -837,10 +837,10 @@
       "reach": "67\"",
       "results": [
        "L",
-       "W",
-       "W",
        "L",
-       "W"
+       "W",
+       "W",
+       "L"
       ],
       "rec": "22-8-2",
       "ko": "9-0",
@@ -851,7 +851,7 @@
       "tda": 1.0,
       "kd": 1.0,
       "n": 5,
-      "days_off": 435,
+      "days_off": 1,
       "news": [
        {
         "h": "'You have to prove yourself every time': New Hall of Famer Frankie Edgar reflects on iconic UFC career",
@@ -866,10 +866,10 @@
         "d": "2023-12-08"
        }
       ],
-      "streak": "L1",
+      "streak": "L2",
       "flags": [
-       "435 days since last fight",
        "lost last fight",
+       "lost 3 of last 5",
        "opponent on 5-fight win streak"
       ],
       "price": null,
@@ -895,7 +895,7 @@
       "tda": 4.75,
       "kd": 2.0,
       "n": 5,
-      "days_off": 197,
+      "days_off": 1,
       "news": [
        {
         "h": "Aussie double act confirmed for UFC 322 in NYC",
@@ -1415,7 +1415,7 @@
       },
       {
        "text": "Brandon Moreno to win vs Charles Johnson",
-       "price": "-4000"
+       "price": null
       },
       {
        "text": "King Green vs Jared Gordon: doesn't go the distance",
