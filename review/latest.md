@@ -16,7 +16,7 @@ Soccer draws on the board: 23% of 2044 games; most in EFL3 41% of 37, AUS 35% of
 Locks by bet type, by half: win 89% then 65% (vs 82%, 76%); spread 89% then 90% (vs 84%, 84%); total 87% then 85% (vs 84%, 85%); team total 89% then 86% (vs 86%, 85%); prop 77% then 74% (vs 83%, 78%). Short in both halves: prop.
 Locks by league, by half: NBA 84% then 83% (vs 83%, 84%); NHL 90% then 90% (vs 87%, 86%); NCAAF 84% then 79% (vs 81%, 78%); NFL 81% then 79% (vs 83%, 80%). Short in both halves: NFL.
 Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 71% then 68% (vs 84%, 79%; 43 legs) -- of 11 pairs; information only.
-Locks soccer vs US, by half: soccer 92% then 68% (vs 82%, 77%; z +1.5 / -1.2; 70 legs); US 86% then 84% (vs 84%, 84%; z +1.2 / +0.4; 972 legs).
+Locks soccer vs US, by half: soccer 92% then 68% (vs 82%, 77%; z +1.5 / -1.2; 70 legs); US 86% then 85% (vs 84%, 84%; z +1.2 / +0.4; 973 legs).
 Locks totals by league and side, short in both halves: NBA overs 80% then 82% (vs 83%, 85%; 169 legs) -- of 6; information only.
 Prop Locks by league and market, by half: NBA Points 88/92 then 120/122 (96% / 98% vs 99% / 99%); NHL Shots on Goal 75/81 then 115/132 (93% / 87% vs 95% / 95%).
 NFL saved prop lines by market and price, by half: Receiving Yards past -400 107/122 then 94/114 (vs 105.0 / 97.1); Receiving Yards -350..-400 79/100 then 93/132 (vs 78.8 / 104.0); Receptions past -400 67/74 then 76/93 (vs 63.0 / 79.2); Rushing Yards past -400 40/45 then 33/41 (vs 38.2 / 34.9); Receptions -350..-400 26/34 then 36/45 (vs 26.0 / 35.1); Passing Yards past -400 26/32 then 33/37 (vs 27.3 / 31.5).

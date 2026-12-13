@@ -29188,12 +29188,12 @@
   "safe_locks": {
    "lost": [],
    "n": 11,
-   "open": 1,
+   "open": 0,
    "plays": {
     "best": [
      9,
      0.5069,
-     "open"
+     "won"
     ],
     "winners": [
      3,
@@ -29201,7 +29201,7 @@
      "won"
     ]
    },
-   "won": 10
+   "won": 11
   },
   "strong": {
    "n": 0
@@ -29949,13 +29949,13 @@
       90.6
      ],
      [
-      42,
-      44,
+      43,
+      45,
       92.8
      ]
     ],
-    "hit": 96.0,
-    "n": 75,
+    "hit": 96.1,
+    "n": 76,
     "name": "safe locks nba under",
     "said": 91.9
    },
@@ -30221,7 +30221,7 @@
   "lock_league_types": "Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 71% then 68% (vs 84%, 79%; 43 legs) -- of 11 pairs; information only.",
   "lock_leagues": "Locks by league, by half: NBA 84% then 83% (vs 83%, 84%); NHL 90% then 90% (vs 87%, 86%); NCAAF 84% then 79% (vs 81%, 78%); NFL 81% then 79% (vs 83%, 80%). Short in both halves: NFL.",
   "lock_prop_markets": "Locks props by market, by half: NBA Assists 18/24 then 18/22 (vs 87%, 78%); NFL Receiving Yards 14/18 then 11/17 (vs 86%, 79%). Short in both halves: NFL Receiving Yards.",
-  "lock_soccer": "Locks soccer vs US, by half: soccer 92% then 68% (vs 82%, 77%; z +1.5 / -1.2; 70 legs); US 86% then 84% (vs 84%, 84%; z +1.2 / +0.4; 972 legs).",
+  "lock_soccer": "Locks soccer vs US, by half: soccer 92% then 68% (vs 82%, 77%; z +1.5 / -1.2; 70 legs); US 86% then 85% (vs 84%, 84%; z +1.2 / +0.4; 973 legs).",
   "lock_total_sides": "Locks totals by league and side, short in both halves: NBA overs 80% then 82% (vs 83%, 85%; 169 legs) -- of 6; information only.",
   "lock_types": "Locks by bet type, by half: win 89% then 65% (vs 82%, 76%); spread 89% then 90% (vs 84%, 84%); total 87% then 85% (vs 84%, 85%); team total 89% then 86% (vs 86%, 85%); prop 77% then 74% (vs 83%, 78%). Short in both halves: prop.",
   "locks": {
