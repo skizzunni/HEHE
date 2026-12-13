@@ -502,5 +502,15 @@ class B2BNoteTest(unittest.TestCase):
         self.assertEqual(C.b2b_note("Detroit Red Wings", "New York Rangers", last), "")
 
 
+class Rule48TagTest(unittest.TestCase):
+    def test_groups(self):
+        self.assertIn("RULE 48", C.rule48_tag("nhl", -250))
+        self.assertIn("RULE 48", C.rule48_tag("nfl", -200))
+        self.assertEqual(C.rule48_tag("nfl", -300), "")
+        self.assertIn("RULE 48", C.rule48_tag("ncaaf", -120))
+        self.assertIn("not a rule-48 group", C.rule48_tag("nba", -250))
+        self.assertEqual(C.rule48_tag("nhl", None), "")
+
+
 if __name__ == "__main__":
     unittest.main()
