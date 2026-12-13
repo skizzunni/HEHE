@@ -104,7 +104,7 @@ def line_key(L):
     return line + "+" if re.search(r"\b" + re.escape(line) + r"\+", lab) else line
 
 
-def price_check(legs, current, starts=None, now=None):
+def price_check(legs, current, starts=None, now=None, status_of=None):
     """[(label, note)] for prop legs whose line is no longer posted, or whose
     price has moved, at FanDuel. current: {(player, market, line_text): price}.
     2026-11-24: told the user four legs had gone from FanDuel when they were
@@ -122,6 +122,13 @@ def price_check(legs, current, starts=None, now=None):
                 out.append((L.get("label"), f"not posted at FanDuel right now -- hours before the game lines come and "
                                             f"go (Nov 27: Kuminga's was back in 20 minutes); recheck within "
                                             f"{PULL_HOURS} hours of the start"))
+            elif status_of is not None and L.get("lg") == "nba" and status_of(L.get("player")) is None:
+                # Dec 12: Embiid's points under came down 25 min before tip with no report entry; the slip was
+                # rebuilt without him and he started (6 points in his first 7 minutes) -- FanDuel was moving
+                # the number. Off the report, a pulled line is a caution, not a drop.
+                out.append((L.get("label"), "pulled at FanDuel, but he is NOT on the injury report -- most likely "
+                                            "the line is being moved, not a scratch (Dec 12: Embiid's came down 25 min "
+                                            "before tip and he started); look for his new number before swapping"))
             else:
                 out.append((L.get("label"), "this line is no longer posted at FanDuel (pulled -- often a late scratch "
                                             "in the game being repriced; see game news)"))
@@ -608,7 +615,9 @@ def main(path, day, final=False):
         pg = B._fd_props(rows)
         current = {(p["name"], p.get("market"), str(p.get("line"))): p.get("price") for g in pg for p in g["props"]}
         starts = {str(r.get("id")): r.get("start") for r in rows}
-        prices = (price_check(legs, current, starts) if current else []) + ml_check(legs, rows) + script_flags(legs, rows)
+        # the report's status only when it was read: an empty report says nothing about who is off it
+        off = (lambda n: K.status_of(n, status)) if status else None
+        prices = (price_check(legs, current, starts, status_of=off) if current else []) + ml_check(legs, rows) + script_flags(legs, rows)
         if any(L.get("kind") == "total" for L in legs):
             import slate_prices
             prices += total_check(legs, slate_prices.rows(day))

@@ -76,6 +76,21 @@ class PriceCheckTest(unittest.TestCase):
         self.assertTrue(got[1][1].startswith("this line is no longer posted at FanDuel"))
 
 
+class PulledOffReportTest(unittest.TestCase):
+    def test_pulled_line_for_a_player_off_the_report_is_a_caution(self):
+        # Dec 12: Embiid's under came down 25 min before tip, no report entry, and he started
+        legs = [dict(kind="prop", lg="nba", player="Joel Embiid", market="Points", line_text="u20.5", price="+102",
+                     label="Embiid"),
+                dict(kind="prop", lg="nba", player="Hurt Guy", market="Points", line_text="9.5", price="-110",
+                     label="Hurt")]
+        got = dict(R.price_check(legs, {}, status_of={"Hurt Guy": "Out"}.get))
+        self.assertIn("NOT on the injury report", got["Embiid"])
+        self.assertNotIn("no longer posted", got["Embiid"])        # so the --final verdict is not DROP
+        self.assertTrue(got["Hurt"].startswith("this line is no longer posted"))
+        # no report read: the old drop note stands
+        self.assertTrue(dict(R.price_check(legs, {}))["Embiid"].startswith("this line is no longer posted"))
+
+
 class MlCheckTest(unittest.TestCase):
     def test_moneyline_move(self):
         legs = [dict(kind="ml", id="8", team="BOS", price="-453", label="BOS ML"),
