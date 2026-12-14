@@ -231,6 +231,21 @@ class GateTest(unittest.TestCase):
                 json.dump([prop], f)
             self.assertFalse(any(x.startswith("rule 39") for x in G.gate(q, lambda p: [], NOINJ, NOG)))
 
+    def test_slip_gets_slip_rules_not_ticket_rules(self):
+        # Dec 14 audit D: the Dec 13 slip (5 BUF@GB legs) was flagged 'rule 13' and 'same script'
+        legs = [dict(lg="nfl", id="7", kind="spread", team="BUF", label="Buffalo Bills +3.5 -265", line=3.5, why="x"),
+                dict(lg="nfl", id="7", kind="team_under", team="GB", label="Green Bay Packers Team Total Under 27.5 -186",
+                     line=27.5, why="x"),
+                dict(lg="nfl", id="7", kind="under", label="BUF @ GB Under 59.5 -110", line=59.5, why="x")]
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("sgp_long.json", "ticket_x.json"):
+                with open(os.path.join(d, name), "w") as f:
+                    json.dump(legs, f)
+            slip = G.gate(os.path.join(d, "sgp_long.json"), lambda p: [], NOINJ, NOG)
+            tick = G.gate(os.path.join(d, "ticket_x.json"), lambda p: [], NOINJ, NOG)
+        self.assertFalse(any(x.startswith(("rule 13", "same script")) for x in slip))
+        self.assertTrue(any(x.startswith("rule 13") for x in tick))
+
     def test_label_only_props_get_player_checks(self):
         legs = G.with_player([{"label": "Tyrese Maxey: 15+ Points", "kind": "prop", "lg": "nba", "id": "1"},
                               {"label": "Philadelphia 76ers ML -194", "kind": "ml", "lg": "nba", "id": "1"}])

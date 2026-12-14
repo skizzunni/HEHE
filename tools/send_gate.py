@@ -507,7 +507,10 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     """[flag lines] for one ticket file."""
     with open(path) as f:
         legs = with_player(json.load(f))
-    out = list(ticket_rules.broken(legs))
+    # Dec 14 audit D: the long-shot slip (sgp_*.json) was gated with the ticket rules -- rule 13's 2-per-game
+    # cap and 'same script' flagged the Dec 13 slip for being what it is meant to be (one game, one script)
+    sgp = os.path.basename(path).startswith("sgp_")
+    out = list(ticket_rules.sgp_broken(legs) if sgp else ticket_rules.broken(legs))
     out += [f"log: {x}" for x in prop_hits.flagged(logs(path))]
     out += status_flags(legs, summary)
     out += blowout_flags(legs, summary)
