@@ -308,5 +308,23 @@ class QuestionableCaseTest(unittest.TestCase):
         self.assertEqual(G.questionable_case_flags(legs, summary=lambda lg, gid: s, league_fn=lambda lg: league), [])
 
 
+class RosterCacheTest(unittest.TestCase):
+    """Dec 14 hourly: the NHL roster pull (33 requests) ran once per NHL moneyline; one copy per 10 minutes."""
+
+    def test_one_fetch_and_empty_not_kept(self):
+        import nhl_goalies
+        from unittest.mock import patch
+        G._ROSTER_CACHE.clear()
+        with patch.object(nhl_goalies, "team_goalies", return_value={}) as tg:
+            self.assertEqual(G._rosters(), {})
+            self.assertEqual(G._rosters(), {})
+            self.assertEqual(tg.call_count, 2)          # NHL unreachable: try again next time
+        with patch.object(nhl_goalies, "team_goalies", return_value={"Ottawa Senators": []}) as tg:
+            G._rosters()
+            G._rosters()
+            self.assertEqual(tg.call_count, 1)
+        G._ROSTER_CACHE.clear()
+
+
 if __name__ == "__main__":
     unittest.main()

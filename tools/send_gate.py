@@ -221,9 +221,23 @@ def _goalie_rows(day):
     return nhl_goalies.parse(nhl_goalies.fetch(day))
 
 
+_ROSTER_CACHE = {}
+ROSTER_TTL = 600   # seconds
+
+
 def _rosters():
+    """Dec 14 hourly: candidates --ml called this once per NHL moneyline -- 33 NHL requests each, 330 for
+    a 5-game night (68 of the run's 117 s). The season's starts / save % do not move inside a run: keep one
+    copy for 10 minutes; an empty answer (NHL unreachable) is not kept."""
+    import time
     import nhl_goalies
-    return nhl_goalies.team_goalies()
+    hit = _ROSTER_CACHE.get("r")
+    if hit and time.time() - hit[0] < ROSTER_TTL:
+        return hit[1]
+    got = nhl_goalies.team_goalies()
+    if got:
+        _ROSTER_CACHE["r"] = (time.time(), got)
+    return got
 
 
 def _teams(summary):
