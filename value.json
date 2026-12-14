@@ -11454,6 +11454,45 @@
    "tip": "7:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910107|home|Kalshi": {
+   "dec": 1.2625,
+   "ev": 0.0267,
+   "fair": 0.8132,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910107",
+   "kind": "value",
+   "league": "nba",
+   "match": "WSH @ BOS",
+   "price": "-381",
+   "seen": "2026-12-14T04:52:08+00:00",
+   "side": "home",
+   "start": "2026-12-15T00:30Z",
+   "team": "Boston Celtics",
+   "tip": "7:30 PM",
+   "venue": "Kalshi"
+  },
+  "nba:401910107|sure": {
+   "id": "nba:401910107",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "+385",
+     "stake_share": 0.2065,
+     "team": "Washington Wizards",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "-381",
+     "stake_share": 0.7935,
+     "team": "Boston Celtics",
+     "venue": "Kalshi"
+    }
+   ],
+   "match": "WSH @ BOS",
+   "profit": 0.0017,
+   "seen": "2026-12-14T04:52:08+00:00"
+  },
   "nba:401910110|home|FanDuel": {
    "dec": 2.08,
    "ev": 0.0149,
