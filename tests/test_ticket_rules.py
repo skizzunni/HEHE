@@ -184,7 +184,7 @@ class UfcRules(unittest.TestCase):
 
     def test_rule39_leg_cap(self):
         leg = {"lg": "nhl", "id": "1", "kind": "ml", "team": "DAL", "label": "Dallas ML -198", "price": "-198"}
-        for n, want in ((6, False), (7, True)):
+        for n, want in ((4, False), (5, True)):   # 2-4 legs since Dec 14
             legs = [dict(leg, id=str(i), team=f"T{i}", label=f"T{i} ML -198") for i in range(n)]
             with tempfile.TemporaryDirectory() as d:
                 for f in ("ticket_script.json", "ticket_safe.json"):
@@ -472,6 +472,25 @@ class NbaCapTest(unittest.TestCase):
         self.assertFalse([x for x in R.broken([a, nhl]) if x.startswith("rule 49")])
         self.assertTrue([x for x in R.broken([a, b, nhl]) if x.startswith("rule 49: 2 NBA legs")])
 
+
+
+
+class LegCountTest(unittest.TestCase):
+    """Dec 14 audit E: the script ticket is 2-4 legs -- never empty or one leg, never 5+."""
+
+    def _check(self, n):
+        d = tempfile.mkdtemp()
+        f = os.path.join(d, "ticket_script.json")
+        legs = [dict(label=f"Team{i} -1.5 -110", lg="nhl", kind="spread", team=f"T{i}", price="-110", id=str(i),
+                     why="goalie out") for i in range(n)]
+        json.dump(legs, open(f, "w"))
+        return [x for x in R.check(d).get("ticket_script.json", []) if "legs on the script" in x or "leg(s) on the script" in x]
+
+    def test_bounds(self):
+        self.assertTrue(self._check(1))
+        self.assertEqual(self._check(2), [])
+        self.assertEqual(self._check(4), [])
+        self.assertTrue(self._check(5))
 
 if __name__ == "__main__":
     unittest.main()

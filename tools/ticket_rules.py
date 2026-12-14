@@ -292,7 +292,8 @@ def sell_notes(legs):
             for L in legs or [] if SELL.search(str(L.get("why") or ""))]
 
 
-MAX_SCRIPT_LEGS = 6
+MAX_SCRIPT_LEGS = 4   # Dec 14 (user: "Fewest legs"): 2-4 legs; was 6
+MIN_SCRIPT_LEGS = 2   # Dec 14 (user: "u do this no legs bullshit again imma get mad")
 
 
 def sgp_broken(legs):
@@ -395,9 +396,14 @@ def check(folder):
                   for L in legs for m in [[k for k in ("lg", "id") + (("team",) if L.get("kind") == "prop" or L.get("player") else ())
                                            if not str(L.get(k) or "").strip()]] if m]
             # Dec 11 (cushion_study --band, 784 props): floor legs at -186..-400 won 61 of 82, about 1 in 4
-            # still misses, so each extra leg costs the ticket -- the script ticket is the BEST 3-6 legs
+            # still misses, so each extra leg costs the ticket -- the script ticket is the BEST 2-4 legs (Dec 14)
             if len(legs) > MAX_SCRIPT_LEGS:
                 b += [f"rule 39: {len(legs)} legs on the script ticket -- keep the best {MAX_SCRIPT_LEGS} (floor legs miss about 1 in 4 at this price)"]
+            # Dec 14 audit E: the build prompt asks for 2-4 legs every day and nothing checked the floor --
+            # a 1-leg send or an empty ticket is never an answer (find the next-best line on another game)
+            if len(legs) < MIN_SCRIPT_LEGS:
+                b += [f"rule 39: {len(legs)} leg(s) on the script ticket -- send at least {MIN_SCRIPT_LEGS}; "
+                      "find the next-best line on another game"]
         if b:
             res[name] = b
     return res
