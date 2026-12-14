@@ -350,6 +350,19 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-13, SNF long-shot slip (BUF @ GB, 5 legs): Allen Under 1.5 passing TDs -160 and GB team total Under 27.5 -186 lost
+- **What we said:** "the Bills run it in the cold": Cook 70+, Allen 1 or fewer passing TDs (Cook takes the goal-line work, BUF 19 rushing
+  vs 2 passing TDs from inside the 5), Shakir 25+, BUF +3.5, GB held under 27.5; 26F with gusts at Lambeau.
+- **What happened:** 57 points after three quarters (GB 30, BUF 27). Allen threw 3 TDs by the end of the 3rd (Cook 13, Shakir 5, Moore 9,
+  two of them from inside 10); Love ran one in and threw two; GB passed 27.5 in the 3rd. Cook (90 yds, 2 TDs) and Shakir (62) cleared.
+- **What broke:** the script came from the weather, and nothing in the files tests weather. The log checks had already said the opposite:
+  every passing under on this game (Allen, Love, Watson, Golden, Shakir, Kraft, Kincaid) ran SHORT, with season averages over the lines --
+  both offenses beat these numbers most weeks. I dropped those unders but kept the same low-scoring script through the side door (Allen
+  U1.5 pass TDs, GB team under). The goal-line split (19 run / 2 pass) was real but describes plays inside the 5; Allen's TDs came from 5-13 yards.
+- **What changes:** when the player logs reject a script's props, the script is dropped -- its team and game legs too, not just the props
+  that failed. A weather case needs a test before it carries a leg: to build, NFL totals by kickoff temperature and wind from the game
+  summaries' weather block, by date halves; until then, cold/wind is a note, never the reason.
+
 ### 2026-12-13, anytime-TD ticket (8 legs, the user's list): Kenneth Walker III -185 and Bucky Irving -155 (no TD) -- lost, 2 of 8 legs missed
 - **What we said:** the top 8 anytime scorers on the slate by price and season TD rate; Walker as KC's lead back, Irving as TB's.
 - **What happened:** Hubbard (3), Henry, Coleman (a 4-yard TD with the game late) scored; McCaffrey, Smith-Njigba and Cook still to play at the check.
@@ -952,3 +965,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-13 19:55 ET hourly + SNF check: Cook, Allen, Shakir active; BUF inactive WR Skyler Bell (depth); lines all up -- no message. Ticket A: ATL@CLE U46.5 won, SF ML won (27-12), BUF@GB U59.5 to play. recheck_ticket's inactive note no longer says 'takes the leg off if he starts' for a player who is inactive -- it asks whether he was a starter.
 - 2026-12-13 20:55 ET hourly: UFC tab flags now include the style matchup (ufc_card_research.style_flags): 'chin: KO'd N times vs an opponent with M KO wins' and the submission version, from the walk-forward style study (above base both halves, untested vs price -- case input only); tests.
 - 2026-12-13 21:55 ET hourly: ufc_style_study + 2 rows: mutual KO-exchange split (rejected); never-finished fighters vs KO winners KO'd 13%/14% vs 16%/18% base (durable chin holds, both halves; case input). BUF@GB: GB 23-7 late 2nd -- ticket A Under 59.5 at 30 so far; slip B BUF +3.5 / GB U27.5 in trouble.
+- 2026-12-13 22:55 ET hourly: slip B post-mortem (weather script, logs had already rejected it; Allen 3 TDs, GB 30 thru 3). Ticket A's last leg BUF@GB Under 59.5 sits at 57 with the 4th to play.
