@@ -265,6 +265,17 @@ def last_night_starters(day, get=None):
     return out
 
 
+def _roster_for(rosters, team):
+    """The team's goalie list, matched on the accent-free slug. Dec 14 hourly: the NHL's stats name the
+    Canadiens 'Montréal Canadiens' and DailyFaceoff 'Montreal Canadiens' -- the plain lookup missed, so a
+    Montreal backup could never be flagged (rule 21)."""
+    import nhl_goalies as NG
+    if team in rosters:
+        return rosters[team]
+    s = NG.slug(team)
+    return next((v for k, v in rosters.items() if NG.slug(k) == s), None)
+
+
 def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_rosters, flag_fn=None,
                  last_fn=None):
     """Rule 21 on every NHL leg: both starters Confirmed and neither a backup. Dec 10: also the goalie
@@ -304,7 +315,7 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
                 for side in ("away", "home"):
                     g, st = row.get(side + "_goalie"), row.get(side + "_status") or "Unconfirmed"
                     try:
-                        f = flag_fn(g, rosters.get(row.get(side))) if g else ""
+                        f = flag_fn(g, _roster_for(rosters, row.get(side))) if g else ""
                     except Exception:
                         f = ""
                     backup = "not the usual starter" in f or "NOT among" in f

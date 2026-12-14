@@ -226,9 +226,10 @@ def fetch(day):
 def text(rows, rosters=None, career_fn=None):
     if not rows:
         return "No goalie data found on DailyFaceoff."
-    rosters = rosters or {}
+    # Dec 14: key the rosters by slug -- the NHL's 'Montréal Canadiens' vs DailyFaceoff's 'Montreal Canadiens'
+    rosters = {slug(k): v for k, v in (rosters or {}).items()}
     f = lambda r, s: (f"{r[s + '_goalie'] or '?'} ({r[s + '_status']}" + (f", {r[s + '_at']} ET" if r[s + "_at"] else "") + ")"
-                      + flag(r[s + "_goalie"], rosters.get(r[s]), career_fn))
+                      + flag(r[s + "_goalie"], rosters.get(slug(r[s])), career_fn))
     return "\n".join(f"{r['away']} @ {r['home']}: {f(r, 'away')} vs {f(r, 'home')}" for r in rows)
 
 

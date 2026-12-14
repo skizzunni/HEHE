@@ -323,6 +323,13 @@ class QuestionableCaseTest(unittest.TestCase):
         self.assertEqual(G.questionable_case_flags(legs, summary=lambda lg, gid: s, league_fn=lambda lg: league), [])
 
 
+class RosterForTest(unittest.TestCase):
+    def test_accent_insensitive(self):
+        r = {"Montréal Canadiens": [("Jacob Fowler", 21, 0.907)]}
+        self.assertEqual(G._roster_for(r, "Montreal Canadiens"), r["Montréal Canadiens"])
+        self.assertIsNone(G._roster_for(r, "Ottawa Senators"))
+
+
 class RosterCacheTest(unittest.TestCase):
     """Dec 14 hourly: the NHL roster pull (33 requests) ran once per NHL moneyline; one copy per 10 minutes."""
 
