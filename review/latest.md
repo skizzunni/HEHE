@@ -13,10 +13,10 @@ Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 7
 Soccer or-draw picks by side: home 75% vs 74% stated on 711 (halves 78%, 72%); away 72% vs 73% stated on 364 (halves 73%, 72%). Straight wins: 67% vs 67% stated on 384; 78 of 125 losses were draws. With full price history: 78% vs 73% stated on 229 (halves 80% vs 73%, 76% vs 74%); older picks without it: 52% vs 59% on 155.
 NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Boston Bruins (away, played yesterday) v Carolina Hurricanes (rested) -- the board has the rested side; Columbus Blue Jackets (away, played yesterday) v New York Rangers (rested) -- the board has the rested side. Board record so far: picks on the tired side 7/15 vs 58% stated; against the tired side 31/45 vs 63% stated.
 Soccer draws on the board: 23% of 2095 games; most in EFL3 41% of 37, AUS 34% of 35, URU 31% of 45, JPN 30% of 99, DEN 30% of 33 -- where a straight win most often loses to a draw.
-Locks by bet type, by half: win 89% then 64% (vs 82%, 77%); spread 89% then 90% (vs 85%, 84%); total 88% then 85% (vs 84%, 85%); team total 89% then 86% (vs 86%, 84%); prop 78% then 75% (vs 83%, 78%). Short in both halves: prop.
+Locks by bet type, by half: win 89% then 64% (vs 82%, 77%); spread 89% then 90% (vs 85%, 84%); total 88% then 85% (vs 84%, 85%); team total 89% then 86% (vs 86%, 85%); prop 78% then 75% (vs 83%, 78%). Short in both halves: prop.
 Locks by league, by half: NBA 86% then 82% (vs 83%, 85%); NHL 91% then 89% (vs 87%, 86%); NCAAF 84% then 79% (vs 81%, 78%); NFL 81% then 81% (vs 83%, 80%). No league short in both halves.
 Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 72% then 73% (vs 84%, 79%; 47 legs); NBA prop 81% then 75% (vs 83%, 77%; 59 legs) -- of 13 pairs; information only.
-Locks soccer vs US, by half: soccer 92% then 68% (vs 82%, 77%; z +1.5 / -1.2; 70 legs); US 87% then 84% (vs 84%, 84%; z +1.6 / +0.2; 992 legs).
+Locks soccer vs US, by half: soccer 92% then 68% (vs 82%, 77%; z +1.5 / -1.2; 70 legs); US 87% then 84% (vs 84%, 84%; z +1.6 / +0.2; 993 legs).
 Locks totals by league and side, short in both halves: NBA overs 80% then 82% (vs 83%, 85%; 173 legs) -- of 6; information only.
 Prop Locks by league and market, by half: NBA Points 92/96 then 120/122 (96% / 98% vs 99% / 99%); NHL Shots on Goal 83/91 then 109/124 (91% / 88% vs 95% / 95%); NFL Receiving Yards 13/14 then 6/8 (93% / 75% vs 94% / 95%).
 NFL saved prop lines by market and price, by half: Receiving Yards past -400 107/122 then 118/139 (vs 105.0 / 118.4); Receiving Yards -350..-400 79/100 then 102/144 (vs 78.8 / 113.3); Receptions past -400 67/74 then 91/111 (vs 63.0 / 94.5); Receptions -350..-400 26/34 then 62/71 (vs 26.0 / 55.3); Rushing Yards past -400 40/45 then 46/56 (vs 38.2 / 47.7); Passing Yards past -400 26/32 then 39/44 (vs 27.3 / 37.5).
@@ -116,7 +116,7 @@ Yesterday (2026-12-12): board 61-27, sweep broken by jpn Vissel Kobe or draw at 
 - LOST nhl Los Angeles Kings at 69% (-258), Los Angeles Kings 2 - Vancouver Canucks 3: margin 1 · the book had my side favoured too · called at 69% · favourite lost · close game; picks like it: 47 of 63 (75% vs 67% stated)
 LEAK nfl: 59.3% hit vs 68.1% claimed on 27 calls (14 days)
 Locks 10/11 won, 1 open; Best play top 2 (61%) won.
-Safe Locks 7/11 won, 3 open; Winners parlay top 3 (80%) won; Best play top 8 (53%) open; lost: Under 64.5 points (New Orleans Saints at Carolina Panthers) New Orleans Saints 35 - Carolina Panthers 52.
+Safe Locks 8/11 won, 2 open; Winners parlay top 3 (80%) won; Best play top 8 (53%) open; lost: Under 64.5 points (New Orleans Saints at Carolina Panthers) New Orleans Saints 35 - Carolina Panthers 52.
 Ladder-consistency props (all time): 3856/4659 won (82.8%) vs 86.2% fair, 87.5% price, 83.4% stated on the board (heavy props capped).
 Props 171/205 vs 77.8% claimed.
 
