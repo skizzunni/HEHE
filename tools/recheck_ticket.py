@@ -545,8 +545,11 @@ def nfl_inactive_flags(legs, summary):
             if name.split()[-1].lower() in str(L.get("why") or "").lower():
                 continue
             if team == L.get("team"):
-                out.append((L.get("label"), f"{pos} {name} ({team}) is a game-day inactive -- a key player changed "
-                                            f"since the build: rule 11 takes the leg off if he starts"))
+                # Dec 13 SNF: "rule 11 takes the leg off if he starts" was printed for WR Skyler Bell, a depth
+                # player who could not start -- he is inactive; the question is whether he was a starter
+                out.append((L.get("label"), f"{pos} {name} ({team}) is a game-day inactive -- changed since the build: "
+                                            f"if he is one of {team}'s starters, rule 11 takes the leg off; "
+                                            f"a depth player's absence is not a reason"))
     return out
 
 
