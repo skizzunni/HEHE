@@ -87,5 +87,11 @@ class Cache(unittest.TestCase):
         self.assertEqual(len(calls), 3)
 
 
+class MainTest(unittest.TestCase):
+    def test_every_team_reported(self):
+        got = G.main(["goal_line.py", "PIT", "JAX", "--last", "6"], report_fn=lambda t, n: [f"{t} {n}"])
+        self.assertEqual(got, ["PIT 6", "", "JAX 6"])
+
+
 if __name__ == "__main__":
     unittest.main()

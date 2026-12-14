@@ -2,6 +2,7 @@
 
     python3 tools/goal_line.py KC            # every completed regular-season game
     python3 tools/goal_line.py BUF --last 6  # only the last 6 games
+    python3 tools/goal_line.py PIT JAX       # both teams of one game
     python3 tools/goal_line.py --ticket work/slate_dec13/ticket_td8.json   # every anytime-TD leg
 
 Reads each completed game's ESPN play-by-play (summary drives) and counts, for
@@ -201,12 +202,18 @@ def _team_tally(team):
     return tally(rows)
 
 
+def main(argv, report_fn=None, ticket_fn=None):
+    """CLI. Dec 14 hourly: 'goal_line.py PIT JAX' printed PIT only and dropped JAX without a word -- every team
+    named gets its report."""
+    if "--ticket" in argv:
+        return (ticket_fn or ticket)(argv[argv.index("--ticket") + 1])
+    last = int(argv[argv.index("--last") + 1]) if "--last" in argv else None
+    args = [a for a in argv[1:] if not a.startswith("--") and a != str(last)]
+    out = []
+    for i, team in enumerate(args):
+        out += ([""] if i else []) + (report_fn or report)(team, last)
+    return out
+
+
 if __name__ == "__main__":
-    if "--ticket" in sys.argv:
-        print("\n".join(ticket(sys.argv[sys.argv.index("--ticket") + 1])))
-        sys.exit(0)
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    last = int(sys.argv[sys.argv.index("--last") + 1]) if "--last" in sys.argv else None
-    if last:
-        args = [a for a in args if a != str(last)]
-    print("\n".join(report(args[0], last)))
+    print("\n".join(main(sys.argv)))
