@@ -350,6 +350,15 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-13, daily ticket (3 legs): BUF @ GB Under 59.5 -310 lost (77 points) -- ATL@CLE U46.5 and SF ML won
+- **What we said:** the only NFL alt line on the board tagged AHEAD BOTH (2021-23 77%, 2024-26 79% vs 76% implied), main total 51.5, cold and gusts.
+- **What happened:** BUF 40, GB 37, 77 points; 57 after three quarters. 10 of the day's 13 NFL games went over the closing total.
+- **What broke:** the history tag was "level-plus" by 1-3 points on 163 games -- thin, and it priced how often a game goes 8 over the main,
+  not this game. Both offenses beat their prop lines most weeks (the slip-B log checks said so), and since 2024 NFL overs have won 53% at the
+  closing total (README 2026-12-14). The leg leaned on weather that nothing in the files tests.
+- **What changes:** a game-total leg needs a game case from the two offenses and defenses (points scored/allowed, the players' prop logs),
+  not the alt-line history tag alone; weather stays a note until the open-meteo kickoff-weather study is built.
+
 ### 2026-12-13, SNF long-shot slip (BUF @ GB, 5 legs): Allen Under 1.5 passing TDs -160 and GB team total Under 27.5 -186 lost
 - **What we said:** "the Bills run it in the cold": Cook 70+, Allen 1 or fewer passing TDs (Cook takes the goal-line work, BUF 19 rushing
   vs 2 passing TDs from inside the 5), Shakir 25+, BUF +3.5, GB held under 27.5; 26F with gusts at Lambeau.
@@ -966,3 +975,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-13 20:55 ET hourly: UFC tab flags now include the style matchup (ufc_card_research.style_flags): 'chin: KO'd N times vs an opponent with M KO wins' and the submission version, from the walk-forward style study (above base both halves, untested vs price -- case input only); tests.
 - 2026-12-13 21:55 ET hourly: ufc_style_study + 2 rows: mutual KO-exchange split (rejected); never-finished fighters vs KO winners KO'd 13%/14% vs 16%/18% base (durable chin holds, both halves; case input). BUF@GB: GB 23-7 late 2nd -- ticket A Under 59.5 at 30 so far; slip B BUF +3.5 / GB U27.5 in trouble.
 - 2026-12-13 22:55 ET hourly: slip B post-mortem (weather script, logs had already rejected it; Allen 3 TDs, GB 30 thru 3). Ticket A's last leg BUF@GB Under 59.5 sits at 57 with the 4th to play.
+- 2026-12-13 23:55 ET hourly: post-mortem for ticket A's Under 59.5 (77 pts); NFL main-total side study (README): overs 45% then 53% by era, nothing holds both halves at -110 -- rejected; since 2024 overs 53%. Dec 13 ticket A 2/3 lost; TD ticket lost (6/8); slip B lost.
