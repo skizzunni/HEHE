@@ -3,14 +3,14 @@
  "enough": true,
  "last": {
   "beat_close_pct": 57.0,
-  "brier_close": 0.1987,
-  "brier_published": 0.2052,
+  "brier_close": 0.1977,
+  "brier_published": 0.2043,
   "dates": [
    "2026-12-08",
    "2026-12-13"
   ],
-  "logloss_close": 0.5784,
-  "logloss_published": 0.5961,
+  "logloss_close": 0.5765,
+  "logloss_published": 0.5942,
   "mean_clv_pts": 0.49,
   "n": 300
  },
@@ -12793,6 +12793,15 @@
    "day": "2026-12-10",
    "league": "mex",
    "published": 0.72,
+   "won": 1
+  },
+  "mex:401938872": {
+   "call": false,
+   "close": 0.7226,
+   "clv": 1.26,
+   "day": "2026-12-13",
+   "league": "mex",
+   "published": 0.71,
    "won": 1
   },
   "mlb:401816747": {
@@ -40194,5 +40203,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-14T04:08+00:00"
+ "updated": "2026-12-14T04:12+00:00"
 }
