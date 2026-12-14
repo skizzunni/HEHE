@@ -437,5 +437,20 @@ class TdTicketListedTest(unittest.TestCase):
             self.assertEqual(P.blocked(d), {})
 
 
+class MergeRecordTest(unittest.TestCase):
+    """Dec 14 hourly: a container without work/slate_* must not wipe the published record."""
+
+    def test_empty_run_keeps_prev_and_new_day_added(self):
+        prev = ["script tickets cashed: 1 of 2 settled", "12-08 script: 4/4 legs, paid about 4x -- CASHED",
+                "12-12 script: 3/4 legs, would have paid about 3x; missed: Maxey Assists"]
+        self.assertEqual(P.merge_record(["script tickets cashed: 0 of 0 settled"], prev), prev)
+        got = P.merge_record(["script tickets cashed: 0 of 1 settled", "12-13 script: 2/3 legs; missed: X"], prev)
+        self.assertEqual(got[0], "script tickets cashed: 1 of 3 settled")
+        self.assertEqual(got[-1], "12-13 script: 2/3 legs; missed: X")
+        again = P.merge_record(["h", "12-12 script: 3/4 legs, regraded"], prev)
+        self.assertEqual(again[2], "12-12 script: 3/4 legs, regraded")
+        self.assertEqual(P.merge_record([], []), [])
+
+
 if __name__ == "__main__":
     unittest.main()

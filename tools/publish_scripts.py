@@ -274,6 +274,23 @@ def record(run=None):
     return []
 
 
+def merge_record(new, prev):
+    """The script record with the last published days kept. Dec 14 hourly: the session moved to a new
+    container and work/slate_* (what forward_check grades) was gone -- the next publish would have shown
+    'script tickets cashed: 0 of 0' and dropped Dec 1-12. Lines are keyed by their 'MM-DD name' prefix;
+    a day graded now replaces the same line from before; the header is counted again from the lines."""
+    rows = {}
+    for src in (prev or [])[1:], (new or [])[1:]:
+        for ln in src:
+            if ":" in ln:
+                rows[ln.split(":", 1)[0]] = ln
+    if not rows:
+        return list(new or prev or [])
+    lines = [rows[k] for k in sorted(rows)]
+    cashed = sum("CASHED" in ln for ln in lines)
+    return [f"script tickets cashed: {cashed} of {len(lines)} settled"] + lines
+
+
 def misses(run=None):
     """The loss log's tally lines (forward_check --losses): which markets keep
     missing, and how their games went. 2026-12-03, user: "Track losses"."""
@@ -712,6 +729,13 @@ def main(argv):
         print("NOT published: fix or rebuild these tickets (send_gate.py), or --force for a settled day's record")
         return None
     d = build(folder, cushion=cushion_note, watch=watch_note)
+    try:
+        prev = json.load(open(out))
+    except (OSError, ValueError):
+        prev = {}
+    d["record"] = merge_record(d.get("record"), prev.get("record"))
+    if not any(str(m).endswith("lost legs:") for m in d.get("misses") or []) and prev.get("misses"):
+        d["misses"] = prev["misses"]          # no saved tickets graded here: keep the last loss tally
     json.dump(d, open(out, "w"), indent=1)
     print(f"wrote {out}: {len(d['tickets'])} script tickets for {d['day']}")
     return d
