@@ -221,7 +221,7 @@ def _wl(rec):
         return None
 
 
-def venue_note(row, team):
+def venue_note(row, team, fav=True):
     """' (VENUE: ORL home 1-6; CHI road 4-6 -- WEAK AT HOME: the favourite is under .500 here)'.
     Dec 10 build redo: Magic -355 was drafted while Orlando was 1-6 at home (10-4 on the road) --
     the checklist's home/road split was skipped by hand; now it is on every moneyline."""
@@ -232,7 +232,7 @@ def venue_note(row, team):
     bit = (f" (VENUE: {row[me][0]} {'home' if me == 'home' else 'road'} {row[me][2]}; "
            f"{row[op][0]} {'home' if op == 'home' else 'road'} {row[op][2]}")
     wl = _wl(row[me][2])
-    if wl and sum(wl) >= 4 and wl[0] < wl[1]:
+    if fav and wl and sum(wl) >= 4 and wl[0] < wl[1]:   # Dec 14: the WEAK rule is about favourites only
         bit += f" -- WEAK {'AT HOME' if me == 'home' else 'ON THE ROAD'}: the favourite is under .500 here"
     return bit + ")"
 
@@ -548,7 +548,11 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
             # Dec 14: the JUST OUT note (-401..-450) went with the retired -400 limit
             if p is None or not (WIN_LO <= p <= WIN_HI):
                 continue
-            note = near_edge(price) + rule48_tag(r["lg"], p, home=(team == home))
+            # Dec 14 audit D: since the list runs to +200 the favourite-only tags (rule 48, WEAK AT HOME, NBA/NHL
+            # home fav, ROAD FAV) were printed on underdogs -- Flyers +112 read 'WEAK AT HOME: the favourite ...'
+            others = [_price(q) for t_o, (q, _r) in r["ml"].items() if t_o != team]
+            fav = p < 0 and all(o is None or p <= o for o in others)
+            note = near_edge(price) + (rule48_tag(r["lg"], p, home=(team == home)) if fav else "")
             if venues and r["lg"] in ESPN_SPORT:
                 vk = "v:" + r["lg"]
                 if vk not in ids:
@@ -563,7 +567,7 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                                  if a_ and h_ and F_.same_team(a_, away) and F_.same_team(h_, home)), None)
                 if row_:
                     t_ = row_["home"][0] if team == home else row_["away"][0]
-                    note += venue_note(row_, t_)
+                    note += venue_note(row_, t_, fav=fav)
             if r["lg"] == "nhl" and last_night:
                 if "last" not in ids:
                     try:
@@ -607,9 +611,9 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                         note += f" ({injuries(gid)})" if lg_ == "nba" else ""
             # Dec 12 audit B (ledger.json, 65-80% board moneylines, date halves): NBA home favourites 39/60 vs 43.0
             # (short both halves); NHL home favourites 45/56 vs 39.4 (ahead both halves) -- tag both for the build
-            if r["lg"] == "nba" and team == home:
+            if r["lg"] == "nba" and team == home and fav:
                 note += " (NBA HOME FAV: 39/60 vs 43.0 at this price -- needs a case beyond home court)"
-            elif r["lg"] == "nhl" and team == home:
+            elif r["lg"] == "nhl" and team == home and fav:
                 note += " (NHL home fav: 45/56 vs 39.4 at this price, ahead in both halves)"
             # rule 37 (Dec 9 hourly): college favourites at -186..-400 in games posted under 147.5 won 55/81 then
             # 55/85 vs 72% priced (z -0.93 / -1.59); 147.5+ level with the price -- Strong case only
@@ -627,7 +631,7 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                 note += " (HEAVY HOME: -300 or shorter at home -- rule 41, Strong case only; not a neutral site? check)"
             # README 2026-12-09 (rule 41 study): road favourites at -186..-299 won 13/21 then 13/20 (62% / 65% vs
             # ~70% priced) -- short in both halves on 41, on watch. Dec 9: Michigan -240 lost at Rutgers.
-            if r["lg"] == "ncaab" and "(W)" not in r["game"] and not heavy and " @ " in r["game"] \
+            if r["lg"] == "ncaab" and "(W)" not in r["game"] and not heavy and fav and " @ " in r["game"] \
                     and r["game"].split(" @ ")[0].strip() == team:
                 note += " (ROAD FAV: road college favourites at -186..-299 won 26 of 41 -- on watch; needs a plain case)"
             if r["lg"] in ("ncaab", "ncaaw") and absences:

@@ -436,6 +436,20 @@ class HomeFavTagTest(unittest.TestCase):
         out = C.ml_candidates("2026-12-12", rows_fn=lambda d: rows)
         self.assertIn("NBA HOME FAV", out[0][2])
 
+    def test_underdog_gets_no_favourite_tags(self):
+        # Dec 14 audit D: Flyers +112 at home read 'NHL home fav' and 'WEAK AT HOME: the favourite ...'
+        rows = [dict(lg="nhl", game="Florida Panthers @ Philadelphia Flyers",
+                     ml={"Florida Panthers": ["-134", "r"], "Philadelphia Flyers": ["+112", "r"]}),
+                dict(lg="ncaab", game="McNeese @ Santa Clara", ml={"McNeese": ["+150", "r"], "Santa Clara": ["-182", "r"]})]
+        out = {x[2].split(" ML ")[0]: x[2] for x in C.ml_candidates("2026-12-14", rows_fn=lambda d: rows)}
+        self.assertNotIn("home fav", out["Philadelphia Flyers"])
+        self.assertNotIn("ROAD FAV", out["McNeese"])
+        self.assertNotIn("rule-48", out["McNeese"])
+        self.assertIn("rule-48", out["Santa Clara"])
+        row = {"home": ["PHI", 0, "6-7-3"], "away": ["FLA", 0, "11-6-3"]}
+        self.assertNotIn("WEAK", C.venue_note(row, "PHI", fav=False))
+        self.assertIn("WEAK AT HOME", C.venue_note(row, "PHI"))
+
 
 class LinesSinceTest(unittest.TestCase):
     def test_line_moves_since_earlier_run(self):
