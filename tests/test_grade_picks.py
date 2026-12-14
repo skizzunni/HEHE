@@ -622,5 +622,26 @@ class FinalCacheTest(unittest.TestCase):
         self.assertEqual(calls.count("live"), 3)
 
 
+class SavedFieldsTest(unittest.TestCase):
+    """Dec 14 audit A: legs graded from saved fields -- full team names and side=under props."""
+    SUMM = {"header": {"competitions": [{"competitors": [
+        {"team": {"abbreviation": "GB", "displayName": "Green Bay Packers"}},
+        {"team": {"abbreviation": "BUF", "displayName": "Buffalo Bills"}}]}]}}
+
+    def test_full_team_names(self):
+        sc = {"GB": 37.0, "BUF": 40.0}
+        self.assertEqual(G.grade(dict(kind="spread", team="Buffalo Bills", line=3.5), sc, True, self.SUMM), "won")
+        self.assertEqual(G.grade(dict(kind="team_under", team="Green Bay Packers", line=27.5), sc, True, self.SUMM), "lost")
+        self.assertEqual(G.grade(dict(kind="ml", team="GB"), sc, True, self.SUMM), "lost")
+
+    def test_side_under_prop_reads_as_under(self):
+        from unittest.mock import patch
+        seen = []
+        with patch.object(G, "board_prop", side_effect=lambda p, s: seen.append(p.get("line_text")) or "lost"):
+            G.grade(dict(kind="prop", market="Passing Touchdowns", player="Josh Allen", line=1.5, side="under"),
+                    {"GB": 37.0, "BUF": 40.0}, True, self.SUMM)
+        self.assertEqual(seen, ["u1.5"])
+
+
 if __name__ == "__main__":
     unittest.main()

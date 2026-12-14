@@ -290,9 +290,32 @@ def board_prop(pick, summary):
     return None if ok is None else ("won" if ok else "lost")
 
 
+def _team_key(team, scores, summary=None):
+    """The scores key (ESPN abbreviation) for a saved team: 'BUF' as is, or a display name such as
+    'Buffalo Bills' read through the summary's competitors. Dec 14 audit A: the Dec 13 slip saved full
+    names, so BUF +3.5 (won 40-37) and the GB team-total under (lost, 37) sat 'open' on the site."""
+    if team in scores or not team:
+        return team
+    t = str(team).lower()
+    comp = (((summary or {}).get("header") or {}).get("competitions") or [{}])[0]
+    for c in comp.get("competitors") or []:
+        tm = c.get("team") or {}
+        names = {str(tm.get(k) or "").lower() for k in ("displayName", "shortDisplayName", "name", "location")}
+        if t in names and tm.get("abbreviation") in scores:
+            return tm.get("abbreviation")
+    return team
+
+
 def grade(pick, scores, done, summary=None):
     if scores.get("_void"):
         return "push"
+    # Dec 14 audit A: legs graded straight from saved fields (publish_scripts.live) skip load()'s clean-up --
+    # 'Josh Allen: Under 1.5 Passing Touchdowns' saved side=under, no line_text, was graded as an over (won, had 4)
+    if (pick.get("kind") == "prop" and str(pick.get("side") or "").lower() == "under"
+            and not pick.get("line_text") and isinstance(pick.get("line"), (int, float))):
+        pick = dict(pick, line_text=f"u{pick['line']:g}")
+    if pick.get("team") and pick.get("kind") in ("ml", "spread", "team_over", "team_under"):
+        pick = dict(pick, team=_team_key(pick["team"], scores, summary))
     if pick["kind"] == "prop" and pick.get("market"):
         r = board_prop(pick, summary)
         if r == "won" and str(pick.get("line_text") or "").strip().lower().startswith("u") and not done:
