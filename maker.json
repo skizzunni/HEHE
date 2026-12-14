@@ -29363,6 +29363,7 @@
    "cost": 0.5144,
    "edge": 0.0097,
    "fair": 0.5194,
+   "fill": "touch",
    "id": "nfl:401873122",
    "label": "over 50.5",
    "league": "nfl",
@@ -29375,8 +29376,9 @@
     "t": "over"
    },
    "start": "2026-12-14T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC13BUFGB-51"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC13BUFGB-51",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC13BUFGB-52|NO": {
    "ask": 0.52,
@@ -29384,6 +29386,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "strict",
    "id": "nfl:401873122",
    "label": "under 51.5",
    "league": "nfl",
@@ -29396,8 +29399,9 @@
     "t": "under"
    },
    "start": "2026-12-14T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC13BUFGB-52"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC13BUFGB-52",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC13BUFGB-52|YES": {
    "ask": 0.51,
@@ -29405,6 +29409,7 @@
    "cost": 0.5044,
    "edge": 0.0116,
    "fair": 0.5103,
+   "fill": "queue",
    "id": "nfl:401873122",
    "label": "over 51.5",
    "league": "nfl",
@@ -29417,8 +29422,9 @@
     "t": "over"
    },
    "start": "2026-12-14T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC13BUFGB-52"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC13BUFGB-52",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC13CHIMIA-41|YES": {
    "ask": 0.51,
