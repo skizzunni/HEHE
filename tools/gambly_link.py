@@ -30,6 +30,7 @@ slip is built (user, Dec 4: "Gambly is based on timing so check thoroughly"),
 so links are rebuilt before the first game, and a rebuild that fails takes the
 old link down.
 """
+import collections
 import datetime as dt
 import json
 import urllib.request
@@ -182,6 +183,32 @@ def want(L):
     return w
 
 
+def _unmatched(saved, W, legs):
+    """': not matched -- <leg>, ...' naming the ticket legs FanDuel left off the slip.
+    Dec 14 build: the slip came back 'matched 4 of 5' with no leg named, and five rebuilds, one leg
+    dropped each time, were needed to find it was the moneyline next to a spread on the same team
+    (FanDuel will not pair the two in a same-game slip)."""
+    got = slip_legs(saved)
+    left, miss = list(got), []
+    for w in W:
+        hit = next((g for g in left if _last(w["name"]) in re.findall(r"[a-z]+", g["who"].lower())
+                    or _team_in(w["name"], g["who"])), None)
+        if hit is None:
+            miss.append(str(w["name"]))
+        else:
+            left.remove(hit)
+    note = ""
+    kinds = collections.defaultdict(set)
+    for L in legs:
+        if isinstance(L, dict) and L.get("id"):
+            kinds[str(L["id"])].add(L.get("kind"))
+    if any({"ml", "spread"} <= k for k in kinds.values()):
+        note = " (a moneyline and a spread in one game: FanDuel will not pair them in a same-game slip -- keep one)"
+    if not miss and not note:
+        return ""
+    return (": not matched -- " + ", ".join(miss) if miss else "") + note
+
+
 def check(saved, legs, within=WITHIN_H):
     """'' when the slip holds exactly these legs at these lines and prices, else
     why not. legs: ticket legs or dicts from want(). Gambly snapshots FanDuel
@@ -194,7 +221,7 @@ def check(saved, legs, within=WITHIN_H):
     if not saved.get("sharedBetSlipId"):
         return "no share id"
     if wiz.get("requestedCount") != n or wiz.get("matchedCount") != n or not wiz.get("perfectMatch"):
-        return f"FanDuel matched {wiz.get('matchedCount')} of {n}"
+        return f"FanDuel matched {wiz.get('matchedCount')} of {n}" + _unmatched(saved, W, legs)
     got = slip_legs(saved)
     if len(got) != n:
         return f"slip has {len(got)} legs, ticket {n}"

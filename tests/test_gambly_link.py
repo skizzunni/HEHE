@@ -332,5 +332,20 @@ class AnytimeTdNotSpreadTest(unittest.TestCase):
         self.assertEqual((w["points"], w["side"]), (1.5, "spread"))
 
 
+
+class UnmatchedNamedTest(unittest.TestCase):
+    """Dec 14 build: 'matched 4 of 5' named no leg; five rebuilds found the ML + spread pair."""
+
+    def test_missing_leg_named(self):
+        r = G.check(slip([GOOD[0]]), [MAXEY, WEMBY])
+        self.assertIn("matched 1 of 2", r)
+        self.assertIn("not matched -- Victor Wembanyama", r)
+
+    def test_ml_and_spread_in_one_game_noted(self):
+        ml = {"label": "Jacksonville Jaguars ML -275", "kind": "ml", "team": "JAX", "id": "1"}
+        sp = {"label": "Jacksonville Jaguars -3.5 -156", "kind": "spread", "team": "Jacksonville Jaguars", "line": -3.5, "id": "1"}
+        r = G.check(slip([GOOD[0]], n=1), [ml, sp])
+        self.assertIn("will not pair them", r)
+
 if __name__ == "__main__":
     unittest.main()
