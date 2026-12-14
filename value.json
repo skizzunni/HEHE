@@ -11573,6 +11573,45 @@
    "profit": 0.0,
    "seen": "2026-12-14T03:24:45+00:00"
   },
+  "nba:401910113|away|FanDuel": {
+   "dec": 1.5556,
+   "ev": 0.0168,
+   "fair": 0.6537,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910113",
+   "kind": "value",
+   "league": "nba",
+   "match": "MIN @ UTAH",
+   "price": "-180",
+   "seen": "2026-12-14T07:51:18+00:00",
+   "side": "away",
+   "start": "2026-12-15T02:00Z",
+   "team": "Minnesota Timberwolves",
+   "tip": "9:00 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401910113|sure": {
+   "id": "nba:401910113",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "-180",
+     "stake_share": 0.6429,
+     "team": "Minnesota Timberwolves",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "+180",
+     "stake_share": 0.3571,
+     "team": "Utah Jazz",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "MIN @ UTAH",
+   "profit": 0.0,
+   "seen": "2026-12-14T07:51:18+00:00"
+  },
   "nba:401910114|away|FanDuel": {
    "dec": 3.35,
    "ev": 0.0182,
