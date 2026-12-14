@@ -50,13 +50,12 @@ Home and away picks, by half: NBA home 71% vs 67% then 62% vs 69%, away 79% vs 6
 Injuries at tip-off (491 games, 32 days, early read): my side more out: 1st 53/77 69% vs 63% | 2nd 57/90 63% vs 63%; even: 1st 41/68 60% vs 63% | 2nd 46/70 66% vs 63%; their side more out: 1st 74/99 75% vs 66% | 2nd 63/87 72% vs 65%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 88% then 85% vs 93%, 93% stated (16+20).
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/11 vs 64% stated (1.4% by luck; about 1.1 of 76 teams expected this far behind by chance); NHL Detroit Red Wings 3/11 vs 54% stated (7.2% by luck; about 5.4 of 76 teams expected this far behind by chance); NBA New York Knicks 11/21 vs 69% stated (8.6% by luck; about 6.6 of 76 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 0-0, 8 open; swept 5 of 52 past days (last 2026-12-07) | 80%+ today 0-0, 2 open; swept 18 of 50 past days (last 2026-12-12).
+High-chance sweep: 70%+ today 0-0, 9 open; swept 5 of 52 past days (last 2026-12-07) | 80%+ today 0-0, 2 open; swept 18 of 50 past days (last 2026-12-12).
 Back-to-backs, board record so far: NHL on the tired side 7/15 vs 58%, against it 32/46 vs 63%; NBA on the tired side 20/27 vs 65%, against it 23/31 vs 74%.
 UFC 2026-12-12: picks (the price favourite) 6-6; close fights (under 60%) 1 of 2; lost: Shanelle Dyer (71%) lost to Angela Hill, Malcolm Wellmaker (59%) lost to John Yannis, Quentin Pasley (77%) lost to Junior Tafa, King Green (66%) lost to Jared Gordon, Sergei Pavlovich (60%) lost to Alex Pereira, Charles Oliveira (60%) lost to Diego Lopes.
-STALE GRADER: no 'Grade the ledger' commit in the fetched history -- is the board workflow running?
 Props priced -2500 or shorter, by half: 207/223 (92.8% vs 87.4% stated, z +2.5) then 215/223 (96.4% vs 87.2% stated, z +4.1) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.7% hit vs 44.7% stated on 659 (by half 180/448 then 88/211, 40% / 42% vs 44% / 45% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/38 against 4.8 expected (README 2026-11-27, caution)
-Board sweep: 0-0, 28 open -- still clean; American games 0-0, 24 open (clean).
+Board sweep: 0-0, 30 open -- still clean; American games 0-0, 25 open (clean).
 Why picks lost (14 days): favourite lost 92, close game 79, coin flip 39, upset 34, blowout 29, price moved against it 24, drawn 19.
 Yesterday (2026-12-13): board 55-26, sweep broken by jpn Kyoto Sanga or draw at 71%; 22 losses expected, 26 came in (18.5% chance of that many or more); tickets: ladder cashed, 10-leg lost, 2x every-game lost.
 - LOST jpn Kyoto Sanga or draw at 71% (-310), JEF United Ichihara-Chiba 3 - Kyoto Sanga 1: margin 2 · the book had my side favoured too · called at 71% · favourite lost; picks like it: 21 of 35 (60% vs 71% stated)
