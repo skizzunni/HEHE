@@ -343,5 +343,23 @@ class QbCameoTest(unittest.TestCase):
         self.assertIn("season 0/1", r)
         self.assertIn("3 cameo games left out", r)
 
+
+class LastTwoOverTest(unittest.TestCase):
+    """Dec 14 MNF: Meyers u4.5 catches, season 8/12 under, last two games 9 and 6."""
+
+    def test_note_not_flag(self):
+        log = {"names": ["receptions"],
+               "events": {str(i): {"gameDate": f"2026-11-0{i}T00:00Z"} for i in range(1, 5)},
+               "seasonTypes": [{"displayName": "2026 Regular Season", "categories": [{"events": [
+                   {"eventId": "4", "stats": ["9"]}, {"eventId": "3", "stats": ["6"]},
+                   {"eventId": "2", "stats": ["3"]}, {"eventId": "1", "stats": ["2"]}]}]}]}
+
+        def get(url):
+            if "search" in url:
+                return {"items": [{"id": "7", "displayName": "Jakobi Meyers", "league": "nfl"}]}
+            return log
+        r = H.report("nfl", "Jakobi Meyers", "receptions", "4.5", "+124", under=True, get=get)
+        self.assertIn("last 2 games both went over this line -- 9, 6", r)
+
 if __name__ == "__main__":
     unittest.main()

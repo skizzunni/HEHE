@@ -228,6 +228,11 @@ def report(lg, name, stat, line, price=None, under=False, get=_get, floor=False)
         # Dec 5: Tatum Under 25.5 (season avg 25.9) rode a cold-shooting stretch; he went 4-6 from
         # three for 27. An under below his own average needs more than a slump
         s += " -- AVG ABOVE LINE: his season average is over this under's line"
+    if under and len(vals) >= 3 and all(v >= line for v in vals[:2]):
+        # Dec 14 MNF: Jakobi Meyers u4.5 receptions read 8 of 12 under, but his last two games (9 and 6, both
+        # with the new starting QB) went over -- a role change the season count hides. Information, not a
+        # gate flag: not validated as a pick rule
+        s += f" (note: his last 2 games both went over this line -- {int(vals[0])}, {int(vals[1])}; role or QB change? check)"
     return s
 
 
