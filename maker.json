@@ -27328,6 +27328,7 @@
    "cost": 0.5044,
    "edge": 0.0116,
    "fair": 0.5103,
+   "fill": "strict",
    "id": "nfl:401873120",
    "label": "Los Angeles Rams +5.5",
    "league": "nfl",
@@ -27341,8 +27342,9 @@
     "team": "Los Angeles Rams"
    },
    "start": "2026-12-13T21:25Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC13LARSF-SF6"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC13LARSF-SF6",
+   "won": 0
   },
   "KXNFLSPREAD-26DEC13NYGSEA-SEA10|NO": {
    "ask": 0.51,
@@ -29583,6 +29585,7 @@
    "cost": 0.5044,
    "edge": 0.0071,
    "fair": 0.508,
+   "fill": "touch",
    "id": "nfl:401873120",
    "label": "under 46.5",
    "league": "nfl",
@@ -29595,8 +29598,9 @@
     "t": "under"
    },
    "start": "2026-12-13T21:25Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC13LARSF-47"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC13LARSF-47",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC13NOCAR-46|NO": {
    "ask": 0.51,
