@@ -109,6 +109,34 @@ def flags(s, opp=None):
         a, b = _inches(s.get("reach")), _inches(opp.get("reach"))
         if a is not None and b is not None and b - a >= 4:
             out.append(f"gives up {b - a:g}\" of reach")
+        out += style_flags(s, opp)
+    return out
+
+
+def _wl(text):
+    """'15-2' -> (15, 2); None when unreadable."""
+    try:
+        w, l = str(text).split("-")[:2]
+        return int(w), int(l)
+    except (ValueError, AttributeError):
+        return None
+
+
+def style_flags(s, opp):
+    """How this fighter has lost against how the opponent wins (career KO and
+    submission W-L from ESPN). README 2026-12-13, UFC style study, walk-forward
+    on 2,868 UFC fights: 2+ KO losses vs a KO winner were KO'd 35% / 29% of the
+    time (base 16-18%); a sub loss vs a sub winner were submitted 21% / 18%
+    (base 8-10%). Above base in both halves but untested against the method
+    price -- a case input, not a play on its own. The study counted UFC fights
+    since 2022; these flags read the career record."""
+    out = []
+    ko, oko = _wl(s.get("ko")), _wl(opp.get("ko"))
+    sub, osub = _wl(s.get("sub")), _wl(opp.get("sub"))
+    if ko and oko and ko[1] >= 2 and oko[0] >= 1:
+        out.append(f"chin: KO'd {ko[1]} times vs an opponent with {oko[0]} KO wins")
+    if sub and osub and sub[1] >= 1 and osub[0] >= 1:
+        out.append(f"submitted {sub[1]} time{'s' if sub[1] > 1 else ''} vs an opponent with {osub[0]} sub wins")
     return out
 
 

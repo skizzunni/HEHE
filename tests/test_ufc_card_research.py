@@ -76,5 +76,20 @@ class Retry403Test(unittest.TestCase):
                 u.get("https://x")
 
 
+class StyleFlags(unittest.TestCase):
+    def test_chin_and_sub_flags(self):
+        import ufc_card_research as R
+        a = {"ko": "9-3", "sub": "5-1"}
+        b = {"ko": "15-2", "sub": "0-1"}
+        self.assertEqual(R.style_flags(a, b), ["chin: KO'd 3 times vs an opponent with 15 KO wins"])
+        self.assertEqual(R.style_flags(b, a), ["chin: KO'd 2 times vs an opponent with 9 KO wins",
+                                               "submitted 1 time vs an opponent with 5 sub wins"])
+
+    def test_no_flag_without_the_matching_threat(self):
+        import ufc_card_research as R
+        self.assertEqual(R.style_flags({"ko": "1-4", "sub": "0-2"}, {"ko": "0-0", "sub": "0-3"}), [])
+        self.assertEqual(R.style_flags({"ko": None}, {"ko": "x"}), [])
+
+
 if __name__ == "__main__":
     unittest.main()
