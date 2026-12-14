@@ -450,6 +450,12 @@ class HomeFavTagTest(unittest.TestCase):
         self.assertNotIn("WEAK", C.venue_note(row, "PHI", fav=False))
         self.assertIn("WEAK AT HOME", C.venue_note(row, "PHI"))
 
+    def test_pickem_has_no_favourite(self):
+        rows = [dict(lg="nhl", game="Edmonton Oilers @ Montreal Canadiens",
+                     ml={"Edmonton Oilers": ["-110", "r"], "Montreal Canadiens": ["-110", "r"]})]
+        out = C.ml_candidates("2026-12-14", rows_fn=lambda d: rows)
+        self.assertFalse(any("home fav" in x[2] for x in out))
+
 
 class LinesSinceTest(unittest.TestCase):
     def test_line_moves_since_earlier_run(self):

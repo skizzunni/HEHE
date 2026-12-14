@@ -551,7 +551,8 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
             # Dec 14 audit D: since the list runs to +200 the favourite-only tags (rule 48, WEAK AT HOME, NBA/NHL
             # home fav, ROAD FAV) were printed on underdogs -- Flyers +112 read 'WEAK AT HOME: the favourite ...'
             others = [_price(q) for t_o, (q, _r) in r["ml"].items() if t_o != team]
-            fav = p < 0 and all(o is None or p <= o for o in others)
+            # a pick'em (Charleston -110 / Belmont -110 at 7 AM Dec 14) has no favourite: neither side gets the tags
+            fav = p < 0 and all(o is None or p < o for o in others)
             note = near_edge(price) + (rule48_tag(r["lg"], p, home=(team == home)) if fav else "")
             if venues and r["lg"] in ESPN_SPORT:
                 vk = "v:" + r["lg"]
