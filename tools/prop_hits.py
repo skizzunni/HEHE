@@ -145,13 +145,27 @@ def report(lg, name, stat, line, price=None, under=False, get=_get, floor=False)
         return f"{name}: not found in ESPN {lg}"
     log = get(f"https://site.web.api.espn.com/apis/common/v3/sports/{SPORT[lg]}/athletes/{pid}/gamelog")
     vals = [v for _, v in values(log, stat)]
+    cameo = 0
+    if lg == "nfl" and stat.startswith(("passing", "completions")):
+        # Dec 14 MNF: Mason Rudolph u184.5 passing yards 'cleared' 7 of 8 -- six of those were backup games with
+        # 0-2 yards; in his starts he threw 286 and 142. A QB's passing line is read from games he really played
+        # (10+ attempts); the rest are left out and named
+        try:
+            att = dict(values(log, "passingAttempts"))
+            full = [(d, v) for d, v in values(log, stat) if att.get(d, 0) >= 10]
+            cameo = len(vals) - len(full)
+            vals = [v for _, v in full]
+        except KeyError:
+            pass
     if not vals:
-        return f"{name}: no games this season"
+        return f"{name}: no games this season" + (f" with 10+ pass attempts ({cameo} cameo games left out)" if cameo else "")
     line = float(line)
     side = "under" if under else ("over" if line != int(line) else "at least")
     h, n = hits(vals, line, under)
     h10, n10 = hits(vals[:10], line, under)
     s = f"{name} {stat} {side} {line:g}: season {h}/{n} ({h / n:.0%}), last 10 {h10}/{n10} ({h10 / n10:.0%}), avg {sum(vals) / n:.1f}"
+    if cameo:
+        s += f" (QB games with 10+ attempts only: {cameo} cameo games left out)"
     if price is not None:
         s += f"; price {price} implies {implied(price):.0%}"
         if h10 / n10 < implied(price):            # Dec 4: Maxey 4/10 at 56%, Okongwu 5/10 at 53% -- both lost

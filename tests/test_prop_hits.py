@@ -324,5 +324,24 @@ class LegsOfTest(unittest.TestCase):
         json.dump({"legs": [dict(label="Jacksonville Jaguars ML -275", lg="nfl", kind="ml", team="JAX")]}, open(f, "w"))
         self.assertEqual(H.ticket(f, get=lambda u: {}), [])
 
+
+class QbCameoTest(unittest.TestCase):
+    """Dec 14 MNF: Rudolph u184.5 'cleared' 7 of 8 on backup games with 0-2 yards; he threw 286 in his start."""
+
+    def test_cameo_games_left_out(self):
+        log = {"names": ["passingAttempts", "passingYards"],
+               "events": {str(i): {"gameDate": f"2026-11-0{i}T00:00Z"} for i in range(1, 5)},
+               "seasonTypes": [{"displayName": "2026 Regular Season", "categories": [{"events": [
+                   {"eventId": "4", "stats": ["29", "286"]}, {"eventId": "3", "stats": ["2", "0"]},
+                   {"eventId": "2", "stats": ["0", "0"]}, {"eventId": "1", "stats": ["1", "2"]}]}]}]}
+
+        def get(url):
+            if "search" in url:
+                return {"items": [{"id": "7", "displayName": "Mason Rudolph", "league": "nfl"}]}
+            return log
+        r = H.report("nfl", "Mason Rudolph", "passingYards", "184.5", "-113", under=True, get=get)
+        self.assertIn("season 0/1", r)
+        self.assertIn("3 cameo games left out", r)
+
 if __name__ == "__main__":
     unittest.main()
