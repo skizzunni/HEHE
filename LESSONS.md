@@ -138,6 +138,13 @@ have picked it, you shouldn't have added it."
    legs); NFL legs -0.8 / -1.3 and NHL +0.6 / -0.8 ran about level. The board says the same (rule 48: NBA favourites
    and NBA props never made money in either half). Coded: ticket_rules.py "rule 49" (more than one NBA leg is flagged).
 
+50. **The long-shot slip passes send_gate too; a flagged leg comes off** (Dec 14 audit E, from the Dec 13 slip B).
+   send_gate's player-log check flagged "Josh Allen: Under 1.5 Passing Touchdowns -- SHORT: last 10 below the price --
+   AVG ABOVE LINE" before the send; the build's hard checks named ticket A only, so the slip went out with it (Allen
+   threw 4, the leg lost). And the gate itself buried that flag under ticket-only noise (rule 13, "same script")
+   until the Dec 14 05:25 fix. Now: `python3 tools/send_gate.py work/slate_X/sgp_long.json` must exit clean like
+   ticket A; a log flag (SHORT / NO CUSHION / AVG ABOVE LINE) on a slip leg means swap the line or drop the leg.
+
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -990,3 +997,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-14 04:55 ET hourly: publish_scripts keeps the published record -- in this new container work/slate_* is gone, so forward_check reads 0 of 0 and today's publish would have wiped Dec 1-12 off the Scripts tab; merge_record keeps the prior lines (a day graded now replaces its line, header recounted) and the last loss tally; test. Board sweep 0-0.
 - 2026-12-14 05:25 ET audit D: ran send_gate on the Dec 13 tickets rebuilt from data/scripts.json -- the long-shot slip (sgp_long.json) was gated with the ticket rules, so rule 13 (2 per game) and 'same script' flagged a one-game slip for being one game; gate() now uses ticket_rules.sgp_broken for sgp_* files (rule 45 checks: one game, no opposite scripts); test. Logs still flag Allen U1.5 'AVG ABOVE LINE' -- that flag was right on Dec 13 (he threw 4).
 - 2026-12-14 05:55 ET hourly: prop-band study after the window retired (README): NFL near-even props flip (+2.7u then -8.5u), rejected; NBA 80%+ and NHL 65-80% (Shots 2+) short both halves -- both already rules/findings. Nothing new adopted. Board sweep 0-0.
+- 2026-12-14 06:25 ET audit E: Dec 13 slip B's Allen U1.5 loss -- send_gate flagged it (SHORT, AVG ABOVE LINE) but the build's hard checks covered ticket A only. New rule 50: the slip passes send_gate too and a flagged leg comes off; the build trigger's hard checks updated to name sgp_long.json.
