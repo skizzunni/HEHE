@@ -230,6 +230,8 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    script; every leg is a normal line (main or a modest alt, about -250 to +200) picked on its own
    merits. Payout comes from right picks at real prices, not from stacking near-certainties.
    tools/ticket_rules.py flags it.
+   **RETIRED as a price cap Dec 14** (user: "I legit only ask u to pick winners, I never gave u limitation of any kind"):
+   the user's point was no junk legs, not a price; no price is blocked now -- a leg needs its game case.
 
 16. **Play every leg to the final whistle before it goes on** (user, Dec 5: "even the losing teams
    can make a comeback in the 4th quarter ... be on top of every game"). For each leg write down
@@ -331,7 +333,7 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    Holds past -400 too (Dec 8 audit E): shots overs that CLEAR the cushion rule ran 69/78 then 75/90 against 70.3 /
    81.1 at -401..-1000, and 106/121 then 118/133 against 112.4 / 123.7 at -1001..-2000 -- short in both halves. So
    candidates.py --cushion no longer lists them (Connor 2+ -800, Eriksson Ek 2+ -590 and the 1+ shots legs are off).
-32. **No script leg priced longer than -186 (under 65% implied)** (Dec 7 audit A, every graded leg on the final tickets
+32. **RETIRED Dec 14 (user: "All I'm asking is wins") -- was: No script leg priced longer than -186 (under 65% implied)** (Dec 7 audit A, every graded leg on the final tickets
    Dec 1-6). Legs at -100 to -186 went 13/24 (Dec 1-3) then 7/18 (Dec 4-6) against 14.2 and 10.4 implied -- short in
    both halves; legs at -186 to -400 went 27/38 against 27.6, level with their price. The board in the same band is on
    par (47/83 then 39/70 vs 57%/58%), so the market is fair there and the scripts' picks are not beating it. Form does
@@ -976,3 +978,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-13 21:55 ET hourly: ufc_style_study + 2 rows: mutual KO-exchange split (rejected); never-finished fighters vs KO winners KO'd 13%/14% vs 16%/18% base (durable chin holds, both halves; case input). BUF@GB: GB 23-7 late 2nd -- ticket A Under 59.5 at 30 so far; slip B BUF +3.5 / GB U27.5 in trouble.
 - 2026-12-13 22:55 ET hourly: slip B post-mortem (weather script, logs had already rejected it; Allen 3 TDs, GB 30 thru 3). Ticket A's last leg BUF@GB Under 59.5 sits at 57 with the 4th to play.
 - 2026-12-13 23:55 ET hourly: post-mortem for ticket A's Under 59.5 (77 pts); NFL main-total side study (README): overs 45% then 53% by era, nothing holds both halves at -110 -- rejected; since 2024 overs 53%. Dec 13 ticket A 2/3 lost; TD ticket lost (6/8); slip B lost.
+- 2026-12-14 00:30 ET: the -186..-400 price window (rules 15/32) retired at the user's word -- ticket_rules no longer blocks on price, candidates.py lists -1000..+200 (main lines, plus money, short favourites), NEAR EDGE / JUST OUT notes removed; tests updated (1,245 OK). Every leg still needs the game case, the log checks and the adversarial check.

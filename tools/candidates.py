@@ -54,6 +54,9 @@ def _price(p):
         return None
 
 
+# Dec 14, user: "I never gave u limitation of any kind ... All I'm asking is wins" -- the -186..-400 window
+# (rules 15/32) is retired; candidates list every price from -1000 to +200 and the case decides
+WIN_LO, WIN_HI = -1000, 200
 CUSHION_FLOOR = -1000   # --cushion: lines past rule 15's -400, for the user's call (Dec 8 build option 1)
 
 
@@ -62,7 +65,7 @@ def in_window(lg, prop, floor=None):
     (--cushion). NHL shots overs stay out at every price (rule 31): at -401..-1000 the ones that
     clear the cushion rule still ran short in both halves (69/78 vs 70.3, 75/90 vs 81.1; Dec 8 audit E)."""
     p = _price(prop.get("price"))
-    if p is None or not ((floor or T.FILLER) <= p <= T.MID):
+    if p is None or not ((floor or WIN_LO) <= p <= WIN_HI):
         return False
     under = str(prop.get("line")).lower().startswith("u")
     return not (lg == "nhl" and prop.get("market") == "Shots on Goal" and not under)
@@ -73,11 +76,8 @@ EDGE = 10    # Dec 7: Flournoy -188 drifted to -182 (rule 32), Barnes -390 to -4
 
 def near_edge(price):
     """' (NEAR EDGE: within 10 cents of -186/-400, can drift out before the start)' or ''."""
-    p = _price(price)
-    if p is None:
-        return ""
-    return (" (NEAR EDGE: within 10 cents of the -186 / -400 limits, can drift out before the start)"
-            if abs(p - T.MID) <= EDGE or abs(p - T.FILLER) <= EDGE else "")
+    # Dec 14: the -186 / -400 limits are retired, so there is no edge to drift past
+    return ""
 
 
 def leg(game, lg, prop):
@@ -545,13 +545,8 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
         away, home = r["game"].split(" @ ")
         for team, (price, _ref) in r["ml"].items():
             p = _price(price)
-            if p is not None and r["lg"] in ("nhl", "nfl") and JUST_OUT <= p < T.FILLER:
-                # Dec 13: CAR -420 vs BOS (an NHL home favourite, rule 48's best group) dropped off the list in
-                # silence 20 cents past -400 -- name it so the build re-checks the price before giving it up
-                out.append((r["lg"], r["game"], f"JUST OUT: {team} ML {price} -- {abs(p - T.FILLER):g} cents past "
-                            f"{T.FILLER:g} (rule 15); re-check at the build, and its puck line / alt lines in --lines"))
-                continue
-            if p is None or not (T.FILLER <= p <= T.MID):
+            # Dec 14: the JUST OUT note (-401..-450) went with the retired -400 limit
+            if p is None or not (WIN_LO <= p <= WIN_HI):
                 continue
             note = near_edge(price) + rule48_tag(r["lg"], p, home=(team == home))
             if venues and r["lg"] in ESPN_SPORT:
@@ -780,7 +775,7 @@ def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None, note_fn=None)
         keep = []
         for price, text, game_over in found:
             p = _price(price)
-            if p is None or not (T.FILLER <= p <= T.MID):
+            if p is None or not (WIN_LO <= p <= WIN_HI):
                 continue
             if lg == "nba" and game_over:
                 continue                                         # rule 34: no NBA game-total over
@@ -858,7 +853,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
     if "--lines" in argv:
         import team_total_hits
         found = line_candidates(day, note_fn=team_total_hits.line_note)
-        print("Spreads, totals, alternates and team totals inside the -186..-400 window (rules 15/32; rule 34 "
+        print("Spreads, totals, alternates and team totals from -1000 to +200 (rules 15/32 retired Dec 14; rule 34 "
               "drops NBA game-total overs). Each still needs a matchup reason -- candidates, not picks")
         before = earlier_lines(open(argv[argv.index("--since") + 1]).read()) if "--since" in argv else {}
         for lg, game, n_alt, xs in found:
@@ -884,7 +879,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                                                                       _league(lg) if lg in ("nba", "nhl", "nfl") else None,
                                                                       recent_players if lg in ("nba", "nfl") else None),
                               absences=college_absences, peers=peer_note())
-        print("Moneylines inside the -186..-400 window (rules 15/32). Each still needs a matchup reason "
+        print("Moneylines from -1000 to +200 (rules 15/32 retired Dec 14). Each still needs a matchup reason "
               "(ticket_rules / send_gate) -- candidates, not picks")
         before = earlier_prices(open(argv[argv.index("--since") + 1]).read()) if "--since" in argv else {}
         for lg, game, x in found:
@@ -947,7 +942,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
         print(f"## {g.get('match')} ({lg}): {len(passed)} candidate(s)")
         for r, x, _ in passed:
             print(f"   {'  ?  ' if r is None else f'{r:+.2f}'} {x}")
-    print(f"{ok} of {n} props in the {floor or T.FILLER} to {T.MID} window clear the roster, log, injury and blowout checks -- candidates, not picks")
+    print(f"{ok} of {n} props from {floor or WIN_LO} to {WIN_HI:+d} clear the roster, log, injury and blowout checks -- candidates, not picks")
     return 0
 
 

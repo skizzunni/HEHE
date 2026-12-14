@@ -11,9 +11,12 @@ import candidates as C  # noqa: E402
 class WindowTest(unittest.TestCase):
     def test_price_and_market(self):
         self.assertTrue(C.in_window("nba", {"price": "-250", "market": "Points"}))
-        self.assertFalse(C.in_window("nba", {"price": "-150", "market": "Points"}))      # rule 32
-        self.assertFalse(C.in_window("nba", {"price": "-500", "market": "Points"}))      # rule 15
-        self.assertFalse(C.in_window("nba", {"price": "+120", "market": "Points"}))
+        # Dec 14: the -186..-400 window is retired -- -1000 to +200 is listed and the case decides
+        self.assertTrue(C.in_window("nba", {"price": "-150", "market": "Points"}))
+        self.assertTrue(C.in_window("nba", {"price": "-500", "market": "Points"}))
+        self.assertTrue(C.in_window("nba", {"price": "+120", "market": "Points"}))
+        self.assertFalse(C.in_window("nba", {"price": "-1200", "market": "Points"}))
+        self.assertFalse(C.in_window("nba", {"price": "+250", "market": "Points"}))
         self.assertFalse(C.in_window("nhl", {"price": "-250", "market": "Shots on Goal", "line": "2+"}))  # rule 31
         self.assertTrue(C.in_window("nhl", {"price": "-250", "market": "Shots on Goal", "line": "u2.5"}))
 
@@ -36,8 +39,8 @@ class MainTest(unittest.TestCase):
         self.assertIn("Zion Williamson: 20+ Points -300", out)
         self.assertNotIn("Curry", out)
         self.assertNotIn("Bey", out)
-        self.assertNotIn("Murphy", out)
-        self.assertIn("1 of 3 props", out)
+        self.assertIn("Trey Murphy III: 15+ Points -150", out)      # Dec 14: -150 is no longer out of window
+        self.assertIn("2 of 4 props", out)
 
 
 class RosterTest(unittest.TestCase):
@@ -137,15 +140,15 @@ class PlayerTest(unittest.TestCase):
             C.main(["candidates.py", "2026-12-07", "--player", "Ryan Flournoy"], lambda d: g, report,
                    lambda lg, gid: {"injuries": []})
         out = buf.getvalue()
-        self.assertIn("out of window: Ryan Flournoy: 20+ Receiving Yards -182", out)
+        self.assertIn("fails: Ryan Flournoy: 20+ Receiving Yards -182 -- ", out)    # Dec 14: in range now
         self.assertIn("fails: Ryan Flournoy: 15+ Receiving Yards -275 -- ", out)
         self.assertNotIn("Lamb", out)
 
 
 class EdgeTest(unittest.TestCase):
     def test_near_edge(self):
-        self.assertIn("NEAR EDGE", C.near_edge("-188"))
-        self.assertIn("NEAR EDGE", C.near_edge("-390"))
+        self.assertEqual(C.near_edge("-188"), "")      # Dec 14: no -186/-400 limits left to drift past
+        self.assertEqual(C.near_edge("-390"), "")
         self.assertEqual(C.near_edge("-300"), "")
         self.assertEqual(C.near_edge("x"), "")
 
@@ -187,10 +190,11 @@ class MoneylineModeTest(unittest.TestCase):
                                    else ["x -- Kochetkov is Unconfirmed"])
         got = C.ml_candidates("2026-12-08", rows_fn=self.rows, ids_fn=ids, goalies=goalies)
         text = [x for _, _, x in got]
-        self.assertEqual(len(got), 3)                      # Houston past -400, NYR plus money
-        self.assertTrue(text[1].startswith("OFF: Pittsburgh Penguins ML"))   # named, not dropped (Dec 8)
-        self.assertIn("WAITS for goalies", text[0])
-        self.assertIn("NEAR EDGE", text[2])
+        # Dec 14: -1000..+200 listed -- Houston -670 and NYR +270? (+270 past +200 stays out)
+        self.assertEqual(len(got), 4)
+        self.assertTrue(any(t.startswith("OFF: Pittsburgh Penguins ML") for t in text))   # named, not dropped (Dec 8)
+        self.assertTrue(any("WAITS for goalies" in t for t in text))
+        self.assertFalse(any("NEAR EDGE" in t for t in text))
 
     def test_missing_espn_game_is_named(self):
         got = C.ml_candidates("2026-12-08", rows_fn=lambda d: self.rows(d)[:1], ids_fn=lambda lg, d: {},
@@ -254,16 +258,18 @@ class LineCandidatesTest(unittest.TestCase):
         self.assertFalse(any("Over 200.5" in x for x in xs))          # rule 34
         self.assertTrue(any("Under 240.5 -250" in x for x in xs))
         self.assertTrue(any("Home Team Alternate Total: Over 100.5" in x for x in xs))
-        self.assertFalse(any("+15.5" in x for x in xs))                # -600 past rule 15
-        self.assertFalse(any("-110" in x for x in xs))                 # main lines out of window
-        self.assertTrue(any("B -2.5 -190" in x and "NEAR EDGE" in x for x in xs))
+        # Dec 14: the window is -1000..+200 -- the -600 alt and the -110 main lines are listed
+        self.assertTrue(any("+15.5" in x for x in xs))
+        self.assertTrue(any("-110" in x for x in xs))
+        self.assertTrue(any("B -2.5 -190" in x and "NEAR EDGE" not in x for x in xs))
 
     def test_nhl_game_over_kept_and_no_alts(self):
         alts = [("total", None, "over", 4.5, "r", "-250", "Alternate Total Goals: Over 4.5")]
         (_, _, n, xs), = self.run_lines("nhl", alts)
-        self.assertEqual(xs, ["Alternate Total Goals: Over 4.5 -250"])
+        self.assertIn("Alternate Total Goals: Over 4.5 -250", xs)
         (_, _, n, xs), = self.run_lines("ncaab", [])
-        self.assertEqual((n, xs), (0, []))
+        self.assertEqual(n, 0)                          # no alternates posted
+        self.assertIn("Over 220.5 -110", xs)            # Dec 14: main lines are in range now
 
 
 class MissingRegularsTest(unittest.TestCase):
@@ -536,17 +542,6 @@ class BuyDownTest(unittest.TestCase):
         self.assertEqual(C.buy_down("nfl", "spread", "Tennessee Titans", 14.5, main), "")   # the dog
         self.assertEqual(C.buy_down("nfl", "total", "Detroit Lions", -3.5, main), "")
         self.assertEqual(C.buy_down("nba", "spread", "Detroit Lions", -3.5, main), "")
-
-
-class JustOutTest(unittest.TestCase):
-    def test_nhl_favourite_just_past_400_is_named(self):
-        rows = lambda d: [dict(lg="nhl", game="Boston Bruins @ Carolina Hurricanes",
-                               ml={"Carolina Hurricanes": ["-420", "r"], "Boston Bruins": ["+320", "r"]}),
-                          dict(lg="nba", game="A @ B", ml={"B": ["-430", "r"]})]
-        got = C.ml_candidates("2026-12-13", rows_fn=rows, ids_fn=lambda lg, d: {})
-        self.assertEqual([x[2][:40] for x in got], ["JUST OUT: Carolina Hurricanes ML -420 --"])
-        far = lambda d: [dict(lg="nhl", game="X @ Y", ml={"Y": ["-600", "r"]})]
-        self.assertEqual(C.ml_candidates("2026-12-13", rows_fn=far, ids_fn=lambda lg, d: {}), [])
 
 
 class NflOutListTest(unittest.TestCase):

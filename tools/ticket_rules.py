@@ -183,17 +183,15 @@ def broken(legs):
             # rule 31 (Dec 6 post-mortem, Scheifele 2+ -170: 8/10 cleared rule 18's room check, 0 shots)
             out.append(f"rule 31: NHL shots-on-goal over {L.get('label')} -- off the ticket; use his points leg or leave it")
         # rule 32 (Dec 7 audit A): plus money is rule 28 and moneylines closer than -150 are rule 12
-        if p is not None and MID < p < 100 and not (L.get("kind") == "ml" and p > CLOSE_ML):
-            out.append(f"rule 32: {L.get('label')} is priced longer than {MID} -- the scripts' legs there ran "
-                       "short of their price in both halves; take a shorter line")
+        # rules 15 / 32 (the -186..-400 price window) retired Dec 14, user: "I legit only ask u to pick winners,
+        # I never gave u limitation of any kind ... All I'm asking is wins" -- a price is no longer a block;
+        # every leg still needs its game case, log checks and the adversarial check
         if L.get("lg") not in CORE and "or draw" in str(L.get("label")).lower():
             side = L.get("side") or L.get("myside")
             if side == "away":
                 out.append(f"rule 33: away 'or draw' favourite {L.get('label')} -- short of its price in both halves")
             elif side != "home":
                 out.append(f"rule 33: soccer leg {L.get('label')} has no side saved -- save side home/away")
-        if p is not None and p < FILLER:
-            out.append(f"rule 15: filler leg shorter than {FILLER} {L.get('label')}")
     # rule 49 (Dec 13 audit A): the script tickets' NBA legs won 18/38 then 14/24 against 21.5 / 17.1 implied --
     # short in both halves, as the board's NBA favourites and props are (rule 48); one NBA leg per ticket at most
     nba = [L.get("label", "?") for L in legs if L.get("lg") == "nba"]

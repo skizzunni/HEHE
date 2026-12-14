@@ -18,7 +18,8 @@ class TicketRules(unittest.TestCase):
     def test_filler_leg(self):
         b = R.broken([{"label": "Stephen Curry: 1+ Made Threes -2500", "kind": "prop", "price": "-2500", "id": "5"},
                       {"label": "Over 214.5 -210", "kind": "over", "price": "-210", "id": "6"}])
-        self.assertEqual(b, ["rule 15: filler leg shorter than -400 Stephen Curry: 1+ Made Threes -2500"])
+        # Dec 14: the -186..-400 price window (rules 15/32) is retired -- a price alone is never a block
+        self.assertEqual(b, [])
 
     def test_game_over_and_player_over_are_one_bet(self):
         over = {"label": "Utah Mammoth @ Los Angeles Kings Over 6.5 +104", "kind": "over", "id": "9", "lg": "nhl", "price": "+104"}
@@ -63,8 +64,7 @@ class TicketRules(unittest.TestCase):
                       {"label": "Philadelphia 76ers ML -118", "kind": "ml", "price": "-118", "id": "3", "lg": "nba"},
                       {"label": "Donovan Mitchell: 20+ Points -186", "kind": "prop", "price": "-186", "id": "4", "lg": "nba"},
                       {"label": "Buffalo Sabres ML -210", "kind": "ml", "price": "-210", "id": "5", "lg": "nhl"}])
-        self.assertEqual([x.split(" is priced")[0] for x in b if x.startswith("rule 32")],
-                         ["rule 32: Tyrese Maxey: 25+ Points -125", "rule 32: New York Islanders ML -178"])
+        self.assertEqual([x for x in b if x.startswith("rule 32")], [])     # retired Dec 14
         self.assertEqual([x for x in b if not x.startswith(("rule 32", "rule 49"))], ["rule 12: close moneyline Philadelphia 76ers ML -118"])
 
     def test_game_under_and_player_over_contradict(self):
@@ -312,7 +312,7 @@ class FilePathTest(unittest.TestCase):
         import tempfile, json as _j
         d = tempfile.mkdtemp()
         f = os.path.join(d, "ticket_script.json")
-        _j.dump([dict(label="Houston ML -670", lg="ncaab", kind="ml", team="HOU", price="-670", id="1",
+        _j.dump([dict(label="Houston ML -118", lg="ncaab", kind="ml", team="HOU", price="-118", id="1",
                       why="x")], open(f, "w"))
         self.assertIn("ticket_script.json", R.check(f))
         self.assertEqual(R.main(["ticket_rules.py", os.path.join(d, "nothing_here")]), 2)
