@@ -11431,6 +11431,23 @@
    "tip": "9:00 PM",
    "venue": "FanDuel"
   },
+  "nba:401910106|home|FanDuel": {
+   "dec": 2.34,
+   "ev": 0.0435,
+   "fair": 0.446,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910106",
+   "kind": "value",
+   "league": "nba",
+   "match": "PHI @ ORL",
+   "price": "+134",
+   "seen": "2026-12-14T13:41:05+00:00",
+   "side": "home",
+   "start": "2026-12-15T00:00Z",
+   "team": "Orlando Magic",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910106|{\"line\": 211.5, \"t\": \"over\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
@@ -30135,6 +30152,55 @@
    "seen": "2026-12-13T16:35:44+00:00",
    "status": "lost",
    "target": 5.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910106:home": {
+   "ev": 0.0436,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0435,
+     "fair": 0.446,
+     "id": "nba:401910106",
+     "price": "+134",
+     "side": "home",
+     "spec": null,
+     "team": "Orlando Magic"
+    }
+   ],
+   "payout": 2.34,
+   "prob": 0.446,
+   "seen": "2026-12-14T13:41:05+00:00",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910106:home|ncaab:401925945:home": {
+   "ev": 0.0736,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0286,
+     "fair": 0.5611,
+     "id": "ncaab:401925945",
+     "price": "-120",
+     "side": "home",
+     "spec": null,
+     "team": "Utah Tech Trailblazers"
+    },
+    {
+     "ev": 0.0435,
+     "fair": 0.446,
+     "id": "nba:401910106",
+     "price": "+134",
+     "side": "home",
+     "spec": null,
+     "team": "Orlando Magic"
+    }
+   ],
+   "payout": 4.29,
+   "prob": 0.2503,
+   "seen": "2026-12-14T13:41:05+00:00",
+   "target": 3.0,
    "venue": "FanDuel"
   },
   "parlay|FanDuel|nba:401910112:away": {
