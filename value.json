@@ -11493,6 +11493,45 @@
    "tip": "8:00 PM",
    "venue": "FanDuel"
   },
+  "nba:401910112|away|FanDuel": {
+   "dec": 2.34,
+   "ev": 0.0343,
+   "fair": 0.442,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910112",
+   "kind": "value",
+   "league": "nba",
+   "match": "ATL @ PHX",
+   "price": "+134",
+   "seen": "2026-12-14T03:24:45+00:00",
+   "side": "away",
+   "start": "2026-12-15T02:00Z",
+   "team": "Atlanta Hawks",
+   "tip": "9:00 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401910112|sure": {
+   "id": "nba:401910112",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "+134",
+     "stake_share": 0.4274,
+     "team": "Atlanta Hawks",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "-134",
+     "stake_share": 0.5726,
+     "team": "Phoenix Suns",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "ATL @ PHX",
+   "profit": 0.0,
+   "seen": "2026-12-14T03:24:45+00:00"
+  },
   "nba:401937079|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Atlanta Hawks\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
