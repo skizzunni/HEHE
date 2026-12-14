@@ -17034,7 +17034,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-14T17:38:48+00:00",
+      "checked_at": "2026-12-14T17:43:55+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -17046,10 +17046,10 @@
       "match": "WIN @ WYO",
       "pick": "Wyoming Cowboys",
       "price": "-3800",
-      "price_at": "2026-12-14T17:38:29+00:00",
+      "price_at": "2026-12-14T17:43:33+00:00",
       "price_market": "moneyline",
       "price_ref": "35191757:0ML87677116_1",
-      "prob_at": "2026-12-14T17:38:29+00:00",
+      "prob_at": "2026-12-14T17:43:33+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -17084,7 +17084,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-14T17:38:48+00:00",
+      "checked_at": "2026-12-14T17:43:55+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -17096,10 +17096,10 @@
       "match": "UNCO @ STAN",
       "pick": "Stanford Cardinal",
       "price": "-4500",
-      "price_at": "2026-12-14T17:38:29+00:00",
+      "price_at": "2026-12-14T17:43:33+00:00",
       "price_market": "moneyline",
       "price_ref": "35191795:0ML87677207_1",
-      "prob_at": "2026-12-14T17:38:29+00:00",
+      "prob_at": "2026-12-14T17:43:33+00:00",
       "rank": 2,
       "ready": true,
       "side": "home",
@@ -17134,32 +17134,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-14T17:38:48+00:00",
-      "conf": 76,
+      "checked_at": "2026-12-14T17:43:55+00:00",
+      "conf": 69,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (7 listed)"
+       "what": "injury report checked (6 listed)"
       },
       "id": "nba:401910107",
       "league": "nba",
       "match": "WSH @ BOS",
       "pick": "Boston Celtics",
-      "price": "-368",
-      "price_at": "2026-12-14T17:38:29+00:00",
+      "price": "-261",
+      "price_at": "2026-12-14T17:43:33+00:00",
       "price_market": "moneyline",
       "price_ref": "35183909:0ML87659111_1",
-      "prob_at": "2026-12-14T17:38:29+00:00",
+      "prob_at": "2026-12-14T17:43:33+00:00",
       "rank": 3,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-15T00:30Z"
      },
      "dc": false,
-     "fp": "0bb2afb7f2da",
+     "fp": "f9147dbcdfcc",
      "gate": {
       "ok": true,
-      "what": "injury report checked (7 listed)"
+      "what": "injury report checked (6 listed)"
      },
      "id": "nba:401910107",
      "league": "nba",
@@ -17173,10 +17174,15 @@
        "event": "news",
        "t": "2026-12-14T15:29:45+00:00",
        "what": "injury report checked (7 listed)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-14T17:43:55+00:00",
+       "what": "injury report checked (6 listed)"
       }
      ],
      "match": "WSH @ BOS",
-     "news_at": "2026-12-14T15:29:45+00:00",
+     "news_at": "2026-12-14T17:43:55+00:00",
      "pick": "Boston Celtics",
      "price": "-423",
      "price_at": "2026-12-14T12:55:39+00:00",
@@ -17197,7 +17203,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-14T17:38:48+00:00",
+      "checked_at": "2026-12-14T17:43:55+00:00",
       "conf": 73,
       "dc": false,
       "gate": {
@@ -17209,10 +17215,10 @@
       "match": "BKN @ DET",
       "pick": "Detroit Pistons",
       "price": "-325",
-      "price_at": "2026-12-14T17:38:29+00:00",
+      "price_at": "2026-12-14T17:43:33+00:00",
       "price_market": "moneyline",
       "price_ref": "35183907:0ML87659109_1",
-      "prob_at": "2026-12-14T17:38:29+00:00",
+      "prob_at": "2026-12-14T17:43:33+00:00",
       "rank": 4,
       "ready": true,
       "side": "home",
@@ -17270,7 +17276,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-14T17:38:48+00:00",
+      "checked_at": "2026-12-14T17:43:55+00:00",
       "conf": 71,
       "dc": false,
       "gate": {
@@ -17282,10 +17288,10 @@
       "match": "PIT @ JAX",
       "pick": "Jacksonville Jaguars",
       "price": "-286",
-      "price_at": "2026-12-14T17:38:29+00:00",
+      "price_at": "2026-12-14T17:43:33+00:00",
       "price_market": "moneyline",
       "price_ref": "34118251:0ML84695694_1",
-      "prob_at": "2026-12-14T17:38:29+00:00",
+      "prob_at": "2026-12-14T17:43:33+00:00",
       "rank": 5,
       "ready": true,
       "side": "home",
@@ -17334,7 +17340,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-14T17:38:48+00:00",
+      "checked_at": "2026-12-14T17:43:55+00:00",
       "conf": 78,
       "dc": true,
       "gate": {
@@ -17346,10 +17352,10 @@
       "match": "TOT @ HUL",
       "pick": "Tottenham Hotspur or draw",
       "price": "-450",
-      "price_at": "2026-12-14T17:33:35+00:00",
+      "price_at": "2026-12-14T17:43:55+00:00",
       "price_market": "double_chance",
       "price_ref": "736.200588081:13473285",
-      "prob_at": "2026-12-14T17:38:29+00:00",
+      "prob_at": "2026-12-14T17:43:33+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -17368,60 +17374,12 @@
      "news_at": "2026-12-14T13:09:51+00:00",
      "pick": "Tottenham Hotspur or draw",
      "price": "-450",
-     "price_at": "2026-12-14T17:33:35+00:00",
+     "price_at": "2026-12-14T17:43:55+00:00",
      "price_market": "double_chance",
      "price_ref": "736.200588081:13473285",
      "side": "away",
      "start": "2026-12-14T20:00Z",
      "tip": "3:00 PM"
-    },
-    "nba:401910107": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 76,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-14T17:38:48+00:00",
-      "conf": 76,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (7 listed)"
-      },
-      "id": "nba:401910107",
-      "league": "nba",
-      "match": "WSH @ BOS",
-      "pick": "Boston Celtics",
-      "price": "-368",
-      "price_at": "2026-12-14T17:38:29+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35183909:0ML87659111_1",
-      "prob_at": "2026-12-14T17:38:29+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-15T00:30Z"
-     },
-     "dc": false,
-     "fp": "0bb2afb7f2da",
-     "gate": {
-      "ok": true,
-      "what": "injury report checked (7 listed)"
-     },
-     "id": "nba:401910107",
-     "league": "nba",
-     "match": "WSH @ BOS",
-     "news_at": "2026-12-14T15:29:45+00:00",
-     "pick": "Boston Celtics",
-     "price": "-368",
-     "price_at": "2026-12-14T17:38:29+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35183909:0ML87659111_1",
-     "side": "home",
-     "start": "2026-12-15T00:30Z",
-     "tip": "7:30 PM"
     },
     "ncaab:401921730": {
      "book": "DraftKings",
@@ -17431,7 +17389,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-14T17:38:48+00:00",
+      "checked_at": "2026-12-14T17:43:55+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -17443,10 +17401,10 @@
       "match": "UNCO @ STAN",
       "pick": "Stanford Cardinal",
       "price": "-4500",
-      "price_at": "2026-12-14T17:38:29+00:00",
+      "price_at": "2026-12-14T17:43:33+00:00",
       "price_market": "moneyline",
       "price_ref": "35191795:0ML87677207_1",
-      "prob_at": "2026-12-14T17:38:29+00:00",
+      "prob_at": "2026-12-14T17:43:33+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -17463,7 +17421,7 @@
      "match": "UNCO @ STAN",
      "pick": "Stanford Cardinal",
      "price": "-4500",
-     "price_at": "2026-12-14T17:38:29+00:00",
+     "price_at": "2026-12-14T17:43:33+00:00",
      "price_market": "moneyline",
      "price_ref": "35191795:0ML87677207_1",
      "side": "home",
@@ -17478,7 +17436,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-14T17:38:48+00:00",
+      "checked_at": "2026-12-14T17:43:55+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -17490,10 +17448,10 @@
       "match": "WIN @ WYO",
       "pick": "Wyoming Cowboys",
       "price": "-3800",
-      "price_at": "2026-12-14T17:38:29+00:00",
+      "price_at": "2026-12-14T17:43:33+00:00",
       "price_market": "moneyline",
       "price_ref": "35191757:0ML87677116_1",
-      "prob_at": "2026-12-14T17:38:29+00:00",
+      "prob_at": "2026-12-14T17:43:33+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -17510,7 +17468,7 @@
      "match": "WIN @ WYO",
      "pick": "Wyoming Cowboys",
      "price": "-3800",
-     "price_at": "2026-12-14T17:38:29+00:00",
+     "price_at": "2026-12-14T17:43:33+00:00",
      "price_market": "moneyline",
      "price_ref": "35191757:0ML87677116_1",
      "side": "home",
@@ -17525,7 +17483,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-14T17:38:48+00:00",
+      "checked_at": "2026-12-14T17:43:55+00:00",
       "conf": 81,
       "dc": false,
       "gate": {
@@ -17537,10 +17495,10 @@
       "match": "NWST @ UTM",
       "pick": "UT Martin Skyhawks",
       "price": "-452",
-      "price_at": "2026-12-14T17:38:29+00:00",
+      "price_at": "2026-12-14T17:43:33+00:00",
       "price_market": "moneyline",
       "price_ref": "35191758:0ML87677114_1",
-      "prob_at": "2026-12-14T17:38:29+00:00",
+      "prob_at": "2026-12-14T17:43:33+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -17557,7 +17515,7 @@
      "match": "NWST @ UTM",
      "pick": "UT Martin Skyhawks",
      "price": "-452",
-     "price_at": "2026-12-14T17:38:29+00:00",
+     "price_at": "2026-12-14T17:43:33+00:00",
      "price_market": "moneyline",
      "price_ref": "35191758:0ML87677114_1",
      "side": "home",
@@ -17565,19 +17523,21 @@
      "tip": "7:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nba"
+   ],
    "news": {
-    "nba": "2026-12-14T16:31:44+00:00",
+    "nba": "2026-12-14T17:43:55+00:00",
     "nfl": "2026-12-14T13:09:51+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-14T17:28:20+00:00",
     "best_ceiling": 1.594,
-    "checks": 55,
-    "last": "2026-12-14T17:38:48+00:00",
+    "checks": 56,
+    "last": "2026-12-14T17:43:55+00:00",
     "max_ready": 5,
     "reasons": {
-     "awaiting confirmed XIs": 100,
+     "awaiting confirmed XIs": 101,
      "awaiting this game's price after its lineup/news change": 4,
      "injury report not fetched or game summary unverifiable": 1
     }
