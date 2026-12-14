@@ -534,6 +534,19 @@ def rule48_tag(lg, p, home=None):
     return ""
 
 
+def backup_note(team, opp, flags, fav):
+    """' (FACES BACKUP ...)' when the favourite's opponent is projected or confirmed to start a goalie who is not
+    its usual starter. README 2026-12-14 (ESPN box scores, 478 games Oct 7 - Dec 13, starters counted walk-forward,
+    split Nov 25): favourites facing a backup won 26/38 then 27/37 vs 22.2 / 21.9 no-vig (+5.8u / +7.7u) -- ahead
+    in both halves; underdogs facing one flipped (12/23 then 4/26). Information, not a block: still small."""
+    if not fav:
+        return ""
+    hit = any(str(f).split(" -- ", 1)[-1].startswith(f"{opp} goalie") and
+              ("not the usual starter" in str(f) or "NOT among" in str(f)) for f in flags or [])
+    return (" (FACES BACKUP: favourites facing a backup goalie won 53 of 75 vs 44.1 no-vig, ahead in both halves)"
+            if hit else "")
+
+
 def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=None, absences=None, venues=None,
                   last_night=None, peers=None):
     """Moneylines inside -186..-400 (rules 15/32), each with NEAR EDGE and, for NHL, the goalie state.
@@ -594,6 +607,7 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                         continue
                     if flags:
                         note += " (WAITS for goalies: " + "; ".join(f.split(" -- ", 1)[-1] for f in flags) + ")"
+                    note += backup_note(team, away if team == home else home, flags, fav)
             if r["lg"] in ("nba", "nfl") and injuries:
                 lg_ = r["lg"]
                 if lg_ not in ids:

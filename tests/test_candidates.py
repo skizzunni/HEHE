@@ -450,6 +450,12 @@ class HomeFavTagTest(unittest.TestCase):
         self.assertNotIn("WEAK", C.venue_note(row, "PHI", fav=False))
         self.assertIn("WEAK AT HOME", C.venue_note(row, "PHI"))
 
+    def test_backup_note_only_for_favourite_facing_backup(self):
+        f = ["goalie: x -- Buffalo Sabres goalie Colten Ellis is Unconfirmed: waits -- PROJECTED BACKUP -- not the usual starter"]
+        self.assertIn("FACES BACKUP", C.backup_note("Ottawa Senators", "Buffalo Sabres", f, True))
+        self.assertEqual(C.backup_note("Ottawa Senators", "Buffalo Sabres", f, False), "")
+        self.assertEqual(C.backup_note("Buffalo Sabres", "Ottawa Senators", f, True), "")
+
     def test_pickem_has_no_favourite(self):
         rows = [dict(lg="nhl", game="Edmonton Oilers @ Montreal Canadiens",
                      ml={"Edmonton Oilers": ["-110", "r"], "Montreal Canadiens": ["-110", "r"]})]
