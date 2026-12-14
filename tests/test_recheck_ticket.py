@@ -106,7 +106,7 @@ class MlCheckTest(unittest.TestCase):
         now = dt.datetime(2026, 12, 10, 8, 0, tzinfo=dt.timezone.utc)
         self.assertEqual(R.ml_check(legs, rows, now), [("SA ML", "game under way or final -- price moves no longer apply")])
         early = dt.datetime(2026, 12, 8, 20, 0, tzinfo=dt.timezone.utc)
-        self.assertIn("take it off", R.ml_check(legs, rows, early)[0][1])
+        self.assertNotIn("take it off", R.ml_check(legs, rows, early)[0][1])   # price rules retired Dec 14
 
 
 class UnsubmittedTest(unittest.TestCase):
@@ -546,21 +546,21 @@ class RuleBreaks(unittest.TestCase):
     def test_a_prop_moved_past_minus_400_comes_off(self):
         legs = [dict(kind="prop", label="SGA 25+ -400", player="SGA", market="Points", line_text="25+", price="-400")]
         out = R.price_check(legs, {("SGA", "Points", "25+"): "-430"})
-        self.assertIn("now breaks rule 15", out[0][1])
+        self.assertNotIn("now breaks", out[0][1])   # rule 15 retired Dec 14
 
     def test_a_small_move_names_no_rule(self):
         legs = [dict(kind="prop", label="AD 20+ -350", player="AD", market="P+A", line_text="20+", price="-350")]
         self.assertNotIn("rule", R.price_check(legs, {("AD", "P+A", "20+"): "-320"})[0][1])
 
     def test_a_moneyline_drifted_closer_than_minus_150(self):
-        self.assertIn("rule 12", R.rule_breaks("x", "ml", -140))
-        self.assertEqual(R.rule_breaks("x", "ml", -200), "")
-        self.assertIn("rule 28", R.rule_breaks("x", "prop", 105))
+        # Dec 14: price rules retired -- a drift names no rule
+        self.assertEqual(R.rule_breaks("x", "ml", -140), "")
+        self.assertEqual(R.rule_breaks("x", "prop", 105), "")
 
     def test_a_leg_drifted_longer_than_minus_186(self):
         legs = [dict(kind="prop", label="Maxey 25+ -200", player="Maxey", market="Points", line_text="25+", price="-200")]
-        self.assertIn("now breaks rule 32", R.price_check(legs, {("Maxey", "Points", "25+"): "-175"})[0][1])
-        self.assertIn("rule 32", R.rule_breaks("x", "ml", -170))
+        self.assertNotIn("now breaks", R.price_check(legs, {("Maxey", "Points", "25+"): "-175"})[0][1])
+        self.assertEqual(R.rule_breaks("x", "ml", -170), "")
 
     def test_a_user_asked_list_gets_the_move_not_the_order(self):
         # Dec 13: ticket_td8.json (the user's own 8 anytime TDs) -- no "take it off" for a 5-cent drift
@@ -568,8 +568,7 @@ class RuleBreaks(unittest.TestCase):
         note = R.price_check(legs, {("Maxey", "Points", "25+"): "-175"}, rules=False)[0][1]
         self.assertIn("FanDuel now -175", note)
         self.assertNotIn("rule 32", note)
-        self.assertIn('candidates.py <date> --player "Ryan Flournoy"',
-                      R.rule_breaks("Ryan Flournoy: 20+ Receiving Yards -188", "prop", -182))
+        self.assertEqual(R.rule_breaks("Ryan Flournoy: 20+ Receiving Yards -188", "prop", -182), "")
         self.assertNotIn("candidates.py", R.rule_breaks("x", "ml", -170))
         self.assertEqual(R.rule_breaks("x", "prop", -186), "")
         self.assertEqual(R.rule_breaks("x", "prop", -170, "-160"), "")   # saved there already: not news

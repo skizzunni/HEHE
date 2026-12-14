@@ -213,7 +213,7 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    3+ points against won 67/104 (64% vs 68% stated) then 63/91 (69% vs 66%) -- no worse than their
    price in the second half, same as the 2026-11-13 and 11-24 checks. A move with no news is shown,
    not cut; a move WITH a lineup change is a cut.
-12. **No moneyline under -150 on a script ticket** (Dec 4: PHI -118 lost 96-101). Rule 6 in
+12. **RETIRED Dec 14 for script tickets (user: "I never gave u limitation of any kind"; UFC close winners still apply)** -- was: **No moneyline under -150 on a script ticket** (Dec 4: PHI -118 lost 96-101). Rule 6 in
    practice: that close, take the total, a spread with points, or a prop -- not the winner.
 13. **At most 2 legs from one game on anything sent to the user** (Dec 4 user slip: 8 legs
    from PHI@ATL plus PHI ML; Maxey 11 points sank it). Hard cap, not a caution.
@@ -311,7 +311,7 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    (prop_hits flags "THIN ... rule 27" for NBA assists and, since the 04:25 audit, NFL receiving yards too).
    Checked and NOT adopted: NBA threes and rebounds at 85%+ (short both halves, but rule 15 already removes them).
 
-28. **No plus-money leg on a script** (Dec 6 audit A). The user asked for "the script that is most likely"; a leg at
+28. **RETIRED Dec 14 (no price limits)** -- was: **No plus-money leg on a script** (Dec 6 audit A). The user asked for "the script that is most likely"; a leg at
    +100 or longer is one the book itself makes less likely than not. The scripts' plus-money legs went 5 of 13 in the
    Dec 1-4 legs (Allen, Zubac, Mitchell 30+, Reaves 25+, Zion 25+, Embiid 25+, Jalen Johnson 25+ lost), and on Dec 3-5
    Stafford 225+ +114, Mumpfield 50+ +114, WPG-VGK Over 6.5 +100 and Utah-LA Over 6.5 +104 lost too. Take the shorter
@@ -979,3 +979,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-13 22:55 ET hourly: slip B post-mortem (weather script, logs had already rejected it; Allen 3 TDs, GB 30 thru 3). Ticket A's last leg BUF@GB Under 59.5 sits at 57 with the 4th to play.
 - 2026-12-13 23:55 ET hourly: post-mortem for ticket A's Under 59.5 (77 pts); NFL main-total side study (README): overs 45% then 53% by era, nothing holds both halves at -110 -- rejected; since 2024 overs 53%. Dec 13 ticket A 2/3 lost; TD ticket lost (6/8); slip B lost.
 - 2026-12-14 00:30 ET: the -186..-400 price window (rules 15/32) retired at the user's word -- ticket_rules no longer blocks on price, candidates.py lists -1000..+200 (main lines, plus money, short favourites), NEAR EDGE / JUST OUT notes removed; tests updated (1,245 OK). Every leg still needs the game case, the log checks and the adversarial check.
+- 2026-12-14 00:25 ET audit D + 00:55 ET hourly: rules 12 (ML closer than -150) and 28 (plus money) retired with 15/32 -- ticket_rules no longer blocks a price; recheck_ticket.rule_breaks no longer says 'take it off' for a price drift (it still had rules 15/32 after the 00:30 change -- that gap is fixed). Build and midday prompts now ask for 2-4 legs, each also listed as a straight bet (five -300 legs win 24% of days, two win 56%). Tests updated; check.sh OK.

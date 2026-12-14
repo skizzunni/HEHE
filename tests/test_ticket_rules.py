@@ -12,8 +12,8 @@ class TicketRules(unittest.TestCase):
     def test_close_moneyline(self):
         b = R.broken([{"label": "Philadelphia 76ers ML -118", "kind": "ml", "price": "-118", "id": "1", "lg": "nba"},
                       {"label": "Buffalo Sabres ML -210", "kind": "ml", "price": "-210", "id": "2", "lg": "nhl"}])
-        self.assertEqual(b, ["rule 12: close moneyline Philadelphia 76ers ML -118"])
-        self.assertTrue(R.broken([{"label": "Dog ML +120", "kind": "ml", "price": "+120", "id": "3"}]))
+        self.assertEqual(b, [])     # rule 12 retired Dec 14: no price limit on script tickets
+        self.assertEqual(R.broken([{"label": "Dog ML +120", "kind": "ml", "price": "+120", "id": "3"}]), [])
 
     def test_filler_leg(self):
         b = R.broken([{"label": "Stephen Curry: 1+ Made Threes -2500", "kind": "prop", "price": "-2500", "id": "5"},
@@ -43,9 +43,7 @@ class TicketRules(unittest.TestCase):
         b = R.broken([{"label": "Jalen Johnson: 25+ Points +136", "kind": "prop", "price": "+136", "id": "1", "lg": "nba"},
                       {"label": "Utah @ LA Over 6.5 +104", "kind": "over", "price": "+104", "id": "2", "lg": "nhl"},
                       {"label": "Bey: 15+ Points -205", "kind": "prop", "price": "-205", "id": "3", "lg": "nba"}])
-        self.assertEqual([x.split(" -- ")[0] for x in b if not x.startswith("rule 49")],
-                         ["rule 28: plus-money leg Jalen Johnson: 25+ Points +136",
-                          "rule 28: plus-money leg Utah @ LA Over 6.5 +104"])
+        self.assertEqual([x for x in b if not x.startswith("rule 49")], [])   # rule 28 retired Dec 14
 
     def test_soccer_away_or_draw(self):
         away = {"label": "Wolfsburg or draw -300", "kind": "dc", "lg": "ger2", "id": "1", "price": "-300", "side": "away"}
@@ -65,7 +63,7 @@ class TicketRules(unittest.TestCase):
                       {"label": "Donovan Mitchell: 20+ Points -186", "kind": "prop", "price": "-186", "id": "4", "lg": "nba"},
                       {"label": "Buffalo Sabres ML -210", "kind": "ml", "price": "-210", "id": "5", "lg": "nhl"}])
         self.assertEqual([x for x in b if x.startswith("rule 32")], [])     # retired Dec 14
-        self.assertEqual([x for x in b if not x.startswith(("rule 32", "rule 49"))], ["rule 12: close moneyline Philadelphia 76ers ML -118"])
+        self.assertEqual([x for x in b if not x.startswith("rule 49")], [])   # rules 12 / 32 retired Dec 14
 
     def test_game_under_and_player_over_contradict(self):
         under = {"label": "CBJ @ NSH Under 5.5 -120", "kind": "under", "id": "7", "lg": "nhl", "price": "-120"}
@@ -312,8 +310,9 @@ class FilePathTest(unittest.TestCase):
         import tempfile, json as _j
         d = tempfile.mkdtemp()
         f = os.path.join(d, "ticket_script.json")
-        _j.dump([dict(label="Houston ML -118", lg="ncaab", kind="ml", team="HOU", price="-118", id="1",
-                      why="x")], open(f, "w"))
+        _j.dump([dict(label="Houston ML -118", lg="nba", kind="ml", team="HOU", price="-118", id="1", why="x"),
+                 dict(label="Boston ML -200", lg="nba", kind="ml", team="BOS", price="-200", id="2", why="x")],
+                open(f, "w"))   # two NBA legs: rule 49 still blocks
         self.assertIn("ticket_script.json", R.check(f))
         self.assertEqual(R.main(["ticket_rules.py", os.path.join(d, "nothing_here")]), 2)
 
