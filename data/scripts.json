@@ -1,431 +1,192 @@
 {
- "day": "12-13",
- "built": "2026-12-13 20:40 UTC",
+ "day": "12-14",
+ "built": "2026-12-14 20:48 UTC",
  "tickets": [
   {
-   "name": "Script ticket, rebuilt",
-   "game": "ATL @ CLE, Sun 1:00 PM ET, LAR @ SF, Sun 4:25 PM ET, BUF @ GB, Sun 8:20 PM ET",
-   "pays": "2.3",
+   "name": "Script ticket",
+   "game": "MIN @ UTAH, Mon 9:00 PM ET, PIT @ JAX, Mon 8:15 PM ET",
+   "pays": "2.1",
    "legs": [
     {
-     "label": "San Francisco 49ers ML",
-     "price": "-245",
+     "label": "Jacksonville Jaguars ML",
+     "price": "-275",
      "result": "",
      "note": "",
-     "why": "San Francisco is 7-0 at home; the Rams are without linebacker Omar Speights and safety Josh Wallace. Board picks on NFL favourites at -186..-249 have broken even at their price. Risk: the Rams are 4-1 on the road, two of San Francisco's receivers are questionable (re-checked at the 4:25 inactives), and home favourites at this price have won less often than priced at closing lines (17 of 31)",
+     "why": "Jacksonville is 5-1 at home and scores 27.8 a game; Pittsburgh is 2-4 on the road and is without cornerbacks Donte Kent and Brandin Echols, edge Jack Sawyer and guard Mason McCormick. Lines checked: -5.5 -115 and the 37.5 total -- the ML is taken because the game can be close at a 37.5 total. Risk: Jacksonville lost its last game 9-27, the spread moved from -6.5 to -5.5, and a Jacksonville running back is questionable (the case does not lean on him)",
      "watch": {
-      "where": "Fox",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873120/rams-49ers"
+      "where": "ESPN",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873123/steelers-jaguars"
      }
     },
     {
-     "label": "Atlanta Falcons @ Cleveland Browns Alternate Total Points: Under 46.5",
-     "price": "-390",
-     "result": "",
-     "note": "so far: CLE 27, ATL 6 (3:47 - 4th Quarter, CLE 27 - ATL 6)",
-     "why": "The main total is 37.5, so this gives 9 points of room in the lowest-total game of the day. Games closing near 37.5 stayed under 46.5 in 82% then 79% of games (2021-23, 2024-26) against 80% priced. Risk: one defensive or return touchdown in a game this low can swing it; the price sits at the -400 limit",
-     "watch": {
-      "where": "CBS",
-      "url": "https://www.espn.com/nfl/game?gameId=401873110",
-      "free": true
-     }
-    },
-    {
-     "label": "Buffalo Bills @ Green Bay Packers Alternate Total Points: Under 59.5",
-     "price": "-310",
+     "label": "Minnesota Timberwolves ML",
+     "price": "-184",
      "result": "",
      "note": "",
-     "why": "The main total is 50.5, so this gives 9 points of room. Games closing near 50 stayed under 59.5 in 77% then 79% of games (2021-23, 2024-26) against 76% priced -- ahead in both halves. 26F with 13 mph gusts in Green Bay. Risk: two quarterbacks who can each score 30 in a shootout",
+     "why": "Minnesota is 19-7, 9-3 on the road, 8-2 in its last 10; Utah is 3-11 at home and allows 115.8 a game. Lines checked: -4.5 spread -- the ML is taken because Minnesota's last three wins came by 1-3 points. Risk: Minnesota plays without Edwards (out for weeks, already in the price) and Terrence Shannon Jr. is a new absence",
      "watch": {
-      "where": "NBC",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
-      "free": true
+      "where": "KJZZ-TV \u00b7 Jazz+ \u00b7 DAZN MIN",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910113/timberwolves-jazz"
      }
     }
    ],
    "result": "open",
-   "starts": "2026-12-13T18:00Z",
-   "split": "SF 1",
+   "starts": "2026-12-15T01:15Z",
+   "split": "JAX 1, MIN 1",
    "src": [
     {
-     "label": "San Francisco 49ers ML -245",
-     "id": "401873120",
      "lg": "nfl",
+     "id": "401873123",
      "kind": "ml",
-     "team": "SF",
-     "price": "-245",
-     "why": "San Francisco is 7-0 at home; the Rams are without linebacker Omar Speights and safety Josh Wallace. Board picks on NFL favourites at -186..-249 have broken even at their price. Risk: the Rams are 4-1 on the road, two of San Francisco's receivers are questionable (re-checked at the 4:25 inactives), and home favourites at this price have won less often than priced at closing lines (17 of 31)"
+     "team": "JAX",
+     "label": "Jacksonville Jaguars ML -275",
+     "market": "moneyline",
+     "price": "-275",
+     "game": "PIT @ JAX",
+     "why": "Jacksonville is 5-1 at home and scores 27.8 a game; Pittsburgh is 2-4 on the road and is without cornerbacks Donte Kent and Brandin Echols, edge Jack Sawyer and guard Mason McCormick. Lines checked: -5.5 -115 and the 37.5 total -- the ML is taken because the game can be close at a 37.5 total. Risk: Jacksonville lost its last game 9-27, the spread moved from -6.5 to -5.5, and a Jacksonville running back is questionable (the case does not lean on him)"
     },
     {
-     "label": "Atlanta Falcons @ Cleveland Browns Alternate Total Points: Under 46.5 -390",
-     "id": "401873110",
-     "lg": "nfl",
-     "kind": "under",
-     "line": 46.5,
-     "price": "-390",
-     "why": "The main total is 37.5, so this gives 9 points of room in the lowest-total game of the day. Games closing near 37.5 stayed under 46.5 in 82% then 79% of games (2021-23, 2024-26) against 80% priced. Risk: one defensive or return touchdown in a game this low can swing it; the price sits at the -400 limit"
-    },
-    {
-     "label": "Buffalo Bills @ Green Bay Packers Alternate Total Points: Under 59.5 -310",
-     "id": "401873122",
-     "lg": "nfl",
-     "kind": "under",
-     "line": 59.5,
-     "price": "-310",
-     "why": "The main total is 50.5, so this gives 9 points of room. Games closing near 50 stayed under 59.5 in 77% then 79% of games (2021-23, 2024-26) against 76% priced -- ahead in both halves. 26F with 13 mph gusts in Green Bay. Risk: two quarterbacks who can each score 30 in a shootout"
+     "lg": "nba",
+     "id": "401910113",
+     "kind": "ml",
+     "team": "MIN",
+     "label": "Minnesota Timberwolves ML -184",
+     "market": "moneyline",
+     "price": "-184",
+     "game": "MIN @ UTAH",
+     "why": "Minnesota is 19-7, 9-3 on the road, 8-2 in its last 10; Utah is 3-11 at home and allows 115.8 a game. Lines checked: -4.5 spread -- the ML is taken because Minnesota's last three wins came by 1-3 points. Risk: Minnesota plays without Edwards (out for weeks, already in the price) and Terrence Shannon Jr. is a new absence"
     }
    ],
-   "gambly": "https://gambly.com/share-bet/gtpZhSq1uE6gfEmMhnOTqA",
-   "gambly_at": "2026-12-13 16:53 UTC"
+   "gambly": "https://gambly.com/share-bet/w_CwiPY1Z0m5_76XV7ZKCg",
+   "gambly_at": "2026-12-14 20:42 UTC"
   },
   {
-   "name": "Big-payout same-game slip (long shot), rebuilt (v3)",
-   "game": "BUF @ GB, Sun 8:20 PM ET",
-   "pays": "5.8",
+   "name": "Big-payout same-game slip (long shot)",
+   "game": "PIT @ JAX, Mon 8:15 PM ET",
+   "pays": "19.3",
    "legs": [
     {
-     "label": "James Cook: 70+ Rushing Yards",
-     "price": "-330",
+     "label": "Jacksonville Jaguars -3.5",
+     "price": "-156",
      "result": "",
      "note": "",
-     "why": "the ground script in 26F and gusts: 70+ in 10 of 12 (9 of last 10), bad night 75, avg 102.5",
-     "fd": "736.201403336:42291310",
-     "cushion": "bad night 75, line needs 70 -- NO CUSHION",
+     "why": "Pittsburgh starts Mason Rudolph and is without cornerbacks Donte Kent and Brandin Echols and edge Jack Sawyer; Jacksonville scores 27.8 a game and is 5-1 at home -- a win by 4+ (main line -5.5; FanDuel will not pair the ML with a spread)",
      "watch": {
-      "where": "NBC",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
-      "free": true
+      "where": "ESPN",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873123/steelers-jaguars"
      }
     },
     {
-     "label": "Josh Allen: Under 1.5 Passing Touchdowns",
-     "price": "-160",
+     "label": "Pittsburgh Steelers Team Total Under 16.5",
+     "price": "-132",
      "result": "",
      "note": "",
-     "why": "same script: Cook takes the goal-line work; Allen 1 or fewer passing TDs in 7 of the last 10, avg 1.3",
-     "fd": "736.201400245:16503661",
-     "cushion": "bad night 0, line needs 2 -- NO CUSHION",
+     "why": "Rudolph-led offense on the road; PIT scored 13, 16, 18 in three of its last five",
      "watch": {
-      "where": "NBC",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
-      "free": true
+      "where": "ESPN",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873123/steelers-jaguars"
      }
     },
     {
-     "label": "Khalil Shakir: 25+ Receiving Yards",
-     "price": "-340",
+     "label": "Mason Rudolph: Under 184.5 Passing Yards",
+     "price": "-113",
      "result": "",
      "note": "",
-     "why": "the short-pass outlet in wind: 25+ in 11 of 12 (9 of last 10), bad night 26",
-     "fd": "736.201723058:51729172",
-     "cushion": "bad night 26, line needs 25",
+     "why": "clears his game log (candidates room +0.34)",
      "watch": {
-      "where": "NBC",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
-      "free": true
+      "where": "ESPN",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873123/steelers-jaguars"
      }
     },
     {
-     "label": "Buffalo Bills +3.5",
-     "price": "-265",
+     "label": "Jakobi Meyers: Under 4.5 Receptions",
+     "price": "+124",
      "result": "",
      "note": "",
-     "why": "the Bills control it on the ground; main line BUF -2.5, so +3.5 covers a Bills win or a loss by 3 or fewer (alt spread level with its price in both halves)",
+     "why": "same script: Rudolph's passing game stays short",
      "watch": {
-      "where": "NBC",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
-      "free": true
+      "where": "ESPN",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873123/steelers-jaguars"
      }
     },
     {
-     "label": "Green Bay Packers Team Total Under 27.5",
-     "price": "-186",
+     "label": "Pittsburgh Steelers @ Jacksonville Jaguars Alternate Total Points: Under 40.5",
+     "price": "-172",
      "result": "",
      "note": "",
-     "why": "the same script from the other side: the Bills' run game shortens the game, Jacobs (Questionable) and two GB guards Questionable",
+     "why": "low-total script; main total 37.5",
      "watch": {
-      "where": "NBC",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
-      "free": true
+      "where": "ESPN",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873123/steelers-jaguars"
      }
     }
    ],
    "result": "open",
-   "starts": "2026-12-14T01:20Z",
-   "split": "BUF 3, Buffalo Bills 1, Green Bay Packers 1",
+   "starts": "2026-12-15T01:15Z",
+   "split": "PIT 2, Jacksonville Jaguars 1, Pittsburgh Steelers 1",
    "src": [
     {
-     "label": "James Cook: 70+ Rushing Yards -330",
-     "id": "401873122",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "James Cook",
-     "team": "BUF",
-     "market": "Rushing Yards",
-     "line": 70,
-     "price": "-330",
-     "floor": true,
-     "fd": "736.201403336:42291310",
-     "why": "the ground script in 26F and gusts: 70+ in 10 of 12 (9 of last 10), bad night 75, avg 102.5"
-    },
-    {
-     "label": "Josh Allen: Under 1.5 Passing Touchdowns -160",
-     "id": "401873122",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "Josh Allen",
-     "team": "BUF",
-     "market": "Passing Touchdowns",
-     "line": 1.5,
-     "side": "under",
-     "price": "-160",
-     "fd": "736.201400245:16503661",
-     "why": "same script: Cook takes the goal-line work; Allen 1 or fewer passing TDs in 7 of the last 10, avg 1.3"
-    },
-    {
-     "label": "Khalil Shakir: 25+ Receiving Yards -340",
-     "id": "401873122",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "Khalil Shakir",
-     "team": "BUF",
-     "market": "Receiving Yards",
-     "line": 25,
-     "price": "-340",
-     "floor": true,
-     "fd": "736.201723058:51729172",
-     "why": "the short-pass outlet in wind: 25+ in 11 of 12 (9 of last 10), bad night 26"
-    },
-    {
-     "label": "Buffalo Bills +3.5 -265",
-     "id": "401873122",
+     "label": "Jacksonville Jaguars -3.5 -156",
+     "id": "401873123",
      "lg": "nfl",
      "kind": "spread",
-     "team": "Buffalo Bills",
-     "line": 3.5,
-     "price": "-265",
-     "why": "the Bills control it on the ground; main line BUF -2.5, so +3.5 covers a Bills win or a loss by 3 or fewer (alt spread level with its price in both halves)"
+     "team": "Jacksonville Jaguars",
+     "line": -3.5,
+     "price": "-156",
+     "why": "Pittsburgh starts Mason Rudolph and is without cornerbacks Donte Kent and Brandin Echols and edge Jack Sawyer; Jacksonville scores 27.8 a game and is 5-1 at home -- a win by 4+ (main line -5.5; FanDuel will not pair the ML with a spread)"
     },
     {
-     "label": "Green Bay Packers Team Total Under 27.5 -186",
-     "id": "401873122",
+     "label": "Pittsburgh Steelers Team Total Under 16.5 -132",
+     "id": "401873123",
      "lg": "nfl",
      "kind": "team_under",
-     "team": "Green Bay Packers",
-     "line": 27.5,
+     "team": "Pittsburgh Steelers",
+     "line": 16.5,
      "side": "under",
-     "price": "-186",
-     "why": "the same script from the other side: the Bills' run game shortens the game, Jacobs (Questionable) and two GB guards Questionable"
+     "price": "-132",
+     "why": "Rudolph-led offense on the road; PIT scored 13, 16, 18 in three of its last five"
+    },
+    {
+     "label": "Mason Rudolph: Under 184.5 Passing Yards -113",
+     "id": "401873123",
+     "lg": "nfl",
+     "kind": "prop",
+     "player": "Mason Rudolph",
+     "team": "PIT",
+     "market": "Passing Yards",
+     "line": 184.5,
+     "line_text": "u184.5",
+     "side": "under",
+     "price": "-113",
+     "why": "clears his game log (candidates room +0.34)"
+    },
+    {
+     "label": "Jakobi Meyers: Under 4.5 Receptions +124",
+     "id": "401873123",
+     "lg": "nfl",
+     "kind": "prop",
+     "player": "Jakobi Meyers",
+     "team": "PIT",
+     "market": "Receptions",
+     "line": 4.5,
+     "line_text": "u4.5",
+     "side": "under",
+     "price": "+124",
+     "why": "same script: Rudolph's passing game stays short"
+    },
+    {
+     "label": "Pittsburgh Steelers @ Jacksonville Jaguars Alternate Total Points: Under 40.5 -172",
+     "id": "401873123",
+     "lg": "nfl",
+     "kind": "under",
+     "line": 40.5,
+     "side": "under",
+     "price": "-172",
+     "why": "low-total script; main total 37.5"
     }
    ],
-   "gambly": "https://gambly.com/share-bet/I6bv50RVpUy5PWLdVbhMKQ",
-   "gambly_at": "2026-12-13 20:39 UTC"
-  },
-  {
-   "name": "Anytime TD ticket (the list you asked for)",
-   "game": "7 games",
-   "pays": "49.8",
-   "legs": [
-    {
-     "label": "Christian McCaffrey: anytime TD",
-     "price": "-175",
-     "result": "",
-     "note": "",
-     "cushion": "bad night 1, line needs 1",
-     "watch": {
-      "where": "Fox",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873120/rams-49ers"
-     }
-    },
-    {
-     "label": "James Cook: anytime TD",
-     "price": "-150",
-     "result": "",
-     "note": "",
-     "cushion": "bad night 1, line needs 1",
-     "watch": {
-      "where": "NBC",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
-      "free": true
-     }
-    },
-    {
-     "label": "Chuba Hubbard: anytime TD",
-     "price": "-190",
-     "result": "",
-     "note": "so far: had 2 (11:03 - 4th Quarter, CAR 42 - NO 35) -- scored, this leg is in",
-     "cushion": "bad night 0, line needs 1 -- NO CUSHION",
-     "watch": {
-      "where": "CBS",
-      "url": "https://www.espn.com/nfl/game?gameId=401873115",
-      "free": true
-     }
-    },
-    {
-     "label": "Kenneth Walker III: anytime TD",
-     "price": "-185",
-     "result": "",
-     "note": "so far: had 0 (9:58 - 4th Quarter, CIN 23 - KC 20)",
-     "watch": {
-      "where": "Fox",
-      "url": "https://www.espn.com/nfl/game?gameId=401873119"
-     }
-    },
-    {
-     "label": "Derrick Henry: anytime TD",
-     "price": "-170",
-     "result": "",
-     "note": "so far: had 1 (10:00 - 4th Quarter, BAL 30 - TB 21) -- scored, this leg is in",
-     "cushion": "bad night 0, line needs 1 -- NO CUSHION",
-     "watch": {
-      "where": "Fox",
-      "url": "https://www.espn.com/nfl/game?gameId=401873116"
-     }
-    },
-    {
-     "label": "Bucky Irving: anytime TD",
-     "price": "-155",
-     "result": "",
-     "note": "so far: had 0 (10:00 - 4th Quarter, BAL 30 - TB 21)",
-     "cushion": "bad night 0, line needs 1 -- NO CUSHION",
-     "watch": {
-      "where": "Fox",
-      "url": "https://www.espn.com/nfl/game?gameId=401873116"
-     }
-    },
-    {
-     "label": "Jonah Coleman: anytime TD",
-     "price": "-145",
-     "result": "",
-     "note": "so far: had 0 (12:30 - 4th Quarter, NYJ 15 - DEN 13)",
-     "watch": {
-      "where": "CBS",
-      "url": "https://www.espn.com/nfl/game?gameId=401873112",
-      "free": true
-     }
-    },
-    {
-     "label": "Jaxon Smith-Njigba: anytime TD",
-     "price": "-120",
-     "result": "",
-     "note": "",
-     "cushion": "bad night 0, line needs 1 -- NO CUSHION",
-     "watch": {
-      "where": "Fox",
-      "url": "https://www.espn.com/nfl/game/_/gameId/401873121/giants-seahawks"
-     }
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-13T18:00Z",
-   "src": [
-    {
-     "label": "Christian McCaffrey: anytime TD -175",
-     "id": "401873120",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "Christian McCaffrey",
-     "stat": "TD",
-     "market": "Anytime Touchdown Scorer",
-     "line": 1.0,
-     "line_text": "1+",
-     "price": "-175",
-     "game": "LAR @ SF"
-    },
-    {
-     "label": "James Cook: anytime TD -150",
-     "id": "401873122",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "James Cook",
-     "stat": "TD",
-     "market": "Anytime Touchdown Scorer",
-     "line": 1.0,
-     "line_text": "1+",
-     "price": "-150",
-     "game": "BUF @ GB"
-    },
-    {
-     "label": "Chuba Hubbard: anytime TD -190",
-     "id": "401873115",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "Chuba Hubbard",
-     "stat": "TD",
-     "market": "Anytime Touchdown Scorer",
-     "line": 1.0,
-     "line_text": "1+",
-     "price": "-190",
-     "game": "NO @ CAR"
-    },
-    {
-     "label": "Kenneth Walker III: anytime TD -185",
-     "id": "401873119",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "Kenneth Walker III",
-     "stat": "TD",
-     "market": "Anytime Touchdown Scorer",
-     "line": 1.0,
-     "line_text": "1+",
-     "price": "-185",
-     "game": "KC @ CIN"
-    },
-    {
-     "label": "Derrick Henry: anytime TD -170",
-     "id": "401873116",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "Derrick Henry",
-     "stat": "TD",
-     "market": "Anytime Touchdown Scorer",
-     "line": 1.0,
-     "line_text": "1+",
-     "price": "-170",
-     "game": "TB @ BAL"
-    },
-    {
-     "label": "Bucky Irving: anytime TD -155",
-     "id": "401873116",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "Bucky Irving",
-     "stat": "TD",
-     "market": "Anytime Touchdown Scorer",
-     "line": 1.0,
-     "line_text": "1+",
-     "price": "-155",
-     "game": "TB @ BAL"
-    },
-    {
-     "label": "Jonah Coleman: anytime TD -145",
-     "id": "401873112",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "Jonah Coleman",
-     "stat": "TD",
-     "market": "Anytime Touchdown Scorer",
-     "line": 1.0,
-     "line_text": "1+",
-     "price": "-145",
-     "game": "DEN @ NYJ"
-    },
-    {
-     "label": "Jaxon Smith-Njigba: anytime TD -120",
-     "id": "401873121",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "Jaxon Smith-Njigba",
-     "stat": "TD",
-     "market": "Anytime Touchdown Scorer",
-     "line": 1.0,
-     "line_text": "1+",
-     "price": "-120",
-     "game": "NYG @ SEA"
-    }
-   ],
-   "gambly": "https://gambly.com/share-bet/EOMJTMVUHUSufKFy8CYJHw",
-   "gambly_at": "2026-12-13 07:49 UTC"
+   "gambly": "https://gambly.com/share-bet/besXFJXmFkaqMEqWyEqSQQ",
+   "gambly_at": "2026-12-14 20:48 UTC"
   }
  ],
  "record": [
@@ -433,17 +194,17 @@
   "12-01 script: 2/6 legs, would have paid about 34x, game went under by 3.5; missed: Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-01 script, big: 1/6 legs, would have paid about 55x, game went under by 3.5; missed: Mitchell 30+ Points, Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-02 script: 5/7 legs, would have paid about 36x, game went over by 21.5; missed: Reaves 20+ Points, Williamson 20+ Points",
-  "12-02 script, big: 5/7 legs, would have paid about 162x, game went over by 21.5; missed: Reaves 25+ Points, Williamson 25+ Points",
   "12-02 script, Pts + Reb + Ast: 4/7 legs, would have paid about 37x, game went over by 21.5; missed: Reaves 30+ Pts + Reb + Ast, Williamson 30+ Pts + Reb + Ast, Mamukelashvili 15+ Pts + Reb + Ast",
+  "12-02 script, big: 5/7 legs, would have paid about 162x, game went over by 21.5; missed: Reaves 25+ Points, Williamson 25+ Points",
   "12-02 script, core 4: 3/4 legs, would have paid about 6x, game went over by 21.5; missed: Williamson 20+ Points",
   "12-03 script: 5/9 legs, would have paid about 103x, game went under by 16.5; missed: Corum 1+ Anytime Touchdown Scorer, Stafford 200+ Passing Yards, Kelce 40+ Receiving Yards, Mumpfield 40+ Receiving Yards",
-  "12-03 script, big: 5/9 legs, would have paid about 408x, game went under by 16.5; missed: Corum 1+ Anytime Touchdown Scorer, Stafford 225+ Passing Yards, Kelce 50+ Receiving Yards, Mumpfield 50+ Receiving Yards",
   "12-03 script, all games: 1/4 legs, would have paid about 5x; missed: Mitchell 25+ Points, Davis 20+ Points, George 20+ Points",
-  "12-04 script: 2/4 legs, would have paid about 7x; missed: Philadelphia 76ers ML -118, New York Islanders ML -178",
-  "12-04 script, big: 3/5 legs, would have paid about 14x; missed: Philadelphia 76ers ML -118, New York Islanders ML -178",
+  "12-03 script, big: 5/9 legs, would have paid about 408x, game went under by 16.5; missed: Corum 1+ Anytime Touchdown Scorer, Stafford 225+ Passing Yards, Kelce 50+ Receiving Yards, Mumpfield 50+ Receiving Yards",
   "12-04 one-game script: 5/7 legs, would have paid about 46x, game went under by 21.5; missed: Maxey 25+ Points, Okongwu 15+ Points",
   "12-04 one-game script, big: 3/7 legs, would have paid about 124x, game went under by 21.5; missed: Maxey 25+ Points, Embiid 25+ Points, Johnson 25+ Points, Okongwu 15+ Points",
+  "12-04 script: 2/4 legs, would have paid about 7x; missed: Philadelphia 76ers ML -118, New York Islanders ML -178",
   "12-04 script, all games (points): 1/2 legs, would have paid about 3x; missed: Maxey 25+ Points",
+  "12-04 script, big: 3/5 legs, would have paid about 14x; missed: Philadelphia 76ers ML -118, New York Islanders ML -178",
   "12-05 script: 3/6 legs, would have paid about 12x; missed: Tkachuk 1+ Points, Indiana Hoosiers team total Under 27.5 -142, Georgia Bulldogs team total Under 28.5 -170",
   "12-05 script, big: 4/11 legs, would have paid about 178x; missed: Tkachuk 1+ Points, Indiana Hoosiers team total Under 27.5 -142, Georgia Bulldogs team total Under 28.5 -170, Tatum u25.5 Points, Cooley 1+ Points, Johnson 1+ Points, Ek 3+ Shots on Goal",
   "12-07 script: 5/8 legs, would have paid about 13x; missed: Smith-Njigba 100+ Receiving Yards, Mitchell 20+ Pts + Ast, Queen 10+ Pts + Ast",
