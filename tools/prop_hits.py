@@ -237,13 +237,22 @@ def from_label(L):
     return m.group(1).strip(), known.get(mk.lower(), mk), m.group(3)
 
 
+def legs_of(d):
+    """The leg list of a saved ticket: a plain list, or {"legs": [...]}.
+    Dec 14 build: a ticket saved as {"legs": [...]} crashed send_gate, ticket_rules and prop_hits
+    with AttributeError ('str' object has no attribute 'get') -- every reader now takes both."""
+    if isinstance(d, dict) and isinstance(d.get("legs"), list):
+        return d["legs"]
+    return d
+
+
 def ticket(path, get=_get):
     """report() for every player prop on a saved ticket (nhl/nba/nfl markets in MARKET).
     Dec 10: a ticket written with labels only ("Tyrese Maxey: 15+ Points") was skipped leg by
     leg and the gate said every prop cleared -- labels are now read, and a prop leg that
     still cannot be read is a flag, never a silent pass."""
     with open(path) as f:
-        legs = json.load(f)
+        legs = legs_of(json.load(f))
     out = []
     for L in legs:
         if L.get("kind") != "prop":

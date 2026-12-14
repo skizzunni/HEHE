@@ -368,6 +368,8 @@ def load(path):
     (<ticket>.dropped, written by recheck_ticket --final)."""
     with open(path) as f:
         legs = json.load(f)
+    if isinstance(legs, dict) and isinstance(legs.get("legs"), list):
+        legs = legs["legs"]    # Dec 14 build: a ticket saved as {"legs": [...]} -- read it, never crash
     gone = set()
     # its own drops, and the main ticket's for a file beside it (the ladder
     # stand-in is a subset of ticket.json; a leg dropped there is gone here too)

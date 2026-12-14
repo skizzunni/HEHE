@@ -349,6 +349,13 @@ def ungradable(path):
     return out
 
 
+def _legs_of(d):
+    """A plain leg list, or the list inside {"legs": [...]} (same as prop_hits.legs_of)."""
+    if isinstance(d, dict) and isinstance(d.get("legs"), list):
+        return d["legs"]
+    return d
+
+
 def check(folder):
     """{ticket file: [broken rules]} for every hand-built ticket in the folder (one-game scripts skipped).
     Dec 6: was ticket_script* only -- a combined or window ticket saved under any other name (the Dec 6
@@ -362,7 +369,7 @@ def check(folder):
         if name.startswith("sgp_"):
             try:
                 with open(p) as f:
-                    b = sgp_broken(json.load(f)) + ungradable(p)
+                    b = sgp_broken(_legs_of(json.load(f))) + ungradable(p)
             except (OSError, ValueError):
                 continue
             if b:
@@ -372,7 +379,7 @@ def check(folder):
             continue
         try:
             with open(p) as f:
-                legs = json.load(f)
+                legs = _legs_of(json.load(f))
         except (OSError, ValueError):
             continue
         b = broken(legs) + ungradable(p)

@@ -49,6 +49,13 @@ NAMES = {"ticket_script.json": "Script ticket",
          "ticket_script_game_all.json": "Script ticket, all games (points)"}
 
 
+
+def _legs_of(d):
+    """A plain leg list, or the list inside {"legs": [...]} (Dec 14 build: that shape crashed the readers)."""
+    if isinstance(d, dict) and isinstance(d.get("legs"), list):
+        return d["legs"]
+    return d
+
 def kickoff(iso):
     """', Thu 8:15 PM ET' from ESPN's '2026-12-04T01:15Z'; '' when unreadable.
     2026-12-03: the Scripts tab named the game but not when it starts."""
@@ -313,7 +320,7 @@ def near_misses(root, grade=None, note=None):
     seen = {}
     for path in sorted(glob.glob(os.path.join(root, "slate_*", "ticket_script*.json"))):
         try:
-            legs = json.load(open(path))
+            legs = _legs_of(json.load(open(path)))
         except Exception:
             continue
         res, why = results(path, grade), notes(path, note)
@@ -529,7 +536,7 @@ def build(folder, get=None, run=None, now=None, grade=None, losses=None, note=No
     for name in current(folder):
         path = os.path.join(folder, name)
         if os.path.exists(path):
-            legs = json.load(open(path))
+            legs = _legs_of(json.load(open(path)))
             if legs:
                 res = results(path, grade)
                 tickets.append(ticket(name, legs, get, res if any(r in ("won", "lost", "push") for r in res) else [],
@@ -664,7 +671,7 @@ def blocked(folder):
     for n in current(folder):
         try:
             with open(os.path.join(folder, n)) as f:
-                legs = json.load(f)
+                legs = _legs_of(json.load(f))
         except (OSError, ValueError):
             continue
         # rule 45: the same-game slip is one game by design -- read it with sgp_broken (one game, one

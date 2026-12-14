@@ -309,5 +309,20 @@ class TdRateTest(unittest.TestCase):
         self.assertNotIn("TD RATE", self.run_with([1, 0, 0, 0] * 3, "+250"))  # under 40% implied: not studied
 
 
+
+class LegsOfTest(unittest.TestCase):
+    """Dec 14 build: a ticket saved as {"legs": [...]} crashed prop_hits / send_gate."""
+
+    def test_both_shapes(self):
+        legs = [dict(label="x", kind="ml")]
+        self.assertEqual(H.legs_of(legs), legs)
+        self.assertEqual(H.legs_of({"legs": legs}), legs)
+
+    def test_ticket_reads_wrapped_file(self):
+        d = tempfile.mkdtemp()
+        f = os.path.join(d, "t.json")
+        json.dump({"legs": [dict(label="Jacksonville Jaguars ML -275", lg="nfl", kind="ml", team="JAX")]}, open(f, "w"))
+        self.assertEqual(H.ticket(f, get=lambda u: {}), [])
+
 if __name__ == "__main__":
     unittest.main()

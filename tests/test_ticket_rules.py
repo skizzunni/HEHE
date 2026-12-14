@@ -316,6 +316,16 @@ class FilePathTest(unittest.TestCase):
         self.assertIn("ticket_script.json", R.check(f))
         self.assertEqual(R.main(["ticket_rules.py", os.path.join(d, "nothing_here")]), 2)
 
+    def test_legs_wrapped_in_a_dict_are_read(self):
+        """Dec 14 build: {"legs": [...]} crashed the readers with AttributeError."""
+        import tempfile, json as _j
+        d = tempfile.mkdtemp()
+        f = os.path.join(d, "ticket_script.json")
+        _j.dump({"legs": [dict(label="Houston ML -118", lg="nba", kind="ml", team="HOU", price="-118", id="1", why="x"),
+                          dict(label="Boston ML -200", lg="nba", kind="ml", team="BOS", price="-200", id="2", why="x")]},
+                open(f, "w"))
+        self.assertIn("ticket_script.json", R.check(f))   # read, and rule 49 still blocks
+
 
 class Rule34Test(unittest.TestCase):
     """Dec 8: NBA game-total overs ran short in both halves of the board's Locks."""
