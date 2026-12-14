@@ -70,5 +70,21 @@ class TeamTotalTest(unittest.TestCase):
         T.abbr.__defaults__[1].clear()
 
 
+class ScoresCacheTest(unittest.TestCase):
+    """Dec 14 hourly: one ESPN schedule pull per team per run, not one per line."""
+
+    def test_live_pull_cached_injected_get_not(self):
+        from unittest.mock import patch
+        T._SCORES.clear()
+        with patch.object(T, "_scores", return_value=[(3.0, 2.0)]) as f:
+            T.scores("nhl", "car")
+            T.scores("nhl", "CAR")
+            self.assertEqual(f.call_count, 1)
+            T.scores("nhl", "car", get=lambda u: {})
+            T.scores("nhl", "car", get=lambda u: {})
+            self.assertEqual(f.call_count, 3)       # an injected get (tests, other callers) is never cached
+        T._SCORES.clear()
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,8 +32,23 @@ def _get(u):
         return json.load(r)
 
 
+_SCORES = {}
+
+
 def scores(lg, team, get=_get):
-    """[(team score, opponent score)] for the team's finished games this season, oldest first."""
+    """[(team score, opponent score)] for the team's finished games this season, oldest first.
+    Dec 14 hourly: candidates --lines asked for the same team's schedule once per line -- 759 ESPN pulls
+    for about 60 teams (114 of the run's 123 s); one pull per team per run now (live fetches only)."""
+    key = (lg, str(team).lower())
+    if get is _get and key in _SCORES:
+        return list(_SCORES[key])
+    out = _scores(lg, team, get)
+    if get is _get and out:
+        _SCORES[key] = list(out)
+    return out
+
+
+def _scores(lg, team, get):
     sc = get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORT[lg]}/teams/{team}/schedule")
     out = []
     for e in sc.get("events") or []:
