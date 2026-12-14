@@ -45552,6 +45552,7 @@
 "name": "Chris Manhertz",
 "p": 0.0185,
 "price": "+4000",
+"rechecked": "void",
 "status": "void",
 "total": 39.5
 },
@@ -45650,6 +45651,7 @@
 "name": "Irv Charles",
 "p": 0.0093,
 "price": "+8000",
+"rechecked": "void",
 "status": "void",
 "total": 39.5
 },
@@ -45682,6 +45684,7 @@
 "name": "Jalin Hyatt",
 "p": 0.0164,
 "price": "+4500",
+"rechecked": "void",
 "status": "void",
 "total": 39.5
 },
@@ -45758,6 +45761,7 @@
 "name": "NY Giants Defense",
 "p": 0.0959,
 "price": "+700",
+"rechecked": "void",
 "status": "void",
 "total": 39.5
 },
@@ -45823,6 +45827,7 @@
 "name": "Seattle Defense",
 "p": 0.0901,
 "price": "+750",
+"rechecked": "void",
 "status": "void",
 "total": 39.5
 },
@@ -45833,6 +45838,7 @@
 "name": "Theo Johnson",
 "p": 0.0327,
 "price": "+2200",
+"rechecked": "void",
 "status": "void",
 "total": 39.5
 },
@@ -46340,8 +46346,18 @@
 "gid": "nfl:401873123",
 "imp": 0.0123,
 "name": "Antonio Johnson",
-"p": 0.0097,
+"p": 0.0104,
 "price": "+8000",
+"status": "open",
+"total": 37.5
+},
+"nfl:401873123|Bhayshul Tuten": {
+"date": "2026-12-14",
+"gid": "nfl:401873123",
+"imp": 0.3846,
+"name": "Bhayshul Tuten",
+"p": 0.3356,
+"price": "+160",
 "status": "open",
 "total": 37.5
 },
@@ -46350,7 +46366,7 @@
 "gid": "nfl:401873123",
 "imp": 0.2326,
 "name": "Brenton Strange",
-"p": 0.1885,
+"p": 0.1999,
 "price": "+330",
 "status": "open",
 "total": 37.5
@@ -46358,20 +46374,20 @@
 "nfl:401873123|Brian Thomas Jr.": {
 "date": "2026-12-14",
 "gid": "nfl:401873123",
-"imp": 0.1667,
+"imp": 0.1538,
 "name": "Brian Thomas Jr.",
-"p": 0.134,
-"price": "+500",
+"p": 0.1312,
+"price": "+550",
 "status": "open",
 "total": 37.5
 },
 "nfl:401873123|C.J. Williams": {
 "date": "2026-12-14",
 "gid": "nfl:401873123",
-"imp": 0.0526,
+"imp": 0.0556,
 "name": "C.J. Williams",
-"p": 0.0417,
-"price": "+1800",
+"p": 0.047,
+"price": "+1700",
 "status": "open",
 "total": 37.5
 },
@@ -46390,7 +46406,7 @@
 "gid": "nfl:401873123",
 "imp": 0.2222,
 "name": "DK Metcalf",
-"p": 0.1799,
+"p": 0.1908,
 "price": "+350",
 "status": "open",
 "total": 37.5
@@ -46398,10 +46414,10 @@
 "nfl:401873123|Darnell Washington": {
 "date": "2026-12-14",
 "gid": "nfl:401873123",
-"imp": 0.125,
+"imp": 0.1333,
 "name": "Darnell Washington",
-"p": 0.1,
-"price": "+700",
+"p": 0.1135,
+"price": "+650",
 "status": "open",
 "total": 37.5
 },
@@ -46410,7 +46426,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0123,
 "name": "Daylen Everette",
-"p": 0.0097,
+"p": 0.0104,
 "price": "+8000",
 "status": "open",
 "total": 37.5
@@ -46420,7 +46436,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0244,
 "name": "Eli Heidenreich",
-"p": 0.0193,
+"p": 0.0206,
 "price": "+4000",
 "status": "open",
 "total": 37.5
@@ -46430,7 +46446,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0164,
 "name": "Foyesade Oluokun",
-"p": 0.013,
+"p": 0.0138,
 "price": "+6000",
 "status": "open",
 "total": 37.5
@@ -46438,10 +46454,10 @@
 "nfl:401873123|Germie Bernard": {
 "date": "2026-12-14",
 "gid": "nfl:401873123",
-"imp": 0.1538,
+"imp": 0.1429,
 "name": "Germie Bernard",
-"p": 0.1235,
-"price": "+550",
+"p": 0.1218,
+"price": "+600",
 "status": "open",
 "total": 37.5
 },
@@ -46460,7 +46476,7 @@
 "gid": "nfl:401873123",
 "imp": 0.1176,
 "name": "Jacksonville Defense",
-"p": 0.094,
+"p": 0.1,
 "price": "+750",
 "status": "open",
 "total": 37.5
@@ -46470,7 +46486,7 @@
 "gid": "nfl:401873123",
 "imp": 0.3636,
 "name": "Jakobi Meyers",
-"p": 0.3,
+"p": 0.3166,
 "price": "+175",
 "status": "open",
 "total": 37.5
@@ -46480,7 +46496,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0123,
 "name": "Jalen Ramsey",
-"p": 0.0097,
+"p": 0.0104,
 "price": "+8000",
 "status": "open",
 "total": 37.5
@@ -46490,7 +46506,7 @@
 "gid": "nfl:401873123",
 "imp": 0.3333,
 "name": "Jaylen Warren",
-"p": 0.2738,
+"p": 0.2893,
 "price": "+200",
 "status": "open",
 "total": 37.5
@@ -46500,7 +46516,7 @@
 "gid": "nfl:401873123",
 "imp": 0.2381,
 "name": "Josh Cameron",
-"p": 0.1931,
+"p": 0.2047,
 "price": "+320",
 "status": "open",
 "total": 37.5
@@ -46510,7 +46526,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0123,
 "name": "Josh Hines-Allen",
-"p": 0.0097,
+"p": 0.0104,
 "price": "+8000",
 "status": "open",
 "total": 37.5
@@ -46520,7 +46536,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0141,
 "name": "Jourdan Lewis",
-"p": 0.0111,
+"p": 0.0119,
 "price": "+7000",
 "status": "open",
 "total": 37.5
@@ -46530,7 +46546,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0179,
 "name": "Kaden Wetjen",
-"p": 0.0142,
+"p": 0.0151,
 "price": "+5500",
 "status": "open",
 "total": 37.5
@@ -46538,10 +46554,10 @@
 "nfl:401873123|LeQuint Allen Jr.": {
 "date": "2026-12-14",
 "gid": "nfl:401873123",
-"imp": 0.0625,
+"imp": 0.0588,
 "name": "LeQuint Allen Jr.",
-"p": 0.0497,
-"price": "+1500",
+"p": 0.0498,
+"price": "+1600",
 "status": "open",
 "total": 37.5
 },
@@ -46550,7 +46566,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0164,
 "name": "Lew Nichols III",
-"p": 0.013,
+"p": 0.0138,
 "price": "+6000",
 "status": "open",
 "total": 37.5
@@ -46560,7 +46576,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0556,
 "name": "Mason Rudolph",
-"p": 0.0441,
+"p": 0.047,
 "price": "+1700",
 "status": "open",
 "total": 37.5
@@ -46570,7 +46586,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0769,
 "name": "Max Hurleman",
-"p": 0.0612,
+"p": 0.0652,
 "price": "+1200",
 "status": "open",
 "total": 37.5
@@ -46580,7 +46596,7 @@
 "gid": "nfl:401873123",
 "imp": 0.1,
 "name": "Michael Pittman Jr.",
-"p": 0.0798,
+"p": 0.0849,
 "price": "+900",
 "status": "open",
 "total": 37.5
@@ -46590,7 +46606,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0179,
 "name": "Montaric Brown",
-"p": 0.0142,
+"p": 0.0151,
 "price": "+5500",
 "status": "open",
 "total": 37.5
@@ -46600,7 +46616,7 @@
 "gid": "nfl:401873123",
 "imp": 0.125,
 "name": "Nate Boerkircher",
-"p": 0.1,
+"p": 0.1064,
 "price": "+700",
 "status": "open",
 "total": 37.5
@@ -46610,7 +46626,7 @@
 "gid": "nfl:401873123",
 "imp": 0.1667,
 "name": "Pat Freiermuth",
-"p": 0.134,
+"p": 0.1424,
 "price": "+500",
 "status": "open",
 "total": 37.5
@@ -46620,7 +46636,7 @@
 "gid": "nfl:401873123",
 "imp": 0.1111,
 "name": "Pittsburgh Defense",
-"p": 0.0888,
+"p": 0.0944,
 "price": "+800",
 "status": "open",
 "total": 37.5
@@ -46630,7 +46646,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0625,
 "name": "Quintin Morris",
-"p": 0.0497,
+"p": 0.0529,
 "price": "+1500",
 "status": "open",
 "total": 37.5
@@ -46640,7 +46656,7 @@
 "gid": "nfl:401873123",
 "imp": 0.1724,
 "name": "Rico Dowdle",
-"p": 0.1387,
+"p": 0.1473,
 "price": "+480",
 "status": "open",
 "total": 37.5
@@ -46650,7 +46666,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0179,
 "name": "Riley Nowakowski",
-"p": 0.0142,
+"p": 0.0151,
 "price": "+5500",
 "status": "open",
 "total": 37.5
@@ -46658,10 +46674,10 @@
 "nfl:401873123|Robert Tonyan": {
 "date": "2026-12-14",
 "gid": "nfl:401873123",
-"imp": 0.0294,
+"imp": 0.0278,
 "name": "Robert Tonyan",
-"p": 0.0233,
-"price": "+3300",
+"p": 0.0235,
+"price": "+3500",
 "status": "open",
 "total": 37.5
 },
@@ -46670,7 +46686,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0588,
 "name": "Roman Wilson",
-"p": 0.0467,
+"p": 0.0498,
 "price": "+1600",
 "status": "open",
 "total": 37.5
@@ -46680,7 +46696,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0625,
 "name": "Tanner Koziol",
-"p": 0.0497,
+"p": 0.0529,
 "price": "+1500",
 "status": "open",
 "total": 37.5
@@ -46690,7 +46706,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0164,
 "name": "Travis Homer",
-"p": 0.013,
+"p": 0.0138,
 "price": "+6000",
 "status": "open",
 "total": 37.5
@@ -46698,10 +46714,10 @@
 "nfl:401873123|Travis Hunter": {
 "date": "2026-12-14",
 "gid": "nfl:401873123",
-"imp": 0.1667,
+"imp": 0.1538,
 "name": "Travis Hunter",
-"p": 0.134,
-"price": "+500",
+"p": 0.1312,
+"price": "+550",
 "status": "open",
 "total": 37.5
 },
@@ -46710,7 +46726,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0123,
 "name": "Travon Walker",
-"p": 0.0097,
+"p": 0.0104,
 "price": "+8000",
 "status": "open",
 "total": 37.5
@@ -46720,7 +46736,7 @@
 "gid": "nfl:401873123",
 "imp": 0.1667,
 "name": "Trevor Lawrence",
-"p": 0.134,
+"p": 0.1424,
 "price": "+500",
 "status": "open",
 "total": 37.5
@@ -46730,7 +46746,7 @@
 "gid": "nfl:401873123",
 "imp": 0.0123,
 "name": "Ventrell Miller",
-"p": 0.0097,
+"p": 0.0104,
 "price": "+8000",
 "status": "open",
 "total": 37.5
