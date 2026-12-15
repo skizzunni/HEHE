@@ -463,6 +463,14 @@ def _backup_qb(team, name, passers):
     return bool(passers.get(team)) and passers[team] != name
 
 
+def _not_pre(s):
+    """True when an ESPN summary's game is under way or final."""
+    try:
+        return s["header"]["competitions"][0]["status"]["type"]["state"] in ("in", "post")
+    except (KeyError, IndexError, TypeError):
+        return False
+
+
 def nfl_qb_flags(legs, summary):
     """[(leg label, note)] for every NFL leg whose game has a QB listed Out / Doubtful /
     Questionable (checklist item 13: a QB change kills every leg on that team). summary(game
@@ -476,6 +484,11 @@ def nfl_qb_flags(legs, summary):
         if gid not in cache:
             try:
                 s = summary(gid)
+                if _not_pre(s):
+                    # Dec 15 audit D: run after MNF it still said 'Lawrence is Questionable -- wait for the
+                    # inactive list' on a final game; once a game starts the injury list is history
+                    cache[gid] = []
+                    continue
                 lead = _passers(s)
                 cache[gid] = [(t["team"]["abbreviation"], i["athlete"]["displayName"], i.get("status"))
                               for t in s.get("injuries") or [] for i in t.get("injuries") or []
@@ -578,8 +591,9 @@ def main(path, day, final=False):
     mmdd = dt.date.fromisoformat(day).strftime("%m/%d/%Y")
     status = {r["player"]: r["status"] for r in rep["rows"] if r["date"] == mmdd}   # report names are unique enough
     team_out = lambda abbr: K.key_missing(K.recent_minutes(abbr, day), status)
+    import prop_hits
     with open(path) as f:
-        legs = json.load(f)
+        legs = prop_hits.legs_of(json.load(f))   # Dec 15 audit D: a {"legs": [...]} file crashed here
     import build_ticket as BT
     nfl = BT.nfl_status() if any(L.get("lg") == "nfl" for L in legs) else {}
     flags = recheck(legs, lambda n: K.status_of(n, status), team_out, lambda n: K.status_of(n, nfl))

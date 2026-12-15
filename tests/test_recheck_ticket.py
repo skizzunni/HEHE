@@ -541,6 +541,16 @@ class NflQb(unittest.TestCase):
         self.assertIn("its own QB Joe Burrow (CIN) is Questionable", out[0][1])
         self.assertIn("the other side's QB", out[1][1])
 
+    def test_final_game_not_flagged(self):
+        # Dec 15 audit D: after MNF it still said 'wait for the inactive list'
+        S = {"header": {"competitions": [{"status": {"type": {"state": "post"}}}]},
+             "injuries": [{"team": {"abbreviation": "JAX"}, "injuries": [
+                {"athlete": {"displayName": "Trevor Lawrence", "position": {"abbreviation": "QB"}}, "status": "Questionable"}]}]}
+        legs = [{"label": "Jaguars -3.5", "lg": "nfl", "kind": "spread", "team": "JAX", "id": "9"}]
+        self.assertEqual(R.nfl_qb_flags(legs, lambda gid: S), [])
+        S["header"]["competitions"][0]["status"]["type"]["state"] = "pre"
+        self.assertEqual(len(R.nfl_qb_flags(legs, lambda gid: S)), 1)
+
 
 class RuleBreaks(unittest.TestCase):
     def test_a_prop_moved_past_minus_400_comes_off(self):
