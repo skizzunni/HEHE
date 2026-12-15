@@ -6211,6 +6211,28 @@
    "status": "open",
    "ticker": "KXNCAAFSPREAD-26DEC15KENNTLSA-TLSA5"
   },
+  "KXNCAAFSPREAD-26DEC15UNTBUFF-UNT14|NO": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0003,
+   "fair": 0.5045,
+   "id": "ncaaf:401874404",
+   "label": "Buffalo Bulls +13.5",
+   "league": "ncaaf",
+   "match": "BUFF @ UNT",
+   "posted": "2026-12-15T19:44:52+00:00",
+   "queue": 302.01,
+   "side": "NO",
+   "spec": {
+    "line": 13.5,
+    "t": "spread",
+    "team": "Buffalo Bulls"
+   },
+   "start": "2026-12-16T02:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFSPREAD-26DEC15UNTBUFF-UNT14"
+  },
   "KXNCAAFSPREAD-26NOV03BUFFMOH-MOH7|NO": {
    "ask": 0.51,
    "bid": 0.5,
@@ -15076,6 +15098,27 @@
    "status": "graded",
    "ticker": "KXNCAAFTOTAL-26DEC12NAVYARMY-41",
    "won": 0
+  },
+  "KXNCAAFTOTAL-26DEC15KENNTLSA-56|NO": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0138,
+   "fair": 0.5113,
+   "id": "ncaaf:401874403",
+   "label": "under 55.5",
+   "league": "ncaaf",
+   "match": "KENN @ TLSA",
+   "posted": "2026-12-15T19:44:52+00:00",
+   "queue": 14622.0,
+   "side": "NO",
+   "spec": {
+    "line": 55.5,
+    "t": "under"
+   },
+   "start": "2026-12-15T22:30Z",
+   "status": "open",
+   "ticker": "KXNCAAFTOTAL-26DEC15KENNTLSA-56"
   },
   "KXNCAAFTOTAL-26DEC15UNTBUFF-57|YES": {
    "ask": 0.52,
