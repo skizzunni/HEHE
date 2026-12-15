@@ -428,7 +428,9 @@ COLLEGE_ALIAS = {"Los Angeles Clippers": "LA Clippers",       # pro too (audit C
                  "SIU-Edwardsville": "SIU Edwardsville", "UMass": "Massachusetts",
                  "SE Missouri St": "Southeast Missouri State", "CSU Northridge": "Cal State Northridge",
                  # Dec 13 audit: two games had no injury/absence check ("no ESPN game found")
-                 "Appalachian State": "App State", "New Orleans": "LSU New Orleans"}
+                 "Appalachian State": "App State", "New Orleans": "LSU New Orleans",
+                 # Dec 15 hourly: Sam Houston State @ Nebraska Omaha read "no ESPN game found" (ESPN: Omaha Mavericks)
+                 "Nebraska Omaha": "Omaha"}
 
 
 def missing_regulars(lg, team_id, get=None, n=5, min_avg=20.0):
@@ -653,6 +655,7 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
             if r["lg"] == "ncaab" and "(W)" not in r["game"] and not heavy and fav and " @ " in r["game"] \
                     and r["game"].split(" @ ")[0].strip() == team:
                 note += " (ROAD FAV: road college favourites at -186..-299 won 26 of 41 -- on watch; needs a plain case)"
+            gid = None
             if r["lg"] in ("ncaab", "ncaaw") and absences:
                 if r["lg"] not in ids:
                     try:
@@ -669,8 +672,14 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
             # a college favourite shows its record vs opponents of tonight's level (tools/peer_results.py)
             if r["lg"] in ("ncaab", "ncaaf") and peers:
                 opp = home if team.strip() == away.strip() else away
+                # Dec 15 hourly: 'North Carolina' ties Tar Heels / A&T / Central in the ratings and read "peers: not
+                # found" -- when the ESPN game matched, its full names settle which school this is
+                full = next((k for k, v in (ids.get(r["lg"]) or {}).items() if v == gid), None) if gid else None
+                me_n, op_n = team.strip(), opp.replace('(W)', '').strip()
+                if full:
+                    me_n, op_n = (full[0], full[1]) if team.strip() == away.strip() else (full[1], full[0])
                 try:
-                    note += f" (peers: {peers(r['lg'], team.strip(), opp.replace('(W)', '').strip())})"
+                    note += f" (peers: {peers(r['lg'], me_n, op_n)})"
                 except Exception:
                     pass
             out.append((r["lg"], r["game"], f"{team} ML {price}{note}"))

@@ -429,6 +429,20 @@ class NflOutListTest(unittest.TestCase):
         self.assertEqual(got, [("ncaab", "Wichita State Shockers", "Kansas State Wildcats")])
         self.assertIn("(peers: 4-1 vs opponents rated -0.3+)", out[0][2])
 
+    def test_peers_use_espn_full_names(self):
+        # Dec 15: 'North Carolina' tied Tar Heels / A&T / Central and read "peers: not found"
+        rows = [dict(lg="ncaab", game="North Carolina @ NC State", ml={"North Carolina": ["-108", "r"]})]
+        got = []
+        C.ml_candidates("2026-12-15", rows_fn=lambda d: rows,
+                        ids_fn=lambda lg, d: {("North Carolina Tar Heels", "NC State Wolfpack"): "7"},
+                        absences=lambda lg, gid: "",
+                        peers=lambda lg, t, o: got.append((t, o)) or "0-3")
+        self.assertEqual(got, [("North Carolina Tar Heels", "NC State Wolfpack")])
+
+    def test_omaha_alias(self):
+        ids = {("Sam Houston Bearkats", "Omaha Mavericks"): "9"}
+        self.assertEqual(C._match_game(ids, "Sam Houston State", "Nebraska Omaha"), "9")
+
 
 class HomeFavTagTest(unittest.TestCase):
     def test_nba_home_fav_tagged(self):
