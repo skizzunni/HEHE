@@ -25479,6 +25479,7 @@
    "cost": 0.7236,
    "edge": 0.0104,
    "fair": 0.7311,
+   "fill": "strict",
    "id": "nfl:401873123",
    "label": "Jacksonville Jaguars",
    "league": "nfl",
@@ -25491,8 +25492,9 @@
     "team": "Jacksonville Jaguars"
    },
    "start": "2026-12-15T01:15Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC14PITJAC-JAC"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC14PITJAC-JAC",
+   "won": 1
   },
   "KXNFLGAME-26NOV01ARIDAL-DAL|YES": {
    "ask": 0.75,
@@ -27515,6 +27517,7 @@
    "cost": 0.5044,
    "edge": 0.0071,
    "fair": 0.508,
+   "fill": "queue",
    "id": "nfl:401873123",
    "label": "Jacksonville Jaguars -5.5",
    "league": "nfl",
@@ -27528,8 +27531,9 @@
     "team": "Jacksonville Jaguars"
    },
    "start": "2026-12-15T01:15Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC14PITJAC-JAC6"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC14PITJAC-JAC6",
+   "won": 1
   },
   "KXNFLSPREAD-26DEC14PITJAC-JAC7|YES": {
    "ask": 0.51,
@@ -27537,6 +27541,7 @@
    "cost": 0.5044,
    "edge": 0.0026,
    "fair": 0.5057,
+   "fill": "strict",
    "id": "nfl:401873123",
    "label": "Jacksonville Jaguars -6.5",
    "league": "nfl",
@@ -27550,8 +27555,9 @@
     "team": "Jacksonville Jaguars"
    },
    "start": "2026-12-15T01:15Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC14PITJAC-JAC7"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC14PITJAC-JAC7",
+   "won": 1
   },
   "KXNFLSPREAD-26NOV01ATLTB-TB3|NO": {
    "ask": 0.51,
@@ -29865,6 +29871,7 @@
    "cost": 0.5044,
    "edge": 0.0026,
    "fair": 0.5057,
+   "fill": "touch",
    "id": "nfl:401873123",
    "label": "under 37.5",
    "league": "nfl",
@@ -29877,8 +29884,9 @@
     "t": "under"
    },
    "start": "2026-12-15T01:15Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC14PITJAC-38"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC14PITJAC-38",
+   "won": 1
   },
   "KXNFLTOTAL-26NOV01ARIDAL-55|NO": {
    "ask": 0.51,
