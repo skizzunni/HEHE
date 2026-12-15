@@ -525,6 +525,17 @@ class AbsenceAgeTest(unittest.TestCase):
         self.assertIn("absences: DET OLD (missed the last 2, already in the price): Cade", r)
         self.assertNotIn("absences", C.out_list("1", summary=lambda lg, gid: s))
 
+    def test_both_new_flagged(self):
+        """Dec 14 PHI @ ORL: both teams had a new absence; the case read only Orlando's."""
+        s = {"injuries": [{"team": {"abbreviation": "ORL"}, "injuries": [{"athlete": {"displayName": "Wagner"}, "status": "Out"}]},
+                          {"team": {"abbreviation": "PHI"}, "injuries": [{"athlete": {"displayName": "Brown"}, "status": "Out"}]}],
+             "header": {"competitions": [{"competitors": [{"team": {"abbreviation": "ORL", "id": "19"}},
+                                                          {"team": {"abbreviation": "PHI", "id": "20"}}]}]}}
+        r = C.out_list("1", summary=lambda lg, gid: s, recent=lambda lg, tid: [{"Wagner", "Brown"}, {"X"}])
+        self.assertIn("BOTH NEW", r)
+        r1 = C.out_list("1", summary=lambda lg, gid: s, recent=lambda lg, tid: [{"X"}] if tid == "19" else [{"Wagner", "Brown"}])
+        self.assertNotIn("BOTH NEW", r1)
+
 
 class B2BNoteTest(unittest.TestCase):
     def test_note_names_teams_that_played(self):

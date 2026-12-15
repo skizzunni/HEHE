@@ -398,8 +398,12 @@ def out_list(gid, summary=None, lg="nba", league=None, recent=None, qb_fetch=Non
           if lg == "nfl" and w.get("temperature") is not None else "")
     # Dec 13 audit C: NO's Tyler Shough (QB) sat in a list of 10 names -- a quarterback out is the first thing to read
     qb = ("; QB OUT: " + ", ".join(qbs)) if qbs else ""
+    # Dec 14 PHI @ ORL (night slip, lost 101-133): the case read Orlando's NEW absence (Franz Wagner) and not
+    # Philadelphia's own missing wing -- when BOTH teams lost a regular, neither absence is a reason on its own
+    both = (" -- BOTH NEW: each team has a new absence tonight; neither side's absence is a reason alone"
+            if len(age) == 2 and all("NEW:" in a for a in age) else "")
     return ("Out: " + (", ".join(outs) or "none") + ("; Questionable/DTD: " + ", ".join(dtd) if dtd else "") + qb + wx
-            + ("; absences: " + " | ".join(age) if age else ""))
+            + ("; absences: " + " | ".join(age) + both if age else ""))
 
 
 def _match_game(ids, away, home):
