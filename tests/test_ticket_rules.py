@@ -553,5 +553,18 @@ class SameTeamClashTest(unittest.TestCase):
                      team="JAX", market="Rushing Yards", line=60, price="-110")]
         self.assertFalse(any(x.startswith("same-team clash") for x in R.sgp_broken(legs)))
 
+
+class SgpSizeTest(unittest.TestCase):
+    """Slip B is 5-9 legs (user, Dec 14: 'add more picks to the long slip')."""
+
+    def test_size_bounds(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        for n, bad in ((3, True), (5, False), (9, False), (10, True)):
+            p = os.path.join(d, f"sgp_{n}.json")
+            json.dump({"legs": [{"label": f"leg {i}"} for i in range(n)]}, open(p, "w"))
+            self.assertEqual(bool(R.sgp_size(p)), bad, n)
+
+
 if __name__ == "__main__":
     unittest.main()

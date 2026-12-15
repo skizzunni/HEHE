@@ -296,6 +296,19 @@ MAX_SCRIPT_LEGS = 4   # Dec 14 (user: "Fewest legs"): 2-4 legs; was 6
 MIN_SCRIPT_LEGS = 2   # Dec 14 (user: "u do this no legs bullshit again imma get mad")
 
 
+SGP_MIN, SGP_MAX = 5, 9
+
+
+def sgp_size(path):
+    """The user's spec for slip B: 5-9 legs on one game script (Dec 14 night: "Just add more picks to the long
+    slip") -- a 3-leg 'long shot' or a 12-leg pile both miss what was asked."""
+    try:
+        n = len(_legs_of(json.load(open(path))))
+    except (OSError, ValueError, TypeError):
+        return []
+    return [] if SGP_MIN <= n <= SGP_MAX else [f"slip size: {n} legs -- the long-shot slip is {SGP_MIN}-{SGP_MAX} legs on one script"]
+
+
 def sgp_broken(legs):
     """Rule 45 (Dec 12 hourly): the big-payout same-game slip had no coded check -- check() only globbed
     ticket_*.json, so sgp_long.json went out unread. Many legs from one game is the point (rule 13 does not
@@ -416,6 +429,7 @@ def check(folder):
             try:
                 with open(p) as f:
                     b = sgp_broken(_legs_of(json.load(f))) + ungradable(p)
+                    b += sgp_size(p)
             except (OSError, ValueError):
                 continue
             if b:
