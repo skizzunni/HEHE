@@ -277,6 +277,20 @@ class GameNewsTest(unittest.TestCase):
         self.assertEqual(news, ["DET @ ORL: Orlando Magic has 2 Out on the report -- Jonathan Isaac, Paolo Banchero"])
 
 
+    def test_under_at_risk_when_teammate_questionable(self):
+        legs = [dict(lg="nba", id="7", kind="prop", player="Sidy Cissoko", team="POR", side="under",
+                     label="Sidy Cissoko: Under 8.5 Points -136"),
+                dict(lg="nba", id="7", kind="prop", player="Jokic", team="DEN", side="under", label="Jokic u")]
+        rows = [dict(lg="nba", id="7", game="DEN @ POR", away="DEN", home="POR", away_name="Denver Nuggets",
+                     home_name="Portland Trail Blazers")]
+        news = R.game_news(legs, rows, lambda a: [("Toumani Camara", 33.7, "Questionable")] if a == "POR" else [])
+        risk = [n for n in news if n.startswith("UNDER AT RISK")]
+        self.assertEqual(len(risk), 1)
+        self.assertIn("Cissoko", risk[0])
+        self.assertIn("Toumani Camara", risk[0])
+        news = R.game_news(legs, rows, lambda a: [("Toumani Camara", 33.7, "Out")] if a == "POR" else [])
+        self.assertFalse(any(n.startswith("UNDER AT RISK") for n in news))   # already out: in the price
+
 class FinalViewTest(unittest.TestCase):
     def test_keep_caution_drop(self):
         legs = [dict(id="1", label="A"), dict(id="1", label="B"), dict(id="2", label="C"), dict(id="2", label="D")]
