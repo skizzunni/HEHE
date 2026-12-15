@@ -75190,11 +75190,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Bam Adebayo",
   "p": 0.8539,
   "p_fair": 0.8635,
   "price": "-800",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nba:401910108|n:bam adebayo|Rebounds|6+": {
   "aid": null,
@@ -75206,11 +75208,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Bam Adebayo",
   "p": 0.8551,
   "p_fair": 0.8907,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910108|n:davion mitchell|Assists|6+": {
   "aid": null,
@@ -75222,11 +75226,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Assists",
+  "matched": "name",
   "name": "Davion Mitchell",
   "p": 0.8476,
   "p_fair": 0.85,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 14.0
  },
  "nba:401910108|n:davion mitchell|Points|5+": {
   "aid": null,
@@ -75237,11 +75243,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Davion Mitchell",
   "p": 0.8728,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910108|n:josh giddey|Assists|6+": {
   "aid": null,
@@ -75253,11 +75261,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Assists",
+  "matched": "name",
   "name": "Josh Giddey",
   "p": 0.8476,
   "p_fair": 0.8747,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910108|n:josh giddey|Pts + Ast|15+": {
   "aid": null,
@@ -75269,11 +75279,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Josh Giddey",
   "p": 0.8466,
   "p_fair": 0.8754,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 21.0
  },
  "nba:401910108|n:josh giddey|Rebounds|4+": {
   "aid": null,
@@ -75285,11 +75297,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Josh Giddey",
   "p": 0.8551,
   "p_fair": 0.8934,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 9.0
  },
  "nba:401910108|n:matas buzelis|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -75301,11 +75315,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Matas Buzelis",
   "p": 0.848,
   "p_fair": 0.9345,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 17.0
  },
  "nba:401910108|n:norman powell|Points|10+": {
   "aid": null,
@@ -75317,11 +75333,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Norman Powell",
   "p": 0.8487,
   "p_fair": 0.9143,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 34.0
  },
  "nba:401910108|n:norman powell|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -75333,11 +75351,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Norman Powell",
   "p": 0.848,
   "p_fair": 0.9361,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 40.0
  },
  "nba:401910108|n:pelle larsson|Pts + Ast|10+": {
   "aid": null,
@@ -75349,11 +75369,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Pelle Larsson",
   "p": 0.7497,
   "p_fair": 0.8451,
   "price": "-370",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910108|n:pelle larsson|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -75365,11 +75387,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Pelle Larsson",
   "p": 0.848,
   "p_fair": 0.9525,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 12.0
  },
  "nba:401910109|n:caleb martin|Assists|2+": {
   "aid": null,
@@ -75438,6 +75462,7 @@
   "p": 0.8728,
   "price": "-8000",
   "prop_lock": true,
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
