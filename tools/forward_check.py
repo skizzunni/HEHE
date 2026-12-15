@@ -337,7 +337,10 @@ def final_cache(folder, get=None):
 TICKETS = {False: ("ticket_safe.json", "ticket.json"), True: ("ticket_script.json", "ticket_script_big.json",
                                                                         "ticket_script_pra.json", "ticket_script_core.json", "ticket_script_all.json",
                                                                         "ticket_script_game.json", "ticket_script_game_big.json",
-                                                                        "ticket_script_game_all.json")}
+                                                                        "ticket_script_game_all.json",
+                                                                        # Dec 15 audit D: the long-shot slip (sent daily since Dec 11) and the
+                                                                        # night slip were never in the record -- their losses went uncounted
+                                                                        "sgp_long.json", "ticket_script_night.json")}
 
 
 def cashed(graded):
@@ -354,7 +357,8 @@ def cashed(graded):
 SCRIPT_NAMES = {"ticket_script.json": "script", "ticket_script_big.json": "script, big",
                 "ticket_script_pra.json": "script, Pts + Reb + Ast", "ticket_script_core.json": "script, core 4",
                 "ticket_script_all.json": "script, all games", "ticket_script_game.json": "one-game script",
-                "ticket_script_game_big.json": "one-game script, big", "ticket_script_game_all.json": "script, all games (points)"}
+                "ticket_script_game_big.json": "one-game script, big", "ticket_script_game_all.json": "script, all games (points)",
+                "sgp_long.json": "long-shot slip", "ticket_script_night.json": "night slip"}
 
 
 def _pays(picks):
@@ -402,7 +406,10 @@ def script_lines(graded, names, scoring=None):
         x = _pays([p for p, r in zip(picks, results) if r in ("won", "lost")])
         won = "lost" not in settled
         out.append(f"  {day} {SCRIPT_NAMES.get(name, name)}: {settled.count('won')}/{len(settled)} legs"
-                   + (f", {'paid' if won else 'would have paid'} about {x:.0f}x" if x else "")
+                   # a same-game slip is priced lower than its legs multiplied (Dec 14: 19x as separate bets,
+                   # FanDuel +580 = 6.8x as one slip) -- say which, never the product as the payout
+                   + ((f", legs as separate bets about {x:.0f}x (the same-game price is lower)" if name.startswith("sgp_")
+                       else f", {'paid' if won else 'would have paid'} about {x:.0f}x") if x else "")
                    + _game_line(picks, scoring)
                    + (" -- CASHED" if won else _missed(picks, results)))
     return out
