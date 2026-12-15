@@ -871,6 +871,17 @@ def moved(x, was):
     return f" (was {was[1]} at the earlier run, {abs(b - a)} cents {'shorter -- money came in' if b < a else 'longer -- drifted'})"
 
 
+def no_alt_note(n_alt, day, today=None):
+    """Dec 15 hourly: on game day 38 games read 'alternates not posted yet, run again on game day' -- most were
+    college games FanDuel posts no alternates for. Say which it is."""
+    if n_alt:
+        return ""
+    import build_ticket as B
+    if day == (today or B.resolve_day(None)):
+        return " -- FanDuel has no alternates on this game today (main lines only)"
+    return " -- alternates not posted yet, run again on game day"
+
+
 def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None):
     import build_ticket as B
     # Dec 10 audit C: "candidates.py --ml" (no day) crashed -- the day is optional, flags may come first
@@ -889,8 +900,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
               "drops NBA game-total overs). Each still needs a matchup reason -- candidates, not picks")
         before = earlier_lines(open(argv[argv.index("--since") + 1]).read()) if "--since" in argv else {}
         for lg, game, n_alt, xs in found:
-            print(f"## {game} ({lg}): {len(xs)} line(s); {n_alt} alternate line(s) posted"
-                  + ("" if n_alt else " -- alternates not posted yet, run again on game day"))
+            print(f"## {game} ({lg}): {len(xs)} line(s); {n_alt} alternate line(s) posted" + no_alt_note(n_alt, day))
             for x in xs:
                 print(f"   {x}{line_moved(game, x, before)}")
         print(f"{sum(len(x) for *_, x in found)} line(s) in the window")

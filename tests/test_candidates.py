@@ -634,5 +634,13 @@ class NflHistTest(unittest.TestCase):
         self.assertEqual(C.nfl_hist("spread", "Detroit Lions", None, -3.5, "-330", main, 44.0, rows=self.rows[:5]), "")
 
 
+
+class NoAltNoteTest(unittest.TestCase):
+    def test_game_day_wording(self):
+        self.assertEqual(C.no_alt_note(3, "2026-12-15", "2026-12-15"), "")
+        self.assertIn("no alternates on this game today", C.no_alt_note(0, "2026-12-15", "2026-12-15"))
+        self.assertIn("run again on game day", C.no_alt_note(0, "2026-12-16", "2026-12-15"))
+
+
 if __name__ == "__main__":
     unittest.main()
