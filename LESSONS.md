@@ -359,6 +359,12 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-14, night long slip (5 legs, built at the user's request): Philadelphia 76ers ML -126 at Orlando lost 101-133
+- What we said: Orlando 1-7 at home without Banchero and (new) Franz Wagner; Philadelphia 8-3 on the road; risk named: no Jaylen Brown, Embiid questionable.
+- What happened: Embiid played (26 in 29 min) but Orlando won the boards 49-25 and went 19-41 from three (PHI 10-32); Suggs and Anthony Black scored 26 each, Bane 18.
+- What broke: the case counted Orlando's missing stars and not Orlando's depth of guards, nor Philadelphia's own missing wing; a -126 road favourite without its second scorer is close to a coin flip, and the rule-49 evidence (NBA favourites short of their price both halves) was overridden to add legs.
+- What changes: an NBA side where BOTH teams have a new top-minutes absence gets no leg on a long slip; when the user asks for more legs, add from the groups that have beaten their price (NHL favourites, rule 48) before NBA sides, and say so.
+
 ### 2026-12-13, daily ticket (3 legs): BUF @ GB Under 59.5 -310 lost (77 points) -- ATL@CLE U46.5 and SF ML won
 - **What we said:** the only NFL alt line on the board tagged AHEAD BOTH (2021-23 77%, 2024-26 79% vs 76% implied), main total 51.5, cold and gusts.
 - **What happened:** BUF 40, GB 37, 77 points; 57 after three quarters. 10 of the day's 13 NFL games went over the closing total.
@@ -1015,3 +1021,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-14 18:55 ET hourly: prop_hits now notes when both of a player's last 2 games went over an under's line (Meyers 9 and 6 with Rudolph vs 8/12 season) -- information for the build, not a gate flag (unvalidated); test. Board sweep 4-3, 25 open (soccer, one NHL). UFC quiet: Jan 16 / Jan 23 cards unpriced.
 - 2026-12-14 19:55 ET hourly (pre-game check): MNF inactives -- JAX RB Chris Rodriguez Jr. and WR Parker Washington out, PIT QB Drew Allar, CB Echols, LB Sawyer, WR Wetjen out; JAX -5.5 / 37.5 unchanged, JAX ML -259 at DraftKings. FanDuel pulled the Rudolph U184.5 line (the leg the user was already told to drop). Ticket A unchanged; MIN now -224. No code shipped this pass -- the pre-game check took it.
 - 2026-12-14 20:55 ET hourly: a ticket the user asked for as is (marker '<file>.asked' beside it) now publishes held only to grading, like the TD list -- the night slip had blocked the whole Dec 14 folder from publishing; test; the night slip is on the Scripts tab. Live: PHI trails ORL 99-73 late 3rd (night slip leg), JAX-PIT 3-3 1st, MIA-CHI and MIL-DAL in the 2nd. Post-mortems once final.
+- 2026-12-14 21:55 ET hourly: post-mortem for PHI -126 (night slip, lost 101-133: boards 25-49, threes 10-32 vs 19-41). Live: JAX 17-6 at half, MIA +13 late 3rd, DAL +17 in the 4th, MIN +11 in the 2nd; SJ 10 PM.
