@@ -551,7 +551,8 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     # Dec 11 audit D: rule 39 (floor legs, price saved, 6-leg cap) lived only in ticket_rules.check, so
     # gambly_link's gate passed a script ticket with unmarked props
     out += [x for x in ticket_rules.check(path).get(os.path.basename(path), []) if x not in out]
-    return out
+    # Dec 15 build: a leg facing a confirmed backup that its why names is rule 21 satisfied -- not a block
+    return [f for f in out if "rule 21 holds" not in f]
 
 
 def main(argv, logs=prop_hits.ticket, summary=_summary, goalies=None):

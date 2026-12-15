@@ -1,56 +1,224 @@
 {
- "day": "12-14",
- "built": "2026-12-15 07:55 UTC",
+ "day": "12-15",
+ "built": "2026-12-15 20:39 UTC",
  "tickets": [
   {
    "name": "Script ticket",
-   "game": "MIN @ UTAH, Mon 9:00 PM ET, PIT @ JAX, Mon 8:15 PM ET",
+   "game": "NYR @ NJ, Tue 7:00 PM ET, TOR @ MIN, Tue 8:00 PM ET",
    "pays": "2.1",
    "legs": [
     {
-     "label": "Jacksonville Jaguars ML",
-     "price": "-275",
-     "result": "won",
-     "note": "JAX 27, PIT 9",
-     "why": "Jacksonville is 5-1 at home and scores 27.8 a game; Pittsburgh is 2-4 on the road and is without cornerbacks Donte Kent and Brandin Echols, edge Jack Sawyer and guard Mason McCormick. Lines checked: -5.5 -115 and the 37.5 total -- the ML is taken because the game can be close at a 37.5 total. Risk: Jacksonville lost its last game 9-27, the spread moved from -6.5 to -5.5, and a Jacksonville running back is questionable (the case does not lean on him)"
+     "label": "New Jersey Devils ML",
+     "price": "-250",
+     "result": "",
+     "note": "",
+     "why": "New York starts backup Joonas Korpisalo (confirmed; 9 starts, .892 -- Garand has 18) against a New Jersey team 14-3-0 at home; the Rangers are 5-9-1 on the road and without Tolvanen, Dorofeyev, Perreault and Bjorkstrand. Lines checked: puck line -1.5 +106 (NJ 16 of 33, level with its price) -- the ML is taken. Risk: New Jersey is without Pesce and Glass (new, Dec 11) and Hellebuyck is listed likely, not confirmed",
+     "watch": {
+      "where": "ESPN+ \u00b7 MSG \u00b7 MSG2",
+      "url": "https://www.espn.com/nhl/game/_/gameId/401892934/rangers-devils"
+     }
     },
     {
-     "label": "Minnesota Timberwolves ML",
-     "price": "-184",
-     "result": "won",
-     "note": "UTAH 115, MIN 119",
-     "why": "Minnesota is 19-7, 9-3 on the road, 8-2 in its last 10; Utah is 3-11 at home and allows 115.8 a game. Lines checked: -4.5 spread -- the ML is taken because Minnesota's last three wins came by 1-3 points. Risk: Minnesota plays without Edwards (out for weeks, already in the price) and Terrence Shannon Jr. is a new absence"
+     "label": "Minnesota Wild ML",
+     "price": "-192",
+     "result": "",
+     "note": "",
+     "why": "Toronto starts Anthony Stolarz (confirmed; 16 starts, .907 -- Bobrovsky has 18) and is without Tanev, Domi, Wood and Rifai; Minnesota is 8-2-3 at home with Wallstedt confirmed, Toronto 12-17-5. Lines checked: puck line -1.5 +128 (17 of 35 but 3 of last 10) and MIN team total over 2.5 -260 (26 of 35) -- the ML is taken. Risk: Minnesota is without Kaprizov and Trenin (injured reserve since Dec 12; 1 game since, a 3-1 win over Winnipeg)",
+     "watch": {
+      "where": "ESPN+ \u00b7 MINNHL",
+      "url": "https://www.espn.com/nhl/game/_/gameId/401892939/maple-leafs-wild"
+     }
     }
    ],
-   "result": "cashed",
-   "starts": "2026-12-15T01:15Z",
-   "split": "JAX 1, MIN 1",
+   "result": "open",
+   "starts": "2026-12-16T00:00Z",
+   "split": "NJ 1, MIN 1",
    "src": [
     {
-     "lg": "nfl",
-     "id": "401873123",
+     "lg": "nhl",
+     "id": "401892934",
      "kind": "ml",
-     "team": "JAX",
-     "label": "Jacksonville Jaguars ML -275",
+     "team": "NJ",
+     "label": "New Jersey Devils ML -250",
      "market": "moneyline",
-     "price": "-275",
-     "game": "PIT @ JAX",
-     "why": "Jacksonville is 5-1 at home and scores 27.8 a game; Pittsburgh is 2-4 on the road and is without cornerbacks Donte Kent and Brandin Echols, edge Jack Sawyer and guard Mason McCormick. Lines checked: -5.5 -115 and the 37.5 total -- the ML is taken because the game can be close at a 37.5 total. Risk: Jacksonville lost its last game 9-27, the spread moved from -6.5 to -5.5, and a Jacksonville running back is questionable (the case does not lean on him)"
+     "price": "-250",
+     "why": "New York starts backup Joonas Korpisalo (confirmed; 9 starts, .892 -- Garand has 18) against a New Jersey team 14-3-0 at home; the Rangers are 5-9-1 on the road and without Tolvanen, Dorofeyev, Perreault and Bjorkstrand. Lines checked: puck line -1.5 +106 (NJ 16 of 33, level with its price) -- the ML is taken. Risk: New Jersey is without Pesce and Glass (new, Dec 11) and Hellebuyck is listed likely, not confirmed"
+    },
+    {
+     "lg": "nhl",
+     "id": "401892939",
+     "kind": "ml",
+     "team": "MIN",
+     "label": "Minnesota Wild ML -192",
+     "market": "moneyline",
+     "price": "-192",
+     "why": "Toronto starts Anthony Stolarz (confirmed; 16 starts, .907 -- Bobrovsky has 18) and is without Tanev, Domi, Wood and Rifai; Minnesota is 8-2-3 at home with Wallstedt confirmed, Toronto 12-17-5. Lines checked: puck line -1.5 +128 (17 of 35 but 3 of last 10) and MIN team total over 2.5 -260 (26 of 35) -- the ML is taken. Risk: Minnesota is without Kaprizov and Trenin (injured reserve since Dec 12; 1 game since, a 3-1 win over Winnipeg)"
+    }
+   ],
+   "gambly": "https://gambly.com/share-bet/UOkW7UtciEyPgrWNResZow",
+   "gambly_at": "2026-12-15 20:39 UTC"
+  },
+  {
+   "name": "Big-payout same-game slip (long shot)",
+   "game": "DEN @ POR, Tue 11:00 PM ET",
+   "pays": "31.2",
+   "legs": [
+    {
+     "label": "Denver Nuggets ML",
+     "price": "-124",
+     "result": "",
+     "note": "",
+     "why": "Portland is without Holiday, Lillard, Sharpe, Krejci and Yang Hansen; Denver without Spencer Jones only",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910116/nuggets-trail-blazers",
+      "free": true
+     }
+    },
+    {
+     "label": "Denver Nuggets @ Portland Trail Blazers Under 233.5",
+     "price": "-110",
+     "result": "",
+     "note": "",
+     "why": "Portland games went under 233.5 in 18 of 25 (8 of last 10), Denver's 14 of 23; Portland's scorers are out",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910116/nuggets-trail-blazers",
+      "free": true
+     }
+    },
+    {
+     "label": "Deni Avdija: Under 14.5 Reb + Ast",
+     "price": "-118",
+     "result": "",
+     "note": "",
+     "why": "fewer possessions in a low total",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910116/nuggets-trail-blazers",
+      "free": true
+     }
+    },
+    {
+     "label": "Ja Morant: Under 3.5 Rebounds",
+     "price": "-168",
+     "result": "",
+     "note": "",
+     "why": "a guard on a slow night; Clingan and Avdija take the boards",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910116/nuggets-trail-blazers",
+      "free": true
+     }
+    },
+    {
+     "label": "Donovan Clingan: Under 15.5 Pts + Ast",
+     "price": "-130",
+     "result": "",
+     "note": "",
+     "why": "same case as his points: fewer possessions, Denver's size inside",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910116/nuggets-trail-blazers",
+      "free": true
+     }
+    },
+    {
+     "label": "Sidy Cissoko: Under 8.5 Points",
+     "price": "-136",
+     "result": "",
+     "note": "",
+     "why": "a defensive wing in a low-total game",
+     "watch": {
+      "where": "NBC",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910116/nuggets-trail-blazers",
+      "free": true
+     }
+    }
+   ],
+   "result": "open",
+   "starts": "2026-12-16T04:00Z",
+   "split": "POR 4, DEN 1",
+   "src": [
+    {
+     "lg": "nba",
+     "id": "401910116",
+     "kind": "ml",
+     "team": "DEN",
+     "label": "Denver Nuggets ML -124",
+     "market": "moneyline",
+     "price": "-124",
+     "why": "Portland is without Holiday, Lillard, Sharpe, Krejci and Yang Hansen; Denver without Spencer Jones only"
     },
     {
      "lg": "nba",
-     "id": "401910113",
-     "kind": "ml",
-     "team": "MIN",
-     "label": "Minnesota Timberwolves ML -184",
-     "market": "moneyline",
-     "price": "-184",
-     "game": "MIN @ UTAH",
-     "why": "Minnesota is 19-7, 9-3 on the road, 8-2 in its last 10; Utah is 3-11 at home and allows 115.8 a game. Lines checked: -4.5 spread -- the ML is taken because Minnesota's last three wins came by 1-3 points. Risk: Minnesota plays without Edwards (out for weeks, already in the price) and Terrence Shannon Jr. is a new absence"
+     "id": "401910116",
+     "kind": "under",
+     "label": "Denver Nuggets @ Portland Trail Blazers Under 233.5 -110",
+     "line": 233.5,
+     "side": "under",
+     "price": "-110",
+     "why": "Portland games went under 233.5 in 18 of 25 (8 of last 10), Denver's 14 of 23; Portland's scorers are out"
+    },
+    {
+     "lg": "nba",
+     "id": "401910116",
+     "kind": "prop",
+     "player": "Deni Avdija",
+     "team": "POR",
+     "market": "Reb + Ast",
+     "line": 14.5,
+     "side": "under",
+     "line_text": "u14.5",
+     "price": "-118",
+     "label": "Deni Avdija: Under 14.5 Reb + Ast -118",
+     "why": "fewer possessions in a low total"
+    },
+    {
+     "lg": "nba",
+     "id": "401910116",
+     "kind": "prop",
+     "player": "Ja Morant",
+     "team": "POR",
+     "market": "Rebounds",
+     "line": 3.5,
+     "side": "under",
+     "line_text": "u3.5",
+     "price": "-168",
+     "label": "Ja Morant: Under 3.5 Rebounds -168",
+     "why": "a guard on a slow night; Clingan and Avdija take the boards"
+    },
+    {
+     "lg": "nba",
+     "id": "401910116",
+     "kind": "prop",
+     "player": "Donovan Clingan",
+     "team": "POR",
+     "market": "Pts + Ast",
+     "line": 15.5,
+     "side": "under",
+     "line_text": "u15.5",
+     "price": "-130",
+     "label": "Donovan Clingan: Under 15.5 Pts + Ast -130",
+     "why": "same case as his points: fewer possessions, Denver's size inside"
+    },
+    {
+     "lg": "nba",
+     "id": "401910116",
+     "kind": "prop",
+     "player": "Sidy Cissoko",
+     "team": "POR",
+     "market": "Points",
+     "line": 8.5,
+     "side": "under",
+     "line_text": "u8.5",
+     "price": "-136",
+     "label": "Sidy Cissoko: Under 8.5 Points -136",
+     "why": "a defensive wing in a low-total game"
     }
    ],
-   "gambly": "https://gambly.com/share-bet/w_CwiPY1Z0m5_76XV7ZKCg",
-   "gambly_at": "2026-12-14 20:42 UTC"
+   "gambly": "https://gambly.com/share-bet/ebPby0nTuU2NX2b4QNBgHQ",
+   "gambly_at": "2026-12-15 20:38 UTC"
   }
  ],
  "record": [
