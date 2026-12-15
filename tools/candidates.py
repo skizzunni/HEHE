@@ -606,6 +606,14 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                     note += " (goalie check not run: no ESPN game found)"
                 else:
                     flags = goalies([dict(lg="nhl", id=gid, label=f"{team} ML")], day)
+                    opp_ = away if team == home else home
+                    offs = [f.split(" -- ", 1)[-1] for f in flags if "off the ticket" in f]
+                    if offs and fav and all(o.startswith(f"{opp_} starts") for o in offs):
+                        # Dec 15: rule 21 takes a leg off when the starter is not the one its reason names; a
+                        # favourite facing the opponent's CONFIRMED backup is the FACES BACKUP case, not a block
+                        note += (" (FACES CONFIRMED BACKUP: " + "; ".join(o.split(":")[0] for o in offs)
+                                 + " -- name him in the why; favourites facing a backup won 53 of 75 vs 44.1)")
+                        flags = [f for f in flags if "off the ticket" not in f]
                     if any("off the ticket" in f for f in flags):
                         # Dec 8: PIT left the list in silence when its backup was confirmed -- say so
                         out.append((r["lg"], r["game"], f"OFF: {team} ML {price} -- " + "; ".join(

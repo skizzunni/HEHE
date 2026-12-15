@@ -651,5 +651,19 @@ class ZeroNoteTest(unittest.TestCase):
         self.assertIn("4 props in the window, all failed", C.zero_note(0, 4, 12))
 
 
+
+class ConfirmedBackupFavTest(unittest.TestCase):
+    def test_fav_facing_confirmed_backup_stays(self):
+        rows = [dict(lg="nhl", game="New York Rangers @ New Jersey Devils",
+                     ml={"New Jersey Devils": ["-240", "r"], "New York Rangers": ["+195", "r"]})]
+        flag = ["X -- New York Rangers starts Joonas Korpisalo -- not the usual starter: rule 21, off the ticket"]
+        out = C.ml_candidates("2026-12-15", rows_fn=lambda d: rows,
+                              ids_fn=lambda lg, d: {("New York Rangers", "New Jersey Devils"): "1"},
+                              goalies=lambda legs, d: flag)
+        byteam = {x[2].split(" ML")[0].replace("OFF: ", ""): x[2] for x in out}
+        self.assertIn("FACES CONFIRMED BACKUP", byteam["New Jersey Devils"])
+        self.assertTrue(byteam["New York Rangers"].startswith("OFF:"))      # his own side still comes off
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -70,6 +70,22 @@ class GoalieTest(unittest.TestCase):
         self.assertIn("Winnipeg Jets starts Eric Comrie", f[0])
         self.assertIn("rule 21, off the ticket", f[0])
 
+    def test_other_side_named_backup_keeps_leg(self):
+        # Dec 15: NJ ML vs NYR's confirmed backup Korpisalo -- a leg on the other team naming him stays on
+        bk = lambda g, r: " -- not the usual starter (3 starts; X has 20)" if g == "Eric Comrie" else ""
+        leg = {"label": "Anaheim Ducks ML -200", "team": "ANA", "kind": "ml", "lg": "nhl", "id": "401892875",
+               "why": "Winnipeg starts backup Eric Comrie"}
+        f = G.goalie_flags([leg], "2026-12-06", lambda lg, gid: self.SUM, self.rows(), lambda: {}, bk)
+        self.assertEqual(len(f), 1)
+        self.assertNotIn("off the ticket", f[0])
+        self.assertIn("named in the why", f[0])
+        leg["why"] = "Anaheim is 10-2 at home"                       # unnamed: still off
+        f = G.goalie_flags([leg], "2026-12-06", lambda lg, gid: self.SUM, self.rows(), lambda: {}, bk)
+        self.assertIn("off the ticket", f[0])
+        own = dict(leg, label="Winnipeg Jets ML +170", team="WPG", why="Comrie starts")   # his own team: off
+        f = G.goalie_flags([own], "2026-12-06", lambda lg, gid: self.SUM, self.rows(), lambda: {}, bk)
+        self.assertIn("off the ticket", f[0])
+
     def test_projected_backup_is_named_while_waiting(self):
         f = self.run_(self.rows(away_st="Likely"),
                       lambda g, r: " -- not the usual starter (3 starts; X has 20)" if g == "Eric Comrie" else "")

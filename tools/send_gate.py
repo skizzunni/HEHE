@@ -332,12 +332,29 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
                                       + (f" -- PROJECTED BACKUP{f}: rule 21 takes it off if confirmed" if backup else "")))
                         continue
                     if backup:
-                        notes.append((tm, f"{row.get(side)} starts {g}{f}: rule 21, off the ticket"))
+                        notes.append((tm, f"{row.get(side)} starts {g}{f}: rule 21, off the ticket", g))
             seen[gid] = notes
         # Dec 13 build: "Columbus Blue Jackets team total Under 3.5" waited on Columbus's own goalie -- a team's
         # goals depend on the OTHER net, so a team-total leg reads only the opponent's goalie
-        out += [f"goalie: {L.get('label')} -- {n}" for tm, n in seen[gid] if not _own_team_total(L, tm)]
+        out += [f"goalie: {L.get('label')} -- {_named_backup(L, tm, *rest)}" for tm, *rest in seen[gid]
+                if not _own_team_total(L, tm)]
     return out
+
+
+def _named_backup(L, tm, note, goalie=None):
+    """Rule 21's text: a leg comes off when the confirmed starter is NOT the one its reason names. Dec 15 midday:
+    NJ -240 vs NYR's confirmed backup Korpisalo read 'off the ticket' though facing a backup is the case
+    (favourites facing one won 53/75 vs 44.1, both halves; README 2026-12-14). A leg on the OTHER team whose
+    why names the confirmed backup keeps a note instead; his own team's legs and unnamed ones still come off."""
+    if not goalie or "off the ticket" not in note:
+        return note
+    import nhl_goalies as NG
+    last = str(goalie).split()[-1].lower()
+    ours = str(tm).lower() in str(L.get("label") or "").lower() or (
+        L.get("team") and str(L.get("team")).lower() in NG.slug(tm))
+    if not ours and last in str(L.get("why") or "").lower():
+        return note.replace(": rule 21, off the ticket", ": named in the why -- rule 21 holds (facing a backup)")
+    return note
 
 
 BLOWOUT = 10
