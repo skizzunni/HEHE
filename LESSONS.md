@@ -359,6 +359,12 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-14, MNF long-shot slip (PIT @ JAX, 5 legs): Mason Rudolph Under 184.5 passing yards and Jakobi Meyers Under 4.5 receptions lost
+- What we said: Rudolph under in 7 of 8, Meyers under in 8 of 12 (prop_hits counts); script: Jacksonville controls a low-scoring game.
+- What happened: the script held (JAX 27-9 late, PIT held to 9) but Rudolph threw 223 (17/26) and Meyers caught 9 for 88 and a TD on 12 targets.
+- What broke: six of Rudolph's eight games were backup cameos (0-2 yards); in his starts he threw 286 and 142, and Meyers caught 9 and 6 with him. A trailing team's QB and top receiver pile up volume even when the team scores little -- PIT under 16.5 and Rudolph under 184.5 are not the same script. Caught before kickoff and the user was told to drop both, after the slip was sent.
+- What changes: prop_hits reads NFL passing lines only from games with 10+ attempts (shipped 17:50) and notes when an under's last two games both went over (18:55). On a 'team held down' script, the trailing QB / top receiver gets no under leg; the team total carries that read.
+
 ### 2026-12-14, night long slip (5 legs, built at the user's request): Philadelphia 76ers ML -126 at Orlando lost 101-133
 - What we said: Orlando 1-7 at home without Banchero and (new) Franz Wagner; Philadelphia 8-3 on the road; risk named: no Jaylen Brown, Embiid questionable.
 - What happened: Embiid played (26 in 29 min) but Orlando won the boards 49-25 and went 19-41 from three (PHI 10-32); Suggs and Anthony Black scored 26 each, Bane 18.
@@ -1022,3 +1028,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-14 19:55 ET hourly (pre-game check): MNF inactives -- JAX RB Chris Rodriguez Jr. and WR Parker Washington out, PIT QB Drew Allar, CB Echols, LB Sawyer, WR Wetjen out; JAX -5.5 / 37.5 unchanged, JAX ML -259 at DraftKings. FanDuel pulled the Rudolph U184.5 line (the leg the user was already told to drop). Ticket A unchanged; MIN now -224. No code shipped this pass -- the pre-game check took it.
 - 2026-12-14 20:55 ET hourly: a ticket the user asked for as is (marker '<file>.asked' beside it) now publishes held only to grading, like the TD list -- the night slip had blocked the whole Dec 14 folder from publishing; test; the night slip is on the Scripts tab. Live: PHI trails ORL 99-73 late 3rd (night slip leg), JAX-PIT 3-3 1st, MIA-CHI and MIL-DAL in the 2nd. Post-mortems once final.
 - 2026-12-14 21:55 ET hourly: post-mortem for PHI -126 (night slip, lost 101-133: boards 25-49, threes 10-32 vs 19-41). Live: JAX 17-6 at half, MIA +13 late 3rd, DAL +17 in the 4th, MIN +11 in the 2nd; SJ 10 PM.
+- 2026-12-14 22:55 ET hourly: post-mortem for slip B's Rudolph U184.5 (223) and Meyers U4.5 (9 catches) -- both flagged to the user before kickoff. Live: JAX 27-9 with 5:18 left, MIN +6 early 4th; night slip MIA 125-120 and DAL 119-104 won, SJ 2-1 after the 1st.
