@@ -318,9 +318,9 @@ def sgp_broken(legs):
         # Dec 14 MNF post-mortem: PIT team total Under 16.5 won (9) but Rudolph Under 184.5 passing yards (223)
         # and Meyers Under 4.5 receptions (9) lost -- a team held down trails and throws; its QB and receivers
         # pile up volume. A 'team held down' script carries the team total, not its passing/receiving unders
-        held = {_team_word(L.get("team")) for L in g if L.get("kind") == "team_under"}
+        held = set().union(*[_team_word(L.get("team")) for L in g if L.get("kind") == "team_under"])
         for L in g:
-            if (L.get("kind") == "prop" and is_under(L) and _team_word(L.get("team")) in held and held - {""}
+            if (L.get("kind") == "prop" and is_under(L) and _team_word(L.get("team")) & held
                     and re.search(r"pass|recei|recep", str(L.get("market") or L.get("label", "")), re.I)):
                 out.append(f"opposite volume: {L.get('label', '?')} -- a team held under its total trails and throws; "
                            "its QB / receiver unders lost on Dec 14 (Rudolph 223, Meyers 9) -- keep the team total, drop this")
@@ -328,13 +328,22 @@ def sgp_broken(legs):
 
 
 def _team_word(t):
-    """'Pittsburgh Steelers' / 'PIT' -> a key both spellings share where they can ('pit' for both)."""
+    """Keys a team's spellings share: 'Pittsburgh Steelers' / 'PIT' -> {'pit', ...}. Dec 15 hourly: the first
+    version keyed 'Jacksonville Jaguars' as 'jac' and 'JAX' as 'jax', so the same team never matched; city
+    initials (KC, GB, SF, TB, NE, LV) and the usual odd abbreviations are now keys too."""
     t = str(t or "").strip()
     if not t:
-        return ""
+        return frozenset()
     if t.isupper() and len(t) <= 4:
-        return t.lower()
-    return t.split()[0][:3].lower()
+        return frozenset({t.lower()})
+    words = t.lower().replace(".", "").split()
+    odd = {"jacksonville": "jax", "washington": "wsh", "phoenix": "phx", "utah": "utah", "golden": "gs",
+           "montreal": "mtl", "montréal": "mtl", "winnipeg": "wpg", "calgary": "cgy", "nashville": "nsh",
+           "columbus": "cbj", "vegas": "vgk", "brooklyn": "bkn", "oklahoma": "okc", "new": ""}
+    keys = {words[0][:3], odd.get(words[0], words[0][:3])}
+    if len(words) >= 3:                                  # 'Kansas City Chiefs' -> 'kc', 'New England' -> 'ne'
+        keys.add(words[0][0] + words[1][0])
+    return frozenset(k for k in keys if k)
 
 
 GRADED = ("ml", "spread", "over", "under", "team_over", "team_under", "prop")

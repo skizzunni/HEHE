@@ -518,5 +518,11 @@ class OppositeVolumeTest(unittest.TestCase):
         self.assertTrue(any("opposite volume" in x and "Rudolph" in x for x in b))
         self.assertFalse(any("opposite volume" in x and "Thomas" in x for x in b))   # the other team's receiver
 
+    def test_team_spellings_match(self):
+        self.assertTrue(R._team_word("Jacksonville Jaguars") & R._team_word("JAX"))
+        self.assertTrue(R._team_word("Kansas City Chiefs") & R._team_word("KC"))
+        self.assertTrue(R._team_word("Pittsburgh Steelers") & R._team_word("PIT"))
+        self.assertFalse(R._team_word("Pittsburgh Steelers") & R._team_word("JAX"))
+
 if __name__ == "__main__":
     unittest.main()
