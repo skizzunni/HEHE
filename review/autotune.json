@@ -1,6 +1,5 @@
 {
  "benched": [
-  "nba",
   "soccer"
  ],
  "evidence": {
@@ -16,9 +15,9 @@
     "per_sport": 2
    },
    "second": {
-    "hit": 88.7,
+    "hit": 89.1,
     "n": 247,
-    "roi": -0.19
+    "roi": 0.22
    }
   },
   "dates": [
@@ -71,9 +70,9 @@
      "per_sport": 2
     },
     "second": {
-     "hit": 88.7,
+     "hit": 89.1,
      "n": 247,
-     "roi": -0.19
+     "roi": 0.22
     }
    },
    {
@@ -103,9 +102,9 @@
      "per_sport": 3
     },
     "second": {
-     "hit": 90.7,
+     "hit": 91.1,
      "n": 247,
-     "roi": 0.61
+     "roi": 1.02
     }
    },
    {
@@ -135,9 +134,9 @@
      "per_sport": null
     },
     "second": {
-     "hit": 91.9,
+     "hit": 92.3,
      "n": 247,
-     "roi": 1.14
+     "roi": 1.56
     }
    },
    {
@@ -160,20 +159,20 @@
  },
  "groups": {
   "nba": {
-   "benched": true,
-   "hit": 60.2,
+   "benched": false,
+   "hit": 60.9,
    "implied": 68.5,
-   "n": 123,
-   "roi": -12.6,
-   "upper95": 68.4,
-   "won": 74
+   "n": 115,
+   "roi": -11.8,
+   "upper95": 69.3,
+   "won": 70
   },
   "ncaab": {
    "benched": false,
    "hit": 72.7,
    "implied": 78.6,
    "n": 99,
-   "roi": -10.0,
+   "roi": -9.9,
    "upper95": 80.5,
    "won": 72
   },
@@ -188,30 +187,30 @@
   },
   "nfl": {
    "benched": false,
-   "hit": 62.8,
-   "implied": 72.5,
-   "n": 43,
-   "roi": -16.5,
-   "upper95": 75.6,
+   "hit": 64.3,
+   "implied": 72.6,
+   "n": 42,
+   "roi": -14.5,
+   "upper95": 77.0,
    "won": 27
   },
   "nhl": {
    "benched": false,
-   "hit": 65.5,
+   "hit": 66.4,
    "implied": 61.7,
-   "n": 142,
-   "roi": 6.5,
-   "upper95": 72.8,
+   "n": 140,
+   "roi": 8.0,
+   "upper95": 73.7,
    "won": 93
   },
   "soccer": {
    "benched": true,
-   "hit": 72.2,
+   "hit": 71.7,
    "implied": 78.4,
-   "n": 618,
-   "roi": -8.0,
-   "upper95": 75.6,
-   "won": 446
+   "n": 608,
+   "roi": -8.6,
+   "upper95": 75.1,
+   "won": 436
   }
  },
  "log": [
@@ -340,13 +339,27 @@
    },
    "group": "nba",
    "what": "benched"
+  },
+  {
+   "day": "2026-12-15",
+   "evidence": {
+    "benched": false,
+    "hit": 60.9,
+    "implied": 68.5,
+    "n": 115,
+    "roi": -11.8,
+    "upper95": 69.3,
+    "won": 70
+   },
+   "group": "nba",
+   "what": "reinstated"
   }
  ],
  "rule": {
   "min_dec": 1.0,
   "per_sport": 2
  },
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "value_benched": [
   "Kalshi middle, confirmed"
  ],
@@ -425,11 +438,11 @@
   },
   "Kalshi longshot, confirmed": {
    "benched": false,
-   "breakeven": 17.9,
-   "hit": 11.1,
-   "n": 54,
-   "roi": -18.3,
-   "upper95": 22.2,
+   "breakeven": 17.7,
+   "hit": 10.9,
+   "n": 55,
+   "roi": -19.7,
+   "upper95": 21.8,
    "won": 6
   },
   "Kalshi longshot, single": {
