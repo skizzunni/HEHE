@@ -17058,30 +17058,7 @@
      "close": true,
      "conf": 97,
      "conf_first": 97,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-15T02:55:52+00:00",
-      "conf": 97,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaab:401921730",
-      "league": "ncaab",
-      "match": "UNCO @ STAN",
-      "pick": "Stanford Cardinal",
-      "price": "-4500",
-      "price_at": "2026-12-15T02:55:33+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35191795:0ML87677207_1",
-      "prob_at": "2026-12-15T02:55:33+00:00",
-      "rank": 2,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-15T03:00Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "6acf459eb5a7",
      "gate": {
@@ -17307,56 +17284,9 @@
     "ita": "2026-12-14T16:52:17+00:00",
     "nba": "2026-12-14T15:29:45+00:00"
    },
-   "candidate_observations": {
-    "ncaab:401921730": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 97,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-15T02:55:52+00:00",
-      "conf": 97,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaab:401921730",
-      "league": "ncaab",
-      "match": "UNCO @ STAN",
-      "pick": "Stanford Cardinal",
-      "price": "-4500",
-      "price_at": "2026-12-15T02:55:33+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35191795:0ML87677207_1",
-      "prob_at": "2026-12-15T02:55:33+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-15T03:00Z"
-     },
-     "dc": false,
-     "fp": "6acf459eb5a7",
-     "gate": {
-      "ok": true,
-      "what": "no lineup gate for this league"
-     },
-     "id": "ncaab:401921730",
-     "league": "ncaab",
-     "match": "UNCO @ STAN",
-     "pick": "Stanford Cardinal",
-     "price": "-4500",
-     "price_at": "2026-12-15T02:55:33+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35191795:0ML87677207_1",
-     "side": "home",
-     "start": "2026-12-15T03:00Z",
-     "tip": "10:00 PM"
-    }
-   },
+   "candidate_observations": {},
    "frozen": [
+    "nba",
     "nfl"
    ],
    "news": {
@@ -17366,8 +17296,8 @@
    "shadow_watch": {
     "best_at": "2026-12-14T22:09:37+00:00",
     "best_ceiling": 1.604,
-    "checks": 164,
-    "last": "2026-12-15T02:55:52+00:00",
+    "checks": 165,
+    "last": "2026-12-15T03:01:01+00:00",
     "max_ready": 5,
     "reasons": {
      "awaiting confirmed XIs": 117,
