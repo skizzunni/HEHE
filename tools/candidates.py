@@ -343,6 +343,21 @@ def nfl_qbs(fetch=None):
 OUT_STATUS = ("Out", "Doubtful", "Injured Reserve", "Suspension", "Physically Unable to Perform")
 
 
+NHL_NEW_DAYS = 4
+
+
+def nhl_since(date, now):
+    """' (since 12-12, NEW)' for an NHL player on ESPN's list: NHL has no box-score absence check, and on Dec 15
+    MIN's Kaprizov (IR since Dec 12) read as just another name on the list beside TOR's season-long outs."""
+    import datetime as _dt
+    try:
+        d = _dt.datetime.fromisoformat(str(date).replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    new = (now - d).days < NHL_NEW_DAYS
+    return f" (since {d:%m-%d}{', NEW' if new else ''})"
+
+
 def out_list(gid, summary=None, lg="nba", league=None, recent=None, qb_fetch=None):
     """'Out: ATL Dort, McCollum; DTD: MEM Jerome' from the ESPN game summary (Dec 8: the build read it by hand).
     NFL too (audit C Dec 10: Vikings @ Patriots had no injury list -- the summary was always asked for as NBA),
@@ -355,6 +370,8 @@ def out_list(gid, summary=None, lg="nba", league=None, recent=None, qb_fetch=Non
     except Exception:
         return "injury list not read"
     outs, dtd, seen, qbs = [], [], set(), []
+    import datetime as _dt
+    now = _dt.datetime.now(_dt.timezone.utc)
     for t in s.get("injuries") or []:
         ab = (t.get("team") or {}).get("abbreviation", "?")
         for i in t.get("injuries") or []:
@@ -364,7 +381,7 @@ def out_list(gid, summary=None, lg="nba", league=None, recent=None, qb_fetch=Non
             # Dec 13 audit C: ESPN's NFL list says "Injured Reserve" -- those players were printed as
             # Questionable/DTD beside the real game-time decisions
             gone = st in OUT_STATUS
-            (outs if gone else dtd).append(f"{ab} {nm}")
+            (outs if gone else dtd).append(f"{ab} {nm}" + (nhl_since(i.get("date"), now) if lg == "nhl" and gone else ""))
             if gone and lg == "nfl" and ((a_.get("position") or {}).get("abbreviation") == "QB"):
                 qbs.append(f"{ab} {nm}")
     comps = (((s.get("header") or {}).get("competitions") or [{}])[0] or {}).get("competitors") or []
@@ -622,7 +639,7 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                     if flags:
                         note += " (WAITS for goalies: " + "; ".join(f.split(" -- ", 1)[-1] for f in flags) + ")"
                     note += backup_note(team, away if team == home else home, flags, fav)
-            if r["lg"] in ("nba", "nfl") and injuries:
+            if r["lg"] in ("nba", "nfl", "nhl") and injuries:
                 lg_ = r["lg"]
                 if lg_ not in ids:
                     try:

@@ -665,5 +665,20 @@ class ConfirmedBackupFavTest(unittest.TestCase):
         self.assertTrue(byteam["New York Rangers"].startswith("OFF:"))      # his own side still comes off
 
 
+
+class NhlSinceTest(unittest.TestCase):
+    def test_new_and_old(self):
+        import datetime as dt
+        now = dt.datetime(2026, 12, 15, 18, tzinfo=dt.timezone.utc)
+        self.assertEqual(C.nhl_since("2026-12-12T20:29Z", now), " (since 12-12, NEW)")
+        self.assertEqual(C.nhl_since("2026-11-30T16:35Z", now), " (since 11-30)")
+        self.assertEqual(C.nhl_since(None, now), "")
+
+    def test_out_list_nhl_dates(self):
+        S = {"injuries": [{"team": {"abbreviation": "MIN"}, "injuries": [
+            {"athlete": {"displayName": "Kirill Kaprizov"}, "status": "Injured Reserve", "date": "2000-01-01T00:00Z"}]}]}
+        self.assertIn("MIN Kirill Kaprizov (since 01-01)", C.out_list("1", lambda lg, gid: S, "nhl"))
+
+
 if __name__ == "__main__":
     unittest.main()
