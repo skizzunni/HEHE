@@ -136,14 +136,26 @@ def fetch(lg, start, end=None):
     d0 = datetime.date.fromisoformat(start)
     d1 = datetime.date.fromisoformat(end) if end else datetime.date.today()
     games = []
+    # Dec 15 hourly: a reset connection on 2026-11-17 printed 'skip' and the rewrite below dropped that day's
+    # games from the cache for good -- retry once, then keep the day's games already cached
+    try:
+        old = json.load(open(cache_path(lg)))
+    except (OSError, ValueError):
+        old = []
     while d0 <= d1:
         u = (f'https://site.api.espn.com/apis/site/v2/sports/{SPORT[lg]}/scoreboard'
              f'?dates={d0:%Y%m%d}&limit=200')
-        try:
-            j = json.load(urllib.request.urlopen(u, timeout=30))
-        except Exception as e:  # one bad day should not sink the cache
-            print('skip', d0, e)
-            j = {}
+        j = None
+        for _ in range(2):
+            try:
+                j = json.load(urllib.request.urlopen(u, timeout=30))
+                break
+            except Exception:
+                j = None
+        if j is None:  # one bad day should not sink the cache
+            games += [g for g in old if g.get('date') == d0.isoformat()]
+            d0 += datetime.timedelta(1)
+            continue
         for ev in j.get('events', []):
             c = ev['competitions'][0]
             if not c['status']['type'].get('completed') or ev.get('season', {}).get('type') != 2:
