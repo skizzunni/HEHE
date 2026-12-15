@@ -2982,7 +2982,7 @@
    "status": "graded"
   },
   "cdr:401938071": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Real Betis",
    "home": "Zamora CF",
    "league": "cdr",
@@ -3012,7 +3012,7 @@
    "status": "open"
   },
   "cdr:401938080": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Barcelona",
    "home": "Real Zaragoza",
    "league": "cdr",
@@ -3027,7 +3027,7 @@
    "status": "open"
   },
   "cdr:401938087": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Villarreal",
    "home": "Antequera CF",
    "league": "cdr",
@@ -6847,7 +6847,7 @@
    "status": "void"
   },
   "eflc:401932185": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Bradford City",
    "home": "Manchester City",
    "league": "eflc",
@@ -14121,22 +14121,22 @@
    "status": "graded"
   },
   "ksa:401900851": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Al Qadsiah",
    "home": "Al Hazem",
    "league": "ksa",
    "p3": {
     "dk": [
-     0.1259,
-     0.1564,
-     0.7178
+     0.1177,
+     0.1504,
+     0.7319
     ]
    },
    "start": "2026-12-15T14:50Z",
    "status": "open"
   },
   "ksa:401900854": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Al Ettifaq",
    "home": "Al Ahli",
    "league": "ksa",
@@ -20568,14 +20568,13 @@
    "status": "open"
   },
   "nba:401910115": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "San Antonio Spurs",
    "home": "Cleveland Cavaliers",
    "league": "nba",
    "p": {
-    "blend": 0.361,
+    "blend": 0.3636,
     "dk": 0.3609,
-    "fd": 0.3558,
     "kalshi": 0.3663
    },
    "start": "2026-12-16T01:00Z",
@@ -28273,21 +28272,20 @@
    "status": "graded"
   },
   "ncaaf:401874403": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Kennesaw State Owls",
    "home": "Tulsa Golden Hurricane",
    "league": "ncaaf",
    "p": {
-    "blend": 0.6413,
+    "blend": 0.6432,
     "dk": 0.6428,
-    "fd": 0.6376,
     "kalshi": 0.6436
    },
    "start": "2026-12-15T22:30Z",
    "status": "open"
   },
   "ncaaf:401874404": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Buffalo Bulls",
    "home": "North Texas Mean Green",
    "league": "ncaaf",
@@ -35050,6 +35048,7 @@
    "at": "2026-12-15T00:27:25+00:00",
    "away": "Edmonton Oilers",
    "home": "Montreal Canadiens",
+   "home_won": 1,
    "league": "nhl",
    "p": {
     "blend": 0.525,
@@ -35058,7 +35057,7 @@
     "kalshi": 0.5196
    },
    "start": "2026-12-15T00:30Z",
-   "status": "open"
+   "status": "graded"
   },
   "nhl:401892929": {
    "at": "2026-12-15T01:58:31+00:00",
@@ -35089,144 +35088,133 @@
    "status": "open"
   },
   "nhl:401892931": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Florida Panthers",
    "home": "Boston Bruins",
    "league": "nhl",
    "p": {
-    "blend": 0.5228,
-    "dk": 0.5273,
-    "fd": 0.5182
+    "blend": 0.5273,
+    "dk": 0.5273
    },
    "start": "2026-12-16T00:00Z",
    "status": "open"
   },
   "nhl:401892932": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Calgary Flames",
    "home": "Buffalo Sabres",
    "league": "nhl",
    "p": {
-    "blend": 0.5923,
-    "dk": 0.5973,
-    "fd": 0.5873
+    "blend": 0.5973,
+    "dk": 0.5973
    },
    "start": "2026-12-16T00:00Z",
    "status": "open"
   },
   "nhl:401892933": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Los Angeles Kings",
    "home": "Detroit Red Wings",
    "league": "nhl",
    "p": {
-    "blend": 0.5074,
-    "dk": 0.5045,
-    "fd": 0.5103
+    "blend": 0.5045,
+    "dk": 0.5045
    },
    "start": "2026-12-16T00:30Z",
    "status": "open"
   },
   "nhl:401892934": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "New York Rangers",
    "home": "New Jersey Devils",
    "league": "nhl",
    "p": {
-    "blend": 0.6622,
-    "dk": 0.6642,
-    "fd": 0.6601
+    "blend": 0.6642,
+    "dk": 0.6642
    },
    "start": "2026-12-16T00:00Z",
    "status": "open"
   },
   "nhl:401892935": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Tampa Bay Lightning",
    "home": "Pittsburgh Penguins",
    "league": "nhl",
    "p": {
-    "blend": 0.4567,
-    "dk": 0.4555,
-    "fd": 0.4578
+    "blend": 0.4555,
+    "dk": 0.4555
    },
    "start": "2026-12-16T00:00Z",
    "status": "open"
   },
   "nhl:401892936": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Carolina Hurricanes",
    "home": "Columbus Blue Jackets",
    "league": "nhl",
    "p": {
-    "blend": 0.3048,
-    "dk": 0.3068,
-    "fd": 0.3028
+    "blend": 0.3068,
+    "dk": 0.3068
    },
    "start": "2026-12-16T00:00Z",
    "status": "open"
   },
   "nhl:401892937": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Winnipeg Jets",
    "home": "St. Louis Blues",
    "league": "nhl",
    "p": {
-    "blend": 0.5413,
-    "dk": 0.5445,
-    "fd": 0.538
+    "blend": 0.5445,
+    "dk": 0.5445
    },
    "start": "2026-12-16T01:00Z",
    "status": "open"
   },
   "nhl:401892938": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Seattle Kraken",
    "home": "Nashville Predators",
    "league": "nhl",
    "p": {
-    "blend": 0.6555,
-    "dk": 0.6509,
-    "fd": 0.6601
+    "blend": 0.6509,
+    "dk": 0.6509
    },
    "start": "2026-12-16T01:00Z",
    "status": "open"
   },
   "nhl:401892939": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Toronto Maple Leafs",
    "home": "Minnesota Wild",
    "league": "nhl",
    "p": {
-    "blend": 0.6358,
-    "dk": 0.6365,
-    "fd": 0.635
+    "blend": 0.6365,
+    "dk": 0.6365
    },
    "start": "2026-12-16T01:00Z",
    "status": "open"
   },
   "nhl:401892940": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "New York Islanders",
    "home": "Utah Mammoth",
    "league": "nhl",
    "p": {
-    "blend": 0.5413,
-    "dk": 0.5445,
-    "fd": 0.538
+    "blend": 0.5445,
+    "dk": 0.5445
    },
    "start": "2026-12-16T02:00Z",
    "status": "open"
   },
   "nhl:401892941": {
-   "at": "2026-12-15T03:06:34+00:00",
+   "at": "2026-12-15T03:11:58+00:00",
    "away": "Washington Capitals",
    "home": "Dallas Stars",
    "league": "nhl",
    "p": {
-    "blend": 0.5381,
-    "dk": 0.5339,
-    "fd": 0.5422
+    "blend": 0.5339,
+    "dk": 0.5339
    },
    "start": "2026-12-16T02:30Z",
    "status": "open"
