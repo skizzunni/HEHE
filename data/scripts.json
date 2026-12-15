@@ -1,6 +1,6 @@
 {
  "day": "12-14",
- "built": "2026-12-15 01:55 UTC",
+ "built": "2026-12-15 05:55 UTC",
  "tickets": [
   {
    "name": "Script ticket",
@@ -10,27 +10,19 @@
     {
      "label": "Jacksonville Jaguars ML",
      "price": "-275",
-     "result": "",
-     "note": "so far: JAX 3, PIT 3 (0:29 - 1st Quarter, JAX 3 - PIT 3)",
-     "why": "Jacksonville is 5-1 at home and scores 27.8 a game; Pittsburgh is 2-4 on the road and is without cornerbacks Donte Kent and Brandin Echols, edge Jack Sawyer and guard Mason McCormick. Lines checked: -5.5 -115 and the 37.5 total -- the ML is taken because the game can be close at a 37.5 total. Risk: Jacksonville lost its last game 9-27, the spread moved from -6.5 to -5.5, and a Jacksonville running back is questionable (the case does not lean on him)",
-     "watch": {
-      "where": "ESPN",
-      "url": "https://www.espn.com/nfl/game?gameId=401873123"
-     }
+     "result": "won",
+     "note": "JAX 27, PIT 9",
+     "why": "Jacksonville is 5-1 at home and scores 27.8 a game; Pittsburgh is 2-4 on the road and is without cornerbacks Donte Kent and Brandin Echols, edge Jack Sawyer and guard Mason McCormick. Lines checked: -5.5 -115 and the 37.5 total -- the ML is taken because the game can be close at a 37.5 total. Risk: Jacksonville lost its last game 9-27, the spread moved from -6.5 to -5.5, and a Jacksonville running back is questionable (the case does not lean on him)"
     },
     {
      "label": "Minnesota Timberwolves ML",
      "price": "-184",
-     "result": "",
-     "note": "",
-     "why": "Minnesota is 19-7, 9-3 on the road, 8-2 in its last 10; Utah is 3-11 at home and allows 115.8 a game. Lines checked: -4.5 spread -- the ML is taken because Minnesota's last three wins came by 1-3 points. Risk: Minnesota plays without Edwards (out for weeks, already in the price) and Terrence Shannon Jr. is a new absence",
-     "watch": {
-      "where": "KJZZ-TV \u00b7 Jazz+ \u00b7 DAZN MIN",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910113/timberwolves-jazz"
-     }
+     "result": "won",
+     "note": "UTAH 115, MIN 119",
+     "why": "Minnesota is 19-7, 9-3 on the road, 8-2 in its last 10; Utah is 3-11 at home and allows 115.8 a game. Lines checked: -4.5 spread -- the ML is taken because Minnesota's last three wins came by 1-3 points. Risk: Minnesota plays without Edwards (out for weeks, already in the price) and Terrence Shannon Jr. is a new absence"
     }
    ],
-   "result": "open",
+   "result": "cashed",
    "starts": "2026-12-15T01:15Z",
    "split": "JAX 1, MIN 1",
    "src": [
@@ -59,257 +51,10 @@
    ],
    "gambly": "https://gambly.com/share-bet/w_CwiPY1Z0m5_76XV7ZKCg",
    "gambly_at": "2026-12-14 20:42 UTC"
-  },
-  {
-   "name": "Big-payout same-game slip (long shot)",
-   "game": "PIT @ JAX, Mon 8:15 PM ET",
-   "pays": "19.3",
-   "legs": [
-    {
-     "label": "Jacksonville Jaguars -3.5",
-     "price": "-156",
-     "result": "",
-     "note": "so far: JAX 3, PIT 3 (0:29 - 1st Quarter, JAX 3 - PIT 3)",
-     "why": "Pittsburgh starts Mason Rudolph and is without cornerbacks Donte Kent and Brandin Echols and edge Jack Sawyer; Jacksonville scores 27.8 a game and is 5-1 at home -- a win by 4+ (main line -5.5; FanDuel will not pair the ML with a spread)",
-     "watch": {
-      "where": "ESPN",
-      "url": "https://www.espn.com/nfl/game?gameId=401873123"
-     }
-    },
-    {
-     "label": "Pittsburgh Steelers Team Total Under 16.5",
-     "price": "-132",
-     "result": "",
-     "note": "so far: JAX 3, PIT 3 (0:29 - 1st Quarter, JAX 3 - PIT 3)",
-     "why": "Rudolph-led offense on the road; PIT scored 13, 16, 18 in three of its last five",
-     "watch": {
-      "where": "ESPN",
-      "url": "https://www.espn.com/nfl/game?gameId=401873123"
-     }
-    },
-    {
-     "label": "Mason Rudolph: Under 184.5 Passing Yards",
-     "price": "-113",
-     "result": "",
-     "note": "so far: had 32 (0:29 - 1st Quarter, JAX 3 - PIT 3)",
-     "why": "clears his game log (candidates room +0.34)",
-     "watch": {
-      "where": "ESPN",
-      "url": "https://www.espn.com/nfl/game?gameId=401873123"
-     }
-    },
-    {
-     "label": "Jakobi Meyers: Under 4.5 Receptions",
-     "price": "+124",
-     "result": "",
-     "note": "so far: had 1 (0:29 - 1st Quarter, JAX 3 - PIT 3)",
-     "why": "same script: Rudolph's passing game stays short",
-     "watch": {
-      "where": "ESPN",
-      "url": "https://www.espn.com/nfl/game?gameId=401873123"
-     }
-    },
-    {
-     "label": "Pittsburgh Steelers @ Jacksonville Jaguars Alternate Total Points: Under 40.5",
-     "price": "-172",
-     "result": "",
-     "note": "so far: JAX 3, PIT 3 (0:29 - 1st Quarter, JAX 3 - PIT 3)",
-     "why": "low-total script; main total 37.5",
-     "watch": {
-      "where": "ESPN",
-      "url": "https://www.espn.com/nfl/game?gameId=401873123"
-     }
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-15T01:15Z",
-   "split": "PIT 2, Jacksonville Jaguars 1, Pittsburgh Steelers 1",
-   "src": [
-    {
-     "label": "Jacksonville Jaguars -3.5 -156",
-     "id": "401873123",
-     "lg": "nfl",
-     "kind": "spread",
-     "team": "Jacksonville Jaguars",
-     "line": -3.5,
-     "price": "-156",
-     "why": "Pittsburgh starts Mason Rudolph and is without cornerbacks Donte Kent and Brandin Echols and edge Jack Sawyer; Jacksonville scores 27.8 a game and is 5-1 at home -- a win by 4+ (main line -5.5; FanDuel will not pair the ML with a spread)"
-    },
-    {
-     "label": "Pittsburgh Steelers Team Total Under 16.5 -132",
-     "id": "401873123",
-     "lg": "nfl",
-     "kind": "team_under",
-     "team": "Pittsburgh Steelers",
-     "line": 16.5,
-     "side": "under",
-     "price": "-132",
-     "why": "Rudolph-led offense on the road; PIT scored 13, 16, 18 in three of its last five"
-    },
-    {
-     "label": "Mason Rudolph: Under 184.5 Passing Yards -113",
-     "id": "401873123",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "Mason Rudolph",
-     "team": "PIT",
-     "market": "Passing Yards",
-     "line": 184.5,
-     "line_text": "u184.5",
-     "side": "under",
-     "price": "-113",
-     "why": "clears his game log (candidates room +0.34)"
-    },
-    {
-     "label": "Jakobi Meyers: Under 4.5 Receptions +124",
-     "id": "401873123",
-     "lg": "nfl",
-     "kind": "prop",
-     "player": "Jakobi Meyers",
-     "team": "PIT",
-     "market": "Receptions",
-     "line": 4.5,
-     "line_text": "u4.5",
-     "side": "under",
-     "price": "+124",
-     "why": "same script: Rudolph's passing game stays short"
-    },
-    {
-     "label": "Pittsburgh Steelers @ Jacksonville Jaguars Alternate Total Points: Under 40.5 -172",
-     "id": "401873123",
-     "lg": "nfl",
-     "kind": "under",
-     "line": 40.5,
-     "side": "under",
-     "price": "-172",
-     "why": "low-total script; main total 37.5"
-    }
-   ],
-   "gambly": "https://gambly.com/share-bet/besXFJXmFkaqMEqWyEqSQQ",
-   "gambly_at": "2026-12-14 20:48 UTC"
-  },
-  {
-   "name": "Window ticket, tonight (NBA, NHL, SNF)",
-   "game": "5 games",
-   "pays": "6.9",
-   "legs": [
-    {
-     "label": "Miami Heat ML",
-     "price": "-330",
-     "result": "",
-     "note": "so far: CHI 45, MIA 45 (6:03 - 2nd Quarter, CHI 45 - MIA 45)",
-     "why": "Miami is 16-8 and 8-2 in its last 10 (+5.5 margin); Chicago is 5-8 at home, allows 119.7 a game and is without Leonard Miller and Caleb Wilson. Risk: Miami is only 6-5 on the road",
-     "watch": {
-      "where": "",
-      "url": "https://www.espn.com/nba/game?gameId=401910108"
-     }
-    },
-    {
-     "label": "Dallas Mavericks ML",
-     "price": "-295",
-     "result": "",
-     "note": "so far: DAL 44, MIL 50 (2:10 - 2nd Quarter, DAL 44 - MIL 50)",
-     "why": "Milwaukee is 5-21, 1-11 on the road, -6.5 a game over its last 10, and is without Myles Turner plus two new absences (Kyle Kuzma, Jaime Jaquez Jr.); Dallas is 8-5 at home. Risk: a Dallas guard is questionable",
-     "watch": {
-      "where": "KFAA-TV \u00b7 MavsTV \u00b7 MyMi \u00b7 Bucks App",
-      "url": "https://www.espn.com/nba/game?gameId=401910109"
-     }
-    },
-    {
-     "label": "Minnesota Timberwolves ML",
-     "price": "-198",
-     "result": "",
-     "note": "",
-     "why": "Minnesota is 19-7, 9-3 on the road, 8-2 in its last 10; Utah is 3-11 at home and allows 115.8 a game. Risk: Minnesota plays without Edwards (out for weeks, in the price)",
-     "watch": {
-      "where": "KJZZ-TV \u00b7 Jazz+ \u00b7 DAZN MIN",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910113/timberwolves-jazz"
-     }
-    },
-    {
-     "label": "Philadelphia 76ers ML",
-     "price": "-126",
-     "result": "",
-     "note": "so far: ORL 101, PHI 75 (End of 3rd Quarter, ORL 101 - PHI 75)",
-     "why": "Orlando is 1-7 at home and plays without Paolo Banchero and, new tonight, Franz Wagner -- its two best scorers; Philadelphia is 8-3 on the road. Risk: Philadelphia is without Jaylen Brown and its center is questionable",
-     "watch": {
-      "where": "NBCSN",
-      "url": "https://www.espn.com/nba/game?gameId=401910106"
-     }
-    },
-    {
-     "label": "San Jose Sharks ML",
-     "price": "-220",
-     "result": "",
-     "note": "",
-     "why": "Vancouver is 5-12-2 on the road and projects backup Kevin Lankinen (.838); San Jose projects its starter Askarov and is 9-7-1 at home. NHL favourites at this price beat it in both halves (87/111). Risk: both goalies are listed Likely, not confirmed",
-     "watch": {
-      "where": "ESPN+ \u00b7 NBC Sports BA",
-      "url": "https://www.espn.com/nhl/game/_/gameId/401892930/canucks-sharks"
-     }
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-15T00:00Z",
-   "split": "MIA 1, DAL 1, MIN 1, PHI 1, SJ 1",
-   "src": [
-    {
-     "lg": "nba",
-     "id": "401910108",
-     "kind": "ml",
-     "team": "MIA",
-     "label": "Miami Heat ML -330",
-     "price": "-330",
-     "game": "MIA @ CHI",
-     "why": "Miami is 16-8 and 8-2 in its last 10 (+5.5 margin); Chicago is 5-8 at home, allows 119.7 a game and is without Leonard Miller and Caleb Wilson. Risk: Miami is only 6-5 on the road"
-    },
-    {
-     "lg": "nba",
-     "id": "401910109",
-     "kind": "ml",
-     "team": "DAL",
-     "label": "Dallas Mavericks ML -295",
-     "price": "-295",
-     "game": "MIL @ DAL",
-     "why": "Milwaukee is 5-21, 1-11 on the road, -6.5 a game over its last 10, and is without Myles Turner plus two new absences (Kyle Kuzma, Jaime Jaquez Jr.); Dallas is 8-5 at home. Risk: a Dallas guard is questionable"
-    },
-    {
-     "lg": "nba",
-     "id": "401910113",
-     "kind": "ml",
-     "team": "MIN",
-     "label": "Minnesota Timberwolves ML -198",
-     "price": "-198",
-     "game": "MIN @ UTAH",
-     "why": "Minnesota is 19-7, 9-3 on the road, 8-2 in its last 10; Utah is 3-11 at home and allows 115.8 a game. Risk: Minnesota plays without Edwards (out for weeks, in the price)"
-    },
-    {
-     "lg": "nba",
-     "id": "401910106",
-     "kind": "ml",
-     "team": "PHI",
-     "label": "Philadelphia 76ers ML -126",
-     "price": "-126",
-     "game": "PHI @ ORL",
-     "why": "Orlando is 1-7 at home and plays without Paolo Banchero and, new tonight, Franz Wagner -- its two best scorers; Philadelphia is 8-3 on the road. Risk: Philadelphia is without Jaylen Brown and its center is questionable"
-    },
-    {
-     "lg": "nhl",
-     "id": "401892930",
-     "kind": "ml",
-     "team": "SJ",
-     "label": "San Jose Sharks ML -220",
-     "price": "-220",
-     "game": "VAN @ SJ",
-     "why": "Vancouver is 5-12-2 on the road and projects backup Kevin Lankinen (.838); San Jose projects its starter Askarov and is 9-7-1 at home. NHL favourites at this price beat it in both halves (87/111). Risk: both goalies are listed Likely, not confirmed"
-    }
-   ],
-   "gambly": "https://gambly.com/share-bet/SjTLP9NN8EGvfm9qVPE6XA",
-   "gambly_at": "2026-12-14 22:56 UTC"
   }
  ],
  "record": [
-  "script tickets cashed: 1 of 20 settled",
+  "script tickets cashed: 2 of 21 settled",
   "12-01 script: 2/6 legs, would have paid about 34x, game went under by 3.5; missed: Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-01 script, big: 1/6 legs, would have paid about 55x, game went under by 3.5; missed: Mitchell 30+ Points, Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-02 script: 5/7 legs, would have paid about 36x, game went over by 21.5; missed: Reaves 20+ Points, Williamson 20+ Points",
@@ -329,7 +74,8 @@
   "12-07 script: 5/8 legs, would have paid about 13x; missed: Smith-Njigba 100+ Receiving Yards, Mitchell 20+ Pts + Ast, Queen 10+ Pts + Ast",
   "12-08 script: 4/4 legs, paid about 4x -- CASHED",
   "12-10 script: 1/2 legs, would have paid about 2x; missed: Orlando Magic ML -355",
-  "12-12 script: 3/4 legs, would have paid about 3x; missed: Maxey Assists"
+  "12-12 script: 3/4 legs, would have paid about 3x; missed: Maxey Assists",
+  "12-14 script: 2/2 legs, paid about 2x -- CASHED"
  ],
  "injuries": [],
  "misses": [

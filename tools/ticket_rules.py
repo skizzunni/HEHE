@@ -315,7 +315,26 @@ def sgp_broken(legs):
         g = [L for L in legs if (L.get("lg"), str(L.get("id"))) == (lg, gid)]
         if any(_kind(L) == "over" for L in g) and any(L.get("kind") == "prop" and is_under(L) for L in g):
             out.append(f"opposite script: a game over and a player under in one {lg} game ({g[0].get('label', '?')} ...)")
+        # Dec 14 MNF post-mortem: PIT team total Under 16.5 won (9) but Rudolph Under 184.5 passing yards (223)
+        # and Meyers Under 4.5 receptions (9) lost -- a team held down trails and throws; its QB and receivers
+        # pile up volume. A 'team held down' script carries the team total, not its passing/receiving unders
+        held = {_team_word(L.get("team")) for L in g if L.get("kind") == "team_under"}
+        for L in g:
+            if (L.get("kind") == "prop" and is_under(L) and _team_word(L.get("team")) in held and held - {""}
+                    and re.search(r"pass|recei|recep", str(L.get("market") or L.get("label", "")), re.I)):
+                out.append(f"opposite volume: {L.get('label', '?')} -- a team held under its total trails and throws; "
+                           "its QB / receiver unders lost on Dec 14 (Rudolph 223, Meyers 9) -- keep the team total, drop this")
     return out
+
+
+def _team_word(t):
+    """'Pittsburgh Steelers' / 'PIT' -> a key both spellings share where they can ('pit' for both)."""
+    t = str(t or "").strip()
+    if not t:
+        return ""
+    if t.isupper() and len(t) <= 4:
+        return t.lower()
+    return t.split()[0][:3].lower()
 
 
 GRADED = ("ml", "spread", "over", "under", "team_over", "team_under", "prop")

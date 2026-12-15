@@ -502,5 +502,21 @@ class LegCountTest(unittest.TestCase):
         self.assertEqual(self._check(4), [])
         self.assertTrue(self._check(5))
 
+
+class OppositeVolumeTest(unittest.TestCase):
+    """Dec 14 MNF: PIT TT Under 16.5 won, Rudolph U184.5 pass yds and Meyers U4.5 rec lost."""
+
+    def test_flagged_beside_team_under(self):
+        g = dict(lg="nfl", id="401873123")
+        legs = [dict(g, label="Pittsburgh Steelers Team Total Under 16.5 -132", kind="team_under",
+                     team="Pittsburgh Steelers", line=16.5, side="under", price="-132"),
+                dict(g, label="Mason Rudolph: Under 184.5 Passing Yards -113", kind="prop", player="Mason Rudolph",
+                     team="PIT", market="Passing Yards", line=184.5, side="under", price="-113"),
+                dict(g, label="Brian Thomas Jr.: Under 1.5 Receptions -130", kind="prop", player="Brian Thomas Jr.",
+                     team="JAX", market="Receptions", line=1.5, side="under", price="-130")]
+        b = R.sgp_broken(legs)
+        self.assertTrue(any("opposite volume" in x and "Rudolph" in x for x in b))
+        self.assertFalse(any("opposite volume" in x and "Thomas" in x for x in b))   # the other team's receiver
+
 if __name__ == "__main__":
     unittest.main()
