@@ -351,20 +351,30 @@
  },
  "2026-W51": {
   "all": {
-   "beat_close_pct": 58.3,
-   "brier_close": 0.2838,
-   "brier_published": 0.3036,
+   "beat_close_pct": 61.5,
+   "brier_close": 0.3045,
+   "brier_published": 0.3223,
    "dates": [
     "2026-12-14",
     "2026-12-14"
    ],
-   "logloss_close": 0.7793,
-   "logloss_published": 0.8204,
-   "mean_clv_pts": 0.63,
-   "n": 12
+   "logloss_close": 0.8241,
+   "logloss_published": 0.8609,
+   "mean_clv_pts": 0.61,
+   "n": 13
   },
   "calls": {
-   "n": 0
+   "beat_close_pct": 100.0,
+   "brier_close": 0.5532,
+   "brier_published": 0.5476,
+   "dates": [
+    "2026-12-14",
+    "2026-12-14"
+   ],
+   "logloss_close": 1.3618,
+   "logloss_published": 1.3471,
+   "mean_clv_pts": 0.38,
+   "n": 1
   }
  }
 }
