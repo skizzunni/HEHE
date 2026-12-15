@@ -75926,11 +75926,13 @@
   "league": "nba",
   "line": "30+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Alperen Sengun",
   "p": 0.7344,
   "p_fair": 0.7545,
   "price": "-370",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401910111|n:alperen sengun|Rebounds|6+": {
   "aid": null,
@@ -75942,11 +75944,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Alperen Sengun",
   "p": 0.848,
   "p_fair": 0.8874,
   "price": "-1000",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401910111|n:amen thompson|Points|10+": {
   "aid": null,
@@ -75958,11 +75962,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Amen Thompson",
   "p": 0.8487,
   "p_fair": 0.8909,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 26.0
  },
  "nba:401910111|n:amen thompson|Rebounds|4+": {
   "aid": null,
@@ -75974,11 +75980,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Amen Thompson",
   "p": 0.8611,
   "p_fair": 0.9069,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 17.0
  },
  "nba:401910111|n:jabari smith|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -75990,11 +75998,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Jabari Smith",
   "p": 0.848,
   "p_fair": 0.9211,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401910111|n:jabari smith|Rebounds|4+": {
   "aid": null,
@@ -76006,11 +76016,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Jabari Smith",
   "p": 0.8551,
   "p_fair": 0.8933,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "nba:401910111|n:jalen brunson|Points|20+": {
   "aid": null,
@@ -76022,11 +76034,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Points",
+  "matched": "name",
   "name": "Jalen Brunson",
   "p": 0.7249,
   "p_fair": 0.7342,
   "price": "-340",
-  "status": "open"
+  "status": "lost",
+  "value": 17.0
  },
  "nba:401910111|n:josh hart|Points|5+": {
   "aid": null,
@@ -76038,11 +76052,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Josh Hart",
   "p": 0.8487,
   "p_fair": 0.9538,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 4.0
  },
  "nba:401910111|n:josh hart|Rebounds|4+": {
   "aid": null,
@@ -76054,11 +76070,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Josh Hart",
   "p": 0.848,
   "p_fair": 0.9103,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910111|n:karl anthony towns|Points|10+": {
   "aid": null,
@@ -76069,11 +76087,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Karl-Anthony Towns",
   "p": 0.8728,
   "price": "-7000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 17.0
  },
  "nba:401910111|n:karl anthony towns|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -76085,11 +76105,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Karl-Anthony Towns",
   "p": 0.8551,
   "p_fair": 0.8911,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 32.0
  },
  "nba:401910111|n:karl anthony towns|Rebounds|8+": {
   "aid": null,
@@ -76101,11 +76123,13 @@
   "league": "nba",
   "line": "8+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Karl-Anthony Towns",
   "p": 0.848,
   "p_fair": 0.9153,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401910111|n:kevin durant|Points|15+": {
   "aid": null,
@@ -76117,11 +76141,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Kevin Durant",
   "p": 0.8443,
   "p_fair": 0.8653,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 27.0
  },
  "nba:401910111|n:kevin durant|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -76133,11 +76159,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Kevin Durant",
   "p": 0.848,
   "p_fair": 0.8923,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 39.0
  },
  "nba:401910111|n:marcus smart|Points|5+": {
   "aid": null,
@@ -76149,11 +76177,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Marcus Smart",
   "p": 0.8487,
   "p_fair": 0.9507,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 9.0
  },
  "nba:401910111|n:marcus smart|Pts + Ast|10+": {
   "aid": null,
@@ -76165,11 +76195,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Marcus Smart",
   "p": 0.758,
   "p_fair": 0.8434,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401910111|n:og anunoby|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -76181,11 +76213,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "OG Anunoby",
   "p": 0.8551,
   "p_fair": 0.9345,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 25.0
  },
  "nba:401910111|n:reed sheppard|Assists|2+": {
   "aid": null,
@@ -76197,11 +76231,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Reed Sheppard",
   "p": 0.7562,
   "p_fair": 0.7643,
   "price": "-370",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nba:401910111|n:reed sheppard|Points|5+": {
   "aid": null,
@@ -76213,11 +76249,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Reed Sheppard",
   "p": 0.8487,
   "p_fair": 0.96,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nba:401910111|n:tari eason|Points|5+": {
   "aid": null,
@@ -76229,11 +76267,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Tari Eason",
   "p": 0.8512,
   "p_fair": 0.9595,
   "price": "-980",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401910111|n:tari eason|Rebounds|4+": {
   "aid": null,
@@ -76245,11 +76285,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Tari Eason",
   "p": 0.848,
   "p_fair": 0.8993,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910112|n:aaron wiggins|Points|10+": {
   "aid": null,
