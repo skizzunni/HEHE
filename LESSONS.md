@@ -144,6 +144,15 @@ have picked it, you shouldn't have added it."
    threw 4, the leg lost). And the gate itself buried that flag under ticket-only noise (rule 13, "same script")
    until the Dec 14 05:25 fix. Now: `python3 tools/send_gate.py work/slate_X/sgp_long.json` must exit clean like
    ticket A; a log flag (SHORT / NO CUSHION / AVG ABOVE LINE) on a slip leg means swap the line or drop the leg.
+51. **A player's log is read from the games that match tonight's role; extra legs come from groups that beat their price** (Dec 15 audit E, from the Dec 14 losses).
+   Three Dec 14 losses passed every check: Rudolph Under 184.5 (7 of 8 "under" were backup cameos -- he threw 223),
+   Meyers Under 4.5 receptions (8 of 12 season, but 9 and 6 with the new QB -- he caught 9), and PHI -126 (built
+   on Orlando's new absence while Philadelphia had one too; lost by 32, in a slip the user asked to lengthen).
+   Now coded: prop_hits reads NFL passing lines from 10+ attempt games only and notes an under whose last two games
+   went over; ticket_rules flags a QB / receiver under beside its own team's total under ('opposite volume');
+   candidates tags BOTH NEW. Checklist: before a prop leg, read the games played in tonight's role (starter, QB);
+   when the user asks for more legs, add NHL favourites -186..-399 and other rule-48 groups first, NBA sides last,
+   and say that rule 49's record is being overridden. Commit chains gate on check.sh with '&&', never '; echo'.
 
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
@@ -1037,3 +1046,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-15 02:25 ET audit D: graded the Dec 14 files with publish_scripts.results -- all correct (2/2, 3/5, 4/5). Gap found: forward_check --script (the published record) read only ticket_script*.json, so the long-shot slip (sent daily since Dec 11) and the night slip never counted. Both now in the record; a same-game slip's line says its legs' separate-bet product (19x on Dec 14) is not its price (FanDuel +580); tests.
 - 2026-12-15 02:30 ET: my 02:25 commit went in with check.sh failing (test_cashed pinned the old ticket list) -- the commit line ran after '; echo' instead of '&&'. Test fixed; checks pass. Commit chains now gate on check.sh's exit code.
 - 2026-12-15 02:55 ET hourly: Scripts tab record republished with the slips counted -- 2 of 23 settled (Dec 14: ticket cashed, long-shot slip 3/5, night slip 4/5). Earlier slips (Dec 11-13) are not in it: their work/ files are gone from this container.
+- 2026-12-15 03:25 ET audit E: Dec 8-14 losses vs the checklist -- the three Dec 14 losses (Rudolph cameo log, Meyers new-QB role, PHI both-new absences) had no item; rule 51 added naming the coded checks (prop_hits 10+ attempts and last-2 note, ticket_rules opposite volume, candidates BOTH NEW) and the build steps (role-matched logs, rule-48 groups first when asked for more legs, '&&'-gated commits).
