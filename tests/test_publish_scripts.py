@@ -174,6 +174,16 @@ class PublishGateTest(unittest.TestCase):
             self.assertIn("NOT published", buf.getvalue())
             self.assertEqual(P.blocked(d)["ticket_script.json"][0][:7], "rule 31")
 
+    def test_user_asked_ticket_not_blocked(self):
+        """Dec 14: the night slip the user asked for (4 NBA legs, rule 49) blocked the whole folder."""
+        with tempfile.TemporaryDirectory() as d:
+            legs = [{"label": f"Team{i} ML -150", "lg": "nba", "kind": "ml", "team": f"T{i}", "price": "-150",
+                     "id": str(i), "why": "x"} for i in range(4)]
+            json.dump(legs, open(os.path.join(d, "ticket_script_night.json"), "w"))
+            self.assertIn("ticket_script_night.json", P.blocked(d))
+            open(os.path.join(d, "ticket_script_night.json.asked"), "w").write("user, Dec 14")
+            self.assertNotIn("ticket_script_night.json", P.blocked(d))
+
 
 class CurrentVersionTest(unittest.TestCase):
     def test_only_the_newest_version_of_each_ticket(self):

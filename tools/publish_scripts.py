@@ -676,7 +676,10 @@ def blocked(folder):
             continue
         # rule 45: the same-game slip is one game by design -- read it with sgp_broken (one game, one
         # script), not the ticket rules (rule 13's two-per-game, rule 32's price band)
-        if n.startswith("ticket_td"):
+        # a ticket the user asked for as is ("<file>.asked" beside it -- Dec 14: "just add more picks to the
+        # long slip", built with --force past rule 49) is held only to grading, like the TD list; without this it
+        # blocked the whole folder and the day's sent ticket could not be republished or graded on the site
+        if n.startswith("ticket_td") or os.path.exists(os.path.join(folder, n + ".asked")):
             # the list the user asked for (Dec 13: 8 anytime TDs, priced -120..-190 by their choice): the script
             # rules are not theirs to meet, but every leg must still grade
             b = ungradable(legs)
