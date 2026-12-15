@@ -642,5 +642,14 @@ class NoAltNoteTest(unittest.TestCase):
         self.assertIn("run again on game day", C.no_alt_note(0, "2026-12-16", "2026-12-15"))
 
 
+
+class ZeroNoteTest(unittest.TestCase):
+    def test_says_why_zero(self):
+        self.assertEqual(C.zero_note(2, 5, 9), "")
+        self.assertIn("no props for this game yet", C.zero_note(0, 0, 0))
+        self.assertIn("12 props posted, none from", C.zero_note(0, 0, 12))
+        self.assertIn("4 props in the window, all failed", C.zero_note(0, 4, 12))
+
+
 if __name__ == "__main__":
     unittest.main()

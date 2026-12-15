@@ -871,6 +871,18 @@ def moved(x, was):
     return f" (was {was[1]} at the earlier run, {abs(b - a)} cents {'shorter -- money came in' if b < a else 'longer -- drifted'})"
 
 
+def zero_note(passed, seen, posted):
+    """Dec 15 hourly: all 11 NHL games read '0 candidate(s)' with no reason -- no props posted yet, none in the
+    price window, or all failed the checks read the same. Say which (run --player for each failure)."""
+    if passed:
+        return ""
+    if not posted:
+        return " -- FanDuel has posted no props for this game yet"
+    if not seen:
+        return f" -- {posted} props posted, none from {WIN_LO} to {WIN_HI:+d} that rule 31 allows (NHL shots overs stay out)"
+    return f" -- {seen} props in the window, all failed the roster / log / injury checks (--player shows why)"
+
+
 def no_alt_note(n_alt, day, today=None):
     """Dec 15 hourly: on game day 38 games read 'alternates not posted yet, run again on game day' -- most were
     college games FanDuel posts no alternates for. Say which it is."""
@@ -953,7 +965,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
             if blocked:
                 print(f"## {g.get('match')} ({lg}): 0 candidate(s) -- {note}")
                 continue
-        passed = []
+        passed, seen = [], 0
         for p in g.get("props") or []:
             if who and str(p.get("name") or "").lower() != who:
                 continue
@@ -962,6 +974,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                     print(f"   out of window: {p.get('name')}: {p.get('line')} {p.get('market')} {p.get('price')}")
                 continue
             n += 1
+            seen += 1
             L = leg(g, lg, p)
             if g.get("teams"):
                 import props_ledger as PL
@@ -981,7 +994,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
         # Dec 11: STRICT FLOOR legs first (rule 39: the build takes the best 3-6), then by room
         passed.sort(key=lambda x: (not x[2], -999 if x[0] is None else -x[0]))
         ok += len(passed)
-        print(f"## {g.get('match')} ({lg}): {len(passed)} candidate(s)")
+        print(f"## {g.get('match')} ({lg}): {len(passed)} candidate(s)" + zero_note(len(passed), seen, len(g.get("props") or [])))
         for r, x, _ in passed:
             print(f"   {'  ?  ' if r is None else f'{r:+.2f}'} {x}")
     print(f"{ok} of {n} props from {floor or WIN_LO} to {WIN_HI:+d} clear the roster, log, injury and blowout checks -- candidates, not picks")
