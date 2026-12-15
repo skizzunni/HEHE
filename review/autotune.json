@@ -1,5 +1,6 @@
 {
  "benched": [
+  "nba",
   "soccer"
  ],
  "evidence": {
@@ -159,21 +160,21 @@
  },
  "groups": {
   "nba": {
-   "benched": false,
-   "hit": 60.5,
-   "implied": 68.8,
-   "n": 114,
-   "roi": -12.2,
-   "upper95": 69.0,
+   "benched": true,
+   "hit": 60.0,
+   "implied": 68.6,
+   "n": 115,
+   "roi": -12.9,
+   "upper95": 68.5,
    "won": 69
   },
   "ncaab": {
    "benched": false,
-   "hit": 73.4,
-   "implied": 79.3,
-   "n": 94,
-   "roi": -9.9,
-   "upper95": 81.3,
+   "hit": 72.6,
+   "implied": 79.0,
+   "n": 95,
+   "roi": -10.8,
+   "upper95": 80.6,
    "won": 69
   },
   "ncaaf": {
@@ -324,6 +325,20 @@
     "won": 398
    },
    "group": "soccer",
+   "what": "benched"
+  },
+  {
+   "day": "2026-12-14",
+   "evidence": {
+    "benched": true,
+    "hit": 60.0,
+    "implied": 68.6,
+    "n": 115,
+    "roi": -12.9,
+    "upper95": 68.5,
+    "won": 69
+   },
+   "group": "nba",
    "what": "benched"
   }
  ],
