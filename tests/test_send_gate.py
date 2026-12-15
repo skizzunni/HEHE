@@ -234,6 +234,14 @@ class GateTest(unittest.TestCase):
                 self.assertEqual(G.main(["send_gate.py", ok], logs, NOINJ, NOG), 0)
                 self.assertEqual(G.main(["send_gate.py", bad, ok], logs, NOINJ, NOG), 1)
 
+    def test_named_backup_note_does_not_block(self):
+        # Dec 15 build: gambly_link reads gate() directly; 'rule 21 holds' blocked the ticket link
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "b.json")
+            json.dump([GOOD], open(p, "w"))
+            note = lambda legs, day: ["goalie: X ML -- Y starts Z: named in the why -- rule 21 holds (facing a backup)"]  # noqa: E731
+            self.assertEqual(G.gate(p, lambda p: [], NOINJ, note), [])
+
     def test_gate_runs_rule39_on_script_tickets(self):
         prop = dict(SOG, id="9", why="x")
         with tempfile.TemporaryDirectory() as d:
