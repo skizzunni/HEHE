@@ -324,7 +324,25 @@ def sgp_broken(legs):
                     and re.search(r"pass|recei|recep", str(L.get("market") or L.get("label", "")), re.I)):
                 out.append(f"opposite volume: {L.get('label', '?')} -- a team held under its total trails and throws; "
                            "its QB / receiver unders lost on Dec 14 (Rudolph 223, Meyers 9) -- keep the team total, drop this")
+        # Dec 15 audit A: the slips' lost legs were legs against their own script (Dec 11 player overs under a
+        # game under; Dec 14 volume unders beside a team under). Same team, opposite direction is the same
+        # fault: a team held under its total with its own player's scoring / yardage OVER, or a team over its
+        # total with its own player's scoring UNDER (passing / receiving unders under a team under stay above)
+        over_t = set().union(*[_team_word(L.get("team")) for L in g if L.get("kind") == "team_over"])
+        for L in g:
+            tw = _team_word(L.get("team"))
+            if L.get("kind") != "prop" or not SCORING.search(str(L.get("market") or L.get("label", ""))):
+                continue
+            if not is_under(L) and tw & held:
+                out.append(f"same-team clash: {L.get('label', '?')} -- an over on a team the slip holds under its "
+                           "total; one of the two loses if the other wins")
+            elif is_under(L) and tw & over_t:
+                out.append(f"same-team clash: {L.get('label', '?')} -- an under on a team the slip puts over its "
+                           "total; one of the two loses if the other wins")
     return out
+
+
+SCORING = re.compile(r"point|pts|goal|touchdown|\btd\b|yard|pass|rush|recei|recep|shots? on", re.I)
 
 
 def _team_word(t):

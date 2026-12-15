@@ -524,5 +524,34 @@ class OppositeVolumeTest(unittest.TestCase):
         self.assertTrue(R._team_word("Pittsburgh Steelers") & R._team_word("PIT"))
         self.assertFalse(R._team_word("Pittsburgh Steelers") & R._team_word("JAX"))
 
+
+class SameTeamClashTest(unittest.TestCase):
+    """Dec 15 audit A: a team under with its own player's over (or team over with its player's under)."""
+
+    def test_clash_both_ways(self):
+        g = dict(lg="nba", id="1")
+        legs = [dict(g, label="Cavaliers Team Total Under 112.5", kind="team_under", team="Cleveland Cavaliers",
+                     line=112.5, side="under", price="-110"),
+                dict(g, label="Donovan Mitchell 25+ Points", kind="prop", player="Donovan Mitchell", team="CLE",
+                     market="Points", line=25, price="-120"),
+                dict(g, label="Spurs Team Total Over 115.5", kind="team_over", team="SA",
+                     line=115.5, price="-110"),
+                dict(g, label="Victor Wembanyama: Under 24.5 Points", kind="prop", player="Victor Wembanyama",
+                     team="SA", market="Points", line=24.5, side="under", line_text="u24.5", price="-110"),
+                dict(g, label="Stephon Castle: Under 4.5 Rebounds", kind="prop", player="Stephon Castle",
+                     team="SA", market="Rebounds", line=4.5, side="under", line_text="u4.5", price="-110")]
+        b = [x for x in R.sgp_broken(legs) if x.startswith("same-team clash")]
+        self.assertTrue(any("Mitchell" in x for x in b))
+        self.assertTrue(any("Wembanyama" in x for x in b))
+        self.assertFalse(any("Castle" in x for x in b))     # rebounds are not scoring volume
+
+    def test_no_clash_on_other_team(self):
+        g = dict(lg="nfl", id="2")
+        legs = [dict(g, label="PIT Team Total Under 16.5", kind="team_under", team="PIT", line=16.5,
+                     side="under", price="-132"),
+                dict(g, label="Travis Etienne 60+ Rushing Yards", kind="prop", player="Travis Etienne",
+                     team="JAX", market="Rushing Yards", line=60, price="-110")]
+        self.assertFalse(any(x.startswith("same-team clash") for x in R.sgp_broken(legs)))
+
 if __name__ == "__main__":
     unittest.main()
