@@ -75931,6 +75931,7 @@
   "p": 0.7344,
   "p_fair": 0.7545,
   "price": "-370",
+  "rechecked": "ungradable",
   "status": "ungradable",
   "void_why": "schema_error"
  },
@@ -75949,6 +75950,7 @@
   "p": 0.848,
   "p_fair": 0.8874,
   "price": "-1000",
+  "rechecked": "ungradable",
   "status": "ungradable",
   "void_why": "schema_error"
  },
@@ -105949,11 +105951,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Bhayshul Tuten",
   "p": 0.3288,
   "p_fair": null,
   "price": "+145",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873123|n:darnell washington|Receptions|1+": {
   "aid": null,
@@ -105965,11 +105969,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Darnell Washington",
   "p": 0.7992,
   "p_fair": 0.7521,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873123|n:dk metcalf|Receiving Yards|15+": {
   "aid": null,
@@ -105981,11 +105987,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "DK Metcalf",
   "p": 0.8503,
   "p_fair": 0.817,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 91.0
  },
  "nfl:401873123|n:germie bernard|Receiving Yards|5+": {
   "aid": null,
@@ -105997,11 +106005,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Germie Bernard",
   "p": 0.8456,
   "p_fair": 0.8641,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 26.0
  },
  "nfl:401873123|n:jakobi meyers|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -106013,11 +106023,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Jakobi Meyers",
   "p": 0.2852,
   "p_fair": null,
   "price": "+180",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873123|n:jakobi meyers|Receiving Yards|25+": {
   "aid": null,
@@ -106029,11 +106041,13 @@
   "league": "nfl",
   "line": "25+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Jakobi Meyers",
   "p": 0.8456,
   "p_fair": 0.7842,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 88.0
  },
  "nfl:401873123|n:jaylen warren|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -106045,11 +106059,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Jaylen Warren",
   "p": 0.2903,
   "p_fair": null,
   "price": "+175",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873123|n:jaylen warren|Receiving Yards|5+": {
   "aid": null,
@@ -106061,11 +106077,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Jaylen Warren",
   "p": 0.8503,
   "p_fair": 0.8557,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 22.0
  },
  "nfl:401873123|n:jaylen warren|Rushing Yards|30+": {
   "aid": null,
@@ -106077,11 +106095,13 @@
   "league": "nfl",
   "line": "30+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Jaylen Warren",
   "p": 0.8475,
   "p_fair": 0.7979,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 42.0
  },
  "nfl:401873123|n:mason rudolph|Passing Yards|125+": {
   "aid": null,
@@ -106093,11 +106113,13 @@
   "league": "nfl",
   "line": "125+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Mason Rudolph",
   "p": 0.8472,
   "p_fair": 0.8553,
   "price": "-650",
-  "status": "open"
+  "status": "won",
+  "value": 231.0
  },
  "nfl:401873123|n:michael pittman|Receptions|1+": {
   "aid": null,
@@ -106109,11 +106131,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Michael Pittman Jr.",
   "p": 0.7992,
   "p_fair": 0.7707,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873123|n:rico dowdle|Receptions|1+": {
   "aid": null,
@@ -106125,11 +106149,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Rico Dowdle",
   "p": 0.7992,
   "p_fair": 0.7764,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nfl:401873123|n:travis hunter|Receptions|1+": {
   "aid": null,
@@ -106141,11 +106167,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Travis Hunter",
   "p": 0.8521,
   "p_fair": 0.832,
   "price": "-580",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401891807|n:chris kreider|Shots on Goal|1+": {
   "aid": null,
