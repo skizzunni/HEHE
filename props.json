@@ -75381,11 +75381,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Caleb Martin",
   "p": 0.7646,
   "p_fair": 0.7702,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910109|n:cooper flagg|Points|20+": {
   "aid": null,
@@ -75397,11 +75399,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Points",
+  "matched": "name",
   "name": "Cooper Flagg",
   "p": 0.8443,
   "p_fair": 0.8294,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 35.0
  },
  "nba:401910109|n:daniel gafford|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -75413,11 +75417,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Daniel Gafford",
   "p": 0.8551,
   "p_fair": 0.9289,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401910109|n:jaime jaquez|Points|5+": {
   "aid": null,
@@ -75432,7 +75438,9 @@
   "p": 0.8728,
   "price": "-8000",
   "prop_lock": true,
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910109|n:naji marshall|Assists|2+": {
   "aid": null,
@@ -75444,11 +75452,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Naji Marshall",
   "p": 0.8476,
   "p_fair": 0.8725,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910109|n:naji marshall|Pts + Ast|10+": {
   "aid": null,
@@ -75460,11 +75470,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Naji Marshall",
   "p": 0.8466,
   "p_fair": 0.923,
   "price": "-800",
-  "status": "open"
+  "status": "lost",
+  "value": 5.0
  },
  "nba:401910109|n:naji marshall|Reb + Ast|5+": {
   "aid": null,
@@ -75476,11 +75488,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Naji Marshall",
   "p": 0.759,
   "p_fair": 0.8132,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910109|n:ousmane dieng|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -75492,11 +75506,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Ousmane Dieng",
   "p": 0.848,
   "p_fair": 0.9643,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910109|n:pj washington|Rebounds|4+": {
   "aid": null,
@@ -75508,11 +75524,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "P.J. Washington",
   "p": 0.8551,
   "p_fair": 0.8934,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910109|n:ryan rollins|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -75524,11 +75542,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Ryan Rollins",
   "p": 0.8551,
   "p_fair": 0.9361,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 31.0
  },
  "nba:401910109|n:ryan rollins|Threes Made|1+": {
   "aid": null,
@@ -75540,11 +75560,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Ryan Rollins",
   "p": 0.8476,
   "p_fair": 0.8927,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nba:401910109|n:santi aldama|Points|5+": {
   "aid": null,
@@ -75556,11 +75578,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Santi Aldama",
   "p": 0.8512,
   "p_fair": 0.9534,
   "price": "-980",
-  "status": "open"
+  "status": "lost",
+  "value": 3.0
  },
  "nba:401910109|n:tyler herro|Pts + Ast|20+": {
   "aid": null,
@@ -75572,11 +75596,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Tyler Herro",
   "p": 0.8466,
   "p_fair": 0.8584,
   "price": "-800",
-  "status": "open"
+  "status": "lost",
+  "value": 13.0
  },
  "nba:401910109|n:zaccharie risacher|Points|5+": {
   "aid": null,
@@ -75588,11 +75614,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Zaccharie Risacher",
   "p": 0.8504,
   "p_fair": 0.9517,
   "price": "-970",
-  "status": "open"
+  "status": "won",
+  "value": 18.0
  },
  "nba:401910110|n:brandin podziemski|Points|5+": {
   "aid": null,
