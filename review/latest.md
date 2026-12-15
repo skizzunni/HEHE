@@ -54,7 +54,6 @@ Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/11 vs 64% s
 High-chance sweep: 70%+ today 0-0, 9 open; swept 5 of 53 past days (last 2026-12-07) | 80%+ today 0-0, 4 open; swept 18 of 51 past days (last 2026-12-12).
 Back-to-backs, board record so far: NHL on the tired side 7/15 vs 58%, against it 32/46 vs 63%; NBA on the tired side 21/30 vs 64%, against it 25/33 vs 74%.
 UFC 2026-12-12: picks (the price favourite) 6-6; close fights (under 60%) 1 of 2; lost: Shanelle Dyer (71%) lost to Angela Hill, Malcolm Wellmaker (59%) lost to John Yannis, Quentin Pasley (77%) lost to Junior Tafa, King Green (66%) lost to Jared Gordon, Sergei Pavlovich (60%) lost to Alex Pereira, Charles Oliveira (60%) lost to Diego Lopes.
-STALE GRADER: no 'Grade the ledger' commit in the fetched history -- is the board workflow running?
 Props priced -2500 or shorter, by half: 211/228 (92.5% vs 87.4% stated, z +2.4) then 220/228 (96.5% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.7% hit vs 44.7% stated on 670 (by half 180/448 then 93/222, 40% / 42% vs 44% / 45% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/38 against 4.8 expected (README 2026-11-27, caution)
 Board sweep: 0-0, 28 open -- still clean; American games 0-0, 15 open (clean).
