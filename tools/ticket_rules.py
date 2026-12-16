@@ -55,6 +55,18 @@ def is_under(L):
     return (str(L.get("line_text") or "").strip().lower().startswith("u") or L.get("side") == "under"
             or "under" in lab or bool(re.search(r":\s*u\d", lab)))
 
+def _main_line_over(L):
+    """True for a FanDuel main line 'Over 22.5' (a half-point line, not an alt 'N+' rung)."""
+    lt = str(L.get("line_text") or "").strip().lower()
+    lab = str(L.get("label") or "")
+    if lt.endswith("+") or re.search(r"\d\+", lab):
+        return False
+    if re.search(r"\bOver \d+\.5\b", lab) or lt.startswith("o"):
+        return True
+    line = L.get("line")
+    return isinstance(line, float) and line != int(line) and "over" in str(L.get("side") or "").lower()
+
+
 def _small_assist_line(L):
     """True for an 'Assists' (not 'Reb + Ast' / 'Pts + Ast') line at 4.5 or lower."""
     m = str(L.get("market") or "")
@@ -159,6 +171,15 @@ def broken(legs):
         if L.get("kind") == "prop" and L.get("lg") == "nba" and is_under(L) and _small_assist_line(L):
             out.append(f"small assists under: {L.get('label', '?')} -- NBA assists unders at 4.5 or lower ran "
                        "140/294 vs 157.0 implied, short both halves (README 2026-12-16)")
+    # Dec 16 hourly (data/both_sides.json, FanDuel NBA main lines Nov 27 - Dec 3, split Nov 30): main-line player
+    # OVERS at -101..-139 won 597/1282 vs 689.9 implied then 716/1446 vs 778.3 -- short both halves by 5+ points
+    for L in legs:
+        if L.get("kind") == "prop" and L.get("lg") == "nba" and not is_under(L) and _main_line_over(L):
+            p = _price(L.get("price"))
+            if p is not None and -139 <= p <= -101:
+                out.append(f"main-line NBA over: {L.get('label', '?')} -- FanDuel's Over X.5 lines at -101..-139 won "
+                           "1,313/2,728 vs 1,468 implied, short both halves (README 2026-12-16); take an alt 'N+' rung "
+                           "with room or the under")
     # checklist item 6 (Dec 5: Cooley 1+ point and Utah-LA Over 6.5 both needed Utah to score, and
     # lost together): a game over plus a player over in the same game is one bet
     for (lg, gid), n in sorted(by_game.items()):

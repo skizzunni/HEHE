@@ -525,6 +525,21 @@ class OppositeVolumeTest(unittest.TestCase):
         self.assertFalse(R._team_word("Pittsburgh Steelers") & R._team_word("JAX"))
 
 
+class MainLineOverTest(unittest.TestCase):
+    """Dec 16 hourly: NBA main-line overs at -101..-139 short of their price both halves."""
+
+    def test_flags_main_line_over_only(self):
+        g = dict(lg="nba", id="1", kind="prop")
+        main = dict(g, label="Jalen Brunson: Over 26.5 Points", price="-118", line=26.5, side="over")
+        alt = dict(g, label="Jalen Brunson: 25+ Points", price="-118", line=25, line_text="25+")
+        heavy = dict(main, price="-160")
+        under = dict(g, label="Jalen Brunson: Under 26.5 Points", price="-118", line=26.5, side="under")
+        nhl = dict(main, lg="nhl")
+        b = [x for x in R.broken([main, alt, heavy, under, nhl]) if x.startswith("main-line NBA over")]
+        self.assertEqual(len(b), 1, b)
+        self.assertIn("Over 26.5", b[0])
+
+
 class TotalRecordTest(unittest.TestCase):
     def test_counts_totals_from_the_leg_log(self):
         import json
