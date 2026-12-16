@@ -488,5 +488,17 @@ class LegLogTest(unittest.TestCase):
         self.assertEqual(rows[0]["team"], "NJ")
         self.assertEqual(P.log_legs(d, "12-15", path=log, grade=lambda p: (None, ["open", "open"])), 0)
 
+    def test_leg_tally_in_the_header(self):
+        import tempfile
+        log = os.path.join(tempfile.mkdtemp(), "legs.json")
+        json.dump([dict(day="12-14", result="won"), dict(day="12-15", result="lost"), dict(day="12-15", result="push")],
+                  open(log, "w"))
+        t = P.leg_tally(log)
+        self.assertEqual(t, "; legs 1 of 2 won since 12-14")
+        rec = P.merge_record(["h", "12-15 script: 1/2 legs"], [], t)
+        self.assertEqual(rec[0], "script tickets cashed: 0 of 1 settled; legs 1 of 2 won since 12-14")
+        self.assertEqual(P.leg_tally(log + ".none"), "")
+
+
 if __name__ == "__main__":
     unittest.main()

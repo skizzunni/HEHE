@@ -281,7 +281,7 @@ def record(run=None):
     return []
 
 
-def merge_record(new, prev):
+def merge_record(new, prev, legs=""):
     """The script record with the last published days kept. Dec 14 hourly: the session moved to a new
     container and work/slate_* (what forward_check grades) was gone -- the next publish would have shown
     'script tickets cashed: 0 of 0' and dropped Dec 1-12. Lines are keyed by their 'MM-DD name' prefix;
@@ -295,7 +295,20 @@ def merge_record(new, prev):
         return list(new or prev or [])
     lines = [rows[k] for k in sorted(rows)]
     cashed = sum("CASHED" in ln for ln in lines)
-    return [f"script tickets cashed: {cashed} of {len(lines)} settled"] + lines
+    return [f"script tickets cashed: {cashed} of {len(lines)} settled{legs}"] + lines
+
+
+def leg_tally(path=None):
+    """'; legs 13 of 20 won since 12-14' from data/script_legs.json, '' when it has none. Dec 16 hourly: a ticket
+    that cashed 0 of 2 can still have most of its legs right -- the tab now says both."""
+    try:
+        rows = [r for r in json.load(open(path or LEG_LOG)) if r.get("result") in ("won", "lost")]
+    except (OSError, ValueError):
+        return ""
+    if not rows:
+        return ""
+    return (f"; legs {sum(r['result'] == 'won' for r in rows)} of {len(rows)} won since "
+            f"{min(r.get('day', '') for r in rows)}")
 
 
 def misses(run=None):
@@ -778,15 +791,15 @@ def main(argv):
         prev = json.load(open(out))
     except (OSError, ValueError):
         prev = {}
-    d["record"] = merge_record(d.get("record"), prev.get("record"))
+    real = "--out" not in argv                 # the real publish keeps the graded-leg log; a test --out does not
+    n = log_legs(folder, d["day"]) if real else 0
+    d["record"] = merge_record(d.get("record"), prev.get("record"), leg_tally() if real else "")
     if not any(str(m).endswith("lost legs:") for m in d.get("misses") or []) and prev.get("misses"):
         d["misses"] = prev["misses"]          # no saved tickets graded here: keep the last loss tally
     json.dump(d, open(out, "w"), indent=1)
     print(f"wrote {out}: {len(d['tickets'])} script tickets for {d['day']}")
-    if "--out" not in argv:                    # the real publish keeps the graded-leg log; a test --out does not
-        n = log_legs(folder, d["day"])
-        if n:
-            print(f"logged {n} settled leg(s) to {LEG_LOG}")
+    if n:
+        print(f"logged {n} settled leg(s) to {LEG_LOG}")
     return d
 
 
