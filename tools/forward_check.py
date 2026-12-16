@@ -422,9 +422,13 @@ def _missed(picks, results):
     for p, r in zip(picks, results):
         if r != "lost" or not isinstance(p, dict):
             continue
-        who = (p.get("player") or "").split(" ")[-1]
+        if not p.get("player"):
+            # 2026-12-16 audit B: 'New Jersey Devils ML -250' (market 'moneyline', no player) read 'missed: moneyline'
+            out.append(str(p.get("label") or p.get("team") or p.get("market") or "?"))
+            continue
+        who = p["player"].split(" ")[-1]
         what = " ".join(x for x in (p.get("line_text"), p.get("market")) if x)
-        out.append(" ".join(x for x in (who, what) if x) or str(p.get("label") or "?"))
+        out.append(" ".join(x for x in (who, what) if x))
     return "; missed: " + ", ".join(out) if out else ""
 
 

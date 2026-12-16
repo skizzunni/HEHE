@@ -247,6 +247,12 @@ class ScriptTest(unittest.TestCase):
         out = F.script_lines([("12-01", picks, ["lost", "lost", "won"])], ["ticket_script.json"])
         self.assertEqual(out, ["  12-01 script: 1/3 legs, would have paid about 8x; missed: Toppin 15+ Points, Odd leg"])
 
+    def test_script_lines_name_a_missed_moneyline(self):
+        """2026-12-16 audit B: the Dec 15 record read 'missed: moneyline' for NJ ML -250."""
+        picks = [{"price": "-250", "kind": "ml", "team": "NJ", "label": "New Jersey Devils ML -250", "market": "moneyline"}]
+        out = F.script_lines([("12-15", picks, ["lost"])], ["ticket_script.json"])
+        self.assertTrue(out[0].endswith("; missed: New Jersey Devils ML -250"), out)
+
     def test_script_lines_survive_an_unreadable_price(self):
         out = F.script_lines([("12-01", [{"price": None}], ["lost"])], ["ticket_script.json"])
         self.assertEqual(out, ["  12-01 script: 0/1 legs; missed: ?"])
