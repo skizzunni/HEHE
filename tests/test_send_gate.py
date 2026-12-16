@@ -92,6 +92,20 @@ class GoalieTest(unittest.TestCase):
         self.assertEqual(len(f), 1)
         self.assertIn("waits for the confirmed starter -- PROJECTED BACKUP", f[0])
 
+    def test_other_side_projected_backup_named_in_why(self):
+        # Dec 16 midday: COL ML vs NYI's projected backup Varlamov read 'rule 21 takes it off if confirmed'
+        bk = lambda g, r: " -- not the usual starter (3 starts; X has 20)" if g == "Eric Comrie" else ""
+        leg = {"label": "Anaheim Ducks ML -200", "team": "ANA", "kind": "ml", "lg": "nhl", "id": "401892875",
+               "why": "Winnipeg projects backup Eric Comrie"}
+        f = G.goalie_flags([leg], "2026-12-06", lambda lg, gid: self.SUM, self.rows(away_st="Likely"), lambda: {}, bk)
+        self.assertEqual(len(f), 1)
+        self.assertIn("waits for the confirmed starter", f[0])
+        self.assertIn("facing a backup is the case", f[0])
+        self.assertNotIn("takes it off", f[0])
+        own = dict(leg, label="Winnipeg Jets ML +170", team="WPG", why="Comrie starts")
+        f = G.goalie_flags([own], "2026-12-06", lambda lg, gid: self.SUM, self.rows(away_st="Likely"), lambda: {}, bk)
+        self.assertIn("takes it off if confirmed", f[0])
+
     def test_usual_starter_injured_is_not_a_backup(self):
         """Dec 16 audit C: COL's Wedgewood tagged PROJECTED BACKUP while Blackwood was on the injured list."""
         import nhl_goalies as NG

@@ -337,7 +337,8 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
                         # Dec 7 audit D: Lankinen (VAN) was projected and not the usual starter, and the gate
                         # said only "waits" -- the build should know the leg is likely to come off
                         notes.append((tm, f"{row.get(side)} goalie {g or '?'} is {st}: waits for the confirmed starter"
-                                      + (f" -- PROJECTED BACKUP{f}: rule 21 takes it off if confirmed" if backup else "")))
+                                      + (f" -- PROJECTED BACKUP{f}: rule 21 takes it off if confirmed" if backup else ""),
+                                      g if backup else None))
                         continue
                     if backup:
                         notes.append((tm, f"{row.get(side)} starts {g}{f}: rule 21, off the ticket", g))
@@ -354,14 +355,17 @@ def _named_backup(L, tm, note, goalie=None):
     NJ -240 vs NYR's confirmed backup Korpisalo read 'off the ticket' though facing a backup is the case
     (favourites facing one won 53/75 vs 44.1, both halves; README 2026-12-14). A leg on the OTHER team whose
     why names the confirmed backup keeps a note instead; his own team's legs and unnamed ones still come off."""
-    if not goalie or "off the ticket" not in note:
+    # Dec 16 midday: COL ML vs NYI's PROJECTED backup Varlamov read 'rule 21 takes it off if confirmed' -- the
+    # waiting note follows the same text rule as the confirmed one
+    if not goalie or ("off the ticket" not in note and "takes it off if confirmed" not in note):
         return note
     import nhl_goalies as NG
     last = str(goalie).split()[-1].lower()
     ours = str(tm).lower() in str(L.get("label") or "").lower() or (
         L.get("team") and str(L.get("team")).lower() in NG.slug(tm))
     if not ours and last in str(L.get("why") or "").lower():
-        return note.replace(": rule 21, off the ticket", ": named in the why -- rule 21 holds (facing a backup)")
+        return (note.replace(": rule 21, off the ticket", ": named in the why -- rule 21 holds (facing a backup)")
+                .replace(": rule 21 takes it off if confirmed", ": named in the why -- facing a backup is the case"))
     return note
 
 
