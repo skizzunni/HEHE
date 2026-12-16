@@ -55,6 +55,22 @@ def is_under(L):
     return (str(L.get("line_text") or "").strip().lower().startswith("u") or L.get("side") == "under"
             or "under" in lab or bool(re.search(r":\s*u\d", lab)))
 
+def _small_assist_line(L):
+    """True for an 'Assists' (not 'Reb + Ast' / 'Pts + Ast') line at 4.5 or lower."""
+    m = str(L.get("market") or "")
+    lab = str(L.get("label") or "")
+    if m:
+        if m.strip().lower() != "assists":
+            return False
+    elif not re.search(r"(?<![+] )\bAssists\b", lab) or "+" in lab:
+        return False
+    line = L.get("line")
+    if not isinstance(line, (int, float)):
+        mm = re.search(r"u(\d+(?:\.\d+)?)|Under (\d+(?:\.\d+)?)", str(L.get("line_text") or "") + " " + lab)
+        line = float(mm.group(1) or mm.group(2)) if mm else None
+    return line is not None and line <= 4.5
+
+
 def _price(p):
     try:
         return float(str(p).replace("+", ""))
@@ -137,6 +153,12 @@ def broken(legs):
     for name, n in sorted(players.items()):
         if n > 1:
             out.append(f"rule 23: {n} lines on one player ({name}) -- keep only the lower one")
+    # Dec 16 hourly (data/both_sides.json, FanDuel NBA main lines Nov 27 - Dec 3 graded, split Nov 30): assists
+    # unders at 4.5 or lower won 65/136 vs 73.0 implied (-15.2u) then 75/158 vs 84.0 (-20.0u) -- short both halves
+    for L in legs:
+        if L.get("kind") == "prop" and L.get("lg") == "nba" and is_under(L) and _small_assist_line(L):
+            out.append(f"small assists under: {L.get('label', '?')} -- NBA assists unders at 4.5 or lower ran "
+                       "140/294 vs 157.0 implied, short both halves (README 2026-12-16)")
     # checklist item 6 (Dec 5: Cooley 1+ point and Utah-LA Over 6.5 both needed Utah to score, and
     # lost together): a game over plus a player over in the same game is one bet
     for (lg, gid), n in sorted(by_game.items()):

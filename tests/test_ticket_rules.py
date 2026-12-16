@@ -525,6 +525,21 @@ class OppositeVolumeTest(unittest.TestCase):
         self.assertFalse(R._team_word("Pittsburgh Steelers") & R._team_word("JAX"))
 
 
+class SmallAssistUnderTest(unittest.TestCase):
+    """Dec 16 hourly: NBA assists unders at 4.5 or lower ran short of their price in both halves."""
+
+    def test_flags_small_assists_under_only(self):
+        g = dict(lg="nba", id="1", kind="prop")
+        a = dict(g, label="Ja Morant: Under 3.5 Assists", market="Assists", line=3.5, side="under", line_text="u3.5")
+        big = dict(a, label="Trae Young: Under 10.5 Assists", line=10.5, line_text="u10.5")
+        combo = dict(a, label="Deni Avdija: Under 14.5 Reb + Ast", market="Reb + Ast", line=4.5)
+        over = dict(a, label="Ja Morant: 3+ Assists", side=None, line_text="3+", line=3)
+        nolab = dict(g, label="Ja Morant: Under 4.5 Assists")
+        b = [x for x in R.broken([a, big, combo, over, nolab]) if x.startswith("small assists under")]
+        self.assertEqual(len(b), 2, b)
+        self.assertTrue(all("Morant: Under" in x for x in b))
+
+
 class UnderReboundsTest(unittest.TestCase):
     """Dec 16 hourly: a game under with a rebounds under (DEN@POR, Morant u3.5 reb had 7 in a 231 game)."""
 
