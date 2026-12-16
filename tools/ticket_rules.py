@@ -352,6 +352,15 @@ def sgp_broken(legs):
             elif is_under(L) and tw & over_t:
                 out.append(f"same-team clash: {L.get('label', '?')} -- an under on a team the slip puts over its "
                            "total; one of the two loses if the other wins")
+        # Dec 16 hourly (DEN@POR slip B: U233.5 won at 231, Morant u3.5 reb lost at 7 -- POR 15 offensive boards
+        # on 42% shooting): a game under is a game of misses, and misses are rebounds. ESPN box scores, 381 NBA
+        # games split Nov 15: games under the closing total had 89.9 then 88.6 total rebounds vs 85.3 then 84.3
+        # in games over it (above-average boards in 64/101 then 56/96 under games vs 33/87 then 38/97 over)
+        if lg == "nba" and any(_kind(L) == "under" for L in g):
+            for L in g:
+                if L.get("kind") == "prop" and is_under(L) and re.search(r"reb", str(L.get("market") or L.get("label", "")), re.I):
+                    out.append(f"opposite script: {L.get('label', '?')} -- a rebounds under beside a game under; under "
+                               "games had about 4.5 more rebounds in both halves (89.9 / 88.6 vs 85.3 / 84.3, README)")
     return out
 
 

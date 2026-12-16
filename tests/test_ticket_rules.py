@@ -525,6 +525,21 @@ class OppositeVolumeTest(unittest.TestCase):
         self.assertFalse(R._team_word("Pittsburgh Steelers") & R._team_word("JAX"))
 
 
+class UnderReboundsTest(unittest.TestCase):
+    """Dec 16 hourly: a game under with a rebounds under (DEN@POR, Morant u3.5 reb had 7 in a 231 game)."""
+
+    def test_game_under_with_rebounds_under(self):
+        g = dict(lg="nba", id="401910116")
+        under = dict(g, label="DEN @ POR Under 233.5", kind="under", line=233.5, price="-110")
+        reb = dict(g, label="Ja Morant: Under 3.5 Rebounds", kind="prop", player="Ja Morant", team="POR",
+                   market="Rebounds", line=3.5, side="under", line_text="u3.5", price="-168")
+        pts = dict(reb, label="Sidy Cissoko: Under 8.5 Points", player="Sidy Cissoko", market="Points", line=8.5, line_text="u8.5")
+        b = R.sgp_broken([under, reb, pts])
+        self.assertTrue(any("rebounds under beside a game under" in x and "Morant" in x for x in b), b)
+        self.assertFalse(any("rebounds under" in x and "Cissoko" in x for x in b))
+        self.assertFalse(any("rebounds under" in x for x in R.sgp_broken([reb, pts])))   # no game under, no clash
+
+
 class SameTeamClashTest(unittest.TestCase):
     """Dec 15 audit A: a team under with its own player's over (or team over with its player's under)."""
 
