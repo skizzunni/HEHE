@@ -643,5 +643,16 @@ class SavedFieldsTest(unittest.TestCase):
         self.assertEqual(seen, ["u1.5"])
 
 
+
+class PaceNoteTest(unittest.TestCase):
+    def test_pace(self):
+        import grade_picks as G
+        self.assertEqual(G.pace_note({"kind": "under", "lg": "nba", "line": 233.5}, {"A": 42, "B": 33}, "7:42 - 2nd"),
+                         " (pace 221 vs 233.5)")
+        self.assertEqual(G.pace_note({"kind": "ml", "lg": "nba"}, {"A": 1, "B": 2}, "7:42 - 2nd"), "")
+        self.assertEqual(G.pace_note({"kind": "under", "lg": "nba", "line": 220}, {"A": 4, "B": 2}, "11:00 - 1st"), "")
+        self.assertEqual(G.pace_note({"kind": "under", "lg": "nba", "line": 220}, {"A": 4, "B": 2}, "Halftime"), "")
+
+
 if __name__ == "__main__":
     unittest.main()

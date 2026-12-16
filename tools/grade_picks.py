@@ -240,6 +240,29 @@ def standing(pick, scores):
     return f"{so_far}, {word}"
 
 
+GAME_MIN = {"nba": (4, 12.0), "ncaab": (2, 20.0), "nfl": (4, 15.0), "ncaaf": (4, 15.0), "nhl": (3, 20.0)}
+
+
+def pace_note(pick, scores, clock):
+    """' (pace 214)' for an open game total: the total so far projected to 60 / 48 / 40 minutes from ESPN's
+    clock ('7:42 - 2nd'). Dec 15: '75 so far, 158.5 to spare' at 7:42 of the 2nd read as safe; the pace says
+    how close the under really is. '' when the clock cannot be read."""
+    if pick.get("kind") not in ("over", "under") or pick.get("lg") not in GAME_MIN or len(scores or {}) != 2:
+        return ""
+    m = re.match(r"\s*(\d+):(\d+)\s*-\s*(\d)", str(clock or ""))
+    if not m:
+        return ""
+    periods, plen = GAME_MIN[pick["lg"]]
+    per = int(m.group(3))
+    if per > periods:
+        return ""
+    played = (per - 1) * plen + plen - (int(m.group(1)) + int(m.group(2)) / 60)
+    if played < 4:
+        return ""
+    pace = sum(scores.values()) * periods * plen / played
+    return f" (pace {pace:.0f} vs {pick['line']:g})"
+
+
 def board_value(pick, summary):
     """(value, how) for a prop's player stat the way the board reads it
     (props_ledger's market -> stat map and player matching). value is None
@@ -708,7 +731,7 @@ def live(path, get=None):
             # final (2026-11-24 Suggs 5 -> 4; 2026-11-25 Klay showed WON in the 1st)
             out.append(f"{'REACHED' if r == 'won' else 'OPEN':5} {p.get('label') or p} -- {clock}: {have}")
             continue
-        tail = "" if r != "open" else f" -- {clock}: {standing(p, scores)}" if scores and any(scores.values()) else f" -- {clock or 'not started'}"
+        tail = "" if r != "open" else f" -- {clock}: {standing(p, scores)}{pace_note(p, scores, clock)}" if scores and any(scores.values()) else f" -- {clock or 'not started'}"
         out.append(f"{r.upper():5} {p.get('label') or p}{tail}")
     return out
 
