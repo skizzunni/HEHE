@@ -368,6 +368,12 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-15, daily ticket (2 legs): New Jersey Devils ML -250 vs NY Rangers lost 2-3 (MIN ML -192 open at the time of writing)
+- What we said: NYR starts backup Korpisalo (9 starts, .892); NJ 14-3-0 at home, NYR 5-9-1 on the road; risk named: NJ without defensemen Pesce and Glass (NEW, Dec 11), Hellebuyck only likely.
+- What happened: NJ scored twice in the first 6:12, then nothing for 54 minutes; NYR outshot NJ 31-21 and scored three in the third, the winner at 19:47. Korpisalo stopped 19 of 21 (.905); Hellebuyck 28 of 31.
+- What broke: the case rested on the other net (a backup) and NJ's home record, while NJ's own blue line was two regulars short (both NEW). NJ was outshot by 10 at home -- the defensive absences, listed only as a risk, decided the game. The 'faces a backup' group (53/75) is a price edge across many games, not a reason a short-handed favourite controls play.
+- What changes: an NHL favourite with 2+ NEW absences of its own (candidates now prints them with dates) needs a case for how it still controls shots -- the opponent's goalie alone is not the case. Study to run: rule-48 favourites by their own new absences (needs the injury-date history candidates now records).
+
 ### 2026-12-14, MNF long-shot slip (PIT @ JAX, 5 legs): Mason Rudolph Under 184.5 passing yards and Jakobi Meyers Under 4.5 receptions lost
 - What we said: Rudolph under in 7 of 8, Meyers under in 8 of 12 (prop_hits counts); script: Jacksonville controls a low-scoring game.
 - What happened: the script held (JAX 27-9 late, PIT held to 9) but Rudolph threw 223 (17/26) and Meyers caught 9 for 88 and a TD on 12 targets.
@@ -1069,3 +1075,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-15 18:55 ET hourly: blind_model.fetch re-reads every day since the season start and rewrote its cache; a reset connection on one day (2026-11-17, seen in today's recheck output) printed 'skip' and dropped that day's games from the model's cache for good. Shipped: one retry, then the day's games already cached are kept; test. Held tickets: all four goalies confirmed at 6:40; POR Camara still Questionable, final check at 10:30 PM.
 - 2026-12-15 19:55 ET hourly: UNDER AT RISK now fires for Questionable / day-to-day teammates only, not Doubtful (Lillard, Doubtful, had missed 3 straight -- already priced); test. Ticket A: NJ leads NYR 2-0 after one; MIN-TOR at 8.
 - 2026-12-15 20:55 ET hourly: study NHL 2026 overs at the closing total by line (478 games, split Nov 10) -- coin flip each half at 5.5 and 6.5; not adopted, README. Ticket A live: NJ 2-0 NYR mid-3rd, MIN trails TOR 1-2 after one.
+- 2026-12-15 21:55 ET hourly: ticket A lost -- NJ -250 blew a 2-0 lead to NYR 2-3 (outshot 31-21, without D Pesce + Glass, NEW); post-mortem added. MIN trails TOR 1-2 late in the 3rd. Slip B (DEN@POR) tips at 11.
