@@ -212,6 +212,26 @@ class PropHits(unittest.TestCase):
             H.values = orig
 
 
+class UnderRoomNoteTest(unittest.TestCase):
+    """Dec 16 audit E: an under with last 10 within 10 points of its price gets a note, never a flag."""
+
+    def test_note_not_flag(self):
+        get = lambda url: ({"items": [{"id": "7", "displayName": "Sidy Cissoko", "league": "nba"}]}
+                           if "search" in url else LOG)
+        orig = H.values
+        try:
+            H.values = lambda log, stat: [("d", v) for v in [5, 6, 7, 9, 10, 4, 12, 3, 8, 11] + [5] * 15]
+            s = H.report("nba", "Sidy Cissoko", "points", 8.5, "-136", under=True, get=get)   # 6/10 vs 58%
+            self.assertIn("an under within 10 points of its price", s)
+            self.assertFalse(H.flagged([s]))
+            wide = H.report("nba", "Sidy Cissoko", "points", 8.5, "+120", under=True, get=get)  # 6/10 vs 45%
+            self.assertNotIn("within 10 points", wide)
+            over = H.report("nba", "Sidy Cissoko", "points", 8.5, "-136", get=get)
+            self.assertNotIn("an under within", over)
+        finally:
+            H.values = orig
+
+
 class CushionTest(unittest.TestCase):
     """Dec 8 cushion rule: an over needs its line at or below the 2nd-lowest of the last 10 and a 90%+ season."""
 

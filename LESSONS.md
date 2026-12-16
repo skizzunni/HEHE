@@ -153,6 +153,13 @@ have picked it, you shouldn't have added it."
    candidates tags BOTH NEW. Checklist: before a prop leg, read the games played in tonight's role (starter, QB);
    when the user asks for more legs, add NHL favourites -186..-399 and other rule-48 groups first, NBA sides last,
    and say that rule 49's record is being overridden. Commit chains gate on check.sh with '&&', never '; echo'.
+52. **A slip's legs follow its own script, and an under needs room too** (Dec 16 audit E, from the Dec 15 losses).
+   NJ -250 lost with two NEW defensive absences of its own (now tagged OWN NEW OUTS); slip B lost Morant u3.5 rebounds
+   in a game that went under (misses are rebounds: under games had ~4.5 more boards both halves -- now an 'opposite
+   script' flag) and two half-point unders that cleared every check: Cissoko u8.5 (6/10 at 58%) and Clingan u15.5
+   P+A (7/10 at 57%). Now coded: prop_hits adds a note (not a flag) to an under within 10 points of its price;
+   ticket_rules flags assists unders at 4.5 or lower (short both halves). Checklist: on slip B, cut the under with
+   the least room first; a points under needs a look at the player's free-throw trips (Cissoko 1/4 FG, 6/6 FT).
 
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
@@ -1094,3 +1101,5 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-16 03:55 ET hourly: study NBA player unders by market and line size (3,876 graded FanDuel main lines, split Nov 30) -- assists unders at 4.5 or lower short both halves (65/136 vs 73.0, 75/158 vs 84.0): adopted, ticket_rules flags them (tickets and slips); rebounds / points small unders level or split, not adopted; README; test. Board sweep 0-0.
 - 2026-12-16 04:25 ET, D tool reliability: ran ticket_rules / send_gate / recheck_ticket on the Dec 15 files. ticket_rules and send_gate correct (they now flag slip B's two rebound unders beside U233.5). recheck_ticket run without a date checked the finished DEN@POR slip against Dec 16: all four props read 'pulled at FanDuel' and it listed CLE / SA as not having filed (teams not on the ticket). Shipped: off_slate() says plainly when none of the ticket's games is on that day's slate and stops before price checks and the price log; unsubmitted() lists no teams when the ticket's games are not on the slate; tests.
 - 2026-12-16 04:55 ET hourly: study NBA game totals by closing-line band (381 games, split Nov 15) -- no band clears -110 both halves (220-229.5 unders 56% then 52%; 230-239.5 overs 53% both) : not adopted, README. Shipped: ticket_rules' totals note now adds the count from data/script_legs.json ('2 of 7 to Dec 10, 3 of 3 since 12-14') instead of a figure frozen at Dec 10; test. Board sweep 0-0.
+
+- 2026-12-16 05:25 ET, E checklist gaps: Dec 9-15 losses vs the coded checks -- NJ (OWN NEW OUTS, shipped), Morant (rebounds clash, shipped), Rudolph / Meyers / PHI (item 51) covered; Cissoko u8.5 and Clingan u15.5 P+A cleared every check (unders have no room bar; overs have rule 24 / 27's 10 points). Shipped: prop_hits notes an under within 10 points of its price (note, not a flag -- unvalidated); LESSONS item 52; test.

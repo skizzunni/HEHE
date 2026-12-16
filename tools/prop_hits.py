@@ -182,6 +182,10 @@ def report(lg, name, stat, line, price=None, under=False, get=_get, floor=False)
             # rule 27 (Dec 6 board audit): NBA assists overs priced -150 to -400 hit 71% then 71%
             # against 77% then 78% implied, short in both date halves
             s += " -- THIN: NBA assists overs run short of their price (LESSONS rule 27), needs last 10 10+ points above it"
+        if under and implied(price) <= h10 / n10 < implied(price) + 0.10:
+            # Dec 16 audit E: slip B's Cissoko u8.5 (6/10 at 58%) and Clingan u15.5 P+A (7/10 at 57%) cleared every
+            # check and lost by half a point. A note, not a flag: no under study has a last-10 field to validate on
+            s += " (note: an under within 10 points of its price -- the first leg to cut on a slip; not yet validated)"
         if (lg == "nfl" and "Touchdowns" in stat and not under and line < 1 and implied(price) >= 0.40
                 and h / n < implied(price)):
             # Dec 13 hourly (data/td_history.json, 254 graded anytime TDs at 40%+ implied, split Nov 8): a scorer
