@@ -260,8 +260,26 @@ def total_notes(legs):
     """Audit A Dec 10, on watch: game totals and team totals on our sent tickets won 2 of 7 (Utah-LA and
     Winnipeg-Vegas overs, the Indiana / Georgia team-total unders lost) -- each needs the pace / goalie /
     weather case written out, not a season trend."""
-    return [f"note: {L.get('label')} -- totals / team totals on our tickets went 2 of 7; write the pace, goalie "
-            "or weather case for tonight" for L in legs or [] if L.get("kind") in TOTAL_KINDS]
+    since = total_record()
+    return [f"note: {L.get('label')} -- totals / team totals on our tickets went 2 of 7 to Dec 10{since}; write the "
+            "pace, goalie or weather case for tonight" for L in legs or [] if L.get("kind") in TOTAL_KINDS]
+
+
+LEG_LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "script_legs.json")
+
+
+def total_record(path=LEG_LOG):
+    """', N of M since Dec 14 (data/script_legs.json)' -- the same count from the graded-leg log, '' when it has
+    none. Dec 16 hourly: the note's '2 of 7' stopped at Dec 10 while the slips kept adding totals."""
+    try:
+        rows = json.load(open(path))
+    except (OSError, ValueError):
+        return ""
+    t = [r for r in rows if r.get("kind") in TOTAL_KINDS and r.get("result") in ("won", "lost")]
+    if not t:
+        return ""
+    first = min(r.get("day", "") for r in t)
+    return f", {sum(r['result'] == 'won' for r in t)} of {len(t)} since {first} (data/script_legs.json)"
 
 
 def notes(legs):

@@ -525,6 +525,18 @@ class OppositeVolumeTest(unittest.TestCase):
         self.assertFalse(R._team_word("Pittsburgh Steelers") & R._team_word("JAX"))
 
 
+class TotalRecordTest(unittest.TestCase):
+    def test_counts_totals_from_the_leg_log(self):
+        import json
+        import tempfile
+        path = os.path.join(tempfile.mkdtemp(), "legs.json")
+        json.dump([dict(day="12-14", kind="team_under", result="won"), dict(day="12-15", kind="under", result="lost"),
+                   dict(day="12-14", kind="ml", result="won")], open(path, "w"))
+        self.assertEqual(R.total_record(path), ", 1 of 2 since 12-14 (data/script_legs.json)")
+        self.assertEqual(R.total_record(path + ".none"), "")
+        self.assertIn("2 of 7 to Dec 10", R.total_notes([dict(kind="under", label="X Under 5.5")])[0])
+
+
 class SmallAssistUnderTest(unittest.TestCase):
     """Dec 16 hourly: NBA assists unders at 4.5 or lower ran short of their price in both halves."""
 
