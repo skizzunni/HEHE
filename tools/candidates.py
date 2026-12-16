@@ -346,6 +346,19 @@ OUT_STATUS = ("Out", "Doubtful", "Injured Reserve", "Suspension", "Physically Un
 NHL_NEW_DAYS = 4
 
 
+def own_new_note(team, inj):
+    """' (OWN NEW OUTS: ...)' when an NHL favourite has 2+ NEW absences of its own. Dec 15 post-mortem: NJ -250
+    (without D Pesce and Glass, both NEW) was outshot 31-21 at home by NYR's backup and lost 2-3 -- the opponent's
+    goalie was the case, NJ's own blue line decided it. Information, not a block: the case must say how the
+    favourite still controls shots."""
+    import ticket_rules as TR
+    keys = TR._team_word(team)
+    mine = [x.split(" (")[0].split(" ", 1)[1] for x in re.findall(r"[A-Z]{2,4} [^,;()]+ \(since [^)]*NEW\)", str(inj))
+            if TR._team_word(x.split(" ", 1)[0]) & keys]
+    return (f" (OWN NEW OUTS: {', '.join(mine)} -- say how it still controls shots; Dec 15 NJ lost 2-3 outshot 31-21)"
+            if len(mine) >= 2 else "")
+
+
 def nhl_since(date, now):
     """' (since 12-12, NEW)' for an NHL player on ESPN's list: NHL has no box-score absence check, and on Dec 15
     MIN's Kaprizov (IR since Dec 12) read as just another name on the list beside TOR's season-long outs."""
@@ -652,7 +665,10 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                     note += " (injury list not read: no ESPN game found)"
                 else:
                     try:
-                        note += f" ({injuries(gid, lg_)})"
+                        inj_ = injuries(gid, lg_)
+                        note += f" ({inj_})"
+                        if lg_ == "nhl" and fav:
+                            note += own_new_note(team, inj_)
                     except TypeError:               # an older one-argument injuries function (NBA only)
                         note += f" ({injuries(gid)})" if lg_ == "nba" else ""
             # Dec 12 audit B (ledger.json, 65-80% board moneylines, date halves): NBA home favourites 39/60 vs 43.0

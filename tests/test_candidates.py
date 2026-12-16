@@ -680,5 +680,15 @@ class NhlSinceTest(unittest.TestCase):
         self.assertIn("MIN Kirill Kaprizov (since 01-01)", C.out_list("1", lambda lg, gid: S, "nhl"))
 
 
+
+class OwnNewOutsTest(unittest.TestCase):
+    def test_two_new_own_outs(self):
+        inj = ("Out: NJ Brett Pesce (since 12-11, NEW), NJ Cody Glass (since 12-11, NEW), "
+               "NYR Eeli Tolvanen (since 12-10), MIN Kirill Kaprizov (since 12-12, NEW)")
+        self.assertIn("Brett Pesce, Cody Glass", C.own_new_note("New Jersey Devils", inj))
+        self.assertEqual(C.own_new_note("New York Rangers", inj), "")
+        self.assertEqual(C.own_new_note("Minnesota Wild", inj), "")      # one NEW: no note
+
+
 if __name__ == "__main__":
     unittest.main()
