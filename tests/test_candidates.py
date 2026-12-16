@@ -695,5 +695,15 @@ class OwnNewOutsTest(unittest.TestCase):
         self.assertEqual(C.own_new_note("Minnesota Wild", inj), "")      # one NEW: no note
 
 
+
+class RuleNoteTest(unittest.TestCase):
+    def test_flags_what_ticket_rules_flags(self):
+        a = dict(lg="nba", id="1", label="Victor Wembanyama: u3.5 Assists -154", market="Assists", line=3.5,
+                 side="under", line_text="u3.5", price="-154")
+        self.assertIn("FLAGGED: small assists under", C.rule_note(a))
+        o = dict(lg="nba", id="1", label="Jalen Brunson: Over 26.5 Points", line=26.5, side="over", price="-118")
+        self.assertIn("main-line NBA over", C.rule_note(o))
+        self.assertEqual(C.rule_note(dict(a, label="X: u14.5 Reb + Ast", market="Reb + Ast", line=14.5)), "")
+
 if __name__ == "__main__":
     unittest.main()

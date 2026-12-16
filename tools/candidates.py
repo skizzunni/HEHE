@@ -106,6 +106,18 @@ def heavy_note(price):
     return " (PAST -400: short of its price in both halves, not a ticket leg)" if p is not None and p < T.FILLER else ""
 
 
+def rule_note(L):
+    """' (FLAGGED: ...)' when ticket_rules would stop this prop on a ticket (Dec 16: small NBA assists unders, NBA
+    main-line overs at -101..-139 -- both short of their price in both halves), so the draft does not pick a leg the
+    build will flag. '' otherwise."""
+    try:
+        hits = [x.split(":")[0] for x in T.broken([dict(L, kind="prop")])
+                if x.startswith(("small assists under", "main-line NBA over"))]
+    except Exception:
+        return ""
+    return f" (FLAGGED: {', '.join(hits)} -- short of its price both halves, README 2026-12-16)" if hits else ""
+
+
 def check(L, report=H.report, summary=G._summary):
     """'' when the leg passes roster, log, status and blowout, else the first reason it does not."""
     if L.get("roster") is not None and not L.get("team"):
@@ -1038,7 +1050,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                 nt = " (team unknown: blowout check not run -- save team before send)" \
                     if lg == "nba" and not L.get("team") else ""
                 passed.append((L.get("room"), ("STRICT " if L.get("strict") else "") + L["label"] + heavy_note(L["price"])
-                               + near_edge(L["price"])
+                               + rule_note(dict(L, lg=lg)) + near_edge(L["price"])
                                + G.near_blowout(L, summary) + nt + note, bool(L.get("strict"))))
             elif who:
                 print(f"   fails: {L['label']} -- {why}")
