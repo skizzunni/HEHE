@@ -106,6 +106,22 @@ class GoalieTest(unittest.TestCase):
         f = G.goalie_flags([own], "2026-12-06", lambda lg, gid: self.SUM, self.rows(away_st="Likely"), lambda: {}, bk)
         self.assertIn("takes it off if confirmed", f[0])
 
+    def test_other_side_usual_starter_likely_does_not_wait(self):
+        # Dec 16 build: PHI ML waited on NYR's Garand (Likely, usual starter) and the link needed --force
+        leg = {"label": "Anaheim Ducks ML -200", "team": "ANA", "kind": "ml", "lg": "nhl", "id": "401892875"}
+        f = G.goalie_flags([leg], "2026-12-06", lambda lg, gid: self.SUM, self.rows(away_st="Likely"), lambda: {},
+                           lambda g, r: "")
+        self.assertEqual(len(f), 1)
+        self.assertIn("rule 21 holds", f[0])
+        own = dict(leg, label="Winnipeg Jets ML +170", team="WPG")          # his own team still waits
+        f = G.goalie_flags([own], "2026-12-06", lambda lg, gid: self.SUM, self.rows(away_st="Likely"), lambda: {},
+                           lambda g, r: "")
+        self.assertIn("waits for the confirmed starter", f[0])
+        tot = dict(leg, kind="team_over", label="Anaheim Ducks Alt Total Goals: Over 2.5 -150")
+        f = G.goalie_flags([tot], "2026-12-06", lambda lg, gid: self.SUM, self.rows(away_st="Likely"), lambda: {},
+                           lambda g, r: "")
+        self.assertIn("waits for the confirmed starter", f[0])
+
     def test_usual_starter_injured_is_not_a_backup(self):
         """Dec 16 audit C: COL's Wedgewood tagged PROJECTED BACKUP while Blackwood was on the injured list."""
         import nhl_goalies as NG

@@ -333,6 +333,13 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
                             L.get("team") and str(L.get("team")).lower() in NG.slug(tm))
                         notes.append((tm, f"{tm} goalie {g} also started last night (back-to-back in net)"
                                       + (": rule 21, off the ticket" if ours else " -- the other side's goalie is tired")))
+                    if st != "Confirmed" and g and not backup and _other_side_result_leg(L, tm):
+                        # Dec 16 build: PHI ML waited on NYR's Garand ('Likely', their usual starter) and the link
+                        # needed --force. For a win/margin leg on the OTHER team, the only change left is a
+                        # backup in his place -- and facing a backup is the case (53/75 vs 44.1, both halves)
+                        notes.append((tm, f"{row.get(side)} goalie {g} is {st}, the usual starter: "
+                                          "rule 21 holds (a late swap could only bring a backup)"))
+                        continue
                     if st != "Confirmed":
                         # Dec 7 audit D: Lankinen (VAN) was projected and not the usual starter, and the gate
                         # said only "waits" -- the build should know the leg is likely to come off
@@ -348,6 +355,17 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
         out += [f"goalie: {L.get('label')} -- {_named_backup(L, tm, *rest)}" for tm, *rest in seen[gid]
                 if not _own_team_total(L, tm)]
     return out
+
+
+def _other_side_result_leg(L, tm):
+    """True for a moneyline / puck-line leg on the team that is NOT tm (a team total or prop is left alone:
+    an under is hurt by a backup in the other net)."""
+    import nhl_goalies as NG
+    if str(L.get("kind") or "").lower() not in ("ml", "spread", "puckline", "puck_line"):
+        return False
+    ours = str(tm).lower() in str(L.get("label") or "").lower() or (
+        L.get("team") and str(L.get("team")).lower() in NG.slug(tm))
+    return not ours
 
 
 def _named_backup(L, tm, note, goalie=None):
