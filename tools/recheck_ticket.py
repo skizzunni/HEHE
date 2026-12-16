@@ -368,7 +368,9 @@ def game_news(legs, rows, team_out_fn, report_rows=None, mmdd=None):
                            ", ".join(f"{n} ({m:g} min, {st})" for n, m, st in miss))
                 # Dec 15 (slip B: Cissoko u8.5 pts with Camara, 33.7 min, Questionable): an under prop's volume
                 # rises when a top-minutes TEAMMATE sits -- say so while the status can still change
-                maybe = [n for n, m, st in miss if str(st) in ("Questionable", "Doubtful", "Day-To-Day", "GTD")]
+                # Doubtful players almost always sit and are usually already priced (Dec 15: Lillard, Doubtful, had
+                # missed 3 straight) -- only a true game-time call can change the under's volume after the build
+                maybe = [n for n, m, st in miss if str(st) in ("Questionable", "Day-To-Day", "GTD")]
                 for L in legs:
                     if (maybe and L.get("kind") == "prop" and str(L.get("side")) == "under" and str(L.get("id")) == str(r.get("id"))
                             and str(L.get("team") or "").upper() == str(abbr or "").upper()

@@ -290,6 +290,8 @@ class GameNewsTest(unittest.TestCase):
         self.assertIn("Toumani Camara", risk[0])
         news = R.game_news(legs, rows, lambda a: [("Toumani Camara", 33.7, "Out")] if a == "POR" else [])
         self.assertFalse(any(n.startswith("UNDER AT RISK") for n in news))   # already out: in the price
+        news = R.game_news(legs, rows, lambda a: [("Damian Lillard", 32, "Doubtful")] if a == "POR" else [])
+        self.assertFalse(any(n.startswith("UNDER AT RISK") for n in news))   # doubtful: priced as out
 
 class FinalViewTest(unittest.TestCase):
     def test_keep_caution_drop(self):
