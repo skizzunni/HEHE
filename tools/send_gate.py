@@ -277,7 +277,7 @@ def _roster_for(rosters, team):
 
 
 def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_rosters, flag_fn=None,
-                 last_fn=None):
+                 last_fn=None, injured_fn=None):
     """Rule 21 on every NHL leg: both starters Confirmed and neither a backup. Dec 10: also the goalie
     who started last night (last_fn(day) -> {team: goalie}): Markstrom started at BOS on Dec 9 and was
     confirmed again for Dec 10 while PIT's Silovs was fresh -- a team leg whose own goalie is on a
@@ -298,6 +298,13 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
     except Exception as e:
         return [f"goalie: starters not readable ({type(e).__name__}) -- every NHL leg waits for a by-hand check"]
     flag_fn = flag_fn or NG.flag
+    if injured_fn is None and summary is _summary:
+        import recheck_ticket
+        injured_fn = recheck_ticket.espn_nhl_injured
+    try:
+        hurt = (injured_fn() if injured_fn else None) or set()
+    except Exception:
+        hurt = set()
     out, seen = [], {}
     for L in nhl:
         gid = str(L["id"]).split(":")[-1]
@@ -315,7 +322,8 @@ def goalie_flags(legs, day, summary=_summary, rows_fn=_goalie_rows, rosters_fn=_
                 for side in ("away", "home"):
                     g, st = row.get(side + "_goalie"), row.get(side + "_status") or "Unconfirmed"
                     try:
-                        f = flag_fn(g, _roster_for(rosters, row.get(side))) if g else ""
+                        f = (flag_fn(g, _roster_for(rosters, row.get(side)), out=hurt) if hurt
+                             else flag_fn(g, _roster_for(rosters, row.get(side)))) if g else ""
                     except Exception:
                         f = ""
                     backup = "not the usual starter" in f or "NOT among" in f

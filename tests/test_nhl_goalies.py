@@ -71,5 +71,15 @@ class FlagTest(unittest.TestCase):
         self.assertEqual(G.team_goalies(get=pages.get), {"Minnesota Wild": [("Jesper Wallstedt", 22, 0.924)]})
 
 
+
+class InjuredStarterTest(unittest.TestCase):
+    def test_flag_with_usual_starter_out(self):
+        roster = [("Mackenzie Blackwood", 19, .905), ("Scott Wedgewood", 11, .892), ("Trent Miner", 2, .880)]
+        self.assertIn("not the usual starter", G.flag("Scott Wedgewood", roster))
+        note = G.flag("Scott Wedgewood", roster, out={"Mackenzie Blackwood"})
+        self.assertIn("is the starter now", note)
+        self.assertNotIn("not the usual starter", note)
+        self.assertIn("not the usual starter", G.flag("Trent Miner", roster, out={"Mackenzie Blackwood"}))
+
 if __name__ == "__main__":
     unittest.main()

@@ -92,6 +92,17 @@ class GoalieTest(unittest.TestCase):
         self.assertEqual(len(f), 1)
         self.assertIn("waits for the confirmed starter -- PROJECTED BACKUP", f[0])
 
+    def test_usual_starter_injured_is_not_a_backup(self):
+        """Dec 16 audit C: COL's Wedgewood tagged PROJECTED BACKUP while Blackwood was on the injured list."""
+        import nhl_goalies as NG
+        roster = {"Winnipeg Jets": [("Connor Hellebuyck", 20, .910), ("Eric Comrie", 9, .890)]}
+        f = G.goalie_flags([self.LEG], "2026-12-06", lambda lg, gid: self.SUM, self.rows(away_st="Likely"),
+                           lambda: roster, NG.flag, injured_fn=lambda: {"Connor Hellebuyck"})
+        self.assertFalse(any("PROJECTED BACKUP" in x for x in f), f)
+        f = G.goalie_flags([self.LEG], "2026-12-06", lambda lg, gid: self.SUM, self.rows(away_st="Likely"),
+                           lambda: roster, NG.flag, injured_fn=lambda: set())
+        self.assertTrue(any("PROJECTED BACKUP" in x for x in f), f)
+
     def test_goalie_back_to_back(self):
         leg = {"label": "Winnipeg Jets ML -200", "lg": "nhl", "id": "401892875", "kind": "ml"}
         last = lambda day: {"Winnipeg Jets": "Eric Comrie", "Anaheim Ducks": "John Gibson"}

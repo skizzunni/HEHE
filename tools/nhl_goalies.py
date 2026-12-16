@@ -117,7 +117,7 @@ def _key(name):
     return unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower().strip()
 
 
-def flag(goalie, roster, career_fn=None):
+def flag(goalie, roster, career_fn=None, out=None):
     """A note when the listed starter is not this team's usual one: absent from
     its season stats, or with fewer starts than another goalie. 2026-11-24:
     Minnesota's Gustavsson had no games this season and was flagged "verify";
@@ -128,6 +128,13 @@ def flag(goalie, roster, career_fn=None):
     by = {_key(n): (n, gs, sv) for n, gs, sv in roster}
     top = max(roster, key=lambda r: r[1])
     me = by.get(_key(goalie))
+    # Dec 16 audit C: COL's Wedgewood read 'PROJECTED BACKUP -- rule 21 takes it off' while Blackwood (19 starts) had
+    # been on the injured list since Dec 5 -- with the usual starter out, the next goalie up is the starter now
+    hurt = {_key(n) for n in out or ()}
+    if me and _key(top[0]) in hurt and _key(goalie) != _key(top[0]):
+        well = [r for r in roster if _key(r[0]) not in hurt]
+        if well and max(well, key=lambda r: r[1])[1] <= me[1]:
+            return f" -- usual starter {top[0]} ({top[1]} starts) is on the injured list; {goalie} is the starter now"
     if not me:
         c = (career_fn or career)(goalie)
         if c and c[0] >= CAREER_OK:
