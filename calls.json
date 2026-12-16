@@ -17341,30 +17341,7 @@
      "close": true,
      "conf": 80,
      "conf_first": 80,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-16T01:58:49+00:00",
-      "conf": 80,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaaf:401874404",
-      "league": "ncaaf",
-      "match": "BUFF @ UNT",
-      "pick": "North Texas Mean Green",
-      "price": "-440",
-      "price_at": "2026-12-16T01:58:27+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35157461:0ML87593727_3",
-      "prob_at": "2026-12-16T01:58:27+00:00",
-      "rank": 2,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-16T02:00Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "6acf459eb5a7",
      "gate": {
@@ -17649,55 +17626,7 @@
     }
    ],
    "candidate_news": {},
-   "candidate_observations": {
-    "ncaaf:401874404": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 80,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-16T01:58:49+00:00",
-      "conf": 80,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaaf:401874404",
-      "league": "ncaaf",
-      "match": "BUFF @ UNT",
-      "pick": "North Texas Mean Green",
-      "price": "-440",
-      "price_at": "2026-12-16T01:58:27+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35157461:0ML87593727_3",
-      "prob_at": "2026-12-16T01:58:27+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-16T02:00Z"
-     },
-     "dc": false,
-     "fp": "6acf459eb5a7",
-     "gate": {
-      "ok": true,
-      "what": "no lineup gate for this league"
-     },
-     "id": "ncaaf:401874404",
-     "league": "ncaaf",
-     "match": "BUFF @ UNT",
-     "pick": "North Texas Mean Green",
-     "price": "-440",
-     "price_at": "2026-12-16T01:58:27+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35157461:0ML87593727_3",
-     "side": "home",
-     "start": "2026-12-16T02:00Z",
-     "tip": "9:00 PM"
-    }
-   },
+   "candidate_observations": {},
    "frozen": [],
    "news": {
     "nhl": "2026-12-15T23:54:17+00:00"
@@ -17705,8 +17634,8 @@
    "shadow_watch": {
     "best_at": "2026-12-15T23:57:07+00:00",
     "best_ceiling": 1.244,
-    "checks": 154,
-    "last": "2026-12-16T01:58:49+00:00",
+    "checks": 155,
+    "last": "2026-12-16T02:03:51+00:00",
     "max_ready": 2,
     "reasons": {
      "awaiting confirmed XIs": 426
