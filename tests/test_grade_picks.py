@@ -161,6 +161,16 @@ class PropTest(unittest.TestCase):
         self.assertIn("slip B (long shot), 2 legs: 1 won, 1 lost, 0 still open", out)
         self.assertTrue(out[-1].startswith("  lost: "), out)
 
+    def test_slate_includes_the_users_own_slip(self):
+        """2026-12-16: the user's 10-leg combo was saved as user_slip_combo.json and --slate skipped it."""
+        import json
+        import tempfile
+        d = tempfile.mkdtemp()
+        leg = dict(label="k", id="1", lg="nba", kind="prop", player="Keegan Murray", stat="PTS", line=5, price=-500)
+        json.dump([leg], open(os.path.join(d, "user_slip_combo.json"), "w"))
+        out = G.slate(d, get=lambda u: BOX_DONE)
+        self.assertTrue(out[0].startswith("your combo, 1 legs: 1 won"), out)
+
     def test_live_marks_an_under_already_past_its_line(self):
         """2026-12-16: Morant u3.5 rebounds read 'OPEN ... 7 of 3.5' in the 3rd quarter."""
         import json
