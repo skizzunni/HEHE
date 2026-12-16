@@ -481,6 +481,29 @@ def gate_flags(path, gate=None):
     return list(gate(path))
 
 
+def next_version(path):
+    """work/x/ticket_script.json -> ticket_script_v2.json; _v2 -> _v3 (rule: never overwrite a saved ticket)."""
+    m = re.fullmatch(r"(.+?)(?:_v(\d+))?\.json", path)
+    return f"{m.group(1)}_v{int(m.group(2) or 1) + 1}.json"
+
+
+def repriced(legs, why):
+    """The legs with every 'NAME: price A -> B' move in why applied to price and label, or None when why
+    holds no price move. Dec 16 build: HOU ML -920 moved to -950 and the _v2 was written by hand."""
+    moves = re.findall(r"([^;]+?): price ([+-]?\d+) -> ([+-]?\d+)", why or "")
+    if not moves:
+        return None
+    out = [dict(L) for L in legs]
+    for name, old, new in moves:
+        name = name.strip()
+        for L in out:
+            if name.lower() in str(L.get("label") or "").lower() and str(L.get("price")).lstrip("+") == old.lstrip("+"):
+                L["price"] = new
+                L["label"] = re.sub(r"[+-]?\d+\s*$", new, str(L["label"]).rstrip())
+                break
+    return out
+
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__)
@@ -528,6 +551,16 @@ def main(argv):
         print(__doc__)
         return 2
     print(url or "no link: " + why)
+    if not url and cmd in ("ticket", "sgp") and "--reprice" in argv:
+        with open(argv[2]) as f:
+            new = repriced(json.load(f), why)
+        if new:
+            dest = next_version(argv[2])
+            while os.path.exists(dest):
+                dest = next_version(dest)
+            with open(dest, "w") as f:
+                json.dump(new, f, indent=1)
+            print(f"repriced: wrote {dest} -- re-run the gates and the link on it")
     return 0 if url else 1
 
 

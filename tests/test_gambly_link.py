@@ -347,5 +347,20 @@ class UnmatchedNamedTest(unittest.TestCase):
         r = G.check(slip([GOOD[0]], n=1), [ml, sp])
         self.assertIn("will not pair them", r)
 
+
+class RepriceTest(unittest.TestCase):
+    def test_next_version(self):
+        self.assertEqual(G.next_version("w/ticket_script.json"), "w/ticket_script_v2.json")
+        self.assertEqual(G.next_version("w/ticket_script_v2.json"), "w/ticket_script_v3.json")
+
+    def test_repriced_applies_the_move(self):
+        legs = [{"label": "Houston Rockets ML -920", "price": "-920"}, {"label": "Philadelphia Flyers ML -156", "price": "-156"}]
+        new = G.repriced(legs, "Houston Rockets: price -920 -> -950")
+        self.assertEqual(new[0]["price"], "-950")
+        self.assertEqual(new[0]["label"], "Houston Rockets ML -950")
+        self.assertEqual(new[1], legs[1])
+        self.assertEqual(legs[0]["price"], "-920")                 # the saved ticket is untouched
+        self.assertIsNone(G.repriced(legs, "Houston Rockets: not on the slip"))
+
 if __name__ == "__main__":
     unittest.main()
