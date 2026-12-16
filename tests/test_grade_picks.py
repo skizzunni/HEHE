@@ -161,6 +161,28 @@ class PropTest(unittest.TestCase):
         self.assertIn("slip B (long shot), 2 legs: 1 won, 1 lost, 0 still open", out)
         self.assertTrue(out[-1].startswith("  lost: "), out)
 
+    def test_live_marks_an_under_already_past_its_line(self):
+        """2026-12-16: Morant u3.5 rebounds read 'OPEN ... 7 of 3.5' in the 3rd quarter."""
+        import json
+        import tempfile
+        from unittest.mock import patch
+        path = os.path.join(tempfile.mkdtemp(), "sgp_long.json")
+        leg = dict(id="1", lg="nba", kind="prop", player="Keegan Murray", stat="PTS", market="player_points", price=-150)
+        json.dump([dict(leg, label="Murray: Under 3.5 Points", line=3.5, side="under", line_text="u3.5"),
+                   dict(leg, label="Murray: Under 30.5 Points", line=30.5, side="under", line_text="u30.5")], open(path, "w"))
+        with patch.object(G, "final", lambda lg, gid, get=None, with_clock=False, raw=False: ({"SAC": 50, "BOS": 40}, False, "3:25 - 3rd", {})), \
+                patch.object(G, "board_value", lambda p, d: (5, None)), patch.object(G, "board_prop", lambda p, d: "lost" if p["line"] < 5 else "won"):
+            out = G.live(path, get=lambda u: {})
+            head = G.brief(path, get=lambda u: {})[0]
+        self.assertTrue(out[0].startswith("PAST  Murray: Under 3.5 Points -- 3:25 - 3rd: 5 of 3.5 -- already over"), out[0])
+        self.assertTrue(out[1].startswith("OPEN  Murray: Under 30.5 Points"), out[1])
+        self.assertIn("(1 under(s) already past the line)", head)
+        self.assertTrue(G._under_prop(dict(label="X: Under 2.5 Assists")))
+        self.assertEqual(G.pace("3:25 - 3rd: 5 of 14.5", "nba", under=True), "on pace for 7")
+        self.assertEqual(G.pace("3:25 - 3rd: 15 of 15.5", "nba", under=True), "on pace for 22 -- over the line")
+        self.assertEqual(G.pace("3:25 - 3rd: 5 of 14.5", "nba"), "on pace for 7 -- behind")
+        self.assertFalse(G._under_prop(dict(label="X: 3+ Assists", line_text="3+")))
+
     def test_slate_adds_the_short_ticket_result(self):
         import json
         import tempfile

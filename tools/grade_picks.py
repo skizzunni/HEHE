@@ -529,7 +529,7 @@ PERIODS = {"nfl": (4, 15), "ncaaf": (4, 15), "nba": (4, 12), "wnba": (4, 10), "n
 ORD = {"1st": 1, "2nd": 2, "3rd": 3, "4th": 4}
 
 
-def pace(clock, lg):
+def pace(clock, lg, under=False):
     """'on pace for 22' from a live line '0:06 - 2nd: 11 of 15' -- the stat
     scaled to a full game at the current rate (2026-11-26: at half time a leg
     at 11 of 15 says nothing about whether it is on track). A rate, not a
@@ -550,6 +550,8 @@ def pace(clock, lg):
         return ""
     v, need = float(m.group(4)), float(m.group(5))
     proj = v * total / elapsed
+    if under:   # 2026-12-16: Avdija u14.5 at 5 read 'on pace for 7 -- behind' -- for an under, low is good
+        return f"on pace for {proj:.0f}" + (" -- over the line" if proj > need else "")
     return f"on pace for {proj:.0f}" + (" -- behind" if proj < need else "")
 
 
@@ -585,7 +587,9 @@ def brief(path, get=None):
         # only an open leg has a clock; a settled leg's tail is the label's own note
         # (2026-11-25: Gafford's "caution: reached it in 6 of his last 10" showed after WON)
         clock = tail.split(" -- ")[-1] if tail and state in ("OPEN", "REACHED") else ""
-        pc = pace(clock, p.get("lg")) if state == "OPEN" else ""
+        if state == "PAST":
+            clock = tail.split(" -- already over")[0].split(" -- ")[-1]
+        pc = pace(clock, p.get("lg"), under=_under_prop(p)) if state == "OPEN" else ""
         out.append(f"{state:5} {short(p)}" + (f" -- {clock}" if clock else "") + (f" ({pc})" if pc else ""))
     if waiting:
         out.append(f"({waiting} not started yet)")
@@ -593,7 +597,8 @@ def brief(path, get=None):
     won, lost, push = states.count("WON"), states.count("LOST"), states.count("PUSH")
     reached = states.count("REACHED")
     head = (f"{won} won, {lost} lost" + (f", {push} void" if push else "") + f", {len(rows) - won - lost - push} still open"
-            + (f" ({reached} reached, settles at the final)" if reached else ""))
+            + (f" ({reached} reached, settles at the final)" if reached else "")
+            + (f" ({states.count('PAST')} under(s) already past the line)" if "PAST" in states else ""))
     gone = dropped_count(path)
     if gone:
         head += f" ({gone} dropped before tip, not counted)"
@@ -717,6 +722,12 @@ def band_split(path, get=None):
     return f"  safest bands {fmt(cell[True])}, the rest {fmt(cell[False])}"
 
 
+def _under_prop(p):
+    side = str(p.get("side") or "").lower()
+    lt = str(p.get("line_text") or "").strip().lower()
+    return side == "under" or lt.startswith("u") or " under " in f" {str(p.get('label') or '').lower()} "
+
+
 def live(path, get=None):
     """One line per pick: WON/LOST/PUSH when final, else the clock and where it stands."""
     out = []
@@ -731,7 +742,11 @@ def live(path, get=None):
             have = "not in the box score yet" if v is None else f"{v:g} of {p['line']:g}"
             # reached mid-game is not won: a stat can be corrected before the
             # final (2026-11-24 Suggs 5 -> 4; 2026-11-25 Klay showed WON in the 1st)
-            out.append(f"{'REACHED' if r == 'won' else 'OPEN':5} {p.get('label') or p} -- {clock}: {have}")
+            state = 'REACHED' if r == 'won' else 'OPEN'
+            # 2026-12-16: Morant u3.5 rebounds read 'OPEN ... 7 of 3.5' in the 3rd -- an under already past its line is gone
+            if state == 'OPEN' and v is not None and _under_prop(p) and isinstance(p.get("line"), (int, float)) and v > p["line"]:
+                state, have = 'PAST', have + " -- already over the line, lost unless a stat correction takes it back"
+            out.append(f"{state:5} {p.get('label') or p} -- {clock}: {have}")
             continue
         tail = "" if r != "open" else f" -- {clock}: {standing(p, scores)}{pace_note(p, scores, clock)}" if scores and any(scores.values()) else f" -- {clock or 'not started'}"
         out.append(f"{r.upper():5} {p.get('label') or p}{tail}")
