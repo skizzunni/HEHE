@@ -247,6 +247,12 @@ class CommittedScriptsTest(unittest.TestCase):
     """The committed data/scripts.json is what the Scripts tab reads: a bad
     hand edit or a half-written file would blank the tab (2026-12-03: the
     user asked "where is the script posted"). Check the shape the page uses."""
+    def test_page_shows_the_record_when_every_ticket_lost(self):
+        """Dec 16: with no ticket left on the tab the page returned before the record (Dec 15 lost both)."""
+        page = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "board.html")).read()
+        i = page.index("if(SCRERR !== null || !(SCR.tickets || []).length){")
+        self.assertIn("scrRecord(SCR)", page[i:page.index("return;", i)])
+
     def test_committed_file_has_the_shape_the_page_reads(self):
         path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "scripts.json")
         if not os.path.exists(path):
@@ -257,8 +263,8 @@ class CommittedScriptsTest(unittest.TestCase):
         if d.get("none"):   # a no-ticket day: no tickets, a plain reason (rule 35)
             self.assertEqual(d["tickets"], [])
             self.assertIsInstance(d["none"], str)
-        else:
-            self.assertTrue(d["tickets"])
+        elif not d["tickets"]:   # every ticket settled lost (they come off, Dec 7): the record must say how
+            self.assertTrue(any(str(x).startswith(d["day"]) for x in d["record"]), d["record"])
         for t in d["tickets"]:
             self.assertIn(t["result"], ("cashed", "lost", "open"))
             self.assertTrue(t["legs"])

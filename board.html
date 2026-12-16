@@ -3958,7 +3958,9 @@ function drawScripts(){
     return;
   }
   if(SCRERR !== null || !(SCR.tickets || []).length){
-    panel.innerHTML = '<p class="empty">' + (SCRERR === null && SCR && SCR.day ? 'No open script tickets.' : 'No script tickets posted yet today.') + '</p>';
+    // Dec 16: a day whose tickets all lost (they come off, Dec 7) still shows the record and the misses
+    panel.innerHTML = '<p class="empty">' + (SCRERR === null && SCR && SCR.day ? 'No open script tickets (' + esc(SCR.day) + '&rsquo;s tickets are settled; how they finished is in the record below).' : 'No script tickets posted yet today.') + '</p>'
+      + (SCRERR === null && SCR ? scrRecord(SCR) : '');
     return;
   }
   // today's month-day in New York, the scripts' day ("12-03"): an older day is
@@ -4025,11 +4027,14 @@ function drawScripts(){
       + (t.pays_now ? ' (about ' + esc(t.pays_now) + 'x at the prices now)' : '') + (t.result === "cashed" ? ' &mdash; CASHED' : t.result === "lost" ? ' &mdash; lost' : '')
       + '.</p>' + (t.result === "open" ? '<p><button class="copylegs" data-i="' + SCR.tickets.indexOf(t)
         + '">Copy legs</button></p>' : '') + '</div></div>').join("")
-    + ((SCR.record || []).length ? '<div class="sect"><h2>Script record</h2><p class="note">'
-      + SCR.record.map(esc).join("<br>") + '</p></div>' : '')
-    + ((SCR.misses || []).length ? '<div class="sect"><h2>Where legs keep missing</h2><p class="note">'
+    + scrRecord(SCR);
+}
+function scrRecord(S){
+  return ((S.record || []).length ? '<div class="sect"><h2>Script record</h2><p class="note">'
+      + S.record.map(esc).join("<br>") + '</p></div>' : '')
+    + ((S.misses || []).length ? '<div class="sect"><h2>Where legs keep missing</h2><p class="note">'
       + 'Every lost leg on the saved tickets, from the loss log (LOSSES.md).<br>'
-      + SCR.misses.map(esc).join("<br>") + '</p></div>' : '');
+      + S.misses.map(esc).join("<br>") + '</p></div>' : '');
 }
 
 // ---------------------------------------------------------------- bot view
