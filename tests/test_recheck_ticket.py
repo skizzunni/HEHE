@@ -557,6 +557,17 @@ class NflQb(unittest.TestCase):
         self.assertIn("its own QB Joe Burrow (CIN) is Questionable", out[0][1])
         self.assertIn("the other side's QB", out[1][1])
 
+    def test_off_slate_ticket_says_so(self):
+        """Dec 16 audit D: the Dec 15 slip re-checked on Dec 16 read every prop as 'pulled at FanDuel'."""
+        legs = [dict(lg="nba", id="401910116", label="Ja Morant: Under 3.5 Rebounds")]
+        today = [dict(id="401910200", home_name="Orlando Magic", away_name="Cleveland Cavaliers")]
+        self.assertIn("nothing to re-check", R.off_slate(legs, today, "2026-12-16"))
+        self.assertEqual(R.off_slate(legs, today + [dict(id="401910116")], "2026-12-15"), "")
+        self.assertEqual(R.off_slate(legs, [], "2026-12-16"), "")          # no slate read: say nothing
+        rep = {"not_submitted": [("12/16/2026", "x", "Cleveland Cavaliers")]}
+        self.assertEqual(R.unsubmitted(rep, "12/16/2026", legs, today), [])
+        self.assertEqual(R.unsubmitted(rep, "12/16/2026", [dict(lg="nba", id="401910200")], today), ["Cleveland Cavaliers"])
+
     def test_final_game_not_flagged(self):
         # Dec 15 audit D: after MNF it still said 'wait for the inactive list'
         S = {"header": {"competitions": [{"status": {"type": {"state": "post"}}}]},

@@ -421,7 +421,19 @@ def unsubmitted(rep, mmdd, legs, rows):
     leg affected' would be false comfort (2026-11-24)."""
     ids = {str(L.get("id")) for L in legs if L.get("lg") == "nba"}
     names = {n for r in rows or [] if str(r.get("id")) in ids for n in (r.get("home_name"), r.get("away_name")) if n}
+    if ids and rows and not names:
+        return []     # Dec 16 audit D: games not on this slate listed every team that had not filed (CLE, SA)
     return sorted({t for d, _, t in rep.get("not_submitted") or [] if d == mmdd and (not names or t in names)})
+
+
+def off_slate(legs, rows, day):
+    """A plain line when none of the ticket's games is on the day's slate, else ''. Dec 16 audit D: re-checking
+    the Dec 15 slip with today's date said all four props were 'pulled at FanDuel' -- the game was over."""
+    ids = {str(L.get("id")) for L in legs if L.get("id")}
+    if not ids or not rows or ids & {str(r.get("id")) for r in rows}:
+        return ""
+    return (f"None of this ticket's games is on {day}'s slate (already played, or another day) -- nothing to "
+            "re-check; pass the ticket's own date")
 
 
 def text(flags, asof=None, pending=(), leagues=None):
@@ -626,6 +638,9 @@ def main(path, day, final=False):
         import build_ticket as B
         import slate_sheet
         rows = slate_sheet.main(day)
+        gone = off_slate(legs, rows, day)
+        if gone:
+            return gone
         pg = B._fd_props(rows)
         current = {(p["name"], p.get("market"), str(p.get("line"))): p.get("price") for g in pg for p in g["props"]}
         starts = {str(r.get("id")): r.get("start") for r in rows}
