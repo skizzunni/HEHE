@@ -1028,7 +1028,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
             if blocked:
                 print(f"## {g.get('match')} ({lg}): 0 candidate(s) -- {note}")
                 continue
-        passed, seen = [], 0
+        passed, seen, todo = [], 0, []
         for p in g.get("props") or []:
             if who and str(p.get("name") or "").lower() != who:
                 continue
@@ -1045,7 +1045,13 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                 team = g["teams"].get(PL.norm_name(L["player"]))
                 if team:
                     L["team"] = team
-            why = check(L, report, summary)
+            todo.append(L)
+        # Dec 16 hourly: one game log at a time, the 10:55 props run reached 3 of 11 NBA games in 500 s -- the
+        # checks are independent network reads, so they run side by side; results keep the listed order
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(min(8, max(1, len(todo)))) as ex:
+            whys = list(ex.map(lambda L: check(L, report, summary), todo))
+        for L, why in zip(todo, whys):
             if not why:
                 nt = " (team unknown: blowout check not run -- save team before send)" \
                     if lg == "nba" and not L.get("team") else ""
