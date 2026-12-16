@@ -46242,11 +46242,12 @@
    "match": "Winnipeg Jets at St. Louis Blues",
    "p": 0.969,
    "p_model": 0.9663,
+   "score": "Winnipeg Jets 2 - St. Louis Blues 1",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892938|Over 2.5 goals": {
    "away": "Seattle Kraken",
@@ -46258,11 +46259,12 @@
    "match": "Seattle Kraken at Nashville Predators",
    "p": 0.9695,
    "p_model": 0.9668,
+   "score": "Seattle Kraken 8 - Nashville Predators 2",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892938|Under 9.5 goals": {
    "away": "Seattle Kraken",
@@ -46274,11 +46276,12 @@
    "match": "Seattle Kraken at Nashville Predators",
    "p": 0.906,
    "p_model": 0.8978,
+   "score": "Seattle Kraken 8 - Nashville Predators 2",
    "spec": {
     "line": 9.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "lost"
   },
   "nhl:401892939|Over 2.5 goals": {
    "away": "Toronto Maple Leafs",
@@ -46290,11 +46293,12 @@
    "match": "Toronto Maple Leafs at Minnesota Wild",
    "p": 0.9623,
    "p_model": 0.959,
+   "score": "Toronto Maple Leafs 2 - Minnesota Wild 3",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892939|Under 9.5 goals": {
    "away": "Toronto Maple Leafs",
@@ -46306,11 +46310,12 @@
    "match": "Toronto Maple Leafs at Minnesota Wild",
    "p": 0.9248,
    "p_model": 0.9182,
+   "score": "Toronto Maple Leafs 2 - Minnesota Wild 3",
    "spec": {
     "line": 9.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892940|Over 2.5 goals": {
    "away": "New York Islanders",
@@ -78028,7 +78033,7 @@
    "logged": "2026-12-15T00:04",
    "n": 3,
    "prob": 0.7337,
-   "status": "open"
+   "status": "lost"
   },
   "20261215:4:0": {
    "fair": 1.29,
@@ -78067,7 +78072,7 @@
    "logged": "2026-12-15T00:04",
    "n": 4,
    "prob": 0.7573,
-   "status": "open"
+   "status": "void"
   },
   "20261215:6:0": {
    "fair": 1.28,
@@ -78082,7 +78087,7 @@
    "logged": "2026-12-15T00:04",
    "n": 6,
    "prob": 0.78,
-   "status": "open"
+   "status": "won"
   },
   "20261215:6:1": {
    "fair": 1.25,
@@ -78163,7 +78168,7 @@
    "logged": "2026-12-15T00:04",
    "n": 8,
    "prob": 0.7259,
-   "status": "open"
+   "status": "won"
   }
  }
 }
