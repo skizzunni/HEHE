@@ -11828,6 +11828,23 @@
    "tip": "7:30 PM",
    "venue": "FanDuel"
   },
+  "nba:401910123|away|FanDuel": {
+   "dec": 2.3,
+   "ev": 0.0344,
+   "fair": 0.4497,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910123",
+   "kind": "value",
+   "league": "nba",
+   "match": "SA @ TOR",
+   "price": "+130",
+   "seen": "2026-12-16T18:31:29+00:00",
+   "side": "away",
+   "start": "2026-12-17T00:30Z",
+   "team": "San Antonio Spurs",
+   "tip": "7:30 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910123|home|FanDuel": {
    "dec": 1.7937,
    "ev": 0.0116,
@@ -31278,6 +31295,26 @@
    "payout": 2.62,
    "prob": 0.3871,
    "seen": "2026-12-16T17:40:21+00:00",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910123:away": {
+   "ev": 0.0343,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0344,
+     "fair": 0.4497,
+     "id": "nba:401910123",
+     "price": "+130",
+     "side": "away",
+     "spec": null,
+     "team": "San Antonio Spurs"
+    }
+   ],
+   "payout": 2.3,
+   "prob": 0.4497,
+   "seen": "2026-12-16T18:31:29+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
