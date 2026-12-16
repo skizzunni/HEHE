@@ -11755,6 +11755,23 @@
    "tip": "7:00 PM",
    "venue": "FanDuel"
   },
+  "nba:401910124|away|FanDuel": {
+   "dec": 2.16,
+   "ev": 0.0177,
+   "fair": 0.4711,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910124",
+   "kind": "value",
+   "league": "nba",
+   "match": "UTAH @ CHI",
+   "price": "+116",
+   "seen": "2026-12-16T12:30:11+00:00",
+   "side": "away",
+   "start": "2026-12-17T01:00Z",
+   "team": "Utah Jazz",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910124|{\"line\": 1.5, \"t\": \"spread\", \"team\": \"Utah Jazz\"}|Kalshi": {
    "dec": 2.0101,
    "dk": "-113",
@@ -30907,6 +30924,26 @@
    "prob": 0.3039,
    "seen": "2026-12-14T05:11:14+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910124:away": {
+   "ev": 0.0176,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0177,
+     "fair": 0.4711,
+     "id": "nba:401910124",
+     "price": "+116",
+     "side": "away",
+     "spec": null,
+     "team": "Utah Jazz"
+    }
+   ],
+   "payout": 2.16,
+   "prob": 0.4711,
+   "seen": "2026-12-16T12:30:11+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
