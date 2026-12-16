@@ -11825,6 +11825,62 @@
    "tip": "8:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910127|away|FanDuel": {
+   "dec": 7.1,
+   "ev": 0.0334,
+   "fair": 0.1456,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910127",
+   "kind": "value",
+   "league": "nba",
+   "match": "SAC @ OKC",
+   "price": "+610",
+   "seen": "2026-12-16T06:50:37+00:00",
+   "side": "away",
+   "start": "2026-12-17T01:00Z",
+   "team": "Sacramento Kings",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401910127|home|Kalshi": {
+   "dec": 1.1641,
+   "ev": 0.0168,
+   "fair": 0.8735,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910127",
+   "kind": "value",
+   "league": "nba",
+   "match": "SAC @ OKC",
+   "price": "-609",
+   "seen": "2026-12-16T06:50:37+00:00",
+   "side": "home",
+   "start": "2026-12-17T01:00Z",
+   "team": "Oklahoma City Thunder",
+   "tip": "8:00 PM",
+   "venue": "Kalshi"
+  },
+  "nba:401910127|sure": {
+   "id": "nba:401910127",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "+610",
+     "stake_share": 0.1409,
+     "team": "Sacramento Kings",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "-609",
+     "stake_share": 0.8591,
+     "team": "Oklahoma City Thunder",
+     "venue": "Kalshi"
+    }
+   ],
+   "match": "SAC @ OKC",
+   "profit": 0.0001,
+   "seen": "2026-12-16T06:50:37+00:00"
+  },
   "nba:401910129|{\"line\": 223.5, \"t\": \"under\"}|Kalshi": {
    "dec": 2.0101,
    "dk": "-114",
@@ -30851,6 +30907,26 @@
    "prob": 0.3039,
    "seen": "2026-12-14T05:11:14+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910127:away": {
+   "ev": 0.0338,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0334,
+     "fair": 0.1456,
+     "id": "nba:401910127",
+     "price": "+610",
+     "side": "away",
+     "spec": null,
+     "team": "Sacramento Kings"
+    }
+   ],
+   "payout": 7.1,
+   "prob": 0.1456,
+   "seen": "2026-12-16T06:50:37+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
