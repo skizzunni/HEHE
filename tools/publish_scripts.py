@@ -710,6 +710,41 @@ def none_day(folder, reason, prev_path=None, now=None):
             "record": prev.get("record") or [], "injuries": None, "misses": []}
 
 
+LEG_LOG = os.path.join(os.path.dirname(HERE), "data", "script_legs.json")
+LOG_KEYS = ("lg", "id", "kind", "team", "player", "market", "line", "line_text", "side", "price")
+
+
+def log_legs(folder, day, path=LEG_LOG, grade=None):
+    """Append every settled leg of the day's sent tickets to data/script_legs.json, one row per leg, keyed by
+    day + file + label so a re-run replaces, never doubles. 2026-12-16 audit A: lost tickets come off the tab
+    (Dec 7) and work/ is gone in a new container, so the graded-leg history kept only winning legs and the
+    loss-pattern audit had nothing to read. Returns the number of rows written for the day."""
+    try:
+        rows = json.load(open(path))
+    except (OSError, ValueError):
+        rows = []
+    new = []
+    for name in current(folder):
+        f = os.path.join(folder, name)
+        if not os.path.exists(f):
+            continue
+        legs = _legs_of(json.load(open(f)))
+        res = results(f, grade)
+        if not res or len(res) != len(legs):
+            continue
+        for L, r in zip(legs, res):
+            if r in ("won", "lost", "push") and isinstance(L, dict):
+                new.append(dict({k: L[k] for k in LOG_KEYS if L.get(k) not in (None, "")},
+                                day=day, file=name, label=L.get("label", "?"), result=r))
+    if not new:
+        return 0
+    keys = {(x["day"], x["file"], x["label"]) for x in new}
+    rows = [x for x in rows if (x.get("day"), x.get("file"), x.get("label")) not in keys] + new
+    rows.sort(key=lambda x: (x.get("day", ""), x.get("file", "")))
+    json.dump(rows, open(path, "w"), indent=0)
+    return len(new)
+
+
 def main(argv):
     if "--live" in argv:                       # the board build: python3 publish_scripts.py --live IN --out OUT
         src = argv[argv.index("--live") + 1]
@@ -748,6 +783,10 @@ def main(argv):
         d["misses"] = prev["misses"]          # no saved tickets graded here: keep the last loss tally
     json.dump(d, open(out, "w"), indent=1)
     print(f"wrote {out}: {len(d['tickets'])} script tickets for {d['day']}")
+    if "--out" not in argv:                    # the real publish keeps the graded-leg log; a test --out does not
+        n = log_legs(folder, d["day"])
+        if n:
+            print(f"logged {n} settled leg(s) to {LEG_LOG}")
     return d
 
 

@@ -468,5 +468,25 @@ class MergeRecordTest(unittest.TestCase):
         self.assertEqual(P.merge_record([], []), [])
 
 
+
+class LegLogTest(unittest.TestCase):
+    """2026-12-16 audit A: settled legs go to a durable log, lost ones included, re-runs replace."""
+
+    def test_log_keeps_lost_legs_and_replaces_on_rerun(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        legs = [dict(lg="nhl", id="1", kind="ml", team="NJ", label="New Jersey Devils ML -250", price="-250"),
+                dict(lg="nhl", id="2", kind="ml", team="MIN", label="Minnesota Wild ML -192", price="-192")]
+        json.dump(legs, open(os.path.join(d, "ticket_script.json"), "w"))
+        log = os.path.join(d, "log.json")
+        grade = lambda p: (None, ["lost", "won"])
+        self.assertEqual(P.log_legs(d, "12-15", path=log, grade=grade), 2)
+        self.assertEqual(P.log_legs(d, "12-15", path=log, grade=grade), 2)
+        rows = json.load(open(log))
+        self.assertEqual(len(rows), 2)                                   # replaced, not doubled
+        self.assertEqual([r["result"] for r in rows], ["lost", "won"])
+        self.assertEqual(rows[0]["team"], "NJ")
+        self.assertEqual(P.log_legs(d, "12-15", path=log, grade=lambda p: (None, ["open", "open"])), 0)
+
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,8 @@ __pycache__/
 !data/both_sides.json
 # The day's script tickets for the site's Scripts tab (tools/publish_scripts.py, 2026-12-03).
 !data/scripts.json
+# Every settled leg of the sent tickets, lost ones included (2026-12-16 audit A).
+!data/script_legs.json
 # Every day's locks and how they settled.
 !locks.json
 # graded lottery tickets
