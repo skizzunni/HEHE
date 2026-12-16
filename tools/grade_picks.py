@@ -609,7 +609,9 @@ NAMES = {"ticket.json": "ticket", "ticket_2x.json": "2x combo", "ticket_ladder.j
          "ticket_script_pra.json": "script ticket, Pts + Reb + Ast", "ticket_script_core.json": "script ticket, core 4",
          "ticket_script_all.json": "script ticket, all games",
          "ticket_script_game.json": "one-game script", "ticket_script_game_big.json": "one-game script, big",
-         "ticket_script_game_all.json": "script ticket, all games (points)"}
+         "ticket_script_game_all.json": "script ticket, all games (points)",
+         # 2026-12-16 audit E: slip B (the 5-9 leg same-game long shot) was never in the --slate record
+         "sgp_long.json": "slip B (long shot)"}
 
 
 def slate(folder, get=None):
@@ -619,7 +621,7 @@ def slate(folder, get=None):
     import glob
     get = _once(get)
     out = []
-    files = sorted(glob.glob(os.path.join(folder, "ticket*.json")),
+    files = sorted(glob.glob(os.path.join(folder, "ticket*.json")) + glob.glob(os.path.join(folder, "sgp*.json")),
                    key=lambda f: (os.path.basename(f) not in NAMES, list(NAMES).index(os.path.basename(f))
                                   if os.path.basename(f) in NAMES else 0, f))
     for f in files:

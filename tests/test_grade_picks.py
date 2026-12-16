@@ -148,6 +148,19 @@ class PropTest(unittest.TestCase):
                                  " (pays about 1.20x at the saved prices)")
         self.assertEqual(len(out), 4)                                            # no lost line when all won
 
+    def test_slate_includes_slip_b(self):
+        """2026-12-16 audit E: sgp_long.json (slip B) was left out of --slate, so its losses had no end-of-night line."""
+        import json
+        import tempfile
+        d = tempfile.mkdtemp()
+        leg = dict(label="k", id="1", lg="nba", kind="prop", player="Keegan Murray", stat="PTS", line=5, price=-500)
+        json.dump([leg], open(os.path.join(d, "ticket_script.json"), "w"))
+        json.dump([leg, dict(leg, label="r", stat="REB", line=50)], open(os.path.join(d, "sgp_long.json"), "w"))
+        out = G.slate(d, get=lambda u: BOX_DONE)
+        self.assertTrue(out[0].startswith("script ticket, 1 legs"), out)
+        self.assertIn("slip B (long shot), 2 legs: 1 won, 1 lost, 0 still open", out)
+        self.assertTrue(out[-1].startswith("  lost: "), out)
+
     def test_slate_adds_the_short_ticket_result(self):
         import json
         import tempfile
