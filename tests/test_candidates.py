@@ -43,6 +43,35 @@ class MainTest(unittest.TestCase):
         self.assertIn("2 of 4 props", out)
 
 
+class ParallelChecksTest(unittest.TestCase):
+    def test_checks_run_side_by_side_and_keep_each_result(self):
+        """Dec 16 hourly: the per-leg checks run in a thread pool; a slow leg must not swap results."""
+        import threading
+        import time
+        names = [f"Player {i}" for i in range(12)]
+        g = [{"id": "nba:1", "match": "A @ B", "props": [
+            {"name": n, "market": "Points", "line": "10+", "price": "-250"} for n in names]}]
+        live, peak = [0], [0]
+        lock = threading.Lock()
+
+        def report(lg, name, stat, line, price, under):
+            with lock:
+                live[0] += 1
+                peak[0] = max(peak[0], live[0])
+            time.sleep(0.05 if name.endswith("1") else 0.01)
+            with lock:
+                live[0] -= 1
+            return f"{name} -- SHORT: last 10 below the price" if int(name.split()[1]) % 2 else f"{name} ok"
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            C.main(["candidates.py", "2026-12-07"], lambda d: g, report, lambda lg, gid: {"injuries": []})
+        out = buf.getvalue()
+        self.assertGreater(peak[0], 1)                                  # more than one check at a time
+        for i, n in enumerate(names):
+            (self.assertNotIn if i % 2 else self.assertIn)(f"{n}: 10+ Points", out)
+        self.assertIn("6 of 12 props", out)
+
+
 class RosterTest(unittest.TestCase):
     def test_off_roster_and_blowout(self):
         g = [{"id": "nba:1", "match": "SAC @ OKC", "teams": {"shai gilgeous-alexander": "OKC", "zach lavine": "SAC"},
