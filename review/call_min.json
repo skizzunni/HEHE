@@ -1,85 +1,95 @@
 {
- "cutoffs": {},
+ "cutoffs": {
+  "soccer": 0.7
+ },
  "detail": {
   "nba": {
-   "all_hit": 60.5,
+   "all_hit": 60.7,
    "cutoff": null,
-   "games": 43,
+   "games": 61,
    "note": "fewer than 150 graded picks in the window",
    "tested": false,
    "window": [
-    "2026-11-18",
-    "2026-12-01"
+    "2026-12-02",
+    "2026-12-15"
    ]
   },
   "ncaab": {
-   "all_hit": 75.0,
+   "all_hit": 71.2,
    "cutoff": null,
-   "games": 24,
+   "games": 66,
    "note": "fewer than 150 graded picks in the window",
    "tested": false,
    "window": [
-    "2026-11-18",
-    "2026-12-01"
+    "2026-12-02",
+    "2026-12-15"
    ]
   },
   "ncaaf": {
-   "all_hit": 71.9,
+   "all_hit": 75.0,
    "cutoff": null,
-   "games": 64,
+   "games": 12,
    "note": "fewer than 150 graded picks in the window",
    "tested": false,
    "window": [
-    "2026-11-18",
-    "2026-12-01"
+    "2026-12-02",
+    "2026-12-15"
    ]
   },
   "nfl": {
-   "all_hit": 69.2,
+   "all_hit": 62.1,
    "cutoff": null,
-   "games": 13,
+   "games": 29,
    "note": "fewer than 150 graded picks in the window",
    "tested": false,
    "window": [
-    "2026-11-18",
-    "2026-12-01"
+    "2026-12-02",
+    "2026-12-15"
    ]
   },
   "nhl": {
-   "all_hit": 60.0,
+   "all_hit": 68.4,
    "cutoff": null,
-   "games": 40,
+   "games": 98,
    "note": "fewer than 150 graded picks in the window",
    "tested": false,
    "window": [
-    "2026-11-18",
-    "2026-12-01"
+    "2026-12-02",
+    "2026-12-15"
    ]
   },
   "soccer": {
-   "all_hit": 66.4,
-   "cutoff": null,
-   "games": 214,
-   "note": "no cut-off reached the target with its Wilson bound",
+   "all_hit": 74.1,
+   "calls": 237,
+   "candidate": 0.7,
+   "cutoff": 0.7,
+   "games": 382,
+   "hit": 78.1,
+   "holm_threshold": 0.025,
+   "p": 0.020582308697051643,
    "tested": true,
+   "wilson95": [
+    72.4,
+    82.9
+   ],
    "window": [
-    "2026-11-18",
-    "2026-12-01"
+    "2026-12-02",
+    "2026-12-15"
    ]
   }
  },
- "frozen_from": "2026-12-02",
- "frozen_to": "2026-12-15",
+ "frozen_from": "2026-12-16",
+ "frozen_to": "2026-12-29",
  "holdout": {
-  "all_hit": 71.1,
-  "all_n": 648,
+  "all_hit": null,
+  "all_n": 0,
   "days": 0,
   "hit": null,
   "n": 0,
   "wilson95": null,
   "window": [
-   "2026-12-02",
-   "2026-12-15"
+   "2026-12-16",
+   "2026-12-29"
   ],
   "won": 0
  },
@@ -92,8 +102,7 @@
   "ncaab",
   "ncaaf",
   "nfl",
-  "nhl",
-  "soccer"
+  "nhl"
  ],
- "updated": "2026-12-15T23:58-05:00"
+ "updated": "2026-12-16T00:01-05:00"
 }
