@@ -571,6 +571,11 @@ class Rule48TagTest(unittest.TestCase):
         self.assertEqual(C.rule48_tag("nhl", None), "")
         self.assertIn("ROAD favourites split", C.rule48_tag("nhl", -220, home=False))
         self.assertIn("home 46/58", C.rule48_tag("nhl", -220, home=True))
+        # 2026-12-16 audit C: short favourites and college football past -149 are tagged, not blank
+        self.assertIn("NHL favourites -101..-185 went 84/154", C.rule48_tag("nhl", -154, home=True))
+        self.assertIn("NFL favourites -101..-185", C.rule48_tag("nfl", -130))
+        self.assertIn("past -149", C.rule48_tag("ncaaf", -192))
+        self.assertEqual(C.rule48_tag("nhl", -450), "")
 
 
 class CollegeAliasDec13Test(unittest.TestCase):

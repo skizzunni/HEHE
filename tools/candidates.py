@@ -567,7 +567,17 @@ def rule48_tag(lg, p, home=None):
         return " (NFL -250..-399: not a rule-48 group -- 15/20 board picks, level with the price; needs a game reason)"
     if lg in ("nba", "ncaab"):
         return " (not a rule-48 group: these favourites did not beat their price -- needs a game reason)"
+    # 2026-12-16 audit C: PHI -154 / Fresno State -192 carried no band tag at all, so a short favourite read like a
+    # grouped one. README 2026-12-14 (ledger.json, median-date halves): -101..-185 flips or runs short in each league
+    if -185 <= p <= -101 and lg in SHORT_FAV:
+        return f" (not a rule-48 group: {lg.upper()} favourites -101..-185 {SHORT_FAV[lg]} -- needs a game reason)"
+    if lg == "ncaaf" and -399 <= p <= -150:
+        return " (not a rule-48 group: college football favourites past -149 have no band behind them -- needs a game reason)"
     return ""
+
+
+SHORT_FAV = {"nhl": "went 84/154 vs 88.9 then 107/178 vs 103.9 (flips)",
+             "nfl": "went 17/32 vs 18.7 then 21/36 vs 21.8 (short both)"}
 
 
 def backup_note(team, opp, flags, fav):
