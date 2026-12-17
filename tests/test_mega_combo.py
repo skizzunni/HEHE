@@ -52,5 +52,15 @@ class GateSavedTest(unittest.TestCase):
             raise ValueError("no file")
         self.assertIn("not run", M.gate_saved("/x/combo_c.json", gate=boom)[0])
 
+
+class KalshiLinesTest(unittest.TestCase):
+    def test_grouped_by_game(self):
+        best = [(1.0, "x", "DAL @ PHI", {"player": "Tyrese Maxey", "market": "Points", "line": 9.5}),
+                (0.96, "y", "ATL @ DEN", {"player": "Nikola Jokic", "market": "Points", "line": 14.5}),
+                (0.95, "z", "POR @ IND", {"player": "Donovan Clingan", "market": "Rebounds", "line": 5.5})]
+        self.assertEqual(M.kalshi_lines(best), ["Nikola Jokic 15+ points (ATL @ DEN)",
+                                                "Tyrese Maxey 10+ points (DAL @ PHI)",
+                                                "Donovan Clingan 6+ rebounds (POR @ IND)"])
+
 if __name__ == "__main__":
     unittest.main()

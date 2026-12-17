@@ -101,6 +101,19 @@ def pick(rows, cap, per=PER_GAME):
     return out
 
 
+def kalshi_lines(best):
+    """'Tyrese Maxey 10+ points (DAL @ PHI)' per leg, grouped by game -- the form the user taps into Kalshi's
+    Combo screen (rule 53: send slip C as a list)."""
+    rows = sorted(best, key=lambda r: r[2])
+    out = []
+    for r in rows:
+        leg = r[3] if len(r) > 3 and isinstance(r[3], dict) else {}
+        step = int(float(leg.get("line", 0)) + 0.5) if leg.get("line") is not None else None
+        what = f"{step}+ {str(leg.get('market', '')).lower()}" if step is not None else r[1]
+        out.append(f"{leg.get('player', '?')} {what} ({r[2]})")
+    return out
+
+
 def gate_saved(path, gate=None):
     """Dec 17 hourly: run send_gate on the saved slip C right away (injuries, blowout, low total, 3 a game)
     -- the build used to save it and send without the gate. send_gate knows slip C only by its name."""
@@ -143,6 +156,9 @@ def main(argv):
     print(f"   (each leg cleared about {HIT:.0%} walk-forward; all {len(best)} together about {HIT ** len(best):.0%})")
     for r in best:
         print("   " + r[1])
+    print("\nKalshi Combo list (tap in this order):")
+    for x in kalshi_lines(best):
+        print("   " + x)
     if "--save" in argv:
         # Dec 17 audit D: the build saves slip C as work/slate_X/combo_c.json, but the tool only printed
         # -- nothing for grade_picks / the leg log to grade
