@@ -79954,11 +79954,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Amen Thompson",
   "p": 0.8498,
   "p_fair": 0.8505,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910128|n:amen thompson|Points|10+": {
   "aid": null,
@@ -79970,11 +79972,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Amen Thompson",
   "p": 0.8528,
   "p_fair": 0.904,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910128|n:brayden burries|Assists|2+": {
   "aid": null,
@@ -79986,11 +79990,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Brayden Burries",
   "p": 0.7648,
   "p_fair": 0.7797,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nba:401910128|n:brayden burries|Pts + Ast|10+": {
   "aid": null,
@@ -80002,11 +80008,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Brayden Burries",
   "p": 0.8523,
   "p_fair": 0.9394,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nba:401910128|n:brayden burries|Reb + Ast|5+": {
   "aid": null,
@@ -80018,11 +80026,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Brayden Burries",
   "p": 0.8531,
   "p_fair": 0.9044,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 9.0
  },
  "nba:401910128|n:jabari smith|Points|5+": {
   "aid": null,
@@ -80033,11 +80043,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Jabari Smith",
   "p": 0.8726,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 14.0
  },
  "nba:401910128|n:jabari smith|Rebounds|4+": {
   "aid": null,
@@ -80049,11 +80061,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Jabari Smith",
   "p": 0.8519,
   "p_fair": 0.8856,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910128|n:kevin durant|Points|15+": {
   "aid": null,
@@ -80065,11 +80079,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Kevin Durant",
   "p": 0.8528,
   "p_fair": 0.8667,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 21.0
  },
  "nba:401910128|n:kevin durant|Pts + Ast|20+": {
   "aid": null,
@@ -80081,11 +80097,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Kevin Durant",
   "p": 0.8523,
   "p_fair": 0.8506,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nba:401910128|n:kyle kuzma|Reb + Ast|5+": {
   "aid": null,
@@ -80101,7 +80119,9 @@
   "p": 0.7544,
   "p_fair": 0.8103,
   "price": "-390",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910128|n:ousmane dieng|Assists|2+": {
   "aid": null,
@@ -80113,11 +80133,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Ousmane Dieng",
   "p": 0.8498,
   "p_fair": 0.8812,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910128|n:ryan rollins|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -80129,11 +80151,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Ryan Rollins",
   "p": 0.8465,
   "p_fair": 0.938,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 23.0
  },
  "nba:401910128|n:tyler herro|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -80145,11 +80169,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Tyler Herro",
   "p": 0.8595,
   "p_fair": 0.9277,
   "price": "-1200",
-  "status": "open"
+  "status": "lost",
+  "value": 18.0
  },
  "nba:401910129|n:austin reaves|Assists|4+": {
   "aid": null,
