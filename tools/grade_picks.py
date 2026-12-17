@@ -1084,12 +1084,18 @@ def watch_many(paths, emit=print, watch_fn=None):
     merge.flush_all()                  # every ticket done: print what is still waiting
 
 
+def slate_arg(argv):
+    """The slate folder from argv, with or without --slate."""
+    return [a for a in argv[1:] if a != "--slate"][0]
+
+
 if __name__ == "__main__":
     if "--watch" in sys.argv:
         watch_many([a for a in sys.argv[1:] if a != "--watch"], emit=lambda m: print(short_notes(m), flush=True))
         sys.exit(0)
-    if "--slate" in sys.argv:
-        print("\n".join(short_notes(x) for x in slate([a for a in sys.argv[1:] if a != "--slate"][0])))
+    # Dec 17 audit D: a slate folder passed without --slate crashed (IsADirectoryError) -- grade it as a slate
+    if "--slate" in sys.argv or (len(sys.argv) == 2 and os.path.isdir(sys.argv[1])):
+        print("\n".join(short_notes(x) for x in slate(slate_arg(sys.argv))))
         sys.exit(0)
     if "--brief" in sys.argv:
         print("\n".join(short_notes(x) for x in brief([a for a in sys.argv[1:] if a != "--brief"][0])))

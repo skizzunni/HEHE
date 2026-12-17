@@ -704,5 +704,11 @@ class PaceNoteTest(unittest.TestCase):
         self.assertEqual(G.pace_note({"kind": "under", "lg": "nba", "line": 220}, {"A": 4, "B": 2}, "Halftime"), "")
 
 
+
+class SlateArgTest(unittest.TestCase):
+    def test_folder_with_or_without_flag(self):
+        self.assertEqual(G.slate_arg(["x", "work/slate_dec16"]), "work/slate_dec16")
+        self.assertEqual(G.slate_arg(["x", "--slate", "work/slate_dec16"]), "work/slate_dec16")
+
 if __name__ == "__main__":
     unittest.main()
