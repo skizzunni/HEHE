@@ -17,7 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 
-ORDER = ("ticket_script.json", "sgp_long.json", "ticket_script_v2.json", "ticket_script_big.json", "ticket_script_big_v2.json",
+ORDER = ("ticket_script.json", "sgp_long.json", "combo_c.json", "ticket_script_v2.json", "ticket_script_big.json", "ticket_script_big_v2.json",
          "ticket_script_big_v3.json",
          # 2026-12-06: window tickets, each bet ~20 min before its games start
          "ticket_script_1pm.json", "ticket_script_1pm_v2.json", "ticket_script_4pm.json", "ticket_script_4pm_v2.json",
@@ -29,6 +29,8 @@ ORDER = ("ticket_script.json", "sgp_long.json", "ticket_script_v2.json", "ticket
          # the old single-game build is saved as ticket_script_game*.json
          "ticket_script_game.json", "ticket_script_game_big.json", "ticket_script_game_all.json")
 NAMES = {"ticket_script.json": "Script ticket",
+         # rule 53 (Dec 17 hourly): slip C was sent in chat but never reached the Scripts tab or its record
+         "combo_c.json": "Slip C, many-leg combo (Kalshi)",
          # rule 45 (Dec 11 night): the daily big-payout same-game slip, posted next to the ticket
          "sgp_long.json": "Big-payout same-game slip (long shot)", "ticket_script_big.json": "Script ticket, big",
          # a pregame rebuild (rule 11) or a leg a new rule takes off: saved beside the original, never over it
@@ -458,7 +460,7 @@ def current(folder):
     pregame check -- a superseded ticket and its old Gambly link left on the Scripts tab could be
     bet by mistake)."""
     names = list(ORDER)
-    on_disk = sorted(f for f in os.listdir(folder) if re.fullmatch(r"(?:ticket_script|sgp_long)\w*_v\d+\.json", f)
+    on_disk = sorted(f for f in os.listdir(folder) if re.fullmatch(r"(?:ticket_script|sgp_long|combo_c)\w*_v\d+\.json", f)
                      # Dec 13: the user's own anytime-TD ticket (ticket_td8.json) had its Gambly link only in chat
                      or re.fullmatch(r"ticket_td\w*\.json", f)) \
         if os.path.isdir(folder) else []
@@ -696,6 +698,12 @@ def blocked(folder):
             # the list the user asked for (Dec 13: 8 anytime TDs, priced -120..-190 by their choice): the script
             # rules are not theirs to meet, but every leg must still grade
             b = ungradable(legs)
+            if b:
+                res[n] = b
+            continue
+        if n.startswith("combo_c"):
+            # slip C keeps its own limit (3 a game, rule 53), not ticket A's rules 13 / 49
+            b = send_gate.combo_flags(legs) + ungradable(legs)
             if b:
                 res[n] = b
             continue

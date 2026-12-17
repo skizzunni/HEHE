@@ -1,6 +1,6 @@
 {
  "day": "12-17",
- "built": "2026-12-17 20:38 UTC",
+ "built": "2026-12-17 21:56 UTC",
  "tickets": [
   {
    "name": "Script ticket",
@@ -192,6 +192,172 @@
    ],
    "gambly": "https://gambly.com/share-bet/y1EZip0Pwk-_7dzqjPCIqg",
    "gambly_at": "2026-12-17 20:38 UTC"
+  },
+  {
+   "name": "Slip C, many-leg combo (Kalshi)",
+   "game": "POR @ IND, Thu 7:00 PM ET, DAL @ PHI, Thu 7:00 PM ET, ATL @ DEN, Thu 9:00 PM ET",
+   "pays": "?",
+   "legs": [
+    {
+     "label": "Donovan Clingan: 6+ Rebounds",
+     "price": "",
+     "result": "",
+     "note": "",
+     "watch": {
+      "where": "BlazerVision",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910130/trail-blazers-pacers"
+     }
+    },
+    {
+     "label": "Tyrese Maxey: 10+ Points",
+     "price": "",
+     "result": "",
+     "note": "",
+     "watch": {
+      "where": "NBA TV \u00b7 KFAA-TV \u00b7 MavsTV",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910131/mavericks-76ers"
+     }
+    },
+    {
+     "label": "Pascal Siakam: 10+ Points",
+     "price": "",
+     "result": "",
+     "note": "",
+     "watch": {
+      "where": "BlazerVision",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910130/trail-blazers-pacers"
+     }
+    },
+    {
+     "label": "Nikola Jokic: 15+ Points",
+     "price": "",
+     "result": "",
+     "note": "",
+     "watch": {
+      "where": "",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910132/hawks-nuggets"
+     }
+    },
+    {
+     "label": "Jamal Murray: 10+ Points",
+     "price": "",
+     "result": "",
+     "note": "",
+     "watch": {
+      "where": "",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910132/hawks-nuggets"
+     }
+    },
+    {
+     "label": "LeBron James: 10+ Points",
+     "price": "",
+     "result": "",
+     "note": "",
+     "watch": {
+      "where": "NBA TV \u00b7 KFAA-TV \u00b7 MavsTV",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910131/mavericks-76ers"
+     }
+    },
+    {
+     "label": "Joel Embiid: 10+ Points",
+     "price": "",
+     "result": "",
+     "note": "",
+     "watch": {
+      "where": "NBA TV \u00b7 KFAA-TV \u00b7 MavsTV",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910131/mavericks-76ers"
+     }
+    }
+   ],
+   "result": "open",
+   "starts": "2026-12-18T00:00Z",
+   "split": "PHI 3, DEN 2, POR 1, IND 1",
+   "src": [
+    {
+     "lg": "nba",
+     "id": "401910130",
+     "kind": "prop",
+     "player": "Donovan Clingan",
+     "team": "POR",
+     "market": "Rebounds",
+     "line": 5.5,
+     "side": "over",
+     "line_text": "6+",
+     "label": "Donovan Clingan: 6+ Rebounds"
+    },
+    {
+     "lg": "nba",
+     "id": "401910131",
+     "kind": "prop",
+     "player": "Tyrese Maxey",
+     "team": "PHI",
+     "market": "Points",
+     "line": 9.5,
+     "side": "over",
+     "line_text": "10+",
+     "label": "Tyrese Maxey: 10+ Points"
+    },
+    {
+     "lg": "nba",
+     "id": "401910130",
+     "kind": "prop",
+     "player": "Pascal Siakam",
+     "team": "IND",
+     "market": "Points",
+     "line": 9.5,
+     "side": "over",
+     "line_text": "10+",
+     "label": "Pascal Siakam: 10+ Points"
+    },
+    {
+     "lg": "nba",
+     "id": "401910132",
+     "kind": "prop",
+     "player": "Nikola Jokic",
+     "team": "DEN",
+     "market": "Points",
+     "line": 14.5,
+     "side": "over",
+     "line_text": "15+",
+     "label": "Nikola Jokic: 15+ Points"
+    },
+    {
+     "lg": "nba",
+     "id": "401910132",
+     "kind": "prop",
+     "player": "Jamal Murray",
+     "team": "DEN",
+     "market": "Points",
+     "line": 9.5,
+     "side": "over",
+     "line_text": "10+",
+     "label": "Jamal Murray: 10+ Points"
+    },
+    {
+     "lg": "nba",
+     "id": "401910131",
+     "kind": "prop",
+     "player": "LeBron James",
+     "team": "PHI",
+     "market": "Points",
+     "line": 9.5,
+     "side": "over",
+     "line_text": "10+",
+     "label": "LeBron James: 10+ Points"
+    },
+    {
+     "lg": "nba",
+     "id": "401910131",
+     "kind": "prop",
+     "player": "Joel Embiid",
+     "team": "PHI",
+     "market": "Points",
+     "line": 9.5,
+     "side": "over",
+     "line_text": "10+",
+     "label": "Joel Embiid: 10+ Points"
+    }
+   ]
   }
  ],
  "record": [

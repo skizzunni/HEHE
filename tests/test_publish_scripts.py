@@ -500,5 +500,16 @@ class LegLogTest(unittest.TestCase):
         self.assertEqual(P.leg_tally(log + ".none"), "")
 
 
+
+class SlipCPublishTest(unittest.TestCase):
+    def test_combo_c_is_published_and_named(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        for n in ("ticket_script.json", "combo_c.json"):
+            with open(os.path.join(d, n), "w") as f:
+                f.write("[]")
+        self.assertIn("combo_c.json", P.current(d))
+        self.assertIn("Slip C", P.name_of("combo_c.json"))
+
 if __name__ == "__main__":
     unittest.main()
