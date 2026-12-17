@@ -376,6 +376,18 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-16, slip B (MIA@MEM): Miami ML -122 -- the script itself
+- **What we said:** Memphis without Jerome, Boozer, Lopez, GG Jackson, Saunders; Miami whole; "Memphis held down".
+- **What happened:** Memphis won 113-106 at home; Spencer had 11 assists (the Spencer entry above). 4 of 6 legs won (Edey, Mitchell, Wiggins, Grant).
+- **What broke:** the script ("Memphis held down") was taken from Memphis's missing players, but those absences were OLD (in the price for weeks: MEM +104 was close to even) and Memphis was 7-6 at home. Two legs (ML and an assists under) leaned on the same wrong script.
+- **What changes:** an OLD absence is not a script on its own (rule 42 spirit); slip B's team leg needs a reason from tonight -- NEW absence, rest, or matchup.
+
+### 2026-12-16, user's 10-leg combo (LAC@CHA, PHX@DET points): 5 of 10
+- **What we said:** checked leg by leg before the games; Allen, Diabate, Collins and Jenkins 15+ were called short (Allen and Diabate averages under 15); suggested lower steps.
+- **What happened:** CHA won 109-86 -- a blowout; Ingram (12 in 26 min) and Garland (10 in 23 min) sat the 4th; Allen 7, Diabate 10, Jenkins 14.
+- **What broke:** the LAC@CHA total was 210.5 with a -4.5 spread; four of the misses came from one low-total game that turned into a blowout and cut starters' minutes. Garland 15+ was on our own suggested list at 7 of 10.
+- **What changes:** rule 53 (slip C): legs at the 10-of-10 step only (Garland 10+, Siakam 10+, Mitchell 15+ all cleared); never stack 4+ points overs from one low-total game.
+
 ### 2026-12-16, slip B (MIA@MEM): Cam Spencer under 7.5 assists
 - **What we said:** under 7.5 in 20 of 27, 9 of last 10, avg 5.8; Memphis held down.
 - **What happened:** 8 assists with 6:34 left in the 4th (MEM led 94-90).
@@ -1131,3 +1143,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-16 21:40 ET: user's 34-leg Kalshi combo lost on Mitchell 20+ (18), Siakam 15+ (14), Garland 15+ (10); each one's 10-of-10 step (15+, 10+, 10+) cleared. Shipped tools/mega_combo.py (slip C, rule 53) and tests; Dec 17 run: 3 games, 9 legs.
 - 2026-12-16 21:55 ET hourly: validated slip C (README row): mega_combo steps cleared 92% next game in both halves (566 legs walk-forward); a 34-leg combo of them cashes ~6%, 9 legs ~47%. mega_combo now prints the combined chance and defaults to 10 legs.
 - 2026-12-16 22:10 ET: slip B lost on Spencer u7.5 assists (8; Ty Jerome out since Dec 10). Post-mortem; send_gate now notes an assists under next to an absent guard teammate whatever the absence date. Test.
+- 2026-12-16 22:55 ET hourly: post-mortems for slip B (4/6: MIA ML lost 106-113, Spencer 11 ast; the script came from OLD absences) and the user's 10-leg combo (5/10: LAC@CHA 109-86 blowout cut Ingram/Garland minutes). Ticket A: HOU won, PHI open.
