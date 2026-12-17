@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""NFL X+ steps a player cleared in every one of his last 8 games and 90%+ of the season -- the football
+version of ladder_lines / mega_combo (rule 53), for slip B and slip C props.
+
+    python3 tools/nfl_ladder.py <ESPN NFL game id> [--last 8]
+
+Dec 17 (user: "Put the NFL props on the long slip too"): SF @ LAC props were found with a one-off script;
+this keeps it. Not walk-forward tested for NFL yet -- the NBA version cleared 92% (README 2026-12-16).
+Injured (Out / Doubtful / Questionable) players are listed with their status so they can be left off."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prop_hits as P  # noqa: E402
+
+STEPS = {"receptions": (2, 3, 4, 5, 6, 7), "receivingYards": (15, 25, 40, 50, 60, 75),
+         "rushingYards": (25, 40, 50, 60, 75, 90), "passingYards": (150, 175, 200, 225, 250, 275)}
+POS = ("QB", "RB", "WR", "TE")
+
+
+def best(vals, steps, last=8, season=0.9):
+    """(step, season hits, games, average) for the highest step cleared in all of the last `last` games and
+    `season` of the season, or None. vals newest first."""
+    if len(vals) < last:
+        return None
+    out = None
+    for s in steps:
+        hs = sum(v >= s for v in vals)
+        if all(v >= s for v in vals[:last]) and hs / len(vals) >= season:
+            out = (s, hs, len(vals), sum(vals) / len(vals))
+    return out
+
+
+def game(gid, last=8, get=P._get):
+    d = get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={gid}")
+    hurt = {i["athlete"]["displayName"]: str(i.get("status")) for t in d.get("injuries", [])
+            for i in t.get("injuries", [])}
+    rows = []
+    for c in d["header"]["competitions"][0]["competitors"]:
+        tid, ab = c["team"]["id"], c["team"]["abbreviation"]
+        r = get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{tid}/roster")
+        for a in [a for g in r.get("athletes", []) for a in g.get("items", [])
+                  if (a.get("position") or {}).get("abbreviation") in POS]:
+            try:
+                log = get(f"https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{a['id']}/gamelog")
+            except Exception:
+                continue
+            got = []
+            for st, steps in STEPS.items():
+                try:
+                    v = [x for _, x in P.values(log, st)]
+                except KeyError:
+                    continue
+                b = best(v, steps, last)
+                if b:
+                    got.append(f"{st} {b[0]}+ (last {last} all, season {b[1]}/{b[2]}, avg {b[3]:.0f})")
+            if got:
+                tag = f" [{hurt[a['displayName']]}]" if a["displayName"] in hurt else ""
+                rows.append(f"{ab} {a['displayName']}{tag}: " + "; ".join(got))
+    return rows
+
+
+def main(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    last = int(argv[argv.index("--last") + 1]) if "--last" in argv else 8
+    for x in game(argv[1], last):
+        print(x)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
