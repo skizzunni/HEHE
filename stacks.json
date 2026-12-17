@@ -4492,6 +4492,22 @@
    },
    "status": "won"
   },
+  "cdr:401938083|Over 1.5 goals": {
+   "away": "Real Madrid",
+   "date": "2026-12-17",
+   "home": "Real \u00c1vila",
+   "label": "Over 1.5 goals",
+   "league": "cdr",
+   "logged": "2026-12-17T00:03",
+   "match": "Real Madrid at Real \u00c1vila",
+   "p": 0.9531,
+   "p_model": 0.9484,
+   "spec": {
+    "line": 1.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "cdr:401938087|Over 0.5 goals": {
    "away": "Villarreal",
    "date": "2026-12-15",
@@ -10430,6 +10446,22 @@
     "t": "over"
    },
    "status": "won"
+  },
+  "eflc:401932186|Over 0.5 goals": {
+   "away": "Everton",
+   "date": "2026-12-17",
+   "home": "Fleetwood Town",
+   "label": "Over 0.5 goals",
+   "league": "eflc",
+   "logged": "2026-12-17T00:03",
+   "match": "Everton at Fleetwood Town",
+   "p": 0.9533,
+   "p_model": 0.9486,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "epl:401878742|Over 0.5 goals": {
    "away": "Chelsea",
@@ -21387,6 +21419,22 @@
    },
    "status": "won"
   },
+  "ksa:401900850|Over 0.5 goals": {
+   "away": "Abha",
+   "date": "2026-12-17",
+   "home": "Al Hilal",
+   "label": "Over 0.5 goals",
+   "league": "ksa",
+   "logged": "2026-12-17T00:03",
+   "match": "Abha at Al Hilal",
+   "p": 0.9811,
+   "p_model": 0.9792,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "ksa:401900851|Over 0.5 goals": {
    "away": "Al Qadsiah",
    "date": "2026-12-15",
@@ -29683,6 +29731,57 @@
    },
    "status": "open"
   },
+  "nba:401910130|No \u00b7 Portland Trail Blazers wins by over 17.5 points": {
+   "away": "Portland Trail Blazers",
+   "date": "2026-12-17",
+   "home": "Indiana Pacers",
+   "label": "No \u00b7 Portland Trail Blazers wins by over 17.5 points",
+   "league": "nba",
+   "logged": "2026-12-17T00:03",
+   "match": "Portland Trail Blazers at Indiana Pacers",
+   "p": 0.886,
+   "p_model": 0.9088,
+   "spec": {
+    "line": 17.5,
+    "t": "nomargin",
+    "team": "Portland Trail Blazers"
+   },
+   "status": "open"
+  },
+  "nba:401910131|No \u00b7 Dallas Mavericks wins by over 12.5 points": {
+   "away": "Dallas Mavericks",
+   "date": "2026-12-17",
+   "home": "Philadelphia 76ers",
+   "label": "No \u00b7 Dallas Mavericks wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2026-12-17T00:03",
+   "match": "Dallas Mavericks at Philadelphia 76ers",
+   "p": 0.9403,
+   "p_model": 0.9522,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Dallas Mavericks"
+   },
+   "status": "open"
+  },
+  "nba:401910132|No \u00b7 Atlanta Hawks wins by over 12.5 points": {
+   "away": "Atlanta Hawks",
+   "date": "2026-12-17",
+   "home": "Denver Nuggets",
+   "label": "No \u00b7 Atlanta Hawks wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2026-12-17T00:03",
+   "match": "Atlanta Hawks at Denver Nuggets",
+   "p": 0.9165,
+   "p_model": 0.9332,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Atlanta Hawks"
+   },
+   "status": "open"
+  },
   "nba:401937079|No \u00b7 Atlanta Hawks wins by over 12.5 points": {
    "away": "Boston Celtics",
    "date": "2026-12-08",
@@ -37971,6 +38070,23 @@
     "team": "Pittsburgh Steelers"
    },
    "status": "won"
+  },
+  "nfl:401873124|No \u00b7 Los Angeles Chargers wins by over 10.5 points": {
+   "away": "San Francisco 49ers",
+   "date": "2026-12-17",
+   "home": "Los Angeles Chargers",
+   "label": "No \u00b7 Los Angeles Chargers wins by over 10.5 points",
+   "league": "nfl",
+   "logged": "2026-12-17T00:03",
+   "match": "San Francisco 49ers at Los Angeles Chargers",
+   "p": 0.9401,
+   "p_model": 0.9401,
+   "spec": {
+    "line": 10.5,
+    "t": "nomargin",
+    "team": "Los Angeles Chargers"
+   },
+   "status": "open"
   },
   "nhl:401891807|Over 2.5 goals": {
    "away": "Montreal Canadiens",
@@ -47087,6 +47203,184 @@
    },
    "status": "open"
   },
+  "nhl:401892946|Over 2.5 goals": {
+   "away": "St. Louis Blues",
+   "date": "2026-12-17",
+   "home": "Boston Bruins",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-17T00:03",
+   "match": "St. Louis Blues at Boston Bruins",
+   "p": 0.9708,
+   "p_model": 0.9679,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892947|No \u00b7 Calgary Flames wins by over 2.5 goals": {
+   "away": "Calgary Flames",
+   "date": "2026-12-17",
+   "home": "Tampa Bay Lightning",
+   "label": "No \u00b7 Calgary Flames wins by over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-17T00:03",
+   "match": "Calgary Flames at Tampa Bay Lightning",
+   "p": 0.9369,
+   "p_model": 0.9306,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Calgary Flames"
+   },
+   "status": "open"
+  },
+  "nhl:401892947|Over 2.5 goals": {
+   "away": "Calgary Flames",
+   "date": "2026-12-17",
+   "home": "Tampa Bay Lightning",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-17T00:03",
+   "match": "Calgary Flames at Tampa Bay Lightning",
+   "p": 0.9658,
+   "p_model": 0.9624,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892948|No \u00b7 Toronto Maple Leafs wins by over 2.5 goals": {
+   "away": "Toronto Maple Leafs",
+   "date": "2026-12-17",
+   "home": "New Jersey Devils",
+   "label": "No \u00b7 Toronto Maple Leafs wins by over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-17T00:03",
+   "match": "Toronto Maple Leafs at New Jersey Devils",
+   "p": 0.9331,
+   "p_model": 0.9265,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Toronto Maple Leafs"
+   },
+   "status": "open"
+  },
+  "nhl:401892948|Over 2.5 goals": {
+   "away": "Toronto Maple Leafs",
+   "date": "2026-12-17",
+   "home": "New Jersey Devils",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-17T00:03",
+   "match": "Toronto Maple Leafs at New Jersey Devils",
+   "p": 0.9703,
+   "p_model": 0.9674,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892949|Over 2.5 goals": {
+   "away": "Los Angeles Kings",
+   "date": "2026-12-17",
+   "home": "Pittsburgh Penguins",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-17T00:03",
+   "match": "Los Angeles Kings at Pittsburgh Penguins",
+   "p": 0.9687,
+   "p_model": 0.9655,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892950|Over 2.5 goals": {
+   "away": "Detroit Red Wings",
+   "date": "2026-12-17",
+   "home": "Washington Capitals",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-17T00:03",
+   "match": "Detroit Red Wings at Washington Capitals",
+   "p": 0.9698,
+   "p_model": 0.9668,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892951|Over 2.5 goals": {
+   "away": "Seattle Kraken",
+   "date": "2026-12-17",
+   "home": "Columbus Blue Jackets",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-17T00:03",
+   "match": "Seattle Kraken at Columbus Blue Jackets",
+   "p": 0.9677,
+   "p_model": 0.9646,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892952|Over 2.5 goals": {
+   "away": "Dallas Stars",
+   "date": "2026-12-17",
+   "home": "Edmonton Oilers",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-17T00:03",
+   "match": "Dallas Stars at Edmonton Oilers",
+   "p": 0.9534,
+   "p_model": 0.9488,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401892952|Under 9.5 goals": {
+   "away": "Dallas Stars",
+   "date": "2026-12-17",
+   "home": "Edmonton Oilers",
+   "label": "Under 9.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-17T00:03",
+   "match": "Dallas Stars at Edmonton Oilers",
+   "p": 0.9433,
+   "p_model": 0.9377,
+   "spec": {
+    "line": 9.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "nhl:401892953|Over 2.5 goals": {
+   "away": "Carolina Hurricanes",
+   "date": "2026-12-17",
+   "home": "Utah Mammoth",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-17T00:03",
+   "match": "Carolina Hurricanes at Utah Mammoth",
+   "p": 0.9732,
+   "p_model": 0.9706,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "nor:401843366|No \u00b7 IK Start wins by over 3.5 goals": {
    "away": "Sandefjord",
    "date": "2026-10-25",
@@ -51918,6 +52212,446 @@
    },
    "status": "won"
   },
+  "uecl:401915613|No \u00b7 F.C. K\u00f8benhavn wins by over 2.5 goals": {
+   "away": "F.C. K\u00f8benhavn",
+   "date": "2026-12-17",
+   "home": "Universitatea Craiova",
+   "label": "No \u00b7 F.C. K\u00f8benhavn wins by over 2.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "F.C. K\u00f8benhavn at Universitatea Craiova",
+   "p": 0.9554,
+   "p_model": 0.9509,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "F.C. K\u00f8benhavn"
+   },
+   "status": "open"
+  },
+  "uecl:401915613|No \u00b7 Universitatea Craiova wins by over 2.5 goals": {
+   "away": "F.C. K\u00f8benhavn",
+   "date": "2026-12-17",
+   "home": "Universitatea Craiova",
+   "label": "No \u00b7 Universitatea Craiova wins by over 2.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "F.C. K\u00f8benhavn at Universitatea Craiova",
+   "p": 0.9383,
+   "p_model": 0.9322,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Universitatea Craiova"
+   },
+   "status": "open"
+  },
+  "uecl:401915614|Over 0.5 goals": {
+   "away": "Egnatia",
+   "date": "2026-12-17",
+   "home": "Braga",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Egnatia at Braga",
+   "p": 0.9662,
+   "p_model": 0.9629,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915615|No \u00b7 CSKA Sofia wins by over 3.5 goals": {
+   "away": "FC Thun",
+   "date": "2026-12-17",
+   "home": "CSKA Sofia",
+   "label": "No \u00b7 CSKA Sofia wins by over 3.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "FC Thun at CSKA Sofia",
+   "p": 0.9363,
+   "p_model": 0.9301,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "CSKA Sofia"
+   },
+   "status": "open"
+  },
+  "uecl:401915615|Over 0.5 goals": {
+   "away": "FC Thun",
+   "date": "2026-12-17",
+   "home": "CSKA Sofia",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "FC Thun at CSKA Sofia",
+   "p": 0.9649,
+   "p_model": 0.9615,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915615|Under 5.5 goals": {
+   "away": "FC Thun",
+   "date": "2026-12-17",
+   "home": "CSKA Sofia",
+   "label": "Under 5.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "FC Thun at CSKA Sofia",
+   "p": 0.8982,
+   "p_model": 0.8881,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "uecl:401915616|No \u00b7 Brighton & Hove Albion wins by over 3.5 goals": {
+   "away": "Brighton & Hove Albion",
+   "date": "2026-12-17",
+   "home": "Panathinaikos",
+   "label": "No \u00b7 Brighton & Hove Albion wins by over 3.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Brighton & Hove Albion at Panathinaikos",
+   "p": 0.9591,
+   "p_model": 0.955,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Brighton & Hove Albion"
+   },
+   "status": "open"
+  },
+  "uecl:401915616|Over 0.5 goals": {
+   "away": "Brighton & Hove Albion",
+   "date": "2026-12-17",
+   "home": "Panathinaikos",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Brighton & Hove Albion at Panathinaikos",
+   "p": 0.9425,
+   "p_model": 0.9369,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915617|No \u00b7 Heart of Midlothian wins by over 2.5 goals": {
+   "away": "Heart of Midlothian",
+   "date": "2026-12-17",
+   "home": "Pafos",
+   "label": "No \u00b7 Heart of Midlothian wins by over 2.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Heart of Midlothian at Pafos",
+   "p": 0.9362,
+   "p_model": 0.9299,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Heart of Midlothian"
+   },
+   "status": "open"
+  },
+  "uecl:401915617|Over 0.5 goals": {
+   "away": "Heart of Midlothian",
+   "date": "2026-12-17",
+   "home": "Pafos",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Heart of Midlothian at Pafos",
+   "p": 0.9629,
+   "p_model": 0.9592,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915617|Under 5.5 goals": {
+   "away": "Heart of Midlothian",
+   "date": "2026-12-17",
+   "home": "Pafos",
+   "label": "Under 5.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Heart of Midlothian at Pafos",
+   "p": 0.9041,
+   "p_model": 0.8946,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "uecl:401915618|No \u00b7 KAA Gent wins by over 3.5 goals": {
+   "away": "SK Brann",
+   "date": "2026-12-17",
+   "home": "KAA Gent",
+   "label": "No \u00b7 KAA Gent wins by over 3.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "SK Brann at KAA Gent",
+   "p": 0.9406,
+   "p_model": 0.9347,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "KAA Gent"
+   },
+   "status": "open"
+  },
+  "uecl:401915618|Over 0.5 goals": {
+   "away": "SK Brann",
+   "date": "2026-12-17",
+   "home": "KAA Gent",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "SK Brann at KAA Gent",
+   "p": 0.9656,
+   "p_model": 0.9622,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915618|Under 5.5 goals": {
+   "away": "SK Brann",
+   "date": "2026-12-17",
+   "home": "KAA Gent",
+   "label": "Under 5.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "SK Brann at KAA Gent",
+   "p": 0.8961,
+   "p_model": 0.8859,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "uecl:401915619|Over 0.5 goals": {
+   "away": "AGF",
+   "date": "2026-12-17",
+   "home": "Inter D'Escaldes",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "AGF at Inter D'Escaldes",
+   "p": 0.9598,
+   "p_model": 0.9558,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915620|Over 0.5 goals": {
+   "away": "SC Freiburg",
+   "date": "2026-12-17",
+   "home": "Kauno Zalgiris",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "SC Freiburg at Kauno Zalgiris",
+   "p": 0.9636,
+   "p_model": 0.96,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915620|Under 5.5 goals": {
+   "away": "SC Freiburg",
+   "date": "2026-12-17",
+   "home": "Kauno Zalgiris",
+   "label": "Under 5.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "SC Freiburg at Kauno Zalgiris",
+   "p": 0.9021,
+   "p_model": 0.8924,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "uecl:401915621|Over 0.5 goals": {
+   "away": "Iberia 1999",
+   "date": "2026-12-17",
+   "home": "Jablonec",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Iberia 1999 at Jablonec",
+   "p": 0.9533,
+   "p_model": 0.9486,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915623|No \u00b7 Riga FC wins by over 2.5 goals": {
+   "away": "Riga FC",
+   "date": "2026-12-17",
+   "home": "Borac Banja Luka",
+   "label": "No \u00b7 Riga FC wins by over 2.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Riga FC at Borac Banja Luka",
+   "p": 0.9622,
+   "p_model": 0.9585,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Riga FC"
+   },
+   "status": "open"
+  },
+  "uecl:401915623|Under 5.5 goals": {
+   "away": "Riga FC",
+   "date": "2026-12-17",
+   "home": "Borac Banja Luka",
+   "label": "Under 5.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Riga FC at Borac Banja Luka",
+   "p": 0.9041,
+   "p_model": 0.8946,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "uecl:401915624|Over 0.5 goals": {
+   "away": "Kairat Almaty",
+   "date": "2026-12-17",
+   "home": "FC Twente",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Kairat Almaty at FC Twente",
+   "p": 0.9796,
+   "p_model": 0.9776,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915624|Over 1.5 goals": {
+   "away": "Kairat Almaty",
+   "date": "2026-12-17",
+   "home": "FC Twente",
+   "label": "Over 1.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Kairat Almaty at FC Twente",
+   "p": 0.9023,
+   "p_model": 0.8926,
+   "spec": {
+    "line": 1.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915625|No \u00b7 Sint-Truidense wins by over 2.5 goals": {
+   "away": "Sint-Truidense",
+   "date": "2026-12-17",
+   "home": "FC Lugano",
+   "label": "No \u00b7 Sint-Truidense wins by over 2.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Sint-Truidense at FC Lugano",
+   "p": 0.9465,
+   "p_model": 0.9412,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Sint-Truidense"
+   },
+   "status": "open"
+  },
+  "uecl:401915625|Over 0.5 goals": {
+   "away": "Sint-Truidense",
+   "date": "2026-12-17",
+   "home": "FC Lugano",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Sint-Truidense at FC Lugano",
+   "p": 0.9656,
+   "p_model": 0.9622,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915625|Under 5.5 goals": {
+   "away": "Sint-Truidense",
+   "date": "2026-12-17",
+   "home": "FC Lugano",
+   "label": "Under 5.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Sint-Truidense at FC Lugano",
+   "p": 0.8961,
+   "p_model": 0.8859,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "uecl:401915626|Over 0.5 goals": {
+   "away": "Mj\u00e4llby AIF",
+   "date": "2026-12-17",
+   "home": "Atalanta",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Mj\u00e4llby AIF at Atalanta",
+   "p": 0.9772,
+   "p_model": 0.975,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915627|Over 1.5 goals": {
+   "away": "Lincoln Red Imps",
+   "date": "2026-12-17",
+   "home": "AS Monaco",
+   "label": "Over 1.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Lincoln Red Imps at AS Monaco",
+   "p": 0.9435,
+   "p_model": 0.938,
+   "spec": {
+    "line": 1.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "uecl:401915628|No \u00b7 Mj\u00e4llby AIF wins by over 2.5 goals": {
    "away": "Pafos",
    "date": "2026-12-10",
@@ -51988,6 +52722,70 @@
     "team": "Sint-Truidense"
    },
    "status": "won"
+  },
+  "uecl:401915729|Over 0.5 goals": {
+   "away": "KuPS Kuopio",
+   "date": "2026-12-17",
+   "home": "FC Nordsj\u00e6lland",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "KuPS Kuopio at FC Nordsj\u00e6lland",
+   "p": 0.9785,
+   "p_model": 0.9763,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915729|Over 1.5 goals": {
+   "away": "KuPS Kuopio",
+   "date": "2026-12-17",
+   "home": "FC Nordsj\u00e6lland",
+   "label": "Over 1.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "KuPS Kuopio at FC Nordsj\u00e6lland",
+   "p": 0.8978,
+   "p_model": 0.8877,
+   "spec": {
+    "line": 1.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915731|Over 0.5 goals": {
+   "away": "Getafe",
+   "date": "2026-12-17",
+   "home": "Ajax Amsterdam",
+   "label": "Over 0.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Getafe at Ajax Amsterdam",
+   "p": 0.9636,
+   "p_model": 0.96,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "uecl:401915731|Under 5.5 goals": {
+   "away": "Getafe",
+   "date": "2026-12-17",
+   "home": "Ajax Amsterdam",
+   "label": "Under 5.5 goals",
+   "league": "uecl",
+   "logged": "2026-12-17T00:03",
+   "match": "Getafe at Ajax Amsterdam",
+   "p": 0.9021,
+   "p_model": 0.8924,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
   },
   "uecl:401915732|Over 0.5 goals": {
    "away": "AS Monaco",
@@ -79379,6 +80177,426 @@
    "n": 8,
    "prob": 0.4681,
    "status": "lost"
+  },
+  "20261217:10:0": {
+   "fair": 1.47,
+   "legs": [
+    "uecl:401915619|Over 0.5 goals",
+    "uecl:401915616|No \u00b7 Brighton & Hove Albion wins by over 3.5 goals",
+    "uecl:401915623|No \u00b7 Riga FC wins by over 2.5 goals",
+    "uecl:401915617|Over 0.5 goals",
+    "uecl:401915731|Over 0.5 goals",
+    "uecl:401915620|Over 0.5 goals",
+    "uecl:401915613|No \u00b7 F.C. K\u00f8benhavn wins by over 2.5 goals",
+    "uecl:401915615|Over 0.5 goals",
+    "uecl:401915625|Over 0.5 goals",
+    "uecl:401915618|Over 0.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 10,
+   "prob": 0.6807,
+   "status": "open"
+  },
+  "20261217:10:1": {
+   "fair": 1.47,
+   "legs": [
+    "nhl:401892947|Over 2.5 goals",
+    "uecl:401915614|Over 0.5 goals",
+    "nhl:401892952|Over 2.5 goals",
+    "uecl:401915621|Over 0.5 goals",
+    "eflc:401932186|Over 0.5 goals",
+    "cdr:401938083|Over 1.5 goals",
+    "nhl:401892951|Over 2.5 goals",
+    "nhl:401892949|Over 2.5 goals",
+    "nhl:401892950|Over 2.5 goals",
+    "nhl:401892948|Over 2.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 10,
+   "prob": 0.6798,
+   "status": "open"
+  },
+  "20261217:10:2": {
+   "fair": 1.51,
+   "legs": [
+    "nhl:401892946|Over 2.5 goals",
+    "nhl:401892953|Over 2.5 goals",
+    "uecl:401915627|Over 1.5 goals",
+    "uecl:401915626|Over 0.5 goals",
+    "uecl:401915729|Over 0.5 goals",
+    "uecl:401915624|Over 0.5 goals",
+    "nba:401910131|No \u00b7 Dallas Mavericks wins by over 12.5 points",
+    "nfl:401873124|No \u00b7 Los Angeles Chargers wins by over 10.5 points",
+    "ksa:401900850|Over 0.5 goals",
+    "nba:401910132|No \u00b7 Atlanta Hawks wins by over 12.5 points"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 10,
+   "prob": 0.6636,
+   "status": "open"
+  },
+  "20261217:15:0": {
+   "fair": 1.82,
+   "legs": [
+    "uecl:401915619|Over 0.5 goals",
+    "uecl:401915616|No \u00b7 Brighton & Hove Albion wins by over 3.5 goals",
+    "uecl:401915623|No \u00b7 Riga FC wins by over 2.5 goals",
+    "uecl:401915617|Over 0.5 goals",
+    "uecl:401915731|Over 0.5 goals",
+    "uecl:401915620|Over 0.5 goals",
+    "uecl:401915613|No \u00b7 F.C. K\u00f8benhavn wins by over 2.5 goals",
+    "uecl:401915615|Over 0.5 goals",
+    "uecl:401915625|Over 0.5 goals",
+    "uecl:401915618|Over 0.5 goals",
+    "nhl:401892947|Over 2.5 goals",
+    "uecl:401915614|Over 0.5 goals",
+    "nhl:401892952|Over 2.5 goals",
+    "uecl:401915621|Over 0.5 goals",
+    "eflc:401932186|Over 0.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 15,
+   "prob": 0.5504,
+   "status": "open"
+  },
+  "20261217:15:1": {
+   "fair": 1.79,
+   "legs": [
+    "cdr:401938083|Over 1.5 goals",
+    "nhl:401892951|Over 2.5 goals",
+    "nhl:401892949|Over 2.5 goals",
+    "nhl:401892950|Over 2.5 goals",
+    "nhl:401892948|Over 2.5 goals",
+    "nhl:401892946|Over 2.5 goals",
+    "nhl:401892953|Over 2.5 goals",
+    "uecl:401915627|Over 1.5 goals",
+    "uecl:401915626|Over 0.5 goals",
+    "uecl:401915729|Over 0.5 goals",
+    "uecl:401915624|Over 0.5 goals",
+    "nba:401910131|No \u00b7 Dallas Mavericks wins by over 12.5 points",
+    "nfl:401873124|No \u00b7 Los Angeles Chargers wins by over 10.5 points",
+    "ksa:401900850|Over 0.5 goals",
+    "nba:401910132|No \u00b7 Atlanta Hawks wins by over 12.5 points"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 15,
+   "prob": 0.558,
+   "status": "open"
+  },
+  "20261217:15:2": {
+   "fair": 1.96,
+   "legs": [
+    "nba:401910130|No \u00b7 Portland Trail Blazers wins by over 17.5 points",
+    "uecl:401915619|Over 0.5 goals",
+    "uecl:401915616|No \u00b7 Brighton & Hove Albion wins by over 3.5 goals",
+    "uecl:401915623|No \u00b7 Riga FC wins by over 2.5 goals",
+    "uecl:401915617|Over 0.5 goals",
+    "uecl:401915731|Over 0.5 goals",
+    "uecl:401915620|Over 0.5 goals",
+    "uecl:401915613|No \u00b7 F.C. K\u00f8benhavn wins by over 2.5 goals",
+    "uecl:401915615|Over 0.5 goals",
+    "uecl:401915625|Over 0.5 goals",
+    "uecl:401915618|Over 0.5 goals",
+    "nhl:401892947|Over 2.5 goals",
+    "uecl:401915614|Over 0.5 goals",
+    "nhl:401892952|Over 2.5 goals",
+    "uecl:401915621|Over 0.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 15,
+   "prob": 0.5115,
+   "status": "open"
+  },
+  "20261217:20:0": {
+   "fair": 2.16,
+   "legs": [
+    "uecl:401915619|Over 0.5 goals",
+    "uecl:401915616|No \u00b7 Brighton & Hove Albion wins by over 3.5 goals",
+    "uecl:401915623|No \u00b7 Riga FC wins by over 2.5 goals",
+    "uecl:401915617|Over 0.5 goals",
+    "uecl:401915731|Over 0.5 goals",
+    "uecl:401915620|Over 0.5 goals",
+    "uecl:401915613|No \u00b7 F.C. K\u00f8benhavn wins by over 2.5 goals",
+    "uecl:401915615|Over 0.5 goals",
+    "uecl:401915625|Over 0.5 goals",
+    "uecl:401915618|Over 0.5 goals",
+    "nhl:401892947|Over 2.5 goals",
+    "uecl:401915614|Over 0.5 goals",
+    "nhl:401892952|Over 2.5 goals",
+    "uecl:401915621|Over 0.5 goals",
+    "eflc:401932186|Over 0.5 goals",
+    "cdr:401938083|Over 1.5 goals",
+    "nhl:401892951|Over 2.5 goals",
+    "nhl:401892949|Over 2.5 goals",
+    "nhl:401892950|Over 2.5 goals",
+    "nhl:401892948|Over 2.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 20,
+   "prob": 0.4627,
+   "status": "open"
+  },
+  "20261217:20:1": {
+   "fair": 2.41,
+   "legs": [
+    "nhl:401892946|Over 2.5 goals",
+    "nhl:401892953|Over 2.5 goals",
+    "uecl:401915627|Over 1.5 goals",
+    "uecl:401915626|Over 0.5 goals",
+    "uecl:401915729|Over 0.5 goals",
+    "uecl:401915624|Over 0.5 goals",
+    "nba:401910131|No \u00b7 Dallas Mavericks wins by over 12.5 points",
+    "nfl:401873124|No \u00b7 Los Angeles Chargers wins by over 10.5 points",
+    "ksa:401900850|Over 0.5 goals",
+    "nba:401910132|No \u00b7 Atlanta Hawks wins by over 12.5 points",
+    "nba:401910130|No \u00b7 Portland Trail Blazers wins by over 17.5 points",
+    "uecl:401915619|Over 0.5 goals",
+    "uecl:401915616|No \u00b7 Brighton & Hove Albion wins by over 3.5 goals",
+    "uecl:401915623|No \u00b7 Riga FC wins by over 2.5 goals",
+    "uecl:401915617|Over 0.5 goals",
+    "uecl:401915731|Over 0.5 goals",
+    "uecl:401915620|Over 0.5 goals",
+    "uecl:401915613|No \u00b7 F.C. K\u00f8benhavn wins by over 2.5 goals",
+    "uecl:401915615|Over 0.5 goals",
+    "uecl:401915625|Over 0.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 20,
+   "prob": 0.4145,
+   "status": "open"
+  },
+  "20261217:20:2": {
+   "fair": 2.1,
+   "legs": [
+    "uecl:401915618|Over 0.5 goals",
+    "nhl:401892947|Over 2.5 goals",
+    "uecl:401915614|Over 0.5 goals",
+    "nhl:401892952|Over 2.5 goals",
+    "uecl:401915621|Over 0.5 goals",
+    "eflc:401932186|Over 0.5 goals",
+    "cdr:401938083|Over 1.5 goals",
+    "nhl:401892951|Over 2.5 goals",
+    "nhl:401892949|Over 2.5 goals",
+    "nhl:401892950|Over 2.5 goals",
+    "nhl:401892948|Over 2.5 goals",
+    "nhl:401892946|Over 2.5 goals",
+    "nhl:401892953|Over 2.5 goals",
+    "uecl:401915627|Over 1.5 goals",
+    "uecl:401915626|Over 0.5 goals",
+    "uecl:401915729|Over 0.5 goals",
+    "uecl:401915624|Over 0.5 goals",
+    "nba:401910131|No \u00b7 Dallas Mavericks wins by over 12.5 points",
+    "nfl:401873124|No \u00b7 Los Angeles Chargers wins by over 10.5 points",
+    "ksa:401900850|Over 0.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 20,
+   "prob": 0.4753,
+   "status": "open"
+  },
+  "20261217:2:0": {
+   "fair": 1.23,
+   "legs": [
+    "uecl:401915615|Under 5.5 goals",
+    "uecl:401915731|Under 5.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 2,
+   "prob": 0.8103,
+   "status": "open"
+  },
+  "20261217:2:1": {
+   "fair": 1.23,
+   "legs": [
+    "uecl:401915620|Under 5.5 goals",
+    "uecl:401915729|Over 1.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 2,
+   "prob": 0.81,
+   "status": "open"
+  },
+  "20261217:2:2": {
+   "fair": 1.24,
+   "legs": [
+    "uecl:401915624|Over 1.5 goals",
+    "uecl:401915625|Under 5.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 2,
+   "prob": 0.8085,
+   "status": "open"
+  },
+  "20261217:3:0": {
+   "fair": 1.37,
+   "legs": [
+    "uecl:401915615|Under 5.5 goals",
+    "uecl:401915731|Under 5.5 goals",
+    "uecl:401915620|Under 5.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 3,
+   "prob": 0.731,
+   "status": "open"
+  },
+  "20261217:3:1": {
+   "fair": 1.38,
+   "legs": [
+    "uecl:401915729|Over 1.5 goals",
+    "uecl:401915624|Over 1.5 goals",
+    "uecl:401915625|Under 5.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 3,
+   "prob": 0.7259,
+   "status": "open"
+  },
+  "20261217:3:2": {
+   "fair": 1.37,
+   "legs": [
+    "uecl:401915618|Under 5.5 goals",
+    "uecl:401915623|Under 5.5 goals",
+    "uecl:401915617|Under 5.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 3,
+   "prob": 0.7324,
+   "status": "open"
+  },
+  "20261217:4:0": {
+   "fair": 1.28,
+   "legs": [
+    "nfl:401873124|No \u00b7 Los Angeles Chargers wins by over 10.5 points",
+    "nba:401910131|No \u00b7 Dallas Mavericks wins by over 12.5 points",
+    "uecl:401915618|No \u00b7 KAA Gent wins by over 3.5 goals",
+    "uecl:401915613|No \u00b7 Universitatea Craiova wins by over 2.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 4,
+   "prob": 0.7802,
+   "status": "open"
+  },
+  "20261217:4:1": {
+   "fair": 1.27,
+   "legs": [
+    "uecl:401915616|Over 0.5 goals",
+    "nhl:401892947|No \u00b7 Calgary Flames wins by over 2.5 goals",
+    "nhl:401892952|Under 9.5 goals",
+    "uecl:401915627|Over 1.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 4,
+   "prob": 0.7859,
+   "status": "open"
+  },
+  "20261217:4:2": {
+   "fair": 1.29,
+   "legs": [
+    "uecl:401915615|No \u00b7 CSKA Sofia wins by over 3.5 goals",
+    "uecl:401915617|No \u00b7 Heart of Midlothian wins by over 2.5 goals",
+    "uecl:401915625|No \u00b7 Sint-Truidense wins by over 2.5 goals",
+    "nhl:401892948|No \u00b7 Toronto Maple Leafs wins by over 2.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 4,
+   "prob": 0.7741,
+   "status": "open"
+  },
+  "20261217:6:0": {
+   "fair": 1.26,
+   "legs": [
+    "uecl:401915619|Over 0.5 goals",
+    "uecl:401915616|No \u00b7 Brighton & Hove Albion wins by over 3.5 goals",
+    "uecl:401915623|No \u00b7 Riga FC wins by over 2.5 goals",
+    "uecl:401915617|Over 0.5 goals",
+    "uecl:401915731|Over 0.5 goals",
+    "uecl:401915620|Over 0.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 6,
+   "prob": 0.792,
+   "status": "open"
+  },
+  "20261217:6:1": {
+   "fair": 1.25,
+   "legs": [
+    "uecl:401915613|No \u00b7 F.C. K\u00f8benhavn wins by over 2.5 goals",
+    "uecl:401915615|Over 0.5 goals",
+    "uecl:401915625|Over 0.5 goals",
+    "uecl:401915618|Over 0.5 goals",
+    "nhl:401892947|Over 2.5 goals",
+    "uecl:401915614|Over 0.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 6,
+   "prob": 0.802,
+   "status": "open"
+  },
+  "20261217:6:2": {
+   "fair": 1.29,
+   "legs": [
+    "nhl:401892952|Over 2.5 goals",
+    "uecl:401915621|Over 0.5 goals",
+    "eflc:401932186|Over 0.5 goals",
+    "cdr:401938083|Over 1.5 goals",
+    "nhl:401892951|Over 2.5 goals",
+    "nhl:401892949|Over 2.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 6,
+   "prob": 0.7742,
+   "status": "open"
+  },
+  "20261217:8:0": {
+   "fair": 1.37,
+   "legs": [
+    "uecl:401915619|Over 0.5 goals",
+    "uecl:401915616|No \u00b7 Brighton & Hove Albion wins by over 3.5 goals",
+    "uecl:401915623|No \u00b7 Riga FC wins by over 2.5 goals",
+    "uecl:401915617|Over 0.5 goals",
+    "uecl:401915731|Over 0.5 goals",
+    "uecl:401915620|Over 0.5 goals",
+    "uecl:401915613|No \u00b7 F.C. K\u00f8benhavn wins by over 2.5 goals",
+    "uecl:401915615|Over 0.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 8,
+   "prob": 0.7301,
+   "status": "open"
+  },
+  "20261217:8:1": {
+   "fair": 1.39,
+   "legs": [
+    "uecl:401915625|Over 0.5 goals",
+    "uecl:401915618|Over 0.5 goals",
+    "nhl:401892947|Over 2.5 goals",
+    "uecl:401915614|Over 0.5 goals",
+    "nhl:401892952|Over 2.5 goals",
+    "uecl:401915621|Over 0.5 goals",
+    "eflc:401932186|Over 0.5 goals",
+    "cdr:401938083|Over 1.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 8,
+   "prob": 0.7185,
+   "status": "open"
+  },
+  "20261217:8:2": {
+   "fair": 1.3,
+   "legs": [
+    "nhl:401892951|Over 2.5 goals",
+    "nhl:401892949|Over 2.5 goals",
+    "nhl:401892950|Over 2.5 goals",
+    "nhl:401892948|Over 2.5 goals",
+    "nhl:401892946|Over 2.5 goals",
+    "nhl:401892953|Over 2.5 goals",
+    "uecl:401915627|Over 1.5 goals",
+    "uecl:401915626|Over 0.5 goals"
+   ],
+   "logged": "2026-12-17T00:03",
+   "n": 8,
+   "prob": 0.7683,
+   "status": "open"
   }
  }
 }
