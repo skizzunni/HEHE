@@ -2,7 +2,7 @@
 'X+' step (points / rebounds) -- the step he cleared in 10 of his last 10 AND 90%+ of the season --
 with Out / Doubtful / Questionable / Day-To-Day players left off.
 
-    python3 tools/mega_combo.py <YYYY-MM-DD> [--min-season 0.9] [--max 10]
+    python3 tools/mega_combo.py <YYYY-MM-DD> [--min-season 0.9] [--max 10] [--per-game 3]
 
 Dec 16: the user's 34-leg Kalshi combo lost on Mitchell 20+ (18), Siakam 15+ (14) and Garland 15+ (10).
 User: "I need u to create stuff like this but actually win ... go lower on the line". Mitchell 15+,
@@ -69,6 +69,23 @@ def legs_for_game(gid, min_season=0.9, get=P._get):
     return game, sorted(rows, reverse=True)
 
 
+PER_GAME = 3
+
+
+def pick(rows, cap, per=PER_GAME):
+    """The top `cap` (rate, line, game) rows by season rate, at most `per` from one game. Dec 16 post-mortem:
+    four of the user's five misses came from one low-total game (LAC@CHA 109-86) whose blowout sat the starters."""
+    out, n = [], {}
+    for r in sorted(rows, reverse=True):
+        if n.get(r[2], 0) >= per:
+            continue
+        n[r[2]] = n.get(r[2], 0) + 1
+        out.append(r)
+        if len(out) >= cap:
+            break
+    return out
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
@@ -83,13 +100,14 @@ def main(argv):
         print(f"## {game} ({e['date'][11:16]}Z)")
         for r, line in rows:
             print("   " + line)
-        allrows += [(r, line) for r, line in rows]
-    best = sorted(allrows, reverse=True)[:cap]
+        allrows += [(r, line, game) for r, line in rows]
+    per = int(argv[argv.index("--per-game") + 1]) if "--per-game" in argv else PER_GAME
+    best = pick(allrows, cap, per)
     print(f"\nTop {len(best)} legs by season rate (one combo): ")
     # README 2026-12-16: these steps cleared 92% next game, both halves (points 205/223, 209/227; rebounds
     # 50/54, 57/62) -- so the combo's length is what sets its chance
     print(f"   (each leg cleared about {HIT:.0%} walk-forward; all {len(best)} together about {HIT ** len(best):.0%})")
-    for _, line in best:
+    for _, line, _ in best:
         print("   " + line)
     return 0
 
