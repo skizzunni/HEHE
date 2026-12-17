@@ -16,7 +16,8 @@ class SafeStepTest(unittest.TestCase):
         self.assertEqual(M.safe_step(mitchell, M.STEPS["points"])[0], 15)
 
     def test_pick_caps_legs_per_game(self):
-        rows = [(1.0, "a", "G1"), (0.99, "b", "G1"), (0.98, "c", "G1"), (0.97, "d", "G1"), (0.9, "e", "G2")]
+        rows = [(1.0, "a", "G1", {}), (0.99, "b", "G1", {}), (0.98, "c", "G1", {}), (0.97, "d", "G1", {}),
+                (0.9, "e", "G2", {})]
         got = M.pick(rows, 10, 3)
         self.assertEqual([x[1] for x in got], ["a", "b", "c", "e"])
         self.assertEqual(len(M.pick(rows, 2, 3)), 2)

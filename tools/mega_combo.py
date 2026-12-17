@@ -2,7 +2,7 @@
 'X+' step (points / rebounds) -- the step he cleared in 10 of his last 10 AND 90%+ of the season --
 with Out / Doubtful / Questionable / Day-To-Day players left off.
 
-    python3 tools/mega_combo.py <YYYY-MM-DD> [--min-season 0.9] [--max 10] [--per-game 3]
+    python3 tools/mega_combo.py <YYYY-MM-DD> [--min-season 0.9] [--max 10] [--per-game 3] [--save combo_c.json]
 
 Dec 16: the user's 34-leg Kalshi combo lost on Mitchell 20+ (18), Siakam 15+ (14) and Garland 15+ (10).
 User: "I need u to create stuff like this but actually win ... go lower on the line". Mitchell 15+,
@@ -66,12 +66,15 @@ def legs_for_game(gid, min_season=0.9, get=P._get):
                 continue
             b = safe_step(vals, steps, min_season=min_season, cushion=MIN_CUSHION.get(st, 0))
             if b and b[0] >= (10 if st == "points" else 6):     # a 5+ points leg adds nothing to a combo
+                leg = {"lg": "nba", "id": str(gid), "kind": "prop", "player": name, "team": ab,
+                       "market": "Points" if st == "points" else "Rebounds", "line": b[0] - 0.5,
+                       "side": "over", "line_text": f"{b[0]}+", "label": f"{name}: {b[0]}+ {LABEL[st].title()}"}
                 out.append((b[2] / b[3], f"{name} ({ab}): {b[0]}+ {LABEL[st]} -- last 10: {b[1]}/10, "
-                                         f"season {b[2]}/{b[3]}"))
+                                         f"season {b[2]}/{b[3]}", leg))
         return out
     with cf.ThreadPoolExecutor(12) as ex:
         rows = [x for r in ex.map(one, people) for x in r]
-    return game, sorted(rows, reverse=True)
+    return game, sorted(rows, key=lambda r: (r[0], r[1]), reverse=True)
 
 
 PER_GAME = 3
@@ -81,7 +84,7 @@ def pick(rows, cap, per=PER_GAME):
     """The top `cap` (rate, line, game) rows by season rate, at most `per` from one game. Dec 16 post-mortem:
     four of the user's five misses came from one low-total game (LAC@CHA 109-86) whose blowout sat the starters."""
     out, n = [], {}
-    for r in sorted(rows, reverse=True):
+    for r in sorted(rows, key=lambda r: (r[0], r[1]), reverse=True):
         if n.get(r[2], 0) >= per:
             continue
         n[r[2]] = n.get(r[2], 0) + 1
@@ -103,17 +106,25 @@ def main(argv):
     for e in sb.get("events", []):
         game, rows = legs_for_game(e["id"], ms)
         print(f"## {game} ({e['date'][11:16]}Z)")
-        for r, line in rows:
+        for r, line, _ in rows:
             print("   " + line)
-        allrows += [(r, line, game) for r, line in rows]
+        allrows += [(r, line, game, leg) for r, line, leg in rows]
     per = int(argv[argv.index("--per-game") + 1]) if "--per-game" in argv else PER_GAME
     best = pick(allrows, cap, per)
     print(f"\nTop {len(best)} legs by season rate (one combo): ")
     # README 2026-12-16: these steps cleared 92% next game, both halves (points 205/223, 209/227; rebounds
     # 50/54, 57/62) -- so the combo's length is what sets its chance
     print(f"   (each leg cleared about {HIT:.0%} walk-forward; all {len(best)} together about {HIT ** len(best):.0%})")
-    for _, line, _ in best:
-        print("   " + line)
+    for r in best:
+        print("   " + r[1])
+    if "--save" in argv:
+        # Dec 17 audit D: the build saves slip C as work/slate_X/combo_c.json, but the tool only printed
+        # -- nothing for grade_picks / the leg log to grade
+        import json
+        path = argv[argv.index("--save") + 1]
+        with open(path, "w") as f:
+            json.dump([r[3] for r in best], f, indent=1)
+        print(f"saved {len(best)} legs to {path}")
     return 0
 
 
