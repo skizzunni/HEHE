@@ -67,6 +67,16 @@ def why_flags(legs):
             out.append(f"why: {L.get('label')} has no reason written -- a moneyline needs a matchup reason")
         elif not MATCHUP.search(why):
             out.append(f"why: {L.get('label')} -- \"{why}\" is a record, not a matchup reason (check (f))")
+    # Dec 17 audit E (Dec 16 slip B post-mortem): Miami ML -122 rested on Memphis's absences, all OLD (out for
+    # weeks, in the price) -- a moneyline built on absences names a NEW one, rest, or a goalie / starter change
+    for L in legs:
+        if L.get("kind") != "ml" or L.get("lg") not in ("nba", "nhl"):
+            continue
+        why = str(L.get("why") or "")
+        if re.search(r"\bwithout\b|\bis out\b|\bare out\b", why, re.I) and not re.search(
+                r"\bnew\b|back-to-back|last night|\brest|backup|goalie|confirmed|\bstarts\b", why, re.I):
+            out.append(f"why: {L.get('label')} -- rests on absences with none marked NEW (old ones are in the "
+                       "price): name a NEW absence, rest or a goalie / starter change")
     # Dec 12 audit E (Dec 11 post-mortems: Wichita -275 and Mercer +27.5 both lost on cases built against weaker
     # opponents): a college moneyline or spread names its record vs opponents of tonight's level --
     # tools/peer_results.py (candidates --ml prints it as "peers: ...")

@@ -447,5 +447,16 @@ class TeammateNotesTest(unittest.TestCase):
         self.assertIn("Ty Jerome", out[0])
         self.assertEqual(G.teammate_notes([dict(leg, market="Points", label="x")], lambda lg, gid: inj, pos, now), [])
 
+
+class OldAbsenceWhyTest(unittest.TestCase):
+    def test_old_absences_alone_flag(self):
+        mia = {"lg": "nba", "kind": "ml", "label": "Miami Heat ML -122",
+               "why": "Memphis is without Jerome, Boozer, Lopez, GG Jackson and Saunders; Miami has no one out and is 7-5 on the road"}
+        self.assertTrue(any("none marked NEW" in x for x in G.why_flags([mia])))
+        hou = dict(mia, why="Milwaukee is 1-12 on the road and without Myles Turner, Jaime Jaquez Jr. (new)")
+        self.assertFalse(any("none marked NEW" in x for x in G.why_flags([hou])))
+        phi = dict(mia, lg="nhl", why="The Rangers played last night and are without Tolvanen")
+        self.assertFalse(any("none marked NEW" in x for x in G.why_flags([phi])))
+
 if __name__ == "__main__":
     unittest.main()
