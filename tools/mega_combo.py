@@ -2,7 +2,7 @@
 'X+' step (points / rebounds) -- the step he cleared in 10 of his last 10 AND 90%+ of the season --
 with Out / Doubtful / Questionable / Day-To-Day players left off.
 
-    python3 tools/mega_combo.py <YYYY-MM-DD> [--min-season 0.9] [--max 30]
+    python3 tools/mega_combo.py <YYYY-MM-DD> [--min-season 0.9] [--max 10]
 
 Dec 16: the user's 34-leg Kalshi combo lost on Mitchell 20+ (18), Siakam 15+ (14) and Garland 15+ (10).
 User: "I need u to create stuff like this but actually win ... go lower on the line". Mitchell 15+,
@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prop_hits as P  # noqa: E402
 
 STEPS = {"points": (5, 10, 15, 20, 25, 30), "totalRebounds": (4, 6, 8, 10, 12)}
+HIT = 0.92
 LABEL = {"points": "points", "totalRebounds": "rebounds"}
 SKIP = ("out", "doubtful", "questionable", "day-to-day", "game-time decision", "suspended")
 
@@ -73,7 +74,7 @@ def main(argv):
         print(__doc__)
         return 2
     ms = float(argv[argv.index("--min-season") + 1]) if "--min-season" in argv else 0.9
-    cap = int(argv[argv.index("--max") + 1]) if "--max" in argv else 30
+    cap = int(argv[argv.index("--max") + 1]) if "--max" in argv else 10
     day = argv[1].replace("-", "")
     sb = P._get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={day}")
     allrows = []
@@ -85,6 +86,9 @@ def main(argv):
         allrows += [(r, line) for r, line in rows]
     best = sorted(allrows, reverse=True)[:cap]
     print(f"\nTop {len(best)} legs by season rate (one combo): ")
+    # README 2026-12-16: these steps cleared 92% next game, both halves (points 205/223, 209/227; rebounds
+    # 50/54, 57/62) -- so the combo's length is what sets its chance
+    print(f"   (each leg cleared about {HIT:.0%} walk-forward; all {len(best)} together about {HIT ** len(best):.0%})")
     for _, line in best:
         print("   " + line)
     return 0
