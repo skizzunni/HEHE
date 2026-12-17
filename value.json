@@ -12103,6 +12103,30 @@
    "tip": "9:30 PM",
    "venue": "Kalshi"
   },
+  "nba:401910130|{\"line\": 1.5, \"t\": \"spread\", \"team\": \"Indiana Pacers\"}|Kalshi": {
+   "dec": 1.9704,
+   "dk": "-116",
+   "ev": 0.012,
+   "fair": 0.5136,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401910130",
+   "kind": "single",
+   "league": "nba",
+   "market": "spread",
+   "match": "POR @ IND",
+   "price": "-103",
+   "seen": "2026-12-17T04:47:58+00:00",
+   "side": "{\"line\": 1.5, \"t\": \"spread\", \"team\": \"Indiana Pacers\"}",
+   "spec": {
+    "line": 1.5,
+    "t": "spread",
+    "team": "Indiana Pacers"
+   },
+   "start": "2026-12-18T00:00Z",
+   "team": "Indiana Pacers +1.5",
+   "tip": "7:00 PM",
+   "venue": "Kalshi"
+  },
   "nba:401910132|home|FanDuel": {
    "dec": 1.5263,
    "ev": 0.0138,
@@ -28163,6 +28187,7 @@
     "team": "Colorado Avalanche"
    },
    "start": "2026-12-17T02:00Z",
+   "status": "won",
    "team": "Colorado Avalanche -1.5",
    "tip": "9:00 PM",
    "venue": "FanDuel"
@@ -28187,6 +28212,7 @@
     "team": "Colorado Avalanche"
    },
    "start": "2026-12-17T02:00Z",
+   "status": "won",
    "team": "Colorado Avalanche -1.5",
    "tip": "9:00 PM",
    "venue": "Kalshi"
@@ -28210,6 +28236,7 @@
     "t": "over"
    },
    "start": "2026-12-17T02:00Z",
+   "status": "won",
    "team": "over 6.5",
    "tip": "9:00 PM",
    "venue": "Kalshi"
