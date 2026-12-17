@@ -1,0 +1,23 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import mega_combo as M  # noqa: E402
+
+
+class SafeStepTest(unittest.TestCase):
+    def test_dec16_misses_drop_to_a_step_that_cashed(self):
+        # Siakam's log before Dec 16 (newest first): 15+ missed 2 of 10 -> 10+ is the step; he scored 14
+        siakam = [19, 20, 22, 24, 38, 14, 11, 20, 25, 21, 18, 16, 22, 17]
+        self.assertEqual(M.safe_step(siakam, M.STEPS["points"])[0], 10)
+        # Mitchell: 20+ held 10 of 10 but not 90% of the season -> 15+; he scored 18
+        mitchell = [23, 38, 20, 31, 22, 27, 27, 30, 28, 20, 17, 25, 19, 26]
+        self.assertEqual(M.safe_step(mitchell, M.STEPS["points"])[0], 15)
+
+    def test_short_log(self):
+        self.assertIsNone(M.safe_step([30] * 5, M.STEPS["points"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

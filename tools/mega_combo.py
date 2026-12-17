@@ -1,0 +1,94 @@
+"""The big many-leg combo, built to cash: every NBA game on a date, each rotation player's lowest-risk
+'X+' step (points / rebounds) -- the step he cleared in 10 of his last 10 AND 90%+ of the season --
+with Out / Doubtful / Questionable / Day-To-Day players left off.
+
+    python3 tools/mega_combo.py <YYYY-MM-DD> [--min-season 0.9] [--max 30]
+
+Dec 16: the user's 34-leg Kalshi combo lost on Mitchell 20+ (18), Siakam 15+ (14) and Garland 15+ (10).
+User: "I need u to create stuff like this but actually win ... go lower on the line". Mitchell 15+,
+Siakam 10+ and Garland 10+ all cleared. Legs are the line he clears nearly every night, never his average."""
+import concurrent.futures as cf
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prop_hits as P  # noqa: E402
+
+STEPS = {"points": (5, 10, 15, 20, 25, 30), "totalRebounds": (4, 6, 8, 10, 12)}
+LABEL = {"points": "points", "totalRebounds": "rebounds"}
+SKIP = ("out", "doubtful", "questionable", "day-to-day", "game-time decision", "suspended")
+
+
+def safe_step(vals, steps, need_last=10, min_season=0.9, last=10):
+    """(step, last-10 hits, season hits, games) for the HIGHEST step cleared in need_last of the last
+    `last` games and min_season of the season, or None. vals newest first."""
+    if len(vals) < max(last, 12):
+        return None
+    best = None
+    for s in steps:
+        h10 = sum(v >= s for v in vals[:last])
+        hs = sum(v >= s for v in vals)
+        if h10 >= need_last and hs / len(vals) >= min_season:
+            best = (s, h10, hs, len(vals))
+    return best
+
+
+def legs_for_game(gid, min_season=0.9, get=P._get):
+    d = get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={gid}")
+    hurt = {i["athlete"]["displayName"]: str(i.get("status")).lower()
+            for t in d.get("injuries", []) for i in t.get("injuries", [])}
+    comp = d["header"]["competitions"][0]
+    teams = [(c["team"]["id"], c["team"]["abbreviation"]) for c in comp["competitors"]]
+    game = " @ ".join(ab for _, ab in sorted(teams, key=lambda t: t[1] != teams[1][1]))
+    people = []
+    for tid, ab in teams:
+        r = get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{tid}/roster")
+        people += [(ab, a["id"], a["displayName"]) for a in r.get("athletes", [])
+                   if hurt.get(a["displayName"], "") not in SKIP]
+
+    def one(p):
+        ab, pid, name = p
+        try:
+            log = get(f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{pid}/gamelog")
+        except Exception:
+            return []
+        out = []
+        for st, steps in STEPS.items():
+            try:
+                vals = [v for _, v in P.values(log, st)]
+            except KeyError:
+                continue
+            b = safe_step(vals, steps, min_season=min_season)
+            if b and b[0] >= (10 if st == "points" else 6):     # a 5+ points leg adds nothing to a combo
+                out.append((b[2] / b[3], f"{name} ({ab}): {b[0]}+ {LABEL[st]} -- last 10: {b[1]}/10, "
+                                         f"season {b[2]}/{b[3]}"))
+        return out
+    with cf.ThreadPoolExecutor(12) as ex:
+        rows = [x for r in ex.map(one, people) for x in r]
+    return game, sorted(rows, reverse=True)
+
+
+def main(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    ms = float(argv[argv.index("--min-season") + 1]) if "--min-season" in argv else 0.9
+    cap = int(argv[argv.index("--max") + 1]) if "--max" in argv else 30
+    day = argv[1].replace("-", "")
+    sb = P._get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={day}")
+    allrows = []
+    for e in sb.get("events", []):
+        game, rows = legs_for_game(e["id"], ms)
+        print(f"## {game} ({e['date'][11:16]}Z)")
+        for r, line in rows:
+            print("   " + line)
+        allrows += [(r, line) for r, line in rows]
+    best = sorted(allrows, reverse=True)[:cap]
+    print(f"\nTop {len(best)} legs by season rate (one combo): ")
+    for _, line in best:
+        print("   " + line)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

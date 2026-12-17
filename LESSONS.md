@@ -161,6 +161,7 @@ have picked it, you shouldn't have added it."
    ticket_rules flags assists unders at 4.5 or lower (short both halves). Checklist: on slip B, cut the under with
    the least room first; a points under needs a look at the player's free-throw trips (Cissoko 1/4 FG, 6/6 FT).
 
+53. **Slip C, the many-leg combo, built to cash** (Dec 16 night; user, after a 34-leg Kalshi combo lost on Mitchell 20+ (18), Siakam 15+ (14), Garland 15+ (10): "I need u to create stuff like this but actually win ... go lower on the line but not tell me it's not possible"). Every day with NBA games, alongside A and B, send slip C: `python3 tools/mega_combo.py <date>` -- each leg is the player's highest X+ step cleared in 10 of his last 10 AND 90%+ of the season (never his average), Questionable / day-to-day off, the final injury report re-read. When the user sends a big combo, don't lecture: check every leg with ladder_lines / mega_combo and give the lower step that clears, leg by leg.
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
 and prop lines far under what the game produced (Young 250+ had 290, Irving 90+ rush had 124). The legs that lost on
@@ -1121,3 +1122,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-16 18:55 ET hourly: grade_picks --slate now grades the user's own slip (work/slate_X/user_slip*.json, "your combo"): tonight's 10-leg LAC@CHA / PHX@DET points combo is saved there and had no end-of-night line. Test. Board: American games 0-0 before tip; tickets out.
 - 2026-12-16 19:55 ET hourly: send_gate prints a note (never a block) on an NBA under whose same-position teammate was ruled Out/Doubtful in the last 24 h -- MEM's backup C Quinten Post went Out at 7 PM with Edey u17.5 Pts + Reb on slip B and nothing said so; now: "teammate Quinten Post (C) ruled Out ... the first leg to cut". Not yet validated as a rule (information). Test. Board: games in progress.
 - 2026-12-16 20:55 ET hourly: grade_picks --slate named the rebuilt ticket A by its bare file name ("ticket_script_v2.json, 2 legs"); a _vN rebuild now reads "script ticket (rebuilt v2)". Test. Live: ticket A and slip B 0-0 decided; your combo 4 of 10 legs reached.
+- 2026-12-16 21:40 ET: user's 34-leg Kalshi combo lost on Mitchell 20+ (18), Siakam 15+ (14), Garland 15+ (10); each one's 10-of-10 step (15+, 10+, 10+) cleared. Shipped tools/mega_combo.py (slip C, rule 53) and tests; Dec 17 run: 3 games, 9 legs.
