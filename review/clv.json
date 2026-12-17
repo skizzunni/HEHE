@@ -3,15 +3,15 @@
  "enough": true,
  "last": {
   "beat_close_pct": 55.3,
-  "brier_close": 0.1982,
-  "brier_published": 0.2048,
+  "brier_close": 0.1969,
+  "brier_published": 0.2032,
   "dates": [
    "2026-12-10",
    "2026-12-16"
   ],
-  "logloss_close": 0.5763,
-  "logloss_published": 0.593,
-  "mean_clv_pts": 0.31,
+  "logloss_close": 0.5736,
+  "logloss_published": 0.5894,
+  "mean_clv_pts": 0.3,
   "n": 300
  },
  "market_is_model": true,
@@ -20161,6 +20161,15 @@
    "day": "2026-12-15",
    "league": "nba",
    "published": 0.53,
+   "won": 1
+  },
+  "nba:401910117": {
+   "call": false,
+   "close": 0.758,
+   "clv": -6.2,
+   "day": "2026-12-16",
+   "league": "nba",
+   "published": 0.82,
    "won": 1
   },
   "nba:401910118": {
@@ -40878,5 +40887,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-17T02:43+00:00"
+ "updated": "2026-12-17T02:49+00:00"
 }

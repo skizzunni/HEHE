@@ -77544,11 +77544,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.8528,
   "p_fair": 0.909,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 19.0
  },
  "nba:401910117|n:aj dybantsa|Rebounds|4+": {
   "aid": null,
@@ -77560,11 +77562,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.8519,
   "p_fair": 0.901,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910117|n:jayson tatum|Pts + Ast|30+": {
   "aid": null,
@@ -77576,11 +77580,13 @@
   "league": "nba",
   "line": "30+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Jayson Tatum",
   "p": 0.7497,
   "p_fair": 0.7199,
   "price": "-380",
-  "status": "open"
+  "status": "won",
+  "value": 42.0
  },
  "nba:401910117|n:mitchell robinson|Rebounds|4+": {
   "aid": null,
@@ -77592,11 +77598,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Mitchell Robinson",
   "p": 0.8519,
   "p_fair": 0.9361,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910117|n:payton pritchard|Assists|4+": {
   "aid": null,
@@ -77608,11 +77616,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Payton Pritchard",
   "p": 0.7526,
   "p_fair": 0.7721,
   "price": "-370",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401910117|n:payton pritchard|Points|10+": {
   "aid": null,
@@ -77624,11 +77634,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Payton Pritchard",
   "p": 0.8528,
   "p_fair": 0.9132,
   "price": "-1000",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401910117|n:payton pritchard|Pts + Ast|15+": {
   "aid": null,
@@ -77640,11 +77652,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Payton Pritchard",
   "p": 0.8515,
   "p_fair": 0.8962,
   "price": "-900",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401910117|n:trae young|Points|5+": {
   "aid": null,
@@ -77655,11 +77669,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8726,
   "price": "-9000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 17.0
  },
  "nba:401910117|n:trae young|Pts + Ast|15+": {
   "aid": null,
@@ -77671,11 +77687,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8523,
   "p_fair": 0.902,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 29.0
  },
  "nba:401910117|n:trae young|Threes Made|1+": {
   "aid": null,
@@ -77687,11 +77705,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8469,
   "p_fair": 0.8916,
   "price": "-1200",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nba:401910119|n:ausar thompson|Reb + Ast|10+": {
   "aid": null,
