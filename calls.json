@@ -18125,7 +18125,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T23:36:04+00:00",
+      "checked_at": "2026-12-17T23:40:31+00:00",
       "conf": 82,
       "dc": false,
       "gate": {
@@ -18136,11 +18136,11 @@
       "league": "nfl",
       "match": "SF @ LAC",
       "pick": "San Francisco 49ers",
-      "price": "-573",
-      "price_at": "2026-12-17T23:26:00+00:00",
+      "price": "-572",
+      "price_at": "2026-12-17T23:40:12+00:00",
       "price_market": "moneyline",
       "price_ref": "34118234:0ML84695677_3",
-      "prob_at": "2026-12-17T23:26:00+00:00",
+      "prob_at": "2026-12-17T23:40:12+00:00",
       "rank": 1,
       "ready": false,
       "reason": "awaiting this game's price after its lineup/news change",
@@ -18148,7 +18148,7 @@
       "start": "2026-12-18T01:15Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "8473f3d28dfe",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
@@ -18165,10 +18165,15 @@
        "event": "news",
        "t": "2026-12-17T23:36:04+00:00",
        "what": "no lineup gate for this league"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-17T23:40:31+00:00",
+       "what": "no lineup gate for this league"
       }
      ],
      "match": "SF @ LAC",
-     "news_at": "2026-12-17T23:36:04+00:00",
+     "news_at": "2026-12-17T23:40:31+00:00",
      "pick": "San Francisco 49ers",
      "price": "-610",
      "price_at": "2026-12-17T13:02:56+00:00",
@@ -18189,33 +18194,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T23:36:04+00:00",
-      "conf": 74,
+      "checked_at": "2026-12-17T23:40:31+00:00",
+      "conf": 73,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (7 listed)"
       },
       "id": "nba:401910131",
       "league": "nba",
       "match": "DAL @ PHI",
       "pick": "Philadelphia 76ers",
-      "price": "-340",
-      "price_at": "2026-12-17T23:26:00+00:00",
+      "price": "-308",
+      "price_at": "2026-12-17T23:40:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35200572:0ML87699030_1",
-      "prob_at": "2026-12-17T23:26:00+00:00",
+      "prob_at": "2026-12-17T23:40:12+00:00",
       "rank": 2,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-18T00:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "788bfd8c660c",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (7 listed)"
      },
      "id": "nba:401910131",
      "league": "nba",
@@ -18269,10 +18274,15 @@
        "event": "news",
        "t": "2026-12-17T23:36:04+00:00",
        "what": "injury report not fetched or game summary unverifiable"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-17T23:40:31+00:00",
+       "what": "injury report checked (7 listed)"
       }
      ],
      "match": "DAL @ PHI",
-     "news_at": "2026-12-17T23:36:04+00:00",
+     "news_at": "2026-12-17T23:40:31+00:00",
      "pick": "Philadelphia 76ers",
      "price": "-299",
      "price_at": "2026-12-17T13:02:56+00:00",
@@ -18293,7 +18303,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T23:36:04+00:00",
+      "checked_at": "2026-12-17T23:40:31+00:00",
       "conf": 69,
       "dc": false,
       "gate": {
@@ -18305,10 +18315,10 @@
       "match": "CGY @ TB",
       "pick": "Tampa Bay Lightning",
       "price": "-250",
-      "price_at": "2026-12-17T23:26:00+00:00",
+      "price_at": "2026-12-17T23:40:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35204750:0ML87717313_1",
-      "prob_at": "2026-12-17T23:26:00+00:00",
+      "prob_at": "2026-12-17T23:40:12+00:00",
       "rank": 3,
       "ready": false,
       "reason": "awaiting this game's price after its lineup/news change",
@@ -18316,7 +18326,7 @@
       "start": "2026-12-18T00:00Z"
      },
      "dc": false,
-     "fp": "3157cfbc5a76",
+     "fp": "e1a791cd4eaf",
      "gate": {
       "ok": true,
       "what": "both goalies confirmed"
@@ -18348,10 +18358,15 @@
        "event": "news",
        "t": "2026-12-17T23:36:04+00:00",
        "what": "both goalies confirmed"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-17T23:40:31+00:00",
+       "what": "both goalies confirmed"
       }
      ],
      "match": "CGY @ TB",
-     "news_at": "2026-12-17T23:36:04+00:00",
+     "news_at": "2026-12-17T23:40:31+00:00",
      "pick": "Tampa Bay Lightning",
      "price": "-238",
      "price_at": "2026-12-17T13:02:56+00:00",
@@ -18372,7 +18387,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T23:36:04+00:00",
+      "checked_at": "2026-12-17T23:40:31+00:00",
       "conf": 64,
       "dc": false,
       "gate": {
@@ -18384,10 +18399,10 @@
       "match": "TOR @ NJ",
       "pick": "New Jersey Devils",
       "price": "-205",
-      "price_at": "2026-12-17T23:26:00+00:00",
+      "price_at": "2026-12-17T23:40:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35204752:0ML87717325_1",
-      "prob_at": "2026-12-17T23:26:00+00:00",
+      "prob_at": "2026-12-17T23:40:12+00:00",
       "rank": 4,
       "ready": false,
       "reason": "awaiting confirmed goalies (0 of 2)",
@@ -18395,7 +18410,7 @@
       "start": "2026-12-18T00:30Z"
      },
      "dc": false,
-     "fp": "df5c6698d1fa",
+     "fp": "243554ddbd8d",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed goalies (0 of 2)"
@@ -18537,10 +18552,15 @@
        "event": "news",
        "t": "2026-12-17T23:36:04+00:00",
        "what": "awaiting confirmed goalies (0 of 2)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-17T23:40:31+00:00",
+       "what": "awaiting confirmed goalies (0 of 2)"
       }
      ],
      "match": "TOR @ NJ",
-     "news_at": "2026-12-17T23:36:04+00:00",
+     "news_at": "2026-12-17T23:40:31+00:00",
      "pick": "New Jersey Devils",
      "price": "-230",
      "price_at": "2026-12-17T13:02:56+00:00",
@@ -18561,33 +18581,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T23:36:04+00:00",
+      "checked_at": "2026-12-17T23:40:31+00:00",
       "conf": 61,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (9 listed)"
       },
       "id": "nba:401910132",
       "league": "nba",
       "match": "ATL @ DEN",
       "pick": "Denver Nuggets",
       "price": "-178",
-      "price_at": "2026-12-17T23:26:00+00:00",
+      "price_at": "2026-12-17T23:40:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35200573:0ML87699031_1",
-      "prob_at": "2026-12-17T23:26:00+00:00",
+      "prob_at": "2026-12-17T23:40:12+00:00",
       "rank": 5,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-18T02:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "6465802a389a",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (9 listed)"
      },
      "id": "nba:401910132",
      "league": "nba",
@@ -18606,10 +18626,15 @@
        "event": "news",
        "t": "2026-12-17T23:36:04+00:00",
        "what": "injury report not fetched or game summary unverifiable"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-17T23:40:31+00:00",
+       "what": "injury report checked (9 listed)"
       }
      ],
      "match": "ATL @ DEN",
-     "news_at": "2026-12-17T23:36:04+00:00",
+     "news_at": "2026-12-17T23:40:31+00:00",
      "pick": "Denver Nuggets",
      "price": "-178",
      "price_at": "2026-12-17T13:02:56+00:00",
@@ -18623,7 +18648,7 @@
     }
    ],
    "candidate_news": {
-    "nfl": "2026-12-17T23:36:04+00:00"
+    "nfl": "2026-12-17T23:40:31+00:00"
    },
    "candidate_observations": {
     "nfl:401873124": {
@@ -18634,7 +18659,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T23:36:04+00:00",
+      "checked_at": "2026-12-17T23:40:31+00:00",
       "conf": 82,
       "dc": false,
       "gate": {
@@ -18645,11 +18670,11 @@
       "league": "nfl",
       "match": "SF @ LAC",
       "pick": "San Francisco 49ers",
-      "price": "-573",
-      "price_at": "2026-12-17T23:26:00+00:00",
+      "price": "-572",
+      "price_at": "2026-12-17T23:40:12+00:00",
       "price_market": "moneyline",
       "price_ref": "34118234:0ML84695677_3",
-      "prob_at": "2026-12-17T23:26:00+00:00",
+      "prob_at": "2026-12-17T23:40:12+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting this game's price after its lineup/news change",
@@ -18657,7 +18682,7 @@
       "start": "2026-12-18T01:15Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "8473f3d28dfe",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
@@ -18667,15 +18692,15 @@
      "log": [
       {
        "event": "news",
-       "t": "2026-12-17T23:36:04+00:00",
+       "t": "2026-12-17T23:40:31+00:00",
        "what": "no lineup gate for this league"
       }
      ],
      "match": "SF @ LAC",
-     "news_at": "2026-12-17T23:36:04+00:00",
+     "news_at": "2026-12-17T23:40:31+00:00",
      "pick": "San Francisco 49ers",
-     "price": "-573",
-     "price_at": "2026-12-17T23:26:00+00:00",
+     "price": "-572",
+     "price_at": "2026-12-17T23:40:12+00:00",
      "price_market": "moneyline",
      "price_ref": "34118234:0ML84695677_3",
      "side": "away",
@@ -18689,19 +18714,19 @@
     "nhl"
    ],
    "news": {
-    "nba": "2026-12-17T23:36:04+00:00",
-    "nfl": "2026-12-17T23:36:04+00:00",
-    "nhl": "2026-12-17T23:36:04+00:00"
+    "nba": "2026-12-17T23:40:31+00:00",
+    "nfl": "2026-12-17T23:40:31+00:00",
+    "nhl": "2026-12-17T23:40:31+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-17T18:42:32+00:00",
     "best_ceiling": 1.502,
-    "checks": 106,
-    "last": "2026-12-17T23:36:04+00:00",
+    "checks": 107,
+    "last": "2026-12-17T23:40:31+00:00",
     "max_ready": 2,
     "reasons": {
      "awaiting confirmed XIs": 792,
-     "awaiting this game's price after its lineup/news change": 2
+     "awaiting this game's price after its lineup/news change": 3
     }
    }
   }
