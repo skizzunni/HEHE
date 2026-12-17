@@ -1168,3 +1168,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-17 11:55 ET hourly: re-check -- NHL shots-on-goal props short of their price in every band, both halves (2,532 settled); rule 18 holds (README row). Board Dec 16 21-8; American sweep clean.
 - 2026-12-17 12:55 ET hourly: study -- NFL favourites by closing spread: 9.5-12.5 won 84% both halves (vs 88% at -720), 12.5+ 85%/95%; no rule, information for SF -720 (README row). Board Dec 16 21-8; American sweep clean.
 - 2026-12-17 13:55 ET hourly: study -- NFL totals when the spread is 9.5+: unders 53% then 39%, flips; no rule (README row). Board Dec 16 21-8; American sweep clean.
+- 2026-12-17 14:30 ET: slip B (SF@LAC) built at the user's ask; Gambly refused 'LAC Team Total' (no match to 'Los Angeles Chargers') -- leg_text takes team_name; test. Kittle 2+ rec / 15+ yds were matched by Gambly at 3+ / 20+ (not offered lower) and came off.

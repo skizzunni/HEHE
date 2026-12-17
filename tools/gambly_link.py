@@ -64,7 +64,9 @@ def leg_text(L):
     # its fields, whatever the label says
     if L.get("kind") in ("team_under", "team_over") and L.get("team") and L.get("line") is not None:
         side = "Under" if L["kind"] == "team_under" else "Over"
-        return f'{L["team"]} Team Total {side} {float(L["line"]):g}'
+        # Dec 17 slip B: "LAC Team Total Under 26.5" was refused as "not on the slip" (LAC is no NHL code
+        # and the slip names "Los Angeles Chargers") -- a leg may carry team_name for the ask
+        return f'{L.get("team_name") or L["team"]} Team Total {side} {float(L["line"]):g}'
     if L.get("kind") == "ml" and "moneyline" not in s.lower():
         s = re.sub(r"\s+ML$", "", s) + " moneyline"
     # Dec 12 build: "Youngstown State +20.5" went to Youngstown State's BASKETBALL game (+17.5) the same day;

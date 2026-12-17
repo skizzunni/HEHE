@@ -362,5 +362,12 @@ class RepriceTest(unittest.TestCase):
         self.assertEqual(legs[0]["price"], "-920")                 # the saved ticket is untouched
         self.assertIsNone(G.repriced(legs, "Houston Rockets: not on the slip"))
 
+
+class TeamNameTest(unittest.TestCase):
+    def test_team_total_asks_with_full_name(self):
+        L = {"kind": "team_under", "team": "LAC", "team_name": "Los Angeles Chargers", "line": 26.5}
+        self.assertEqual(G.leg_text(L), "Los Angeles Chargers Team Total Under 26.5")
+        self.assertEqual(G.leg_text(dict(L, team_name=None)), "LAC Team Total Under 26.5")
+
 if __name__ == "__main__":
     unittest.main()
