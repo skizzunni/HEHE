@@ -80605,6 +80605,22 @@
   "price": "-950",
   "status": "open"
  },
+ "nba:401910130|n:obi toppin|Pts + Reb + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-17",
+  "edge": 5.7,
+  "gid": "nba:401910130",
+  "imp": 0.9167,
+  "label": "Obi Toppin: 10+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Reb + Ast",
+  "name": "Obi Toppin",
+  "p": 0.8527,
+  "p_fair": 0.9687,
+  "price": "-1100",
+  "status": "open"
+ },
  "nba:401910130|n:pascal siakam|Assists|2+": {
   "aid": null,
   "date": "2026-12-17",
@@ -155609,11 +155625,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Dmitry Orlov",
   "p": 0.7451,
   "p_fair": null,
   "price": "-395",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892945|n:macklin celebrini|Shots on Goal|2+": {
   "aid": null,
@@ -155625,11 +155643,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Macklin Celebrini",
   "p": 0.83,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892945|n:mark stone|Shots on Goal|1+": {
   "aid": null,
@@ -155641,11 +155661,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mark Stone",
   "p": 0.8488,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892945|n:mitchell marner|Shots on Goal|1+": {
   "aid": null,
@@ -155657,12 +155679,14 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "fuzzy",
   "name": "Mitchell Marner",
   "p": 0.8727,
   "p_fair": null,
   "price": "-2000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892945|n:mitchell marner|Shots on Goal|2+": {
   "aid": null,
@@ -155674,11 +155698,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "fuzzy",
   "name": "Mitchell Marner",
   "p": 0.6707,
   "p_fair": null,
   "price": "-255",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892945|n:tomas hertl|Shots on Goal|1+": {
   "aid": null,
@@ -155690,11 +155716,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tomas Hertl",
   "p": 0.867,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892945|n:will smith|Shots on Goal|1+": {
   "aid": null,
@@ -155706,11 +155734,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Will Smith",
   "p": 0.8619,
   "p_fair": null,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892945|n:will smith|Shots on Goal|2+": {
   "aid": null,
@@ -155722,11 +155752,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Will Smith",
   "p": 0.7239,
   "p_fair": null,
   "price": "-345",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892945|n:william karlsson|Shots on Goal|1+": {
   "aid": null,
@@ -155738,11 +155770,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "William Karlsson",
   "p": 0.8488,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892946|n:jimmy snuggerud|Shots on Goal|2+": {
   "aid": null,
