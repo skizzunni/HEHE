@@ -31614,6 +31614,35 @@
    "target": 2.0,
    "venue": "FanDuel"
   },
+  "parlay|FanDuel|nba:401910131:away|nfl:401873124:home": {
+   "ev": 0.0499,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0144,
+     "fair": 0.2742,
+     "id": "nba:401910131",
+     "price": "+270",
+     "side": "away",
+     "spec": null,
+     "team": "Dallas Mavericks"
+    },
+    {
+     "ev": 0.0345,
+     "fair": 0.1568,
+     "id": "nfl:401873124",
+     "price": "+560",
+     "side": "home",
+     "spec": null,
+     "team": "Los Angeles Chargers"
+    }
+   ],
+   "payout": 24.42,
+   "prob": 0.043,
+   "seen": "2026-12-17T10:17:32+00:00",
+   "target": 10.0,
+   "venue": "FanDuel"
+  },
   "parlay|FanDuel|nba:401937098:away": {
    "ev": 0.0116,
    "kind": "parlay",
