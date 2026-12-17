@@ -2,16 +2,16 @@
  "beats_close": false,
  "enough": true,
  "last": {
-  "beat_close_pct": 57.7,
-  "brier_close": 0.1967,
-  "brier_published": 0.2012,
+  "beat_close_pct": 57.3,
+  "brier_close": 0.1974,
+  "brier_published": 0.2008,
   "dates": [
-   "2026-12-10",
+   "2026-12-11",
    "2026-12-17"
   ],
-  "logloss_close": 0.5724,
-  "logloss_published": 0.5835,
-  "mean_clv_pts": 0.45,
+  "logloss_close": 0.5746,
+  "logloss_published": 0.5824,
+  "mean_clv_pts": 0.44,
   "n": 300
  },
  "market_is_model": true,
@@ -38472,6 +38472,24 @@
    "published": 0.77,
    "won": 1
   },
+  "uecl:401915615": {
+   "call": false,
+   "close": 0.827,
+   "clv": 2.7,
+   "day": "2026-12-17",
+   "league": "uecl",
+   "published": 0.8,
+   "won": 1
+  },
+  "uecl:401915616": {
+   "call": false,
+   "close": 0.7774,
+   "clv": 0.74,
+   "day": "2026-12-17",
+   "league": "uecl",
+   "published": 0.77,
+   "won": 1
+  },
   "uecl:401915617": {
    "call": false,
    "close": 0.6864,
@@ -38479,6 +38497,15 @@
    "day": "2026-12-17",
    "league": "uecl",
    "published": 0.66,
+   "won": 1
+  },
+  "uecl:401915618": {
+   "call": false,
+   "close": 0.756,
+   "clv": -4.4,
+   "day": "2026-12-17",
+   "league": "uecl",
+   "published": 0.8,
    "won": 1
   },
   "uecl:401915619": {
@@ -38489,6 +38516,15 @@
    "league": "uecl",
    "published": 0.82,
    "won": 0
+  },
+  "uecl:401915621": {
+   "call": false,
+   "close": 0.7114,
+   "clv": 5.14,
+   "day": "2026-12-17",
+   "league": "uecl",
+   "published": 0.66,
+   "won": 1
   },
   "uecl:401915623": {
    "call": false,
@@ -38506,6 +38542,24 @@
    "day": "2026-12-17",
    "league": "uecl",
    "published": 0.81,
+   "won": 1
+  },
+  "uecl:401915625": {
+   "call": false,
+   "close": 0.691,
+   "clv": -0.9,
+   "day": "2026-12-17",
+   "league": "uecl",
+   "published": 0.7,
+   "won": 1
+  },
+  "uecl:401915626": {
+   "call": false,
+   "close": 0.8311,
+   "clv": 3.11,
+   "day": "2026-12-17",
+   "league": "uecl",
+   "published": 0.8,
    "won": 1
   },
   "uecl:401915627": {
@@ -38552,6 +38606,15 @@
    "league": "uecl",
    "published": 0.84,
    "won": 1
+  },
+  "uecl:401915731": {
+   "call": false,
+   "close": 0.8535,
+   "clv": 20.35,
+   "day": "2026-12-17",
+   "league": "uecl",
+   "published": 0.65,
+   "won": 0
   },
   "uecl:401915732": {
    "call": false,
@@ -41121,5 +41184,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-17T21:56+00:00"
+ "updated": "2026-12-17T22:00+00:00"
 }
