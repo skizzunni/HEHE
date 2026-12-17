@@ -585,6 +585,58 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     return [f for f in out if "rule 21 holds" not in f]
 
 
+FRESH_H = 24
+
+
+def _positions(lg, team):
+    """{player: position abbreviation} from ESPN's team roster ({} when unreadable)."""
+    if lg != "nba" or not team:
+        return {}
+    try:
+        d = prop_hits._get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{team.lower()}/roster")
+    except Exception:
+        return {}
+    return {a.get("displayName"): (a.get("position") or {}).get("abbreviation") for a in d.get("athletes") or []}
+
+
+def teammate_notes(legs, summary=_summary, pos_fn=_positions, now=None):
+    """Notes (never blocks) for NBA under legs whose teammate at the same position was ruled Out in the last
+    FRESH_H hours. Dec 16 pre-game: MEM's backup center Quinten Post went Out at 7 PM -- more minutes for
+    Edey, whose u17.5 Pts + Reb sat on slip B; nothing in the gate said so."""
+    import datetime as dt
+    now = now or dt.datetime.now(dt.timezone.utc)
+    out, cache = [], {}
+    for L in legs:
+        if L.get("lg") != "nba" or not L.get("player") or str(L.get("side")).lower() != "under":
+            continue
+        gid = str(L.get("id") or "").split(":")[-1]
+        try:
+            if gid not in cache:
+                cache[gid] = summary("nba", gid)
+            pos = pos_fn("nba", L.get("team")).get(L["player"])
+        except Exception:
+            continue
+        if not pos:
+            continue
+        for t in cache[gid].get("injuries") or []:
+            for i in t.get("injuries") or []:
+                a = i.get("athlete") or {}
+                if str(i.get("status")).lower() not in OFF or a.get("displayName") == L["player"]:
+                    continue
+                if (a.get("position") or {}).get("abbreviation") != pos:
+                    continue
+                if pos_fn("nba", L.get("team")).get(a.get("displayName")) is None:
+                    continue                                    # not his teammate
+                try:
+                    when = dt.datetime.fromisoformat(str(i.get("date")).replace("Z", "+00:00"))
+                except ValueError:
+                    continue
+                if now - when <= dt.timedelta(hours=FRESH_H):
+                    out.append(f"note: {L.get('label')} -- teammate {a.get('displayName')} ({pos}) ruled "
+                               f"{i.get('status')} {when:%m-%d %H:%MZ}: more minutes at his spot -- the first leg to cut")
+    return out
+
+
 def main(argv, logs=prop_hits.ticket, summary=_summary, goalies=None):
     files = targets(argv[1:])
     if not files:
@@ -600,6 +652,13 @@ def main(argv, logs=prop_hits.ticket, summary=_summary, goalies=None):
                 print(f"{name}: {x}")
         else:
             print(f"{name}: clears every coded check")
+        if summary is _summary:
+            try:
+                with open(p) as f:
+                    for x in teammate_notes(with_player(prop_hits.legs_of(json.load(f)))):
+                        print(f"{name}: {x}")
+            except Exception:
+                pass
     print(f"{bad} ticket(s) flagged -- fix them before anything is sent" if bad
           else f"all {len(files)} ticket(s) clear -- now recheck_ticket.py for prices and injuries")
     return 1 if bad else 0

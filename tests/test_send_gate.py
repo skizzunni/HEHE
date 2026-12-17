@@ -413,5 +413,25 @@ class RosterCacheTest(unittest.TestCase):
         G._ROSTER_CACHE.clear()
 
 
+
+class TeammateNotesTest(unittest.TestCase):
+    def test_fresh_same_position_out_is_noted(self):
+        import datetime as dt
+        leg = {"lg": "nba", "id": "9", "player": "Zach Edey", "team": "MEM", "side": "under",
+               "label": "Zach Edey: Under 17.5 Pts + Reb -102"}
+        inj = {"injuries": [{"injuries": [
+            {"status": "Out", "date": "2026-12-17T00:04Z", "athlete": {"displayName": "Quinten Post",
+                                                                      "position": {"abbreviation": "C"}}},
+            {"status": "Out", "date": "2026-11-23T23:07Z", "athlete": {"displayName": "Old Center",
+                                                                      "position": {"abbreviation": "C"}}},
+            {"status": "Out", "date": "2026-12-17T00:04Z", "athlete": {"displayName": "Some Guard",
+                                                                      "position": {"abbreviation": "G"}}}]}]}
+        pos = lambda lg, tm: {"Zach Edey": "C", "Quinten Post": "C", "Old Center": "C", "Some Guard": "G"}
+        now = dt.datetime(2026, 12, 17, 0, 10, tzinfo=dt.timezone.utc)
+        out = G.teammate_notes([leg], lambda lg, gid: inj, pos, now)
+        self.assertEqual(len(out), 1)
+        self.assertIn("Quinten Post (C)", out[0])
+        self.assertEqual(G.teammate_notes([dict(leg, side="over")], lambda lg, gid: inj, pos, now), [])
+
 if __name__ == "__main__":
     unittest.main()
