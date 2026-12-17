@@ -161,6 +161,11 @@ class PropTest(unittest.TestCase):
         self.assertIn("slip B (long shot), 2 legs: 1 won, 1 lost, 0 still open", out)
         self.assertTrue(out[-1].startswith("  lost: "), out)
 
+    def test_rebuilt_ticket_name(self):
+        self.assertEqual(G._name("ticket_script_v2.json"), "script ticket (rebuilt v2)")
+        self.assertEqual(G._name("sgp_long.json"), "slip B (long shot)")
+        self.assertEqual(G._name("odd.json"), "odd.json")
+
     def test_slate_includes_the_users_own_slip(self):
         """2026-12-16: the user's 10-leg combo was saved as user_slip_combo.json and --slate skipped it."""
         import json

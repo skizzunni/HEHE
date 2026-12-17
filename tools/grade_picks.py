@@ -621,6 +621,17 @@ NAMES = {"ticket.json": "ticket", "ticket_2x.json": "2x combo", "ticket_ladder.j
          "user_slip_combo.json": "your combo"}
 
 
+def _name(base):
+    """NAMES label; a rebuild 'ticket_script_v2.json' reads 'script ticket (rebuilt v2)' (Dec 16: the
+    rebuilt ticket A showed its bare file name in --slate)."""
+    if base in NAMES:
+        return NAMES[base]
+    m = re.fullmatch(r"(.+?)_v(\d+)\.json", base)
+    if m and m.group(1) + ".json" in NAMES:
+        return f"{NAMES[m.group(1) + '.json']} (rebuilt v{m.group(2)})"
+    return base
+
+
 def slate(folder, get=None):
     """One line per saved ticket in a slate folder (the ticket, the 2x combo,
     the ladder stand-in, any other ticket*.json): 'ladder stand-in, 6 legs:
@@ -644,7 +655,7 @@ def slate(folder, get=None):
             short_part = _short_clause(picks, res)
         except Exception:
             res, short_part = None, ""
-        out.append(f"{NAMES.get(os.path.basename(f), os.path.basename(f))}, {len(picks)} legs: {head}"
+        out.append(f"{_name(os.path.basename(f))}, {len(picks)} legs: {head}"
                    + (" -- every leg won" + _pays(picks) if all_won and picks else "") + short_part)
         # 2026-11-29: every lost leg has to be explained at the end of the
         # night; the counts alone sent that back to a second, per-file lookup
