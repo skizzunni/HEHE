@@ -27,6 +27,9 @@ class SafeStepTest(unittest.TestCase):
         self.assertEqual(M.safe_step(v, M.STEPS["points"])[0], 10)
         self.assertEqual(M.safe_step(v, M.STEPS["points"], cushion=4)[0], 5)
 
+    def test_rebounds_need_cushion_too(self):
+        self.assertEqual(M.MIN_CUSHION["totalRebounds"], 4)
+
     def test_short_log(self):
         self.assertIsNone(M.safe_step([30] * 5, M.STEPS["points"]))
 

@@ -22,7 +22,7 @@ SKIP = ("out", "doubtful", "questionable", "day-to-day", "game-time decision", "
 
 # README 2026-12-17: legs whose season average sat under 4 above the step cleared 20/24 then 20/24 (83%) vs
 # 93% at 8+ above -- both halves; a points step needs its average 4+ above it
-MIN_CUSHION = {"points": 4}
+MIN_CUSHION = {"points": 4, "totalRebounds": 4}   # rebounds: README 2026-12-17 02:55 row
 
 
 def safe_step(vals, steps, need_last=10, min_season=0.9, last=10, cushion=0):
