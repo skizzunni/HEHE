@@ -17655,7 +17655,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T00:29:56+00:00",
+      "checked_at": "2026-12-17T00:35:28+00:00",
       "conf": 93,
       "dc": false,
       "gate": {
@@ -17667,10 +17667,10 @@
       "match": "MEM @ TEX",
       "pick": "Texas Longhorns",
       "price": "-1400",
-      "price_at": "2026-12-17T00:29:37+00:00",
+      "price_at": "2026-12-17T00:35:08+00:00",
       "price_market": "moneyline",
       "price_ref": "35204467:0ML87708065_1",
-      "prob_at": "2026-12-17T00:29:37+00:00",
+      "prob_at": "2026-12-17T00:35:08+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -17705,8 +17705,8 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T00:29:56+00:00",
-      "conf": 88,
+      "checked_at": "2026-12-17T00:35:28+00:00",
+      "conf": 87,
       "dc": false,
       "gate": {
        "ok": true,
@@ -17716,18 +17716,19 @@
       "league": "nba",
       "match": "MIL @ HOU",
       "pick": "Houston Rockets",
-      "price": "-1100",
-      "price_at": "2026-12-17T00:29:37+00:00",
+      "price": "-990",
+      "price_at": "2026-12-17T00:35:08+00:00",
       "price_market": "moneyline",
       "price_ref": "35194793:0ML87684883_1",
-      "prob_at": "2026-12-17T00:29:37+00:00",
+      "prob_at": "2026-12-17T00:35:08+00:00",
       "rank": 2,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-17T01:30Z"
      },
      "dc": false,
-     "fp": "8ca091e7aa0c",
+     "fp": "1dbf83b44f7b",
      "gate": {
       "ok": true,
       "what": "injury report checked (6 listed)"
@@ -17764,10 +17765,15 @@
        "event": "news",
        "t": "2026-12-16T23:24:24+00:00",
        "what": "injury report checked (6 listed)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-17T00:35:28+00:00",
+       "what": "injury report checked (6 listed)"
       }
      ],
      "match": "MIL @ HOU",
-     "news_at": "2026-12-16T23:24:24+00:00",
+     "news_at": "2026-12-17T00:35:28+00:00",
      "pick": "Houston Rockets",
      "price": "-920",
      "price_at": "2026-12-16T13:01:39+00:00",
@@ -17788,7 +17794,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T00:29:56+00:00",
+      "checked_at": "2026-12-17T00:35:28+00:00",
       "conf": 85,
       "dc": false,
       "gate": {
@@ -17800,10 +17806,10 @@
       "match": "SAC @ OKC",
       "pick": "Oklahoma City Thunder",
       "price": "-790",
-      "price_at": "2026-12-17T00:29:37+00:00",
+      "price_at": "2026-12-17T00:35:08+00:00",
       "price_market": "moneyline",
       "price_ref": "35194792:0ML87684882_1",
-      "prob_at": "2026-12-17T00:29:37+00:00",
+      "prob_at": "2026-12-17T00:35:08+00:00",
       "rank": 3,
       "ready": true,
       "side": "home",
@@ -17861,8 +17867,8 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T00:29:56+00:00",
-      "conf": 70,
+      "checked_at": "2026-12-17T00:35:28+00:00",
+      "conf": 71,
       "dc": false,
       "gate": {
        "ok": true,
@@ -17872,18 +17878,19 @@
       "league": "nhl",
       "match": "NYI @ COL",
       "pick": "Colorado Avalanche",
-      "price": "-265",
-      "price_at": "2026-12-17T00:29:37+00:00",
+      "price": "-278",
+      "price_at": "2026-12-17T00:35:08+00:00",
       "price_market": "moneyline",
       "price_ref": "35203199:0ML87704942_1",
-      "prob_at": "2026-12-17T00:29:37+00:00",
+      "prob_at": "2026-12-17T00:35:08+00:00",
       "rank": 4,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-17T02:00Z"
      },
      "dc": false,
-     "fp": "64eb54cbdfca",
+     "fp": "8d570b540170",
      "gate": {
       "ok": true,
       "what": "both goalies confirmed"
@@ -18080,10 +18087,15 @@
        "event": "news",
        "t": "2026-12-17T00:14:21+00:00",
        "what": "both goalies confirmed"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-17T00:35:28+00:00",
+       "what": "both goalies confirmed"
       }
      ],
      "match": "NYI @ COL",
-     "news_at": "2026-12-17T00:14:21+00:00",
+     "news_at": "2026-12-17T00:35:28+00:00",
      "pick": "Colorado Avalanche",
      "price": "-265",
      "price_at": "2026-12-16T13:01:38+00:00",
@@ -18104,7 +18116,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T00:29:56+00:00",
+      "checked_at": "2026-12-17T00:35:28+00:00",
       "conf": 70,
       "dc": false,
       "gate": {
@@ -18116,10 +18128,10 @@
       "match": "VAN @ ANA",
       "pick": "Anaheim Ducks",
       "price": "-265",
-      "price_at": "2026-12-17T00:29:37+00:00",
+      "price_at": "2026-12-17T00:35:08+00:00",
       "price_market": "moneyline",
       "price_ref": "35203198:0ML87704938_1",
-      "prob_at": "2026-12-17T00:29:37+00:00",
+      "prob_at": "2026-12-17T00:35:08+00:00",
       "rank": 5,
       "ready": true,
       "side": "home",
@@ -18170,7 +18182,7 @@
     }
    ],
    "candidate_news": {
-    "nba": "2026-12-17T00:24:46+00:00"
+    "nba": "2026-12-17T00:35:28+00:00"
    },
    "candidate_observations": {
     "nba:401910127": {
@@ -18181,7 +18193,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T00:29:56+00:00",
+      "checked_at": "2026-12-17T00:35:28+00:00",
       "conf": 85,
       "dc": false,
       "gate": {
@@ -18193,10 +18205,10 @@
       "match": "SAC @ OKC",
       "pick": "Oklahoma City Thunder",
       "price": "-790",
-      "price_at": "2026-12-17T00:29:37+00:00",
+      "price_at": "2026-12-17T00:35:08+00:00",
       "price_market": "moneyline",
       "price_ref": "35194792:0ML87684882_1",
-      "prob_at": "2026-12-17T00:29:37+00:00",
+      "prob_at": "2026-12-17T00:35:08+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -18214,7 +18226,7 @@
      "news_at": "2026-12-17T00:24:46+00:00",
      "pick": "Oklahoma City Thunder",
      "price": "-790",
-     "price_at": "2026-12-17T00:29:37+00:00",
+     "price_at": "2026-12-17T00:35:08+00:00",
      "price_market": "moneyline",
      "price_ref": "35194792:0ML87684882_1",
      "side": "home",
@@ -18225,12 +18237,12 @@
      "book": "DraftKings",
      "calib": "raw no-vig (calibration failed its untouched test)",
      "close": true,
-     "conf": 88,
+     "conf": 87,
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T00:29:56+00:00",
-      "conf": 88,
+      "checked_at": "2026-12-17T00:35:28+00:00",
+      "conf": 87,
       "dc": false,
       "gate": {
        "ok": true,
@@ -18240,29 +18252,37 @@
       "league": "nba",
       "match": "MIL @ HOU",
       "pick": "Houston Rockets",
-      "price": "-1100",
-      "price_at": "2026-12-17T00:29:37+00:00",
+      "price": "-990",
+      "price_at": "2026-12-17T00:35:08+00:00",
       "price_market": "moneyline",
       "price_ref": "35194793:0ML87684883_1",
-      "prob_at": "2026-12-17T00:29:37+00:00",
+      "prob_at": "2026-12-17T00:35:08+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-17T01:30Z"
      },
      "dc": false,
-     "fp": "8ca091e7aa0c",
+     "fp": "1dbf83b44f7b",
      "gate": {
       "ok": true,
       "what": "injury report checked (6 listed)"
      },
      "id": "nba:401910128",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-17T00:35:28+00:00",
+       "what": "injury report checked (6 listed)"
+      }
+     ],
      "match": "MIL @ HOU",
-     "news_at": "2026-12-16T18:46:43+00:00",
+     "news_at": "2026-12-17T00:35:28+00:00",
      "pick": "Houston Rockets",
-     "price": "-1100",
-     "price_at": "2026-12-17T00:29:37+00:00",
+     "price": "-990",
+     "price_at": "2026-12-17T00:35:08+00:00",
      "price_market": "moneyline",
      "price_ref": "35194793:0ML87684883_1",
      "side": "home",
@@ -18277,7 +18297,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-17T00:29:56+00:00",
+      "checked_at": "2026-12-17T00:35:28+00:00",
       "conf": 93,
       "dc": false,
       "gate": {
@@ -18289,10 +18309,10 @@
       "match": "MEM @ TEX",
       "pick": "Texas Longhorns",
       "price": "-1400",
-      "price_at": "2026-12-17T00:29:37+00:00",
+      "price_at": "2026-12-17T00:35:08+00:00",
       "price_market": "moneyline",
       "price_ref": "35204467:0ML87708065_1",
-      "prob_at": "2026-12-17T00:29:37+00:00",
+      "prob_at": "2026-12-17T00:35:08+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -18309,7 +18329,7 @@
      "match": "MEM @ TEX",
      "pick": "Texas Longhorns",
      "price": "-1400",
-     "price_at": "2026-12-17T00:29:37+00:00",
+     "price_at": "2026-12-17T00:35:08+00:00",
      "price_market": "moneyline",
      "price_ref": "35204467:0ML87708065_1",
      "side": "home",
@@ -18317,20 +18337,23 @@
      "tip": "9:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nba",
+    "nhl"
+   ],
    "news": {
-    "nba": "2026-12-17T00:24:46+00:00",
-    "nhl": "2026-12-17T00:14:21+00:00"
+    "nba": "2026-12-17T00:35:28+00:00",
+    "nhl": "2026-12-17T00:35:28+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-16T23:58:47+00:00",
     "best_ceiling": 1.529,
-    "checks": 136,
-    "last": "2026-12-17T00:29:56+00:00",
+    "checks": 137,
+    "last": "2026-12-17T00:35:28+00:00",
     "max_ready": 5,
     "reasons": {
      "awaiting confirmed XIs": 139,
-     "awaiting this game's price after its lineup/news change": 10,
+     "awaiting this game's price after its lineup/news change": 11,
      "injury report not fetched or game summary unverifiable": 1
     }
    }
