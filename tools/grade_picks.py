@@ -352,7 +352,9 @@ def grade(pick, scores, done, summary=None):
     if pick["kind"] == "prop":
         if _dnp(summary, pick["player"]):
             return "push" if done else "open"
-        v = player_stat(summary, pick["player"], pick["stat"])
+        # Dec 17 hourly: slip B / C legs carry a market ("Points", "Passing Yards") and no "stat" -- before the
+        # box score exists board_prop has no value and this read pick["stat"] and crashed the whole slate
+        v = player_stat(summary, pick["player"], pick["stat"]) if pick.get("stat") else None
         if v is not None and v >= pick["line"]:
             return "won"
         return "lost" if done else "open"
@@ -752,7 +754,7 @@ def live(path, get=None):
         r = grade(p, scores, done, d)
         if p["kind"] == "prop" and (r == "open" or (r == "won" and not done)):
             v = board_value(p, d)[0] if p.get("market") else None
-            if v is None:
+            if v is None and p.get("stat"):
                 v = player_stat(d, p["player"], p["stat"])
             have = "not in the box score yet" if v is None else f"{v:g} of {p['line']:g}"
             # reached mid-game is not won: a stat can be corrected before the

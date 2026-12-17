@@ -710,5 +710,12 @@ class SlateArgTest(unittest.TestCase):
         self.assertEqual(G.slate_arg(["x", "work/slate_dec16"]), "work/slate_dec16")
         self.assertEqual(G.slate_arg(["x", "--slate", "work/slate_dec16"]), "work/slate_dec16")
 
+
+class MarketNoStatTest(unittest.TestCase):
+    def test_market_prop_before_box_score_is_open(self):
+        leg = {"lg": "nba", "id": "1", "kind": "prop", "player": "Tyrese Maxey", "market": "Points",
+               "line": 9.5, "side": "over", "line_text": "10+", "price": "-2000"}
+        self.assertEqual(G.grade(leg, {"PHI": 0, "DAL": 0}, False, {}), "open")
+
 if __name__ == "__main__":
     unittest.main()
