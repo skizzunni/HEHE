@@ -12151,6 +12151,23 @@
    "tip": "7:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910131|away|FanDuel": {
+   "dec": 3.7,
+   "ev": 0.0144,
+   "fair": 0.2742,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910131",
+   "kind": "value",
+   "league": "nba",
+   "match": "DAL @ PHI",
+   "price": "+270",
+   "seen": "2026-12-17T09:25:49+00:00",
+   "side": "away",
+   "start": "2026-12-18T00:00Z",
+   "team": "Dallas Mavericks",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910132|home|FanDuel": {
    "dec": 1.5263,
    "ev": 0.0138,
@@ -31574,6 +31591,26 @@
    "prob": 0.1456,
    "seen": "2026-12-16T06:50:37+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910131:away": {
+   "ev": 0.0145,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0144,
+     "fair": 0.2742,
+     "id": "nba:401910131",
+     "price": "+270",
+     "side": "away",
+     "spec": null,
+     "team": "Dallas Mavericks"
+    }
+   ],
+   "payout": 3.7,
+   "prob": 0.2742,
+   "seen": "2026-12-17T09:25:49+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
