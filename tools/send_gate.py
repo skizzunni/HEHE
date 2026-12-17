@@ -571,6 +571,15 @@ def with_player(legs):
     return out
 
 
+def combo_flags(legs, per=3):
+    """Slip C's own limit: at most `per` legs from one game (mega_combo.PER_GAME)."""
+    n = {}
+    for L in legs:
+        n.setdefault((L.get("lg"), L.get("id")), []).append(L)
+    return [f"rule 53: {len(v)} legs from one {k[0]} game ({v[0].get('label')} ...) -- slip C keeps {per} a game"
+            for k, v in n.items() if len(v) > per]
+
+
 def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     """[flag lines] for one ticket file."""
     with open(path) as f:
@@ -578,7 +587,12 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     # Dec 14 audit D: the long-shot slip (sgp_*.json) was gated with the ticket rules -- rule 13's 2-per-game
     # cap and 'same script' flagged the Dec 13 slip for being what it is meant to be (one game, one script)
     sgp = os.path.basename(path).startswith("sgp_")
-    out = list(ticket_rules.sgp_broken(legs) if sgp else ticket_rules.broken(legs))
+    # Dec 17 audit E: slip C (combo_c*.json, rule 53) failed the gate on rule 13 (2 a game) and rule 49 (1 NBA
+    # leg) -- ticket A's limits -- so the build had to skip the gate and with it the blowout / injury checks.
+    # Slip C keeps its own limit (3 legs a game, README 2026-12-16 walk-forward) and every game check below
+    combo = os.path.basename(path).startswith("combo_c")
+    out = (combo_flags(legs) if combo else
+           list(ticket_rules.sgp_broken(legs) if sgp else ticket_rules.broken(legs)))
     out += [f"log: {x}" for x in prop_hits.flagged(logs(path))]
     out += status_flags(legs, summary)
     out += blowout_flags(legs, summary)
@@ -590,7 +604,8 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     out += why_flags(legs)
     # Dec 11 audit D: rule 39 (floor legs, price saved, 6-leg cap) lived only in ticket_rules.check, so
     # gambly_link's gate passed a script ticket with unmarked props
-    out += [x for x in ticket_rules.check(path).get(os.path.basename(path), []) if x not in out]
+    if not combo:
+        out += [x for x in ticket_rules.check(path).get(os.path.basename(path), []) if x not in out]
     # Dec 15 build: a leg facing a confirmed backup that its why names is rule 21 satisfied -- not a block
     return [f for f in out if "rule 21 holds" not in f]
 

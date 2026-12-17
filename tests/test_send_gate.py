@@ -458,5 +458,14 @@ class OldAbsenceWhyTest(unittest.TestCase):
         phi = dict(mia, lg="nhl", why="The Rangers played last night and are without Tolvanen")
         self.assertFalse(any("none marked NEW" in x for x in G.why_flags([phi])))
 
+
+class ComboFlagsTest(unittest.TestCase):
+    def test_slip_c_keeps_three_a_game(self):
+        legs = [{"lg": "nba", "id": "1", "label": f"P{i}: 10+ Points"} for i in range(3)]
+        self.assertEqual(G.combo_flags(legs), [])
+        flags = G.combo_flags(legs + [{"lg": "nba", "id": "1", "label": "P9: 10+ Points"}])
+        self.assertEqual(len(flags), 1)
+        self.assertIn("rule 53: 4 legs", flags[0])
+
 if __name__ == "__main__":
     unittest.main()
