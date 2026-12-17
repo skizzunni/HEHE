@@ -80,11 +80,18 @@ def legs_for_game(gid, min_season=0.9, get=P._get):
 PER_GAME = 3
 
 
+def _reb6(r):
+    """README 2026-12-17 08:55: rebounds 6+ legs cleared 32/32 then 46/47 (98-100%) against points 10+ 142/153
+    then 145/158 (92-93%), both halves -- they go first when the cap trims the list."""
+    leg = r[3] if len(r) > 3 and isinstance(r[3], dict) else {}
+    return leg.get("market") == "Rebounds" and leg.get("line") == 5.5
+
+
 def pick(rows, cap, per=PER_GAME):
     """The top `cap` (rate, line, game) rows by season rate, at most `per` from one game. Dec 16 post-mortem:
     four of the user's five misses came from one low-total game (LAC@CHA 109-86) whose blowout sat the starters."""
     out, n = [], {}
-    for r in sorted(rows, key=lambda r: (r[0], r[1]), reverse=True):
+    for r in sorted(rows, key=lambda r: (_reb6(r), r[0], r[1]), reverse=True):
         if n.get(r[2], 0) >= per:
             continue
         n[r[2]] = n.get(r[2], 0) + 1
