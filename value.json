@@ -11971,6 +11971,7 @@
     "t": "over"
    },
    "start": "2026-12-17T01:00Z",
+   "status": "lost",
    "team": "over 230.5",
    "tip": "8:00 PM",
    "venue": "Kalshi"
@@ -12100,6 +12101,23 @@
    "team": "under 223.5",
    "tip": "9:30 PM",
    "venue": "Kalshi"
+  },
+  "nba:401910132|home|FanDuel": {
+   "dec": 1.5263,
+   "ev": 0.0138,
+   "fair": 0.6643,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910132",
+   "kind": "value",
+   "league": "nba",
+   "match": "ATL @ DEN",
+   "price": "-190",
+   "seen": "2026-12-17T03:34:48+00:00",
+   "side": "home",
+   "start": "2026-12-18T02:00Z",
+   "team": "Denver Nuggets",
+   "tip": "9:00 PM",
+   "venue": "FanDuel"
   },
   "nba:401910132|{\"line\": -6.5, \"t\": \"spread\", \"team\": \"Denver Nuggets\"}|Kalshi": {
    "dec": 1.9704,
