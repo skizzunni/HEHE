@@ -1,7 +1,7 @@
 # Review 2026-12-16
 
 Picks 10-6 (62.5% vs 71.5% claimed, ROI -17.9%).
-Ladder: run 25, bank $2.01, 1 win(s) in a row, best $9.57; today stakes $2.01 at 2.00x (43% est.), the best-chance 2x-5x combination (3 legs) against 34% at 2.48x for the plain top 4; 13 wins to $10,000; legs: Under 228.5 points (Phoenix Suns at Detroit Pistons; won), Over 223.5 points (Utah Jazz at Chicago Bulls; live 8:18 - 4th, Chicago Bulls 107 - Utah Jazz 76, on pace for 221 (183 so far, line 223.5, needs 41 more), behind the pace it needs), Over 214.5 points (Sacramento Kings at Oklahoma City Thunder; live 10:57 - 4th, Oklahoma City Thunder 91 - Sacramento Kings 75, on pace for 215 (166 so far, line 214.5, needs 49 more), on track); 1 of 3 won, the ticket now rests on 2 legs, 57% on their stated chance before play.
+Ladder: run 25, bank $2.01, 1 win(s) in a row, best $9.57; today stakes $2.01 at 2.00x (43% est.), the best-chance 2x-5x combination (3 legs) against 34% at 2.48x for the plain top 4; 13 wins to $10,000; legs: Under 228.5 points (Phoenix Suns at Detroit Pistons; won), Over 223.5 points (Utah Jazz at Chicago Bulls; live 7:45 - 4th, Chicago Bulls 109 - Utah Jazz 76, on pace for 221 (185 so far, line 223.5, needs 39 more), behind the pace it needs), Over 214.5 points (Sacramento Kings at Oklahoma City Thunder; live 8:30 - 4th, Oklahoma City Thunder 99 - Sacramento Kings 79, on pace for 216 (178 so far, line 214.5, needs 37 more), on track); 1 of 3 won, the ticket now rests on 2 legs, 57% on their stated chance before play.
 Ladder runs: 1) 2026-12-03, 1 day, peak $1.00, lost on Kyren Williams: 10+ Receiving Yards (1, missed by 9), Under 243.5 points (246, missed by 2.5); 2) 2026-12-04, 1 day, peak $1.00, lost on Over 214.5 points (205, missed by 9.5); 3) 2026-12-05, 1 day, peak $1.00, lost on Motherwell or draw; 4) 2026-12-06, 1 day, peak $1.00, lost on Trevor Lawrence: 175+ Passing Yards (149, missed by 26); 5) 2026-12-07, 1 day, peak $1.00, lost on Sam Darnold: 200+ Passing Yards (137, missed by 63); 6) 2026-12-08, 2 days, peak $2.02, lost on Under 7.5 goals (8, missed by 0.5), Over 4.5 goals (3, missed by 1.5); 7) 2026-12-10, 1 day, peak $1.00, lost on Minnesota Timberwolves to win, Over 220.5 points (211, missed by 9.5); 8) 2026-12-11, 2 days, peak $2.00, lost on Strasbourg or draw; 9) 2026-12-13, 2 days, peak $2.00, lost on Over 216.5 points (214, missed by 2.5); 10) 2026-12-15, 2 days, peak $2.01, live. Replayed on every saved card: as ranked 19/49 cashed at 2.17x, without props 19/50 at 2.22x.
 Cautions in force: NFL teamunder on all saved lines 310/417 vs 82% (29 games). Running ahead: NCAAF spread on all saved lines 170/189 vs 82% (9 games); NCAAF teamover on all saved lines 124/138 vs 81% (9 games).
 Running cold (last 7 days, all saved lines at 70-95%): NFL teamunder 143/210 (68% vs 82%); NFL under 115/163 (71% vs 82%). Walk-forward: legs of a type running cold won 96.1% the next day vs 83.0% for the rest (257 and 4376 legs), so a cold week is noise, not a signal.
@@ -16,9 +16,9 @@ Soccer draws on the board: 23% of 2116 games; most in EFL3 41% of 37, AUS 33% of
 Locks by bet type, by half: win 89% then 65% (vs 82%, 76%); spread 89% then 89% (vs 85%, 84%); total 88% then 86% (vs 84%, 85%); team total 90% then 86% (vs 86%, 85%); prop 78% then 76% (vs 83%, 78%). Short in both halves: prop.
 Locks by league, by half: NBA 86% then 84% (vs 83%, 85%); NHL 91% then 89% (vs 87%, 86%); NCAAF 85% then 78% (vs 81%, 78%); NFL 81% then 82% (vs 83%, 80%). No league short in both halves.
 Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 72% then 74% (vs 84%, 79%; 48 legs); NBA prop 82% then 75% (vs 83%, 77%; 60 legs) -- of 13 pairs; information only.
-Locks soccer vs US, by half: soccer 92% then 69% (vs 82%, 76%; z +1.5 / -1.0; 72 legs); US 87% then 85% (vs 84%, 84%; z +1.8 / +0.5; 1044 legs).
-Locks totals by league and side, short in both halves: NBA overs 80% then 83% (vs 82%, 86%; 186 legs) -- of 6; information only.
-Prop Locks by league and market, by half: NHL Shots on Goal 85/93 then 126/142 (91% / 89% vs 95% / 95%); NBA Points 104/108 then 120/123 (96% / 98% vs 99% / 99%); NFL Receiving Yards 13/14 then 6/8 (93% / 75% vs 94% / 95%).
+Locks soccer vs US, by half: soccer 92% then 69% (vs 82%, 76%; z +1.5 / -1.0; 72 legs); US 87% then 85% (vs 84%, 84%; z +1.8 / +0.4; 1046 legs).
+Locks totals by league and side, short in both halves: NBA overs 80% then 84% (vs 82%, 86%; 187 legs) -- of 6; information only.
+Prop Locks by league and market, by half: NHL Shots on Goal 85/93 then 126/142 (91% / 89% vs 95% / 95%); NBA Points 104/108 then 121/124 (96% / 98% vs 99% / 99%); NFL Receiving Yards 13/14 then 6/8 (93% / 75% vs 94% / 95%).
 NFL saved prop lines by market and price, by half: Receiving Yards past -400 121/136 then 109/130 (vs 116.9 / 110.7); Receiving Yards -350..-400 101/132 then 81/113 (vs 104.3 / 88.6); Receptions past -400 85/97 then 79/95 (vs 82.6 / 80.9); Receptions -350..-400 34/44 then 58/65 (vs 33.9 / 50.5); Rushing Yards past -400 45/51 then 43/52 (vs 43.3 / 44.3); Passing Yards past -400 36/42 then 31/36 (vs 35.8 / 30.7).
 Locks props by market, by half: NBA Assists 18/24 then 19/23 (vs 87%, 78%); NFL Receiving Yards 14/18 then 11/17 (vs 86%, 79%). Short in both halves: NFL Receiving Yards.
 Every game's safest line by bet type, by half: win 77% then 84% (vs 84%, 84%); spread 87% then 85% (vs 90%, 91%); total 91% then 93% (vs 92%, 92%); team total 90% then 91% (vs 91%, 91%). Short in both halves: win, spread.
@@ -56,7 +56,7 @@ High-chance sweep: 70%+ today 6-1, 4 open; swept 5 of 54 past days (last 2026-12
 Back-to-backs, board record so far: NHL on the tired side 8/18 vs 57%, against it 32/46 vs 63%; NBA on the tired side 22/31 vs 64%, against it 25/34 vs 73%.
 Ladder games, players out or doubtful: Phoenix Suns at Detroit Pistons: Phoenix Suns without Luke Kennard, Koa Peat, Collin Gillespie, Mark Williams; Detroit Pistons without Isaiah Joe, Paul Reed, Javonte Green, Cade Cunningham, Taurean Prince | Utah Jazz at Chicago Bulls: Utah Jazz without Darryn Peterson, Josh Green; Chicago Bulls without Caleb Wilson | Sacramento Kings at Oklahoma City Thunder: Sacramento Kings without Ben Simmons; Oklahoma City Thunder without Isaiah Hartenstein, Jalen Williams, Thomas Sorber, Cason Wallace, Chet Holmgren.
 UFC 2026-12-12: picks (the price favourite) 6-6; close fights (under 60%) 1 of 2; lost: Shanelle Dyer (71%) lost to Angela Hill, Malcolm Wellmaker (59%) lost to John Yannis, Quentin Pasley (77%) lost to Junior Tafa, King Green (66%) lost to Jared Gordon, Sergei Pavlovich (60%) lost to Alex Pereira, Charles Oliveira (60%) lost to Diego Lopes.
-Props priced -2500 or shorter, by half: 213/230 (92.6% vs 87.4% stated, z +2.4) then 222/230 (96.5% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
+Props priced -2500 or shorter, by half: 213/230 (92.6% vs 87.4% stated, z +2.4) then 223/231 (96.5% vs 87.2% stated, z +4.3) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 Strong calls 4-1 (80.0% vs 77.8% claimed).
 Closing line value: +1.53 points on 16 picks; beat the close on 62.5%.
 Board sweep: 10-6, 13 open -- broken (first loss: jpn Machida Zelvia or draw at 69%); 4.6 losses expected from the settled picks' chances, so 6 or more by now had a 28.7% chance; 1 of the 6 were near coin flips (called under 60%), 5 were real misses; losses by league: jpn 2 (0.6 expected), nba 2 (2.2 expected), rsa 2 (0.6 expected); American games 5-2, 13 open.
@@ -79,10 +79,10 @@ Yesterday (2026-12-15): board 18-9, sweep broken by aus Adelaide United FC or dr
 - LOST nhl Dallas Stars at 52% (-118), Dallas Stars 1 - Washington Capitals 3: margin 2 · the book had my side favoured too · called at 52% · coin flip · price moved against it (3 pts); picks like it: 106 of 192 (55% vs 54% stated)
 LEAK ita: 60.0% hit vs 73.8% claimed on 20 calls (14 days)
 LEAK jpn: 63.6% hit vs 74.4% claimed on 22 calls (14 days)
-Locks 3/11 won, 8 open; Best play top 2 (58%) open.
-Safe Locks 3/11 won, 8 open; Winners parlay top 3 (80%) open; Best play top 9 (51%) open.
-Ladder-consistency props (all time): 4070/4920 won (82.7%) vs 86.3% fair, 87.5% price, 83.4% stated on the board (heavy props capped).
-Props 54/62 vs 84.2% claimed.
+Locks 3/11 won, 7 open; Best play top 2 (58%) open; lost: Under 238.5 points (Dallas Mavericks at Brooklyn Nets) Dallas Mavericks 124 - Brooklyn Nets 118.
+Safe Locks 4/11 won, 7 open; Winners parlay top 3 (80%) open; Best play top 9 (51%) open.
+Ladder-consistency props (all time): 4080/4932 won (82.7%) vs 86.3% fair, 87.6% price, 83.4% stated on the board (heavy props capped).
+Props 65/75 vs 84.2% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): soccer 70.0% -> 78.1% on 237 (Wilson 72.4-82.9, 2026-12-02..2026-12-15)
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=329), ncaab 0.00 (n=172), ncaaf 0.00 (n=375), nfl 0.00 (n=112), nhl 0.00 (n=367)
