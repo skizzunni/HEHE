@@ -1,168 +1,7 @@
 {
  "day": "12-16",
- "built": "2026-12-16 20:52 UTC",
+ "built": "2026-12-17 03:56 UTC",
  "tickets": [
-  {
-   "name": "Big-payout same-game slip (long shot)",
-   "game": "MIA @ MEM, Wed 8:00 PM ET",
-   "pays": "19.1",
-   "legs": [
-    {
-     "label": "Miami Heat ML",
-     "price": "-122",
-     "result": "",
-     "note": "",
-     "why": "Memphis is without Jerome, Boozer, Lopez, GG Jackson and Saunders; Miami has no one out and is 7-5 on the road",
-     "watch": {
-      "where": "",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910125/heat-grizzlies"
-     }
-    },
-    {
-     "label": "Cam Spencer: Under 7.5 Assists",
-     "price": "-114",
-     "result": "",
-     "note": "",
-     "why": "Memphis held down",
-     "watch": {
-      "where": "",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910125/heat-grizzlies"
-     }
-    },
-    {
-     "label": "Zach Edey: Under 17.5 Pts + Reb",
-     "price": "-102",
-     "result": "",
-     "note": "",
-     "why": "Memphis held down",
-     "watch": {
-      "where": "",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910125/heat-grizzlies"
-     }
-    },
-    {
-     "label": "Davion Mitchell: 10+ Points",
-     "price": "-360",
-     "result": "",
-     "note": "",
-     "why": "Miami's guard gets his on the winning side",
-     "cushion": "bad night 10, line needs 10",
-     "watch": {
-      "where": "",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910125/heat-grizzlies"
-     }
-    },
-    {
-     "label": "Andrew Wiggins: Under 1.5 Threes Made",
-     "price": "-210",
-     "result": "",
-     "note": "",
-     "why": "his threes: under 1.5 in 17 of 25, 8 of last 10",
-     "watch": {
-      "where": "",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910125/heat-grizzlies"
-     }
-    },
-    {
-     "label": "Jerami Grant: Under 2.5 Rebounds",
-     "price": "-200",
-     "result": "",
-     "note": "",
-     "why": "rebounds: under 2.5 in 12 of 17, 8 of last 10",
-     "watch": {
-      "where": "",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910125/heat-grizzlies"
-     }
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-17T01:00Z",
-   "split": "MIA 3, MEM 3",
-   "src": [
-    {
-     "lg": "nba",
-     "id": "401910125",
-     "kind": "ml",
-     "team": "MIA",
-     "label": "Miami Heat ML -122",
-     "market": "moneyline",
-     "price": "-122",
-     "why": "Memphis is without Jerome, Boozer, Lopez, GG Jackson and Saunders; Miami has no one out and is 7-5 on the road"
-    },
-    {
-     "lg": "nba",
-     "id": "401910125",
-     "kind": "prop",
-     "player": "Cam Spencer",
-     "team": "MEM",
-     "market": "Assists",
-     "line": 7.5,
-     "side": "under",
-     "line_text": "u7.5",
-     "price": "-114",
-     "label": "Cam Spencer: Under 7.5 Assists -114",
-     "why": "Memphis held down"
-    },
-    {
-     "lg": "nba",
-     "id": "401910125",
-     "kind": "prop",
-     "player": "Zach Edey",
-     "team": "MEM",
-     "market": "Pts + Reb",
-     "line": 17.5,
-     "side": "under",
-     "line_text": "u17.5",
-     "price": "-102",
-     "label": "Zach Edey: Under 17.5 Pts + Reb -102",
-     "why": "Memphis held down"
-    },
-    {
-     "lg": "nba",
-     "id": "401910125",
-     "kind": "prop",
-     "player": "Davion Mitchell",
-     "team": "MIA",
-     "market": "Points",
-     "line": 9.5,
-     "side": "over",
-     "line_text": "10+",
-     "price": "-360",
-     "label": "Davion Mitchell: 10+ Points -360",
-     "why": "Miami's guard gets his on the winning side"
-    },
-    {
-     "lg": "nba",
-     "id": "401910125",
-     "kind": "prop",
-     "player": "Andrew Wiggins",
-     "team": "MIA",
-     "market": "Threes Made",
-     "line": 1.5,
-     "side": "under",
-     "line_text": "u1.5",
-     "price": "-210",
-     "label": "Andrew Wiggins: Under 1.5 Threes Made -210",
-     "why": "his threes: under 1.5 in 17 of 25, 8 of last 10"
-    },
-    {
-     "lg": "nba",
-     "id": "401910125",
-     "kind": "prop",
-     "player": "Jerami Grant",
-     "team": "MEM",
-     "market": "Rebounds",
-     "line": 2.5,
-     "side": "under",
-     "line_text": "u2.5",
-     "price": "-200",
-     "label": "Jerami Grant: Under 2.5 Rebounds -200",
-     "why": "rebounds: under 2.5 in 12 of 17, 8 of last 10"
-    }
-   ],
-   "gambly": "https://gambly.com/share-bet/_RaNCIMhOkKbjhv1uq4FEQ",
-   "gambly_at": "2026-12-16 20:38 UTC"
-  },
   {
    "name": "Script ticket, rebuilt",
    "game": "MIL @ HOU, Wed 8:30 PM ET, NYR @ PHI, Wed 7:30 PM ET",
@@ -171,24 +10,16 @@
     {
      "label": "Houston Rockets ML",
      "price": "-950",
-     "result": "",
-     "note": "",
-     "why": "Milwaukee is 1-12 on the road and without Myles Turner, Jaime Jaquez Jr. (new), Ament and Jakucionis; Houston is 13-2 at home. Lines checked: HOU -14.5/-15.5 covered 7 of 26 (short), MIL +14.5 19 of 27 -- the ML is taken, not the spread. Risk: Houston's day-to-day center; a big favourite resting starters in a blowout can let a late run in",
-     "watch": {
-      "where": "MyMi \u00b7 Bucks App",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910128/bucks-rockets"
-     }
+     "result": "open",
+     "note": "so far: HOU 113, MIL 102 (1:17 - 4th Quarter, HOU 113 - MIL 102)",
+     "why": "Milwaukee is 1-12 on the road and without Myles Turner, Jaime Jaquez Jr. (new), Ament and Jakucionis; Houston is 13-2 at home. Lines checked: HOU -14.5/-15.5 covered 7 of 26 (short), MIL +14.5 19 of 27 -- the ML is taken, not the spread. Risk: Houston's day-to-day center; a big favourite resting starters in a blowout can let a late run in"
     },
     {
      "label": "Philadelphia Flyers ML",
      "price": "-156",
-     "result": "",
-     "note": "",
-     "why": "The Rangers played last night and are without Tolvanen, Dorofeyev, Perreault, Bjorkstrand and Smits, 6-9-1 on the road; Philadelphia has Joseph Woll confirmed and faces Dylan Garand (likely). Lines checked: PHI -1.5 +158 (6 of 35, short), NYR +1.5 -196 (22 of 34, level) -- the ML is taken. Risk: Philadelphia is only 7-7-3 at home and without Vladar; one-goal games go either way",
-     "watch": {
-      "where": "TNT \u00b7 truTV",
-      "url": "https://www.espn.com/nhl/game/_/gameId/401892942/rangers-flyers"
-     }
+     "result": "won",
+     "note": "PHI 4, NYR 2",
+     "why": "The Rangers played last night and are without Tolvanen, Dorofeyev, Perreault, Bjorkstrand and Smits, 6-9-1 on the road; Philadelphia has Joseph Woll confirmed and faces Dylan Garand (likely). Lines checked: PHI -1.5 +158 (6 of 35, short), NYR +1.5 -196 (22 of 34, level) -- the ML is taken. Risk: Philadelphia is only 7-7-3 at home and without Vladar; one-goal games go either way"
     }
    ],
    "result": "open",
@@ -221,7 +52,7 @@
   }
  ],
  "record": [
-  "script tickets cashed: 2 of 25 settled; legs 13 of 20 won since 12-14",
+  "script tickets cashed: 2 of 26 settled; legs 18 of 27 won since 12-14",
   "12-01 script: 2/6 legs, would have paid about 34x, game went under by 3.5; missed: Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-01 script, big: 1/6 legs, would have paid about 55x, game went under by 3.5; missed: Mitchell 30+ Points, Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-02 script: 5/7 legs, would have paid about 36x, game went over by 21.5; missed: Reaves 20+ Points, Williamson 20+ Points",
@@ -246,12 +77,13 @@
   "12-14 night slip: 4/5 legs, would have paid about 7x; missed: Philadelphia 76ers ML -126",
   "12-14 script: 2/2 legs, paid about 2x -- CASHED",
   "12-15 long-shot slip: 3/6 legs, legs as separate bets about 31x (the same-game price is lower), game went under by 3.5; missed: Morant u3.5 Rebounds, Clingan u15.5 Pts + Ast, Cissoko u8.5 Points",
-  "12-15 script: 1/2 legs, would have paid about 2x; missed: New Jersey Devils ML -250"
+  "12-15 script: 1/2 legs, would have paid about 2x; missed: New Jersey Devils ML -250",
+  "12-16 long-shot slip: 4/6 legs, legs as separate bets about 19x (the same-game price is lower), game went under by 9.5; missed: Miami Heat ML -122, Spencer u7.5 Assists"
  ],
  "injuries": [],
  "misses": [
-  "7 lost legs:",
-  "by market: nba Points 1, nba Pts + Ast 1, nba Rebounds 1, nba ml 1, nfl Passing Yards 1, nfl Receptions 1, nhl moneyline 1",
-  "games those legs were in went: under 6, over 1"
+  "15 lost legs:",
+  "by market: nba Pts + Ast 3, nba Assists 2, nba Pts + Reb + Ast 2, nba Points 1, nba Reb + Ast 1, nba Rebounds 1, nba ml 1, nba moneyline 1, nfl Passing Yards 1, nfl Receptions 1, nhl moneyline 1",
+  "games those legs were in went: under 10, over 5"
  ]
 }
