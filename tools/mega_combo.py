@@ -94,6 +94,25 @@ def pick(rows, cap, per=PER_GAME):
     return out
 
 
+def gate_saved(path, gate=None):
+    """Dec 17 hourly: run send_gate on the saved slip C right away (injuries, blowout, low total, 3 a game)
+    -- the build used to save it and send without the gate. send_gate knows slip C only by its name."""
+    out = []
+    if not os.path.basename(path).startswith("combo_c"):
+        out.append(f"note: name it combo_c*.json -- send_gate gates slip C by that name ({os.path.basename(path)})")
+    if gate is None:
+        try:
+            import send_gate
+            gate = send_gate.gate
+        except Exception as e:  # never lose the saved file to a gate import error
+            return out + [f"send_gate not run ({e}) -- run it by hand"]
+    try:
+        flags = gate(path)
+    except Exception as e:
+        return out + [f"send_gate not run ({e}) -- run it by hand"]
+    return out + ([f"send_gate: {f}" for f in flags] or ["send_gate: clears every coded check"])
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
@@ -125,6 +144,8 @@ def main(argv):
         with open(path, "w") as f:
             json.dump([r[3] for r in best], f, indent=1)
         print(f"saved {len(best)} legs to {path}")
+        for x in gate_saved(path):
+            print(x)
     return 0
 
 

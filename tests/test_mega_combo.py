@@ -34,5 +34,18 @@ class SafeStepTest(unittest.TestCase):
         self.assertIsNone(M.safe_step([30] * 5, M.STEPS["points"]))
 
 
+
+class GateSavedTest(unittest.TestCase):
+    def test_flags_and_name(self):
+        self.assertEqual(M.gate_saved("/x/combo_c.json", gate=lambda p: []), ["send_gate: clears every coded check"])
+        out = M.gate_saved("/x/slip.json", gate=lambda p: ["rule 53: 4 legs"])
+        self.assertIn("name it combo_c", out[0])
+        self.assertEqual(out[1], "send_gate: rule 53: 4 legs")
+
+    def test_gate_error_is_reported(self):
+        def boom(p):
+            raise ValueError("no file")
+        self.assertIn("not run", M.gate_saved("/x/combo_c.json", gate=boom)[0])
+
 if __name__ == "__main__":
     unittest.main()
