@@ -20,7 +20,12 @@ LABEL = {"points": "points", "totalRebounds": "rebounds"}
 SKIP = ("out", "doubtful", "questionable", "day-to-day", "game-time decision", "suspended")
 
 
-def safe_step(vals, steps, need_last=10, min_season=0.9, last=10):
+# README 2026-12-17: legs whose season average sat under 4 above the step cleared 20/24 then 20/24 (83%) vs
+# 93% at 8+ above -- both halves; a points step needs its average 4+ above it
+MIN_CUSHION = {"points": 4}
+
+
+def safe_step(vals, steps, need_last=10, min_season=0.9, last=10, cushion=0):
     """(step, last-10 hits, season hits, games) for the HIGHEST step cleared in need_last of the last
     `last` games and min_season of the season, or None. vals newest first."""
     if len(vals) < max(last, 12):
@@ -29,7 +34,7 @@ def safe_step(vals, steps, need_last=10, min_season=0.9, last=10):
     for s in steps:
         h10 = sum(v >= s for v in vals[:last])
         hs = sum(v >= s for v in vals)
-        if h10 >= need_last and hs / len(vals) >= min_season:
+        if h10 >= need_last and hs / len(vals) >= min_season and sum(vals) / len(vals) - s >= cushion:
             best = (s, h10, hs, len(vals))
     return best
 
@@ -59,7 +64,7 @@ def legs_for_game(gid, min_season=0.9, get=P._get):
                 vals = [v for _, v in P.values(log, st)]
             except KeyError:
                 continue
-            b = safe_step(vals, steps, min_season=min_season)
+            b = safe_step(vals, steps, min_season=min_season, cushion=MIN_CUSHION.get(st, 0))
             if b and b[0] >= (10 if st == "points" else 6):     # a 5+ points leg adds nothing to a combo
                 out.append((b[2] / b[3], f"{name} ({ab}): {b[0]}+ {LABEL[st]} -- last 10: {b[1]}/10, "
                                          f"season {b[2]}/{b[3]}"))

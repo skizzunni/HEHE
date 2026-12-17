@@ -21,6 +21,11 @@ class SafeStepTest(unittest.TestCase):
         self.assertEqual([x[1] for x in got], ["a", "b", "c", "e"])
         self.assertEqual(len(M.pick(rows, 2, 3)), 2)
 
+    def test_cushion_drops_a_step_too_close_to_the_average(self):
+        v = [12, 11, 13, 12, 14, 12, 11, 13, 12, 12, 13, 12]          # avg ~12.25: 10+ has only ~2 of room
+        self.assertEqual(M.safe_step(v, M.STEPS["points"])[0], 10)
+        self.assertEqual(M.safe_step(v, M.STEPS["points"], cushion=4)[0], 5)
+
     def test_short_log(self):
         self.assertIsNone(M.safe_step([30] * 5, M.STEPS["points"]))
 
