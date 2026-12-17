@@ -11846,6 +11846,7 @@
    "seen": "2026-12-16T17:40:21+00:00",
    "side": "home",
    "start": "2026-12-17T00:30Z",
+   "status": "lost",
    "team": "Brooklyn Nets",
    "tip": "7:30 PM",
    "venue": "FanDuel"
@@ -28254,6 +28255,29 @@
    "tip": "7:00 PM",
    "venue": "Kalshi"
   },
+  "nhl:401892950|{\"line\": 6.5, \"t\": \"over\"}|FanDuel": {
+   "dec": 2.1,
+   "dk": "-102",
+   "ev": 0.0118,
+   "fair": 0.4818,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892950",
+   "kind": "single",
+   "league": "nhl",
+   "market": "over",
+   "match": "DET @ WSH",
+   "price": "+110",
+   "seen": "2026-12-17T03:14:11+00:00",
+   "side": "{\"line\": 6.5, \"t\": \"over\"}",
+   "spec": {
+    "line": 6.5,
+    "t": "over"
+   },
+   "start": "2026-12-18T00:00Z",
+   "team": "over 6.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
   "nhl:401892951|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Columbus Blue Jackets\"}|FanDuel": {
    "dec": 2.42,
    "dk": "+124",
@@ -31387,6 +31411,7 @@
    "payout": 2.62,
    "prob": 0.3871,
    "seen": "2026-12-16T17:40:21+00:00",
+   "status": "lost",
    "target": 2.0,
    "venue": "FanDuel"
   },
