@@ -328,6 +328,46 @@ def under_prop_notes(legs, rec=None):
             if L.get("kind") == "prop" and is_under(L)]
 
 
+def _implied(price):
+    try:
+        a = int(str(price).replace("+", ""))
+    except ValueError:
+        return None
+    return -a / (-a + 100) if a < 0 else 100 / (a + 100)
+
+
+def near_even(L):
+    """A leg priced -101..-149 (a near coin flip at the book)."""
+    q = _implied(L.get("price"))
+    return q is not None and 0.5 < q < 0.5983
+
+
+def near_even_record(path=LEG_LOG):
+    """(won, settled, expected wins at the price, first day) for -101..-149 legs on sent slips, or None."""
+    try:
+        rows = json.load(open(path))
+    except (OSError, ValueError):
+        return None
+    t = [r for r in rows if near_even(r) and r.get("result") in ("won", "lost")]
+    if not t:
+        return None
+    return (sum(r["result"] == "won" for r in t), len(t), sum(_implied(r["price"]) for r in t),
+            min(r.get("day", "") for r in t))
+
+
+def near_even_notes(legs, rec=None):
+    """Dec 17 audit A: legs priced -101..-149 on our sent slips went 5 of 11 (Dec 14-16: PHI -126, MIA -122,
+    Clingan / Cissoko / Spencer unders) against 6.0 the price expects, while -150..-299 legs went 11 of 13.
+    A note on each near-even leg while that group runs short of its price, not a block."""
+    rec = near_even_record() if rec is None else rec
+    if not rec or rec[1] < 6 or rec[0] >= rec[2]:
+        return []
+    w, n, exp, first = rec
+    return [f"note: {L.get('label')} -- legs at -101..-149 on our slips went {w} of {n} since {first} "
+            f"(price expected {exp:.1f}); name the case beyond the price or use a shorter leg"
+            for L in legs or [] if near_even(L)]
+
+
 def notes(legs):
     """['note: ...'] that do not block: NFL receiving-yard props at 40+ yards. On watch, not a rule
     (Dec 9): the board's 40+ receiving lines since Oct 27 cashed 9 of 13 then 12 of 18 (69% / 67%
@@ -748,7 +788,7 @@ def main(argv):
         try:
             with open(p) as f:
                 d = json.load(f)
-                for x in notes(d) + under_prop_notes(d):
+                for x in notes(d) + under_prop_notes(d) + near_even_notes(d):
                     print(f"{os.path.basename(p)}: {x}")
         except (OSError, ValueError):
             pass

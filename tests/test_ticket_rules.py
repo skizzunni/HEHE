@@ -634,5 +634,20 @@ class UnderPropNoteTest(unittest.TestCase):
         self.assertEqual(R.under_prop_notes(legs, (8, 10, "12-14")), [])
         self.assertEqual(R.under_prop_notes(legs, (1, 3, "12-14")), [])
 
+class NearEvenNoteTest(unittest.TestCase):
+    def test_note_when_near_even_short(self):
+        legs = [{"label": "MIA ML -122", "price": "-122"}, {"label": "HOU ML -950", "price": "-950"},
+                {"label": "X +124", "price": "+124"}]
+        out = R.near_even_notes(legs, (5, 11, 6.1, "12-14"))
+        self.assertEqual(len(out), 1)
+        self.assertIn("5 of 11 since 12-14", out[0])
+        self.assertEqual(R.near_even_notes(legs, (7, 11, 6.1, "12-14")), [])
+        self.assertEqual(R.near_even_notes(legs, (1, 3, 1.7, "12-14")), [])
+
+    def test_record_reads_log(self):
+        rec = R.near_even_record()
+        if rec:
+            self.assertLessEqual(rec[0], rec[1])
+
 if __name__ == "__main__":
     unittest.main()
