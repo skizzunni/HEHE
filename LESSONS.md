@@ -1167,3 +1167,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-17 10:55 ET hourly: study -- NHL board MLs below rule 48 by venue: road -150..-185 +0.9u / +4.3u (30 games, on watch); home -150..-185 flips; home -101..-149 short both halves; no rule (README row). Board Dec 16 21-8; American sweep clean.
 - 2026-12-17 11:55 ET hourly: re-check -- NHL shots-on-goal props short of their price in every band, both halves (2,532 settled); rule 18 holds (README row). Board Dec 16 21-8; American sweep clean.
 - 2026-12-17 12:55 ET hourly: study -- NFL favourites by closing spread: 9.5-12.5 won 84% both halves (vs 88% at -720), 12.5+ 85%/95%; no rule, information for SF -720 (README row). Board Dec 16 21-8; American sweep clean.
+- 2026-12-17 13:55 ET hourly: study -- NFL totals when the spread is 9.5+: unders 53% then 39%, flips; no rule (README row). Board Dec 16 21-8; American sweep clean.
