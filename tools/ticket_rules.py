@@ -303,6 +303,31 @@ def total_record(path=LEG_LOG):
     return f", {sum(r['result'] == 'won' for r in t)} of {len(t)} since {first} (data/script_legs.json)"
 
 
+def prop_under_record(path=LEG_LOG):
+    """(won, settled, first day) for player-prop unders in the graded-leg log, or None."""
+    try:
+        rows = json.load(open(path))
+    except (OSError, ValueError):
+        return None
+    t = [r for r in rows if r.get("kind") == "prop" and r.get("side") == "under" and r.get("result") in ("won", "lost")]
+    if not t:
+        return None
+    return sum(r["result"] == "won" for r in t), len(t), min(r.get("day", "") for r in t)
+
+
+def under_prop_notes(legs, rec=None):
+    """Dec 17 audit A: player-prop unders on our sent slips went 4 of 10 (Dec 14-16; NBA 4/8, NFL 0/2) --
+    the weakest group in data/script_legs.json, while X+ step legs held 92% walk-forward (README 2026-12-16).
+    A note on each prop under, not a block."""
+    rec = prop_under_record() if rec is None else rec
+    if not rec or rec[1] < 6 or rec[0] / rec[1] >= 0.6:
+        return []
+    w, n, first = rec
+    return [f"note: {L.get('label')} -- prop unders on our slips went {w} of {n} since {first}; an X+ step "
+            "leg (mega_combo, 92% walk-forward) is the alternative" for L in legs or []
+            if L.get("kind") == "prop" and is_under(L)]
+
+
 def notes(legs):
     """['note: ...'] that do not block: NFL receiving-yard props at 40+ yards. On watch, not a rule
     (Dec 9): the board's 40+ receiving lines since Oct 27 cashed 9 of 13 then 12 of 18 (69% / 67%
@@ -717,11 +742,13 @@ def main(argv):
                         print(f"{c.get('name', '?')}: {x}")
     except (OSError, ValueError):
         pass
-    paths = [argv[1]] if os.path.isfile(argv[1]) else sorted(glob.glob(os.path.join(argv[1], "ticket_script*.json")))
+    paths = [argv[1]] if os.path.isfile(argv[1]) else sorted(glob.glob(os.path.join(argv[1], "ticket_script*.json"))
+                                                                    + glob.glob(os.path.join(argv[1], "sgp*.json")))
     for p in paths:
         try:
             with open(p) as f:
-                for x in notes(json.load(f)):
+                d = json.load(f)
+                for x in notes(d) + under_prop_notes(d):
                     print(f"{os.path.basename(p)}: {x}")
         except (OSError, ValueError):
             pass

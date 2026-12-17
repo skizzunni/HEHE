@@ -623,5 +623,16 @@ class SgpSizeTest(unittest.TestCase):
             self.assertEqual(bool(R.sgp_size(p)), bad, n)
 
 
+
+class UnderPropNoteTest(unittest.TestCase):
+    def test_note_when_unders_short(self):
+        legs = [{"kind": "prop", "side": "under", "label": "X: Under 7.5 Assists -114", "line": 7.5},
+                {"kind": "prop", "side": "over", "label": "Y: 10+ Points -360", "line": 9.5}]
+        out = R.under_prop_notes(legs, (5, 10, "12-14"))
+        self.assertEqual(len(out), 1)
+        self.assertIn("5 of 10 since 12-14", out[0])
+        self.assertEqual(R.under_prop_notes(legs, (8, 10, "12-14")), [])
+        self.assertEqual(R.under_prop_notes(legs, (1, 3, "12-14")), [])
+
 if __name__ == "__main__":
     unittest.main()
