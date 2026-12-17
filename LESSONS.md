@@ -376,6 +376,12 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-16, slip B (MIA@MEM): Cam Spencer under 7.5 assists
+- **What we said:** under 7.5 in 20 of 27, 9 of last 10, avg 5.8; Memphis held down.
+- **What happened:** 8 assists with 6:34 left in the 4th (MEM led 94-90).
+- **What broke:** Memphis has been without Ty Jerome, its other ball-handler, since Dec 10; with him out the offense runs through Spencer. The season average mixed games with and without Jerome, and no check looked at an old absence at the same job.
+- **What changes:** send_gate.teammate_notes notes any NBA assists under next to an absent guard teammate, however old the absence -- the first leg to cut.
+
 ### 2026-12-15, slip B (6 legs, DEN@POR under script): 3 of 6 -- Morant u3.5 rebounds, Clingan u15.5 Pts + Ast, Cissoko u8.5 points lost
 - What we said: a low-scoring game (Under 233.5) with DEN winning; POR role players held under -- Morant 8/10 under 3.5 boards (avg 2.5), Clingan 18/25 under 15.5 P+A, Cissoko 17/25 under 8.5 (6 of last 10). DEN ML, U233.5 and Avdija u14.5 R+A won (DEN 120-111, 231 points, Avdija 9).
 - What happened: POR shot 35/83 (42%) and took 15 offensive rebounds to DEN's 6; Morant had 7 boards (3 offensive) in 34 min; Clingan went 6/7 and had 16 P+A in 27 min (fouled out); Cissoko had 9 on 1/4 shooting and 6/6 free throws. All three missed by one stat-point or less beyond the line on Clingan / Cissoko, by 3.5 on Morant.
@@ -1124,3 +1130,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-16 20:55 ET hourly: grade_picks --slate named the rebuilt ticket A by its bare file name ("ticket_script_v2.json, 2 legs"); a _vN rebuild now reads "script ticket (rebuilt v2)". Test. Live: ticket A and slip B 0-0 decided; your combo 4 of 10 legs reached.
 - 2026-12-16 21:40 ET: user's 34-leg Kalshi combo lost on Mitchell 20+ (18), Siakam 15+ (14), Garland 15+ (10); each one's 10-of-10 step (15+, 10+, 10+) cleared. Shipped tools/mega_combo.py (slip C, rule 53) and tests; Dec 17 run: 3 games, 9 legs.
 - 2026-12-16 21:55 ET hourly: validated slip C (README row): mega_combo steps cleared 92% next game in both halves (566 legs walk-forward); a 34-leg combo of them cashes ~6%, 9 legs ~47%. mega_combo now prints the combined chance and defaults to 10 legs.
+- 2026-12-16 22:10 ET: slip B lost on Spencer u7.5 assists (8; Ty Jerome out since Dec 10). Post-mortem; send_gate now notes an assists under next to an absent guard teammate whatever the absence date. Test.

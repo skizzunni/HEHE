@@ -631,7 +631,10 @@ def teammate_notes(legs, summary=_summary, pos_fn=_positions, now=None):
                     when = dt.datetime.fromisoformat(str(i.get("date")).replace("Z", "+00:00"))
                 except ValueError:
                     continue
-                if now - when <= dt.timedelta(hours=FRESH_H):
+                # Dec 16 slip B: Spencer u7.5 assists went 8 with MEM's other ball-handler Ty Jerome out since
+                # Dec 10 -- an assists under next to an absent guard is noted however old the absence
+                handler = "assist" in str(L.get("market") or L.get("label")).lower() and pos == "G"
+                if handler or now - when <= dt.timedelta(hours=FRESH_H):
                     out.append(f"note: {L.get('label')} -- teammate {a.get('displayName')} ({pos}) ruled "
                                f"{i.get('status')} {when:%m-%d %H:%MZ}: more minutes at his spot -- the first leg to cut")
     return out

@@ -433,5 +433,19 @@ class TeammateNotesTest(unittest.TestCase):
         self.assertIn("Quinten Post (C)", out[0])
         self.assertEqual(G.teammate_notes([dict(leg, side="over")], lambda lg, gid: inj, pos, now), [])
 
+    def test_assists_under_next_to_an_absent_guard(self):
+        # Dec 16 slip B: Spencer u7.5 assists, Jerome out since Dec 10 -> 8 assists
+        import datetime as dt
+        leg = {"lg": "nba", "id": "9", "player": "Cam Spencer", "team": "MEM", "side": "under",
+               "market": "Assists", "label": "Cam Spencer: Under 7.5 Assists -114"}
+        inj = {"injuries": [{"injuries": [{"status": "Out", "date": "2026-12-10T19:22Z",
+                                           "athlete": {"displayName": "Ty Jerome", "position": {"abbreviation": "G"}}}]}]}
+        pos = lambda lg, tm: {"Cam Spencer": "G", "Ty Jerome": "G"}
+        now = dt.datetime(2026, 12, 16, 20, 0, tzinfo=dt.timezone.utc)
+        out = G.teammate_notes([leg], lambda lg, gid: inj, pos, now)
+        self.assertEqual(len(out), 1)
+        self.assertIn("Ty Jerome", out[0])
+        self.assertEqual(G.teammate_notes([dict(leg, market="Points", label="x")], lambda lg, gid: inj, pos, now), [])
+
 if __name__ == "__main__":
     unittest.main()
