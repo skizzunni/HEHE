@@ -1155,3 +1155,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-17 03:25 ET audit C: Dec 17 slate pre-work written (goalie waits TB/WSH/NJ, DET Postava confirmed backup, SF-LAC both-new absences); slip C rerun under cushion rules, 7 legs unchanged.
 - 2026-12-17 03:55 ET hourly: study -- slip C legs home vs road: home 93%/91%, road 93%/94% in both halves; no rule (README row). Board Dec 16 21-8 (losses soccer favs, DET/ORL/MIA NBA, VGK); American sweep clean, 12 open.
 - 2026-12-17 04:25 ET audit B: board NBA favourites by venue x band (335, split Nov 11): home 70-80% short both halves (17/24 vs 17.7, 15/23 vs 17.3) -- backs the NBA HOME FAV note; road 60-70% ahead +1.5 each half, on watch; no rule (README row).
+- 2026-12-17 04:55 ET hourly: study -- slip C legs by last-3 form: cold 100%/95%, level 93%/92%, hot 91%/93%; no rule (README row). Board Dec 16 21-8; American sweep clean, 12 open.
