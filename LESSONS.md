@@ -162,6 +162,7 @@ have picked it, you shouldn't have added it."
    the least room first; a points under needs a look at the player's free-throw trips (Cissoko 1/4 FG, 6/6 FT).
 
 53. **Slip C, the many-leg combo, built to cash** (Dec 17 audit E: save it as combo_c*.json and run send_gate on it -- it keeps its own 3-a-game limit and every injury / blowout / low-total check) (Dec 16 night; user, after a 34-leg Kalshi combo lost on Mitchell 20+ (18), Siakam 15+ (14), Garland 15+ (10): "I need u to create stuff like this but actually win ... go lower on the line but not tell me it's not possible"). Every day with NBA games, alongside A and B, send slip C: `python3 tools/mega_combo.py <date>` -- each leg is the player's highest X+ step cleared in 10 of his last 10 AND 90%+ of the season (never his average), Questionable / day-to-day off, the final injury report re-read. When the user sends a big combo, don't lecture: check every leg with ladder_lines / mega_combo and give the lower step that clears, leg by leg.
+55. **An NHL ML on FACES BACKUP alone needs a second reason; the favourite's own NEW top-six/top-four absence takes it off unless the case answers it** (Dec 17 post-mortem: WSH -172 lost 1-4 to Postava, without Jenner).
 54. **A team leg built on absences needs one from tonight; an under checks who else handles the ball** (Dec 17 audit E, from the Dec 16 slip B). Miami ML -122 rested on Memphis's five absences, all OLD (in the price for weeks): send_gate now flags an NBA/NHL moneyline whose why names absences with none marked NEW and no rest or goalie change. Spencer u7.5 assists went 11 with guard Ty Jerome out since Dec 10: send_gate notes an assists under next to an absent guard, however old the absence.
 ## Cushion, from the user's own winning slips (Dec 8)
 Read all 14 slips the user posted. Their winners: favourite moneyline combos (MLB 4-6 ML, Kalshi 6 ML, tennis, UFC)
@@ -376,6 +377,18 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    in both halves (away 25/28 and 20/23). That ban is lifted: such a leg is judged like any other (matchup reason, rule
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
+
+### 2026-12-17, daily ticket (2 legs): Washington Capitals ML -172 vs Detroit lost 1-4
+- **What we said:** DET starts Michal Postava (backup, 2 starts) and is newly without Rasmussen and Montembeault; favourites facing a backup won 53 of 75; rule-48 home favourite.
+- **What happened:** Postava stopped 23 of 24; Thompson allowed 3 on 22 (.864), plus an empty-netter. Shots 24-23 -- Washington never controlled the game.
+- **What broke:** the case was one signal (the opposing backup) on a team only 9-7-0 at home and newly without its own centre Boone Jenner (OWN NEW OUT, named in the notes but not weighed). The backup tag is about 70% -- it needs a second reason, and the favourite's own new absence should have cancelled the home edge.
+- **What changes:** an NHL ML whose case is only FACES BACKUP needs a second matchup reason, and a NEW own absence of a top-six forward or top-four D takes the leg off unless the case names why it doesn't matter (checklist 55).
+
+### 2026-12-17, user's 24-leg Kalshi combo: Cooper Flagg 20+ points lost (19)
+- **What we said:** checked at 6:01 PM -- Flagg 20+ was 9 of 10 (17 six games back), season 17/24; 15+ cleared all 10.
+- **What happened:** 19 points on 7-of-20 with 10 turnovers in 39 minutes.
+- **What broke:** a 9-of-10 step with a 71% season rate on a 24-leg combo; README 2026-12-17 18:55: 9-of-10 steps clear 85% vs 92% for 10-of-10.
+- **What changes:** nothing new -- rule 53; when the user's combo is checked before tip, give the 10-of-10 step first.
 
 ### 2026-12-16, slip B (MIA@MEM): Miami ML -122 -- the script itself
 - **What we said:** Memphis without Jerome, Boozer, Lopez, GG Jackson, Saunders; Miami whole; "Memphis held down".
@@ -1176,3 +1189,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-17 18:55 ET hourly: study -- 9-of-10 steps (above the 10-of-10 step) cleared 85% / 86% both halves vs ~92% for slip C legs; confirms rule 53 (README row). 6:40 check: no Outs, Postava still DET's starter.
 - 2026-12-17 19:55 ET hourly: nfl_ladder.leg builds a saved-ticket leg from a step (slip B was typed by hand); test. Live: WSH trails DET 0-2 after 1; LeBron 10+ reached; SF@LAC 8:15. User's 24-leg Kalshi combo: 7 visible legs saved as work/slate_dec17/user_slip_combo.json for grading.
 - 2026-12-17 20:55 ET hourly: grade_picks --live says 'not started' for a prop whose game has not tipped (it read 'not in the box score yet', as if the player were missing); test. Live: SF 14-7, WSH trails 1-2 after 2; slip C 5 of 7 reached (DEN tips 9).
+- 2026-12-17 21:55 ET hourly: ticket A lost -- WSH 1-4 DET (Postava 23/24; WSH own NEW out Jenner); post-mortem + rule 55. User combo lost on Flagg 20+ (19; 15+ cleared). Slip C 5 won, Jokic 14 at the half, Murray reached; slip B: SF 21-7 half, Purdy 212 reached, CMC 23 of 25, Allen 1 of 2.
