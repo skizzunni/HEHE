@@ -2,6 +2,7 @@
 'X+' step in points / rebounds / assists / threes that he cleared in N of his last 10 and the season rate.
 
     python3 tools/ladder_lines.py <espn_game_id> [--need 9]
+    python3 tools/ladder_lines.py --slip <saved slip.json>     (each NBA X+ leg vs its 10-of-10 step)
 
 Dec 16: the user brought a 10-leg combo (Diabate 15+, Collins 15+, Allen 15+ ...) and asked for
 replacements; the swap list was built by hand from raw game logs. Information only -- it picks nothing."""
@@ -70,7 +71,55 @@ def ladder(gid, need=9, get=P._get):
     return out
 
 
+SLIP_MARKET = {"Points": "PTS", "Rebounds": "REB", "Assists": "AST", "Threes Made": "3PM"}
+
+
+def step_line(label, want, vals):
+    """One line for a leg 'want+' given newest-first values: OK when the last 10 all cleared it, else the
+    10-of-10 step to drop to (or 'no 10-of-10 step'). Dec 17: the user's Flagg 20+ was 9 of 10, 15+ was 10 of
+    10, and the check said the count without naming 15+ first; he scored 19 (README 2026-12-17: 9-of-10
+    steps 85% vs 92%)."""
+    recent = vals[:10]
+    if len(recent) < 10:
+        return f"{label}: only {len(recent)} games -- no 10-of-10 read"
+    h = sum(v >= want for v in recent)
+    if h == 10:
+        return f"{label}: OK, 10 of last 10"
+    return f"{label}: {h} of last 10 -- BELOW 10-OF-10"
+
+
+def slip_steps(path, get=P._get):
+    """step_line for every NBA X+ over on a saved slip, with the 10-of-10 step named when the leg is below it."""
+    import json
+    with open(path) as f:
+        legs = P.legs_of(json.load(f))
+    out = []
+    for L in legs:
+        k = SLIP_MARKET.get(L.get("market"))
+        if L.get("lg") != "nba" or L.get("kind") != "prop" or not k or P.is_under(L) or L.get("line") is None:
+            continue
+        want = int(float(L["line"]) + 0.5)
+        try:
+            pid = P.find("nba", L["player"], get)
+            log = get(f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{pid}/gamelog")
+            vals = [v for _, v in P.values(log, STAT[k])]
+        except Exception as e:
+            out.append(f"{L.get('label')}: check failed ({type(e).__name__})")
+            continue
+        line = step_line(L.get("label"), want, vals)
+        if "BELOW" in line:
+            b = best_step(vals, [s for s in STEPS[k] if s < want] or [0], need=10)
+            line += f"; drop to {b[0]}+ (10/10, season {b[2]}/{b[3]})" if b and b[0] else "; no 10-of-10 step -- take it off"
+        out.append(line)
+    return out
+
+
 def main(argv):
+    if "--slip" in argv:
+        lines = slip_steps(argv[argv.index("--slip") + 1])
+        for x in lines:
+            print(x)
+        return 1 if any("BELOW" in x or "failed" in x for x in lines) else 0
     if len(argv) < 2:
         print(__doc__)
         return 2

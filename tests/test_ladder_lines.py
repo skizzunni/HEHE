@@ -18,5 +18,29 @@ class BestStepTest(unittest.TestCase):
         self.assertIsNone(L.best_step([0] * 10, L.STEPS["PTS"]))
 
 
+class SlipStepsTest(unittest.TestCase):
+    """Dec 18 audit E: a user's X+ leg below 10-of-10 names the step to drop to (Flagg 20+, 9 of 10)."""
+    def test_below_names_lower_step(self):
+        import json
+        import tempfile
+        from unittest import mock
+        legs = [{"lg": "nba", "kind": "prop", "player": "Cooper Flagg", "market": "Points", "line": 19.5,
+                 "label": "Flagg 20+"},
+                {"lg": "nba", "kind": "prop", "player": "Steady", "market": "Points", "line": 9.5, "label": "Steady 10+"},
+                {"lg": "nba", "kind": "ml", "team": "PHI", "label": "PHI"}]
+        p = tempfile.mktemp(suffix=".json")
+        json.dump(legs, open(p, "w"))
+        logs = {"Cooper Flagg": [22, 25, 17, 21, 20, 24, 23, 20, 26, 21, 15], "Steady": [12] * 10}
+        with mock.patch.object(L.P, "find", lambda lg, n, get=None: n), \
+                mock.patch.object(L.P, "values", lambda log, st: [(i, v) for i, v in enumerate(log)]):
+            out = L.slip_steps(p, get=lambda u: next(v for k, v in logs.items() if k in u))
+        self.assertEqual(len(out), 2)
+        self.assertIn("9 of last 10 -- BELOW 10-OF-10; drop to 15+", out[0])
+        self.assertIn("OK, 10 of last 10", out[1])
+
+    def test_short_log(self):
+        self.assertIn("only 3 games", L.step_line("X", 10, [12, 12, 12]))
+
+
 if __name__ == "__main__":
     unittest.main()
