@@ -23,6 +23,27 @@ def _side(r):
     return "over"
 
 
+SLIP = (("combo_c", "slip C (Kalshi combo)"), ("sgp_", "slip B (long same-game)"), ("ticket_script", "ticket A"))
+
+
+def _slip(name):
+    """'ticket A' / 'slip B (...)' / 'slip C (...)' for a sent file name; the name itself otherwise."""
+    return next((lab for pre, lab in SLIP if str(name or "").startswith(pre)), str(name or "?"))
+
+
+def by_slip(rows):
+    """['  slip C (Kalshi combo): 7/7 legs, 1 of 1 slips cashed', ...]. Dec 18 hourly: the log grouped by league /
+    kind only, so which of the three daily formats wins was not in one place."""
+    legs, slips = collections.defaultdict(lambda: [0, 0]), collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in rows:
+        k = _slip(r.get("file"))
+        legs[k][0] += r["result"] == "won"
+        legs[k][1] += 1
+        slips[k][(r.get("day"), r.get("file"))].append(r["result"] == "won")
+    return [f"  {k}: {w}/{n} legs, {sum(all(v) for v in slips[k].values())} of {len(slips[k])} slips cashed"
+            for k, (w, n) in sorted(legs.items())]
+
+
 def summary(rows, since=None):
     rows = [r for r in rows if r.get("result") in ("won", "lost") and (not since or str(r.get("day", "")) >= since)]
     if not rows:
@@ -35,6 +56,7 @@ def summary(rows, since=None):
     won = sum(r["result"] == "won" for r in rows)
     out = [f"{won} of {len(rows)} legs won, {min(r.get('day', '') for r in rows)} to {max(r.get('day', '') for r in rows)}"]
     out += [f"  {lg} {kind} {side}: {w}/{n}" for (lg, kind, side), (w, n) in sorted(groups.items())]
+    out += ["by slip:"] + by_slip(rows)
     lost = [f"  {r.get('day')} {r.get('label')}" for r in rows if r["result"] == "lost"]
     return out + (["lost:"] + lost if lost else [])
 

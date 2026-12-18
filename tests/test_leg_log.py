@@ -24,5 +24,17 @@ class SummaryTest(unittest.TestCase):
         self.assertEqual(L.summary([]), ["no settled legs in the log"])
 
 
+class BySlipTest(unittest.TestCase):
+    def test_slip_counts(self):
+        rows = [dict(day="12-17", file="combo_c.json", result="won"), dict(day="12-17", file="combo_c.json", result="won"),
+                dict(day="12-17", file="ticket_script.json", result="won"),
+                dict(day="12-17", file="ticket_script.json", result="lost"),
+                dict(day="12-16", file="sgp_long.json", result="lost")]
+        out = L.by_slip(rows)
+        self.assertIn("  slip C (Kalshi combo): 2/2 legs, 1 of 1 slips cashed", out)
+        self.assertIn("  ticket A: 1/2 legs, 0 of 1 slips cashed", out)
+        self.assertIn("  slip B (long same-game): 0/1 legs, 0 of 1 slips cashed", out)
+
+
 if __name__ == "__main__":
     unittest.main()
