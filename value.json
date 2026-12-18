@@ -12330,6 +12330,23 @@
    "tip": "8:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910135|home|FanDuel": {
+   "dec": 3.4,
+   "ev": 0.0198,
+   "fair": 0.2999,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910135",
+   "kind": "value",
+   "league": "nba",
+   "match": "NY @ WSH",
+   "price": "+240",
+   "seen": "2026-12-18T11:03:02+00:00",
+   "side": "home",
+   "start": "2026-12-19T00:00Z",
+   "team": "Washington Wizards",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910136|{\"line\": 221.5, \"t\": \"under\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-114",
@@ -32134,6 +32151,26 @@
    "seen": "2026-12-17T10:17:32+00:00",
    "status": "lost",
    "target": 10.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910135:home": {
+   "ev": 0.0197,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0198,
+     "fair": 0.2999,
+     "id": "nba:401910135",
+     "price": "+240",
+     "side": "home",
+     "spec": null,
+     "team": "Washington Wizards"
+    }
+   ],
+   "payout": 3.4,
+   "prob": 0.2999,
+   "seen": "2026-12-18T11:03:02+00:00",
+   "target": 2.0,
    "venue": "FanDuel"
   },
   "parlay|FanDuel|nba:401910143:away": {
