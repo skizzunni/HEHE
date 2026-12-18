@@ -722,6 +722,8 @@ class OwnNewOutsTest(unittest.TestCase):
         self.assertIn("Brett Pesce, Cody Glass", C.own_new_note("New Jersey Devils", inj))
         self.assertEqual(C.own_new_note("New York Rangers", inj), "")
         self.assertEqual(C.own_new_note("Minnesota Wild", inj), "")      # one NEW: no note
+        # rule 55: facing a backup, one NEW absence is tagged
+        self.assertIn("rule 55", C.own_new_note("Minnesota Wild", inj, backup=True))
 
 
 
