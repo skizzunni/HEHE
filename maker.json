@@ -349,6 +349,7 @@
    "cost": 0.5344,
    "edge": 0.0189,
    "fair": 0.5445,
+   "fill": "strict",
    "id": "ncaaf:401874405",
    "label": "UConn Huskies",
    "league": "ncaaf",
@@ -361,8 +362,9 @@
     "team": "UConn Huskies"
    },
    "start": "2026-12-18T16:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC18CONNFAU-CONN"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC18CONNFAU-CONN",
+   "won": 1
   },
   "KXNCAAFGAME-26DEC18INDBYU-IND|YES": {
    "ask": 0.52,
@@ -6446,6 +6448,7 @@
    "cost": 0.5044,
    "edge": 0.0363,
    "fair": 0.5227,
+   "fill": "touch",
    "id": "ncaaf:401874405",
    "label": "Florida Atlantic Owls +1.5",
    "league": "ncaaf",
@@ -6459,8 +6462,9 @@
     "team": "Florida Atlantic Owls"
    },
    "start": "2026-12-18T16:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN2"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN2",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC18CONNFAU-CONN2|YES": {
    "ask": 0.51,
@@ -6468,6 +6472,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "strict",
    "id": "ncaaf:401874405",
    "label": "UConn Huskies -1.5",
    "league": "ncaaf",
@@ -6481,8 +6486,9 @@
     "team": "UConn Huskies"
    },
    "start": "2026-12-18T16:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN2"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN2",
+   "won": 1
   },
   "KXNCAAFSPREAD-26DEC18CONNFAU-CONN3|NO": {
    "ask": 0.52,
@@ -6490,6 +6496,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "touch",
    "id": "ncaaf:401874405",
    "label": "Florida Atlantic Owls +2.5",
    "league": "ncaaf",
@@ -6503,8 +6510,9 @@
     "team": "Florida Atlantic Owls"
    },
    "start": "2026-12-18T16:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN3"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC18CONNFAU-CONN3",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC18INDBYU-IND2|NO": {
    "ask": 0.53,
@@ -15692,6 +15700,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "strict",
    "id": "ncaaf:401874405",
    "label": "under 68.5",
    "league": "ncaaf",
@@ -15704,8 +15713,9 @@
     "t": "under"
    },
    "start": "2026-12-18T16:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC18CONNFAU-69"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC18CONNFAU-69",
+   "won": 1
   },
   "KXNCAAFTOTAL-26DEC18CONNFAU-69|YES": {
    "ask": 0.51,
@@ -15713,6 +15723,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "strict",
    "id": "ncaaf:401874405",
    "label": "over 68.5",
    "league": "ncaaf",
@@ -15725,8 +15736,9 @@
     "t": "over"
    },
    "start": "2026-12-18T16:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC18CONNFAU-69"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC18CONNFAU-69",
+   "won": 0
   },
   "KXNCAAFTOTAL-26DEC18CONNFAU-70|NO": {
    "ask": 0.51,
@@ -15734,6 +15746,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "strict",
    "id": "ncaaf:401874405",
    "label": "under 69.5",
    "league": "ncaaf",
@@ -15746,8 +15759,9 @@
     "t": "under"
    },
    "start": "2026-12-18T16:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC18CONNFAU-70"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC18CONNFAU-70",
+   "won": 1
   },
   "KXNCAAFTOTAL-26DEC18INDBYU-44|YES": {
    "ask": 0.51,
