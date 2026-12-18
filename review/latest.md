@@ -15,7 +15,7 @@ Soccer draws on the board: 23% of 2133 games; most in EFL3 41% of 37, AUS 33% of
 Locks by bet type, by half: win 89% then 65% (vs 82%, 77%); spread 89% then 89% (vs 85%, 84%); total 88% then 86% (vs 84%, 85%); team total 90% then 86% (vs 86%, 85%); prop 78% then 76% (vs 83%, 78%). Short in both halves: prop.
 Locks by league, by half: NBA 86% then 84% (vs 83%, 85%); NHL 91% then 89% (vs 87%, 86%); NCAAF 85% then 78% (vs 81%, 78%); NFL 81% then 82% (vs 83%, 80%). No league short in both halves.
 Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 72% then 74% (vs 84%, 79%; 48 legs); NBA prop 82% then 76% (vs 83%, 77%; 61 legs) -- of 13 pairs; information only.
-Locks soccer vs US, by half: soccer 92% then 69% (vs 82%, 77%; z +1.5 / -1.1; 75 legs); US 87% then 85% (vs 84%, 84%; z +1.8 / +0.7; 1060 legs).
+Locks soccer vs US, by half: soccer 92% then 69% (vs 82%, 77%; z +1.5 / -1.1; 75 legs); US 87% then 85% (vs 84%, 84%; z +1.8 / +0.7; 1062 legs).
 Locks totals by league and side, short in both halves: NBA overs 80% then 84% (vs 82%, 86%; 191 legs) -- of 6; information only.
 Prop Locks by league and market, by half: NHL Shots on Goal 85/93 then 129/145 (91% / 89% vs 95% / 95%); NBA Points 104/108 then 125/128 (96% / 98% vs 99% / 99%); NBA Assists 25/26 then 7/8 (96% / 88% vs 98% / 99%); NFL Receiving Yards 13/14 then 6/8 (93% / 75% vs 94% / 95%).
 NFL saved prop lines by market and price, by half: Receiving Yards past -400 121/136 then 109/130 (vs 116.9 / 110.7); Receiving Yards -350..-400 101/132 then 81/113 (vs 104.3 / 88.6); Receptions past -400 85/97 then 79/95 (vs 82.6 / 80.9); Receptions -350..-400 34/44 then 58/65 (vs 33.9 / 50.5); Rushing Yards past -400 45/51 then 43/52 (vs 43.3 / 44.3); Passing Yards past -400 36/42 then 31/36 (vs 35.8 / 30.7).
@@ -74,8 +74,8 @@ Yesterday (2026-12-16): board 21-8, sweep broken by jpn Machida Zelvia or draw a
 - LOST nhl Vegas Golden Knights at 69% (-250), San Jose Sharks 4 - Vegas Golden Knights 3: margin 1 · the book had my side favoured too · called at 69% · favourite lost · close game; picks like it: 51 of 70 (73% vs 67% stated)
 LEAK ita: 60.0% hit vs 73.8% claimed on 20 calls (14 days)
 LEAK jpn: 63.6% hit vs 74.4% claimed on 22 calls (14 days)
-Locks 1/11 won, 9 open; Best play top 2 (60%) open; lost: Borac Banja Luka or draw (Riga FC at Borac Banja Luka) Riga FC 6 - Borac Banja Luka 0.
-Safe Locks 1/11 won, 10 open; Winners parlay top 3 (80%) open; Best play top 8 (52%) open.
+Locks 2/11 won, 8 open; Best play top 2 (60%) open; lost: Borac Banja Luka or draw (Riga FC at Borac Banja Luka) Riga FC 6 - Borac Banja Luka 0.
+Safe Locks 2/11 won, 9 open; Winners parlay top 3 (80%) open; Best play top 8 (52%) open.
 Ladder-consistency props (all time): 4145/5009 won (82.8%) vs 86.4% fair, 87.6% price, 83.4% stated on the board (heavy props capped).
 
 Strong-call cut-offs (frozen; under them a call is a close call): soccer 70.0% -> 78.1% on 237 (Wilson 72.4-82.9, 2026-12-02..2026-12-15)
