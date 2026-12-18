@@ -369,5 +369,15 @@ class TeamNameTest(unittest.TestCase):
         self.assertEqual(G.leg_text(L), "Los Angeles Chargers Team Total Under 26.5")
         self.assertEqual(G.leg_text(dict(L, team_name=None)), "LAC Team Total Under 26.5")
 
+class RepriceHintTest(unittest.TestCase):
+    """Dec 18: a slip failed three times on price moves alone; the failure now points at --reprice."""
+    def test_hint_only_for_price_moves(self):
+        import gambly_link as G
+        self.assertIn("--reprice", G.reprice_hint("OG Anunoby: price -4000 -> -3000; Trae Young: price -5000 -> -6000"))
+        self.assertEqual(G.reprice_hint("OG Anunoby: price -4000 -> -3000; AJ Dybantsa: not on the slip"), "")
+        self.assertEqual(G.reprice_hint(""), "")
+
+
 if __name__ == "__main__":
     unittest.main()
+

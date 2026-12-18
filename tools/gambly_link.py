@@ -506,6 +506,14 @@ def repriced(legs, why):
     return out
 
 
+def reprice_hint(why):
+    """A one-line pointer to --reprice when every reason a link failed is a price move, else ''."""
+    parts = [x.strip() for x in (why or "").split(";") if x.strip()]
+    if parts and all(re.search(r": price [+-]?\d+ -> [+-]?\d+$", x) for x in parts):
+        return "only prices moved: add --reprice to write the next _vN at the new prices"
+    return ""
+
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__)
@@ -553,6 +561,10 @@ def main(argv):
         print(__doc__)
         return 2
     print(url or "no link: " + why)
+    if not url and cmd in ("ticket", "sgp") and "--reprice" not in argv and reprice_hint(why):
+        # Dec 18: FanDuel moved WSH prices between three tries and the build re-priced the slip by hand
+        # each time; --reprice already writes the next _vN with the new prices.
+        print(reprice_hint(why))
     if not url and cmd in ("ticket", "sgp") and "--reprice" in argv:
         with open(argv[2]) as f:
             new = repriced(json.load(f), why)
