@@ -665,6 +665,18 @@ def teammate_notes(legs, summary=_summary, pos_fn=_positions, now=None):
     return out
 
 
+def gate_notes(path):
+    """ticket_rules' non-blocking notes (near-even, unders, NHL -150..-185) for one file; [] for slip C,
+    whose legs are the 10-of-10 step by construction. Dec 18 hourly: the gate never printed them."""
+    if os.path.basename(path).startswith("combo_c"):
+        return []
+    try:
+        with open(path) as f:
+            return ticket_rules.rule_notes(prop_hits.legs_of(json.load(f)))
+    except Exception:
+        return []
+
+
 def main(argv, logs=prop_hits.ticket, summary=_summary, goalies=None):
     files = targets(argv[1:])
     if not files:
@@ -680,6 +692,8 @@ def main(argv, logs=prop_hits.ticket, summary=_summary, goalies=None):
                 print(f"{name}: {x}")
         else:
             print(f"{name}: clears every coded check")
+        for x in gate_notes(p):
+            print(f"{name}: {x}")
         if summary is _summary:
             try:
                 with open(p) as f:

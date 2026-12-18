@@ -389,6 +389,12 @@ def nhl_flip_notes(legs):
     return out
 
 
+def rule_notes(legs):
+    """Every non-blocking note in one list (Dec 18 hourly: send_gate, the last step before a send,
+    printed none of them -- they showed only when ticket_rules ran by hand)."""
+    return notes(legs) + under_prop_notes(legs) + near_even_notes(legs) + nhl_flip_notes(legs)
+
+
 def notes(legs):
     """['note: ...'] that do not block: NFL receiving-yard props at 40+ yards. On watch, not a rule
     (Dec 9): the board's 40+ receiving lines since Oct 27 cashed 9 of 13 then 12 of 18 (69% / 67%
@@ -809,7 +815,7 @@ def main(argv):
         try:
             with open(p) as f:
                 d = json.load(f)
-                for x in notes(d) + under_prop_notes(d) + near_even_notes(d) + nhl_flip_notes(d):
+                for x in rule_notes(d):
                     print(f"{os.path.basename(p)}: {x}")
         except (OSError, ValueError):
             pass

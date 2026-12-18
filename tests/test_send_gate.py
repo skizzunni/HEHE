@@ -467,5 +467,19 @@ class ComboFlagsTest(unittest.TestCase):
         self.assertEqual(len(flags), 1)
         self.assertIn("rule 53: 4 legs", flags[0])
 
+class GateNotesTest(unittest.TestCase):
+    def test_nhl_flip_note_reaches_gate(self):
+        import tempfile
+        d = tempfile.mkdtemp()
+        leg = {"lg": "nhl", "kind": "ml", "label": "WSH ML -172", "price": "-172", "id": "1", "team": "WSH"}
+        for name in ("ticket_script.json", "combo_c.json"):
+            with open(os.path.join(d, name), "w") as f:
+                json.dump({"legs": [leg]}, f)
+        out = G.gate_notes(os.path.join(d, "ticket_script.json"))
+        self.assertTrue(any("WSH ML -172" in x and "rule-48" in x for x in out))
+        self.assertEqual(G.gate_notes(os.path.join(d, "combo_c.json")), [])
+        self.assertEqual(G.gate_notes(os.path.join(d, "missing.json")), [])
+
+
 if __name__ == "__main__":
     unittest.main()
