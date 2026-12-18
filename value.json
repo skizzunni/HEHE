@@ -12393,6 +12393,28 @@
    "tip": "7:30 PM",
    "venue": "Kalshi"
   },
+  "nba:401910139|sure": {
+   "id": "nba:401910139",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "-105",
+     "stake_share": 0.5229,
+     "team": "Golden State Warriors",
+     "venue": "DraftKings"
+    },
+    {
+     "price": "+114",
+     "stake_share": 0.4771,
+     "team": "Toronto Raptors",
+     "venue": "Kalshi"
+    }
+   ],
+   "match": "GS @ TOR",
+   "profit": 0.0208,
+   "seen": "2026-12-18T17:02:43+00:00"
+  },
   "nba:401910141|home|FanDuel": {
    "dec": 3.2,
    "ev": 0.0259,
@@ -14326,6 +14348,30 @@
    "side": "home",
    "start": "2026-12-19T23:30Z",
    "team": "Arizona Wildcats",
+   "tip": "6:30 PM",
+   "venue": "Kalshi"
+  },
+  "ncaab:401909747|{\"line\": -8.5, \"t\": \"spread\", \"team\": \"Arizona Wildcats\"}|Kalshi": {
+   "dec": 2.0513,
+   "dk": "-110",
+   "ev": 0.0256,
+   "fair": 0.5,
+   "fair_source": "DraftKings (Shin)",
+   "id": "ncaab:401909747",
+   "kind": "single",
+   "league": "ncaab",
+   "market": "spread",
+   "match": "ARK @ ARIZ",
+   "price": "+105",
+   "seen": "2026-12-18T17:02:43+00:00",
+   "side": "{\"line\": -8.5, \"t\": \"spread\", \"team\": \"Arizona Wildcats\"}",
+   "spec": {
+    "line": -8.5,
+    "t": "spread",
+    "team": "Arizona Wildcats"
+   },
+   "start": "2026-12-19T23:30Z",
+   "team": "Arizona Wildcats -8.5",
    "tip": "6:30 PM",
    "venue": "Kalshi"
   },
