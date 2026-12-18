@@ -661,5 +661,17 @@ class NhlFlipNoteTest(unittest.TestCase):
         self.assertEqual(R.nhl_flip_notes([{"lg": "nhl", "kind": "ml", "price": None}]), [])
 
 
+class NhlDeepUnderNoteTest(unittest.TestCase):
+    def test_deep_nhl_under_only(self):
+        legs = [{"lg": "nhl", "kind": "team_under", "label": "PIT under 5.5 goals", "price": "-1800"},
+                {"lg": "nhl", "kind": "under", "label": "Under 6.5 goals", "price": "-400"},
+                {"lg": "nba", "kind": "under", "label": "Under 255.5", "price": "-2000"},
+                {"lg": "nhl", "kind": "prop", "player": "X", "label": "X Under 0.5 goals", "price": "-1200"}]
+        out = R.nhl_deep_under_notes(legs)
+        self.assertEqual(len(out), 1)
+        self.assertIn("PIT under 5.5", out[0])
+        self.assertTrue(any("124/134" in x for x in R.rule_notes(legs)))
+
+
 if __name__ == "__main__":
     unittest.main()

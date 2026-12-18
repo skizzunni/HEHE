@@ -389,10 +389,32 @@ def nhl_flip_notes(legs):
     return out
 
 
+def nhl_deep_under_notes(legs):
+    """Dec 18 audit B: the board's safe-locks NHL alternate unders at -1800/-2000 won 124 of 134 against 129.4
+    their prices expected -- game totals 24/26 then 34/37, team totals 37/40 then 29/31, short in both halves of
+    each (a team scoring 6 beat 5 of the 10 losses). A note, not a block: a deep NHL under needs the goalie and
+    pace case written, or a ladder leg instead."""
+    out = []
+    for L in legs or []:
+        if L.get("lg") != "nhl" or "under" not in f"{L.get('kind') or ''} {L.get('side') or ''} {L.get('label') or ''}".lower():
+            continue
+        if L.get("player"):
+            continue
+        try:
+            p = int(str(L.get("price")).replace("+", ""))
+        except (TypeError, ValueError):
+            continue
+        if p <= -1000:
+            out.append(f"note: {L.get('label')} -- NHL alternate unders at -1000 or shorter won 124/134 vs 129.4 "
+                       "on the board (short both halves); write the goalie and pace case")
+    return out
+
+
 def rule_notes(legs):
     """Every non-blocking note in one list (Dec 18 hourly: send_gate, the last step before a send,
     printed none of them -- they showed only when ticket_rules ran by hand)."""
-    return notes(legs) + under_prop_notes(legs) + near_even_notes(legs) + nhl_flip_notes(legs)
+    return (notes(legs) + under_prop_notes(legs) + near_even_notes(legs) + nhl_flip_notes(legs)
+            + nhl_deep_under_notes(legs))
 
 
 def notes(legs):
