@@ -15662,6 +15662,23 @@
    "profit": 0.0178,
    "seen": "2026-11-04T13:40:28+00:00"
   },
+  "ncaab:401920419|away|FanDuel": {
+   "dec": 4.3,
+   "ev": 0.043,
+   "fair": 0.2426,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaab:401920419",
+   "kind": "value",
+   "league": "ncaab",
+   "match": "HPU @ LSU",
+   "price": "+330",
+   "seen": "2026-12-18T08:34:50+00:00",
+   "side": "away",
+   "start": "2026-12-19T01:00Z",
+   "team": "High Point Panthers",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
   "ncaab:401920419|home|Kalshi": {
    "dec": 1.294,
    "ev": 0.0186,
@@ -15678,6 +15695,28 @@
    "team": "LSU Tigers",
    "tip": "8:00 PM",
    "venue": "Kalshi"
+  },
+  "ncaab:401920419|sure": {
+   "id": "ncaab:401920419",
+   "kind": "sure",
+   "league": "ncaab",
+   "legs": [
+    {
+     "price": "+330",
+     "stake_share": 0.2382,
+     "team": "High Point Panthers",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "-290",
+     "stake_share": 0.7618,
+     "team": "LSU Tigers",
+     "venue": "Kalshi"
+    }
+   ],
+   "match": "HPU @ LSU",
+   "profit": 0.0242,
+   "seen": "2026-12-18T08:34:50+00:00"
   },
   "ncaab:401920419|{\"line\": -9.5, \"t\": \"spread\", \"team\": \"LSU Tigers\"}|Kalshi": {
    "dec": 2.0947,
@@ -32323,6 +32362,26 @@
    "prob": 0.186,
    "seen": "2026-11-04T14:05:10+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|ncaab:401920419:away": {
+   "ev": 0.0432,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.043,
+     "fair": 0.2426,
+     "id": "ncaab:401920419",
+     "price": "+330",
+     "side": "away",
+     "spec": null,
+     "team": "High Point Panthers"
+    }
+   ],
+   "payout": 4.3,
+   "prob": 0.2426,
+   "seen": "2026-12-18T08:34:50+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
