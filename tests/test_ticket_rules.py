@@ -649,5 +649,17 @@ class NearEvenNoteTest(unittest.TestCase):
         if rec:
             self.assertLessEqual(rec[0], rec[1])
 
+class NhlFlipNoteTest(unittest.TestCase):
+    def test_note_in_flip_band_only(self):
+        legs = [{"lg": "nhl", "kind": "ml", "label": "WSH ML -172", "price": "-172"},
+                {"lg": "nhl", "kind": "ml", "label": "OTT ML -345", "price": "-345"},
+                {"lg": "nba", "kind": "ml", "label": "OKC ML -172", "price": "-172"},
+                {"lg": "nhl", "kind": "prop", "label": "X 2+ SOG -172", "price": "-172"}]
+        out = R.nhl_flip_notes(legs)
+        self.assertEqual(len(out), 1)
+        self.assertIn("WSH ML -172", out[0])
+        self.assertEqual(R.nhl_flip_notes([{"lg": "nhl", "kind": "ml", "price": None}]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

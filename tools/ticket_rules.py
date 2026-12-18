@@ -368,6 +368,27 @@ def near_even_notes(legs, rec=None):
             for L in legs or [] if near_even(L)]
 
 
+def nhl_flip_notes(legs):
+    """Dec 18 audit A: WSH ML -172 (Dec 17) was the one NHL leg outside a rule-48 group -- NHL
+    favourites at -150..-185 sit in the -101..-185 band that went 84/154 vs 88.9 then 107/178 vs 103.9
+    (flips; candidates.py tags it "not a rule-48 group"). Nothing on the ticket repeated that, so the
+    leg went out on a backup-goalie case alone. A note, not a block: name the game reason or move to a
+    rule-48 favourite (-186..-399)."""
+    out = []
+    for L in legs or []:
+        if L.get("lg") != "nhl" or L.get("kind") != "ml":
+            continue
+        try:
+            p = int(str(L.get("price")).replace("+", ""))
+        except (TypeError, ValueError):
+            continue
+        if -185 <= p <= -150:
+            out.append(f"note: {L.get('label')} -- NHL favourites -101..-185 are not a rule-48 group "
+                       "(84/154 vs 88.9 then 107/178 vs 103.9, flips); name the game reason (rule 55) "
+                       "or use a -186..-399 favourite")
+    return out
+
+
 def notes(legs):
     """['note: ...'] that do not block: NFL receiving-yard props at 40+ yards. On watch, not a rule
     (Dec 9): the board's 40+ receiving lines since Oct 27 cashed 9 of 13 then 12 of 18 (69% / 67%
@@ -788,7 +809,7 @@ def main(argv):
         try:
             with open(p) as f:
                 d = json.load(f)
-                for x in notes(d) + under_prop_notes(d) + near_even_notes(d):
+                for x in notes(d) + under_prop_notes(d) + near_even_notes(d) + nhl_flip_notes(d):
                     print(f"{os.path.basename(p)}: {x}")
         except (OSError, ValueError):
             pass
