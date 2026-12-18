@@ -745,6 +745,12 @@ def _under_prop(p):
     return side == "under" or lt.startswith("u") or " under " in f" {str(p.get('label') or '').lower()} "
 
 
+def _pregame(clock):
+    """True when the clock is ESPN's start time ('12/17 - 9:00 PM EST'), not a game clock -- Dec 17 hourly:
+    slip C's Jokic read 'not in the box score yet' before tip-off, as if he were missing."""
+    return bool(re.match(r"\d{1,2}/\d{1,2} - \d{1,2}:\d{2} [AP]M", str(clock or "")))
+
+
 def live(path, get=None):
     """One line per pick: WON/LOST/PUSH when final, else the clock and where it stands."""
     out = []
@@ -756,7 +762,8 @@ def live(path, get=None):
             v = board_value(p, d)[0] if p.get("market") else None
             if v is None and p.get("stat"):
                 v = player_stat(d, p["player"], p["stat"])
-            have = "not in the box score yet" if v is None else f"{v:g} of {p['line']:g}"
+            have = (("not started" if _pregame(clock) else "not in the box score yet") if v is None
+                    else f"{v:g} of {p['line']:g}")
             # reached mid-game is not won: a stat can be corrected before the
             # final (2026-11-24 Suggs 5 -> 4; 2026-11-25 Klay showed WON in the 1st)
             state = 'REACHED' if r == 'won' else 'OPEN'

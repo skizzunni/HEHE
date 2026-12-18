@@ -717,5 +717,12 @@ class MarketNoStatTest(unittest.TestCase):
                "line": 9.5, "side": "over", "line_text": "10+", "price": "-2000"}
         self.assertEqual(G.grade(leg, {"PHI": 0, "DAL": 0}, False, {}), "open")
 
+
+class PregameTest(unittest.TestCase):
+    def test_start_time_is_pregame(self):
+        self.assertTrue(G._pregame("12/17 - 9:00 PM EST"))
+        self.assertFalse(G._pregame("10:29 - 4th"))
+        self.assertFalse(G._pregame(None))
+
 if __name__ == "__main__":
     unittest.main()
