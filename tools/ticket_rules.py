@@ -410,11 +410,28 @@ def nhl_deep_under_notes(legs):
     return out
 
 
+def nfl_step_price_notes(legs):
+    """Dec 18 hourly (README 13:55 row): NFL X+ step legs (nfl_ladder rule) cleared 86% then 83% walk-forward on 408
+    legs. A price shorter than -600 (86%+ implied) asks more of the leg than those steps delivered. Note, not a block."""
+    out = []
+    for L in legs or []:
+        if L.get("lg") != "nfl" or L.get("kind") != "prop" or is_under(L):
+            continue
+        try:
+            p = int(str(L.get("price")).replace("+", ""))
+        except (TypeError, ValueError):
+            continue
+        if p < -600:
+            out.append(f"note: {L.get('label')} -- NFL step legs cleared 83-86% walk-forward (README 2026-12-18); "
+                       f"{p} asks more -- keep NFL legs few on the slip")
+    return out
+
+
 def rule_notes(legs):
     """Every non-blocking note in one list (Dec 18 hourly: send_gate, the last step before a send,
     printed none of them -- they showed only when ticket_rules ran by hand)."""
     return (notes(legs) + under_prop_notes(legs) + near_even_notes(legs) + nhl_flip_notes(legs)
-            + nhl_deep_under_notes(legs))
+            + nhl_deep_under_notes(legs) + nfl_step_price_notes(legs))
 
 
 def notes(legs):

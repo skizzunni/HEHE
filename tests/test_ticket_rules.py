@@ -673,5 +673,17 @@ class NhlDeepUnderNoteTest(unittest.TestCase):
         self.assertTrue(any("124/134" in x for x in R.rule_notes(legs)))
 
 
+class NflStepPriceNoteTest(unittest.TestCase):
+    def test_short_nfl_over_noted(self):
+        legs = [{"lg": "nfl", "kind": "prop", "label": "CMC 25+ Rushing Yards", "price": "-1800"},
+                {"lg": "nfl", "kind": "prop", "label": "Allen 2+ Receptions", "price": "-500"},
+                {"lg": "nfl", "kind": "prop", "label": "Rudolph Under 184.5", "side": "under", "price": "-900"},
+                {"lg": "nba", "kind": "prop", "label": "X 10+", "price": "-1800"}]
+        out = R.nfl_step_price_notes(legs)
+        self.assertEqual(len(out), 1)
+        self.assertIn("CMC 25+", out[0])
+        self.assertTrue(any("83-86%" in x for x in R.rule_notes(legs)))
+
+
 if __name__ == "__main__":
     unittest.main()
