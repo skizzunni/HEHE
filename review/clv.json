@@ -3,15 +3,15 @@
  "enough": true,
  "last": {
   "beat_close_pct": 57.0,
-  "brier_close": 0.1983,
-  "brier_published": 0.2029,
+  "brier_close": 0.1964,
+  "brier_published": 0.2011,
   "dates": [
    "2026-12-11",
-   "2026-12-17"
+   "2026-12-18"
   ],
-  "logloss_close": 0.5765,
-  "logloss_published": 0.587,
-  "mean_clv_pts": 0.39,
+  "logloss_close": 0.572,
+  "logloss_published": 0.5828,
+  "mean_clv_pts": 0.4,
   "n": 300
  },
  "market_is_model": true,
@@ -892,6 +892,15 @@
    "league": "arg",
    "published": 0.69,
    "won": 0
+  },
+  "aus:401892122": {
+   "call": false,
+   "close": 0.8436,
+   "clv": 5.36,
+   "day": "2026-12-18",
+   "league": "aus",
+   "published": 0.79,
+   "won": 1
   },
   "aus:401892123": {
    "call": false,
@@ -41301,5 +41310,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-18T10:38+00:00"
+ "updated": "2026-12-18T10:43+00:00"
 }
