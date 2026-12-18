@@ -2,7 +2,7 @@
 'X+' step in points / rebounds / assists / threes that he cleared in N of his last 10 and the season rate.
 
     python3 tools/ladder_lines.py <espn_game_id> [--need 9]
-    python3 tools/ladder_lines.py --slip <saved slip.json>     (each NBA X+ leg vs its 10-of-10 step)
+    python3 tools/ladder_lines.py --slip <saved slip.json>     (NBA X+ legs vs their 10-of-10 step; NFL X+ legs vs nfl_ladder last-8 rule)
 
 Dec 16: the user brought a 10-leg combo (Diabate 15+, Collins 15+, Allen 15+ ...) and asked for
 replacements; the swap list was built by hand from raw game logs. Information only -- it picks nothing."""
@@ -88,6 +88,34 @@ def step_line(label, want, vals):
     return f"{label}: {h} of last 10 -- BELOW 10-OF-10"
 
 
+NFL_MARKET = {"Receptions": "receptions", "Receiving Yards": "receivingYards", "Rushing Yards": "rushingYards",
+              "Passing Yards": "passingYards"}
+
+
+def _nfl_leg(L, get):
+    """NFL X+ over on a slip vs nfl_ladder's rule (all of the last 8 games, 90%+ of the season); None when the
+    leg is not an NFL X+ over. Dec 18 hourly: the slip check read NBA legs only while slip B carries NFL props."""
+    import nfl_ladder as N
+    st = NFL_MARKET.get(L.get("market"))
+    if L.get("kind") != "prop" or not st or P.is_under(L) or L.get("line") is None:
+        return None
+    want = int(float(L["line"]) + 0.5)
+    try:
+        pid = P.find("nfl", L["player"], get)
+        log = get(f"https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/{pid}/gamelog")
+        vals = [v for _, v in P.values(log, st)]
+    except Exception as e:
+        return f"{L.get('label')}: check failed ({type(e).__name__})"
+    if len(vals) < 8:
+        return f"{L.get('label')}: only {len(vals)} games -- no last-8 read"
+    if N.best(vals, (want,)):
+        return f"{L.get('label')}: OK, last 8 all and {sum(v >= want for v in vals)}/{len(vals)} season"
+    b = N.best(vals, [x for x in N.STEPS[st] if x < want])
+    h = sum(v >= want for v in vals[:8])
+    return (f"{L.get('label')}: {h} of last 8 -- BELOW the NFL step rule; "
+            + (f"drop to {b[0]}+ (last 8 all, season {b[1]}/{b[2]})" if b else "no step clears -- take it off"))
+
+
 def slip_steps(path, get=P._get):
     """step_line for every NBA X+ over on a saved slip, with the 10-of-10 step named when the leg is below it."""
     import json
@@ -95,6 +123,11 @@ def slip_steps(path, get=P._get):
         legs = P.legs_of(json.load(f))
     out = []
     for L in legs:
+        if L.get("lg") == "nfl":
+            line = _nfl_leg(L, get)
+            if line:
+                out.append(line)
+            continue
         k = SLIP_MARKET.get(L.get("market"))
         if L.get("lg") != "nba" or L.get("kind") != "prop" or not k or P.is_under(L) or L.get("line") is None:
             continue

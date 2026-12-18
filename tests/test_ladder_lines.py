@@ -38,6 +38,25 @@ class SlipStepsTest(unittest.TestCase):
         self.assertIn("9 of last 10 -- BELOW 10-OF-10; drop to 15+", out[0])
         self.assertIn("OK, 10 of last 10", out[1])
 
+    def test_nfl_leg_named_step(self):
+        from unittest import mock
+        logs = {"Keenan Allen": [3, 4, 2, 5, 3, 6, 2, 4, 3, 5], "Short Guy": [80] * 5}
+        legs = [{"lg": "nfl", "kind": "prop", "player": "Keenan Allen", "market": "Receptions", "line": 2.5,
+                 "label": "Allen 3+"},
+                {"lg": "nfl", "kind": "prop", "player": "Keenan Allen", "market": "Receptions", "line": 1.5,
+                 "label": "Allen 2+"},
+                {"lg": "nfl", "kind": "prop", "player": "Short Guy", "market": "Rushing Yards", "line": 49.5,
+                 "label": "Short 50+"},
+                {"lg": "nfl", "kind": "ml", "team": "SF", "label": "SF ML"}]
+        get = lambda u: next(v for k, v in logs.items() if k in u)  # noqa: E731
+        with mock.patch.object(L.P, "find", lambda lg, n, get=None: n), \
+                mock.patch.object(L.P, "values", lambda log, st: [(i, v) for i, v in enumerate(log)]):
+            out = [L._nfl_leg(x, get) for x in legs]
+        self.assertIn("6 of last 8 -- BELOW the NFL step rule; drop to 2+", out[0])
+        self.assertIn("OK, last 8 all", out[1])
+        self.assertIn("only 5 games", out[2])
+        self.assertIsNone(out[3])
+
     def test_short_log(self):
         self.assertIn("only 3 games", L.step_line("X", 10, [12, 12, 12]))
 
