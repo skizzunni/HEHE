@@ -724,5 +724,11 @@ class PregameTest(unittest.TestCase):
         self.assertFalse(G._pregame("10:29 - 4th"))
         self.assertFalse(G._pregame(None))
 
+class UnpricedSummaryTest(unittest.TestCase):
+    def test_unpriced_legs_counted_not_priced(self):
+        out = G.summary([{"label": "Clingan 6+"}, {"price": "-200"}, {"price": ""}], ["won", "won", "lost"])
+        self.assertEqual((out["won"], out["lost"], out["units"]), (2, 1, 0.5))
+
+
 if __name__ == "__main__":
     unittest.main()

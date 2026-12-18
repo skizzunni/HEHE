@@ -439,7 +439,10 @@ def summary(picks, results):
     done = [(p, r) for p, r in zip(picks, results) if r in ("won", "lost", "push")]
     w = sum(r == "won" for _, r in done)
     l = sum(r == "lost" for _, r in done)
-    roi = sum(payout(p["price"]) if r == "won" else -1 if r == "lost" else 0 for p, r in done)
+    # Dec 18 audit A: slip C legs (a Kalshi combo) carry no price, and the KeyError here dropped the whole grade --
+    # publish_scripts logged none of Dec 17's 7/7 slip C legs. Units count priced legs only
+    priced = [(p, r) for p, r in done if p.get("price") not in (None, "")]
+    roi = sum(payout(p["price"]) if r == "won" else -1 if r == "lost" else 0 for p, r in priced)
     return dict(won=w, lost=l, push=sum(r == "push" for _, r in done), open=len(picks) - len(done), units=round(roi, 2))
 
 
