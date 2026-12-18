@@ -134,7 +134,9 @@ def gate_saved(path, gate=None):
 
 
 def main(argv):
-    if len(argv) < 2:
+    # Dec 18 hourly: '--help' was read as the date and sent to ESPN (HTTP 400 traceback)
+    import re
+    if len(argv) < 2 or not re.fullmatch(r"\d{4}-?\d{2}-?\d{2}", argv[1]):
         print(__doc__)
         return 2
     ms = float(argv[argv.index("--min-season") + 1]) if "--min-season" in argv else 0.9

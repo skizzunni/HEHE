@@ -62,5 +62,16 @@ class KalshiLinesTest(unittest.TestCase):
                                                 "Tyrese Maxey 10+ points (DAL @ PHI)",
                                                 "Donovan Clingan 6+ rebounds (POR @ IND)"])
 
+class MainArgsTest(unittest.TestCase):
+    def test_help_prints_doc_without_fetch(self):
+        import io
+        from unittest import mock
+        with mock.patch.object(M.P, "_get", side_effect=AssertionError("fetched")), \
+                mock.patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(M.main(["mega_combo.py", "--help"]), 2)
+            self.assertEqual(M.main(["mega_combo.py"]), 2)
+        self.assertIn("X+", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
