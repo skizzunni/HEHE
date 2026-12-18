@@ -736,5 +736,16 @@ class RuleNoteTest(unittest.TestCase):
         self.assertIn("main-line NBA over", C.rule_note(o))
         self.assertEqual(C.rule_note(dict(a, label="X: u14.5 Reb + Ast", market="Reb + Ast", line=14.5)), "")
 
+class EarlierSidesTest(unittest.TestCase):
+    """Dec 18 audit C: both sides of a game keep their own earlier price; moves across even money count right."""
+    def test_both_sides_and_even_money(self):
+        b = C.earlier_sides("## A @ B (nba): A ML +100 (x)\n## A @ B (nba): B ML -118 (y)\n"
+                            "## I @ Y (ncaaf): Y ML -102\n")
+        self.assertEqual(b, {("A @ B", "A"): "+100", ("A @ B", "B"): "-118", ("I @ Y", "Y"): "-102"})
+        self.assertIn("8 cents shorter", C.moved("A ML -108", ("A", b[("A @ B", "A")])))
+        self.assertIn("2 cents longer", C.moved("Y ML +100", ("Y", b[("I @ Y", "Y")])))
+        self.assertIn("10 cents shorter", C.moved("M ML -220", ("M", "-210")))
+
+
 if __name__ == "__main__":
     unittest.main()

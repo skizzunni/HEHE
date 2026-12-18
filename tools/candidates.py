@@ -899,6 +899,22 @@ def earlier_prices(text):
     return out
 
 
+def earlier_sides(text):
+    """{(game, team): price} from an earlier --ml run. Dec 18 audit C: earlier_prices keeps one side per game,
+    and since both sides are listed (Dec 14) the first-listed side's moves were never shown (GSW +100 -> -108)."""
+    out = {}
+    for ln in text.splitlines():
+        m = _ML_LINE.match(ln)
+        if m:
+            out[(m.group(1), m.group(3))] = m.group(4)
+    return out
+
+
+def _cents(p):
+    """American price on one line where +100 and -100 meet (Dec 18: BYU -102 -> +100 read '202 cents')."""
+    return p if p < 0 else p - 200
+
+
 _LINE = re.compile(r"^(.+?) ([+-]\d{3,4})(?: \(|$)")
 
 
@@ -934,7 +950,7 @@ def moved(x, was):
     if not m or not was or was[0] != m.group(1) or was[1] == m.group(2):
         return ""
     a, b = int(was[1]), int(m.group(2))
-    return f" (was {was[1]} at the earlier run, {abs(b - a)} cents {'shorter -- money came in' if b < a else 'longer -- drifted'})"
+    return f" (was {was[1]} at the earlier run, {abs(_cents(b) - _cents(a))} cents {'shorter -- money came in' if b < a else 'longer -- drifted'})"
 
 
 def zero_note(passed, seen, posted):
@@ -1001,13 +1017,15 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
                               absences=college_absences, peers=peer_note())
         print("Moneylines from -1000 to +200 (rules 15/32 retired Dec 14). Each still needs a matchup reason "
               "(ticket_rules / send_gate) -- candidates, not picks")
-        before = earlier_prices(open(argv[argv.index("--since") + 1]).read()) if "--since" in argv else {}
+        before = earlier_sides(open(argv[argv.index("--since") + 1]).read()) if "--since" in argv else {}
+        now_sides = set()
         for lg, game, x in found:
-            print(f"## {game} ({lg}): {x}{moved(x, before.get(game))}")
-        if before:
-            gone = sorted(set(before) - {g for _, g, _ in found})
-            for g in gone:
-                print(f"## {g}: LEFT THE WINDOW since the earlier run (was {before[g][0]} ML {before[g][1]})")
+            t = re.match(r"(?:OFF: |JUST OUT: )?(.+?) ML ", x)
+            team = t.group(1) if t else None
+            now_sides.add((game, team))
+            print(f"## {game} ({lg}): {x}{moved(x, (team, before[(game, team)]) if (game, team) in before else None)}")
+        for g, team in sorted(set(before) - now_sides):
+            print(f"## {g}: LEFT THE WINDOW since the earlier run (was {team} ML {before[(g, team)]})")
         print(f"{sum(not x.startswith(('OFF:', 'JUST OUT:')) for _, _, x in found)} moneyline(s) in the window")
         if "--passed" in argv:          # the build's passes, for the daily review to grade
             out_ = argv[argv.index("--passed") + 1]
