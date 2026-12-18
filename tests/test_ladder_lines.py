@@ -38,6 +38,26 @@ class SlipStepsTest(unittest.TestCase):
         self.assertIn("9 of last 10 -- BELOW 10-OF-10; drop to 15+", out[0])
         self.assertIn("OK, 10 of last 10", out[1])
 
+    def test_combo_market_checked(self):
+        """Dec 18: a P+R+A leg was skipped without a word; it is now read and its lower step named."""
+        import json
+        import tempfile
+        from unittest import mock
+        legs = [{"lg": "nba", "kind": "prop", "player": "Brunson", "market": "Pts + Reb + Ast", "line": 24.5,
+                 "label": "Brunson 25+ PRA"}]
+        p = tempfile.mktemp(suffix=".json")
+        json.dump(legs, open(p, "w"))
+        seen = []
+        log = [30, 34, 24, 40, 31, 28, 36, 33, 29, 41, 38]
+
+        def vals(lg, st):
+            seen.append(st)
+            return [(i, v) for i, v in enumerate(lg)]
+        with mock.patch.object(L.P, "find", lambda lg, n, get=None: n), mock.patch.object(L.P, "values", vals):
+            out = L.slip_steps(p, get=lambda u: log)
+        self.assertEqual(seen, ["points+totalRebounds+assists"])
+        self.assertIn("9 of last 10 -- BELOW 10-OF-10; drop to 20+", out[0])
+
     def test_nfl_leg_named_step(self):
         from unittest import mock
         logs = {"Keenan Allen": [3, 4, 2, 5, 3, 6, 2, 4, 3, 5], "Short Guy": [80] * 5}

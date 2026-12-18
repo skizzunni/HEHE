@@ -71,7 +71,14 @@ def ladder(gid, need=9, get=P._get):
     return out
 
 
-SLIP_MARKET = {"Points": "PTS", "Rebounds": "REB", "Assists": "AST", "Threes Made": "3PM"}
+SLIP_MARKET = {"Points": "PTS", "Rebounds": "REB", "Assists": "AST", "Threes Made": "3PM",
+               "Pts + Reb + Ast": "PRA", "Pts + Reb": "PR", "Pts + Ast": "PA", "Reb + Ast": "RA"}
+# Combo markets are read only for --slip legs (the full ladder keeps its four single stats). Dec 18: the
+# slip check skipped Brunson 25+ P+R+A and Anunoby 15+ P+R+A without a word; send_gate had both 9 of 10.
+COMBO_STAT = {"PRA": "points+totalRebounds+assists", "PR": "points+totalRebounds", "PA": "points+assists",
+              "RA": "totalRebounds+assists"}
+COMBO_STEPS = {"PRA": (10, 15, 20, 25, 30, 35, 40, 45), "PR": (10, 15, 20, 25, 30, 35, 40),
+               "PA": (10, 15, 20, 25, 30, 35, 40), "RA": (5, 10, 15, 20)}
 
 
 def step_line(label, want, vals):
@@ -135,13 +142,13 @@ def slip_steps(path, get=P._get):
         try:
             pid = P.find("nba", L["player"], get)
             log = get(f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{pid}/gamelog")
-            vals = [v for _, v in P.values(log, STAT[k])]
+            vals = [v for _, v in P.values(log, STAT.get(k) or COMBO_STAT[k])]
         except Exception as e:
             out.append(f"{L.get('label')}: check failed ({type(e).__name__})")
             continue
         line = step_line(L.get("label"), want, vals)
         if "BELOW" in line:
-            b = best_step(vals, [s for s in STEPS[k] if s < want] or [0], need=10)
+            b = best_step(vals, [s for s in (STEPS.get(k) or COMBO_STEPS[k]) if s < want] or [0], need=10)
             line += f"; drop to {b[0]}+ (10/10, season {b[2]}/{b[3]})" if b and b[0] else "; no 10-of-10 step -- take it off"
         out.append(line)
     return out
