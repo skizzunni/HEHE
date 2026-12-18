@@ -548,7 +548,8 @@ def nfl_inactive_flags(legs, summary):
                 s = summary(gid)
                 lead = _passers(s)
                 cache[gid] = [(t["team"]["abbreviation"], i["athlete"]["displayName"],
-                               ((i.get("athlete") or {}).get("position") or {}).get("abbreviation"))
+                               ((i.get("athlete") or {}).get("position") or {}).get("abbreviation"),
+                               str((t.get("team") or {}).get("id") or ""), str(i["athlete"].get("id") or ""))
                               for t in s.get("injuries") or [] for i in t.get("injuries") or []
                               if ((i.get("details") or {}).get("fantasyStatus") or {}).get("description") == "INACTIVE"
                               and ((i.get("athlete") or {}).get("position") or {}).get("abbreviation") in SKILL
@@ -556,12 +557,25 @@ def nfl_inactive_flags(legs, summary):
                                        and _backup_qb(t["team"]["abbreviation"], i["athlete"]["displayName"], lead))]
             except Exception:
                 cache[gid] = []
-        for team, name, pos in cache[gid]:
+        for team, name, pos, *ids in cache[gid]:
             # Dec 7: RB Jadarian Price was Out at the build and named in JSN's reason ("RB Price out") --
             # an absence the leg was built on is not a change since the build
             if name.split()[-1].lower() in str(L.get("why") or "").lower():
                 continue
             if team == L.get("team"):
+                # Dec 18 audit D: WRs Cowing and Cooks (SF, 3rd and 2nd on ESPN's depth chart) were flagged on
+                # every SF and LAC leg of Dec 17's slip -- 8 lines for two depth players. ESPN's depth chart
+                # names the starters: a listed non-starter is skipped; a starter is said plainly
+                # an under on his own team (team total under, player under) gains from his absence
+                if "under" in f"{L.get('kind') or ''} {L.get('side') or ''} {L.get('label') or ''}".lower():
+                    continue
+                st = starters(ids[0]) if len(ids) == 2 and ids[0] else None
+                if st and ids[1] and ids[1] not in st:
+                    continue
+                if st:
+                    out.append((L.get("label"), f"{pos} {name} ({team}) is a game-day inactive and a starter on "
+                                                f"ESPN's depth chart -- rule 11 takes the leg off"))
+                    continue
                 # Dec 13 SNF: "rule 11 takes the leg off if he starts" was printed for WR Skyler Bell, a depth
                 # player who could not start -- he is inactive; the question is whether he was a starter
                 out.append((L.get("label"), f"{pos} {name} ({team}) is a game-day inactive -- changed since the build: "
@@ -571,6 +585,37 @@ def nfl_inactive_flags(legs, summary):
 
 
 SKILL = ("QB", "RB", "WR", "TE")
+_STARTERS = {}
+
+
+def starters(team_id, fetch=None):
+    """{athlete id} first in each offensive slot of ESPN's NFL depth chart for team_id; None when unreadable.
+    Each slot lists its players in depth order (Dec 18: SF wr slot 1 = 16737, 3043116, 4575665 Cowing, ...)."""
+    if team_id in _STARTERS:
+        return _STARTERS[team_id]
+    import datetime as dt
+    import re as _re
+    url = (f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/"
+           f"{dt.date.today().year}/teams/{team_id}/depthcharts")
+    try:
+        if fetch is None:
+            import urllib.request
+            with urllib.request.urlopen(url, timeout=20) as r:
+                d = json.loads(r.read())
+        else:
+            d = fetch(url)
+        off = next(c for c in d.get("items") or [] if "qb" in (c.get("positions") or {}))
+        first = {}
+        for k, v in off["positions"].items():
+            for a in v.get("athletes") or []:
+                m = _re.search(r"athletes/(\d+)", (a.get("athlete") or {}).get("$ref", ""))
+                if m:
+                    first.setdefault((k, a.get("slot")), m.group(1))
+        out = set(first.values()) or None
+    except Exception:
+        out = None
+    _STARTERS[team_id] = out
+    return out
 
 
 DOG_ML = 150      # a team at +150 or longer is expected to trail

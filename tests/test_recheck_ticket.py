@@ -715,5 +715,47 @@ class HeadLeagueTest(unittest.TestCase):
         self.assertIn("NBA injury report", R.text([], "x"))
 
 
+class NflStartersTest(unittest.TestCase):
+    """Dec 18 audit D: depth-chart starters decide whether a game-day inactive is flagged."""
+    CHART = {"items": [{"positions": {"lde": {"athletes": []}}},
+                       {"positions": {"qb": {"athletes": [{"slot": 9, "athlete": {"$ref": "x/athletes/1?l"}},
+                                                          {"slot": 9, "athlete": {"$ref": "x/athletes/2?l"}}]},
+                                      "wr": {"athletes": [{"slot": 1, "athlete": {"$ref": "x/athletes/10?l"}},
+                                                          {"slot": 1, "athlete": {"$ref": "x/athletes/11?l"}},
+                                                          {"slot": 2, "athlete": {"$ref": "x/athletes/12?l"}}]}}}]}
+
+    def setUp(self):
+        R._STARTERS.clear()
+
+    def summary(self, aid, name="Depth Guy"):
+        return lambda gid: {"injuries": [{"team": {"abbreviation": "SF", "id": "25"}, "injuries": [
+            {"athlete": {"id": aid, "displayName": name, "position": {"abbreviation": "WR"}},
+             "details": {"fantasyStatus": {"description": "INACTIVE"}}}]}]}
+
+    def test_starters_first_in_each_slot(self):
+        self.assertEqual(R.starters("25", fetch=lambda u: self.CHART), {"1", "10", "12"})
+        R._STARTERS.clear()
+        self.assertIsNone(R.starters("9", fetch=lambda u: {}))
+
+    def test_depth_skipped_starter_named(self):
+        R._STARTERS["25"] = {"1", "10", "12"}
+        leg = [{"lg": "nfl", "id": "7", "team": "SF", "label": "SF ML"}]
+        self.assertEqual(R.nfl_inactive_flags(leg, self.summary("11")), [])
+        out = R.nfl_inactive_flags(leg, self.summary("10", "Top Guy"))
+        self.assertEqual(len(out), 1)
+        self.assertIn("a starter on ESPN's depth chart", out[0][1])
+
+    def test_under_on_his_team_not_flagged(self):
+        R._STARTERS["25"] = {"10"}
+        leg = [{"lg": "nfl", "id": "7", "team": "SF", "kind": "team_under", "label": "SF Team Total Under 26.5"}]
+        self.assertEqual(R.nfl_inactive_flags(leg, self.summary("10", "Top Guy")), [])
+
+    def test_unreadable_chart_keeps_old_note(self):
+        R._STARTERS["25"] = None
+        leg = [{"lg": "nfl", "id": "7", "team": "SF", "label": "SF ML"}]
+        out = R.nfl_inactive_flags(leg, self.summary("11"))
+        self.assertIn("if he is one of SF's starters", out[0][1])
+
+
 if __name__ == "__main__":
     unittest.main()
