@@ -155,7 +155,10 @@ def main(argv):
     print(f"\nTop {len(best)} legs by season rate (one combo): ")
     # README 2026-12-16: these steps cleared 92% next game, both halves (points 205/223, 209/227; rebounds
     # 50/54, 57/62) -- so the combo's length is what sets its chance
-    print(f"   (each leg cleared about {HIT:.0%} walk-forward; all {len(best)} together about {HIT ** len(best):.0%})")
+    # Dec 18 hourly: the user asked for no percentages unless asked ("Yo did I ask u ab the percentage?"); this
+    # header was copied toward the send -- it now gives the walk-forward count, not a chance
+    print(f"   (steps like these cleared about 9 of every 10 next games walk-forward, README 2026-12-16; "
+          f"{len(best)} legs -- the length is the risk)")
     for r in best:
         print("   " + r[1])
     print("\nKalshi Combo list (tap in this order):")
