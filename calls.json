@@ -18122,30 +18122,7 @@
      "close": true,
      "conf": 83,
      "conf_first": 83,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-18T01:10:17+00:00",
-      "conf": 80,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "nfl:401873124",
-      "league": "nfl",
-      "match": "SF @ LAC",
-      "pick": "San Francisco 49ers",
-      "price": "-504",
-      "price_at": "2026-12-18T01:09:57+00:00",
-      "price_market": "moneyline",
-      "price_ref": "34118234:0ML84695677_3",
-      "prob_at": "2026-12-18T01:09:57+00:00",
-      "rank": 1,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-18T01:15Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "c05148a26151",
      "gate": {
@@ -18543,7 +18520,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-18T01:10:17+00:00",
+      "checked_at": "2026-12-18T01:15:48+00:00",
       "conf": 61,
       "dc": false,
       "gate": {
@@ -18555,10 +18532,10 @@
       "match": "ATL @ DEN",
       "pick": "Denver Nuggets",
       "price": "-178",
-      "price_at": "2026-12-18T01:09:57+00:00",
+      "price_at": "2026-12-18T01:15:28+00:00",
       "price_market": "moneyline",
       "price_ref": "35200573:0ML87699031_1",
-      "prob_at": "2026-12-18T01:09:57+00:00",
+      "prob_at": "2026-12-18T01:15:28+00:00",
       "rank": 5,
       "ready": true,
       "side": "home",
@@ -18611,57 +18588,10 @@
    "candidate_news": {
     "nfl": "2026-12-18T00:33:08+00:00"
    },
-   "candidate_observations": {
-    "nfl:401873124": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 80,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-18T01:10:17+00:00",
-      "conf": 80,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "nfl:401873124",
-      "league": "nfl",
-      "match": "SF @ LAC",
-      "pick": "San Francisco 49ers",
-      "price": "-504",
-      "price_at": "2026-12-18T01:09:57+00:00",
-      "price_market": "moneyline",
-      "price_ref": "34118234:0ML84695677_3",
-      "prob_at": "2026-12-18T01:09:57+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-18T01:15Z"
-     },
-     "dc": false,
-     "fp": "c05148a26151",
-     "gate": {
-      "ok": true,
-      "what": "no lineup gate for this league"
-     },
-     "id": "nfl:401873124",
-     "league": "nfl",
-     "match": "SF @ LAC",
-     "news_at": "2026-12-18T00:33:08+00:00",
-     "pick": "San Francisco 49ers",
-     "price": "-504",
-     "price_at": "2026-12-18T01:09:57+00:00",
-     "price_market": "moneyline",
-     "price_ref": "34118234:0ML84695677_3",
-     "side": "away",
-     "start": "2026-12-18T01:15Z",
-     "tip": "8:15 PM"
-    }
-   },
-   "frozen": [],
+   "candidate_observations": {},
+   "frozen": [
+    "nfl"
+   ],
    "news": {
     "nba": "2026-12-17T23:40:31+00:00",
     "nfl": "2026-12-18T00:33:08+00:00",
@@ -18670,8 +18600,8 @@
    "shadow_watch": {
     "best_at": "2026-12-17T18:42:32+00:00",
     "best_ceiling": 1.502,
-    "checks": 124,
-    "last": "2026-12-18T01:10:17+00:00",
+    "checks": 125,
+    "last": "2026-12-18T01:15:48+00:00",
     "max_ready": 2,
     "reasons": {
      "awaiting confirmed XIs": 792,
