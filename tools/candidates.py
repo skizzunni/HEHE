@@ -608,6 +608,14 @@ def backup_note(team, opp, flags, fav):
             if hit else "")
 
 
+def nba_even_home_note(lg, is_home, p):
+    """Dec 18 hourly (README 06:55 row, on watch): NBA board home sides at -125..+110 won 9/20 then 6/17 vs 10.8 /
+    9.2 -- short both halves -- while road sides went 6/7 then 8/13. Information, not a block."""
+    if lg == "nba" and is_home and p is not None and -125 <= p <= 110:
+        return " (NBA NEAR-EVEN HOME: 15/37 vs 20.0 on the board, short both halves -- needs a case beyond home court)"
+    return ""
+
+
 def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=None, absences=None, venues=None,
                   last_night=None, peers=None):
     """Moneylines inside -186..-400 (rules 15/32), each with NEAR EDGE and, for NHL, the goalie state.
@@ -702,6 +710,7 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                 note += " (NBA HOME FAV: 39/60 vs 43.0 at this price -- needs a case beyond home court)"
             elif r["lg"] == "nhl" and team == home and fav:
                 note += " (NHL home fav: 45/56 vs 39.4 at this price, ahead in both halves)"
+            note += nba_even_home_note(r["lg"], team == home, p)
             # rule 37 (Dec 9 hourly): college favourites at -186..-400 in games posted under 147.5 won 55/81 then
             # 55/85 vs 72% priced (z -0.93 / -1.59); 147.5+ level with the price -- Strong case only
             tot = ((r.get("total") or {}).get("over") or [None])[0]

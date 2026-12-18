@@ -747,5 +747,14 @@ class EarlierSidesTest(unittest.TestCase):
         self.assertIn("10 cents shorter", C.moved("M ML -220", ("M", "-210")))
 
 
+class NbaEvenHomeTest(unittest.TestCase):
+    def test_band_and_venue(self):
+        self.assertIn("NEAR-EVEN HOME", C.nba_even_home_note("nba", True, -108))
+        self.assertIn("NEAR-EVEN HOME", C.nba_even_home_note("nba", True, 110))
+        self.assertEqual(C.nba_even_home_note("nba", False, -108), "")
+        self.assertEqual(C.nba_even_home_note("nba", True, -130), "")
+        self.assertEqual(C.nba_even_home_note("nhl", True, -108), "")
+
+
 if __name__ == "__main__":
     unittest.main()
