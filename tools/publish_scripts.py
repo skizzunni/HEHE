@@ -309,8 +309,17 @@ def leg_tally(path=None):
         return ""
     if not rows:
         return ""
+    # Dec 18 hourly: the header gave one leg count for three formats; slip C 7/7 sat inside 31 of 41
+    import collections
+    import leg_log
+    by = collections.defaultdict(lambda: [0, 0])
+    for r in rows:
+        k = leg_log._slip(r.get("file")).split(" (")[0]
+        by[k][0] += r["result"] == "won"
+        by[k][1] += 1
+    parts = ", ".join(f"{k} {w}/{n}" for k, (w, n) in sorted(by.items()) if k != "?")
     return (f"; legs {sum(r['result'] == 'won' for r in rows)} of {len(rows)} won since "
-            f"{min(r.get('day', '') for r in rows)}")
+            f"{min(r.get('day', '') for r in rows)}" + (f" ({parts})" if parts else ""))
 
 
 def misses(run=None):

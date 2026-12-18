@@ -498,6 +498,9 @@ class LegLogTest(unittest.TestCase):
         rec = P.merge_record(["h", "12-15 script: 1/2 legs"], [], t)
         self.assertEqual(rec[0], "script tickets cashed: 0 of 1 settled; legs 1 of 2 won since 12-14")
         self.assertEqual(P.leg_tally(log + ".none"), "")
+        json.dump([dict(day="12-17", file="combo_c.json", result="won"),
+                   dict(day="12-17", file="ticket_script.json", result="lost")], open(log, "w"))
+        self.assertEqual(P.leg_tally(log), "; legs 1 of 2 won since 12-17 (slip C 1/1, ticket A 0/1)")
 
 
 
