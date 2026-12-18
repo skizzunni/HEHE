@@ -8,7 +8,7 @@ Running cold (last 7 days, all saved lines at 70-95%): NFL teamunder 145/212 (68
 Pre-registered test, college + NFL spreads getting 7-13.5 points: 148/184 (80% vs 82% stated) -- by game, one line each: 22/24 (92% vs 84%); fine -- the caution on this band is off (locks.apply_prereg). History at the main closing spread: dogs getting 7.5-14 covered 53% then 61% in the NFL (2023, 2024; n 30, 51) and 49% then 56% in college (n 105, 208).
 Pre-registered tests also running: NFL spreads getting 14+ points (legs from 2026-11-14): 184/219 (84% vs 84% stated) -- by game, one line each: 24/29 (83% vs 83%); fine -- the caution on this band is off; college football team-total unders (legs from 2026-11-15): 75/92 (82% vs 81% stated) -- by game, one line each: 4/5 (80% vs 82%); waiting for 150 legs; NBA game overs (legs from 2026-11-24): 847/962 (88% vs 84% stated) -- by game, one line each: 58/67 (87% vs 83%); fine -- the caution on this band is off.
 Pre-registered test, home-side value bets (finds from 2026-11-15, needs 60): 44/94 (47% vs 53.3% fair); away finds the same days 37/95 (39% vs 40% fair); SHORT by 5+ points -- propose dropping home value bets to the user.
-Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 15/37 covered vs 19.2 expected (z -1.40, ROI -24.1%); 113 more to decide (about Mar 2, 2027 at the current pace).
+Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 16/39 covered vs 20.2 expected (z -1.34, ROI -23.1%); 111 more to decide (about Feb 25, 2027 at the current pace).
 Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 77% (76% / 78%); 80-85% 86%, 83% (83% / 83%); 85-90% 85%, 82% (88% / 85%); 90%+ 84%, 86% (93% / 85%).
 Soccer or-draw picks by side: home 75% vs 74% stated on 727 (halves 77%, 72%); away 72% vs 73% stated on 373 (halves 73%, 71%). Short in both halves: 60-65% (59%, then 44%). Straight wins: 68% vs 68% stated on 395; 80 of 128 losses were draws. With full price history: 78% vs 74% stated on 240 (halves 82% vs 73%, 73% vs 74%); older picks without it: 52% vs 59% on 155.
 NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Detroit Red Wings (away, played yesterday) v Philadelphia Flyers (rested) -- the board has the rested side; Carolina Hurricanes (away, played yesterday) v Colorado Avalanche (rested) -- the board has the tired side. Board record so far: picks on the tired side 8/18 vs 57% stated; against the tired side 34/48 vs 63% stated.
@@ -55,6 +55,7 @@ Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/11 vs 64% s
 High-chance sweep: 70%+ today 3-2, 13 open; swept 5 of 56 past days (last 2026-12-07) | 80%+ today 1-0, 6 open; swept 20 of 54 past days (last 2026-12-16).
 Back-to-backs, board record so far: NHL on the tired side 8/18 vs 57%, against it 34/48 vs 63%; NBA on the tired side 22/31 vs 64%, against it 27/36 vs 73%.
 Ladder games, players out or doubtful: Utah Jazz at Boston Celtics: Utah Jazz without Darryn Peterson, Josh Green; Boston Celtics without Payton Pritchard | Chicago Bulls at San Antonio Spurs: Chicago Bulls without Caleb Wilson; San Antonio Spurs without Jayden Quaintance, De'Aaron Fox, Keldon Johnson | New York Knicks at Washington Wizards: New York Knicks without Mohamed Diawara, Miles McBride, Jordan Clarkson; Washington Wizards without Tristan Vukcevic, Justin Champagnie, Jamir Watkins.
+UFC 2026-12-12: picks (the price favourite) 6-6; close fights (under 60%) 1 of 2; lost: Shanelle Dyer (71%) lost to Angela Hill, Malcolm Wellmaker (59%) lost to John Yannis, Quentin Pasley (77%) lost to Junior Tafa, King Green (66%) lost to Jared Gordon, Sergei Pavlovich (60%) lost to Alex Pereira, Charles Oliveira (60%) lost to Diego Lopes.
 Props priced -2500 or shorter, by half: 219/236 (92.8% vs 87.4% stated, z +2.5) then 227/237 (95.8% vs 87.2% stated, z +4.0) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.6% hit vs 44.7% stated on 687 (by half 185/475 then 94/212, 39% / 44% vs 44% / 46% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/40 against 5.1 expected (README 2026-11-27, caution)
 Strong calls 3-1 (75.0% vs 77.5% claimed).
@@ -80,7 +81,7 @@ LEAK jpn: 63.6% hit vs 74.4% claimed on 22 calls (14 days)
 Locks 0/11 won, 10 open; Best play top 2 (58%) open; lost: Ottawa Senators over 2.5 goals (Chicago Blackhawks at Ottawa Senators) Chicago Blackhawks 5 - Ottawa Senators 1.
 Safe Locks 0/11 won, 11 open; Winners parlay top 3 (80%) open; Best play top 9 (51%) open.
 Ladder-consistency props (all time): 4187/5059 won (82.8%) vs 86.4% fair, 87.6% price, 83.4% stated on the board (heavy props capped).
-Props 7/7 vs 82.7% claimed.
+Props 8/8 vs 83.0% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): soccer 70.0% -> 78.1% on 237 (Wilson 72.4-82.9, 2026-12-02..2026-12-15)
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=339), ncaab 0.00 (n=173), ncaaf 0.00 (n=377), nfl 0.00 (n=113), nhl 0.00 (n=380)
