@@ -60,7 +60,7 @@ Props priced -2500 or shorter, by half: 219/236 (92.8% vs 87.4% stated, z +2.5) 
 TRAILING value bets: 40.6% hit vs 44.7% stated on 687 (by half 185/475 then 94/212, 39% / 44% vs 44% / 46% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/40 against 5.1 expected (README 2026-11-27, caution)
 Strong calls 1-0 (100.0% vs 84.0% claimed).
 Closing line value: +6.67 points on 1 picks; beat the close on 100.0%.
-Board sweep: 1-0, 38 open -- still clean; American games 0-0, 26 open (clean).
+Board sweep: 1-0, 39 open -- still clean; American games 0-0, 26 open (clean).
 Why picks lost (14 days): favourite lost 105, close game 95, coin flip 57, upset 40, blowout 36, price moved against it 33, drawn 21.
 Yesterday (2026-12-17): board 22-10, sweep broken by uecl Universitatea Craiova or draw at 68%; 9 losses expected, 10 came in (40.2% chance of that many or more); tickets: ladder lost, 10-leg cashed, 2x every-game cashed.
 - LOST uecl Universitatea Craiova or draw at 68% (-260), F.C. København 3 - Universitatea Craiova 0: margin 3 · the book had my side favoured too · called at 68% · favourite lost · blowout; picks like it: 11 of 17 (65% vs 68% stated)
