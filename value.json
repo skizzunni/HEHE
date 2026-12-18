@@ -12347,6 +12347,23 @@
    "tip": "7:00 PM",
    "venue": "FanDuel"
   },
+  "nba:401910136|away|FanDuel": {
+   "dec": 6.3,
+   "ev": 0.0338,
+   "fair": 0.1641,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910136",
+   "kind": "value",
+   "league": "nba",
+   "match": "UTAH @ BOS",
+   "price": "+530",
+   "seen": "2026-12-18T17:45:43+00:00",
+   "side": "away",
+   "start": "2026-12-19T00:30Z",
+   "team": "Utah Jazz",
+   "tip": "7:30 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910136|{\"line\": 221.5, \"t\": \"under\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-114",
@@ -29112,6 +29129,30 @@
    "tip": "12:00 PM",
    "venue": "Kalshi"
   },
+  "nhl:401892963|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Edmonton Oilers\"}|Kalshi": {
+   "dec": 2.8944,
+   "dk": "+170",
+   "ev": 0.0105,
+   "fair": 0.3491,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401892963",
+   "kind": "single",
+   "league": "nhl",
+   "market": "spread",
+   "match": "UTA @ EDM",
+   "price": "+189",
+   "seen": "2026-12-18T17:45:43+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Edmonton Oilers\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Edmonton Oilers"
+   },
+   "start": "2026-12-19T20:30Z",
+   "team": "Edmonton Oilers -1.5",
+   "tip": "3:30 PM",
+   "venue": "Kalshi"
+  },
   "nhl:401892964|{\"line\": 6.5, \"t\": \"over\"}|Kalshi": {
    "dec": 2.1395,
    "dk": "+102",
@@ -32324,6 +32365,26 @@
    "payout": 3.4,
    "prob": 0.2999,
    "seen": "2026-12-18T11:03:02+00:00",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910136:away": {
+   "ev": 0.0338,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0338,
+     "fair": 0.1641,
+     "id": "nba:401910136",
+     "price": "+530",
+     "side": "away",
+     "spec": null,
+     "team": "Utah Jazz"
+    }
+   ],
+   "payout": 6.3,
+   "prob": 0.1641,
+   "seen": "2026-12-18T17:45:43+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
