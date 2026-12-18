@@ -1,288 +1,397 @@
 {
- "day": "12-17",
- "built": "2026-12-18 04:55 UTC",
+ "day": "12-18",
+ "built": "2026-12-18 20:41 UTC",
  "tickets": [
   {
-   "name": "Big-payout same-game slip (long shot)",
-   "game": "SF @ LAC, Thu 8:15 PM ET",
-   "pays": "1.9",
-   "legs": [
-    {
-     "label": "San Francisco 49ers ML",
-     "price": "-590",
-     "result": "won",
-     "note": "LAC 21, SF 31",
-     "why": "SF 4-1 on the road; LAC 0-6 at home without Slater, Derwin James, Henley and Vidal"
-    },
-    {
-     "label": "Brock Purdy: 175+ Passing Yards",
-     "price": "-1200",
-     "result": "won",
-     "note": "had 327",
-     "why": "SF controls the game -- step cleared in every one of his last 8"
-    },
-    {
-     "label": "Christian McCaffrey: 25+ Rushing Yards",
-     "price": "-1800",
-     "result": "won",
-     "note": "had 39",
-     "why": "SF controls the game -- step cleared in every one of his last 8"
-    },
-    {
-     "label": "Keenan Allen: 2+ Receptions",
-     "price": "-800",
-     "result": "won",
-     "note": "had 2",
-     "why": "SF controls the game -- step cleared in every one of his last 8"
-    },
-    {
-     "label": "Los Angeles Chargers Team Total Under 26.5",
-     "price": "-360",
-     "result": "won",
-     "note": "LAC 21, SF 31",
-     "why": "LAC scored 26 or fewer in 12 of 13 (14,14,16,23,17,6,9,22,23,24,10,12; 41 last week) and is without Slater and Vidal; SF controls the game"
-    }
-   ],
-   "result": "cashed",
-   "starts": "2026-12-18T01:15Z",
-   "split": "SF 4, LAC 1",
-   "src": [
-    {
-     "lg": "nfl",
-     "id": "401873124",
-     "kind": "ml",
-     "team": "SF",
-     "market": "moneyline",
-     "price": "-590",
-     "label": "San Francisco 49ers ML -590",
-     "why": "SF 4-1 on the road; LAC 0-6 at home without Slater, Derwin James, Henley and Vidal"
-    },
-    {
-     "lg": "nfl",
-     "id": "401873124",
-     "kind": "prop",
-     "player": "Brock Purdy",
-     "team": "SF",
-     "market": "Passing Yards",
-     "line": 174.5,
-     "side": "over",
-     "line_text": "175+",
-     "price": "-1200",
-     "label": "Brock Purdy: 175+ Passing Yards -1200",
-     "why": "SF controls the game -- step cleared in every one of his last 8"
-    },
-    {
-     "lg": "nfl",
-     "id": "401873124",
-     "kind": "prop",
-     "player": "Christian McCaffrey",
-     "team": "SF",
-     "market": "Rushing Yards",
-     "line": 24.5,
-     "side": "over",
-     "line_text": "25+",
-     "price": "-1800",
-     "label": "Christian McCaffrey: 25+ Rushing Yards -1800",
-     "why": "SF controls the game -- step cleared in every one of his last 8"
-    },
-    {
-     "lg": "nfl",
-     "id": "401873124",
-     "kind": "prop",
-     "player": "Keenan Allen",
-     "team": "SF",
-     "market": "Receptions",
-     "line": 1.5,
-     "side": "over",
-     "line_text": "2+",
-     "price": "-800",
-     "label": "Keenan Allen: 2+ Receptions -800",
-     "why": "SF controls the game -- step cleared in every one of his last 8"
-    },
-    {
-     "lg": "nfl",
-     "id": "401873124",
-     "kind": "team_under",
-     "team": "LAC",
-     "line": 26.5,
-     "price": "-360",
-     "label": "Los Angeles Chargers Team Total Under 26.5 -360",
-     "why": "LAC scored 26 or fewer in 12 of 13 (14,14,16,23,17,6,9,22,23,24,10,12; 41 last week) and is without Slater and Vidal; SF controls the game",
-     "team_name": "Los Angeles Chargers"
-    }
-   ],
-   "gambly": "https://gambly.com/share-bet/y1EZip0Pwk-_7dzqjPCIqg",
-   "gambly_at": "2026-12-17 20:38 UTC"
-  },
-  {
-   "name": "Slip C, many-leg combo (Kalshi)",
-   "game": "POR @ IND, Thu 7:00 PM ET, DAL @ PHI, Thu 7:00 PM ET, ATL @ DEN, Thu 9:00 PM ET",
+   "name": "Slip C, many-leg combo (Kalshi), rebuilt (v2)",
+   "game": "4 games",
    "pays": "?",
    "legs": [
     {
-     "label": "Donovan Clingan: 6+ Rebounds",
+     "label": "Walker Kessler: 6+ Rebounds",
      "price": "",
      "result": "",
      "note": "",
      "watch": {
-      "where": "BlazerVision",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910130/trail-blazers-pacers"
+      "where": "NBA League Pass \u00b7 Spectrum Sports Net \u00b7 Spectrum Sports Net +",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910142/lakers-timberwolves"
      }
     },
     {
-     "label": "Tyrese Maxey: 10+ Points",
+     "label": "Isaiah Hartenstein: 6+ Rebounds",
      "price": "",
      "result": "",
      "note": "",
      "watch": {
-      "where": "NBA TV \u00b7 KFAA-TV \u00b7 MavsTV",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910131/mavericks-76ers"
+      "where": "NBA League Pass \u00b7 KSBI \u00b7 Thunder App",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910133/thunder-hornets"
      }
     },
     {
-     "label": "Pascal Siakam: 10+ Points",
+     "label": "Domantas Sabonis: 6+ Rebounds",
      "price": "",
      "result": "",
      "note": "",
      "watch": {
-      "where": "BlazerVision",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910130/trail-blazers-pacers"
+      "where": "NBA League Pass \u00b7 GCSEN \u00b7 Pelicans.com",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910143/kings-pelicans"
      }
     },
     {
-     "label": "Nikola Jokic: 15+ Points",
+     "label": "Moussa Diabate: 6+ Rebounds",
      "price": "",
      "result": "",
      "note": "",
      "watch": {
-      "where": "",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910132/hawks-nuggets"
+      "where": "NBA League Pass \u00b7 KSBI \u00b7 Thunder App",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910133/thunder-hornets"
      }
     },
     {
-     "label": "Jamal Murray: 10+ Points",
+     "label": "Anthony Davis: 6+ Rebounds",
      "price": "",
      "result": "",
      "note": "",
      "watch": {
-      "where": "",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910132/hawks-nuggets"
+      "where": "NBA League Pass \u00b7 MNMT",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910135/knicks-wizards"
      }
     },
     {
-     "label": "LeBron James: 10+ Points",
+     "label": "Zach LaVine: 10+ Points",
      "price": "",
      "result": "",
      "note": "",
      "watch": {
-      "where": "NBA TV \u00b7 KFAA-TV \u00b7 MavsTV",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910131/mavericks-76ers"
+      "where": "NBA League Pass \u00b7 GCSEN \u00b7 Pelicans.com",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910143/kings-pelicans"
      }
     },
     {
-     "label": "Joel Embiid: 10+ Points",
+     "label": "Karl-Anthony Towns: 8+ Rebounds",
      "price": "",
      "result": "",
      "note": "",
      "watch": {
-      "where": "NBA TV \u00b7 KFAA-TV \u00b7 MavsTV",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910131/mavericks-76ers"
+      "where": "NBA League Pass \u00b7 MNMT",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910135/knicks-wizards"
      }
     }
    ],
    "result": "open",
-   "starts": "2026-12-18T00:00Z",
-   "split": "PHI 3, DEN 2, POR 1, IND 1",
+   "starts": "2026-12-19T00:00Z",
+   "split": "SAC 2, LAL 1, OKC 1, CHA 1, WSH 1, NY 1",
    "src": [
     {
      "lg": "nba",
-     "id": "401910130",
+     "id": "401910142",
      "kind": "prop",
-     "player": "Donovan Clingan",
-     "team": "POR",
+     "player": "Walker Kessler",
+     "team": "LAL",
      "market": "Rebounds",
      "line": 5.5,
      "side": "over",
      "line_text": "6+",
-     "label": "Donovan Clingan: 6+ Rebounds"
+     "label": "Walker Kessler: 6+ Rebounds"
     },
     {
      "lg": "nba",
-     "id": "401910131",
+     "id": "401910133",
      "kind": "prop",
-     "player": "Tyrese Maxey",
-     "team": "PHI",
+     "player": "Isaiah Hartenstein",
+     "team": "OKC",
+     "market": "Rebounds",
+     "line": 5.5,
+     "side": "over",
+     "line_text": "6+",
+     "label": "Isaiah Hartenstein: 6+ Rebounds"
+    },
+    {
+     "lg": "nba",
+     "id": "401910143",
+     "kind": "prop",
+     "player": "Domantas Sabonis",
+     "team": "SAC",
+     "market": "Rebounds",
+     "line": 5.5,
+     "side": "over",
+     "line_text": "6+",
+     "label": "Domantas Sabonis: 6+ Rebounds"
+    },
+    {
+     "lg": "nba",
+     "id": "401910133",
+     "kind": "prop",
+     "player": "Moussa Diabate",
+     "team": "CHA",
+     "market": "Rebounds",
+     "line": 5.5,
+     "side": "over",
+     "line_text": "6+",
+     "label": "Moussa Diabate: 6+ Rebounds"
+    },
+    {
+     "lg": "nba",
+     "id": "401910135",
+     "kind": "prop",
+     "player": "Anthony Davis",
+     "team": "WSH",
+     "market": "Rebounds",
+     "line": 5.5,
+     "side": "over",
+     "line_text": "6+",
+     "label": "Anthony Davis: 6+ Rebounds"
+    },
+    {
+     "lg": "nba",
+     "id": "401910143",
+     "kind": "prop",
+     "player": "Zach LaVine",
+     "team": "SAC",
      "market": "Points",
      "line": 9.5,
      "side": "over",
      "line_text": "10+",
-     "label": "Tyrese Maxey: 10+ Points"
+     "label": "Zach LaVine: 10+ Points"
     },
     {
      "lg": "nba",
-     "id": "401910130",
+     "id": "401910135",
      "kind": "prop",
-     "player": "Pascal Siakam",
-     "team": "IND",
-     "market": "Points",
+     "player": "Karl-Anthony Towns",
+     "team": "NY",
+     "market": "Rebounds",
+     "line": 7.5,
+     "side": "over",
+     "line_text": "8+",
+     "label": "Karl-Anthony Towns: 8+ Rebounds"
+    }
+   ]
+  },
+  {
+   "name": "Big-payout same-game slip (long shot), rebuilt (v5)",
+   "game": "NY @ WSH, Fri 7:00 PM ET",
+   "pays": "1.6",
+   "legs": [
+    {
+     "label": "New York Knicks ML",
+     "price": "-255",
+     "result": "",
+     "note": "",
+     "why": "NY 8-6 on the road; WSH 4-8 at home and 9-18 overall; both teams played last night",
+     "watch": {
+      "where": "NBA League Pass \u00b7 MNMT",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910135/knicks-wizards"
+     }
+    },
+    {
+     "label": "Karl-Anthony Towns: 8+ Rebounds",
+     "price": "-1800",
+     "result": "",
+     "note": "",
+     "why": "10+ in 10 of 10; WSH short of bigs",
+     "cushion": "bad night 10, line needs 8",
+     "watch": {
+      "where": "NBA League Pass \u00b7 MNMT",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910135/knicks-wizards"
+     }
+    },
+    {
+     "label": "OG Anunoby: 10+ Pts + Ast",
+     "price": "-4000",
+     "result": "",
+     "note": "",
+     "why": "starter minutes",
+     "cushion": "bad night 12, line needs 10",
+     "watch": {
+      "where": "NBA League Pass \u00b7 MNMT",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910135/knicks-wizards"
+     }
+    },
+    {
+     "label": "Anthony Davis: 20+ Pts + Reb + Ast",
+     "price": "-7000",
+     "result": "",
+     "note": "",
+     "why": "WSH frontcourt runs through him even in a loss",
+     "cushion": "bad night 30, line needs 20",
+     "watch": {
+      "where": "NBA League Pass \u00b7 MNMT",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910135/knicks-wizards"
+     }
+    },
+    {
+     "label": "Trae Young: 15+ Pts + Reb + Ast",
+     "price": "-4000",
+     "result": "",
+     "note": "",
+     "why": "WSH ball in his hands",
+     "cushion": "bad night 24, line needs 15",
+     "watch": {
+      "where": "NBA League Pass \u00b7 MNMT",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910135/knicks-wizards"
+     }
+    },
+    {
+     "label": "AJ Dybantsa: 15+ Pts + Reb + Ast",
+     "price": "-6000",
+     "result": "",
+     "note": "",
+     "why": "starter minutes",
+     "cushion": "bad night 23, line needs 15",
+     "watch": {
+      "where": "NBA League Pass \u00b7 MNMT",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910135/knicks-wizards"
+     }
+    }
+   ],
+   "result": "open",
+   "starts": "2026-12-19T00:00Z",
+   "split": "NY 3, WSH 3",
+   "src": [
+    {
+     "lg": "nba",
+     "id": "401910135",
+     "kind": "ml",
+     "team": "NY",
+     "market": "moneyline",
+     "price": "-255",
+     "label": "New York Knicks ML -255",
+     "why": "NY 8-6 on the road; WSH 4-8 at home and 9-18 overall; both teams played last night"
+    },
+    {
+     "lg": "nba",
+     "id": "401910135",
+     "kind": "prop",
+     "player": "Karl-Anthony Towns",
+     "team": "NY",
+     "market": "Rebounds",
+     "line": 7.5,
+     "side": "over",
+     "line_text": "8+",
+     "price": "-1800",
+     "label": "Karl-Anthony Towns: 8+ Rebounds -1800",
+     "why": "10+ in 10 of 10; WSH short of bigs"
+    },
+    {
+     "lg": "nba",
+     "id": "401910135",
+     "kind": "prop",
+     "player": "OG Anunoby",
+     "team": "NY",
+     "market": "Pts + Ast",
      "line": 9.5,
      "side": "over",
      "line_text": "10+",
-     "label": "Pascal Siakam: 10+ Points"
+     "price": "-4000",
+     "label": "OG Anunoby: 10+ Pts + Ast -4000",
+     "why": "starter minutes"
     },
     {
      "lg": "nba",
-     "id": "401910132",
+     "id": "401910135",
      "kind": "prop",
-     "player": "Nikola Jokic",
-     "team": "DEN",
-     "market": "Points",
+     "player": "Anthony Davis",
+     "team": "WSH",
+     "market": "Pts + Reb + Ast",
+     "line": 19.5,
+     "side": "over",
+     "line_text": "20+",
+     "price": "-7000",
+     "label": "Anthony Davis: 20+ Pts + Reb + Ast -7000",
+     "why": "WSH frontcourt runs through him even in a loss"
+    },
+    {
+     "lg": "nba",
+     "id": "401910135",
+     "kind": "prop",
+     "player": "Trae Young",
+     "team": "WSH",
+     "market": "Pts + Reb + Ast",
      "line": 14.5,
      "side": "over",
      "line_text": "15+",
-     "label": "Nikola Jokic: 15+ Points"
+     "price": "-4000",
+     "label": "Trae Young: 15+ Pts + Reb + Ast -4000",
+     "why": "WSH ball in his hands"
     },
     {
      "lg": "nba",
-     "id": "401910132",
+     "id": "401910135",
      "kind": "prop",
-     "player": "Jamal Murray",
-     "team": "DEN",
-     "market": "Points",
-     "line": 9.5,
+     "player": "AJ Dybantsa",
+     "team": "WSH",
+     "market": "Pts + Reb + Ast",
+     "line": 14.5,
      "side": "over",
-     "line_text": "10+",
-     "label": "Jamal Murray: 10+ Points"
-    },
-    {
-     "lg": "nba",
-     "id": "401910131",
-     "kind": "prop",
-     "player": "LeBron James",
-     "team": "PHI",
-     "market": "Points",
-     "line": 9.5,
-     "side": "over",
-     "line_text": "10+",
-     "label": "LeBron James: 10+ Points"
-    },
-    {
-     "lg": "nba",
-     "id": "401910131",
-     "kind": "prop",
-     "player": "Joel Embiid",
-     "team": "PHI",
-     "market": "Points",
-     "line": 9.5,
-     "side": "over",
-     "line_text": "10+",
-     "label": "Joel Embiid: 10+ Points"
+     "line_text": "15+",
+     "price": "-6000",
+     "label": "AJ Dybantsa: 15+ Pts + Reb + Ast -6000",
+     "why": "starter minutes"
     }
-   ]
+   ],
+   "gambly": "https://gambly.com/share-bet/3t6He4hODk6_7d1cq7FVBw",
+   "gambly_at": "2026-12-18 20:38 UTC"
+  },
+  {
+   "name": "Script ticket, rebuilt (v3)",
+   "game": "LAC @ MIA, Fri 8:00 PM ET, DET @ PHI, Fri 7:00 PM ET",
+   "pays": "2.0",
+   "legs": [
+    {
+     "label": "Miami Heat ML",
+     "price": "-420",
+     "result": "",
+     "note": "",
+     "why": "MIA 10-3 at home vs LAC 1-13 on the road; LAC on a back-to-back with Gordon, Beal, Nnaji and Miller out",
+     "watch": {
+      "where": "NBA League Pass \u00b7 ClipperVision",
+      "url": "https://www.espn.com/nba/game/_/gameId/401910134/clippers-heat"
+     }
+    },
+    {
+     "label": "Philadelphia Flyers ML",
+     "price": "-164",
+     "result": "",
+     "note": "",
+     "why": "DET on a back-to-back with Montembeault and Rasmussen newly out; NHL home favourites at this price 45/56",
+     "watch": {
+      "where": "ESPN+ \u00b7 NBC Sports Phil \u00b7 DSN",
+      "url": "https://www.espn.com/nhl/game/_/gameId/401892956/red-wings-flyers"
+     }
+    }
+   ],
+   "result": "open",
+   "starts": "2026-12-19T00:00Z",
+   "split": "MIA 1, PHI 1",
+   "src": [
+    {
+     "lg": "nba",
+     "id": "401910134",
+     "kind": "ml",
+     "team": "MIA",
+     "market": "moneyline",
+     "price": "-420",
+     "label": "Miami Heat ML -420",
+     "why": "MIA 10-3 at home vs LAC 1-13 on the road; LAC on a back-to-back with Gordon, Beal, Nnaji and Miller out"
+    },
+    {
+     "lg": "nhl",
+     "id": "401892956",
+     "kind": "ml",
+     "team": "PHI",
+     "market": "moneyline",
+     "price": "-164",
+     "label": "Philadelphia Flyers ML -164",
+     "why": "DET on a back-to-back with Montembeault and Rasmussen newly out; NHL home favourites at this price 45/56"
+    }
+   ],
+   "gambly": "https://gambly.com/share-bet/liJsSVf-GEW4WzPlhAonOQ",
+   "gambly_at": "2026-12-18 20:41 UTC"
   }
  ],
  "record": [
-  "script tickets cashed: 3 of 28 settled; legs 24 of 34 won since 12-14",
+  "script tickets cashed: 3 of 28 settled; legs 31 of 41 won since 12-14 (slip B 15/22, slip C 7/7, ticket A 9/12)",
   "12-01 script: 2/6 legs, would have paid about 34x, game went under by 3.5; missed: Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-01 script, big: 1/6 legs, would have paid about 55x, game went under by 3.5; missed: Mitchell 30+ Points, Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-02 script: 5/7 legs, would have paid about 36x, game went over by 21.5; missed: Reaves 20+ Points, Williamson 20+ Points",
