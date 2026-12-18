@@ -16,5 +16,12 @@ class BestTest(unittest.TestCase):
         self.assertIsNone(N.best([1] + [5] * 10, N.STEPS["receptions"]))
 
 
+class LegTest(unittest.TestCase):
+    def test_leg_shape(self):
+        L = N.leg(401873124, "SF", "Brock Purdy", "passingYards", 175)
+        self.assertEqual((L["market"], L["line"], L["line_text"], L["side"]), ("Passing Yards", 174.5, "175+", "over"))
+        self.assertEqual(L["id"], "401873124")
+
+
 if __name__ == "__main__":
     unittest.main()

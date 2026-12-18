@@ -3,6 +3,7 @@
 version of ladder_lines / mega_combo (rule 53), for slip B and slip C props.
 
     python3 tools/nfl_ladder.py <ESPN NFL game id> [--last 8]
+    nfl_ladder.leg(gid, team, player, stat, step) -> a saved-ticket leg for slip B / C
 
 Dec 17 (user: "Put the NFL props on the long slip too"): SF @ LAC props were found with a one-off script;
 this keeps it. Not walk-forward tested for NFL yet -- the NBA version cleared 92% (README 2026-12-16).
@@ -58,6 +59,18 @@ def game(gid, last=8, get=P._get):
                 tag = f" [{hurt[a['displayName']]}]" if a["displayName"] in hurt else ""
                 rows.append(f"{ab} {a['displayName']}{tag}: " + "; ".join(got))
     return rows
+
+
+MARKET = {"receptions": "Receptions", "receivingYards": "Receiving Yards", "rushingYards": "Rushing Yards",
+          "passingYards": "Passing Yards"}
+
+
+def leg(gid, team, player, stat, step):
+    """A slip leg in the saved-ticket shape (grade_picks / gambly_link / send_gate read it) -- Dec 17 slip B was
+    typed by hand from the printed steps. The price is filled from the book before a link is built."""
+    mk = MARKET[stat]
+    return {"lg": "nfl", "id": str(gid), "kind": "prop", "player": player, "team": team, "market": mk,
+            "line": step - 0.5, "side": "over", "line_text": f"{step}+", "label": f"{player}: {step}+ {mk}"}
 
 
 def main(argv):
