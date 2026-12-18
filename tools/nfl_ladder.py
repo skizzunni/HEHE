@@ -6,7 +6,10 @@ version of ladder_lines / mega_combo (rule 53), for slip B and slip C props.
     nfl_ladder.leg(gid, team, player, stat, step) -> a saved-ticket leg for slip B / C
 
 Dec 17 (user: "Put the NFL props on the long slip too"): SF @ LAC props were found with a one-off script;
-this keeps it. Not walk-forward tested for NFL yet -- the NBA version cleared 92% (README 2026-12-16).
+this keeps it. Walk-forward (README 2026-12-18 13:55, 408 legs, split Nov 27): these steps cleared 172/200 (86%)
+then 173/208 (83%) -- under the NBA version's 92% and under the -800..-1800 prices slip B paid (89-95% implied).
+A 100%-season version (86% / 85%) and one step lower (90% / 84%) did not hold 90% either: NFL step legs are the
+weakest kind on a slip -- use few, and never as the leg that "can't miss".
 Injured (Out / Doubtful / Questionable) players are listed with their status so they can be left off."""
 import os
 import sys
