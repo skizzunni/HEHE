@@ -46,5 +46,15 @@ class UnreadMarket(unittest.TestCase):
         self.assertEqual(lines, ["ticket_script.json: Tatum: Under 25.5 Points -114: no longer on FanDuel at that line"])
 
 
+class NamesTest(unittest.TestCase):
+    def test_newest_version_read(self):
+        import json
+        import tempfile
+        d = tempfile.mkdtemp()
+        for n in ("ticket_script.json", "ticket_script_v3.json", "combo_c.json"):
+            json.dump([], open(os.path.join(d, n), "w"))
+        self.assertEqual(M._names(d), ["ticket_script_v3.json"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -58,9 +58,20 @@ def read_market(ref, px):
     return any(str(k).split(":")[0] == m for k in px)
 
 
+def _names(folder):
+    """The newest version of each ticket (publish_scripts.current), slip C left out; TICKETS if that fails.
+    Dec 19 hourly: the fixed TICKETS list read ticket_script.json / sgp_long.json -- the Dec 18 drafts --
+    while the sent ticket was ticket_script_v3 and the sent slip sgp_long_v14."""
+    try:
+        import publish_scripts
+        return [n for n in publish_scripts.current(folder) if not n.startswith("combo_c")]
+    except Exception:
+        return list(TICKETS)
+
+
 def report(folder, px, least=0):
     lines = []
-    for name in TICKETS:
+    for name in _names(folder):
         p = os.path.join(folder, name)
         if not os.path.exists(p):
             continue
