@@ -128,7 +128,9 @@ def price_check(legs, current, starts=None, now=None, status_of=None, rules=True
                 # the number. Off the report, a pulled line is a caution, not a drop.
                 out.append((L.get("label"), "pulled at FanDuel, but he is NOT on the injury report -- most likely "
                                             "the line is being moved, not a scratch (Dec 12: Embiid's came down 25 min "
-                                            "before tip and he started); look for his new number before swapping"))
+                                            "before tip and he started); look for his new number before swapping -- if none is "
+                                            "posted by tip, take it off (Dec 18: Diabate's came down, he stayed on slip C "
+                                            "and played 16 minutes, 4 rebounds)"))
             else:
                 out.append((L.get("label"), "this line is no longer posted at FanDuel (pulled -- often a late scratch "
                                             "in the game being repriced; see game news)"))
