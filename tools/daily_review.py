@@ -3319,6 +3319,9 @@ def words(r, fit):
     rs = r.get("loss_reasons_14d") or {}
     if rs:
         out.append("Why picks lost (14 days): " + ", ".join(f"{k} {v}" for k, v in rs.items()) + ".")
+    ow = owed_line()
+    if ow:
+        out.append(ow)
     y = r.get("yesterday") or {}
     if y.get("day"):
         out.append(yesterday_line(dict(y, tickets=True)))
@@ -3362,6 +3365,19 @@ def words(r, fit):
     out.append("Weights for tomorrow (model's share vs the price): "
                + ", ".join(f"{k} {v['weight']:.2f} (n={v['n']})" for k, v in sorted(fit.items())))
     return "\n".join(out) + "\n"
+
+
+def owed_line(legs_path=None, lessons_path=None):
+    """'POST-MORTEM OWED: 12-18 Moussa Diabate: 6+ Rebounds; ...' for lost sent-ticket legs with no LESSONS
+    post-mortem (leg_log.no_postmortem), else ''. Dec 19 hourly: the hourly pass's step 0b was a by-hand check."""
+    try:
+        import leg_log
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        rows = json.load(open(legs_path or os.path.join(here, "data", "script_legs.json")))
+        owed = leg_log.no_postmortem(rows, open(lessons_path or os.path.join(here, "LESSONS.md")).read())
+    except Exception:
+        return ""
+    return ("POST-MORTEM OWED: " + "; ".join(owed)) if owed else ""
 
 
 def main():
