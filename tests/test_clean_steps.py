@@ -40,6 +40,14 @@ class CleanLegsTest(unittest.TestCase):
         self.assertEqual(len(clean_steps.clean_legs(self.legs, flags)), 2)
 
 
+class PickSlipTest(unittest.TestCase):
+    def test_one_per_player_longest_clean_step(self):
+        legs = [{"player": "A", "price": "-5000"}, {"player": "A", "price": "-700"},
+                {"player": "B", "price": "-1400"}, {"player": "C", "price": "-3000"}]
+        got = clean_steps.pick_slip(legs, n=2)
+        self.assertEqual([(L["player"], L["price"]) for L in got], [("C", "-3000"), ("B", "-1400")])
+
+
 class TeamOfTest(unittest.TestCase):
     def test_roster_names_plain(self):
         summary = {"header": {"competitions": [{"competitors": [{"team": {"id": "30", "abbreviation": "CHA"}}]}]}}

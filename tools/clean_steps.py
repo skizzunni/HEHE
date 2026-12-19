@@ -1,6 +1,6 @@
 """List the player-prop steps on one game that clear send_gate, so a slip B can be built from them.
 
-    python3 tools/clean_steps.py <lg> <espn_id> "<Away full name>" "<Home full name>" [--min -8000] [--max -500]
+    python3 tools/clean_steps.py <lg> <espn_id> "<Away full name>" "<Home full name>" [--min -8000] [--max -500] [--save sgp_long_vN.json --legs 6]
 
 Dec 19 build: send_gate prints only the legs it flags, so finding five clean legs on one game meant
 guessing leg by leg; three games were tried and the slip went out after 4:00 PM. This tool gates
@@ -83,6 +83,17 @@ def clean_legs(legs, flags):
     return out
 
 
+def pick_slip(legs, n=6):
+    """One step per player (rule 23): each player's longest-priced clean step -- the most payout the gate
+    still passes -- then the n players whose step is shortest-priced. Players are ordered by that price."""
+    best = {}
+    for L in legs:
+        cur = best.get(L["player"])
+        if cur is None or int(L["price"]) > int(cur["price"]):
+            best[L["player"]] = L
+    return sorted(best.values(), key=lambda L: int(L["price"]))[:n]
+
+
 def main(argv):
     args = [a for a in argv[1:] if not a.startswith("--")]
     opts = dict(zip(argv[1:], argv[2:]))
@@ -117,6 +128,15 @@ def main(argv):
             print(f"## {L['player']}")
             last = L["player"]
         print(f"   {L['line_text']} {L['market']} {L['price']}")
+    if "--save" in opts:
+        slip = [dict(L, why="clears send_gate (clean_steps); write the game reason before sending")
+                for L in pick_slip(ok, int(opts.get("--legs", 6)))]
+        if os.path.exists(opts["--save"]):
+            print(f"not saved: {opts['--save']} exists (never overwrite a saved slip -- use _vN)")
+            return 1
+        with open(opts["--save"], "w") as f:
+            json.dump(slip, f, indent=1)
+        print(f"saved {len(slip)} legs to {opts['--save']} -- re-run send_gate on it, then write each why")
     return 0
 
 
