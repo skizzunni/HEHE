@@ -985,6 +985,21 @@ def game_starts(day, leagues, get=None):
     return out
 
 
+def start_for(game, starts):
+    """The ESPN start for 'Away @ Home', exact name first, then by name prefix: the odds feed writes college
+    teams short ('Iowa @ Tennessee') and ESPN long ('Iowa Hawkeyes @ Tennessee Volunteers'). Dec 19 hourly:
+    the early-start tag missed every college game on the exact-name lookup."""
+    if game in starts:
+        return starts[game]
+    try:
+        a, h = [x.strip().lower() for x in game.split(" @ ")]
+    except ValueError:
+        return None
+    hits = [v for k, v in starts.items() if " @ " in k and
+            all(f.lower() == t or f.lower().startswith(t + " ") for f, t in zip(k.split(" @ "), (a, h)))]
+    return hits[0] if len(hits) == 1 else None
+
+
 def moved(x, was):
     """' (was -210 at the earlier run, 10 cents shorter)' for a candidate whose price moved; '' when not."""
     m = re.match(r"(?:OFF: )?(.+?) ML ([+-]\d+)", x)
@@ -1066,7 +1081,7 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
             team = t.group(1) if t else None
             now_sides.add((game, team))
             print(f"## {game} ({lg}): {x}{moved(x, (team, before[(game, team)]) if (game, team) in before else None)}"
-                  f"{early_note(starts.get(game))}")
+                  f"{early_note(start_for(game, starts))}")
         for g, team in sorted(set(before) - now_sides):
             print(f"## {g}: LEFT THE WINDOW since the earlier run (was {team} ML {before[(g, team)]})")
         print(f"{sum(not x.startswith(('OFF:', 'JUST OUT:')) for _, _, x in found)} moneyline(s) in the window")

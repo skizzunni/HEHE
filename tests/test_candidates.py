@@ -764,6 +764,12 @@ class EarlyStartTest(unittest.TestCase):
         self.assertEqual(C.early_note("2026-12-19T22:00Z"), "")
         self.assertEqual(C.early_note(None), "")
 
+    def test_college_prefix(self):
+        import candidates as C
+        st = {"Iowa Hawkeyes @ Tennessee Volunteers": "2026-12-19T17:00Z", "Miami (OH) RedHawks @ Ohio Bobcats": "x"}
+        self.assertEqual(C.start_for("Iowa @ Tennessee", st), "2026-12-19T17:00Z")
+        self.assertIsNone(C.start_for("Iowa State @ Tennessee", st))
+
     def test_starts_map(self):
         import candidates as C
         d = {"events": [{"name": "Boston Bruins at New Jersey Devils", "date": "2026-12-19T18:00Z"}]}
