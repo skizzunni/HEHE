@@ -1258,3 +1258,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-19 09:55 ET hourly: tools/README rows for daily_review (post-mortem owed line), pregame_brief and price_moves (newest version of each ticket) brought up to date.
 - 2026-12-19 10:55 ET hourly: study -- board -400-or-shorter favourites by league x venue (278, split Nov 10): no group ahead both halves; CFB home short both (rule 41 already); NFL too few. README row.
 - 2026-12-19 11:55 ET hourly: mega_combo prints send_gate's opposing-rebounds note under the Kalshi list, so slip C shows it at build time, before save; test.
+- 2026-12-19 12:55 ET hourly: study -- NBA board favourites -180..-240 by venue (59, split Nov 12): road 9/13, 12/16 ahead by under 2 wins total, home flips; not adopted, README row. Board American games 0-0, 29 open; Dec 18 losses all already post-mortemed.
