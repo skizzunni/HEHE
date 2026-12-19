@@ -50,12 +50,12 @@ Home and away picks, by half: NBA home 71% vs 67% then 61% vs 69%, away 75% vs 6
 Injuries at tip-off (569 games, 37 days, early read): my side more out: 1st 59/84 70% vs 63% | 2nd 66/115 57% vs 62%; even: 1st 47/78 60% vs 63% | 2nd 51/82 62% vs 62%; their side more out: 1st 80/108 74% vs 66% | 2nd 75/102 74% vs 65%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 88% then 85% vs 93%, 93% stated (16+20).
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/11 vs 64% stated (1.4% by luck; about 1.2 of 83 teams expected this far behind by chance); NBA New York Knicks 12/23 vs 69% stated (6.7% by luck; about 5.6 of 83 teams expected this far behind by chance); NHL Los Angeles Kings 4/12 vs 56% stated (9.6% by luck; about 8.0 of 83 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 0-0, 42 open; swept 5 of 56 past days (last 2026-12-07) | 80%+ today 0-0, 14 open; swept 20 of 55 past days (last 2026-12-16).
+High-chance sweep: 70%+ today 0-0, 43 open; swept 5 of 56 past days (last 2026-12-07) | 80%+ today 0-0, 15 open; swept 20 of 55 past days (last 2026-12-16).
 Back-to-backs, board record so far: NHL on the tired side 9/19 vs 57%, against it 35/49 vs 63%; NBA on the tired side 22/31 vs 64%, against it 27/36 vs 73%.
 UFC 2026-12-12: picks (the price favourite) 6-6; close fights (under 60%) 1 of 2; lost: Shanelle Dyer (71%) lost to Angela Hill, Malcolm Wellmaker (59%) lost to John Yannis, Quentin Pasley (77%) lost to Junior Tafa, King Green (66%) lost to Jared Gordon, Sergei Pavlovich (60%) lost to Alex Pereira, Charles Oliveira (60%) lost to Diego Lopes.
 Props priced -2500 or shorter, by half: 223/241 (92.5% vs 87.4% stated, z +2.4) then 233/242 (96.3% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.6% hit vs 44.6% stated on 695 (by half 185/475 then 97/220, 39% / 44% vs 44% / 46% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/42 against 5.5 expected (README 2026-11-27, caution)
-Board sweep: 0-0, 77 open -- still clean; American games 0-0, 28 open (clean).
+Board sweep: 0-0, 78 open -- still clean; American games 0-0, 29 open (clean).
 Why picks lost (14 days): favourite lost 107, close game 95, coin flip 59, upset 41, blowout 38, price moved against it 30, drawn 22.
 Yesterday (2026-12-18): board 25-11 so far, 4 still ungraded, sweep broken by tur Fenerbahce at 68%; 11.4 losses expected, 11 came in (62.3% chance of that many or more); tickets: ladder cashed, 10-leg cashed.
 - LOST tur Fenerbahce at 68% (-260), Fenerbahce 0 - Kasimpasa 0: margin 0 · drawn -- a draw loses a moneyline side · the book had my side favoured too · called at 68% · favourite lost; soccer picks like it: 246 of 315 (78% vs 68% stated)
