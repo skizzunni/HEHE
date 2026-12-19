@@ -378,6 +378,22 @@ class RepriceHintTest(unittest.TestCase):
         self.assertEqual(G.reprice_hint(""), "")
 
 
+class RefreshCurrentTest(unittest.TestCase):
+    """Dec 19 audit D: refresh rebuilds the newest version of each ticket, not a fixed list of names."""
+    def test_newest_only(self):
+        import json
+        import tempfile
+        from unittest import mock
+        import gambly_link as G
+        d = tempfile.mkdtemp()
+        for n in ("ticket_script.json", "ticket_script_v3.json", "sgp_long.json", "sgp_long_v14.json", "combo_c_v3.json"):
+            json.dump([{"lg": "nba", "kind": "ml", "team": "X", "label": n}], open(os.path.join(d, n), "w"))
+        seen = []
+        with mock.patch.object(G, "ticket", lambda p, run=None: seen.append(os.path.basename(p)) or ("u", "")):
+            G.refresh(d)
+        self.assertEqual(sorted(seen), ["sgp_long_v14.json", "ticket_script_v3.json"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

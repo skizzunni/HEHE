@@ -337,9 +337,17 @@ def ticket(path, run=None):
     return url, why
 
 
-def refresh(folder, run=None, names=TICKETS):
+def refresh(folder, run=None, names=None):
     """Rebuild every ticket's link in the folder (run again before the first
-    game: Gambly snapshots FanDuel when the slip is built)."""
+    game: Gambly snapshots FanDuel when the slip is built). Dec 19 audit D: the fixed TICKETS list refreshed
+    ticket_script.json / sgp_long.json / ticket_script_v2.json and skipped the versions actually sent (v3, v14);
+    the default is now the newest version of each ticket (publish_scripts.current), slip C left out (no link)."""
+    if names is None:
+        try:
+            import publish_scripts
+            names = [n for n in publish_scripts.current(folder) if not n.startswith("combo_c")]
+        except Exception:
+            names = TICKETS
     out = {}
     for n in names:
         p = os.path.join(folder, n)

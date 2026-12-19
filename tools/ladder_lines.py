@@ -163,6 +163,8 @@ def main(argv):
         lines = slip_steps(argv[argv.index("--slip") + 1])
         for x in lines:
             print(x)
+        if not lines:                          # Dec 19 audit D: an all-moneyline slip printed nothing at all
+            print("no player-prop legs on this slip -- nothing for the ladder to check")
         # exit 0 only when every prop leg was read and cleared (an unread leg is not a pass)
         return 1 if any("BELOW" in x or "failed" in x or "NOT CHECKED" in x for x in lines) else 0
     if len(argv) < 2:
