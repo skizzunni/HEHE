@@ -730,5 +730,15 @@ class UnpricedSummaryTest(unittest.TestCase):
         self.assertEqual((out["won"], out["lost"], out["units"]), (2, 1, 0.5))
 
 
+class LatestVersionsTest(unittest.TestCase):
+    """Dec 19 audit D: only the newest rebuild of each ticket is graded, numerically (v14 over v9)."""
+    def test_newest_only(self):
+        import grade_picks as G
+        fs = ["d/sgp_long.json", "d/sgp_long_v9.json", "d/sgp_long_v14.json", "d/ticket_script.json",
+              "d/ticket_script_v3.json", "d/ticket.json", "d/combo_c.json"]
+        self.assertEqual(G.latest_versions(fs), ["d/sgp_long_v14.json", "d/ticket_script_v3.json", "d/ticket.json",
+                                                 "d/combo_c.json"])
+
+
 if __name__ == "__main__":
     unittest.main()

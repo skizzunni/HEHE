@@ -637,10 +637,25 @@ def _name(base):
     return base
 
 
-def slate(folder, get=None):
+def latest_versions(files):
+    """Only the newest rebuild of each ticket: sgp_long.json, sgp_long_v2 ... sgp_long_v14 keep sgp_long_v14
+    (numeric, not v9 after v14). Dec 19 audit D: the Dec 18 slate graded 13 slip B drafts (v10 listed
+    before v2) and the one the user was sent was not marked."""
+    best = {}
+    for f in files:
+        m = re.match(r"(.+?)(?:_v(\d+))?\.json$", os.path.basename(f))
+        stem, v = m.group(1), int(m.group(2) or 1)
+        if stem not in best or v > best[stem][0]:
+            best[stem] = (v, f)
+    keep = {f for _, f in best.values()}
+    return [f for f in files if f in keep]
+
+
+def slate(folder, get=None, every=False):
     """One line per saved ticket in a slate folder (the ticket, the 2x combo,
     the ladder stand-in, any other ticket*.json): 'ladder stand-in, 6 legs:
-    5 won, 0 lost, 1 still open' -- the end-of-night record in one call."""
+    5 won, 0 lost, 1 still open' -- the end-of-night record in one call. Only the newest rebuild of each
+    ticket unless every=True (--all)."""
     import glob
     get = _once(get)
     out = []
@@ -649,6 +664,8 @@ def slate(folder, get=None):
                    + glob.glob(os.path.join(folder, "combo_c*.json")),
                    key=lambda f: (os.path.basename(f) not in NAMES, list(NAMES).index(os.path.basename(f))
                                   if os.path.basename(f) in NAMES else 0, f))
+    if not every:
+        files = latest_versions(files)
     for f in files:
         picks = load(f)
         rows = brief(f, get)
@@ -1097,8 +1114,8 @@ def watch_many(paths, emit=print, watch_fn=None):
 
 
 def slate_arg(argv):
-    """The slate folder from argv, with or without --slate."""
-    return [a for a in argv[1:] if a != "--slate"][0]
+    """The slate folder from argv, with or without --slate / --all."""
+    return [a for a in argv[1:] if a not in ("--slate", "--all")][0]
 
 
 if __name__ == "__main__":
@@ -1106,8 +1123,8 @@ if __name__ == "__main__":
         watch_many([a for a in sys.argv[1:] if a != "--watch"], emit=lambda m: print(short_notes(m), flush=True))
         sys.exit(0)
     # Dec 17 audit D: a slate folder passed without --slate crashed (IsADirectoryError) -- grade it as a slate
-    if "--slate" in sys.argv or (len(sys.argv) == 2 and os.path.isdir(sys.argv[1])):
-        print("\n".join(short_notes(x) for x in slate(slate_arg(sys.argv))))
+    if "--slate" in sys.argv or any(os.path.isdir(a) for a in sys.argv[1:2]):
+        print("\n".join(short_notes(x) for x in slate(slate_arg(sys.argv), every="--all" in sys.argv)))
         sys.exit(0)
     if "--brief" in sys.argv:
         print("\n".join(short_notes(x) for x in brief([a for a in sys.argv[1:] if a != "--brief"][0])))
