@@ -48,6 +48,14 @@ class PickSlipTest(unittest.TestCase):
         self.assertEqual([(L["player"], L["price"]) for L in got], [("C", "-3000"), ("B", "-1400")])
 
 
+class PickSlipBoardsTest(unittest.TestCase):
+    def test_rebounds_kept_to_one_team(self):
+        legs = [{"player": "A", "team": "POR", "market": "Rebounds", "price": "-3000"},
+                {"player": "B", "team": "CHA", "market": "Rebounds", "price": "-2000"},
+                {"player": "C", "team": "CHA", "market": "Points", "price": "-1000"}]
+        self.assertEqual([L["player"] for L in clean_steps.pick_slip(legs)], ["A", "C"])
+
+
 class TeamOfTest(unittest.TestCase):
     def test_roster_names_plain(self):
         summary = {"header": {"competitions": [{"competitors": [{"team": {"id": "30", "abbreviation": "CHA"}}]}]}}

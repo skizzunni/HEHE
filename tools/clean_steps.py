@@ -91,7 +91,17 @@ def pick_slip(legs, n=6):
         cur = best.get(L["player"])
         if cur is None or int(L["price"]) > int(cur["price"]):
             best[L["player"]] = L
-    return sorted(best.values(), key=lambda L: int(L["price"]))[:n]
+    out, boards = [], set()
+    for L in sorted(best.values(), key=lambda L: int(L["price"])):
+        reb = "rebound" in L.get("market", "").lower()
+        # Dec 19 hourly: rebound overs on both teams share one pool of boards (send_gate's opposing-boards
+        # note; Dec 18 Hartenstein / Diabate) -- the draft keeps rebound legs to one team
+        if reb and boards and L.get("team") not in boards:
+            continue
+        if reb:
+            boards.add(L.get("team"))
+        out.append(L)
+    return out[:n]
 
 
 def main(argv):
