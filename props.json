@@ -302,7 +302,8 @@
   "p": 0.7881,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 2.0
  },
  "epl:401879201|307118|Goalkeeper Saves|1+": {
   "aid": "307118",
@@ -83917,6 +83918,21 @@
   "price": "-770",
   "status": "open"
  },
+ "nba:401910145|n:grayson allen|Points|5+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nba:401910145",
+  "imp": 0.9901,
+  "label": "Grayson Allen: 5+ Points",
+  "league": "nba",
+  "line": "5+",
+  "market": "Points",
+  "name": "Grayson Allen",
+  "p": 0.8743,
+  "price": "-10000",
+  "prop_lock": true,
+  "status": "open"
+ },
  "nba:401910145|n:ja morant|Assists|4+": {
   "aid": null,
   "date": "2026-12-19",
@@ -84077,6 +84093,21 @@
   "price": "-770",
   "status": "open"
  },
+ "nba:401910146|n:nickeil alexander walker|Points|10+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nba:401910146",
+  "imp": 0.9901,
+  "label": "Nickeil Alexander-Walker: 10+ Points",
+  "league": "nba",
+  "line": "10+",
+  "market": "Points",
+  "name": "Nickeil Alexander-Walker",
+  "p": 0.8743,
+  "price": "-10000",
+  "prop_lock": true,
+  "status": "open"
+ },
  "nba:401910146|n:onyeka okongwu|Threes Made|1+": {
   "aid": null,
   "date": "2026-12-19",
@@ -84139,6 +84170,21 @@
   "p": 0.8492,
   "p_fair": 0.8627,
   "price": "-750",
+  "status": "open"
+ },
+ "nba:401910147|n:cooper flagg|Points|15+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nba:401910147",
+  "imp": 0.9901,
+  "label": "Cooper Flagg: 15+ Points",
+  "league": "nba",
+  "line": "15+",
+  "market": "Points",
+  "name": "Cooper Flagg",
+  "p": 0.8743,
+  "price": "-10000",
+  "prop_lock": true,
   "status": "open"
  },
  "nba:401910147|n:cooper flagg|Points|20+": {
@@ -84219,6 +84265,21 @@
   "p": 0.7147,
   "p_fair": 0.747,
   "price": "-360",
+  "status": "open"
+ },
+ "nba:401910147|n:matas buzelis|Points|5+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nba:401910147",
+  "imp": 0.9901,
+  "label": "Matas Buzelis: 5+ Points",
+  "league": "nba",
+  "line": "5+",
+  "market": "Points",
+  "name": "Matas Buzelis",
+  "p": 0.8743,
+  "price": "-10000",
+  "prop_lock": true,
   "status": "open"
  },
  "nba:401910147|n:matas buzelis|Threes Made|1+": {
@@ -84363,6 +84424,21 @@
   "p": 0.8518,
   "p_fair": 0.8557,
   "price": "-770",
+  "status": "open"
+ },
+ "nba:401910148|n:austin reaves|Pts + Reb + Ast|20+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nba:401910148",
+  "imp": 0.9859,
+  "label": "Austin Reaves: 20+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "20+",
+  "market": "Pts + Reb + Ast",
+  "name": "Austin Reaves",
+  "p": 0.8743,
+  "price": "-7000",
+  "prop_lock": true,
   "status": "open"
  },
  "nba:401910148|n:jamal murray|Assists|4+": {
@@ -114241,6 +114317,21 @@
   "price": "-360",
   "status": "open"
  },
+ "nfl:401873125|n:sam darnold|Passing Yards|125+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nfl:401873125",
+  "imp": 0.9412,
+  "label": "Sam Darnold: 125+ Passing Yards",
+  "league": "nfl",
+  "line": "125+",
+  "market": "Passing Yards",
+  "name": "Sam Darnold",
+  "p": 0.8743,
+  "price": "-1600",
+  "prop_lock": true,
+  "status": "open"
+ },
  "nfl:401873125|n:sam darnold|Passing Yards|150+": {
   "aid": null,
   "date": "2026-12-19",
@@ -114415,6 +114506,21 @@
   "p": 0.7992,
   "p_fair": 0.7651,
   "price": "-400",
+  "status": "open"
+ },
+ "nfl:401873126|n:rome odunze|Receiving Yards|20+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nfl:401873126",
+  "imp": 0.9474,
+  "label": "Rome Odunze: 20+ Receiving Yards",
+  "league": "nfl",
+  "line": "20+",
+  "market": "Receiving Yards",
+  "name": "Rome Odunze",
+  "p": 0.8743,
+  "price": "-1800",
+  "prop_lock": true,
   "status": "open"
  },
  "nfl:401873126|n:rome odunze|Receiving Yards|30+": {
@@ -162321,6 +162427,21 @@
   "price": "-240",
   "status": "open"
  },
+ "nhl:401892962|n:sam bennett|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nhl:401892962",
+  "imp": 0.9375,
+  "label": "Sam Bennett: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Sam Bennett",
+  "p": 0.8743,
+  "price": "-1500",
+  "prop_lock": true,
+  "status": "open"
+ },
  "nhl:401892963|n:clayton keller|Shots on Goal|1+": {
   "aid": null,
   "date": "2026-12-19",
@@ -162335,6 +162456,7 @@
   "p": 0.8743,
   "p_fair": null,
   "price": "-1600",
+  "prop_lock": true,
   "status": "open"
  },
  "nhl:401892963|n:dylan guenther|Shots on Goal|2+": {
@@ -162415,6 +162537,21 @@
   "p": 0.8456,
   "p_fair": null,
   "price": "-950",
+  "status": "open"
+ },
+ "nhl:401892964|n:brayden point|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nhl:401892964",
+  "imp": 0.9474,
+  "label": "Brayden Point: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Brayden Point",
+  "p": 0.8743,
+  "price": "-1800",
+  "prop_lock": true,
   "status": "open"
  },
  "nhl:401892964|n:brayden point|Shots on Goal|2+": {
@@ -162513,6 +162650,21 @@
   "price": "-355",
   "status": "open"
  },
+ "nhl:401892965|n:jimmy snuggerud|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nhl:401892965",
+  "imp": 0.9524,
+  "label": "Jimmy Snuggerud: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Jimmy Snuggerud",
+  "p": 0.8743,
+  "price": "-2000",
+  "prop_lock": true,
+  "status": "open"
+ },
  "nhl:401892965|n:jordan kyrou|Shots on Goal|1+": {
   "aid": null,
   "date": "2026-12-19",
@@ -162559,6 +162711,21 @@
   "p": 0.7246,
   "p_fair": null,
   "price": "-345",
+  "status": "open"
+ },
+ "nhl:401892966|n:adam fantilli|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nhl:401892966",
+  "imp": 0.9524,
+  "label": "Adam Fantilli: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Adam Fantilli",
+  "p": 0.8743,
+  "price": "-2000",
+  "prop_lock": true,
   "status": "open"
  },
  "nhl:401892966|n:adam fantilli|Shots on Goal|2+": {
@@ -162721,6 +162888,21 @@
   "price": "-1000",
   "status": "open"
  },
+ "nhl:401892967|n:quinn hughes|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nhl:401892967",
+  "imp": 0.9565,
+  "label": "Quinn Hughes: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Quinn Hughes",
+  "p": 0.8743,
+  "price": "-2200",
+  "prop_lock": true,
+  "status": "open"
+ },
  "nhl:401892967|n:quinn hughes|Shots on Goal|2+": {
   "aid": null,
   "date": "2026-12-19",
@@ -162801,6 +162983,21 @@
   "price": "-1050",
   "status": "open"
  },
+ "nhl:401892968|n:mikko rantanen|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nhl:401892968",
+  "imp": 0.9412,
+  "label": "Mikko Rantanen: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Mikko Rantanen",
+  "p": 0.8743,
+  "price": "-1600",
+  "prop_lock": true,
+  "status": "open"
+ },
  "nhl:401892968|n:mikko rantanen|Shots on Goal|2+": {
   "aid": null,
   "date": "2026-12-19",
@@ -162847,6 +163044,21 @@
   "p": 0.7458,
   "p_fair": null,
   "price": "-395",
+  "status": "open"
+ },
+ "nhl:401892969|n:brock boeser|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "gid": "nhl:401892969",
+  "imp": 0.9375,
+  "label": "Brock Boeser: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Brock Boeser",
+  "p": 0.8743,
+  "price": "-1500",
+  "prop_lock": true,
   "status": "open"
  },
  "nhl:401892969|n:brock boeser|Shots on Goal|2+": {
