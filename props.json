@@ -82007,11 +82007,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Anthony Black",
   "p": 0.8732,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 9.0
  },
  "nba:401910137|n:danny wolf|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -82023,11 +82025,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Danny Wolf",
   "p": 0.848,
   "p_fair": 0.956,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 14.0
  },
  "nba:401910137|n:dayron sharpe|Assists|2+": {
   "aid": null,
@@ -82039,11 +82043,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Day'Ron Sharpe",
   "p": 0.8486,
   "p_fair": 0.8662,
   "price": "-770",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910137|n:desmond bane|Reb + Ast|5+": {
   "aid": null,
@@ -82055,11 +82061,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Desmond Bane",
   "p": 0.8503,
   "p_fair": 0.8766,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 9.0
  },
  "nba:401910137|n:desmond bane|Threes Made|2+": {
   "aid": null,
@@ -82071,11 +82079,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Desmond Bane",
   "p": 0.8476,
   "p_fair": 0.8812,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910137|n:goga bitadze|Points|5+": {
   "aid": null,
@@ -82087,11 +82097,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Goga Bitadze",
   "p": 0.8488,
   "p_fair": 0.9523,
   "price": "-970",
-  "status": "open"
+  "status": "won",
+  "value": 11.0
  },
  "nba:401910137|n:mikel brown|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -82103,11 +82115,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Mikel Brown Jr.",
   "p": 0.848,
   "p_fair": 0.9269,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 26.0
  },
  "nba:401910137|n:trey murphy|Points|10+": {
   "aid": null,
@@ -82119,11 +82133,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Trey Murphy III",
   "p": 0.8472,
   "p_fair": 0.9041,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401910137|n:trey murphy|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -82135,11 +82151,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Trey Murphy III",
   "p": 0.8551,
   "p_fair": 0.9364,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 20.0
  },
  "nba:401910137|n:tristan da silva|Pts + Ast|10+": {
   "aid": null,
@@ -82151,11 +82169,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Tristan da Silva",
   "p": 0.8539,
   "p_fair": 0.934,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401910138|n:donovan mitchell|Points|10+": {
   "aid": null,
@@ -82261,6 +82281,7 @@
   "p": 0.8535,
   "p_fair": 0.925,
   "price": "-1100",
+  "rechecked": "ungradable",
   "status": "ungradable",
   "void_why": "schema_error"
  },
