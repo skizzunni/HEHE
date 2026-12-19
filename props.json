@@ -84481,6 +84481,22 @@
   "price": "-900",
   "status": "open"
  },
+ "nba:401910147|n:josh giddey|Pts + Reb + Ast|20+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "edge": -1.4,
+  "gid": "nba:401910147",
+  "imp": 0.9091,
+  "label": "Josh Giddey: 20+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "20+",
+  "market": "Pts + Reb + Ast",
+  "name": "Josh Giddey",
+  "p": 0.848,
+  "p_fair": 0.8967,
+  "price": "-1000",
+  "status": "open"
+ },
  "nba:401910147|n:josh giddey|Threes Made|1+": {
   "aid": null,
   "date": "2026-12-19",
@@ -162919,6 +162935,7 @@
   "p": 0.8315,
   "p_fair": null,
   "price": "-800",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -163022,6 +163039,22 @@
   "p": 0.682,
   "p_fair": null,
   "price": "-270",
+  "status": "open"
+ },
+ "nhl:401892964|n:john carlson|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-19",
+  "edge": null,
+  "gid": "nhl:401892964",
+  "imp": 0.9286,
+  "label": "John Carlson: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "John Carlson",
+  "p": 0.8686,
+  "p_fair": null,
+  "price": "-1300",
   "status": "open"
  },
  "nhl:401892964|n:john tavares|Shots on Goal|1+": {
