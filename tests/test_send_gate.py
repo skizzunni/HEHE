@@ -490,5 +490,17 @@ class EarlyStartFlagsTest(unittest.TestCase):
         self.assertEqual(out, ["early start: OTT ML -- game starts 1:00 PM ET, before the 4:30 PM ET cut"])
 
 
+class OpposingBoardsTest(unittest.TestCase):
+    def test_pair_noted(self):
+        import send_gate as G
+        legs = [{"kind": "prop", "id": "1", "team": "OKC", "market": "Rebounds", "line": 5.5, "label": "Hart 6+"},
+                {"kind": "prop", "id": "1", "team": "CHA", "market": "Rebounds", "line": 5.5, "label": "Diabate 6+"},
+                {"kind": "prop", "id": "2", "team": "SAC", "market": "Rebounds", "line": 5.5, "label": "Sabonis 6+"}]
+        out = G.opposing_boards_notes(legs)
+        self.assertEqual(len(out), 1)
+        self.assertIn("Hart 6+; Diabate 6+", out[0])
+        self.assertEqual(G.opposing_boards_notes(legs[1:]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

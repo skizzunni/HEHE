@@ -695,13 +695,32 @@ def teammate_notes(legs, summary=_summary, pos_fn=_positions, now=None):
 def gate_notes(path):
     """ticket_rules' non-blocking notes (near-even, unders, NHL -150..-185) for one file; [] for slip C,
     whose legs are the 10-of-10 step by construction. Dec 18 hourly: the gate never printed them."""
-    if os.path.basename(path).startswith("combo_c"):
-        return []
     try:
         with open(path) as f:
-            return ticket_rules.rule_notes(prop_hits.legs_of(json.load(f)))
+            legs = prop_hits.legs_of(json.load(f))
     except Exception:
         return []
+    boards = opposing_boards_notes(legs)
+    if os.path.basename(path).startswith("combo_c"):
+        return boards
+    return ticket_rules.rule_notes(legs) + boards
+
+
+def opposing_boards_notes(legs):
+    """Rebound overs on BOTH teams of one game share one pool of rebounds; a lopsided board game sinks one.
+    Dec 19 audit A: Hartenstein 6+ (OKC) and Diabate 6+ (CHA) both lost when CHA won the boards 44-30 -- the
+    only opposing pair on our slips so far (on watch, a note, not a block)."""
+    by_game = {}
+    for L in legs:
+        if L.get("kind") == "prop" and "rebound" in str(L.get("market") or "").lower() and not ticket_rules.is_under(L):
+            by_game.setdefault(str(L.get("id")), {}).setdefault(L.get("team"), []).append(L.get("label") or L.get("player"))
+    out = []
+    for gid, teams in by_game.items():
+        if len([t for t in teams if t]) >= 2:
+            names = "; ".join(x for v in teams.values() for x in v)
+            out.append(f"note: opposing rebound overs in one game ({names}) -- they share one pool of boards "
+                       "(Dec 18: Hartenstein and Diabate both lost, CHA won the boards 44-30)")
+    return out
 
 
 def main(argv, logs=prop_hits.ticket, summary=_summary, goalies=None):
