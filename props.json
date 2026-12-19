@@ -162842,12 +162842,14 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Clayton Keller",
   "p": 0.8743,
   "p_fair": null,
   "price": "-1600",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892963|n:dylan guenther|Shots on Goal|1+": {
   "aid": null,
@@ -162859,11 +162861,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Dylan Guenther",
   "p": 0.8744,
   "p_fair": null,
   "price": "-2200",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892963|n:dylan guenther|Shots on Goal|2+": {
   "aid": null,
@@ -162875,11 +162879,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Dylan Guenther",
   "p": 0.7179,
   "p_fair": null,
   "price": "-330",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892963|n:evan bouchard|Shots on Goal|2+": {
   "aid": null,
@@ -162891,11 +162897,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Evan Bouchard",
   "p": 0.7197,
   "p_fair": null,
   "price": "-335",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892963|n:logan cooley|Shots on Goal|1+": {
   "aid": null,
@@ -162911,7 +162919,9 @@
   "p": 0.8315,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401892963|n:mikhail sergachev|Shots on Goal|1+": {
   "aid": null,
@@ -162923,11 +162933,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mikhail Sergachev",
   "p": 0.8307,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892963|n:nick schmaltz|Shots on Goal|1+": {
   "aid": null,
@@ -162939,11 +162951,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Nick Schmaltz",
   "p": 0.8456,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892963|n:vincent trocheck|Shots on Goal|1+": {
   "aid": null,
@@ -162955,11 +162969,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Vincent Trocheck",
   "p": 0.8262,
   "p_fair": null,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892964|n:brayden point|Shots on Goal|1+": {
   "aid": null,
