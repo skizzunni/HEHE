@@ -757,5 +757,17 @@ class NflStartersTest(unittest.TestCase):
         self.assertIn("if he is one of SF's starters", out[0][1])
 
 
+class StarOutMlTest(unittest.TestCase):
+    """Dec 19: an ML leg whose own team lost a rotation player since the build is told to rebuild (LESSONS 56)."""
+    def test_ml_note(self):
+        import recheck_ticket as R
+        legs = [{"lg": "nba", "kind": "ml", "team": "NY", "label": "NY ML", "why": "record"},
+                {"lg": "nba", "kind": "prop", "team": "NY", "label": "KAT 8+ reb", "line": 7.5, "side": "over",
+                 "why": "boards"}]
+        out = dict(R.star_out_flags(legs, lambda t: [("Landry Shamet", 31.0, "Out")]))
+        self.assertIn("LESSONS 56", out["NY ML"])
+        self.assertIn("Dec 7 Mitchell", out["KAT 8+ reb"])
+
+
 if __name__ == "__main__":
     unittest.main()

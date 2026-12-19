@@ -410,7 +410,13 @@ def star_out_flags(legs, team_out_fn):
         why = str(L.get("why") or "").lower()
         new = [f"{n} ({m:g} min)" for n, m, _ in cache[t]
                if not any(len(w) > 3 and w.lower().strip(".") in why for w in n.split())]
-        if new:
+        if new and L.get("kind") == "ml":
+            # Dec 18 post-mortem (LESSONS 56): the Knicks ML anchor carried this note (Shamet out) and was only
+            # re-priced -255 -> -350; NY lost 105-108 while every prop on slip B hit
+            out.append((L.get("label"), f"own team ({t}) now without {', '.join(new)} -- a moneyline does not "
+                                        f"absorb its own late outs: on slip B rebuild props-only on the same script; "
+                                        f"on ticket A re-make the case or swap the leg (LESSONS 56)"))
+        elif new:
             out.append((L.get("label"), f"own team ({t}) now without {', '.join(new)} -- re-check the CURRENT "
                                         f"spread and team total: a team that loses its top player can be blown out "
                                         f"and the over loses its 4th-quarter minutes (Dec 7 Mitchell)"))
