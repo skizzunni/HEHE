@@ -1256,3 +1256,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-19 07:55 ET hourly: pregame_brief re-checked a fixed list of script ticket names (ticket_script.json etc.) -- the Dec 18 sent ticket_script_v3 and slip B v14 were never in it; now re-checks publish_scripts.current (newest of each, slip C too); test.
 - 2026-12-19 08:55 ET hourly: UFC tab price cell says 'FanDuel line not posted yet' instead of a blank when a bout has no price (the Jan 16 card, four weeks out, has none yet; user asked for UFC picks today).
 - 2026-12-19 09:55 ET hourly: tools/README rows for daily_review (post-mortem owed line), pregame_brief and price_moves (newest version of each ticket) brought up to date.
+- 2026-12-19 10:55 ET hourly: study -- board -400-or-shorter favourites by league x venue (278, split Nov 10): no group ahead both halves; CFB home short both (rule 41 already); NFL too few. README row.
