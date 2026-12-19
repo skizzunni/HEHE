@@ -12700,6 +12700,23 @@
    "tip": "7:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910147|away|FanDuel": {
+   "dec": 3.05,
+   "ev": 0.0102,
+   "fair": 0.3312,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910147",
+   "kind": "value",
+   "league": "nba",
+   "match": "CHI @ DAL",
+   "price": "+205",
+   "seen": "2026-12-19T08:47:53+00:00",
+   "side": "away",
+   "start": "2026-12-20T01:00Z",
+   "team": "Chicago Bulls",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910147|{\"line\": 228.5, \"t\": \"over\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-108",
@@ -32941,6 +32958,26 @@
    "prob": 0.2623,
    "seen": "2026-12-18T06:09:37+00:00",
    "status": "won",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910147:away": {
+   "ev": 0.0102,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0102,
+     "fair": 0.3312,
+     "id": "nba:401910147",
+     "price": "+205",
+     "side": "away",
+     "spec": null,
+     "team": "Chicago Bulls"
+    }
+   ],
+   "payout": 3.05,
+   "prob": 0.3312,
+   "seen": "2026-12-19T08:47:53+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
