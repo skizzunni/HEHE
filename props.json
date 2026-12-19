@@ -81558,11 +81558,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.8539,
   "p_fair": 0.8908,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 20.0
  },
  "nba:401910135|n:aj dybantsa|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -81574,11 +81576,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.8551,
   "p_fair": 0.9162,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 26.0
  },
  "nba:401910135|n:alex sarr|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -81590,11 +81594,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Alex Sarr",
   "p": 0.848,
   "p_fair": 0.9551,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 25.0
  },
  "nba:401910135|n:alex sarr|Rebounds|4+": {
   "aid": null,
@@ -81606,11 +81612,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Alex Sarr",
   "p": 0.8465,
   "p_fair": 0.9051,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910135|n:anthony davis|Points|10+": {
   "aid": null,
@@ -81625,7 +81633,9 @@
   "p": 0.8732,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910135|n:anthony davis|Points|15+": {
   "aid": null,
@@ -81641,7 +81651,9 @@
   "p": 0.8512,
   "p_fair": 0.8763,
   "price": "-1000",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910135|n:jalen brunson|Pts + Ast|25+": {
   "aid": null,
@@ -81653,11 +81665,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Jalen Brunson",
   "p": 0.8433,
   "p_fair": 0.8223,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 32.0
  },
  "nba:401910135|n:kyshawn george|Points|10+": {
   "aid": null,
@@ -81669,11 +81683,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Kyshawn George",
   "p": 0.8512,
   "p_fair": 0.9131,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 18.0
  },
  "nba:401910135|n:mikal bridges|Assists|2+": {
   "aid": null,
@@ -81685,11 +81701,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Mikal Bridges",
   "p": 0.8486,
   "p_fair": 0.8505,
   "price": "-770",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910135|n:og anunoby|Pts + Ast|15+": {
   "aid": null,
@@ -81701,11 +81719,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "OG Anunoby",
   "p": 0.759,
   "p_fair": 0.7983,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 12.0
  },
  "nba:401910135|n:og anunoby|Reb + Ast|5+": {
   "aid": null,
@@ -81717,11 +81737,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "OG Anunoby",
   "p": 0.8503,
   "p_fair": 0.8778,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 4.0
  },
  "nba:401910135|n:og anunoby|Threes Made|1+": {
   "aid": null,
@@ -81733,11 +81755,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "OG Anunoby",
   "p": 0.8476,
   "p_fair": 0.8851,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nba:401910135|n:trae young|Points|10+": {
   "aid": null,
@@ -81749,11 +81773,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8512,
   "p_fair": 0.911,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401910135|n:trae young|Threes Made|1+": {
   "aid": null,
@@ -81765,11 +81791,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8476,
   "p_fair": 0.8916,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910135|n:will riley|Points|5+": {
   "aid": null,
@@ -81781,11 +81809,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Will Riley",
   "p": 0.8496,
   "p_fair": 0.9626,
   "price": "-980",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910136|n:derrick white|Points|5+": {
   "aid": null,
@@ -160194,11 +160224,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Lucas Raymond",
   "p": 0.8678,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892956|n:matvei michkov|Shots on Goal|1+": {
   "aid": null,
@@ -160210,11 +160242,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matvei Michkov",
   "p": 0.8533,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892956|n:travis konecny|Shots on Goal|1+": {
   "aid": null,
@@ -160226,11 +160260,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Travis Konecny",
   "p": 0.8627,
   "p_fair": null,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892956|n:viktor arvidsson|Shots on Goal|2+": {
   "aid": null,
@@ -160242,11 +160278,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Viktor Arvidsson",
   "p": 0.675,
   "p_fair": null,
   "price": "-260",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892957|n:bobby mcmann|Shots on Goal|1+": {
   "aid": null,
