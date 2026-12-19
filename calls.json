@@ -19009,7 +19009,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-19T21:22:00+00:00",
+      "checked_at": "2026-12-19T21:27:22+00:00",
       "conf": 99,
       "dc": false,
       "gate": {
@@ -19021,10 +19021,10 @@
       "match": "JAX @ USC",
       "pick": "USC Trojans",
       "price": "-10000",
-      "price_at": "2026-12-19T21:21:37+00:00",
+      "price_at": "2026-12-19T21:26:55+00:00",
       "price_market": "moneyline",
       "price_ref": "35218809:0ML87743434_1",
-      "prob_at": "2026-12-19T21:21:37+00:00",
+      "prob_at": "2026-12-19T21:26:55+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -19086,7 +19086,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-19T21:22:00+00:00",
+      "checked_at": "2026-12-19T21:27:22+00:00",
       "conf": 88,
       "dc": false,
       "gate": {
@@ -19098,10 +19098,10 @@
       "match": "USU @ TLSA",
       "pick": "Utah State Aggies",
       "price": "-800",
-      "price_at": "2026-12-19T21:21:37+00:00",
+      "price_at": "2026-12-19T21:26:55+00:00",
       "price_market": "moneyline",
       "price_ref": "35218838:0ML87743463_3",
-      "prob_at": "2026-12-19T21:21:37+00:00",
+      "prob_at": "2026-12-19T21:26:55+00:00",
       "rank": 3,
       "ready": true,
       "side": "away",
@@ -19136,8 +19136,8 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-19T21:22:00+00:00",
-      "conf": 84,
+      "checked_at": "2026-12-19T21:27:22+00:00",
+      "conf": 85,
       "dc": false,
       "gate": {
        "ok": true,
@@ -19147,18 +19147,19 @@
       "league": "nfl",
       "match": "SEA @ PHI",
       "pick": "Seattle Seahawks",
-      "price": "-690",
-      "price_at": "2026-12-19T21:21:37+00:00",
+      "price": "-760",
+      "price_at": "2026-12-19T21:26:55+00:00",
       "price_market": "moneyline",
       "price_ref": "34118079:0ML84695512_3",
-      "prob_at": "2026-12-19T21:21:37+00:00",
+      "prob_at": "2026-12-19T21:26:55+00:00",
       "rank": 4,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-19T22:00Z"
      },
      "dc": false,
-     "fp": "e36b807ac123",
+     "fp": "6acf459eb5a7",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
@@ -19180,10 +19181,15 @@
        "event": "news",
        "t": "2026-12-19T20:57:48+00:00",
        "what": "no lineup gate for this league"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-19T21:27:22+00:00",
+       "what": "no lineup gate for this league"
       }
      ],
      "match": "SEA @ PHI",
-     "news_at": "2026-12-19T20:57:48+00:00",
+     "news_at": "2026-12-19T21:27:22+00:00",
      "pick": "Seattle Seahawks",
      "price": "-740",
      "price_at": "2026-12-19T13:01:47+00:00",
@@ -19228,7 +19234,7 @@
     "esp": "2026-12-19T19:07:57+00:00",
     "ger": "2026-12-19T13:57:09+00:00",
     "ita": "2026-12-19T13:25:10+00:00",
-    "nfl": "2026-12-19T20:57:48+00:00"
+    "nfl": "2026-12-19T21:27:22+00:00"
    },
    "candidate_observations": {
     "ncaab:401920466": {
@@ -19239,7 +19245,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-19T21:22:00+00:00",
+      "checked_at": "2026-12-19T21:27:22+00:00",
       "conf": 86,
       "dc": false,
       "gate": {
@@ -19251,10 +19257,10 @@
       "match": "DEP @ SJU",
       "pick": "St. John's Red Storm",
       "price": "-700",
-      "price_at": "2026-12-19T21:21:37+00:00",
+      "price_at": "2026-12-19T21:26:55+00:00",
       "price_market": "moneyline",
       "price_ref": "35218837:0ML87743462_1",
-      "prob_at": "2026-12-19T21:21:37+00:00",
+      "prob_at": "2026-12-19T21:26:55+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -19271,7 +19277,7 @@
      "match": "DEP @ SJU",
      "pick": "St. John's Red Storm",
      "price": "-700",
-     "price_at": "2026-12-19T21:21:37+00:00",
+     "price_at": "2026-12-19T21:26:55+00:00",
      "price_market": "moneyline",
      "price_ref": "35218837:0ML87743462_1",
      "side": "home",
@@ -19286,7 +19292,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-19T21:22:00+00:00",
+      "checked_at": "2026-12-19T21:27:22+00:00",
       "conf": 99,
       "dc": false,
       "gate": {
@@ -19298,10 +19304,10 @@
       "match": "JAX @ USC",
       "pick": "USC Trojans",
       "price": "-10000",
-      "price_at": "2026-12-19T21:21:37+00:00",
+      "price_at": "2026-12-19T21:26:55+00:00",
       "price_market": "moneyline",
       "price_ref": "35218809:0ML87743434_1",
-      "prob_at": "2026-12-19T21:21:37+00:00",
+      "prob_at": "2026-12-19T21:26:55+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -19318,7 +19324,7 @@
      "match": "JAX @ USC",
      "pick": "USC Trojans",
      "price": "-10000",
-     "price_at": "2026-12-19T21:21:37+00:00",
+     "price_at": "2026-12-19T21:26:55+00:00",
      "price_market": "moneyline",
      "price_ref": "35218809:0ML87743434_1",
      "side": "home",
@@ -19333,7 +19339,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-19T21:22:00+00:00",
+      "checked_at": "2026-12-19T21:27:22+00:00",
       "conf": 88,
       "dc": false,
       "gate": {
@@ -19345,10 +19351,10 @@
       "match": "USU @ TLSA",
       "pick": "Utah State Aggies",
       "price": "-800",
-      "price_at": "2026-12-19T21:21:37+00:00",
+      "price_at": "2026-12-19T21:26:55+00:00",
       "price_market": "moneyline",
       "price_ref": "35218838:0ML87743463_3",
-      "prob_at": "2026-12-19T21:21:37+00:00",
+      "prob_at": "2026-12-19T21:26:55+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -19365,7 +19371,7 @@
      "match": "USU @ TLSA",
      "pick": "Utah State Aggies",
      "price": "-800",
-     "price_at": "2026-12-19T21:21:37+00:00",
+     "price_at": "2026-12-19T21:26:55+00:00",
      "price_market": "moneyline",
      "price_ref": "35218838:0ML87743463_3",
      "side": "away",
@@ -19376,12 +19382,12 @@
      "book": "DraftKings",
      "calib": "raw no-vig (calibration failed its untouched test)",
      "close": true,
-     "conf": 84,
+     "conf": 85,
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-19T21:22:00+00:00",
-      "conf": 84,
+      "checked_at": "2026-12-19T21:27:22+00:00",
+      "conf": 85,
       "dc": false,
       "gate": {
        "ok": true,
@@ -19391,29 +19397,37 @@
       "league": "nfl",
       "match": "SEA @ PHI",
       "pick": "Seattle Seahawks",
-      "price": "-690",
-      "price_at": "2026-12-19T21:21:37+00:00",
+      "price": "-760",
+      "price_at": "2026-12-19T21:26:55+00:00",
       "price_market": "moneyline",
       "price_ref": "34118079:0ML84695512_3",
-      "prob_at": "2026-12-19T21:21:37+00:00",
+      "prob_at": "2026-12-19T21:26:55+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-19T22:00Z"
      },
      "dc": false,
-     "fp": "e36b807ac123",
+     "fp": "6acf459eb5a7",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
      },
      "id": "nfl:401873125",
      "league": "nfl",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-19T21:27:22+00:00",
+       "what": "no lineup gate for this league"
+      }
+     ],
      "match": "SEA @ PHI",
-     "news_at": "2026-12-19T20:57:48+00:00",
+     "news_at": "2026-12-19T21:27:22+00:00",
      "pick": "Seattle Seahawks",
-     "price": "-690",
-     "price_at": "2026-12-19T21:21:37+00:00",
+     "price": "-760",
+     "price_at": "2026-12-19T21:26:55+00:00",
      "price_market": "moneyline",
      "price_ref": "34118079:0ML84695512_3",
      "side": "away",
@@ -19421,19 +19435,21 @@
      "tip": "5:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nfl"
+   ],
    "news": {
-    "nfl": "2026-12-19T20:57:48+00:00"
+    "nfl": "2026-12-19T21:27:22+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-19T14:13:19+00:00",
     "best_ceiling": 1.654,
-    "checks": 96,
-    "last": "2026-12-19T21:22:00+00:00",
+    "checks": 97,
+    "last": "2026-12-19T21:27:22+00:00",
     "max_ready": 10,
     "reasons": {
      "awaiting confirmed XIs": 346,
-     "awaiting this game's price after its lineup/news change": 12
+     "awaiting this game's price after its lineup/news change": 13
     }
    }
   }
