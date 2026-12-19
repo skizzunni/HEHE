@@ -3,14 +3,14 @@
  "enough": true,
  "last": {
   "beat_close_pct": 54.7,
-  "brier_close": 0.1967,
-  "brier_published": 0.1991,
+  "brier_close": 0.1981,
+  "brier_published": 0.2006,
   "dates": [
    "2026-12-12",
    "2026-12-19"
   ],
-  "logloss_close": 0.5762,
-  "logloss_published": 0.5814,
+  "logloss_close": 0.5792,
+  "logloss_published": 0.5848,
   "mean_clv_pts": 0.33,
   "n": 300
  },
@@ -38607,6 +38607,15 @@
    "published": 0.502,
    "won": 1
   },
+  "tur:401888216": {
+   "call": false,
+   "close": 0.7794,
+   "clv": -1.06,
+   "day": "2026-12-19",
+   "league": "tur",
+   "published": 0.79,
+   "won": 0
+  },
   "tur:401888217": {
    "call": false,
    "close": 0.7207,
@@ -42057,5 +42066,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-19T17:51+00:00"
+ "updated": "2026-12-19T17:58+00:00"
 }
