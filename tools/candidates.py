@@ -953,6 +953,38 @@ def line_moved(game, x, before):
     return "" if was == m.group(2) else f" (was {was} at the earlier run)"
 
 
+ESPN_SPORT = {"nba": "basketball/nba", "nhl": "hockey/nhl", "nfl": "football/nfl",
+              "ncaaf": "football/college-football", "ncaab": "basketball/mens-college-basketball"}
+
+
+def early_note(starts_utc, cut_hour=16, cut_min=30):
+    """' (STARTS 1:00 PM ET -- before the 4:30 PM ET cut: not for ticket A)' for an ISO UTC start before the cut,
+    else ''. Dec 18: the midday draft put OTT ML on ticket A; CHI@OTT started at 1 PM and the 3:35 build found
+    it in the 3rd period."""
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    if not starts_utc:
+        return ""
+    t = dt.datetime.fromisoformat(starts_utc.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+    if (t.hour, t.minute) >= (cut_hour, cut_min):
+        return ""
+    return f" (STARTS {t.strftime('%I:%M %p').lstrip('0')} ET -- before the 4:30 PM ET cut: not for ticket A)"
+
+
+def game_starts(day, leagues, get=None):
+    """{'Away Name @ Home Name': ISO start} from the ESPN scoreboards for day (YYYYMMDD); {} on any failure."""
+    get = get or H._get
+    out = {}
+    for lg in leagues:
+        try:
+            d = get(f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_SPORT[lg]}/scoreboard?dates={day}")
+        except Exception:
+            continue
+        for e in (d or {}).get("events") or []:
+            out[str(e.get("name") or "").replace(" at ", " @ ")] = e.get("date")
+    return out
+
+
 def moved(x, was):
     """' (was -210 at the earlier run, 10 cents shorter)' for a candidate whose price moved; '' when not."""
     m = re.match(r"(?:OFF: )?(.+?) ML ([+-]\d+)", x)
@@ -1027,12 +1059,14 @@ def main(argv, games_fn=games, report=H.report, summary=G._summary, goalies=None
         print("Moneylines from -1000 to +200 (rules 15/32 retired Dec 14). Each still needs a matchup reason "
               "(ticket_rules / send_gate) -- candidates, not picks")
         before = earlier_sides(open(argv[argv.index("--since") + 1]).read()) if "--since" in argv else {}
+        starts = game_starts(str(day).replace("-", ""), sorted({lg for lg, _, _ in found if lg in ESPN_SPORT}))
         now_sides = set()
         for lg, game, x in found:
             t = re.match(r"(?:OFF: |JUST OUT: )?(.+?) ML ", x)
             team = t.group(1) if t else None
             now_sides.add((game, team))
-            print(f"## {game} ({lg}): {x}{moved(x, (team, before[(game, team)]) if (game, team) in before else None)}")
+            print(f"## {game} ({lg}): {x}{moved(x, (team, before[(game, team)]) if (game, team) in before else None)}"
+                  f"{early_note(starts.get(game))}")
         for g, team in sorted(set(before) - now_sides):
             print(f"## {g}: LEFT THE WINDOW since the earlier run (was {team} ML {before[(g, team)]})")
         print(f"{sum(not x.startswith(('OFF:', 'JUST OUT:')) for _, _, x in found)} moneyline(s) in the window")

@@ -756,5 +756,20 @@ class NbaEvenHomeTest(unittest.TestCase):
         self.assertEqual(C.nba_even_home_note("nhl", True, -108), "")
 
 
+class EarlyStartTest(unittest.TestCase):
+    """Dec 19 audit C: a game starting before 4:30 PM ET is tagged off ticket A (Dec 18 CHI@OTT, 1 PM)."""
+    def test_note(self):
+        import candidates as C
+        self.assertIn("STARTS 1:00 PM ET", C.early_note("2026-12-19T18:00Z"))
+        self.assertEqual(C.early_note("2026-12-19T22:00Z"), "")
+        self.assertEqual(C.early_note(None), "")
+
+    def test_starts_map(self):
+        import candidates as C
+        d = {"events": [{"name": "Boston Bruins at New Jersey Devils", "date": "2026-12-19T18:00Z"}]}
+        self.assertEqual(C.game_starts("20261219", ["nhl"], get=lambda u: d),
+                         {"Boston Bruins @ New Jersey Devils": "2026-12-19T18:00Z"})
+
+
 if __name__ == "__main__":
     unittest.main()
