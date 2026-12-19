@@ -481,5 +481,14 @@ class GateNotesTest(unittest.TestCase):
         self.assertEqual(G.gate_notes(os.path.join(d, "missing.json")), [])
 
 
+class EarlyStartFlagsTest(unittest.TestCase):
+    def test_flags_before_cut(self):
+        import send_gate as G
+        legs = [{"lg": "nhl", "id": "1", "label": "OTT ML"}, {"lg": "nhl", "id": "2", "label": "PHI ML"}]
+        dates = {"1": "2026-12-18T18:00Z", "2": "2026-12-19T00:00Z"}
+        out = G.early_start_flags(legs, summary=lambda lg, g: {"header": {"competitions": [{"date": dates[g]}]}})
+        self.assertEqual(out, ["early start: OTT ML -- game starts 1:00 PM ET, before the 4:30 PM ET cut"])
+
+
 if __name__ == "__main__":
     unittest.main()

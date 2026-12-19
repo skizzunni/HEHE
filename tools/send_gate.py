@@ -580,6 +580,32 @@ def combo_flags(legs, per=3):
             for k, v in n.items() if len(v) > per]
 
 
+def early_start_flags(legs, summary=_summary, cut=(16, 30)):
+    """Dec 19 hourly: a leg whose game starts before 4:30 PM ET is off every slip (build rule). Dec 18: the
+    midday draft put OTT ML on ticket A and CHI@OTT had started at 1 PM -- only the 3:35 build noticed."""
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    out, seen = [], {}
+    for L in legs:
+        gid = str(L.get("id") or "").split(":")[-1]
+        if not gid or not L.get("lg"):
+            continue
+        if (L["lg"], gid) not in seen:
+            try:
+                s = summary(L["lg"], gid) or {}
+                seen[(L["lg"], gid)] = ((s.get("header") or {}).get("competitions") or [{}])[0].get("date")
+            except Exception:
+                seen[(L["lg"], gid)] = None
+        iso = seen[(L["lg"], gid)]
+        if not iso:
+            continue
+        t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+        if (t.hour, t.minute) < cut:
+            out.append(f"early start: {L.get('label')} -- game starts {t.strftime('%I:%M %p').lstrip('0')} ET, "
+                       "before the 4:30 PM ET cut")
+    return out
+
+
 def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     """[flag lines] for one ticket file."""
     with open(path) as f:
@@ -598,6 +624,7 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     out += blowout_flags(legs, summary)
     out += nfl_flags(legs, summary)
     out += low_total_flags(legs, summary)
+    out += early_start_flags(legs, summary)
     out += questionable_case_flags(legs, summary)
     out += (goalies or (lambda legs, day: goalie_flags(legs, day, summary)))(legs, _day(path))
     out += total_hit_flags(legs, summary)
