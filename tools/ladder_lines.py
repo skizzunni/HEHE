@@ -137,6 +137,10 @@ def slip_steps(path, get=P._get):
             continue
         k = SLIP_MARKET.get(L.get("market"))
         if L.get("lg") != "nba" or L.get("kind") != "prop" or not k or P.is_under(L) or L.get("line") is None:
+            # Dec 19: a prop leg this check cannot read (NHL, an under, a market it has no steps for) is
+            # named, so a combo never reads "all OK" while a leg went unread
+            if L.get("kind") == "prop":
+                out.append(f"{L.get('label') or L.get('player')}: NOT CHECKED here -- read it with send_gate")
             continue
         want = int(float(L["line"]) + 0.5)
         try:

@@ -58,6 +58,16 @@ class SlipStepsTest(unittest.TestCase):
         self.assertEqual(seen, ["points+totalRebounds+assists"])
         self.assertIn("9 of last 10 -- BELOW 10-OF-10; drop to 20+", out[0])
 
+    def test_unread_prop_named(self):
+        import json
+        import tempfile
+        legs = [{"lg": "nhl", "kind": "prop", "player": "Skater", "market": "Shots", "line": 1.5, "label": "Skater 2+ SOG"},
+                {"lg": "nba", "kind": "ml", "team": "NY", "label": "NY ML"}]
+        p = tempfile.mktemp(suffix=".json")
+        json.dump(legs, open(p, "w"))
+        out = L.slip_steps(p, get=lambda u: {})
+        self.assertEqual(out, ["Skater 2+ SOG: NOT CHECKED here -- read it with send_gate"])
+
     def test_nfl_leg_named_step(self):
         from unittest import mock
         logs = {"Keenan Allen": [3, 4, 2, 5, 3, 6, 2, 4, 3, 5], "Short Guy": [80] * 5}
