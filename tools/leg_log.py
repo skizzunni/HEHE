@@ -40,7 +40,14 @@ def by_slip(rows):
         legs[k][0] += r["result"] == "won"
         legs[k][1] += 1
         slips[k][(r.get("day"), r.get("file"))].append(r["result"] == "won")
+    kinds = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))
+    for r in rows:
+        c = kinds[_slip(r.get("file"))][r.get("kind") or "?"]
+        c[0] += r["result"] == "won"
+        c[1] += 1
+    # Dec 19: the README slip-B ML-anchor watch (ML 2/4 vs props 17/23) reads off this split each day
     return [f"  {k}: {w}/{n} legs, {sum(all(v) for v in slips[k].values())} of {len(slips[k])} slips cashed"
+            + (" (" + ", ".join(f"{t} {a}/{b}" for t, (a, b) in sorted(kinds[k].items())) + ")" if len(kinds[k]) > 1 else "")
             for k, (w, n) in sorted(legs.items())]
 
 

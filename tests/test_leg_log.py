@@ -35,6 +35,12 @@ class BySlipTest(unittest.TestCase):
         self.assertIn("  ticket A: 1/2 legs, 0 of 1 slips cashed", out)
         self.assertIn("  slip B (long same-game): 0/1 legs, 0 of 1 slips cashed", out)
 
+    def test_kind_split(self):
+        rows = [dict(day="12-18", file="sgp_long.json", kind="ml", result="lost"),
+                dict(day="12-18", file="sgp_long.json", kind="prop", result="won"),
+                dict(day="12-18", file="sgp_long.json", kind="prop", result="won")]
+        self.assertEqual(L.by_slip(rows), ["  slip B (long same-game): 2/3 legs, 0 of 1 slips cashed (ml 0/1, prop 2/2)"])
+
 
 if __name__ == "__main__":
     unittest.main()
