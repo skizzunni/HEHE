@@ -264229,10 +264229,10 @@
 "under": "+2000"
 },
 "18.5": {
-"under": "+1700"
+"under": "+1800"
 },
 "19.5": {
-"under": "+1400"
+"under": "+1500"
 },
 "20.5": {
 "under": "+1300"
@@ -264245,11 +264245,11 @@
 },
 "23.5": {
 "over": "-2000",
-"under": "+870"
+"under": "+830"
 },
 "24.5": {
-"over": "-1800",
-"under": "+800"
+"over": "-1600",
+"under": "+750"
 },
 "25.5": {
 "over": "-1400",
@@ -264264,24 +264264,24 @@
 "under": "+470"
 },
 "28.5": {
-"over": "-700",
-"under": "+440"
+"over": "-670",
+"under": "+430"
 },
 "29.5": {
-"over": "-530",
-"under": "+360"
+"over": "-520",
+"under": "+350"
 },
 "30.5": {
-"over": "-460",
-"under": "+320"
+"over": "-440",
+"under": "+310"
 },
 "31.5": {
 "over": "-400",
 "under": "+285"
 },
 "32.5": {
-"over": "-350",
-"under": "+255"
+"over": "-340",
+"under": "+250"
 },
 "33.5": {
 "over": "-280",
@@ -264296,20 +264296,20 @@
 "under": "+164"
 },
 "36.5": {
-"over": "-186",
-"under": "+144"
+"over": "-180",
+"under": "+140"
 },
 "37.5": {
-"over": "-158",
-"under": "+124"
+"over": "-156",
+"under": "+122"
 },
 "38.5": {
-"over": "-142",
-"under": "+112"
+"over": "-138",
+"under": "+108"
 },
 "39.5": {
-"over": "-125",
-"under": "-102"
+"over": "-122",
+"under": "-104"
 },
 "40.5": {
 "over": "-106",
@@ -264324,7 +264324,7 @@
 "under": "-150"
 },
 "43.5": {
-"over": "+140",
+"over": "+138",
 "under": "-180"
 },
 "44.5": {
@@ -264332,8 +264332,8 @@
 "under": "-205"
 },
 "45.5": {
-"over": "+172",
-"under": "-225"
+"over": "+176",
+"under": "-230"
 },
 "46.5": {
 "over": "+196",
@@ -264344,32 +264344,32 @@
 "under": "-310"
 },
 "48.5": {
-"over": "+240",
-"under": "-330"
+"over": "+250",
+"under": "-340"
 },
 "49.5": {
-"over": "+265",
-"under": "-370"
+"over": "+280",
+"under": "-390"
 },
 "50.5": {
-"over": "+300",
-"under": "-430"
+"over": "+310",
+"under": "-440"
 },
 "51.5": {
 "over": "+350",
 "under": "-520"
 },
 "52.5": {
-"over": "+390",
-"under": "-590"
+"over": "+400",
+"under": "-620"
 },
 "53.5": {
-"over": "+430",
-"under": "-670"
+"over": "+440",
+"under": "-700"
 },
 "54.5": {
 "over": "+480",
-"under": "-800"
+"under": "-850"
 },
 "55.5": {
 "over": "+560",
@@ -264388,16 +264388,16 @@
 "under": "-1800"
 },
 "59.5": {
-"over": "+870"
-},
-"60.5": {
 "over": "+900"
 },
+"60.5": {
+"over": "+1000"
+},
 "61.5": {
-"over": "+1060"
+"over": "+1100"
 },
 "62.5": {
-"over": "+1100"
+"over": "+1200"
 },
 "63.5": {
 "over": "+1300"
@@ -264419,17 +264419,22 @@
 }
 },
 "league": "nfl",
-"logged": "2026-12-19T20:37+00:00",
+"logged": "2026-12-19T22:34+00:00",
 "spreads": [
 [
 "Baltimore Ravens",
+-21.5,
+"+2000"
+],
+[
+"Baltimore Ravens",
 -20.5,
-"+1800"
+"+1700"
 ],
 [
 "Baltimore Ravens",
 -19.5,
-"+1700"
+"+1500"
 ],
 [
 "Baltimore Ravens",
@@ -264439,22 +264444,22 @@
 [
 "Baltimore Ravens",
 -17.5,
-"+1400"
+"+1300"
 ],
 [
 "Baltimore Ravens",
 -16.5,
-"+1200"
-],
-[
-"Baltimore Ravens",
--15.5,
 "+1100"
 ],
 [
 "Baltimore Ravens",
--14.5,
+-15.5,
 "+1060"
+],
+[
+"Baltimore Ravens",
+-14.5,
+"+1000"
 ],
 [
 "Baltimore Ravens",
@@ -264464,12 +264469,12 @@
 [
 "Baltimore Ravens",
 -12.5,
-"+800"
+"+750"
 ],
 [
 "Baltimore Ravens",
 -11.5,
-"+700"
+"+680"
 ],
 [
 "Baltimore Ravens",
@@ -264479,17 +264484,17 @@
 [
 "Baltimore Ravens",
 -9.5,
-"+560"
+"+540"
 ],
 [
 "Baltimore Ravens",
 -8.5,
-"+520"
+"+500"
 ],
 [
 "Baltimore Ravens",
 -7.5,
-"+450"
+"+440"
 ],
 [
 "Baltimore Ravens",
@@ -264499,7 +264504,7 @@
 [
 "Baltimore Ravens",
 -5.5,
-"+285"
+"+280"
 ],
 [
 "Baltimore Ravens",
@@ -264514,12 +264519,12 @@
 [
 "Baltimore Ravens",
 -2.5,
-"+158"
+"+154"
 ],
 [
 "Baltimore Ravens",
 -1.5,
-"+142"
+"+140"
 ],
 [
 "Baltimore Ravens",
@@ -264529,62 +264534,62 @@
 [
 "Baltimore Ravens",
 2.5,
-"-106"
+"-108"
 ],
 [
 "Baltimore Ravens",
 3.5,
-"-154"
+"-156"
 ],
 [
 "Baltimore Ravens",
 4.5,
-"-174"
+"-178"
 ],
 [
 "Baltimore Ravens",
 5.5,
-"-196"
+"-200"
 ],
 [
 "Baltimore Ravens",
 6.5,
-"-245"
+"-240"
 ],
 [
 "Baltimore Ravens",
 7.5,
-"-340"
+"-330"
 ],
 [
 "Baltimore Ravens",
 8.5,
-"-400"
+"-390"
 ],
 [
 "Baltimore Ravens",
 9.5,
-"-440"
+"-430"
 ],
 [
 "Baltimore Ravens",
 10.5,
-"-530"
+"-520"
 ],
 [
 "Baltimore Ravens",
 11.5,
-"-620"
+"-590"
 ],
 [
 "Baltimore Ravens",
 12.5,
-"-670"
+"-650"
 ],
 [
 "Baltimore Ravens",
 13.5,
-"-800"
+"-770"
 ],
 [
 "Baltimore Ravens",
@@ -264594,7 +264599,7 @@
 [
 "Baltimore Ravens",
 15.5,
-"-1200"
+"-1100"
 ],
 [
 "Baltimore Ravens",
@@ -264604,7 +264609,7 @@
 [
 "Baltimore Ravens",
 17.5,
-"-2000"
+"-1800"
 ],
 [
 "Pittsburgh Steelers",
@@ -264654,7 +264659,7 @@
 [
 "Pittsburgh Steelers",
 -17.5,
-"+830"
+"+800"
 ],
 [
 "Pittsburgh Steelers",
@@ -264674,52 +264679,52 @@
 [
 "Pittsburgh Steelers",
 -13.5,
-"+480"
+"+470"
 ],
 [
 "Pittsburgh Steelers",
 -12.5,
-"+430"
+"+420"
 ],
 [
 "Pittsburgh Steelers",
 -11.5,
-"+400"
+"+390"
 ],
 [
 "Pittsburgh Steelers",
 -10.5,
-"+360"
+"+350"
 ],
 [
 "Pittsburgh Steelers",
 -9.5,
-"+310"
+"+300"
 ],
 [
 "Pittsburgh Steelers",
 -8.5,
-"+285"
+"+280"
 ],
 [
 "Pittsburgh Steelers",
 -7.5,
-"+250"
+"+240"
 ],
 [
 "Pittsburgh Steelers",
 -6.5,
-"+186"
+"+182"
 ],
 [
 "Pittsburgh Steelers",
 -5.5,
-"+152"
+"+154"
 ],
 [
 "Pittsburgh Steelers",
 -4.5,
-"+136"
+"+138"
 ],
 [
 "Pittsburgh Steelers",
@@ -264729,7 +264734,7 @@
 [
 "Pittsburgh Steelers",
 -2.5,
-"-120"
+"-118"
 ],
 [
 "Pittsburgh Steelers",
@@ -264739,7 +264744,7 @@
 [
 "Pittsburgh Steelers",
 1.5,
-"-184"
+"-180"
 ],
 [
 "Pittsburgh Steelers",
@@ -264759,7 +264764,7 @@
 [
 "Pittsburgh Steelers",
 5.5,
-"-400"
+"-390"
 ],
 [
 "Pittsburgh Steelers",
@@ -264769,17 +264774,17 @@
 [
 "Pittsburgh Steelers",
 7.5,
-"-720"
+"-670"
 ],
 [
 "Pittsburgh Steelers",
 8.5,
-"-900"
+"-850"
 ],
 [
 "Pittsburgh Steelers",
 9.5,
-"-1000"
+"-950"
 ],
 [
 "Pittsburgh Steelers",
@@ -264789,12 +264794,12 @@
 [
 "Pittsburgh Steelers",
 11.5,
-"-1450"
+"-1400"
 ],
 [
 "Pittsburgh Steelers",
 12.5,
-"-1800"
+"-1600"
 ]
 ],
 "start": "2026-12-20T18:00Z",
