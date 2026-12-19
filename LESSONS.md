@@ -378,6 +378,18 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-18, slip B (NY@WSH, 5 legs): New York Knicks ML -350 lost 105-108
+- **What we said:** Knicks control: NY 8-6 on the road, WSH 4-8 at home; at 6:40 Anthony Davis was ruled Out and the price moved -255 -> -350.
+- **What happened:** WSH won 108-105 without Davis. The four props all cleared (Towns 15 reb, Anunoby 10 pts + 2 ast, Trae Young 25 P+R+A, Dybantsa 6 reb). NY turned it over 16 times to 11, and played with Shamet, Clarkson, McBride and Diawara out on the second night of a back-to-back.
+- **What broke:** the anchor was the ML. The NY case was a season record. It named no fact about this game. NY's own late outs (four rotation players, Shamet NEW) and the road back-to-back were in the recheck notes but never weighed. The Davis news shortened the price without making the leg any more likely to win.
+- **What changes:** when slip B's anchor ML picks up own NEW outs or a road back-to-back at the recheck, rebuild the slip props-only on the same script instead of keeping the ML. Next study: slip-B ML anchors vs props-only on the logged slips (by slip in leg_log).
+
+### 2026-12-18, slip C (7 then 6 legs): Hartenstein 6+ reb (5) and Diabate 6+ reb (4) lost, OKC@CHA
+- **What we said:** each leg was the player's 10-of-10 step, with two bigs from the one game (OKC and CHA).
+- **What happened:** CHA won the boards 44-30 and the game 121-109. Hartenstein had 5 in 30 minutes. Diabate played only 16 minutes and had 4. The recheck had flagged that CHA was without Coby White, and it had flagged that FanDuel pulled Diabate's line, but he stayed on.
+- **What broke:** two opposing bigs share one pool of rebounds, so a lopsided board game sinks one of them. Diabate's minutes fell, and the pulled line was the market's sign. The 10-of-10 read counts games, not minutes.
+- **What changes:** a slip C leg whose line FanDuel pulls before tip is dropped (not kept because the injury report is clean). Next study: opposing-bigs rebound pairs in one game vs single legs, before any rule.
+
 ### 2026-12-17, daily ticket (2 legs): Washington Capitals ML -172 vs Detroit lost 1-4
 - **What we said:** DET starts Michal Postava (backup, 2 starts) and is newly without Rasmussen and Montembeault; favourites facing a backup won 53 of 75; rule-48 home favourite.
 - **What happened:** Postava stopped 23 of 24; Thompson allowed 3 on 22 (.864), plus an empty-netter. Shots 24-23 -- Washington never controlled the game.
@@ -1222,3 +1234,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-18 18:55 ET hourly: gambly_link ticket/sgp failure now prints a pointer to --reprice when price moves are the only reason (the 6:40 slip B rebuild re-priced by hand three times); README documents --reprice. Games in progress, nothing graded yet.
 - 2026-12-19 19:55 ET (Dec 18) hourly: ladder_lines --slip names every prop leg it cannot read (NHL, unders, unknown markets) as NOT CHECKED instead of skipping it; test added. Dec 18 games in progress.
 - 2026-12-19 20:55 ET (Dec 18) hourly: ladder_lines --slip exits 1 when a prop leg went unread (NOT CHECKED), not only when one is below; test. Live: NY trails WSH 77-89 4th; PHI 3-2 after 2; MIA 41-44 2nd.
+- 2026-12-19 21:55 ET (Dec 18) hourly: graded -- ticket A PHI 5-2 W, MIA leading 94-76 end 3rd; slip B lost on NY ML (105-108; all 4 props hit); slip C lost (Hartenstein 5 reb, Diabate 4 reb in 16 min, CHA boards 44-30). Two post-mortems written.
