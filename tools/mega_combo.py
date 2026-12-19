@@ -114,6 +114,16 @@ def kalshi_lines(best):
     return out
 
 
+def board_notes(legs):
+    """send_gate's opposing-rebounds note on the combo as picked, printed before anything is saved or sent.
+    Dec 19 hourly: Dec 18's slip C carried Hartenstein 6+ (OKC) and Diabate 6+ (CHA); both lost."""
+    try:
+        import send_gate
+        return send_gate.opposing_boards_notes(legs)
+    except Exception:
+        return []
+
+
 def gate_saved(path, gate=None):
     """Dec 17 hourly: run send_gate on the saved slip C right away (injuries, blowout, low total, 3 a game)
     -- the build used to save it and send without the gate. send_gate knows slip C only by its name."""
@@ -164,6 +174,8 @@ def main(argv):
     print("\nKalshi Combo list (tap in this order):")
     for x in kalshi_lines(best):
         print("   " + x)
+    for x in board_notes([r[3] for r in best]):
+        print(x)
     if "--save" in argv:
         # Dec 17 audit D: the build saves slip C as work/slate_X/combo_c.json, but the tool only printed
         # -- nothing for grade_picks / the leg log to grade

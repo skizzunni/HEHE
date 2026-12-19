@@ -1257,3 +1257,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-19 08:55 ET hourly: UFC tab price cell says 'FanDuel line not posted yet' instead of a blank when a bout has no price (the Jan 16 card, four weeks out, has none yet; user asked for UFC picks today).
 - 2026-12-19 09:55 ET hourly: tools/README rows for daily_review (post-mortem owed line), pregame_brief and price_moves (newest version of each ticket) brought up to date.
 - 2026-12-19 10:55 ET hourly: study -- board -400-or-shorter favourites by league x venue (278, split Nov 10): no group ahead both halves; CFB home short both (rule 41 already); NFL too few. README row.
+- 2026-12-19 11:55 ET hourly: mega_combo prints send_gate's opposing-rebounds note under the Kalshi list, so slip C shows it at build time, before save; test.

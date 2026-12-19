@@ -73,5 +73,14 @@ class MainArgsTest(unittest.TestCase):
         self.assertIn("X+", out.getvalue())
 
 
+class BoardNotesTest(unittest.TestCase):
+    def test_opposing_pair(self):
+        import mega_combo as M
+        legs = [{"kind": "prop", "id": "1", "team": "OKC", "market": "Rebounds", "line": 5.5, "label": "A 6+"},
+                {"kind": "prop", "id": "1", "team": "CHA", "market": "Rebounds", "line": 5.5, "label": "B 6+"}]
+        self.assertEqual(len(M.board_notes(legs)), 1)
+        self.assertEqual(M.board_notes(legs[:1]), [])
+
+
 if __name__ == "__main__":
     unittest.main()
