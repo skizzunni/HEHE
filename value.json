@@ -14678,6 +14678,23 @@
    "tip": "2:30 PM",
    "venue": "Kalshi"
   },
+  "ncaab:401909747|home|FanDuel": {
+   "dec": 1.4545,
+   "ev": 0.0312,
+   "fair": 0.7089,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaab:401909747",
+   "kind": "value",
+   "league": "ncaab",
+   "match": "ARK @ ARIZ",
+   "price": "-220",
+   "seen": "2026-12-19T23:09:49+00:00",
+   "side": "home",
+   "start": "2026-12-19T23:30Z",
+   "team": "Arizona Wildcats",
+   "tip": "6:30 PM",
+   "venue": "FanDuel"
+  },
   "ncaab:401909747|home|Kalshi": {
    "dec": 1.3103,
    "ev": 0.0257,
@@ -14694,6 +14711,28 @@
    "team": "Arizona Wildcats",
    "tip": "6:30 PM",
    "venue": "Kalshi"
+  },
+  "ncaab:401909747|sure": {
+   "id": "ncaab:401909747",
+   "kind": "sure",
+   "league": "ncaab",
+   "legs": [
+    {
+     "price": "+245",
+     "stake_share": 0.2966,
+     "team": "Arkansas Razorbacks",
+     "venue": "DraftKings"
+    },
+    {
+     "price": "-220",
+     "stake_share": 0.7034,
+     "team": "Arizona Wildcats",
+     "venue": "FanDuel"
+    }
+   ],
+   "match": "ARK @ ARIZ",
+   "profit": 0.0231,
+   "seen": "2026-12-19T23:09:49+00:00"
   },
   "ncaab:401909747|{\"line\": -8.5, \"t\": \"spread\", \"team\": \"Arizona Wildcats\"}|Kalshi": {
    "dec": 2.0513,
