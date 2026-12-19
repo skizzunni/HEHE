@@ -6543,6 +6543,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "strict",
    "id": "ncaaf:401874295",
    "label": "Indiana Hoosiers +1.5",
    "league": "ncaaf",
@@ -6556,8 +6557,9 @@
     "team": "Indiana Hoosiers"
    },
    "start": "2026-12-19T01:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC18INDBYU-BYU2"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC18INDBYU-BYU2",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC18INDBYU-IND2|NO": {
    "ask": 0.53,
@@ -6565,6 +6567,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "strict",
    "id": "ncaaf:401874295",
    "label": "BYU Cougars +1.5",
    "league": "ncaaf",
@@ -6578,8 +6581,9 @@
     "team": "BYU Cougars"
    },
    "start": "2026-12-19T01:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC18INDBYU-IND2"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC18INDBYU-IND2",
+   "won": 1
   },
   "KXNCAAFSPREAD-26DEC19BSUTEX-TEX18|YES": {
    "ask": 0.51,
@@ -15842,6 +15846,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "strict",
    "id": "ncaaf:401874295",
    "label": "under 43.5",
    "league": "ncaaf",
@@ -15854,8 +15859,9 @@
     "t": "under"
    },
    "start": "2026-12-19T01:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC18INDBYU-44"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC18INDBYU-44",
+   "won": 0
   },
   "KXNCAAFTOTAL-26DEC18INDBYU-44|YES": {
    "ask": 0.51,
@@ -15863,6 +15869,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "strict",
    "id": "ncaaf:401874295",
    "label": "over 43.5",
    "league": "ncaaf",
@@ -15875,8 +15882,9 @@
     "t": "over"
    },
    "start": "2026-12-19T01:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC18INDBYU-44"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC18INDBYU-44",
+   "won": 1
   },
   "KXNCAAFTOTAL-26DEC18INDBYU-45|YES": {
    "ask": 0.51,
@@ -15884,6 +15892,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "strict",
    "id": "ncaaf:401874295",
    "label": "over 44.5",
    "league": "ncaaf",
@@ -15896,8 +15905,9 @@
     "t": "over"
    },
    "start": "2026-12-19T01:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC18INDBYU-45"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC18INDBYU-45",
+   "won": 1
   },
   "KXNCAAFTOTAL-26DEC19BSUTEX-52|NO": {
    "ask": 0.51,
