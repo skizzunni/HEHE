@@ -109,6 +109,20 @@ def ticket_path(day, root=None):
     return os.path.join(root, "work", f"slate_{d:%b%d}".lower(), "ticket.json")
 
 
+def script_files(folder):
+    """The sent script tickets to re-check: the newest version of each (publish_scripts.current), slip C
+    included. Dec 19 hourly: a fixed name list re-checked ticket_script.json -- a draft -- while the Dec 18
+    ticket sent was ticket_script_v3 and slip B sgp_long_v14 was never re-checked here at all."""
+    names = ("ticket_script.json", "ticket_script_big.json", "ticket_script_pra.json", "ticket_script_core.json",
+             "ticket_script_all.json")
+    try:
+        import publish_scripts
+        names = publish_scripts.current(folder)
+    except Exception:
+        pass
+    return [os.path.join(folder, n) for n in names]
+
+
 def _ticket(day):
     """The saved ticket re-checked (tools/recheck_ticket.py): injury report,
     NHL lines, FanDuel prices. 2026-11-24: the afternoon and evening routines
@@ -117,8 +131,7 @@ def _ticket(day):
     safe = os.path.join(os.path.dirname(path), "ticket_safe.json")
     # 2026-12-01: the script tickets (tools/script_ticket.py) get the same re-check -- a late scratch
     # on a 7-leg one-game ticket sinks it as surely as on the long ones
-    script = [os.path.join(os.path.dirname(path), n) for n in ("ticket_script.json", "ticket_script_big.json",
-                                                                         "ticket_script_pra.json", "ticket_script_core.json", "ticket_script_all.json")]
+    script = script_files(os.path.dirname(path))
     found = [p for p in [safe, path] + script if os.path.exists(p)]
     if not found:
         return f"no saved ticket ({os.path.relpath(path)})"
