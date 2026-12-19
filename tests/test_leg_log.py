@@ -42,5 +42,14 @@ class BySlipTest(unittest.TestCase):
         self.assertEqual(L.by_slip(rows), ["  slip B (long same-game): 2/3 legs, 0 of 1 slips cashed (ml 0/1, prop 2/2)"])
 
 
+class OwedTest(unittest.TestCase):
+    def test_owed(self):
+        rows = [dict(day="12-16", label="Miami Heat ML -122", result="lost"),
+                dict(day="12-18", label="Moussa Diabate: 6+ Rebounds", result="lost"),
+                dict(day="12-18", label="KAT 8+", result="won")]
+        lessons = "x\n## Post-mortems\n\n### 2026-12-16, slip B: Miami ML -122\n- what\n### 2026-12-17, other\n"
+        self.assertEqual(L.no_postmortem(rows, lessons), ["12-18 Moussa Diabate: 6+ Rebounds"])
+
+
 if __name__ == "__main__":
     unittest.main()

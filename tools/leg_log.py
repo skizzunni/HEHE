@@ -68,12 +68,35 @@ def summary(rows, since=None):
     return out + (["lost:"] + lost if lost else [])
 
 
+def no_postmortem(rows, lessons):
+    """['12-16 Miami Heat ML -122', ...]: lost legs with no '### 2026-<day>' post-mortem block in LESSONS.md
+    that names them (any word of 4+ letters from the player or team). Dec 19 audit E: whether every loss
+    had its post-mortem was checked by hand each pass; this lists the ones still owed."""
+    import re
+    pm = lessons[lessons.find("## Post-mortems"):] if "## Post-mortems" in lessons else ""
+    blocks = re.split(r"\n(?=### )", pm)
+    out = []
+    for r in rows:
+        if r.get("result") != "lost":
+            continue
+        name = re.split(r":| ML\b| Under\b| Over\b| [+-]?\d", str(r.get("label") or ""))[0]
+        words = [w.lower() for w in re.findall(r"[A-Za-z]{4,}", name)]
+        day = [b for b in blocks if b.startswith(f"### 2026-{r.get('day')}")]
+        if not any(w in b.lower() for b in day for w in words):
+            out.append(f"{r.get('day')} {r.get('label')}")
+    return out
+
+
 def main(argv, path=PATH):
     try:
         rows = json.load(open(path))
     except (OSError, ValueError):
         rows = []
     since = argv[argv.index("--since") + 1] if "--since" in argv else None
+    if "--owed" in argv:                       # lost legs still owed a post-mortem
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        owed = no_postmortem(rows, open(os.path.join(here, "LESSONS.md")).read())
+        return "\n".join(["post-mortem owed: " + x for x in owed] or ["every lost leg has its post-mortem"])
     return "\n".join(summary(rows, since))
 
 
