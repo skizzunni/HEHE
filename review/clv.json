@@ -3,15 +3,15 @@
  "enough": true,
  "last": {
   "beat_close_pct": 55.3,
-  "brier_close": 0.198,
-  "brier_published": 0.2026,
+  "brier_close": 0.1965,
+  "brier_published": 0.2014,
   "dates": [
    "2026-12-12",
    "2026-12-18"
   ],
-  "logloss_close": 0.5758,
-  "logloss_published": 0.5863,
-  "mean_clv_pts": 0.34,
+  "logloss_close": 0.5726,
+  "logloss_published": 0.5836,
+  "mean_clv_pts": 0.33,
   "n": 300
  },
  "market_is_model": true,
@@ -21270,6 +21270,15 @@
    "published": 0.91,
    "won": 1
   },
+  "ncaab:401916294": {
+   "call": true,
+   "close": 0.8006,
+   "clv": 1.06,
+   "day": "2026-12-18",
+   "league": "ncaab",
+   "published": 0.79,
+   "won": 1
+  },
   "ncaab:401916297": {
    "call": false,
    "close": 0.6973,
@@ -41418,5 +41427,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-19T00:21+00:00"
+ "updated": "2026-12-19T00:27+00:00"
 }
