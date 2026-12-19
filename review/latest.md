@@ -89,7 +89,7 @@ Yesterday (2026-12-18): board 27-13, sweep broken by tur Fenerbahce at 68%; 12.7
 Locks 2/11 won, 9 open; Best play top 2 (60%) open.
 Safe Locks 1/11 won, 10 open; Winners parlay top 2 (86%) open; Best play top 8 (52%) open.
 Ladder-consistency props (all time): 4281/5171 won (82.8%) vs 86.4% fair, 87.6% price, 83.4% stated on the board (heavy props capped).
-Props 23/25 vs 80.2% claimed.
+Props 24/26 vs 80.4% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): soccer 70.0% -> 78.1% on 237 (Wilson 72.4-82.9, 2026-12-02..2026-12-15)
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=351), ncaab 0.00 (n=177), ncaaf 0.00 (n=380), nfl 0.00 (n=113), nhl 0.00 (n=389)
