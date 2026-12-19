@@ -270227,20 +270227,23 @@
 "away": "Detroit Lions",
 "home": "Minnesota Vikings",
 "ladder": {
-"21.5": {
+"20.5": {
 "under": "+2000"
 },
-"22.5": {
-"under": "+1700"
+"21.5": {
+"under": "+1800"
 },
-"23.5": {
+"22.5": {
 "under": "+1500"
 },
-"24.5": {
+"23.5": {
 "under": "+1400"
 },
+"24.5": {
+"under": "+1300"
+},
 "25.5": {
-"under": "+1200"
+"under": "+1100"
 },
 "26.5": {
 "under": "+1060"
@@ -270249,63 +270252,64 @@
 "under": "+900"
 },
 "28.5": {
-"under": "+870"
+"over": "-2000",
+"under": "+830"
 },
 "29.5": {
-"over": "-1600",
-"under": "+750"
+"over": "-1400",
+"under": "+680"
 },
 "30.5": {
-"over": "-1100",
-"under": "+600"
+"over": "-1000",
+"under": "+560"
 },
 "31.5": {
-"over": "-950",
-"under": "+540"
+"over": "-900",
+"under": "+520"
 },
 "32.5": {
-"over": "-770",
-"under": "+480"
+"over": "-720",
+"under": "+450"
 },
 "33.5": {
-"over": "-620",
-"under": "+400"
+"over": "-590",
+"under": "+390"
 },
 "34.5": {
-"over": "-520",
-"under": "+350"
+"over": "-500",
+"under": "+340"
 },
 "35.5": {
-"over": "-460",
-"under": "+320"
+"over": "-440",
+"under": "+310"
 },
 "36.5": {
-"over": "-390",
-"under": "+280"
+"over": "-370",
+"under": "+265"
 },
 "37.5": {
-"over": "-330",
-"under": "+235"
+"over": "-310",
+"under": "+230"
 },
 "38.5": {
-"over": "-290",
-"under": "+215"
+"over": "-280",
+"under": "+210"
 },
 "39.5": {
-"over": "-260",
-"under": "+196"
+"over": "-245",
+"under": "+186"
 },
 "40.5": {
-"over": "-215",
-"under": "+164"
+"over": "-210",
+"under": "+162"
 },
 "41.5": {
-"over": "-184",
-"under": "+142"
+"over": "-180",
+"under": "+140"
 },
 "42.5": {
-"over": "-170",
-"under": "+132"
+"over": "-164",
+"under": "+128"
 },
 "43.5": {
 "over": "-142",
@@ -270316,12 +270320,12 @@
 "under": "-104"
 },
 "45.5": {
-"over": "-111",
-"under": "-115"
+"over": "-108",
+"under": "-118"
 },
 "46.5": {
-"over": "+100",
-"under": "-128"
+"over": "+102",
+"under": "-130"
 },
 "47.5": {
 "over": "+120",
@@ -270332,40 +270336,40 @@
 "under": "-170"
 },
 "49.5": {
-"over": "+146",
-"under": "-188"
+"over": "+148",
+"under": "-192"
 },
 "50.5": {
-"over": "+164",
-"under": "-215"
+"over": "+168",
+"under": "-220"
 },
 "51.5": {
-"over": "+196",
-"under": "-260"
+"over": "+200",
+"under": "-265"
 },
 "52.5": {
-"over": "+215",
-"under": "-290"
+"over": "+220",
+"under": "-295"
 },
 "53.5": {
 "over": "+240",
 "under": "-330"
 },
 "54.5": {
-"over": "+265",
-"under": "-370"
+"over": "+280",
+"under": "-390"
 },
 "55.5": {
-"over": "+300",
-"under": "-430"
+"over": "+310",
+"under": "-440"
 },
 "56.5": {
 "over": "+330",
 "under": "-480"
 },
 "57.5": {
-"over": "+370",
-"under": "-560"
+"over": "+390",
+"under": "-590"
 },
 "58.5": {
 "over": "+430",
@@ -270384,19 +270388,18 @@
 "under": "-1100"
 },
 "62.5": {
-"over": "+630",
-"under": "-1200"
+"over": "+680",
+"under": "-1400"
 },
 "63.5": {
 "over": "+750",
 "under": "-1600"
 },
 "64.5": {
-"over": "+830",
-"under": "-2000"
+"over": "+870"
 },
 "65.5": {
-"over": "+900"
+"over": "+1000"
 },
 "66.5": {
 "over": "+1060"
@@ -270411,7 +270414,7 @@
 "over": "+1400"
 },
 "70.5": {
-"over": "+1400"
+"over": "+1500"
 },
 "71.5": {
 "over": "+1500"
@@ -270427,12 +270430,17 @@
 }
 },
 "league": "nfl",
-"logged": "2026-12-19T15:28+00:00",
+"logged": "2026-12-19T21:22+00:00",
 "spreads": [
 [
 "Detroit Lions",
--19.5,
+-20.5,
 "+2000"
+],
+[
+"Detroit Lions",
+-19.5,
+"+1800"
 ],
 [
 "Detroit Lions",
@@ -270447,22 +270455,22 @@
 [
 "Detroit Lions",
 -16.5,
-"+1400"
-],
-[
-"Detroit Lions",
--15.5,
 "+1300"
 ],
 [
 "Detroit Lions",
--14.5,
+-15.5,
 "+1200"
 ],
 [
 "Detroit Lions",
+-14.5,
+"+1100"
+],
+[
+"Detroit Lions",
 -13.5,
-"+1060"
+"+1000"
 ],
 [
 "Detroit Lions",
@@ -270472,12 +270480,12 @@
 [
 "Detroit Lions",
 -11.5,
-"+870"
+"+830"
 ],
 [
 "Detroit Lions",
 -10.5,
-"+830"
+"+800"
 ],
 [
 "Detroit Lions",
@@ -270492,12 +270500,12 @@
 [
 "Detroit Lions",
 -7.5,
-"+560"
+"+540"
 ],
 [
 "Detroit Lions",
 -6.5,
-"+420"
+"+400"
 ],
 [
 "Detroit Lions",
@@ -270507,107 +270515,107 @@
 [
 "Detroit Lions",
 -4.5,
-"+330"
+"+320"
 ],
 [
 "Detroit Lions",
 -3.5,
-"+285"
+"+280"
 ],
 [
 "Detroit Lions",
 -2.5,
-"+200"
+"+196"
 ],
 [
 "Detroit Lions",
 -1.5,
-"+182"
+"+172"
 ],
 [
 "Detroit Lions",
 1.5,
-"+142"
+"+136"
 ],
 [
 "Detroit Lions",
 2.5,
-"+126"
+"+122"
 ],
 [
 "Detroit Lions",
 3.5,
-"-104"
+"-111"
 ],
 [
 "Detroit Lions",
 4.5,
-"-122"
+"-128"
 ],
 [
 "Detroit Lions",
 5.5,
-"-138"
+"-146"
 ],
 [
 "Detroit Lions",
 6.5,
-"-166"
+"-172"
 ],
 [
 "Detroit Lions",
 7.5,
-"-215"
+"-230"
 ],
 [
 "Detroit Lions",
 8.5,
-"-260"
+"-265"
 ],
 [
 "Detroit Lions",
 9.5,
-"-280"
+"-295"
 ],
 [
 "Detroit Lions",
 10.5,
-"-330"
+"-340"
 ],
 [
 "Detroit Lions",
 11.5,
-"-350"
+"-390"
 ],
 [
 "Detroit Lions",
 12.5,
-"-400"
+"-410"
 ],
 [
 "Detroit Lions",
 13.5,
-"-440"
+"-480"
 ],
 [
 "Detroit Lions",
 14.5,
-"-530"
+"-590"
 ],
 [
 "Detroit Lions",
 15.5,
-"-620"
+"-650"
 ],
 [
 "Detroit Lions",
 16.5,
-"-700"
+"-720"
 ],
 [
 "Detroit Lions",
 17.5,
-"-850"
+"-900"
 ],
 [
 "Detroit Lions",
@@ -270617,12 +270625,12 @@
 [
 "Detroit Lions",
 19.5,
-"-1200"
+"-1400"
 ],
 [
 "Detroit Lions",
 20.5,
-"-1600"
+"-1800"
 ],
 [
 "Minnesota Vikings",
@@ -270632,7 +270640,7 @@
 [
 "Minnesota Vikings",
 -28.5,
-"+1700"
+"+1800"
 ],
 [
 "Minnesota Vikings",
@@ -270647,7 +270655,7 @@
 [
 "Minnesota Vikings",
 -25.5,
-"+1300"
+"+1400"
 ],
 [
 "Minnesota Vikings",
@@ -270667,17 +270675,17 @@
 [
 "Minnesota Vikings",
 -21.5,
-"+870"
+"+900"
 ],
 [
 "Minnesota Vikings",
 -20.5,
-"+750"
+"+800"
 ],
 [
 "Minnesota Vikings",
 -19.5,
-"+630"
+"+680"
 ],
 [
 "Minnesota Vikings",
@@ -270687,107 +270695,107 @@
 [
 "Minnesota Vikings",
 -17.5,
-"+500"
+"+520"
 ],
 [
 "Minnesota Vikings",
 -16.5,
-"+440"
+"+450"
 ],
 [
 "Minnesota Vikings",
 -15.5,
-"+400"
+"+420"
 ],
 [
 "Minnesota Vikings",
 -14.5,
-"+360"
+"+390"
 ],
 [
 "Minnesota Vikings",
 -13.5,
-"+310"
+"+330"
 ],
 [
 "Minnesota Vikings",
 -12.5,
-"+285"
+"+290"
 ],
 [
 "Minnesota Vikings",
 -11.5,
-"+255"
+"+280"
 ],
 [
 "Minnesota Vikings",
 -10.5,
-"+240"
+"+250"
 ],
 [
 "Minnesota Vikings",
 -9.5,
-"+210"
+"+220"
 ],
 [
 "Minnesota Vikings",
 -8.5,
-"+196"
+"+200"
 ],
 [
 "Minnesota Vikings",
 -7.5,
-"+164"
+"+176"
 ],
 [
 "Minnesota Vikings",
 -6.5,
-"+130"
+"+134"
 ],
 [
 "Minnesota Vikings",
 -5.5,
-"+108"
+"+114"
 ],
 [
 "Minnesota Vikings",
 -4.5,
-"-104"
+"+100"
 ],
 [
 "Minnesota Vikings",
 -3.5,
-"-120"
+"-115"
 ],
 [
 "Minnesota Vikings",
 -2.5,
-"-162"
+"-156"
 ],
 [
 "Minnesota Vikings",
 -1.5,
-"-184"
+"-174"
 ],
 [
 "Minnesota Vikings",
 1.5,
-"-240"
+"-225"
 ],
 [
 "Minnesota Vikings",
 2.5,
-"-265"
+"-260"
 ],
 [
 "Minnesota Vikings",
 3.5,
-"-400"
+"-390"
 ],
 [
 "Minnesota Vikings",
 4.5,
-"-480"
+"-460"
 ],
 [
 "Minnesota Vikings",
@@ -270797,12 +270805,12 @@
 [
 "Minnesota Vikings",
 6.5,
-"-650"
+"-620"
 ],
 [
 "Minnesota Vikings",
 7.5,
-"-1000"
+"-950"
 ],
 [
 "Minnesota Vikings",
@@ -270817,11 +270825,16 @@
 [
 "Minnesota Vikings",
 10.5,
+"-1800"
+],
+[
+"Minnesota Vikings",
+11.5,
 "-2000"
 ]
 ],
 "start": "2026-12-21T01:20Z",
 "total": 44.5,
-"total_price": "-116"
+"total_price": "-115"
 }
 }
