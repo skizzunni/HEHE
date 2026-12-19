@@ -163,7 +163,8 @@ def main(argv):
         lines = slip_steps(argv[argv.index("--slip") + 1])
         for x in lines:
             print(x)
-        return 1 if any("BELOW" in x or "failed" in x for x in lines) else 0
+        # exit 0 only when every prop leg was read and cleared (an unread leg is not a pass)
+        return 1 if any("BELOW" in x or "failed" in x or "NOT CHECKED" in x for x in lines) else 0
     if len(argv) < 2:
         print(__doc__)
         return 2

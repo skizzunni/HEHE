@@ -67,6 +67,9 @@ class SlipStepsTest(unittest.TestCase):
         json.dump(legs, open(p, "w"))
         out = L.slip_steps(p, get=lambda u: {})
         self.assertEqual(out, ["Skater 2+ SOG: NOT CHECKED here -- read it with send_gate"])
+        from unittest import mock
+        with mock.patch.object(L, "slip_steps", lambda p: out), mock.patch("builtins.print"):
+            self.assertEqual(L.main(["x", "--slip", p]), 1)
 
     def test_nfl_leg_named_step(self):
         from unittest import mock
