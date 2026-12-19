@@ -3787,7 +3787,7 @@ function ufcFighter(f, pick){
       + ((f.flags || []).length ? '<br><strong>Flags:</strong> ' + esc(f.flags.join("; ")) : '')
       + ((f.news || []).length ? '<br>News: ' + f.news.map(x => esc(x.h) + ' (' + esc(x.d) + ')').join(" &middot; ") : '')
       + '</small>')
-    + '</td><td class="num">' + esc(f.price || "")
+    + '</td><td class="num">' + (f.price ? esc(f.price) : '<small class="note">FanDuel line not posted yet</small>')
     + (fdOne(f.ref) ? '<br><a class="note" href="' + esc(fdOne(f.ref)) + '" target="_blank" rel="noopener">Add on FanDuel</a>' : '')
     + '</td>';
 }
