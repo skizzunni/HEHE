@@ -1,0 +1,53 @@
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+
+import clean_steps  # noqa: E402
+
+ROWS = [
+    {"name": "Deni Avdija", "market": "Pts + Reb + Ast", "line": "30+", "price": "-700"},
+    {"name": "Deni Avdija", "market": "Points", "line": "20+", "price": "-300"},       # outside window
+    {"name": "Ja Morant", "market": "Pts + Reb", "line": "15+", "price": "-1400"},
+    {"name": "Ja Morant", "market": "Threes Made", "line": "1+", "price": "-900"},     # skipped market
+    {"name": "Ja Morant", "market": "Points", "line": "24.5", "price": "-113"},        # not a step
+]
+
+
+class StepLegsTest(unittest.TestCase):
+    def test_window_and_steps(self):
+        legs = clean_steps.step_legs(ROWS, "nba", "1")
+        self.assertEqual([L["label"] for L in legs],
+                         ["Deni Avdija: 30+ Pts + Reb + Ast -700", "Ja Morant: 15+ Pts + Reb -1400"])
+        self.assertEqual(legs[0]["line"], 29.5)
+
+
+class CleanLegsTest(unittest.TestCase):
+    def setUp(self):
+        self.legs = clean_steps.step_legs(ROWS, "nba", "1")
+
+    def test_log_flag_names_one_leg(self):
+        flags = ["log: Ja Morant points+totalRebounds over 14.5: season 9/10 -- SHORT"]
+        self.assertEqual([L["player"] for L in clean_steps.clean_legs(self.legs, flags)], ["Deni Avdija"])
+
+    def test_status_flag_drops_player(self):
+        flags = ["status: Deni Avdija is Questionable"]
+        self.assertEqual([L["player"] for L in clean_steps.clean_legs(self.legs, flags)], ["Ja Morant"])
+
+    def test_one_line_rule_does_not_drop(self):
+        flags = ["rule 23: 2 lines on one player (Deni Avdija) -- keep only the lower one"]
+        self.assertEqual(len(clean_steps.clean_legs(self.legs, flags)), 2)
+
+
+class TeamOfTest(unittest.TestCase):
+    def test_roster_names_plain(self):
+        summary = {"header": {"competitions": [{"competitors": [{"team": {"id": "30", "abbreviation": "CHA"}}]}]}}
+        roster = {"athletes": [{"displayName": "Moussa Diabaté"}, {"displayName": "Grayson Allen"}]}
+        got = clean_steps.team_of(summary, "nba", get=lambda url: roster)
+        self.assertEqual(got[clean_steps._plain("Moussa Diabaté")], "CHA")
+        self.assertEqual(got["grayson allen"], "CHA")
+
+
+if __name__ == "__main__":
+    unittest.main()

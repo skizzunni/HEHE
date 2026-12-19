@@ -1,0 +1,124 @@
+"""List the player-prop steps on one game that clear send_gate, so a slip B can be built from them.
+
+    python3 tools/clean_steps.py <lg> <espn_id> "<Away full name>" "<Home full name>" [--min -8000] [--max -500]
+
+Dec 19 build: send_gate prints only the legs it flags, so finding five clean legs on one game meant
+guessing leg by leg; three games were tried and the slip went out after 4:00 PM. This tool gates
+every FanDuel X+ step on the game at once and prints the clean ones, one block per player.
+A clean leg here has passed the same gate the send runs; it still needs its own game reason."""
+import json
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import prop_hits  # noqa: E402
+
+SKIP_MARKETS = ("Threes",)
+
+
+def step_legs(rows, lg, gid, lo=-8000, hi=-500):
+    """FanDuel prop rows (name, market, line "10+", price) -> slip legs for the X+ steps priced lo..hi."""
+    out = []
+    for r in rows:
+        line, price = str(r.get("line") or ""), str(r.get("price") or "")
+        if not line.endswith("+") or not price.startswith("-") or any(s in r.get("market", "") for s in SKIP_MARKETS):
+            continue
+        try:
+            n, p = int(line[:-1]), int(price)
+        except ValueError:
+            continue
+        if not lo <= p <= hi or r.get("market") not in (prop_hits.MARKET.get(lg) or {}):
+            continue
+        out.append({"lg": lg, "id": gid, "kind": "prop", "player": r["name"], "market": r["market"],
+                    "line": n - 0.5, "side": "over", "line_text": line, "price": price,
+                    "label": f"{r['name']}: {line} {r['market']} {price}", "why": "clean_steps"})
+    return out
+
+
+SPORT = {"nba": "basketball/nba", "nfl": "football/nfl", "nhl": "hockey/nhl"}
+
+
+def _plain(name):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c)).lower()
+
+
+def team_of(summary, lg, get=prop_hits._get):
+    """{plain player name: team abbreviation} from both teams' ESPN rosters -- send_gate's blowout check
+    needs each leg's team, and a leg saved without it is a flag."""
+    comp = ((summary.get("header") or {}).get("competitions") or [{}])[0]
+    out = {}
+    for c in comp.get("competitors") or []:
+        t = c.get("team") or {}
+        try:
+            r = get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORT[lg]}/teams/{t.get('id')}/roster")
+        except Exception:
+            continue
+        groups = r.get("athletes") or []
+        people = [a for g in groups for a in (g.get("items") or [g])]
+        for a in people:
+            if a.get("displayName"):
+                out[_plain(a["displayName"])] = t.get("abbreviation")
+    return out
+
+
+def clean_legs(legs, flags):
+    """The legs no flag line names: a log flag names '<player> <stat> over <line>'; an injury or
+    status flag names the player alone (then every leg of that player is out)."""
+    out = []
+    for L in legs:
+        stat = (prop_hits.MARKET.get(L["lg"]) or {}).get(L["market"])
+        key = f"{L['player']} {stat} over {L['line']}"
+        hit = False
+        for f in flags:
+            if f.startswith("log:"):
+                hit = hit or key in f or (L["player"] in f and "not found" in f)
+            elif L["player"] in f and ("rule 23" not in f and "rule 13" not in f):
+                hit = True
+        if not hit:
+            out.append(L)
+    return out
+
+
+def main(argv):
+    args = [a for a in argv[1:] if not a.startswith("--")]
+    opts = dict(zip(argv[1:], argv[2:]))
+    if len(args) < 4:
+        print(__doc__)
+        return 2
+    lg, gid, away, home = args[:4]
+    lo, hi = int(opts.get("--min", -8000)), int(opts.get("--max", -500))
+    import fanduel
+    import fd_props
+    import send_gate
+    g = fanduel.find(fanduel.load(), lg, away, home)
+    if not g:
+        print(f"FanDuel has no {lg} game {away} @ {home}")
+        return 1
+    legs = step_legs(fd_props.for_game(g, lg), lg, gid, lo, hi)
+    teams = team_of(send_gate._summary(lg, gid), lg)
+    legs = [dict(L, team=teams[_plain(L["player"])]) for L in legs if _plain(L["player"]) in teams]
+    if not legs:
+        print("no X+ steps in the price window")
+        return 1
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "sgp_clean_steps.json")
+        with open(path, "w") as f:
+            json.dump(legs, f)
+        flags = send_gate.gate(path)
+    ok = clean_legs(legs, flags)
+    print(f"{len(ok)} of {len(legs)} steps clear send_gate on {away} @ {home} (one line per player on the slip):")
+    last = None
+    for L in sorted(ok, key=lambda x: (x["player"], int(x["price"]))):
+        if L["player"] != last:
+            print(f"## {L['player']}")
+            last = L["player"]
+        print(f"   {L['line_text']} {L['market']} {L['price']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
