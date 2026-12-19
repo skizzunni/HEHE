@@ -54,7 +54,7 @@ High-chance sweep: 70%+ today 21-6, 18 open; swept 5 of 57 past days (last 2026-
 Back-to-backs, board record so far: NHL on the tired side 9/19 vs 57%, against it 35/49 vs 63%; NBA on the tired side 22/31 vs 64%, against it 27/36 vs 73%.
 Ladder games, players out or doubtful: CHI @ BUF: Chicago Bears without Cam Lewis, Ozzy Trapilo, Clark Phillips III, Colston Loveland; Buffalo Bills without Keleki Latu | CHI @ DAL: Chicago Bulls without Caleb Wilson; Dallas Mavericks without Jett Howard, Sergio de Larrea, Tarik Biberovic, Kyrie Irving, P.J. Washington, Dereck Lively II | SEA @ PHI: Seattle Seahawks without Nehemiah Pritchett, DeMarcus Lawrence, Ty Okada; Philadelphia Eagles without Kelee Ringo, Riq Woolen, Darius Cooper, Dallas Goedert.
 UFC 2026-12-12: picks (the price favourite) 6-6; close fights (under 60%) 1 of 2; lost: Shanelle Dyer (71%) lost to Angela Hill, Malcolm Wellmaker (59%) lost to John Yannis, Quentin Pasley (77%) lost to Junior Tafa, King Green (66%) lost to Jared Gordon, Sergei Pavlovich (60%) lost to Alex Pereira, Charles Oliveira (60%) lost to Diego Lopes.
-Props priced -2500 or shorter, by half: 223/241 (92.5% vs 87.4% stated, z +2.4) then 233/242 (96.3% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
+Props priced -2500 or shorter, by half: 224/242 (92.6% vs 87.4% stated, z +2.5) then 233/242 (96.3% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.6% hit vs 44.6% stated on 695 (by half 185/475 then 97/220, 39% / 44% vs 44% / 46% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/42 against 5.5 expected (README 2026-11-27, caution)
 Strong calls 21-6 (77.8% vs 77.2% claimed).
 Closing line value: +0.17 points on 46 picks; beat the close on 34.8%.
@@ -87,7 +87,7 @@ LEAK ger: 63.6% hit vs 72.8% claimed on 22 calls (14 days)
 Locks 0/11 won, 11 open; Best play top 2 (60%) open.
 Safe Locks 0/11 won, 11 open; Winners parlay top 2 (86%) open; Best play top 8 (52%) open.
 Ladder-consistency props (all time): 4281/5171 won (82.8%) vs 86.4% fair, 87.6% price, 83.4% stated on the board (heavy props capped).
-Props 4/5 vs 81.2% claimed.
+Props 5/6 vs 82.3% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): soccer 70.0% -> 78.1% on 237 (Wilson 72.4-82.9, 2026-12-02..2026-12-15)
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=351), ncaab 0.00 (n=176), ncaaf 0.00 (n=379), nfl 0.00 (n=113), nhl 0.00 (n=387)
