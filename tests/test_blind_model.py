@@ -56,5 +56,47 @@ class MarketTest(unittest.TestCase):
         self.assertAlmostEqual(c['blind_right_when_disagree'], 0.5)
 
 
+class FetchCacheTest(unittest.TestCase):
+    """Dec 19 hourly: settled days come from the cache; only the last few days are read again."""
+    def test_settled_days_not_refetched(self):
+        import io
+        import json
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'data'))
+            calls = []
+
+            def fake(url, timeout=30):
+                calls.append(url)
+                return io.StringIO(json.dumps({'events': []}))
+            with mock.patch.object(bm, 'ROOT', d), mock.patch.object(bm.urllib.request, 'urlopen', fake):
+                bm.fetch('nba', '2026-12-01', '2026-12-10')
+                self.assertEqual(len(calls), 10)
+                calls.clear()
+                bm.fetch('nba', '2026-12-01', '2026-12-10')
+                self.assertEqual(len(calls), 3)       # Dec 8-10: inside SETTLED_DAYS of the end
+
+    def test_failed_day_read_again(self):
+        import io
+        import json
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'data'))
+            calls = []
+
+            def fake(url, timeout=30):
+                calls.append(url)
+                if '20261201' in url:
+                    raise OSError('reset')
+                return io.StringIO(json.dumps({'events': []}))
+            with mock.patch.object(bm, 'ROOT', d), mock.patch.object(bm.urllib.request, 'urlopen', fake):
+                bm.fetch('nba', '2026-12-01', '2026-12-10')
+                calls.clear()
+                bm.fetch('nba', '2026-12-01', '2026-12-10')
+                self.assertTrue(any('20261201' in u for u in calls))
+
+
 if __name__ == '__main__':
     unittest.main()

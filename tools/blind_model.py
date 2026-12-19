@@ -142,7 +142,17 @@ def fetch(lg, start, end=None):
         old = json.load(open(cache_path(lg)))
     except (OSError, ValueError):
         old = []
+    # Dec 19 hourly: every call re-read the whole season one day at a time (~150 requests a league, 38 s of
+    # recheck_ticket's 70 s). A day 3+ days before `end` that was read whole is final: take it from the cache
+    done = _done_days(lg)
+    settled = d1 - datetime.timedelta(SETTLED_DAYS)
+    read = set()
     while d0 <= d1:
+        if d0 <= settled and d0.isoformat() in done:
+            games += [g for g in old if g.get('date') == d0.isoformat()]
+            read.add(d0.isoformat())
+            d0 += datetime.timedelta(1)
+            continue
         u = (f'https://site.api.espn.com/apis/site/v2/sports/{SPORT[lg]}/scoreboard'
              f'?dates={d0:%Y%m%d}&limit=200')
         j = None
@@ -166,11 +176,30 @@ def fetch(lg, start, end=None):
                               away=t['away']['team']['abbreviation'],
                               hs=int(t['home']['score']), as_=int(t['away']['score']),
                               neutral=bool(c.get('neutralSite'))))
+        if d0 <= settled:
+            read.add(d0.isoformat())
         d0 += datetime.timedelta(1)
     games.sort(key=lambda g: (g['date'], g['id']))
     with open(cache_path(lg), 'w') as f:
         json.dump(games, f)
+    with open(days_path(lg), 'w') as f:
+        json.dump(sorted(done | read), f)
     return games
+
+
+SETTLED_DAYS = 3
+
+
+def days_path(lg):
+    return os.path.join(ROOT, 'data', f'blind_{lg}_days.json')
+
+
+def _done_days(lg):
+    """Days already read whole from ESPN (games or none) -- a failed day is never in it."""
+    try:
+        return set(json.load(open(days_path(lg))))
+    except (OSError, ValueError):
+        return set()
 
 
 def main(argv):
