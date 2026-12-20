@@ -26751,6 +26751,27 @@
    "status": "open",
    "ticker": "KXNFLGAME-26DEC20CINCAR-CIN"
   },
+  "KXNFLGAME-26DEC20CLENYG-NYG|YES": {
+   "ask": 0.58,
+   "bid": 0.57,
+   "cost": 0.5743,
+   "edge": 0.0064,
+   "fair": 0.578,
+   "id": "nfl:401873130",
+   "label": "New York Giants",
+   "league": "nfl",
+   "match": "CLE @ NYG",
+   "posted": "2026-12-20T12:49:27+00:00",
+   "queue": 413259.35,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "New York Giants"
+   },
+   "start": "2026-12-20T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLGAME-26DEC20CLENYG-NYG"
+  },
   "KXNFLGAME-26DEC20DALLAR-LAR|YES": {
    "ask": 0.66,
    "bid": 0.65,
@@ -31922,6 +31943,27 @@
    "start": "2026-12-20T18:00Z",
    "status": "open",
    "ticker": "KXNFLTOTAL-26DEC20NOTB-43"
+  },
+  "KXNFLTOTAL-26DEC20NOTB-44|NO": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0252,
+   "fair": 0.5171,
+   "id": "nfl:401873134",
+   "label": "under 43.5",
+   "league": "nfl",
+   "match": "NO @ TB",
+   "posted": "2026-12-20T12:49:27+00:00",
+   "queue": 426456.64,
+   "side": "NO",
+   "spec": {
+    "line": 43.5,
+    "t": "under"
+   },
+   "start": "2026-12-20T18:00Z",
+   "status": "open",
+   "ticker": "KXNFLTOTAL-26DEC20NOTB-44"
   },
   "KXNFLTOTAL-26DEC20NYJARI-44|NO": {
    "ask": 0.52,
