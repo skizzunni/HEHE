@@ -266041,10 +266041,10 @@
 "under": "+2000"
 },
 "24.5": {
-"under": "+1800"
+"under": "+1700"
 },
 "25.5": {
-"under": "+1700"
+"under": "+1500"
 },
 "26.5": {
 "under": "+1400"
@@ -266056,14 +266056,15 @@
 "under": "+1100"
 },
 "29.5": {
-"under": "+1060"
+"under": "+1000"
 },
 "30.5": {
-"under": "+870"
+"over": "-2000",
+"under": "+830"
 },
 "31.5": {
-"over": "-1800",
-"under": "+800"
+"over": "-1600",
+"under": "+750"
 },
 "32.5": {
 "over": "-1400",
@@ -266074,52 +266075,52 @@
 "under": "+560"
 },
 "34.5": {
-"over": "-850",
-"under": "+500"
+"over": "-800",
+"under": "+480"
 },
 "35.5": {
-"over": "-720",
-"under": "+450"
+"over": "-700",
+"under": "+440"
 },
 "36.5": {
-"over": "-620",
-"under": "+400"
+"over": "-590",
+"under": "+390"
 },
 "37.5": {
-"over": "-500",
-"under": "+340"
+"over": "-480",
+"under": "+330"
 },
 "38.5": {
 "over": "-430",
 "under": "+300"
 },
 "39.5": {
-"over": "-390",
-"under": "+265"
+"over": "-360",
+"under": "+260"
 },
 "40.5": {
-"over": "-330",
-"under": "+240"
+"over": "-310",
+"under": "+230"
 },
 "41.5": {
-"over": "-280",
+"over": "-265",
 "under": "+200"
 },
 "42.5": {
-"over": "-250",
-"under": "+190"
+"over": "-240",
+"under": "+182"
 },
 "43.5": {
-"over": "-210",
-"under": "+162"
+"over": "-205",
+"under": "+158"
 },
 "44.5": {
-"over": "-180",
-"under": "+140"
+"over": "-178",
+"under": "+136"
 },
 "45.5": {
-"over": "-162",
-"under": "+126"
+"over": "-158",
+"under": "+124"
 },
 "46.5": {
 "over": "-142",
@@ -266127,7 +266128,7 @@
 },
 "47.5": {
 "over": "-120",
-"under": "-106"
+"under": "-108"
 },
 "48.5": {
 "over": "-106",
@@ -266138,36 +266139,36 @@
 "under": "-136"
 },
 "50.5": {
-"over": "+120",
-"under": "-154"
+"over": "+122",
+"under": "-156"
 },
 "51.5": {
-"over": "+138",
-"under": "-178"
+"over": "+140",
+"under": "-180"
 },
 "52.5": {
-"over": "+152",
-"under": "-196"
+"over": "+154",
+"under": "-200"
 },
 "53.5": {
-"over": "+172",
-"under": "-225"
+"over": "+176",
+"under": "-230"
 },
 "54.5": {
-"over": "+196",
-"under": "-260"
+"over": "+200",
+"under": "-265"
 },
 "55.5": {
-"over": "+220",
-"under": "-295"
+"over": "+230",
+"under": "-310"
 },
 "56.5": {
 "over": "+240",
 "under": "-330"
 },
 "57.5": {
-"over": "+280",
-"under": "-390"
+"over": "+285",
+"under": "-400"
 },
 "58.5": {
 "over": "+310",
@@ -266178,48 +266179,47 @@
 "under": "-520"
 },
 "60.5": {
-"over": "+370",
-"under": "-560"
+"over": "+390",
+"under": "-590"
 },
 "61.5": {
-"over": "+430",
-"under": "-670"
+"over": "+450",
+"under": "-720"
 },
 "62.5": {
-"over": "+470",
-"under": "-770"
+"over": "+500",
+"under": "-850"
 },
 "63.5": {
-"over": "+520",
-"under": "-900"
+"over": "+560",
+"under": "-1000"
 },
 "64.5": {
 "over": "+600",
 "under": "-1100"
 },
 "65.5": {
-"over": "+680",
-"under": "-1400"
-},
-"66.5": {
 "over": "+750",
 "under": "-1600"
 },
+"66.5": {
+"over": "+800",
+"under": "-1800"
+},
 "67.5": {
-"over": "+830",
-"under": "-2000"
+"over": "+900"
 },
 "68.5": {
-"over": "+900"
+"over": "+1000"
 },
 "69.5": {
 "over": "+1060"
 },
 "70.5": {
-"over": "+1060"
+"over": "+1100"
 },
 "71.5": {
-"over": "+1200"
+"over": "+1300"
 },
 "72.5": {
 "over": "+1400"
@@ -266238,22 +266238,17 @@
 }
 },
 "league": "nfl",
-"logged": "2026-12-19T05:06+00:00",
+"logged": "2026-12-20T02:47+00:00",
 "spreads": [
 [
 "Indianapolis Colts",
--25.5,
+-24.5,
 "+2000"
 ],
 [
 "Indianapolis Colts",
--24.5,
-"+1800"
-],
-[
-"Indianapolis Colts",
 -23.5,
-"+1500"
+"+1700"
 ],
 [
 "Indianapolis Colts",
@@ -266293,7 +266288,7 @@
 [
 "Indianapolis Colts",
 -15.5,
-"+700"
+"+750"
 ],
 [
 "Indianapolis Colts",
@@ -266303,17 +266298,17 @@
 [
 "Indianapolis Colts",
 -13.5,
-"+540"
+"+560"
 ],
 [
 "Indianapolis Colts",
 -12.5,
-"+480"
+"+500"
 ],
 [
 "Indianapolis Colts",
 -11.5,
-"+440"
+"+450"
 ],
 [
 "Indianapolis Colts",
@@ -266323,7 +266318,7 @@
 [
 "Indianapolis Colts",
 -9.5,
-"+350"
+"+360"
 ],
 [
 "Indianapolis Colts",
@@ -266333,82 +266328,82 @@
 [
 "Indianapolis Colts",
 -7.5,
-"+290"
+"+300"
 ],
 [
 "Indianapolis Colts",
 -6.5,
-"+220"
+"+230"
 ],
 [
 "Indianapolis Colts",
 -5.5,
-"+190"
+"+196"
 ],
 [
 "Indianapolis Colts",
 -4.5,
-"+168"
+"+176"
 ],
 [
 "Indianapolis Colts",
 -3.5,
-"+148"
+"+154"
 ],
 [
 "Indianapolis Colts",
 -2.5,
-"+106"
+"+110"
 ],
 [
 "Indianapolis Colts",
 -1.5,
-"-104"
+"+100"
 ],
 [
 "Indianapolis Colts",
 1.5,
-"-136"
+"-130"
 ],
 [
 "Indianapolis Colts",
 2.5,
-"-150"
+"-146"
 ],
 [
 "Indianapolis Colts",
 3.5,
-"-215"
+"-205"
 ],
 [
 "Indianapolis Colts",
 4.5,
-"-250"
+"-235"
 ],
 [
 "Indianapolis Colts",
 5.5,
-"-280"
+"-265"
 ],
 [
 "Indianapolis Colts",
 6.5,
-"-330"
+"-320"
 ],
 [
 "Indianapolis Colts",
 7.5,
-"-460"
+"-440"
 ],
 [
 "Indianapolis Colts",
 8.5,
-"-530"
+"-520"
 ],
 [
 "Indianapolis Colts",
 9.5,
-"-590"
+"-560"
 ],
 [
 "Indianapolis Colts",
@@ -266418,7 +266413,7 @@
 [
 "Indianapolis Colts",
 11.5,
-"-800"
+"-770"
 ],
 [
 "Indianapolis Colts",
@@ -266428,7 +266423,7 @@
 [
 "Indianapolis Colts",
 13.5,
-"-1100"
+"-1000"
 ],
 [
 "Indianapolis Colts",
@@ -266443,12 +266438,17 @@
 [
 "Indianapolis Colts",
 16.5,
-"-2000"
+"-1800"
+],
+[
+"Tennessee Titans",
+-25.5,
+"+2000"
 ],
 [
 "Tennessee Titans",
 -24.5,
-"+2000"
+"+1700"
 ],
 [
 "Tennessee Titans",
@@ -266463,12 +266463,12 @@
 [
 "Tennessee Titans",
 -21.5,
-"+1500"
+"+1400"
 ],
 [
 "Tennessee Titans",
 -20.5,
-"+1300"
+"+1200"
 ],
 [
 "Tennessee Titans",
@@ -266483,12 +266483,12 @@
 [
 "Tennessee Titans",
 -17.5,
-"+1000"
+"+900"
 ],
 [
 "Tennessee Titans",
 -16.5,
-"+830"
+"+800"
 ],
 [
 "Tennessee Titans",
@@ -266503,7 +266503,7 @@
 [
 "Tennessee Titans",
 -13.5,
-"+600"
+"+560"
 ],
 [
 "Tennessee Titans",
@@ -266513,7 +266513,7 @@
 [
 "Tennessee Titans",
 -11.5,
-"+480"
+"+470"
 ],
 [
 "Tennessee Titans",
@@ -266523,82 +266523,82 @@
 [
 "Tennessee Titans",
 -9.5,
-"+390"
+"+370"
 ],
 [
 "Tennessee Titans",
 -8.5,
-"+360"
+"+350"
 ],
 [
 "Tennessee Titans",
 -7.5,
-"+320"
+"+310"
 ],
 [
 "Tennessee Titans",
 -6.5,
-"+240"
+"+235"
 ],
 [
 "Tennessee Titans",
 -5.5,
-"+210"
+"+200"
 ],
 [
 "Tennessee Titans",
 -4.5,
-"+190"
+"+180"
 ],
 [
 "Tennessee Titans",
 -3.5,
-"+164"
+"+158"
 ],
 [
 "Tennessee Titans",
 -2.5,
-"+118"
+"+114"
 ],
 [
 "Tennessee Titans",
 -1.5,
-"+106"
+"+102"
 ],
 [
 "Tennessee Titans",
 1.5,
-"-122"
+"-128"
 ],
 [
 "Tennessee Titans",
 2.5,
-"-136"
+"-140"
 ],
 [
 "Tennessee Titans",
 3.5,
-"-192"
+"-200"
 ],
 [
 "Tennessee Titans",
 4.5,
-"-220"
+"-230"
 ],
 [
 "Tennessee Titans",
 5.5,
-"-250"
+"-260"
 ],
 [
 "Tennessee Titans",
 6.5,
-"-295"
+"-310"
 ],
 [
 "Tennessee Titans",
 7.5,
-"-410"
+"-430"
 ],
 [
 "Tennessee Titans",
@@ -266608,7 +266608,7 @@
 [
 "Tennessee Titans",
 9.5,
-"-520"
+"-530"
 ],
 [
 "Tennessee Titans",
@@ -266618,17 +266618,17 @@
 [
 "Tennessee Titans",
 11.5,
-"-700"
+"-720"
 ],
 [
 "Tennessee Titans",
 12.5,
-"-800"
+"-850"
 ],
 [
 "Tennessee Titans",
 13.5,
-"-950"
+"-1000"
 ],
 [
 "Tennessee Titans",
@@ -266638,7 +266638,7 @@
 [
 "Tennessee Titans",
 15.5,
-"-1450"
+"-1600"
 ],
 [
 "Tennessee Titans",
