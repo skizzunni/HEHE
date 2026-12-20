@@ -32023,6 +32023,7 @@
    "cost": 0.5044,
    "edge": 0.0093,
    "fair": 0.5091,
+   "fill": "strict",
    "id": "nfl:401873137",
    "label": "under 44.5",
    "league": "nfl",
@@ -32035,8 +32036,9 @@
     "t": "under"
    },
    "start": "2026-12-20T21:25Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC20DENLV-45"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC20DENLV-45",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC20DENLV-45|YES": {
    "ask": 0.51,
@@ -32044,6 +32046,7 @@
    "cost": 0.5044,
    "edge": 0.0183,
    "fair": 0.5136,
+   "fill": "strict",
    "id": "nfl:401873137",
    "label": "over 44.5",
    "league": "nfl",
@@ -32056,8 +32059,9 @@
     "t": "over"
    },
    "start": "2026-12-20T21:25Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC20DENLV-45"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC20DENLV-45",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC20DENLV-46|NO": {
    "ask": 0.52,
@@ -32065,6 +32069,7 @@
    "cost": 0.5044,
    "edge": 0.0071,
    "fair": 0.508,
+   "fill": "touch",
    "id": "nfl:401873137",
    "label": "under 45.5",
    "league": "nfl",
@@ -32077,8 +32082,9 @@
     "t": "under"
    },
    "start": "2026-12-20T21:25Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC20DENLV-46"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC20DENLV-46",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC20DETMIN-45|YES": {
    "ask": 0.52,
