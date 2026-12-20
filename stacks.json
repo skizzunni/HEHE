@@ -39829,11 +39829,12 @@
    "match": "PEC Zwolle at PSV Eindhoven",
    "p": 0.9364,
    "p_model": 0.933,
+   "score": "PEC Zwolle 0 - PSV Eindhoven 1",
    "spec": {
     "line": 1.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "lost"
   },
   "ned:401875514|Over 1.5 goals": {
    "away": "Telstar",
@@ -40879,12 +40880,13 @@
    "match": "Miami Dolphins at Green Bay Packers",
    "p": 0.9623,
    "p_model": 0.9623,
+   "score": "Miami Dolphins 7 - Green Bay Packers 28",
    "spec": {
     "line": 10.5,
     "t": "nomargin",
     "team": "Miami Dolphins"
    },
-   "status": "open"
+   "status": "won"
   },
   "nfl:401873133|No \u00b7 Miami Dolphins wins by over 7.5 points": {
    "away": "Miami Dolphins",
@@ -40896,12 +40898,13 @@
    "match": "Miami Dolphins at Green Bay Packers",
    "p": 0.9401,
    "p_model": 0.9401,
+   "score": "Miami Dolphins 7 - Green Bay Packers 28",
    "spec": {
     "line": 7.5,
     "t": "nomargin",
     "team": "Miami Dolphins"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401891807|Over 2.5 goals": {
    "away": "Montreal Canadiens",
@@ -85414,7 +85417,7 @@
    "logged": "2026-12-20T00:02",
    "n": 20,
    "prob": 0.3538,
-   "status": "open"
+   "status": "lost"
   },
   "20261220:2:0": {
    "fair": 1.23,
@@ -85522,7 +85525,7 @@
    "logged": "2026-12-20T00:02",
    "n": 4,
    "prob": 0.7795,
-   "status": "open"
+   "status": "lost"
   },
   "20261220:6:0": {
    "fair": 1.28,
