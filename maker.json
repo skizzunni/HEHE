@@ -397,6 +397,7 @@
    "cost": 0.8819,
    "edge": 0.0017,
    "fair": 0.8834,
+   "fill": "strict",
    "id": "ncaaf:401874297",
    "label": "Texas Longhorns",
    "league": "ncaaf",
@@ -409,8 +410,9 @@
     "team": "Texas Longhorns"
    },
    "start": "2026-12-19T20:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC19BSUTEX-TEX"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC19BSUTEX-TEX",
+   "won": 1
   },
   "KXNCAAFGAME-26DEC19IOWATENN-TENN|YES": {
    "ask": 0.64,
@@ -31409,6 +31411,7 @@
    "cost": 0.5144,
    "edge": 0.0008,
    "fair": 0.5148,
+   "fill": "touch",
    "id": "nfl:401873125",
    "label": "over 38.5",
    "league": "nfl",
@@ -31421,8 +31424,9 @@
     "t": "over"
    },
    "start": "2026-12-19T22:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC19SEAPHI-39"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC19SEAPHI-39",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC19SEAPHI-40|NO": {
    "ask": 0.52,
