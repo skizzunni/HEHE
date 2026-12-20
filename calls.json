@@ -19201,7 +19201,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 96,
       "dc": false,
       "gate": {
@@ -19251,7 +19251,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 89,
       "dc": false,
       "gate": {
@@ -19301,7 +19301,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 87,
       "dc": false,
       "gate": {
@@ -19318,12 +19318,13 @@
       "price_ref": "34118190:0ML84695623_1",
       "prob_at": "2026-12-20T16:56:16+00:00",
       "rank": 3,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-20T18:00Z"
      },
      "dc": false,
-     "fp": "a28db6cd6f26",
+     "fp": "8ce1d642e052",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
@@ -19345,10 +19346,15 @@
        "event": "news",
        "t": "2026-12-20T16:51:30+00:00",
        "what": "no lineup gate for this league"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-20T17:00:06+00:00",
+       "what": "no lineup gate for this league"
       }
      ],
      "match": "MIA @ GB",
-     "news_at": "2026-12-20T16:51:30+00:00",
+     "news_at": "2026-12-20T17:00:06+00:00",
      "pick": "Green Bay Packers",
      "price": "-970",
      "price_at": "2026-12-20T12:58:44+00:00",
@@ -19369,7 +19375,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 83,
       "dc": false,
       "gate": {
@@ -19432,7 +19438,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
@@ -19492,7 +19498,7 @@
     "ger": "2026-12-20T15:49:27+00:00",
     "ita": "2026-12-20T13:20:00+00:00",
     "nba": "2026-12-20T14:14:32+00:00",
-    "nfl": "2026-12-20T16:51:30+00:00"
+    "nfl": "2026-12-20T17:00:06+00:00"
    },
    "candidate_observations": {
     "esp:401882763": {
@@ -19503,7 +19509,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 80,
       "dc": false,
       "gate": {
@@ -19552,7 +19558,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 79,
       "dc": true,
       "gate": {
@@ -19600,7 +19606,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 83,
       "dc": false,
       "gate": {
@@ -19648,7 +19654,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
@@ -19696,7 +19702,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 89,
       "dc": false,
       "gate": {
@@ -19743,7 +19749,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 96,
       "dc": false,
       "gate": {
@@ -19790,7 +19796,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 87,
       "dc": false,
       "gate": {
@@ -19802,10 +19808,10 @@
       "match": "PEC @ PSV",
       "pick": "PSV Eindhoven",
       "price": "-1100",
-      "price_at": "2026-12-20T16:56:17+00:00",
+      "price_at": "2026-12-20T16:56:16+00:00",
       "price_market": "moneyline",
       "price_ref": "35192411:0ML87678630_1",
-      "prob_at": "2026-12-20T16:56:17+00:00",
+      "prob_at": "2026-12-20T16:56:16+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -19823,7 +19829,7 @@
      "match": "PEC @ PSV",
      "pick": "PSV Eindhoven",
      "price": "-1100",
-     "price_at": "2026-12-20T16:56:17+00:00",
+     "price_at": "2026-12-20T16:56:16+00:00",
      "price_market": "moneyline",
      "price_ref": "35192411:0ML87678630_1",
      "side": "home",
@@ -19838,7 +19844,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T16:56:37+00:00",
+      "checked_at": "2026-12-20T17:00:06+00:00",
       "conf": 87,
       "dc": false,
       "gate": {
@@ -19855,20 +19861,28 @@
       "price_ref": "34118190:0ML84695623_1",
       "prob_at": "2026-12-20T16:56:16+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-20T18:00Z"
      },
      "dc": false,
-     "fp": "a28db6cd6f26",
+     "fp": "8ce1d642e052",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
      },
      "id": "nfl:401873133",
      "league": "nfl",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-20T17:00:06+00:00",
+       "what": "no lineup gate for this league"
+      }
+     ],
      "match": "MIA @ GB",
-     "news_at": "2026-12-20T16:51:30+00:00",
+     "news_at": "2026-12-20T17:00:06+00:00",
      "pick": "Green Bay Packers",
      "price": "-1020",
      "price_at": "2026-12-20T16:56:16+00:00",
@@ -19879,20 +19893,22 @@
      "tip": "1:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nfl"
+   ],
    "news": {
     "nba": "2026-12-20T14:14:32+00:00",
-    "nfl": "2026-12-20T16:51:30+00:00"
+    "nfl": "2026-12-20T17:00:06+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-20T13:05:15+00:00",
     "best_ceiling": 1.6,
-    "checks": 43,
-    "last": "2026-12-20T16:56:37+00:00",
+    "checks": 44,
+    "last": "2026-12-20T17:00:06+00:00",
     "max_ready": 6,
     "reasons": {
-     "awaiting confirmed XIs": 255,
-     "awaiting this game's price after its lineup/news change": 10,
+     "awaiting confirmed XIs": 257,
+     "awaiting this game's price after its lineup/news change": 11,
      "injury report not fetched or game summary unverifiable": 2
     }
    }
