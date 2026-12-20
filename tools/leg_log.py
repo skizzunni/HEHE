@@ -23,7 +23,10 @@ def _side(r):
     return "over"
 
 
-SLIP = (("combo_c", "slip C (Kalshi combo)"), ("sgp_", "slip B (long same-game)"), ("ticket_script", "ticket A"))
+# Dec 20 hourly: the early ticket (rule 57) starts with "ticket_script" too, so it comes first or its legs
+# would be counted under ticket A.
+SLIP = (("combo_c", "slip C (Kalshi combo)"), ("sgp_", "slip B (long same-game)"),
+        ("ticket_script_early", "early ticket"), ("ticket_script", "ticket A"))
 
 
 def _slip(name):

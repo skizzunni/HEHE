@@ -51,5 +51,11 @@ class OwedTest(unittest.TestCase):
         self.assertEqual(L.no_postmortem(rows, lessons), ["12-18 Moussa Diabate: 6+ Rebounds"])
 
 
+class EarlySlipLabelTest(unittest.TestCase):
+    def test_early_ticket_not_counted_as_ticket_a(self):
+        self.assertEqual(L._slip("ticket_script_early.json"), "early ticket")
+        self.assertEqual(L._slip("ticket_script_v2.json"), "ticket A")
+
+
 if __name__ == "__main__":
     unittest.main()
