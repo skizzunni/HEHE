@@ -33,5 +33,18 @@ class EarlyTicketPublishedTest(unittest.TestCase):
         self.assertEqual(grade_picks.NAMES["ticket_script_early.json"], "early ticket")
 
 
+class EarlyTicketNewestVersionTest(unittest.TestCase):
+    def test_only_newest_early_version_kept(self):
+        import tempfile
+        import publish_scripts
+        with tempfile.TemporaryDirectory() as d:
+            for n in ("ticket_script_v2.json", "ticket_script_early.json", "ticket_script_early_v2.json"):
+                open(os.path.join(d, n), "w").close()
+            got = publish_scripts.current(d)
+        self.assertIn("ticket_script_early_v2.json", got)
+        self.assertNotIn("ticket_script_early.json", got)
+        self.assertIn("ticket_script_v2.json", got)
+
+
 if __name__ == "__main__":
     unittest.main()

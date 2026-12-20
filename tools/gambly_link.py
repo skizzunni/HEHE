@@ -50,7 +50,7 @@ UFC = os.path.join(ROOT, "data", "ufc.json")
 FANDUEL = "2"                     # Gambly's book id for FanDuel
 SHARE = "https://gambly.com/share-bet/{}"
 TICKETS = ("ticket_script.json", "sgp_long.json", "ticket_script_v2.json", "ticket_script_big.json", "ticket_script_big_v2.json", "ticket_script_1k.json",
-           "ticket_script_game.json", "ticket_script_game_big.json")
+           "ticket_script_game.json", "ticket_script_game_big.json", "ticket_script_early.json")
 
 
 def leg_text(L):
