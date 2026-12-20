@@ -968,7 +968,7 @@ def early_note(starts_utc, cut_hour=16, cut_min=30):
     t = dt.datetime.fromisoformat(starts_utc.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
     if (t.hour, t.minute) >= (cut_hour, cut_min):
         return ""
-    return f" (STARTS {t.strftime('%I:%M %p').lstrip('0')} ET -- before the 4:30 PM ET cut: not for ticket A)"
+    return f" (STARTS {t.strftime('%I:%M %p').lstrip('0')} ET -- before the 4:30 PM ET cut: not for ticket A; early ticket only, ticket_script_early.json)"
 
 
 def game_starts(day, leagues, get=None):

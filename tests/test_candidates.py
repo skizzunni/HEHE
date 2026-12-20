@@ -761,6 +761,7 @@ class EarlyStartTest(unittest.TestCase):
     def test_note(self):
         import candidates as C
         self.assertIn("STARTS 1:00 PM ET", C.early_note("2026-12-19T18:00Z"))
+        self.assertIn("ticket_script_early.json", C.early_note("2026-12-19T18:00Z"))   # Dec 20: where it can go
         self.assertEqual(C.early_note("2026-12-19T22:00Z"), "")
         self.assertEqual(C.early_note(None), "")
 
