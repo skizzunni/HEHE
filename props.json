@@ -85270,6 +85270,22 @@
   "price": "-950",
   "status": "open"
  },
+ "nba:401910156|n:ausar thompson|Pts + Reb + Ast|20+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": 1.0,
+  "gid": "nba:401910156",
+  "imp": 0.8,
+  "label": "Ausar Thompson: 20+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "20+",
+  "market": "Pts + Reb + Ast",
+  "name": "Ausar Thompson",
+  "p": 0.7442,
+  "p_fair": 0.8076,
+  "price": "-400",
+  "status": "open"
+ },
  "nba:401910156|n:jalen duren|Points|5+": {
   "aid": null,
   "date": "2026-12-20",
@@ -85284,6 +85300,38 @@
   "p": 0.7519,
   "p_fair": 0.9222,
   "price": "-400",
+  "status": "open"
+ },
+ "nba:401910157|n:stephen curry|Pts + Ast|25+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": -3.1,
+  "gid": "nba:401910157",
+  "imp": 0.7872,
+  "label": "Stephen Curry: 25+ Pts + Ast",
+  "league": "nba",
+  "line": "25+",
+  "market": "Pts + Ast",
+  "name": "Stephen Curry",
+  "p": 0.7441,
+  "p_fair": 0.7627,
+  "price": "-370",
+  "status": "open"
+ },
+ "nba:401910157|n:stephen curry|Reb + Ast|5+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": -3.4,
+  "gid": "nba:401910157",
+  "imp": 0.9091,
+  "label": "Stephen Curry: 5+ Reb + Ast",
+  "league": "nba",
+  "line": "5+",
+  "market": "Reb + Ast",
+  "name": "Stephen Curry",
+  "p": 0.852,
+  "p_fair": 0.8778,
+  "price": "-1000",
   "status": "open"
  },
  "nba:401937079|n:aaron wiggins|Pts + Ast|10+": {
@@ -116120,6 +116168,22 @@
   "p": 0.7865,
   "p_fair": 0.7339,
   "price": "-390",
+  "status": "open"
+ },
+ "nfl:401873138|n:sam laporta|Receiving Yards|15+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": -7.4,
+  "gid": "nfl:401873138",
+  "imp": 0.8701,
+  "label": "Sam LaPorta: 15+ Receiving Yards",
+  "league": "nfl",
+  "line": "15+",
+  "market": "Receiving Yards",
+  "name": "Sam LaPorta",
+  "p": 0.8489,
+  "p_fair": 0.8054,
+  "price": "-670",
   "status": "open"
  },
  "nhl:401891807|n:chris kreider|Shots on Goal|1+": {
@@ -164855,11 +164919,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brock Boeser",
   "p": 0.8743,
   "price": "-1500",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892969|n:brock boeser|Shots on Goal|2+": {
   "aid": null,
@@ -164871,11 +164937,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brock Boeser",
   "p": 0.6603,
   "p_fair": null,
   "price": "-240",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892969|n:ivar stenberg|Shots on Goal|1+": {
   "aid": null,
@@ -164887,11 +164955,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Ivar Stenberg",
   "p": 0.8382,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892969|n:jonathan lekkerimaki|Shots on Goal|1+": {
   "aid": null,
@@ -164903,11 +164973,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Jonathan Lekkerimaki",
   "p": 0.8315,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892969|n:liam ohgren|Shots on Goal|1+": {
   "aid": null,
@@ -164919,11 +164991,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Liam Ohgren",
   "p": 0.8643,
   "p_fair": null,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892969|n:macklin celebrini|Shots on Goal|2+": {
   "aid": null,
@@ -164935,11 +165009,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Macklin Celebrini",
   "p": 0.8382,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892969|n:macklin celebrini|Shots on Goal|3+": {
   "aid": null,
@@ -164951,11 +165027,13 @@
   "league": "nhl",
   "line": "3+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Macklin Celebrini",
   "p": 0.6785,
   "p_fair": null,
   "price": "-265",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892969|n:tyler toffoli|Shots on Goal|1+": {
   "aid": null,
@@ -164967,11 +165045,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tyler Toffoli",
   "p": 0.839,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892970|n:matvei michkov|Shots on Goal|1+": {
   "aid": null,
