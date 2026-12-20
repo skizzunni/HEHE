@@ -12797,6 +12797,7 @@
    "seen": "2026-12-19T20:10:36+00:00",
    "side": "home",
    "start": "2026-12-20T02:00Z",
+   "status": "lost",
    "team": "Denver Nuggets",
    "tip": "9:00 PM",
    "venue": "Kalshi"
@@ -12843,6 +12844,7 @@
     "team": "Los Angeles Lakers"
    },
    "start": "2026-12-20T02:00Z",
+   "status": "won",
    "team": "Los Angeles Lakers +2.5",
    "tip": "9:00 PM",
    "venue": "Kalshi"
@@ -12885,6 +12887,23 @@
    "start": "2026-12-20T21:00Z",
    "team": "Memphis Grizzlies",
    "tip": "4:00 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401910152|away|FanDuel": {
+   "dec": 3.65,
+   "ev": 0.0103,
+   "fair": 0.2768,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910152",
+   "kind": "value",
+   "league": "nba",
+   "match": "UTAH @ CLE",
+   "price": "+265",
+   "seen": "2026-12-20T04:40:51+00:00",
+   "side": "away",
+   "start": "2026-12-20T23:00Z",
+   "team": "Utah Jazz",
+   "tip": "6:00 PM",
    "venue": "FanDuel"
   },
   "nba:401910152|{\"line\": -8.5, \"t\": \"spread\", \"team\": \"Cleveland Cavaliers\"}|Kalshi": {

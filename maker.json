@@ -26599,6 +26599,7 @@
    "cost": 0.5943,
    "edge": 0.0011,
    "fair": 0.5949,
+   "fill": null,
    "id": "nfl:401873126",
    "label": "Buffalo Bills",
    "league": "nfl",
@@ -26611,8 +26612,9 @@
     "team": "Buffalo Bills"
    },
    "start": "2026-12-20T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC19CHIBUF-BUF"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC19CHIBUF-BUF",
+   "won": 1
   },
   "KXNFLGAME-26DEC19SEAPHI-SEA|YES": {
    "ask": 0.85,
@@ -28898,6 +28900,7 @@
    "cost": 0.5144,
    "edge": 0.0118,
    "fair": 0.5204,
+   "fill": "strict",
    "id": "nfl:401873126",
    "label": "Chicago Bears +3.5",
    "league": "nfl",
@@ -28911,8 +28914,9 @@
     "team": "Chicago Bears"
    },
    "start": "2026-12-20T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC19CHIBUF-BUF4"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC19CHIBUF-BUF4",
+   "won": 0
   },
   "KXNFLSPREAD-26DEC20BALPIT-PIT3|YES": {
    "ask": 0.52,

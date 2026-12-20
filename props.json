@@ -84818,11 +84818,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Austin Reaves",
   "p": 0.8518,
   "p_fair": 0.8557,
   "price": "-770",
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "nba:401910148|n:austin reaves|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -84833,11 +84835,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Austin Reaves",
   "p": 0.8743,
   "price": "-7000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 39.0
  },
  "nba:401910148|n:demar derozan|Points|5+": {
   "aid": null,
@@ -84849,11 +84853,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "DeMar DeRozan",
   "p": 0.8503,
   "p_fair": 0.9629,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 4.0
  },
  "nba:401910148|n:jamal murray|Assists|4+": {
   "aid": null,
@@ -84865,11 +84871,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Jamal Murray",
   "p": 0.77,
   "p_fair": 0.7896,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910148|n:jamal murray|Pts + Ast|25+": {
   "aid": null,
@@ -84881,11 +84889,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Jamal Murray",
   "p": 0.7583,
   "p_fair": 0.7498,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 39.0
  },
  "nba:401910148|n:jamal murray|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -84897,11 +84907,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Jamal Murray",
   "p": 0.848,
   "p_fair": 0.8845,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 46.0
  },
  "nba:401910148|n:luka doncic|Pts + Ast|30+": {
   "aid": null,
@@ -84917,7 +84929,9 @@
   "p": 0.8531,
   "p_fair": 0.8251,
   "price": "-900",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910148|n:luka doncic|Pts + Reb + Ast|35+": {
   "aid": null,
@@ -84933,7 +84947,9 @@
   "p": 0.848,
   "p_fair": 0.8632,
   "price": "-1000",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910148|n:luka doncic|Reb + Ast|10+": {
   "aid": null,
@@ -84949,7 +84965,9 @@
   "p": 0.8591,
   "p_fair": 0.8299,
   "price": "-1100",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910148|n:nikola jokic|Pts + Reb + Ast|35+": {
   "aid": null,
@@ -84961,11 +84979,13 @@
   "league": "nba",
   "line": "35+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Nikola Jokic",
   "p": 0.844,
   "p_fair": 0.8464,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 29.0
  },
  "nba:401910148|n:nikola jokic|Reb + Ast|15+": {
   "aid": null,
@@ -84977,11 +84997,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Nikola Jokic",
   "p": 0.852,
   "p_fair": 0.7985,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 11.0
  },
  "nba:401910148|n:quentin grimes|Points|10+": {
   "aid": null,
@@ -84993,11 +85015,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Quentin Grimes",
   "p": 0.8544,
   "p_fair": 0.9143,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 25.0
  },
  "nba:401910148|n:quentin grimes|Reb + Ast|5+": {
   "aid": null,
@@ -85009,11 +85033,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Quentin Grimes",
   "p": 0.852,
   "p_fair": 0.8849,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910148|n:rui hachimura|Reb + Ast|5+": {
   "aid": null,
@@ -85025,11 +85051,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Rui Hachimura",
   "p": 0.7498,
   "p_fair": 0.8074,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nba:401937079|n:aaron wiggins|Pts + Ast|10+": {
   "aid": null,
