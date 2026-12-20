@@ -434,7 +434,21 @@ def rule_notes(legs):
     """Every non-blocking note in one list (Dec 18 hourly: send_gate, the last step before a send,
     printed none of them -- they showed only when ticket_rules ran by hand)."""
     return (notes(legs) + under_prop_notes(legs) + near_even_notes(legs) + nhl_flip_notes(legs)
-            + nhl_deep_under_notes(legs) + nfl_step_price_notes(legs))
+            + nhl_deep_under_notes(legs) + nfl_step_price_notes(legs) + qb_out_backup_notes(legs))
+
+
+QB_OUT = re.compile(r"\bQB\b|quarterback", re.I)
+BACKUP = re.compile(r"backup|starts?\b|first start|rookie|third-string|\d+-\d+ as (?:a )?starter", re.I)
+
+
+def qb_out_backup_notes(legs):
+    """Dec 20 post-mortem (early ticket, WSH ML -290 lost 21-22): the why was 'ATL without starting QB Penix'
+    and veteran backup Andy Dalton threw for 297. A side leg whose why rests on a QB out must say who plays
+    instead and why he is worse -- a note, not a block."""
+    return [f"note: {L.get('label')} -- the why names a QB out but not who replaces him: name the backup and his "
+            "record as a starter (Dec 20: Dalton beat WSH)"
+            for L in legs or [] if L.get("kind") in ("ml", "spread") and QB_OUT.search(str(L.get("why") or ""))
+            and not BACKUP.search(str(L.get("why") or ""))]
 
 
 def notes(legs):

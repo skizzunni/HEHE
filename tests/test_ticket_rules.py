@@ -227,6 +227,11 @@ class UfcRules(unittest.TestCase):
         got = R.streak_notes(legs)
         self.assertEqual([g.split(" -- ")[0] for g in got], ["note: WSH ML -205", "note: IU u27.5"])
 
+    def test_qb_out_needs_backup_named(self):
+        legs = [{"kind": "ml", "label": "WSH ML -290", "why": "ATL without starting QB Michael Penix Jr. (IR, NEW)"},
+                {"kind": "ml", "label": "X ML", "why": "Y without QB Z; backup W is 0-4 as a starter"}]
+        self.assertEqual([n.split(" -- ")[0] for n in R.qb_out_backup_notes(legs)], ["note: WSH ML -290"])
+
     def test_rule42_matchup_number_is_a_game_fact(self):
         legs = [{"kind": "ml", "label": "DEN ML -300",
                  "why": "LV defense allows 29.3 points and 140.8 rush yards a game; DEN allows 20.7; DEN 10-3"}]
