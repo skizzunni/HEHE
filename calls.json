@@ -19201,7 +19201,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T22:12:19+00:00",
+      "checked_at": "2026-12-20T22:55:31+00:00",
       "conf": 96,
       "dc": false,
       "gate": {
@@ -19213,10 +19213,10 @@
       "match": "ILL @ MIZ",
       "pick": "Illinois Fighting Illini",
       "price": "-2900",
-      "price_at": "2026-12-20T22:11:59+00:00",
+      "price_at": "2026-12-20T22:54:47+00:00",
       "price_market": "moneyline",
       "price_ref": "35226763:0ML87762273_3",
-      "prob_at": "2026-12-20T22:11:59+00:00",
+      "prob_at": "2026-12-20T22:54:47+00:00",
       "rank": 1,
       "ready": true,
       "side": "away",
@@ -19333,32 +19333,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T22:12:19+00:00",
+      "checked_at": "2026-12-20T22:55:31+00:00",
       "conf": 85,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (2 listed)"
+       "what": "injury report checked (3 listed)"
       },
       "id": "nba:401910153",
       "league": "nba",
       "match": "SAC @ MIA",
       "pick": "Miami Heat",
       "price": "-790",
-      "price_at": "2026-12-20T22:11:59+00:00",
+      "price_at": "2026-12-20T22:54:47+00:00",
       "price_market": "moneyline",
       "price_ref": "35217283:0ML87739805_1",
-      "prob_at": "2026-12-20T22:11:59+00:00",
+      "prob_at": "2026-12-20T22:54:47+00:00",
       "rank": 4,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-20T23:00Z"
      },
      "dc": false,
-     "fp": "c19868c91625",
+     "fp": "b5de4752e860",
      "gate": {
       "ok": true,
-      "what": "injury report checked (2 listed)"
+      "what": "injury report checked (3 listed)"
      },
      "id": "nba:401910153",
      "league": "nba",
@@ -19377,10 +19378,15 @@
        "event": "news",
        "t": "2026-12-20T18:06:38+00:00",
        "what": "injury report checked (2 listed)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-20T22:55:31+00:00",
+       "what": "injury report checked (3 listed)"
       }
      ],
      "match": "SAC @ MIA",
-     "news_at": "2026-12-20T18:06:38+00:00",
+     "news_at": "2026-12-20T22:55:31+00:00",
      "pick": "Miami Heat",
      "price": "-660",
      "price_at": "2026-12-20T12:58:44+00:00",
@@ -19401,32 +19407,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T22:12:19+00:00",
+      "checked_at": "2026-12-20T22:55:31+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (9 listed)"
+       "what": "injury report checked (8 listed)"
       },
       "id": "nba:401910155",
       "league": "nba",
       "match": "SA @ NO",
       "pick": "San Antonio Spurs",
       "price": "-436",
-      "price_at": "2026-12-20T22:11:59+00:00",
+      "price_at": "2026-12-20T22:54:47+00:00",
       "price_market": "moneyline",
       "price_ref": "35217286:0ML87739814_3",
-      "prob_at": "2026-12-20T22:11:59+00:00",
+      "prob_at": "2026-12-20T22:54:47+00:00",
       "rank": 5,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-21T00:00Z"
      },
      "dc": false,
-     "fp": "881cf17ce53d",
+     "fp": "5465bdcf05ad",
      "gate": {
       "ok": true,
-      "what": "injury report checked (9 listed)"
+      "what": "injury report checked (8 listed)"
      },
      "id": "nba:401910155",
      "league": "nba",
@@ -19450,10 +19457,15 @@
        "event": "news",
        "t": "2026-12-20T21:35:22+00:00",
        "what": "injury report checked (9 listed)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-20T22:55:31+00:00",
+       "what": "injury report checked (8 listed)"
       }
      ],
      "match": "SA @ NO",
-     "news_at": "2026-12-20T21:35:22+00:00",
+     "news_at": "2026-12-20T22:55:31+00:00",
      "pick": "San Antonio Spurs",
      "price": "-404",
      "price_at": "2026-12-20T12:58:44+00:00",
@@ -19470,7 +19482,7 @@
     "esp": "2026-12-20T19:03:17+00:00",
     "ger": "2026-12-20T15:49:27+00:00",
     "ita": "2026-12-20T13:20:00+00:00",
-    "nba": "2026-12-20T21:35:22+00:00",
+    "nba": "2026-12-20T22:55:31+00:00",
     "nfl": "2026-12-20T17:42:23+00:00",
     "nhl": "2026-12-20T21:35:22+00:00"
    },
@@ -19483,40 +19495,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T22:12:19+00:00",
+      "checked_at": "2026-12-20T22:55:31+00:00",
       "conf": 85,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (2 listed)"
+       "what": "injury report checked (3 listed)"
       },
       "id": "nba:401910153",
       "league": "nba",
       "match": "SAC @ MIA",
       "pick": "Miami Heat",
       "price": "-790",
-      "price_at": "2026-12-20T22:11:59+00:00",
+      "price_at": "2026-12-20T22:54:47+00:00",
       "price_market": "moneyline",
       "price_ref": "35217283:0ML87739805_1",
-      "prob_at": "2026-12-20T22:11:59+00:00",
+      "prob_at": "2026-12-20T22:54:47+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-20T23:00Z"
      },
      "dc": false,
-     "fp": "c19868c91625",
+     "fp": "b5de4752e860",
      "gate": {
       "ok": true,
-      "what": "injury report checked (2 listed)"
+      "what": "injury report checked (3 listed)"
      },
      "id": "nba:401910153",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-20T22:55:31+00:00",
+       "what": "injury report checked (3 listed)"
+      }
+     ],
      "match": "SAC @ MIA",
-     "news_at": "2026-12-20T18:06:38+00:00",
+     "news_at": "2026-12-20T22:55:31+00:00",
      "pick": "Miami Heat",
      "price": "-790",
-     "price_at": "2026-12-20T22:11:59+00:00",
+     "price_at": "2026-12-20T22:54:47+00:00",
      "price_market": "moneyline",
      "price_ref": "35217283:0ML87739805_1",
      "side": "home",
@@ -19531,40 +19551,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T22:12:19+00:00",
+      "checked_at": "2026-12-20T22:55:31+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (9 listed)"
+       "what": "injury report checked (8 listed)"
       },
       "id": "nba:401910155",
       "league": "nba",
       "match": "SA @ NO",
       "pick": "San Antonio Spurs",
       "price": "-436",
-      "price_at": "2026-12-20T22:11:59+00:00",
+      "price_at": "2026-12-20T22:54:47+00:00",
       "price_market": "moneyline",
       "price_ref": "35217286:0ML87739814_3",
-      "prob_at": "2026-12-20T22:11:59+00:00",
+      "prob_at": "2026-12-20T22:54:47+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-21T00:00Z"
      },
      "dc": false,
-     "fp": "881cf17ce53d",
+     "fp": "5465bdcf05ad",
      "gate": {
       "ok": true,
-      "what": "injury report checked (9 listed)"
+      "what": "injury report checked (8 listed)"
      },
      "id": "nba:401910155",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-20T22:55:31+00:00",
+       "what": "injury report checked (8 listed)"
+      }
+     ],
      "match": "SA @ NO",
-     "news_at": "2026-12-20T21:35:22+00:00",
+     "news_at": "2026-12-20T22:55:31+00:00",
      "pick": "San Antonio Spurs",
      "price": "-436",
-     "price_at": "2026-12-20T22:11:59+00:00",
+     "price_at": "2026-12-20T22:54:47+00:00",
      "price_market": "moneyline",
      "price_ref": "35217286:0ML87739814_3",
      "side": "away",
@@ -19579,7 +19607,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T22:12:19+00:00",
+      "checked_at": "2026-12-20T22:55:31+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -19591,10 +19619,10 @@
       "match": "DET @ BOS",
       "pick": "Boston Celtics",
       "price": "-369",
-      "price_at": "2026-12-20T22:11:59+00:00",
+      "price_at": "2026-12-20T22:54:47+00:00",
       "price_market": "moneyline",
       "price_ref": "35217287:0ML87739815_1",
-      "prob_at": "2026-12-20T22:11:59+00:00",
+      "prob_at": "2026-12-20T22:54:47+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -19611,7 +19639,7 @@
      "match": "DET @ BOS",
      "pick": "Boston Celtics",
      "price": "-369",
-     "price_at": "2026-12-20T22:11:59+00:00",
+     "price_at": "2026-12-20T22:54:47+00:00",
      "price_market": "moneyline",
      "price_ref": "35217287:0ML87739815_1",
      "side": "home",
@@ -19626,7 +19654,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T22:12:19+00:00",
+      "checked_at": "2026-12-20T22:55:31+00:00",
       "conf": 96,
       "dc": false,
       "gate": {
@@ -19638,10 +19666,10 @@
       "match": "ILL @ MIZ",
       "pick": "Illinois Fighting Illini",
       "price": "-2900",
-      "price_at": "2026-12-20T22:11:59+00:00",
+      "price_at": "2026-12-20T22:54:47+00:00",
       "price_market": "moneyline",
       "price_ref": "35226763:0ML87762273_3",
-      "prob_at": "2026-12-20T22:11:59+00:00",
+      "prob_at": "2026-12-20T22:54:47+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -19658,7 +19686,7 @@
      "match": "ILL @ MIZ",
      "pick": "Illinois Fighting Illini",
      "price": "-2900",
-     "price_at": "2026-12-20T22:11:59+00:00",
+     "price_at": "2026-12-20T22:54:47+00:00",
      "price_market": "moneyline",
      "price_ref": "35226763:0ML87762273_3",
      "side": "away",
@@ -19673,7 +19701,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T22:12:19+00:00",
+      "checked_at": "2026-12-20T22:55:31+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -19685,10 +19713,10 @@
       "match": "SEA @ COL",
       "pick": "Colorado Avalanche",
       "price": "-395",
-      "price_at": "2026-12-20T22:11:59+00:00",
+      "price_at": "2026-12-20T22:54:47+00:00",
       "price_market": "moneyline",
       "price_ref": "35215234:0ML87735993_1",
-      "prob_at": "2026-12-20T22:11:59+00:00",
+      "prob_at": "2026-12-20T22:54:47+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed goalies (1 of 2)",
@@ -19707,7 +19735,7 @@
      "news_at": "2026-12-20T21:35:22+00:00",
      "pick": "Colorado Avalanche",
      "price": "-395",
-     "price_at": "2026-12-20T22:11:59+00:00",
+     "price_at": "2026-12-20T22:54:47+00:00",
      "price_market": "moneyline",
      "price_ref": "35215234:0ML87735993_1",
      "side": "home",
@@ -19715,21 +19743,23 @@
      "tip": "8:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nba"
+   ],
    "news": {
-    "nba": "2026-12-20T21:35:22+00:00",
+    "nba": "2026-12-20T22:55:31+00:00",
     "nfl": "2026-12-20T17:42:23+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-20T19:24:01+00:00",
     "best_ceiling": 1.878,
-    "checks": 84,
-    "last": "2026-12-20T22:12:19+00:00",
+    "checks": 85,
+    "last": "2026-12-20T22:55:31+00:00",
     "max_ready": 6,
     "reasons": {
      "awaiting confirmed XIs": 293,
-     "awaiting confirmed goalies (1 of 2)": 12,
-     "awaiting this game's price after its lineup/news change": 15,
+     "awaiting confirmed goalies (1 of 2)": 13,
+     "awaiting this game's price after its lineup/news change": 17,
      "injury report not fetched or game summary unverifiable": 3
     }
    }
