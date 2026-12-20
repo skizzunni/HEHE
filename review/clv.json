@@ -3,15 +3,15 @@
  "enough": true,
  "last": {
   "beat_close_pct": 55.0,
-  "brier_close": 0.191,
-  "brier_published": 0.1911,
+  "brier_close": 0.1908,
+  "brier_published": 0.191,
   "dates": [
    "2026-12-13",
    "2026-12-20"
   ],
-  "logloss_close": 0.5623,
-  "logloss_published": 0.5623,
-  "mean_clv_pts": -0.06,
+  "logloss_close": 0.5618,
+  "logloss_published": 0.5619,
+  "mean_clv_pts": -0.05,
   "n": 300
  },
  "market_is_model": true,
@@ -6958,6 +6958,15 @@
    "published": 0.75,
    "won": 1
   },
+  "epl:401878738": {
+   "call": false,
+   "close": 0.6699,
+   "clv": -2.01,
+   "day": "2026-12-20",
+   "league": "epl",
+   "published": 0.69,
+   "won": 1
+  },
   "epl:401878739": {
    "call": false,
    "close": 0.7459,
@@ -11154,6 +11163,15 @@
    "league": "ita",
    "published": 0.711,
    "record_excluded": "unpriced_or_unverifiable",
+   "won": 1
+  },
+  "ita:401874785": {
+   "call": false,
+   "close": 0.7524,
+   "clv": -1.76,
+   "day": "2026-12-20",
+   "league": "ita",
+   "published": 0.77,
    "won": 1
   },
   "ita:401874786": {
@@ -42561,5 +42579,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-20T15:57+00:00"
+ "updated": "2026-12-20T16:01+00:00"
 }
