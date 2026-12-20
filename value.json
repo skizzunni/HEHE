@@ -12879,6 +12879,29 @@
    "profit": 0.0044,
    "seen": "2026-12-20T01:12:29+00:00"
   },
+  "nba:401910153|{\"line\": 234.5, \"t\": \"over\"}|Kalshi": {
+   "dec": 2.0513,
+   "dk": "-110",
+   "ev": 0.0256,
+   "fair": 0.5,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401910153",
+   "kind": "single",
+   "league": "nba",
+   "market": "over",
+   "match": "SAC @ MIA",
+   "price": "+105",
+   "seen": "2026-12-20T01:17:58+00:00",
+   "side": "{\"line\": 234.5, \"t\": \"over\"}",
+   "spec": {
+    "line": 234.5,
+    "t": "over"
+   },
+   "start": "2026-12-20T23:00Z",
+   "team": "over 234.5",
+   "tip": "6:00 PM",
+   "venue": "Kalshi"
+  },
   "nba:401937079|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Atlanta Hawks\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
@@ -21410,6 +21433,28 @@
    "team": "Miami Dolphins",
    "tip": "1:00 PM",
    "venue": "FanDuel"
+  },
+  "nfl:401873133|sure": {
+   "id": "nfl:401873133",
+   "kind": "sure",
+   "league": "nfl",
+   "legs": [
+    {
+     "price": "+870",
+     "stake_share": 0.1031,
+     "team": "Miami Dolphins",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "-870",
+     "stake_share": 0.8969,
+     "team": "Green Bay Packers",
+     "venue": "Kalshi"
+    }
+   ],
+   "match": "MIA @ GB",
+   "profit": 0.0,
+   "seen": "2026-12-20T01:17:58+00:00"
   },
   "nfl:401873135|home|FanDuel": {
    "dec": 3.1,
