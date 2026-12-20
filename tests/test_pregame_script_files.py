@@ -18,5 +18,20 @@ class ScriptFilesTest(unittest.TestCase):
         self.assertEqual(got, ["sgp_long_v14.json", "ticket_script_v3.json"])
 
 
+class EarlyTicketPublishedTest(unittest.TestCase):
+    """Dec 20: the early NFL ticket (games before the 4:30 cut) is published and graded like ticket A."""
+    def test_current_and_names(self):
+        import tempfile
+        import publish_scripts
+        import grade_picks
+        d = tempfile.mkdtemp()
+        for n in ("ticket_script_early.json", "ticket_script_early_v2.json", "ticket_script.json"):
+            open(os.path.join(d, n), "w").write("[]")
+        cur = publish_scripts.current(d)
+        self.assertIn("ticket_script_early_v2.json", cur)
+        self.assertNotIn("ticket_script_early.json", cur)
+        self.assertEqual(grade_picks.NAMES["ticket_script_early.json"], "early ticket")
+
+
 if __name__ == "__main__":
     unittest.main()

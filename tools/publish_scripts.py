@@ -17,7 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 
-ORDER = ("ticket_script.json", "sgp_long.json", "combo_c.json", "ticket_script_v2.json", "ticket_script_big.json", "ticket_script_big_v2.json",
+ORDER = ("ticket_script.json", "sgp_long.json", "combo_c.json", "ticket_script_early.json", "ticket_script_v2.json", "ticket_script_big.json", "ticket_script_big_v2.json",
          "ticket_script_big_v3.json",
          # 2026-12-06: window tickets, each bet ~20 min before its games start
          "ticket_script_1pm.json", "ticket_script_1pm_v2.json", "ticket_script_4pm.json", "ticket_script_4pm_v2.json",
@@ -28,7 +28,7 @@ ORDER = ("ticket_script.json", "sgp_long.json", "combo_c.json", "ticket_script_v
          # 2026-12-04: the main script is now one leg per game across the slate (handicapped);
          # the old single-game build is saved as ticket_script_game*.json
          "ticket_script_game.json", "ticket_script_game_big.json", "ticket_script_game_all.json")
-NAMES = {"ticket_script.json": "Script ticket",
+NAMES = {"ticket_script_early.json": "Early ticket (games before 4:30 PM ET)", "ticket_script.json": "Script ticket",
          # rule 53 (Dec 17 hourly): slip C was sent in chat but never reached the Scripts tab or its record
          "combo_c.json": "Slip C, many-leg combo (Kalshi)",
          # rule 45 (Dec 11 night): the daily big-payout same-game slip, posted next to the ticket
