@@ -580,9 +580,11 @@ def combo_flags(legs, per=3):
             for k, v in n.items() if len(v) > per]
 
 
-def early_start_flags(legs, summary=_summary, cut=(16, 30)):
+def early_start_flags(legs, summary=_summary, cut=(16, 30), early=False, now=None):
     """Dec 19 hourly: a leg whose game starts before 4:30 PM ET is off every slip (build rule). Dec 18: the
-    midday draft put OTT ML on ticket A and CHI@OTT had started at 1 PM -- only the 3:35 build noticed."""
+    midday draft put OTT ML on ticket A and CHI@OTT had started at 1 PM -- only the 3:35 build noticed.
+    Dec 20 audit D: the early ticket (ticket_early*.json, user Dec 20) is made of exactly those games, so
+    every leg failed here; for it the check is only that the game has not started yet."""
     import datetime as dt
     from zoneinfo import ZoneInfo
     out, seen = [], {}
@@ -600,6 +602,10 @@ def early_start_flags(legs, summary=_summary, cut=(16, 30)):
         if not iso:
             continue
         t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+        if early:
+            if t <= (now or dt.datetime.now(dt.timezone.utc)):
+                out.append(f"started: {L.get('label')} -- game started {t.strftime('%I:%M %p').lstrip('0')} ET")
+            continue
         if (t.hour, t.minute) < cut:
             out.append(f"early start: {L.get('label')} -- game starts {t.strftime('%I:%M %p').lstrip('0')} ET, "
                        "before the 4:30 PM ET cut")
@@ -624,7 +630,7 @@ def gate(path, logs=prop_hits.ticket, summary=_summary, goalies=None):
     out += blowout_flags(legs, summary)
     out += nfl_flags(legs, summary)
     out += low_total_flags(legs, summary)
-    out += early_start_flags(legs, summary)
+    out += early_start_flags(legs, summary, early="early" in os.path.basename(path))
     out += questionable_case_flags(legs, summary)
     out += (goalies or (lambda legs, day: goalie_flags(legs, day, summary)))(legs, _day(path))
     out += total_hit_flags(legs, summary)

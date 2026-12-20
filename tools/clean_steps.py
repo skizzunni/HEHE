@@ -1,6 +1,6 @@
 """List the player-prop steps on one game that clear send_gate, so a slip B can be built from them.
 
-    python3 tools/clean_steps.py <lg> <espn_id> "<Away full name>" "<Home full name>" [--min -8000] [--max -500] [--save sgp_long_vN.json --legs 6]
+    python3 tools/clean_steps.py <lg> <espn_id> "<Away full name>" "<Home full name>" [--min -8000] [--max -500] [--save sgp_long_vN.json --legs 6] [--early]
 
 Dec 19 build: send_gate prints only the legs it flags, so finding five clean legs on one game meant
 guessing leg by leg; three games were tried and the slip went out after 4:00 PM. This tool gates
@@ -126,7 +126,8 @@ def main(argv):
         print("no X+ steps in the price window")
         return 1
     with tempfile.TemporaryDirectory() as d:
-        path = os.path.join(d, "sgp_clean_steps.json")
+        # --early: games before the 4:30 cut (the early ticket) -- send_gate then only checks they have not started
+        path = os.path.join(d, "sgp_early_clean_steps.json" if "--early" in argv else "sgp_clean_steps.json")
         with open(path, "w") as f:
             json.dump(legs, f)
         flags = send_gate.gate(path)

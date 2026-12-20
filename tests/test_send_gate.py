@@ -502,5 +502,18 @@ class OpposingBoardsTest(unittest.TestCase):
         self.assertEqual(G.opposing_boards_notes(legs[1:]), [])
 
 
+class EarlyTicketStartTest(unittest.TestCase):
+    def test_early_ticket_only_flags_started_games(self):
+        import datetime as dt
+        legs = [dict(lg="nfl", id="1", label="WSH ML"), dict(lg="nfl", id="2", label="DEN ML")]
+        dates = {"1": "2026-12-20T18:00Z", "2": "2026-12-20T21:25Z"}
+        sm = lambda lg, g: {"header": {"competitions": [{"date": dates[g]}]}}
+        now = dt.datetime(2026, 12, 20, 19, 0, tzinfo=dt.timezone.utc)
+        out = G.early_start_flags(legs, summary=sm, early=True, now=now)
+        self.assertEqual(len(out), 1)
+        self.assertTrue(out[0].startswith("started: WSH ML"))
+        self.assertEqual(len(G.early_start_flags(legs, summary=sm)), 2)    # ticket A: both before the cut
+
+
 if __name__ == "__main__":
     unittest.main()
