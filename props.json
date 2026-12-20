@@ -167088,11 +167088,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matvei Michkov",
   "p": 0.8472,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892970|n:morgan geekie|Shots on Goal|2+": {
   "aid": null,
@@ -167104,11 +167106,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Morgan Geekie",
   "p": 0.6694,
   "p_fair": null,
   "price": "-250",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892970|n:owen tippett|Shots on Goal|2+": {
   "aid": null,
@@ -167124,7 +167128,9 @@
   "p": 0.6993,
   "p_fair": null,
   "price": "-295",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401892970|n:tyson foerster|Shots on Goal|1+": {
   "aid": null,
@@ -167136,11 +167142,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tyson Foerster",
   "p": 0.8386,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892971|n:jake guentzel|Shots on Goal|2+": {
   "aid": null,
