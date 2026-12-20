@@ -107,6 +107,22 @@ def pick_slip(legs, n=6):
 VALUED = ("--min", "--max", "--save", "--legs")
 
 
+def why_none(flags):
+    """'blowout 70, SHORT 31, ...' -- the flag kinds that knocked the game's steps out, most first.
+    Dec 20 audit D: SA@NO printed '0 of 70 steps clear' and saved an empty slip; every step was off
+    because SA is a 10.5-point favourite (item 4 / rule 38), which the output never said."""
+    import collections
+    c = collections.Counter()
+    for f in flags:
+        if f.startswith("log:"):
+            k = next((w for w in ("SHORT", "THIN", "NO CUSHION", "AT THE EDGE", "not found") if w in f), "log")
+        else:
+            k = f.split(":")[0]
+        if k not in ("rule 23", "slip size"):
+            c[k] += 1
+    return ", ".join(f"{k} {n}" for k, n in c.most_common()) or "no flags read"
+
+
 def parse_args(argv):
     """(positionals, {option: value}). Dec 20 hourly: values of --save / --legs / --min were read as
     positionals, so options written before the game ('--legs 5 nba ...') shifted the league and id."""
@@ -159,6 +175,9 @@ def main(argv):
             print(f"## {L['player']}")
             last = L["player"]
         print(f"   {L['line_text']} {L['market']} {L['price']}")
+    if not ok:
+        print("why none: " + why_none(flags))
+        return 1
     if "--save" in opts:
         slip = [dict(L, why="clears send_gate (clean_steps); write the game reason before sending")
                 for L in pick_slip(ok, int(opts.get("--legs", 6)))]

@@ -63,6 +63,13 @@ class ParseArgsTest(unittest.TestCase):
         self.assertEqual(opts, {"--legs": "5", "--early": True, "--min": "-3000"})
 
 
+class WhyNoneTest(unittest.TestCase):
+    def test_counts_flag_kinds(self):
+        flags = ["blowout: A -- SA is favoured by 10.5", "blowout: B -- dog", "log: C points over 9.5 -- SHORT: x",
+                 "rule 23: 2 lines on one player (C)", "slip size: 70 legs"]
+        self.assertEqual(clean_steps.why_none(flags), "blowout 2, SHORT 1")
+
+
 class TeamOfTest(unittest.TestCase):
     def test_roster_names_plain(self):
         summary = {"header": {"competitions": [{"competitors": [{"team": {"id": "30", "abbreviation": "CHA"}}]}]}}
