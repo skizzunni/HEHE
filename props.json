@@ -3862,7 +3862,8 @@
   "p": 0.8547,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "ita:401875047|295476|Goalkeeper Saves|2+": {
   "aid": "295476",
@@ -85111,6 +85112,22 @@
   "status": "won",
   "value": 6.0
  },
+ "nba:401910149|n:aj dybantsa|Pts + Ast|15+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": -2.0,
+  "gid": "nba:401910149",
+  "imp": 0.9,
+  "label": "AJ Dybantsa: 15+ Pts + Ast",
+  "league": "nba",
+  "line": "15+",
+  "market": "Pts + Ast",
+  "name": "AJ Dybantsa",
+  "p": 0.8507,
+  "p_fair": 0.8823,
+  "price": "-900",
+  "status": "open"
+ },
  "nba:401910149|n:aj dybantsa|Pts + Reb + Ast|20+": {
   "aid": null,
   "date": "2026-12-20",
@@ -85998,6 +86015,22 @@
   "p": 0.8527,
   "p_fair": 0.8542,
   "price": "-1100",
+  "status": "open"
+ },
+ "nba:401910155|n:zion williamson|Assists|2+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": -3.8,
+  "gid": "nba:401910155",
+  "imp": 0.8824,
+  "label": "Zion Williamson: 2+ Assists",
+  "league": "nba",
+  "line": "2+",
+  "market": "Assists",
+  "name": "Zion Williamson",
+  "p": 0.8509,
+  "p_fair": 0.8486,
+  "price": "-750",
   "status": "open"
  },
  "nba:401910156|n:ausar thompson|Pts + Reb + Ast|20+": {

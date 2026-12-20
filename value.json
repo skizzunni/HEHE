@@ -12849,6 +12849,23 @@
    "tip": "9:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910150|home|FanDuel": {
+   "dec": 3.9,
+   "ev": 0.0208,
+   "fair": 0.2618,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910150",
+   "kind": "value",
+   "league": "nba",
+   "match": "HOU @ TOR",
+   "price": "+290",
+   "seen": "2026-12-20T18:53:09+00:00",
+   "side": "home",
+   "start": "2026-12-20T20:30Z",
+   "team": "Toronto Raptors",
+   "tip": "3:30 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910150|{\"line\": 221.5, \"t\": \"under\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
@@ -33691,6 +33708,26 @@
    "prob": 0.3312,
    "seen": "2026-12-19T08:47:53+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910150:home": {
+   "ev": 0.021,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0208,
+     "fair": 0.2618,
+     "id": "nba:401910150",
+     "price": "+290",
+     "side": "home",
+     "spec": null,
+     "team": "Toronto Raptors"
+    }
+   ],
+   "payout": 3.9,
+   "prob": 0.2618,
+   "seen": "2026-12-20T18:53:09+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
