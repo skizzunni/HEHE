@@ -583,8 +583,9 @@ def combo_flags(legs, per=3):
 def early_start_flags(legs, summary=_summary, cut=(16, 30), early=False, now=None):
     """Dec 19 hourly: a leg whose game starts before 4:30 PM ET is off every slip (build rule). Dec 18: the
     midday draft put OTT ML on ticket A and CHI@OTT had started at 1 PM -- only the 3:35 build noticed.
-    Dec 20 audit D: the early ticket (ticket_early*.json, user Dec 20) is made of exactly those games, so
-    every leg failed here; for it the check is only that the game has not started yet."""
+    Dec 20 audit D: the early ticket (ticket_script_early*.json, user Dec 20) is made of exactly those games, so
+    every leg failed here; for it the check is that the game has not started yet. Dec 20 hourly: and that it
+    IS an early game -- an evening leg on the early ticket would be sent hours before its injury report."""
     import datetime as dt
     from zoneinfo import ZoneInfo
     out, seen = [], {}
@@ -605,6 +606,9 @@ def early_start_flags(legs, summary=_summary, cut=(16, 30), early=False, now=Non
         if early:
             if t <= (now or dt.datetime.now(dt.timezone.utc)):
                 out.append(f"started: {L.get('label')} -- game started {t.strftime('%I:%M %p').lstrip('0')} ET")
+            elif (t.hour, t.minute) >= cut:
+                out.append(f"late game: {L.get('label')} -- starts {t.strftime('%I:%M %p').lstrip('0')} ET, after the "
+                           "4:30 PM ET cut: it belongs on ticket A, not the early ticket")
             continue
         if (t.hour, t.minute) < cut:
             out.append(f"early start: {L.get('label')} -- game starts {t.strftime('%I:%M %p').lstrip('0')} ET, "

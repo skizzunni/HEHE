@@ -514,6 +514,15 @@ class EarlyTicketStartTest(unittest.TestCase):
         self.assertTrue(out[0].startswith("started: WSH ML"))
         self.assertEqual(len(G.early_start_flags(legs, summary=sm)), 2)    # ticket A: both before the cut
 
+    def test_early_ticket_flags_evening_game(self):
+        import datetime as dt
+        legs = [dict(lg="nba", id="3", label="BOS ML")]
+        sm = lambda lg, g: {"header": {"competitions": [{"date": "2026-12-21T00:00Z"}]}}    # 7:00 PM ET
+        now = dt.datetime(2026, 12, 20, 16, 0, tzinfo=dt.timezone.utc)
+        out = G.early_start_flags(legs, summary=sm, early=True, now=now)
+        self.assertEqual(len(out), 1)
+        self.assertTrue(out[0].startswith("late game: BOS ML"))
+
 
 class NearEvenUnderTest(unittest.TestCase):
     def test_note_on_near_even_under_only(self):
