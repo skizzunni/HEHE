@@ -750,5 +750,14 @@ class LatestVersionsTest(unittest.TestCase):
                                                  "d/combo_c.json"])
 
 
+class KalshiNoMarginLegTest(unittest.TestCase):
+    """Dec 20: the user's Kalshi combo saved 'No HOU win by over 6.5' as JAX +6.5 -- a 7-point HOU win loses it."""
+    def test_no_win_by_over_is_dog_plus(self):
+        p = dict(kind="spread", team="JAX", line=6.5)
+        self.assertEqual(G.grade(p, {"HOU": 27, "JAX": 20}, True), "lost")
+        self.assertEqual(G.grade(p, {"HOU": 26, "JAX": 20}, True), "won")
+        self.assertEqual(G.grade(dict(kind="spread", team="GB", line=-6.5), {"GB": 27, "MIA": 20}, True), "won")
+
+
 if __name__ == "__main__":
     unittest.main()
