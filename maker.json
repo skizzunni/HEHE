@@ -441,6 +441,7 @@
    "cost": 0.793,
    "edge": 0.0156,
    "fair": 0.8053,
+   "fill": "touch",
    "id": "ncaaf:401935634",
    "label": "South Dakota State Jackrabbits",
    "league": "ncaaf",
@@ -453,8 +454,9 @@
     "team": "South Dakota State Jackrabbits"
    },
    "start": "2026-12-19T21:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC19SDAKSDST-SDST"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC19SDAKSDST-SDST",
+   "won": 1
   },
   "KXNCAAFGAME-26DEC19SFAMTST-MTST|YES": {
    "ask": 0.71,
@@ -6641,6 +6643,7 @@
    "cost": 0.5044,
    "edge": 0.0157,
    "fair": 0.5123,
+   "fill": "strict",
    "id": "ncaaf:401935634",
    "label": "South Dakota Coyotes +11.5",
    "league": "ncaaf",
@@ -6654,8 +6657,9 @@
     "team": "South Dakota Coyotes"
    },
    "start": "2026-12-19T21:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC19SDAKSDST-SDST12"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC19SDAKSDST-SDST12",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC19SFAMTST-MTST9|YES": {
    "ask": 0.51,
