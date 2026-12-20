@@ -781,7 +781,8 @@
   "p": 0.8547,
   "p_fair": null,
   "price": "-1400",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "esp:401882769|191360|Goalkeeper Saves|3+": {
   "aid": "191360",
@@ -2907,7 +2908,8 @@
   "p": 0.8563,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "ita:401874779|295476|Goalkeeper Saves|2+": {
   "aid": "295476",
@@ -85702,6 +85704,22 @@
   "price": "-950",
   "status": "open"
  },
+ "nba:401910152|n:evan mobley|Pts + Reb + Ast|20+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": -2.0,
+  "gid": "nba:401910152",
+  "imp": 0.9091,
+  "label": "Evan Mobley: 20+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "20+",
+  "market": "Pts + Reb + Ast",
+  "name": "Evan Mobley",
+  "p": 0.8457,
+  "p_fair": 0.8908,
+  "price": "-1000",
+  "status": "open"
+ },
  "nba:401910152|n:evan mobley|Rebounds|4+": {
   "aid": null,
   "date": "2026-12-20",
@@ -85827,6 +85845,22 @@
   "p": 0.8467,
   "p_fair": 0.8399,
   "price": "-720",
+  "status": "open"
+ },
+ "nba:401910153|n:deandre hunter|Pts + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": null,
+  "gid": "nba:401910153",
+  "imp": 0.9,
+  "label": "De'Andre Hunter: 10+ Pts + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Ast",
+  "name": "De'Andre Hunter",
+  "p": 0.8507,
+  "p_fair": null,
+  "price": "-900",
   "status": "open"
  },
  "nba:401910153|n:domantas sabonis|Pts + Ast|10+": {
@@ -116790,11 +116824,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Derrick Henry",
   "p": 0.4786,
   "p_fair": null,
   "price": "-135",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873128|n:dk metcalf|Receiving Yards|20+": {
   "aid": null,
@@ -116806,11 +116842,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "DK Metcalf",
   "p": 0.8489,
   "p_fair": 0.8067,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 67.0
  },
  "nfl:401873128|n:jakobi lane|Receptions|1+": {
   "aid": null,
@@ -116822,11 +116860,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Ja'Kobi Lane",
   "p": 0.8529,
   "p_fair": 0.8133,
   "price": "-580",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nfl:401873128|n:jaylen warren|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -116838,11 +116878,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Jaylen Warren",
   "p": 0.3994,
   "p_fair": null,
   "price": "+105",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873128|n:justice hill|Receptions|2+": {
   "aid": null,
@@ -116854,11 +116896,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Justice Hill",
   "p": 0.8,
   "p_fair": 0.7741,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nfl:401873128|n:michael pittman|Receptions|1+": {
   "aid": null,
@@ -116870,11 +116914,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Michael Pittman Jr.",
   "p": 0.7778,
   "p_fair": 0.747,
   "price": "-350",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873128|n:pat freiermuth|Receiving Yards|10+": {
   "aid": null,
@@ -116886,11 +116932,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Pat Freiermuth",
   "p": 0.8489,
   "p_fair": 0.8295,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 42.0
  },
  "nfl:401873128|n:pat freiermuth|Receiving Yards|15+": {
   "aid": null,
@@ -116902,11 +116950,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Pat Freiermuth",
   "p": 0.7724,
   "p_fair": 0.7586,
   "price": "-380",
-  "status": "open"
+  "status": "won",
+  "value": 42.0
  },
  "nfl:401873128|n:pat freiermuth|Receptions|2+": {
   "aid": null,
@@ -116918,11 +116968,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Pat Freiermuth",
   "p": 0.8462,
   "p_fair": 0.8146,
   "price": "-550",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873129|n:chase brown|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -167581,6 +167633,22 @@
   "price": "-395",
   "status": "open"
  },
+ "nhl:401892974|n:connor brown|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": null,
+  "gid": "nhl:401892974",
+  "imp": 0.8947,
+  "label": "Connor Brown: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Connor Brown",
+  "p": 0.8386,
+  "p_fair": null,
+  "price": "-850",
+  "status": "open"
+ },
  "nhl:401892974|n:jonathan marchessault|Shots on Goal|1+": {
   "aid": null,
   "date": "2026-12-20",
@@ -167753,6 +167821,22 @@
   "p": 0.8549,
   "p_fair": null,
   "price": "-1050",
+  "status": "open"
+ },
+ "nhl:401892976|n:mikael granlund|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": null,
+  "gid": "nhl:401892976",
+  "imp": 0.8864,
+  "label": "Mikael Granlund: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Mikael Granlund",
+  "p": 0.8307,
+  "p_fair": null,
+  "price": "-780",
   "status": "open"
  },
  "nhl:401892977|n:artturi lehkonen|Shots on Goal|2+": {

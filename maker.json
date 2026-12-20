@@ -26750,7 +26750,7 @@
     "team": "Pittsburgh Steelers"
    },
    "start": "2026-12-20T18:00Z",
-   "status": "open",
+   "status": "void",
    "ticker": "KXNFLGAME-26DEC20BALPIT-PIT"
   },
   "KXNFLGAME-26DEC20CINCAR-CIN|YES": {
@@ -29139,6 +29139,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "strict",
    "id": "nfl:401873128",
    "label": "Pittsburgh Steelers -2.5",
    "league": "nfl",
@@ -29152,8 +29153,9 @@
     "team": "Pittsburgh Steelers"
    },
    "start": "2026-12-20T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC20BALPIT-PIT3"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC20BALPIT-PIT3",
+   "won": 0
   },
   "KXNFLSPREAD-26DEC20CINCAR-CIN4|NO": {
    "ask": 0.52,
@@ -31906,6 +31908,7 @@
    "cost": 0.5044,
    "edge": 0.0183,
    "fair": 0.5136,
+   "fill": "touch",
    "id": "nfl:401873128",
    "label": "over 38.5",
    "league": "nfl",
@@ -31918,8 +31921,9 @@
     "t": "over"
    },
    "start": "2026-12-20T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC20BALPIT-39"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC20BALPIT-39",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC20BALPIT-40|NO": {
    "ask": 0.51,
@@ -31927,6 +31931,7 @@
    "cost": 0.5044,
    "edge": 0.0161,
    "fair": 0.5125,
+   "fill": "strict",
    "id": "nfl:401873128",
    "label": "under 39.5",
    "league": "nfl",
@@ -31939,8 +31944,9 @@
     "t": "under"
    },
    "start": "2026-12-20T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC20BALPIT-40"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC20BALPIT-40",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC20BALPIT-40|YES": {
    "ask": 0.52,
@@ -31948,6 +31954,7 @@
    "cost": 0.5044,
    "edge": 0.0116,
    "fair": 0.5103,
+   "fill": "strict",
    "id": "nfl:401873128",
    "label": "over 39.5",
    "league": "nfl",
@@ -31960,8 +31967,9 @@
     "t": "over"
    },
    "start": "2026-12-20T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC20BALPIT-40"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC20BALPIT-40",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC20BALPIT-41|NO": {
    "ask": 0.52,
@@ -31969,6 +31977,7 @@
    "cost": 0.5144,
    "edge": 0.0008,
    "fair": 0.5148,
+   "fill": "strict",
    "id": "nfl:401873128",
    "label": "under 40.5",
    "league": "nfl",
@@ -31981,8 +31990,9 @@
     "t": "under"
    },
    "start": "2026-12-20T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC20BALPIT-41"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC20BALPIT-41",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC20CLENYG-41|YES": {
    "ask": 0.52,
