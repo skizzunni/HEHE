@@ -12840,6 +12840,45 @@
    "tip": "9:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910153|away|FanDuel": {
+   "dec": 6.7,
+   "ev": 0.141,
+   "fair": 0.1703,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910153",
+   "kind": "suspect",
+   "league": "nba",
+   "match": "SAC @ MIA",
+   "price": "+570",
+   "seen": "2026-12-20T01:12:29+00:00",
+   "side": "away",
+   "start": "2026-12-20T23:00Z",
+   "team": "Sacramento Kings",
+   "tip": "6:00 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401910153|sure": {
+   "id": "nba:401910153",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "+570",
+     "stake_share": 0.1499,
+     "team": "Sacramento Kings",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "-551",
+     "stake_share": 0.8501,
+     "team": "Miami Heat",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "SAC @ MIA",
+   "profit": 0.0044,
+   "seen": "2026-12-20T01:12:29+00:00"
+  },
   "nba:401937079|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Atlanta Hawks\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
