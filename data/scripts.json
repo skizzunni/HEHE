@@ -1,314 +1,63 @@
 {
- "day": "12-19",
- "built": "2026-12-20 04:55 UTC",
+ "day": "12-20",
+ "built": "2026-12-20 16:33 UTC",
  "tickets": [
   {
-   "name": "Slip C, many-leg combo (Kalshi)",
-   "game": "POR @ CHA, Sat 6:00 PM ET, CHI @ DAL, Sat 8:00 PM ET, LAL @ DEN, Sat 9:00 PM ET",
-   "pays": "?",
-   "legs": [
-    {
-     "label": "Walker Kessler: 6+ Rebounds",
-     "price": "",
-     "result": "won",
-     "note": "had 13 in 35 min"
-    },
-    {
-     "label": "Donovan Clingan: 6+ Rebounds",
-     "price": "",
-     "result": "won",
-     "note": "had 10 in 31 min"
-    },
-    {
-     "label": "Ja Morant: 10+ Points",
-     "price": "",
-     "result": "won",
-     "note": "had 31 in 39 min"
-    },
-    {
-     "label": "Austin Reaves: 15+ Points",
-     "price": "",
-     "result": "won",
-     "note": "had 27 in 36 min"
-    },
-    {
-     "label": "Nikola Jokic: 15+ Points",
-     "price": "",
-     "result": "won",
-     "note": "had 18 in 37 min"
-    },
-    {
-     "label": "Cooper Flagg: 15+ Points",
-     "price": "",
-     "result": "won",
-     "note": "had 48 in 33 min"
-    }
-   ],
-   "result": "cashed",
-   "starts": "2026-12-19T23:00Z",
-   "split": "LAL 2, POR 2, DEN 1, DAL 1",
-   "src": [
-    {
-     "lg": "nba",
-     "id": "401910148",
-     "kind": "prop",
-     "player": "Walker Kessler",
-     "team": "LAL",
-     "market": "Rebounds",
-     "line": 5.5,
-     "side": "over",
-     "line_text": "6+",
-     "label": "Walker Kessler: 6+ Rebounds"
-    },
-    {
-     "lg": "nba",
-     "id": "401910145",
-     "kind": "prop",
-     "player": "Donovan Clingan",
-     "team": "POR",
-     "market": "Rebounds",
-     "line": 5.5,
-     "side": "over",
-     "line_text": "6+",
-     "label": "Donovan Clingan: 6+ Rebounds"
-    },
-    {
-     "lg": "nba",
-     "id": "401910145",
-     "kind": "prop",
-     "player": "Ja Morant",
-     "team": "POR",
-     "market": "Points",
-     "line": 9.5,
-     "side": "over",
-     "line_text": "10+",
-     "label": "Ja Morant: 10+ Points"
-    },
-    {
-     "lg": "nba",
-     "id": "401910148",
-     "kind": "prop",
-     "player": "Austin Reaves",
-     "team": "LAL",
-     "market": "Points",
-     "line": 14.5,
-     "side": "over",
-     "line_text": "15+",
-     "label": "Austin Reaves: 15+ Points"
-    },
-    {
-     "lg": "nba",
-     "id": "401910148",
-     "kind": "prop",
-     "player": "Nikola Jokic",
-     "team": "DEN",
-     "market": "Points",
-     "line": 14.5,
-     "side": "over",
-     "line_text": "15+",
-     "label": "Nikola Jokic: 15+ Points"
-    },
-    {
-     "lg": "nba",
-     "id": "401910147",
-     "kind": "prop",
-     "player": "Cooper Flagg",
-     "team": "DAL",
-     "market": "Points",
-     "line": 14.5,
-     "side": "over",
-     "line_text": "15+",
-     "label": "Cooper Flagg: 15+ Points"
-    }
-   ]
-  },
-  {
-   "name": "Script ticket, rebuilt",
-   "game": "POR @ CHA, Sat 6:00 PM ET, SEA @ PHI, Sat 5:00 PM ET",
+   "name": "Early ticket (games before 4:30 PM ET)",
+   "game": "ATL @ WSH, Sun 1:00 PM ET, DEN @ LV, Sun 4:25 PM ET",
    "pays": "1.8",
    "legs": [
     {
-     "label": "Seattle Seahawks ML",
-     "price": "-820",
-     "result": "won",
-     "note": "PHI 17, SEA 25",
-     "why": "PHI offense without WR Cooper and TE Goedert (team total 13.5); PHI 2-5 at home"
+     "label": "Washington Commanders ML",
+     "price": "-290",
+     "result": "",
+     "note": "",
+     "why": "ATL without starting QB Michael Penix Jr. (IR, NEW); ATL 3-10 scoring 18.5 a game; WSH allows 100.9 rush yards a game",
+     "watch": {
+      "where": "Fox",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873127/falcons-commanders"
+     }
     },
     {
-     "label": "Portland Trail Blazers ML",
-     "price": "-166",
-     "result": "won",
-     "note": "CHA 108, POR 119",
-     "why": "CHA on a back-to-back (beat OKC last night) while POR had a day off; CHA without Knueppel, Hall and Steinbach; POR 9-5 on the road"
+     "label": "Denver Broncos ML",
+     "price": "-300",
+     "result": "",
+     "note": "",
+     "why": "LV defense allows 29.3 points and 140.8 rush yards a game; DEN allows 20.7; DEN 10-3",
+     "watch": {
+      "where": "CBS",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873137/broncos-raiders",
+      "free": true
+     }
     }
    ],
-   "result": "cashed",
-   "starts": "2026-12-19T22:00Z",
-   "split": "SEA 1, POR 1",
+   "result": "open",
+   "starts": "2026-12-20T18:00Z",
+   "split": "WSH 1, DEN 1",
    "src": [
     {
      "lg": "nfl",
-     "id": "401873125",
+     "id": "401873127",
      "kind": "ml",
-     "team": "SEA",
+     "team": "WSH",
      "market": "moneyline",
-     "price": "-820",
-     "label": "Seattle Seahawks ML -820",
-     "why": "PHI offense without WR Cooper and TE Goedert (team total 13.5); PHI 2-5 at home"
+     "price": "-290",
+     "label": "Washington Commanders ML -290",
+     "why": "ATL without starting QB Michael Penix Jr. (IR, NEW); ATL 3-10 scoring 18.5 a game; WSH allows 100.9 rush yards a game"
     },
     {
-     "lg": "nba",
-     "id": "401910145",
+     "lg": "nfl",
+     "id": "401873137",
      "kind": "ml",
-     "team": "POR",
+     "team": "DEN",
      "market": "moneyline",
-     "price": "-166",
-     "label": "Portland Trail Blazers ML -166",
-     "why": "CHA on a back-to-back (beat OKC last night) while POR had a day off; CHA without Knueppel, Hall and Steinbach; POR 9-5 on the road"
+     "price": "-300",
+     "label": "Denver Broncos ML -300",
+     "why": "LV defense allows 29.3 points and 140.8 rush yards a game; DEN allows 20.7; DEN 10-3"
     }
    ],
-   "gambly": "https://gambly.com/share-bet/zsSwatraz0iEXYlX9RYDRw",
-   "gambly_at": "2026-12-19 20:39 UTC"
-  },
-  {
-   "name": "Big-payout same-game slip (long shot), rebuilt (v6)",
-   "game": "POR @ CHA, Sat 6:00 PM ET",
-   "pays": "1.5",
-   "legs": [
-    {
-     "label": "Deni Avdija: 30+ Pts + Reb + Ast",
-     "price": "-700",
-     "result": "won",
-     "note": "had 37 in 40 min",
-     "why": "POR's main creator with Lillard, Sharpe and Holiday's status in doubt"
-    },
-    {
-     "label": "Ja Morant: 15+ Pts + Reb",
-     "price": "-1400",
-     "result": "won",
-     "note": "had 34 in 39 min",
-     "why": "starter's usage with the guards out"
-    },
-    {
-     "label": "Donovan Clingan: 15+ Pts + Reb + Ast",
-     "price": "-1200",
-     "result": "won",
-     "note": "had 15 in 31 min",
-     "why": "boards vs a CHA front line missing Steinbach and Hall"
-    },
-    {
-     "label": "Toumani Camara: 10+ Pts + Reb + Ast",
-     "price": "-5000",
-     "result": "won",
-     "note": "had 28 in 39 min",
-     "why": "starter minutes"
-    },
-    {
-     "label": "Grayson Allen: 10+ Pts + Ast",
-     "price": "-1000",
-     "result": "won",
-     "note": "had 10 in 39 min",
-     "why": "starter minutes"
-    },
-    {
-     "label": "Moussa Diabat\u00e9: 10+ Pts + Reb + Ast",
-     "price": "-6000",
-     "result": "won",
-     "note": "had 18 in 36 min",
-     "why": "CHA's starting big with the front line thin"
-    }
-   ],
-   "result": "cashed",
-   "starts": "2026-12-19T23:00Z",
-   "split": "POR 4, CHA 2",
-   "src": [
-    {
-     "lg": "nba",
-     "id": "401910145",
-     "kind": "prop",
-     "player": "Deni Avdija",
-     "team": "POR",
-     "market": "Pts + Reb + Ast",
-     "line": 29.5,
-     "side": "over",
-     "line_text": "30+",
-     "price": "-700",
-     "label": "Deni Avdija: 30+ Pts + Reb + Ast -700",
-     "why": "POR's main creator with Lillard, Sharpe and Holiday's status in doubt"
-    },
-    {
-     "lg": "nba",
-     "id": "401910145",
-     "kind": "prop",
-     "player": "Ja Morant",
-     "team": "POR",
-     "market": "Pts + Reb",
-     "line": 14.5,
-     "side": "over",
-     "line_text": "15+",
-     "price": "-1400",
-     "label": "Ja Morant: 15+ Pts + Reb -1400",
-     "why": "starter's usage with the guards out"
-    },
-    {
-     "lg": "nba",
-     "id": "401910145",
-     "kind": "prop",
-     "player": "Donovan Clingan",
-     "team": "POR",
-     "market": "Pts + Reb + Ast",
-     "line": 14.5,
-     "side": "over",
-     "line_text": "15+",
-     "price": "-1200",
-     "label": "Donovan Clingan: 15+ Pts + Reb + Ast -1200",
-     "why": "boards vs a CHA front line missing Steinbach and Hall"
-    },
-    {
-     "lg": "nba",
-     "id": "401910145",
-     "kind": "prop",
-     "player": "Toumani Camara",
-     "team": "POR",
-     "market": "Pts + Reb + Ast",
-     "line": 9.5,
-     "side": "over",
-     "line_text": "10+",
-     "price": "-5000",
-     "label": "Toumani Camara: 10+ Pts + Reb + Ast -5000",
-     "why": "starter minutes"
-    },
-    {
-     "lg": "nba",
-     "id": "401910145",
-     "kind": "prop",
-     "player": "Grayson Allen",
-     "team": "CHA",
-     "market": "Pts + Ast",
-     "line": 9.5,
-     "side": "over",
-     "line_text": "10+",
-     "price": "-1000",
-     "label": "Grayson Allen: 10+ Pts + Ast -1000",
-     "why": "starter minutes"
-    },
-    {
-     "lg": "nba",
-     "id": "401910145",
-     "kind": "prop",
-     "player": "Moussa Diabat\u00e9",
-     "team": "CHA",
-     "market": "Pts + Reb + Ast",
-     "line": 9.5,
-     "side": "over",
-     "line_text": "10+",
-     "price": "-6000",
-     "label": "Moussa Diabat\u00e9: 10+ Pts + Reb + Ast -6000",
-     "why": "CHA's starting big with the front line thin"
-    }
-   ],
-   "gambly": "https://gambly.com/share-bet/9eRa7Qwn7E2nlTpaPCKGHw",
-   "gambly_at": "2026-12-19 20:46 UTC"
+   "gambly": "https://gambly.com/share-bet/e7xLr2u5m0i4m8xCResoyA",
+   "gambly_at": "2026-12-20 16:33 UTC"
   }
  ],
  "record": [

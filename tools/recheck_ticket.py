@@ -428,6 +428,8 @@ def unsubmitted(rep, mmdd, legs, rows):
     SUBMITTED for the day: their players' statuses are not in yet, so 'no
     leg affected' would be false comfort (2026-11-24)."""
     ids = {str(L.get("id")) for L in legs if L.get("lg") == "nba"}
+    if not ids:
+        return []     # Dec 20 early ticket (NFL only): printed 'Atlanta Hawks: report NOT YET SUBMITTED'
     names = {n for r in rows or [] if str(r.get("id")) in ids for n in (r.get("home_name"), r.get("away_name")) if n}
     if ids and rows and not names:
         return []     # Dec 16 audit D: games not on this slate listed every team that had not filed (CLE, SA)

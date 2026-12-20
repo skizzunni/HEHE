@@ -769,5 +769,12 @@ class StarOutMlTest(unittest.TestCase):
         self.assertIn("Dec 7 Mitchell", out["KAT 8+ reb"])
 
 
+class NoNbaLegsUnsubmittedTest(unittest.TestCase):
+    def test_nfl_only_ticket_lists_no_nba_team(self):
+        rep = {"not_submitted": [("12/20/2026", "x", "Atlanta Hawks")]}
+        legs = [dict(lg="nfl", id="401873127")]
+        self.assertEqual(R.unsubmitted(rep, "12/20/2026", legs, [dict(id="401873127")]), [])
+
+
 if __name__ == "__main__":
     unittest.main()
