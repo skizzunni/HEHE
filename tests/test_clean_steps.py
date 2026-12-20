@@ -56,6 +56,13 @@ class PickSlipBoardsTest(unittest.TestCase):
         self.assertEqual([L["player"] for L in clean_steps.pick_slip(legs)], ["A", "C"])
 
 
+class ParseArgsTest(unittest.TestCase):
+    def test_options_anywhere(self):
+        args, opts = clean_steps.parse_args(["x", "--legs", "5", "nba", "1", "A B", "C D", "--early", "--min", "-3000"])
+        self.assertEqual(args, ["nba", "1", "A B", "C D"])
+        self.assertEqual(opts, {"--legs": "5", "--early": True, "--min": "-3000"})
+
+
 class TeamOfTest(unittest.TestCase):
     def test_roster_names_plain(self):
         summary = {"header": {"competitions": [{"competitors": [{"team": {"id": "30", "abbreviation": "CHA"}}]}]}}

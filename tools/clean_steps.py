@@ -104,9 +104,29 @@ def pick_slip(legs, n=6):
     return out[:n]
 
 
+VALUED = ("--min", "--max", "--save", "--legs")
+
+
+def parse_args(argv):
+    """(positionals, {option: value}). Dec 20 hourly: values of --save / --legs / --min were read as
+    positionals, so options written before the game ('--legs 5 nba ...') shifted the league and id."""
+    args, opts, i = [], {}, 1
+    while i < len(argv):
+        a = argv[i]
+        if a in VALUED and i + 1 < len(argv):
+            opts[a] = argv[i + 1]
+            i += 2
+            continue
+        if a.startswith("--"):
+            opts[a] = True
+        else:
+            args.append(a)
+        i += 1
+    return args, opts
+
+
 def main(argv):
-    args = [a for a in argv[1:] if not a.startswith("--")]
-    opts = dict(zip(argv[1:], argv[2:]))
+    args, opts = parse_args(argv)
     if len(args) < 4:
         print(__doc__)
         return 2
