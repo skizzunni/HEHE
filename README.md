@@ -5416,6 +5416,11 @@ which fits the price-blind result above. Not adopted; the study keeps re-running
 archive grows. The lead left to test is news that lands after the line was read
 (late scratches, goalie confirmations), not the report itself.
 
+Re-run 2026-12-20 on 585 graded games: opponent more Out 85/115 (74% vs 66% stated, z about +1.8)
+then 74/103 (72% vs 65%, z about +1.5); own side more Out 69% vs 64% then 59% vs 62%; even 61% vs
+63% both halves. The opponent-more-Out lean is back above stated in both halves, but under the z 2.8
+bar in each. Still not adopted; on watch, and a NEW opponent absence stays a stated reason only.
+
 ## Strategy lab, overnight 2026-11-23: three families tested, nothing adopted
 
 The user asked for every strategy to be tried. Each one was tested only on information known
