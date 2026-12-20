@@ -381,6 +381,18 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-20 early ticket: WSH ML -290 lost 21-22 (ATL)
+- What we said: ATL without starting QB Penix (IR); ATL 3-10, 18.5 a game; WSH allows 100.9 rush yards.
+- What happened: backup Andy Dalton threw for 297 and ATL out-gained WSH 400-277. WSH led 21-14 at 8:44 of the 4th (one TD a 57-yard fumble return), then ATL scored with 0:25 left and went for two: 22-21.
+- What broke: the "QB out" case assumed a big drop to the backup; Dalton is a veteran starter-level backup, and WSH's own offense managed 277 yards. A WSH lead built on a defensive TD hid an even game.
+- What changes: a QB-out reason names the backup and his record as a starter; a veteran backup (multi-season starter) is not a reason alone -- it needs a second fact (yards per play, the other side's offense).
+
+### 2026-12-20 user's Kalshi combo: CIN +3.5 lost 20-45 (CAR); CLE +3.5 lost 13-21 (NYG)
+- What we said: CIN +3.5 -- CAR without Waller, Lloyd and Franks (NEW); CIN 9-4. CLE +3.5 -- game priced near a field goal.
+- What happened: CAR out-gained CIN 500-369 (Bryce Young 347 passing) and led 31-13 at half. NYG ran for 163 and scored 14 in the 4th; CLE had 3 turnovers to none.
+- What broke: CIN's case was CAR's absences, but CAR's offense was whole (Young, Hubbard, Metchie); CIN's defense allowed 500. CLE was without its QB Watson -- a NEW out on the side we backed -- and the +3.5 leg was kept anyway.
+- What changes: a "+points" leg is checked like a moneyline -- the side we back must not have a NEW QB out (CLE did), and the opponent's absences must touch its offense if the reason is points.
+
 ### 2026-12-18, slip B (NY@WSH, 5 legs): New York Knicks ML -350 lost 105-108
 - **What we said:** Knicks control: NY 8-6 on the road, WSH 4-8 at home; at 6:40 Anthony Davis was ruled Out and the price moved -255 -> -350.
 - **What happened:** WSH won 108-105 without Davis. The four props all cleared (Towns 15 reb, Anunoby 10 pts + 2 ast, Trae Young 25 P+R+A, Dybantsa 6 reb). NY turned it over 16 times to 11, and played with Shamet, Clarkson, McBride and Diawara out on the second night of a back-to-back.
@@ -1290,6 +1302,7 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-20 14:57 ET rule 57 recheck: DEN ML -300 steady (-295), no new DEN outs (Cooper, Gargiulo already known); no action.
 - 2026-12-20 15:35 ET build sent: A NJ ML -170 + MIA ML -700 (gambly -o6amlsDKkWekDBC9-4-ew); B DET@BOS 6 combo steps (clean_steps, gambly KBygIzk-y0ixnpmgsP13yg); C 5 legs (mega_combo --max 30 filtered by send_gate; first pass left only 3 clean). clean_steps --save writes to the cwd, not the slate folder -- moved by hand.
 - 2026-12-20 15:55 ET hourly: clean_steps --save now writes a bare name into today's slate folder (+test). Live: user combo GB won; CIN leg lost (20-45), CLE behind late. Board sweep 30-7, 35 open.
+- 2026-12-20 16:55 ET hourly: post-mortems written -- early ticket WSH ML lost 21-22 (Dalton TD + 2-pt at 0:25); user combo CIN +3.5 (20-45) and CLE +3.5 (13-21, CLE QB out on our side). Board sweep 34-11, 27 open.
 - 2026-12-20 01:25 ET audit C (slate pre-work): work/slate_dec20/hcap.md -- early window WSH -260 (ATL QB Penix NEW out) and DEN -300 @ LV (4:25, LV 1-5 home) lead; HOU (WEAK AT HOME), TB (WEAK AT HOME), NYJ (WEAK ON ROAD) off; COL/DAL/TB/LA NHL off by rule 21. Note: 4:25 games also miss the 4:30 cut, so they belong on the early ticket.
 - 2026-12-20 02:25 ET audit D (tool reliability): send_gate's early-start check failed every leg of today's early ticket (all 1:00-4:25 games); files named *early* now only flag a game that has already started; clean_steps --early for those games. Test.
 - 2026-12-20 02:25 ET audit B (ledger): favourites by start time (1,260, split Nov 11) -- NFL early kickoffs win at their price both halves (no edge, no penalty, so the early ticket needs its own game cases); NHL afternoon favourites ahead both halves on 38 (watch). README row.
