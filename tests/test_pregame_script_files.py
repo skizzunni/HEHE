@@ -46,5 +46,12 @@ class EarlyTicketNewestVersionTest(unittest.TestCase):
         self.assertIn("ticket_script_v2.json", got)
 
 
+class TodayFolderTest(unittest.TestCase):
+    def test_default_folder_is_today(self):
+        import datetime as dt
+        import publish_scripts
+        self.assertTrue(publish_scripts.today_folder(dt.datetime(2026, 12, 5, 9)).endswith(os.path.join("work", "slate_dec05")))
+
+
 if __name__ == "__main__":
     unittest.main()

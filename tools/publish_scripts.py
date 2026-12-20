@@ -775,6 +775,14 @@ def log_legs(folder, day, path=LEG_LOG, grade=None):
     return len(new)
 
 
+def today_folder(now=None):
+    """work/slate_<mon><dd> for today's ET date. Dec 20: a bare `publish_scripts.py` died on argv[1]."""
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    d = now or dt.datetime.now(ZoneInfo("America/New_York"))
+    return os.path.join(os.path.dirname(HERE), "work", "slate_" + d.strftime("%b").lower() + d.strftime("%d"))
+
+
 def main(argv):
     if "--live" in argv:                       # the board build: python3 publish_scripts.py --live IN --out OUT
         src = argv[argv.index("--live") + 1]
@@ -789,7 +797,7 @@ def main(argv):
         json.dump(d, open(out, "w"), indent=1)
         print(f"regraded {src} -> {out}: {len(d['tickets'])} open or cashed ticket(s)")
         return d
-    folder = argv[1]
+    folder = argv[1] if len(argv) > 1 and not argv[1].startswith("--") else today_folder()
     out = argv[argv.index("--out") + 1] if "--out" in argv else os.path.join(os.path.dirname(HERE), "data", "scripts.json")
     if "--none" in argv:                       # no leg reached Strong today: say so on the tab (Dec 9)
         d = none_day(folder, argv[argv.index("--none") + 1], out)
