@@ -85988,6 +85988,22 @@
   "price": "-970",
   "status": "open"
  },
+ "nba:401910154|n:isaiah hartenstein|Reb + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": -6.0,
+  "gid": "nba:401910154",
+  "imp": 0.9091,
+  "label": "Isaiah Hartenstein: 10+ Reb + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Reb + Ast",
+  "name": "Isaiah Hartenstein",
+  "p": 0.852,
+  "p_fair": 0.8543,
+  "price": "-1000",
+  "status": "open"
+ },
  "nba:401910154|n:jared mccain|Points|10+": {
   "aid": null,
   "date": "2026-12-20",
@@ -86002,6 +86018,22 @@
   "p": 0.8503,
   "p_fair": 0.9075,
   "price": "-950",
+  "status": "open"
+ },
+ "nba:401910154|n:nickeil alexander walker|Points|15+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": null,
+  "gid": "nba:401910154",
+  "imp": 0.9,
+  "label": "Nickeil Alexander-Walker: 15+ Points",
+  "league": "nba",
+  "line": "15+",
+  "market": "Points",
+  "name": "Nickeil Alexander-Walker",
+  "p": 0.8459,
+  "p_fair": null,
+  "price": "-900",
   "status": "open"
  },
  "nba:401910154|n:shai gilgeous alexander|Points|15+": {
@@ -116542,11 +116574,13 @@
   "league": "nfl",
   "line": "150+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Andy Dalton",
   "p": 0.847,
   "p_fair": 0.8243,
   "price": "-600",
-  "status": "open"
+  "status": "won",
+  "value": 309.0
  },
  "nfl:401873127|n:bijan robinson|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -116558,11 +116592,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Bijan Robinson",
   "p": 0.4575,
   "p_fair": null,
   "price": "-135",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873127|n:bijan robinson|Receiving Yards|10+": {
   "aid": null,
@@ -116574,11 +116610,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Bijan Robinson",
   "p": 0.8455,
   "p_fair": 0.815,
   "price": "-650",
-  "status": "open"
+  "status": "won",
+  "value": 37.0
  },
  "nfl:401873127|n:bijan robinson|Receiving Yards|15+": {
   "aid": null,
@@ -116590,11 +116628,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Bijan Robinson",
   "p": 0.7805,
   "p_fair": 0.7586,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 37.0
  },
  "nfl:401873127|n:chigoziem okonkwo|Receiving Yards|15+": {
   "aid": null,
@@ -116606,11 +116646,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "fuzzy",
   "name": "Chigoziem Okonkwo",
   "p": 0.8537,
   "p_fair": 0.801,
   "price": "-700",
-  "status": "open"
+  "status": "lost",
+  "value": 9.0
  },
  "nfl:401873127|n:chigoziem okonkwo|Receptions|3+": {
   "aid": null,
@@ -116622,11 +116664,13 @@
   "league": "nfl",
   "line": "3+",
   "market": "Receptions",
+  "matched": "fuzzy",
   "name": "Chigoziem Okonkwo",
   "p": 0.8,
   "p_fair": 0.7658,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nfl:401873127|n:drake london|Receiving Yards|40+": {
   "aid": null,
@@ -116638,11 +116682,13 @@
   "league": "nfl",
   "line": "40+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Drake London",
   "p": 0.8537,
   "p_fair": 0.7582,
   "price": "-700",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nfl:401873127|n:drake london|Receiving Yards|50+": {
   "aid": null,
@@ -116654,11 +116700,13 @@
   "league": "nfl",
   "line": "50+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Drake London",
   "p": 0.7805,
   "p_fair": 0.6971,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nfl:401873127|n:jacory croskey merritt|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -116670,11 +116718,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Jacory Croskey-Merritt",
   "p": 0.4655,
   "p_fair": null,
   "price": "-140",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873127|n:jacory croskey merritt|Rushing Yards|30+": {
   "aid": null,
@@ -116686,11 +116736,13 @@
   "league": "nfl",
   "line": "30+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Jacory Croskey-Merritt",
   "p": 0.8475,
   "p_fair": 0.8242,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 34.0
  },
  "nfl:401873127|n:jayden daniels|Passing Yards|175+": {
   "aid": null,
@@ -116702,11 +116754,13 @@
   "league": "nfl",
   "line": "175+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Jayden Daniels",
   "p": 0.7865,
   "p_fair": 0.7411,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 192.0
  },
  "nfl:401873127|n:zachariah branch|Receiving Yards|5+": {
   "aid": null,
@@ -116718,11 +116772,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Zachariah Branch",
   "p": 0.8489,
   "p_fair": 0.8735,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 81.0
  },
  "nfl:401873128|n:derrick henry|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -116878,11 +116934,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Chase Brown",
   "p": 0.5273,
   "p_fair": null,
   "price": "-195",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873129|n:chase brown|Rushing Yards|25+": {
   "aid": null,
@@ -116894,11 +116952,13 @@
   "league": "nfl",
   "line": "25+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Chase Brown",
   "p": 0.8425,
   "p_fair": 0.8254,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 88.0
  },
  "nfl:401873129|n:chuba hubbard|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -116910,11 +116970,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Chuba Hubbard",
   "p": 0.5882,
   "p_fair": null,
   "price": "-260",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nfl:401873129|n:jamarr chase|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -116926,11 +116988,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Ja'Marr Chase",
   "p": 0.5019,
   "p_fair": null,
   "price": "-165",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873129|n:jamarr chase|Receptions|6+": {
   "aid": null,
@@ -116942,11 +117006,13 @@
   "league": "nfl",
   "line": "6+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Ja'Marr Chase",
   "p": 0.7917,
   "p_fair": 0.7415,
   "price": "-380",
-  "status": "open"
+  "status": "won",
+  "value": 9.0
  },
  "nfl:401873129|n:samaje perine|Rushing Yards|5+": {
   "aid": null,
@@ -116958,11 +117024,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Samaje Perine",
   "p": 0.8475,
   "p_fair": 0.9156,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873129|n:tetairoa mcmillan|Receptions|4+": {
   "aid": null,
@@ -116974,11 +117042,13 @@
   "league": "nfl",
   "line": "4+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Tetairoa McMillan",
   "p": 0.7917,
   "p_fair": 0.7593,
   "price": "-380",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873130|n:cam skattebo|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -116990,11 +117060,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Cam Skattebo",
   "p": 0.3265,
   "p_fair": null,
   "price": "+140",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873130|n:denzel boston|Receiving Yards|10+": {
   "aid": null,
@@ -117006,11 +117078,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Denzel Boston",
   "p": 0.8455,
   "p_fair": 0.8408,
   "price": "-650",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nfl:401873130|n:denzel boston|Receiving Yards|15+": {
   "aid": null,
@@ -117022,11 +117096,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Denzel Boston",
   "p": 0.7805,
   "p_fair": 0.7796,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nfl:401873130|n:dylan sampson|Receiving Yards|10+": {
   "aid": null,
@@ -117038,11 +117114,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Dylan Sampson",
   "p": 0.8489,
   "p_fair": 0.8203,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 14.0
  },
  "nfl:401873130|n:isaiah likely|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -117054,11 +117132,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Isaiah Likely",
   "p": 0.281,
   "p_fair": null,
   "price": "+180",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873130|n:isaiah likely|Receptions|3+": {
   "aid": null,
@@ -117070,11 +117150,13 @@
   "league": "nfl",
   "line": "3+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Isaiah Likely",
   "p": 0.8462,
   "p_fair": 0.8287,
   "price": "-550",
-  "status": "open"
+  "status": "lost",
+  "value": 2.0
  },
  "nfl:401873130|n:kc concepcion|Receiving Yards|20+": {
   "aid": null,
@@ -117086,11 +117168,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "KC Concepcion",
   "p": 0.8489,
   "p_fair": 0.7928,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 36.0
  },
  "nfl:401873130|n:kc concepcion|Receptions|3+": {
   "aid": null,
@@ -117102,11 +117186,13 @@
   "league": "nfl",
   "line": "3+",
   "market": "Receptions",
+  "matched": "name",
   "name": "KC Concepcion",
   "p": 0.8529,
   "p_fair": 0.8287,
   "price": "-580",
-  "status": "open"
+  "status": "lost",
+  "value": 2.0
  },
  "nfl:401873130|n:malik nabers|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -117118,11 +117204,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Malik Nabers",
   "p": 0.2784,
   "p_fair": null,
   "price": "+180",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873130|n:malik nabers|Receiving Yards|30+": {
   "aid": null,
@@ -117134,11 +117222,13 @@
   "league": "nfl",
   "line": "30+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Malik Nabers",
   "p": 0.8489,
   "p_fair": 0.7714,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 94.0
  },
  "nfl:401873130|n:malik nabers|Receptions|4+": {
   "aid": null,
@@ -117150,11 +117240,13 @@
   "league": "nfl",
   "line": "4+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Malik Nabers",
   "p": 0.7917,
   "p_fair": 0.7687,
   "price": "-380",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nfl:401873130|n:raheim sanders|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -117166,11 +117258,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Raheim Sanders",
   "p": 0.2877,
   "p_fair": null,
   "price": "+170",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873130|n:shedeur sanders|Passing Yards|175+": {
   "aid": null,
@@ -117182,11 +117276,13 @@
   "league": "nfl",
   "line": "175+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Shedeur Sanders",
   "p": 0.7865,
   "p_fair": 0.7566,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 208.0
  },
  "nfl:401873131|n:daniel bellinger|Receptions|1+": {
   "aid": null,
@@ -117198,11 +117294,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Daniel Bellinger",
   "p": 0.8,
   "p_fair": 0.7707,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873131|n:deion burks|Receptions|1+": {
   "aid": null,
@@ -117214,11 +117312,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Deion Burks",
   "p": 0.8,
   "p_fair": 0.7651,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873131|n:elic ayomanor|Receptions|2+": {
   "aid": null,
@@ -117230,11 +117330,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Elic Ayomanor",
   "p": 0.8,
   "p_fair": 0.7571,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nfl:401873131|n:jonathan taylor|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -117246,11 +117348,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Jonathan Taylor",
   "p": 0.5364,
   "p_fair": null,
   "price": "-185",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873131|n:tony pollard|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -117262,11 +117366,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Tony Pollard",
   "p": 0.5364,
   "p_fair": null,
   "price": "-185",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873131|n:xavier restrepo|Receiving Yards|10+": {
   "aid": null,
@@ -117278,11 +117384,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Xavier Restrepo",
   "p": 0.8489,
   "p_fair": 0.8203,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 66.0
  },
  "nfl:401873132|n:bhayshul tuten|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -117294,11 +117402,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Bhayshul Tuten",
   "p": 0.3524,
   "p_fair": null,
   "price": "+135",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873132|n:brenton strange|Receptions|2+": {
   "aid": null,
@@ -117310,11 +117420,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Brenton Strange",
   "p": 0.8,
   "p_fair": 0.7741,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nfl:401873132|n:dalton schultz|Receptions|2+": {
   "aid": null,
@@ -117326,11 +117438,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Dalton Schultz",
   "p": 0.8,
   "p_fair": 0.7672,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873132|n:jawhar jordan|Rushing Yards|10+": {
   "aid": null,
@@ -117342,11 +117456,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Jawhar Jordan",
   "p": 0.8475,
   "p_fair": 0.8911,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 7.0
  },
  "nfl:401873132|n:marvin harrison|Receiving Yards|10+": {
   "aid": null,
@@ -117358,11 +117474,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Marvin Harrison Jr.",
   "p": 0.8537,
   "p_fair": 0.8373,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 58.0
  },
  "nfl:401873132|n:marvin harrison|Receptions|2+": {
   "aid": null,
@@ -117374,11 +117492,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Marvin Harrison Jr.",
   "p": 0.8,
   "p_fair": 0.7571,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nfl:401873132|n:nico collins|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -117390,11 +117510,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Nico Collins",
   "p": 0.3165,
   "p_fair": null,
   "price": "+160",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873132|n:tank dell|Receiving Yards|10+": {
   "aid": null,
@@ -117406,11 +117528,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Tank Dell",
   "p": 0.8489,
   "p_fair": 0.8408,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 68.0
  },
  "nfl:401873132|n:tank dell|Receptions|2+": {
   "aid": null,
@@ -117422,11 +117546,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Tank Dell",
   "p": 0.7959,
   "p_fair": 0.7587,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873133|n:chris bell|Receiving Yards|5+": {
   "aid": null,
@@ -117617,11 +117743,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Devaughn Vele",
   "p": 0.8489,
   "p_fair": 0.8295,
   "price": "-670",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nfl:401873134|n:devaughn vele|Receiving Yards|15+": {
   "aid": null,
@@ -117633,11 +117761,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Devaughn Vele",
   "p": 0.7635,
   "p_fair": 0.7586,
   "price": "-360",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nfl:401873134|n:emeka egbuka|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -117649,11 +117779,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Emeka Egbuka",
   "p": 0.3009,
   "p_fair": null,
   "price": "+165",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873134|n:emeka egbuka|Receiving Yards|25+": {
   "aid": null,
@@ -117665,11 +117797,13 @@
   "league": "nfl",
   "line": "25+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Emeka Egbuka",
   "p": 0.7805,
   "p_fair": 0.7337,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 21.0
  },
  "nfl:401873134|n:jordyn tyson|Receiving Yards|20+": {
   "aid": null,
@@ -117681,11 +117815,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Jordyn Tyson",
   "p": 0.7635,
   "p_fair": 0.7402,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 38.0
  },
  "nfl:401873134|n:josh williams|Receiving Yards|5+": {
   "aid": null,
@@ -117697,11 +117833,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Josh Williams",
   "p": 0.7805,
   "p_fair": 0.8447,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 35.0
  },
  "nfl:401873134|n:sean tucker|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -117713,11 +117851,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Sean Tucker",
   "p": 0.4581,
   "p_fair": null,
   "price": "-125",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nfl:401873135|n:braelon allen|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -167234,6 +167374,22 @@
   "prop_lock": true,
   "status": "open"
  },
+ "nhl:401892971|n:moritz seider|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": null,
+  "gid": "nhl:401892971",
+  "imp": 0.8969,
+  "label": "Moritz Seider: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Moritz Seider",
+  "p": 0.8406,
+  "p_fair": null,
+  "price": "-870",
+  "status": "open"
+ },
  "nhl:401892972|n:alex laferriere|Shots on Goal|2+": {
   "aid": null,
   "date": "2026-12-20",
@@ -167708,6 +167864,22 @@
   "p": 0.7218,
   "p_fair": null,
   "price": "-335",
+  "status": "open"
+ },
+ "nhl:401892977|n:nathan mackinnon|Shots on Goal|2+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": null,
+  "gid": "nhl:401892977",
+  "imp": 0.913,
+  "label": "Nathan MacKinnon: 2+ Shots on Goal",
+  "league": "nhl",
+  "line": "2+",
+  "market": "Shots on Goal",
+  "name": "Nathan MacKinnon",
+  "p": 0.8557,
+  "p_fair": null,
+  "price": "-1050",
   "status": "open"
  },
  "ucl:401915281|176948|Goalkeeper Saves|2+": {
