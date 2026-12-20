@@ -515,5 +515,15 @@ class EarlyTicketStartTest(unittest.TestCase):
         self.assertEqual(len(G.early_start_flags(legs, summary=sm)), 2)    # ticket A: both before the cut
 
 
+class NearEvenUnderTest(unittest.TestCase):
+    def test_note_on_near_even_under_only(self):
+        legs = [dict(kind="prop", side="under", label="A u7.5 ast -114", price="-114"),
+                dict(kind="prop", side="under", label="B u3.5 reb -400", price="-400"),
+                dict(kind="prop", side="over", label="C 10+ pts -150", price="-150")]
+        out = G.near_even_under_notes(legs)
+        self.assertEqual(len(out), 1)
+        self.assertIn("A u7.5", out[0])
+
+
 if __name__ == "__main__":
     unittest.main()
