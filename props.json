@@ -85390,11 +85390,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Amen Thompson",
   "p": 0.8509,
   "p_fair": 0.8486,
   "price": "-750",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nba:401910150|n:amen thompson|Points|10+": {
   "aid": null,
@@ -85406,11 +85408,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Amen Thompson",
   "p": 0.8503,
   "p_fair": 0.8868,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 4.0
  },
  "nba:401910150|n:amen thompson|Rebounds|4+": {
   "aid": null,
@@ -85422,11 +85426,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Amen Thompson",
   "p": 0.8511,
   "p_fair": 0.8993,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "nba:401910150|n:fred vanvleet|Pts + Ast|10+": {
   "aid": null,
@@ -85438,11 +85444,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Fred VanVleet",
   "p": 0.8507,
   "p_fair": 0.9189,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 25.0
  },
  "nba:401910150|n:jabari smith|Reb + Ast|5+": {
   "aid": null,
@@ -85454,11 +85462,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Jabari Smith",
   "p": 0.852,
   "p_fair": 0.8821,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910150|n:kevin durant|Assists|2+": {
   "aid": null,
@@ -85470,11 +85480,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Kevin Durant",
   "p": 0.8509,
   "p_fair": 0.8486,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910150|n:kevin durant|Points|10+": {
   "aid": null,
@@ -85485,11 +85497,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Kevin Durant",
   "p": 0.8746,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 21.0
  },
  "nba:401910150|n:kevin durant|Points|15+": {
   "aid": null,
@@ -85501,11 +85515,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Kevin Durant",
   "p": 0.8503,
   "p_fair": 0.8564,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 21.0
  },
  "nba:401910150|n:marcus smart|Assists|2+": {
   "aid": null,
@@ -85517,11 +85533,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Marcus Smart",
   "p": 0.7715,
   "p_fair": 0.777,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910151|n:cam spencer|Assists|6+": {
   "aid": null,
@@ -118479,6 +118497,22 @@
   "p": 0.8537,
   "p_fair": 0.8035,
   "price": "-700",
+  "status": "open"
+ },
+ "nfl:401873138|n:jordan addison|Receiving Yards|25+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": -7.6,
+  "gid": "nfl:401873138",
+  "imp": 0.8,
+  "label": "Jordan Addison: 25+ Receiving Yards",
+  "league": "nfl",
+  "line": "25+",
+  "market": "Receiving Yards",
+  "name": "Jordan Addison",
+  "p": 0.7782,
+  "p_fair": 0.7396,
+  "price": "-400",
   "status": "open"
  },
  "nfl:401873138|n:justin jefferson|Anytime Touchdown Scorer|1+": {
