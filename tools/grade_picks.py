@@ -603,6 +603,9 @@ def brief(path, get=None):
     reached = states.count("REACHED")
     head = (f"{won} won, {lost} lost" + (f", {push} void" if push else "") + f", {len(rows) - won - lost - push} still open"
             + (f" ({reached} reached, settles at the final)" if reached else "")
+            # Dec 19 hourly: slip C read "3 still open (3 reached...)" -- say plainly when nothing is left to land
+            + (" -- every open leg already reached its number" if reached and not lost
+               and reached == len(rows) - won - lost - push else "")
             + (f" ({states.count('PAST')} under(s) already past the line)" if "PAST" in states else ""))
     gone = dropped_count(path)
     if gone:

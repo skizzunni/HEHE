@@ -355,6 +355,16 @@ class PropTest(unittest.TestCase):
         self.assertEqual(first, ["WON Murray 5+ -- had 5 in 20 min (final: SAC 36, SA 35)", "all picks settled: 1-0; all won: YES"])
         self.assertEqual(second, [])           # 2026-11-27: the closing line is said once too
 
+    def test_brief_all_open_reached(self):
+        import json
+        import tempfile
+        path = os.path.join(tempfile.mkdtemp(), "t.json")
+        json.dump([dict(label="Murray 5+", id="1", lg="nba", kind="prop", player="Keegan Murray", stat="PTS",
+                        line=5, price=-500)], open(path, "w"))
+        out = G.brief(path, get=lambda u: BOX)
+        self.assertEqual(out[0], "0 won, 0 lost, 1 still open (1 reached, settles at the final)"
+                                 " -- every open leg already reached its number")
+
     def test_brief_view(self):
         import json
         import tempfile
