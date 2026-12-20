@@ -227,6 +227,11 @@ class UfcRules(unittest.TestCase):
         got = R.streak_notes(legs)
         self.assertEqual([g.split(" -- ")[0] for g in got], ["note: WSH ML -205", "note: IU u27.5"])
 
+    def test_rule42_matchup_number_is_a_game_fact(self):
+        legs = [{"kind": "ml", "label": "DEN ML -300",
+                 "why": "LV defense allows 29.3 points and 140.8 rush yards a game; DEN allows 20.7; DEN 10-3"}]
+        self.assertEqual(R.streak_notes(legs), [])
+
     def test_middle_band_note(self):
         card = {"bouts": [{"a": {"name": "A", "rec": "16-3-0", "ko": "12-1", "sub": "0-1"},
                            "b": {"name": "B", "rec": "12-2-0", "ko": "8-0", "sub": "4-0"}},

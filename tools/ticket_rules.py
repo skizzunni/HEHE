@@ -251,7 +251,10 @@ BIG_REC = 40.0   # NFL receiving-yard milestone where the board's record ran sho
 
 
 GAME_REASON = re.compile(r"\bwithout\b|\bout\b|\bOut\b|injur|suspend|goalie|starts?\b|back-to-back|\bb2b\b|rest|"
-                         r"travel|scratch|ruled|missing|absen|last night", re.I)
+                         r"travel|scratch|ruled|missing|absen|last night|"
+                         # Dec 20 hourly: a matchup number counts as the note itself says ("LV allows 29.3 points
+                         # and 140.8 rush yards a game" was called record-only)
+                         r"\ballows? \d|\d+(?:\.\d+)? (?:points|yards|rush yards|goals|shots)(?: a| per) game|team total", re.I)
 STREAK = re.compile(r"\b\d+-\d+\b|\bwon \d+ of \d+|\blost \d+ of \d+|\b(?:won|lost) \d+ straight|\d+ of (?:its |their |the )?(?:last )?\d+|"
                     r"all season|this season", re.I)
 
