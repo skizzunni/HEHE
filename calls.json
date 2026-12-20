@@ -19060,30 +19060,7 @@
      "close": true,
      "conf": 88,
      "conf_first": 88,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T01:27:16+00:00",
-      "conf": 87,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaab:401925870",
-      "league": "ncaab",
-      "match": "USU @ TLSA",
-      "pick": "Utah State Aggies",
-      "price": "-770",
-      "price_at": "2026-12-20T01:26:57+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35218838:0ML87743463_3",
-      "prob_at": "2026-12-20T01:26:57+00:00",
-      "rank": 3,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-20T01:30Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "6acf459eb5a7",
      "gate": {
@@ -19195,53 +19172,6 @@
     "nfl": "2026-12-19T21:32:44+00:00"
    },
    "candidate_observations": {
-    "ncaab:401920466": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 86,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T01:27:16+00:00",
-      "conf": 86,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "ncaab:401920466",
-      "league": "ncaab",
-      "match": "DEP @ SJU",
-      "pick": "St. John's Red Storm",
-      "price": "-700",
-      "price_at": "2026-12-20T01:26:57+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35218837:0ML87743462_1",
-      "prob_at": "2026-12-20T01:26:57+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-20T01:30Z"
-     },
-     "dc": false,
-     "fp": "6acf459eb5a7",
-     "gate": {
-      "ok": true,
-      "what": "no lineup gate for this league"
-     },
-     "id": "ncaab:401920466",
-     "league": "ncaab",
-     "match": "DEP @ SJU",
-     "pick": "St. John's Red Storm",
-     "price": "-700",
-     "price_at": "2026-12-20T01:26:57+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35218837:0ML87743462_1",
-     "side": "home",
-     "start": "2026-12-20T01:30Z",
-     "tip": "8:30 PM"
-    },
     "ncaab:401925870": {
      "book": "DraftKings",
      "calib": "raw no-vig (calibration failed its untouched test)",
@@ -19250,7 +19180,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-20T01:27:16+00:00",
+      "checked_at": "2026-12-20T01:32:28+00:00",
       "conf": 87,
       "dc": false,
       "gate": {
@@ -19262,14 +19192,14 @@
       "match": "USU @ TLSA",
       "pick": "Utah State Aggies",
       "price": "-770",
-      "price_at": "2026-12-20T01:26:57+00:00",
+      "price_at": "2026-12-20T01:32:08+00:00",
       "price_market": "moneyline",
       "price_ref": "35218838:0ML87743463_3",
-      "prob_at": "2026-12-20T01:26:57+00:00",
+      "prob_at": "2026-12-20T01:32:08+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
-      "start": "2026-12-20T01:30Z"
+      "start": "2026-12-20T02:00Z"
      },
      "dc": false,
      "fp": "6acf459eb5a7",
@@ -19282,12 +19212,12 @@
      "match": "USU @ TLSA",
      "pick": "Utah State Aggies",
      "price": "-770",
-     "price_at": "2026-12-20T01:26:57+00:00",
+     "price_at": "2026-12-20T01:32:08+00:00",
      "price_market": "moneyline",
      "price_ref": "35218838:0ML87743463_3",
      "side": "away",
-     "start": "2026-12-20T01:30Z",
-     "tip": "8:30 PM"
+     "start": "2026-12-20T02:00Z",
+     "tip": "9:00 PM"
     }
    },
    "frozen": [
@@ -19299,8 +19229,8 @@
    "shadow_watch": {
     "best_at": "2026-12-20T00:29:05+00:00",
     "best_ceiling": 1.915,
-    "checks": 143,
-    "last": "2026-12-20T01:27:16+00:00",
+    "checks": 144,
+    "last": "2026-12-20T01:32:28+00:00",
     "max_ready": 10,
     "reasons": {
      "awaiting confirmed XIs": 346,
