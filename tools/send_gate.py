@@ -713,7 +713,42 @@ def gate_notes(path):
     boards = opposing_boards_notes(legs)
     if os.path.basename(path).startswith("combo_c"):
         return boards
-    return ticket_rules.rule_notes(legs) + boards + near_even_under_notes(legs)
+    return ticket_rules.rule_notes(legs) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs)
+
+
+def own_qb_out_notes(legs, summary=None):
+    """Dec 20 post-mortem: the user's CLE +3.5 lost 13-21 with CLE's QB (Watson) out -- a NEW out on the side
+    backed. A note on any NFL side / points leg whose own team lists a QB Out or Doubtful: name the backup's case."""
+    summary = summary or _summary
+    out, seen = [], {}
+    for L in legs:
+        if L.get("lg") != "nfl" or L.get("kind") not in ("ml", "spread", "team_over") or not L.get("team"):
+            continue
+        gid = str(L.get("id") or "").split(":")[-1]
+        if gid not in seen:
+            try:
+                sm = summary("nfl", gid) or {}
+            except Exception:
+                sm = {}
+            # pre-game, ESPN's leaders are the season leaders: only the team's leading passer counts as its
+            # starter (a third-string QB on the injury list is not news)
+            lead = {(t.get("team") or {}).get("abbreviation"): {l["athlete"]["displayName"]
+                    for c in t.get("leaders") or [] if c.get("name") == "passingYards"
+                    for l in c.get("leaders") or [] if (l.get("athlete") or {}).get("displayName")}
+                    for t in sm.get("leaders") or []}
+            seen[gid] = (sm.get("injuries") or [], lead)
+        injuries, lead = seen[gid]
+        for t in injuries:
+            if (t.get("team") or {}).get("abbreviation") != L["team"]:
+                continue
+            qbs = [i["athlete"]["displayName"] for i in t.get("injuries") or []
+                   if ((i.get("athlete") or {}).get("position") or {}).get("abbreviation") == "QB"
+                   and i.get("status") in ("Out", "Doubtful")
+                   and i["athlete"]["displayName"] in lead.get(L["team"], set())]
+            if qbs:
+                out.append(f"note: {L.get('label')} -- own QB out ({', '.join(qbs)}): the leg backs the backup; "
+                           "name his starts and the case (Dec 20 CLE +3.5 lost without Watson)")
+    return out
 
 
 def near_even_under_notes(legs):

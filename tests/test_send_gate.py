@@ -534,5 +534,22 @@ class NearEvenUnderTest(unittest.TestCase):
         self.assertIn("A u7.5", out[0])
 
 
+class OwnQbOutTest(unittest.TestCase):
+    def test_note_when_backed_team_lacks_its_qb(self):
+        inj = [{"team": {"abbreviation": "CLE"}, "injuries": [
+            {"athlete": {"displayName": "Deshaun Watson", "position": {"abbreviation": "QB"}}, "status": "Out"}]},
+               {"team": {"abbreviation": "NYG"}, "injuries": []}]
+        lead = [{"team": {"abbreviation": "CLE"}, "leaders": [{"name": "passingYards", "leaders": [
+            {"athlete": {"displayName": "Deshaun Watson"}}]}]}]
+        sm = lambda lg, g: {"injuries": inj, "leaders": lead}
+        self.assertEqual(G.own_qb_out_notes([dict(lg="nfl", id="1", kind="ml", team="CLE", label="CLE ML")],
+                                            summary=lambda lg, g: {"injuries": inj}), [])   # not the leading passer
+        legs = [dict(lg="nfl", id="1", kind="spread", team="CLE", line=3.5, label="CLE +3.5"),
+                dict(lg="nfl", id="1", kind="spread", team="NYG", line=-3.5, label="NYG -3.5")]
+        out = G.own_qb_out_notes(legs, summary=sm)
+        self.assertEqual(len(out), 1)
+        self.assertIn("CLE +3.5", out[0])
+
+
 if __name__ == "__main__":
     unittest.main()
