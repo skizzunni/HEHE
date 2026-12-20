@@ -714,7 +714,7 @@ def gate_notes(path):
 
 def near_even_under_notes(legs):
     """Rule 58 (Dec 20 audit A): player unders priced -200 or longer went 2 of 8 on the sent slips (Dec 14-16:
-    Rudolph, Meyers, Morant, Clingan, Cissoko, Spencer lost) while the X+ step overs went 28 of 30. A note, not
+    Rudolph, Meyers, Morant, Clingan, Cissoko, Spencer lost) while the X+ step overs went 33 of 35. A note, not
     a block: the sample is small; the slip should prefer the step over unless the under has its own case."""
     out = []
     for L in legs:
@@ -726,7 +726,7 @@ def near_even_under_notes(legs):
             continue
         if p > -200:
             out.append(f"note: {L.get('label')} -- rule 58: near-even player unders went 2 of 8 on our slips "
-                       "(step overs 28 of 30); prefer a step over unless this under has its own case")
+                       "(step overs 33 of 35); prefer a step over unless this under has its own case")
     return out
 
 
