@@ -315,5 +315,16 @@ class ExtraTicketTest(unittest.TestCase):
         self.assertEqual(labels, ["James Cook: anytime TD -150"])
 
 
+class ListSlipTest(unittest.TestCase):
+    def test_plain_list_slip_is_read_not_crashed(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "user_slip_combo.json"), "w") as f:
+                json.dump([{"lg": "nfl", "id": "1", "kind": "spread", "team": "JAX", "line": 6.5, "label": "JAX +6.5"}], f)
+            got = L.slips(d)
+        self.assertEqual([x["label"] for x in got["user_slip_combo.json"]], ["JAX +6.5"])
+
+
 if __name__ == "__main__":
     unittest.main()

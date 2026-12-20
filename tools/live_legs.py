@@ -338,6 +338,11 @@ def slips(folder):
                 d = json.load(f)
         except (OSError, ValueError):
             continue
+        if isinstance(d, list):
+            # Dec 20 hourly: user_slip_combo.json saved as a plain list of leg dicts (as Dec 16 / 17 were)
+            # crashed the whole live view ('list' object has no attribute 'get'); its legs are already structured
+            out[os.path.basename(p)] = [L for L in d if isinstance(L, dict)]
+            continue
         out[os.path.basename(p)] = [x for x in (slip_leg(t, d) for t in d.get("legs") or []) if x]
     return out
 
