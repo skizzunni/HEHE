@@ -16860,6 +16860,28 @@
    "tip": "10:00 PM",
    "venue": "FanDuel"
   },
+  "ncaab:401921677|sure": {
+   "id": "ncaab:401921677",
+   "kind": "sure",
+   "league": "ncaab",
+   "legs": [
+    {
+     "price": "+198",
+     "stake_share": 0.499,
+     "team": "San Diego State Aztecs",
+     "venue": "Kalshi"
+    },
+    {
+     "price": "+197",
+     "stake_share": 0.501,
+     "team": "BYU Cougars",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "SDSU @ BYU",
+   "profit": 0.4881,
+   "seen": "2026-12-20T02:52:05+00:00"
+  },
   "ncaab:401921690|away|Kalshi": {
    "dec": 2.9824,
    "ev": 0.0619,
@@ -30077,6 +30099,7 @@
     "t": "over"
    },
    "start": "2026-12-20T00:00Z",
+   "status": "lost",
    "team": "over 6.5",
    "tip": "7:00 PM",
    "venue": "Kalshi"
