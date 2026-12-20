@@ -107,6 +107,18 @@ def pick_slip(legs, n=6):
 VALUED = ("--min", "--max", "--save", "--legs")
 
 
+def save_path(name, folder=None):
+    """A bare --save name goes into today's slate folder. Dec 20 build: `--save sgp_long.json` wrote the
+    slip into the repo root, where publish_scripts and gambly_link never look."""
+    if os.path.dirname(name):
+        return name
+    if folder is None:
+        import publish_scripts
+        folder = publish_scripts.today_folder()
+    os.makedirs(folder, exist_ok=True)
+    return os.path.join(folder, name)
+
+
 def why_none(flags):
     """'blowout 70, SHORT 31, ...' -- the flag kinds that knocked the game's steps out, most first.
     Dec 20 audit D: SA@NO printed '0 of 70 steps clear' and saved an empty slip; every step was off
@@ -179,6 +191,7 @@ def main(argv):
         print("why none: " + why_none(flags))
         return 1
     if "--save" in opts:
+        opts["--save"] = save_path(opts["--save"])
         slip = [dict(L, why="clears send_gate (clean_steps); write the game reason before sending")
                 for L in pick_slip(ok, int(opts.get("--legs", 6)))]
         if os.path.exists(opts["--save"]):

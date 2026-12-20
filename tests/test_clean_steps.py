@@ -79,5 +79,13 @@ class TeamOfTest(unittest.TestCase):
         self.assertEqual(got["grayson allen"], "CHA")
 
 
+class SavePathTest(unittest.TestCase):
+    def test_bare_name_goes_to_slate_folder(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(clean_steps.save_path("sgp_long.json", d), os.path.join(d, "sgp_long.json"))
+        self.assertEqual(clean_steps.save_path("work/x/sgp_long_v2.json"), "work/x/sgp_long_v2.json")
+
+
 if __name__ == "__main__":
     unittest.main()
