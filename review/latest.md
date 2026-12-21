@@ -50,11 +50,11 @@ Home and away picks, by half: NBA home 72% vs 68% then 60% vs 68%, away 77% vs 6
 Injuries at tip-off (614 games, 39 days, early read): my side more out: 1st 63/91 69% vs 64% | 2nd 72/120 60% vs 62%; even: 1st 51/84 61% vs 63% | 2nd 52/86 60% vs 62%; their side more out: 1st 85/115 74% vs 66% | 2nd 83/118 70% vs 65%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 88% then 86% vs 93%, 93% stated (16+21).
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/12 vs 64% stated (0.7% by luck; about 0.6 of 87 teams expected this far behind by chance); NHL Los Angeles Kings 4/13 vs 56% stated (6.3% by luck; about 5.5 of 87 teams expected this far behind by chance); NBA New York Knicks 12/23 vs 69% stated (6.7% by luck; about 5.9 of 87 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 0-0, 16 open; swept 5 of 59 past days (last 2026-12-07) | 80%+ today 0-0, 7 open; swept 21 of 57 past days (last 2026-12-19).
+High-chance sweep: 70%+ today 0-0, 17 open; swept 5 of 59 past days (last 2026-12-07) | 80%+ today 0-0, 8 open; swept 21 of 57 past days (last 2026-12-19).
 Back-to-backs, board record so far: NHL on the tired side 10/23 vs 56%, against it 36/50 vs 62%; NBA on the tired side 22/32 vs 64%, against it 30/40 vs 72%.
 Props priced -2500 or shorter, by half: 232/250 (92.8% vs 87.4% stated, z +2.6) then 241/250 (96.4% vs 87.2% stated, z +4.4) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.9% hit vs 44.7% stated on 717 (by half 200/507 then 93/210, 39% / 44% vs 44% / 46% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/43 against 5.7 expected (README 2026-11-27, caution)
-Board sweep: 0-0, 26 open -- still clean; American games 0-0, 20 open (clean).
+Board sweep: 0-0, 27 open -- still clean; American games 0-0, 21 open (clean).
 Why picks lost (14 days): favourite lost 100, close game 83, coin flip 60, blowout 38, upset 33, price moved against it 26, drawn 18.
 POST-MORTEM OWED: 12-20 New Jersey Devils ML -170; 12-20 Washington Commanders ML -290
 Yesterday (2026-12-20): board 52-18 so far, 1 still ungraded, sweep broken by ita Fiorentina or draw at 74%; 20.5 losses expected, 18 came in (79% chance of that many or more); tickets: ladder cashed, 10-leg cashed, 2x every-game cashed.
