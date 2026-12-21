@@ -5421,6 +5421,16 @@ then 74/103 (72% vs 65%, z about +1.5); own side more Out 69% vs 64% then 59% vs
 63% both halves. The opponent-more-Out lean is back above stated in both halves, but under the z 2.8
 bar in each. Still not adopted; on watch, and a NEW opponent absence stays a stated reason only.
 
+## Checked, nothing adopted: NBA board props by market and step (2026-12-21)
+
+4,630 graded NBA props in props.json, split at 2026-11-13, won vs the price's implied chance (imp). Only
+Pts + Ast 25+ was ahead in both halves (29/33 vs 28.6 +0.5u, 32/36 vs 30.9 +1.3u) -- 69 props, a fraction of
+a win each time, not a group to add. The cheapest steps are short in both halves: Points 5+ 201/234 vs 221.5
+then 271/305 vs 285.3; Points 10+ 138/157 vs 149.2 then 153/172 vs 159.6; Rebounds 4+ 127/153 vs 139.3 then
+112/131 vs 118.6; Threes 1+ 162/192 vs 175.1 then 139/168 vs 155.2. Board props are already capped to the
+TRAILING line in the daily review; nothing here makes money at its own price, so no group is adopted. Slip C
+(each leg the player's 10-of-10 step, a narrower filter) is 21/23 on our log and stays as built.
+
 ## Not adopted: NHL favourites on the second night of a back-to-back (2026-12-21)
 
 After the NJ ML loss (Dec 20, outshot 28-21 on a back-to-back), the board's graded NHL favourites (ledger,
