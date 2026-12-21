@@ -713,7 +713,8 @@ def gate_notes(path):
     boards = opposing_boards_notes(legs)
     if os.path.basename(path).startswith("combo_c"):
         return boards
-    return ticket_rules.rule_notes(legs) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs) + nhl_b2b_notes(legs)
+    return (ticket_rules.rule_notes(legs) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs) + nhl_b2b_notes(legs)
+            + nba_home_fav_notes(legs))
 
 
 def _played_day_before(lg, gid, team, summary=None, board=None):
@@ -743,6 +744,39 @@ def nhl_b2b_notes(legs, played=None):
             "shot totals), not only the goalie (Dec 15 and Dec 20 NJ lost outshot)"
             for L in legs if L.get("lg") == "nhl" and L.get("kind") in ("ml", "spread") and L.get("team")
             and "shot" not in str(L.get("why") or "").lower() and played(L)]
+
+
+def _is_home(lg, gid, team, summary=None):
+    """True / False when ESPN's game header lists `team` as home / away; None when unknown."""
+    summary = summary or _summary
+    try:
+        cs = ((summary(lg, gid) or {}).get("header") or {}).get("competitions", [{}])[0].get("competitors") or []
+        for c in cs:
+            if (c.get("team") or {}).get("abbreviation") == team:
+                return c.get("homeAway") == "home"
+    except Exception:
+        pass
+    return None
+
+
+def nba_home_fav_notes(legs, home=None):
+    """Dec 21 hourly study (ledger, NBA favourites split at 2026-11-13): home favourites -200..-399 won 20/32 vs
+    23.3 their prices expected (-4.75u) then 20/31 vs 22.8 (-3.49u) -- short in both halves; road favourites at
+    the same price 18/23 vs 16.9 then 19/26 vs 19.1. A note, not a block: the leg needs a game case beyond
+    the home record, or a road favourite / step instead."""
+    home = home or (lambda L: _is_home("nba", str(L.get("id")).split(":")[-1], L.get("team")))
+    out = []
+    for L in legs:
+        if L.get("lg") != "nba" or L.get("kind") != "ml" or not L.get("team"):
+            continue
+        try:
+            p = int(str(L.get("price")).replace("+", ""))
+        except (TypeError, ValueError):
+            continue
+        if -399 <= p <= -200 and home(L):
+            out.append(f"note: {L.get('label')} -- NBA home favourites -200..-399 ran short of their price in both "
+                       "halves of the board ledger (20/32 vs 23.3, 20/31 vs 22.8); name tonight's game case")
+    return out
 
 
 def own_qb_out_notes(legs, summary=None):

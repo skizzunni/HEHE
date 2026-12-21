@@ -566,5 +566,20 @@ class NhlBackToBackTest(unittest.TestCase):
         self.assertFalse(G._played_day_before("nhl", "1", "NSH", summary=sm, board=board))
 
 
+class NbaHomeFavTest(unittest.TestCase):
+    def test_home_favourite_in_band_gets_note(self):
+        leg = {"lg": "nba", "kind": "ml", "team": "MIA", "price": "-300", "label": "Miami Heat ML -300", "id": "1"}
+        self.assertEqual(len(G.nba_home_fav_notes([leg], home=lambda L: True)), 1)
+        self.assertEqual(G.nba_home_fav_notes([leg], home=lambda L: False), [])
+        leg["price"] = "-700"
+        self.assertEqual(G.nba_home_fav_notes([leg], home=lambda L: True), [])
+
+    def test_is_home_reads_header(self):
+        sm = {"header": {"competitions": [{"competitors": [{"homeAway": "home", "team": {"abbreviation": "MIA"}},
+                                                           {"homeAway": "away", "team": {"abbreviation": "SAC"}}]}]}}
+        self.assertTrue(G._is_home("nba", "1", "MIA", summary=lambda lg, g: sm))
+        self.assertFalse(G._is_home("nba", "1", "SAC", summary=lambda lg, g: sm))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -5429,6 +5429,15 @@ split at 2026-11-07: on a back-to-back 12/24 (13.5 stated) then 23/37 (20.6 stat
 then 141/221 (131.3). The back-to-back group flips between halves and is small -- no penalty adopted.
 Rule 60 stays a send_gate note (a shots case in the why), not a block.
 
+## Adopted as a ticket note: NBA home favourites -200 to -399 (2026-12-21)
+
+The board's graded NBA favourites (ledger, priced, 365 rows) split at 2026-11-13. Home favourites -200..-399
+won 20/32 vs 23.3 their prices expected (-4.75u) then 20/31 vs 22.8 (-3.49u): short in both halves. Road
+favourites at the same price: 18/23 vs 16.9 (+1.64u) then 19/26 vs 19.1 (+0.13u). Other bands flip
+(home -100..-199 +2.07u then -7.51u; -400 and shorter all ahead in the first half). Board picks are unchanged;
+send_gate.nba_home_fav_notes notes an NBA home favourite in this band on a hand-built ticket so its case must be
+tonight's game, not the home record.
+
 ## Not adopted: college basketball favourites -100 to -199 (2026-12-21)
 
 After UConn ML -178 lost 59-70 (Dec 20; daily review: picks like it 18 of 34), the board's graded ncaab
