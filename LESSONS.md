@@ -133,6 +133,7 @@ have picked it, you shouldn't have added it."
    is weak, check every line on that game (alt spread, puck line, team total, game total, the other side)
    before giving the game up -- and say which line was taken and why.
    Dec 21 hourly: NHL ROAD favourites -101..-185 made money in both halves (41/67 vs 38.6, 33/52 vs 30.1) and count as a group; NHL HOME favourites in that band ran short both halves and get a send_gate note (README 2026-12-21).
+   Dec 21 07:55 re-check: NFL favourites -186..-249 dropped out (15/20 +1.85u then 12/20 -2.51u); the groups are now NHL -186..-399 (home side), NHL road -101..-185 and college football -100..-149.
 
 49. **At most one NBA leg on a ticket** (Dec 13 audit A: every graded script-ticket leg, Nov 26 - Dec 12, 125 legs,
    split Dec 5). The NBA legs won 18/38 then 14/24 against 21.5 / 17.1 implied -- short in both halves (-3.5 / -3.1
@@ -1354,3 +1355,5 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-21 06:25 ET, C slate: today's NHL board -- candidates still tagged road favourites -101..-185 'not a rule-48 group (flips)' after the 04:55 split; rule48_tag now tags road ones as the road group and home ones short (WSH -150 @ TOR, CBJ -111 @ PHI, CAR -162 @ VGK now in the group); test; work/slate_dec21/hcap.md refreshed.
 - 2026-12-21 06:55 ET hourly: study price move by league (ledger first_price vs price) -- NHL/NBA moved-against short both halves but 38/45 picks, a subgroup of the Dec 19 row: not adopted, README row. Shipped recheck_ticket on a slate folder (died with IsADirectoryError; now rechecks each current ticket), test, tools README. Board sweep 0-1 (aus), 27 open; no post-mortems owed; no tickets open.
 - 2026-12-21 07:25 ET, D tools: ran send_gate/grade_picks/leg_log/gambly_link/live_legs/nba_injury_report on Dec 20-21 -- gambly_link ticket|sgp on a slate folder died with IsADirectoryError inside send_gate; now names the folder's current ticket files and exits 2 (a link is one slip); test.
+
+- 2026-12-21 07:55 ET hourly: re-ran the rule-48 groups on today's ledger -- NHL -186..-399 holds (+6.0u/+4.2u), college football -100..-149 holds (+2.8u/+9.5u), NFL -186..-249 now short in the second half (12/20 vs 13.6, -2.5u): removed from the groups in candidates (tag says needs a game reason), README, LESSONS rule 48, test. Board sweep 0-1 (aus), 27 open; no post-mortems owed; no tickets open.

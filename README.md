@@ -5429,6 +5429,14 @@ data/script_legs.json, slip B by day (leg_log.py --slips): anchored by a moneyli
 (Dec 19, Dec 20). Seven slips, and props-only coincides with the switch to clean_steps -- no date halves to
 split, so nothing is adopted. Re-run at 20 slips.
 
+## Rule 48 re-check: NFL -186 to -249 leaves the groups (2026-12-21)
+
+The three rule-48 groups re-run on today's ledger (each split at its median date). NHL favourites -186..-399:
+49/64 vs 44.7 (+6.01u) then 48/64 vs 45.3 (+4.22u) -- holds; since Dec 7 22/29 +2.26u. College football
+favourites -100..-149: 33/56 vs 31.5 (+2.78u) then 37/56 vs 31.7 (+9.45u) -- holds. NFL favourites -186..-249:
+15/20 vs 13.7 (+1.85u) then 12/20 vs 13.6 (-2.51u) -- no longer ahead in both halves (40 picks), so it is out:
+candidates.rule48_tag now reads "no longer a rule-48 group ... needs a game reason". Board picks unchanged.
+
 ## Adopted for tickets: NHL favourites -101 to -185 split by side (2026-12-21)
 
 The -101..-185 NHL favourite band flipped between halves as one group (84/154 vs 88.9 then 107/178 vs 103.9).
