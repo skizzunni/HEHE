@@ -50728,11 +50728,12 @@
    "match": "New York Rangers at New York Islanders",
    "p": 0.963,
    "p_model": 0.9594,
+   "score": "New York Rangers 3 - New York Islanders 4",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892976|Over 2.5 goals": {
    "away": "Anaheim Ducks",
@@ -50744,11 +50745,12 @@
    "match": "Anaheim Ducks at Edmonton Oilers",
    "p": 0.9721,
    "p_model": 0.9694,
+   "score": "Anaheim Ducks 2 - Edmonton Oilers 3",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892976|Under 9.5 goals": {
    "away": "Anaheim Ducks",
@@ -50760,11 +50762,12 @@
    "match": "Anaheim Ducks at Edmonton Oilers",
    "p": 0.9003,
    "p_model": 0.8904,
+   "score": "Anaheim Ducks 2 - Edmonton Oilers 3",
    "spec": {
     "line": 9.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892977|No \u00b7 Seattle Kraken wins by over 2.5 goals": {
    "away": "Seattle Kraken",
@@ -85252,7 +85255,7 @@
    "logged": "2026-12-20T00:02",
    "n": 10,
    "prob": 0.6773,
-   "status": "open"
+   "status": "void"
   },
   "20261220:10:2": {
    "fair": 1.49,
@@ -85319,7 +85322,7 @@
    "logged": "2026-12-20T00:02",
    "n": 15,
    "prob": 0.5534,
-   "status": "open"
+   "status": "void"
   },
   "20261220:15:2": {
    "fair": 1.71,
@@ -85372,7 +85375,7 @@
    "logged": "2026-12-20T00:02",
    "n": 20,
    "prob": 0.4511,
-   "status": "open"
+   "status": "void"
   },
   "20261220:20:1": {
    "fair": 2.06,
@@ -85441,7 +85444,7 @@
    "logged": "2026-12-20T00:02",
    "n": 2,
    "prob": 0.8101,
-   "status": "open"
+   "status": "won"
   },
   "20261220:2:1": {
    "fair": 1.23,
@@ -85475,7 +85478,7 @@
    "logged": "2026-12-20T00:02",
    "n": 3,
    "prob": 0.7282,
-   "status": "open"
+   "status": "won"
   },
   "20261220:3:1": {
    "fair": 1.37,
@@ -85583,7 +85586,7 @@
    "logged": "2026-12-20T00:02",
    "n": 6,
    "prob": 0.7911,
-   "status": "open"
+   "status": "void"
   },
   "20261220:8:0": {
    "fair": 1.39,
@@ -85634,7 +85637,7 @@
    "logged": "2026-12-20T00:02",
    "n": 8,
    "prob": 0.7325,
-   "status": "open"
+   "status": "void"
   }
  }
 }
