@@ -776,5 +776,16 @@ class NoNbaLegsUnsubmittedTest(unittest.TestCase):
         self.assertEqual(R.unsubmitted(rep, "12/20/2026", legs, [dict(id="401873127")]), [])
 
 
+class FolderArgTest(unittest.TestCase):
+    def test_folder_lists_current_tickets(self):
+        import tempfile, os, json
+        d = tempfile.mkdtemp()
+        for n in ("ticket_script.json", "ticket_script_v2.json", "notes.md"):
+            open(os.path.join(d, n), "w").write("[]")
+        self.assertEqual([os.path.basename(f) for f in R.ticket_files(d)], ["ticket_script_v2.json"])
+        self.assertEqual(R.ticket_files(os.path.join(d, "notes.md")), [os.path.join(d, "notes.md")])
+        self.assertEqual(R.ticket_files(tempfile.mkdtemp()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

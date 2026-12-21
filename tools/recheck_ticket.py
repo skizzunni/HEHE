@@ -1072,7 +1072,23 @@ def all_win_line(kept, now_prices, now_chance, record):
             "Each leg stands on its own; the size is your call.")
 
 
+def ticket_files(path):
+    """[path] for a file; for a slate folder, its current tickets (publish_scripts.current: newest _vN only)
+    that exist. Dec 21 hourly: `recheck_ticket.py work/slate_dec21` died with IsADirectoryError."""
+    if not os.path.isdir(path):
+        return [path]
+    import publish_scripts
+    return [os.path.join(path, n) for n in publish_scripts.current(path) if os.path.exists(os.path.join(path, n))]
+
+
 if __name__ == "__main__":
     import build_ticket as B
     args = [a for a in sys.argv[1:] if a != "--final"]
-    print(main(args[0], B.resolve_day(args[1] if len(args) > 1 else None), final="--final" in sys.argv))
+    day = B.resolve_day(args[1] if len(args) > 1 else None)
+    files = ticket_files(args[0])
+    if not files:
+        print(f"no current tickets in {args[0]}")
+    for f in files:
+        if len(files) > 1:
+            print(f"== {os.path.basename(f)}")
+        print(main(f, day, final="--final" in sys.argv))
