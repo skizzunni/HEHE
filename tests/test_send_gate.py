@@ -581,5 +581,20 @@ class NbaHomeFavTest(unittest.TestCase):
         self.assertFalse(G._is_home("nba", "1", "SAC", summary=lambda lg, g: sm))
 
 
+class SummaryMemoTest(unittest.TestCase):
+    def test_one_fetch_per_game(self):
+        import live_legs
+        calls = []
+        real = live_legs.fetch
+        live_legs.fetch = lambda lg, gid: calls.append(gid) or {"id": gid}
+        try:
+            G._SUMMARIES.clear()
+            G._summary("nba", "9"); G._summary("nba", "9"); G._summary("nba", "8")
+        finally:
+            live_legs.fetch = real
+            G._SUMMARIES.clear()
+        self.assertEqual(calls, ["9", "8"])
+
+
 if __name__ == "__main__":
     unittest.main()

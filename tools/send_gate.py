@@ -93,9 +93,16 @@ OFF = ("out", "doubtful", "suspended", "inactive")
 WAIT = ("questionable", "day-to-day", "game-time decision")
 
 
+_SUMMARIES = {}
+
+
 def _summary(lg, gid):
-    import live_legs
-    return live_legs.fetch(lg, gid)
+    """ESPN's game summary, read once per run. Dec 21 hourly: the side, QB, back-to-back and home-favourite notes
+    each fetched the same game again (3-4 requests per leg on a 9-leg slip)."""
+    if (lg, gid) not in _SUMMARIES:
+        import live_legs
+        _SUMMARIES[(lg, gid)] = live_legs.fetch(lg, gid)
+    return _SUMMARIES[(lg, gid)]
 
 
 def _league_report(lg, memo={}):
