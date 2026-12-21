@@ -182,6 +182,7 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
   his last 10 or that his season clears under 90%; candidates.py, prop_hits --ticket and send_gate stop on it.
   Study: at -186..-400 those legs won 462/647, short of price in both halves (README, tools/cushion_study.py).
 - Favourite moneylines where the game case is plain (rest, absences, goalie, matchup) are one decision, no off-by-1.
+62. **A fact true of both teams is not a reason for either** (Dec 21 audit E, last 7 days of losses run through today's gate: NY ML -350 (Dec 18) was the one side loss no check caught -- its only game fact was "both teams played last night"). Coded: ticket_rules._game_fact drops 'both teams ...' clauses before rule 42 and the moneyline-reason check; test. Also uncaught: NJ -250 (Dec 15, own NEW D absences -- rule 55's own-absence half is still by hand) and slip C's Hartenstein/Diabate (opposing bigs; opposing_boards_notes catches them on the full file).
 
 - Dec 9, user posted a Nov 4 winner I built ($25, 5 legs, +674 boosted, paid $193.58). Box scores (ESPN): Over 205.5 alt
   total -335 in PHI@DET, final 218 (cleared by 12.5); Boozer 4+ assists -328, had 4 in 33 min (exactly); Caruso o2.5
@@ -1347,3 +1348,5 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-21 04:25 ET, B ledger: NBA board props by market x step (4,630 graded, split Nov 13) -- only Pts+Ast 25+ ahead both halves (69 props, +0.5u/+1.3u, too small); cheapest steps (Points 5+/10+, Rebounds 4+, Threes 1+) short both halves; nothing makes money at its price: not adopted, README.
 
 - 2026-12-21 04:55 ET hourly: study NHL/NFL favourites by side and band (ledger, date halves) -- NHL road -101..-185 ahead both halves (+3.7u, +4.7u), home short both (WSH -172, NJ -170 were home): adopted for tickets (nhl_flip_notes takes the leg's side from send_gate), README, test. NFL splits too small. Board sweep 0-0, 28 open; no post-mortems owed; no tickets open.
+
+- 2026-12-21 05:25 ET, E checklist: ran every lost leg since Dec 14 through send_gate.gate_notes one by one -- 12 of 16 now get a note; NY ML -350 passed rule 42 on 'both teams played last night'. Shipped ticket_rules._game_fact (shared 'both teams' clauses are not a game fact) + rule 62 + test; NJ -250 own-absence half of rule 55 left by hand.

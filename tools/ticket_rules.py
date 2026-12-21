@@ -259,13 +259,23 @@ STREAK = re.compile(r"\b\d+-\d+\b|\bwon \d+ of \d+|\blost \d+ of \d+|\b(?:won|lo
                     r"all season|this season", re.I)
 
 
+BOTH = re.compile(r"\bboth (?:teams|sides|clubs)\b[^;.]*", re.I)
+
+
+def _game_fact(why):
+    """GAME_REASON on the why with 'both teams ...' clauses removed. Dec 21 audit E: NY ML -350 (Dec 18) read
+    'NY 8-6 on the road; WSH 4-8 at home and 9-18 overall; both teams played last night' -- a fact shared by
+    both sides favours neither, but 'last night' passed rule 42 and the moneyline check."""
+    return GAME_REASON.search(BOTH.sub("", str(why or "")))
+
+
 def streak_notes(legs):
     """Rule 42 (Dec 10 audit E): a game leg whose why is records / streaks with no game fact -- most of the
     12 lost game legs we sent read that way (WSH 'TEN 1-10, lost 5 straight', CIN 'won 4 of 5')."""
     return [f"note: {L.get('label')} -- rule 42: the why is a record / streak with no fact about this game "
             "(who is out, goalie, rest, a matchup number for tonight)"
             for L in legs or [] if L.get("kind") != "prop" and not L.get("player")
-            and STREAK.search(str(L.get("why") or "")) and not GAME_REASON.search(str(L.get("why") or ""))]
+            and STREAK.search(str(L.get("why") or "")) and not _game_fact(L.get("why"))]
 
 
 def ml_reason_notes(legs):
@@ -274,7 +284,7 @@ def ml_reason_notes(legs):
     9 (64% vs 70%). Too few to block -- a note asks for the plain game reason (who is out, goalie, rest)."""
     return [f"note: {L.get('label')} -- the why names no absence, goalie or rest; moneylines without one went "
             "9 of 14 on our tickets (with one 8 of 9)"
-            for L in legs or [] if L.get("kind") == "ml" and not GAME_REASON.search(str(L.get("why") or ""))]
+            for L in legs or [] if L.get("kind") == "ml" and not _game_fact(L.get("why"))]
 
 
 TOTAL_KINDS = ("over", "under", "team_over", "team_under")

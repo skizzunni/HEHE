@@ -718,5 +718,15 @@ class NhlFlipSideTest(unittest.TestCase):
         self.assertEqual(len(R.nhl_flip_notes([leg], home=lambda L: None)), 1)
 
 
+class BothTeamsFactTest(unittest.TestCase):
+    def test_shared_fact_is_not_a_game_reason(self):
+        leg = {"kind": "ml", "label": "New York Knicks ML -350",
+               "why": "NY 8-6 on the road; WSH 4-8 at home and 9-18 overall; both teams played last night"}
+        self.assertEqual(len(R.streak_notes([leg])), 1)
+        self.assertEqual(len(R.ml_reason_notes([leg])), 1)
+        leg["why"] += "; WSH without Kyshawn George (new)"
+        self.assertEqual(R.streak_notes([leg]), [])
+
+
 if __name__ == "__main__":
     unittest.main()
