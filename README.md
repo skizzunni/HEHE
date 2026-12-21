@@ -5437,6 +5437,13 @@ favourites -100..-149: 33/56 vs 31.5 (+2.78u) then 37/56 vs 31.7 (+9.45u) -- hol
 15/20 vs 13.7 (+1.85u) then 12/20 vs 13.6 (-2.51u) -- no longer ahead in both halves (40 picks), so it is out:
 candidates.rule48_tag now reads "no longer a rule-48 group ... needs a game reason". Board picks unchanged.
 
+## College football -100 to -149 by side (2026-12-21, information)
+
+Ledger rows with a side (39 early rows carry none), split at the group's median date: home favourites 9/11 vs 6.1
+(+5.2u) then 17/25 vs 14.1 (+5.3u) -- ahead both halves; road favourites 3/6 vs 3.3 (-0.6u) then 20/31 vs 17.6
+(+4.1u) -- one half. As with NHL, the home side carries the group: candidates tags a road favourite here as split
+(needs a game reason). Small samples; the group itself is unchanged.
+
 ## Adopted for tickets: NHL favourites -101 to -185 split by side (2026-12-21)
 
 The -101..-185 NHL favourite band flipped between halves as one group (84/154 vs 88.9 then 107/178 vs 103.9).

@@ -575,6 +575,11 @@ def rule48_tag(lg, p, home=None):
         return (" (no longer a rule-48 group: NFL favourites -186..-249 went 15/20 +1.9u then 12/20 -2.5u"
                 " -- needs a game reason)")
     if lg == "ncaaf" and -149 <= p <= -100:
+        # Dec 21 hourly split by side (rows with a side): home 9/11 +5.2u then 17/25 +5.3u (both halves); road 3/6
+        # -0.6u then 20/31 +4.1u (one half) -- the home side carries the group, as with NHL
+        if home is False:
+            return (" (RULE 48 group, but college football ROAD favourites here split: 3/6 -0.6u then 20/31 +4.1u"
+                    " -- needs a game reason)")
         return " (RULE 48: college football favourites at this price made money both halves, 33/56 +2.8u then 37/56 +9.5u (Dec 21))"
     if lg == "nfl" and -399 <= p <= -250:
         # Dec 13 hourly (ledger.json, split Oct 31): 3/4 -0.1u then 12/16 -0.1u -- level, and too few to call a group

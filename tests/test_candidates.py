@@ -785,5 +785,12 @@ class NhlShortFavSideTagTest(unittest.TestCase):
         self.assertIn("(flips)", C.rule48_tag("nhl", -150))
 
 
+class CfbSideTagTest(unittest.TestCase):
+    def test_road_split_home_group(self):
+        self.assertIn("ROAD favourites here split", C.rule48_tag("ncaaf", -120, home=False))
+        self.assertIn("RULE 48: college football", C.rule48_tag("ncaaf", -120, home=True))
+        self.assertIn("RULE 48: college football", C.rule48_tag("ncaaf", -120))
+
+
 if __name__ == "__main__":
     unittest.main()
