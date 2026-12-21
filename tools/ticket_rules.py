@@ -371,7 +371,7 @@ def near_even_notes(legs, rec=None):
             for L in legs or [] if near_even(L)]
 
 
-def nhl_flip_notes(legs):
+def nhl_flip_notes(legs, home=None):
     """Dec 18 audit A: WSH ML -172 (Dec 17) was the one NHL leg outside a rule-48 group -- NHL
     favourites at -150..-185 sit in the -101..-185 band that went 84/154 vs 88.9 then 107/178 vs 103.9
     (flips; candidates.py tags it "not a rule-48 group"). Nothing on the ticket repeated that, so the
@@ -385,7 +385,17 @@ def nhl_flip_notes(legs):
             p = int(str(L.get("price")).replace("+", ""))
         except (TypeError, ValueError):
             continue
-        if -185 <= p <= -150:
+        side = home(L) if home and -185 <= p <= -101 else None
+        # Dec 21 hourly: split by side (ledger, 405 NHL favourites, split Nov 14) the band is two groups --
+        # HOME -101..-185 46/82 vs 47.7 then 53/98 vs 57.5 (short both halves; WSH -172 and NJ -170 lost),
+        # ROAD -101..-185 41/67 vs 38.6 (+3.7u) then 33/52 vs 30.1 (+4.7u) (ahead both halves)
+        if side is True:
+            out.append(f"note: {L.get('label')} -- NHL HOME favourites -101..-185 ran short of their price in both "
+                       "halves (46/82 vs 47.7, 53/98 vs 57.5; WSH -172 and NJ -170 lost); name the game reason "
+                       "(rule 55) or use a -186..-399 home favourite")
+        elif side is False:
+            continue                     # road -101..-185: made money at its price in both halves
+        elif -185 <= p <= -150:
             out.append(f"note: {L.get('label')} -- NHL favourites -101..-185 are not a rule-48 group "
                        "(84/154 vs 88.9 then 107/178 vs 103.9, flips); name the game reason (rule 55) "
                        "or use a -186..-399 favourite")
@@ -430,10 +440,10 @@ def nfl_step_price_notes(legs):
     return out
 
 
-def rule_notes(legs):
+def rule_notes(legs, home=None):
     """Every non-blocking note in one list (Dec 18 hourly: send_gate, the last step before a send,
     printed none of them -- they showed only when ticket_rules ran by hand)."""
-    return (notes(legs) + under_prop_notes(legs) + near_even_notes(legs) + nhl_flip_notes(legs)
+    return (notes(legs) + under_prop_notes(legs) + near_even_notes(legs) + nhl_flip_notes(legs, home)
             + nhl_deep_under_notes(legs) + nfl_step_price_notes(legs) + qb_out_backup_notes(legs)
             + backup_only_notes(legs))
 

@@ -132,6 +132,7 @@ have picked it, you shouldn't have added it."
    The ticket's legs come from those groups first. When a team's main line is outside the window or the read
    is weak, check every line on that game (alt spread, puck line, team total, game total, the other side)
    before giving the game up -- and say which line was taken and why.
+   Dec 21 hourly: NHL ROAD favourites -101..-185 made money in both halves (41/67 vs 38.6, 33/52 vs 30.1) and count as a group; NHL HOME favourites in that band ran short both halves and get a send_gate note (README 2026-12-21).
 
 49. **At most one NBA leg on a ticket** (Dec 13 audit A: every graded script-ticket leg, Nov 26 - Dec 12, 125 legs,
    split Dec 5). The NBA legs won 18/38 then 14/24 against 21.5 / 17.1 implied -- short in both halves (-3.5 / -3.1
@@ -1344,3 +1345,5 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-21 03:25 ET, A legs: regraded 82 ticket/slip legs by league/kind/price -- player unders already rule 58; new: NHL MLs led by the other team's backup goalie 2 of 5 (NJ Dec 20 had only a home record as its second reason). Shipped ticket_rules.backup_only_notes in rule_notes (note when an NHL ML's why names a backup and no second game fact); rule 55 extended; test.
 - 2026-12-21 03:55 ET hourly: study NBA favourites home/road by band, date halves (365 ledger rows, split Nov 13) -- home -200..-399 short both halves (20/32 vs 23.3, 20/31 vs 22.8): adopted as a send_gate note on tickets (board unchanged), README, test. Board sweep 0-0, 27 open. No post-mortems owed; no tickets open.
 - 2026-12-21 04:25 ET, B ledger: NBA board props by market x step (4,630 graded, split Nov 13) -- only Pts+Ast 25+ ahead both halves (69 props, +0.5u/+1.3u, too small); cheapest steps (Points 5+/10+, Rebounds 4+, Threes 1+) short both halves; nothing makes money at its price: not adopted, README.
+
+- 2026-12-21 04:55 ET hourly: study NHL/NFL favourites by side and band (ledger, date halves) -- NHL road -101..-185 ahead both halves (+3.7u, +4.7u), home short both (WSH -172, NJ -170 were home): adopted for tickets (nhl_flip_notes takes the leg's side from send_gate), README, test. NFL splits too small. Board sweep 0-0, 28 open; no post-mortems owed; no tickets open.

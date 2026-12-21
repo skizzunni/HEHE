@@ -5421,6 +5421,16 @@ then 74/103 (72% vs 65%, z about +1.5); own side more Out 69% vs 64% then 59% vs
 63% both halves. The opponent-more-Out lean is back above stated in both halves, but under the z 2.8
 bar in each. Still not adopted; on watch, and a NEW opponent absence stays a stated reason only.
 
+## Adopted for tickets: NHL favourites -101 to -185 split by side (2026-12-21)
+
+The -101..-185 NHL favourite band flipped between halves as one group (84/154 vs 88.9 then 107/178 vs 103.9).
+Split by side (ledger, 405 priced NHL favourites, split at 2026-11-14): ROAD 41/67 vs 38.6 (+3.70u) then
+33/52 vs 30.1 (+4.71u) -- ahead in both halves; HOME 46/82 vs 47.7 (-3.44u) then 53/98 vs 57.5 (-7.02u) --
+short in both. Our two NHL ticket losses in this band (WSH -172 Dec 17, NJ -170 Dec 20) were both home.
+Board picks unchanged. send_gate now passes each leg's side to ticket_rules.nhl_flip_notes: a home favourite
+in the band gets the note at any price in it; a road favourite gets none (it qualifies for a ticket the way the
+rule-48 groups do); side unknown keeps the old -150..-185 note.
+
 ## Checked, nothing adopted: NBA board props by market and step (2026-12-21)
 
 4,630 graded NBA props in props.json, split at 2026-11-13, won vs the price's implied chance (imp). Only

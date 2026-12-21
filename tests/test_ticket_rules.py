@@ -708,5 +708,15 @@ class BackupOnlyTest(unittest.TestCase):
         self.assertEqual(R.backup_only_notes([leg]), [])
 
 
+class NhlFlipSideTest(unittest.TestCase):
+    def test_home_in_band_noted_road_clear(self):
+        leg = {"lg": "nhl", "kind": "ml", "price": "-130", "label": "X ML -130", "team": "X"}
+        self.assertEqual(R.nhl_flip_notes([leg]), [])                     # side unknown, under -150: no note
+        self.assertTrue("HOME" in R.nhl_flip_notes([leg], home=lambda L: True)[0])
+        leg["price"] = "-170"
+        self.assertEqual(R.nhl_flip_notes([leg], home=lambda L: False), [])
+        self.assertEqual(len(R.nhl_flip_notes([leg], home=lambda L: None)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

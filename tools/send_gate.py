@@ -713,7 +713,7 @@ def gate_notes(path):
     boards = opposing_boards_notes(legs)
     if os.path.basename(path).startswith("combo_c"):
         return boards
-    return (ticket_rules.rule_notes(legs) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs) + nhl_b2b_notes(legs)
+    return (ticket_rules.rule_notes(legs, lambda L: _is_home(L.get("lg"), str(L.get("id")).split(":")[-1], L.get("team"))) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs) + nhl_b2b_notes(legs)
             + nba_home_fav_notes(legs))
 
 
