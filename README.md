@@ -5429,6 +5429,15 @@ split at 2026-11-07: on a back-to-back 12/24 (13.5 stated) then 23/37 (20.6 stat
 then 141/221 (131.3). The back-to-back group flips between halves and is small -- no penalty adopted.
 Rule 60 stays a send_gate note (a shots case in the why), not a block.
 
+## Not adopted: college basketball favourites -100 to -199 (2026-12-21)
+
+After UConn ML -178 lost 59-70 (Dec 20; daily review: picks like it 18 of 34), the board's graded ncaab
+moneyline picks (ledger, priced) were split by date into halves per band: -100..-199 12/21 (-1.07u) then
+8/22 (-8.1u); -200..-299 6/12 (-3.52u) then 9/12 (+0.8u); -300..-499 6/10 (-2.45u) then 9/10 (+1.31u).
+The -100..-199 band lost money in both halves, but the first half is near even on 21 picks -- too small to
+change how picks are chosen. On watch: re-run at 60+ settled in the band; no ticket leg from this band
+without a game case beyond the rating.
+
 ## Strategy lab, overnight 2026-11-23: three families tested, nothing adopted
 
 The user asked for every strategy to be tried. Each one was tested only on information known
