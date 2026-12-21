@@ -13065,6 +13065,7 @@
    "seen": "2026-12-20T17:37:21+00:00",
    "side": "away",
    "start": "2026-12-21T01:00Z",
+   "status": "won",
    "team": "Golden State Warriors",
    "tip": "8:00 PM",
    "venue": "Kalshi"
@@ -13111,6 +13112,30 @@
    },
    "start": "2026-12-22T00:00Z",
    "team": "under 210.5",
+   "tip": "7:00 PM",
+   "venue": "Kalshi"
+  },
+  "nba:401910160|{\"line\": -2.5, \"t\": \"spread\", \"team\": \"Cleveland Cavaliers\"}|Kalshi": {
+   "dec": 1.9704,
+   "dk": "-116",
+   "ev": 0.012,
+   "fair": 0.5136,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401910160",
+   "kind": "single",
+   "league": "nba",
+   "market": "spread",
+   "match": "NY @ CLE",
+   "price": "-103",
+   "seen": "2026-12-21T03:28:22+00:00",
+   "side": "{\"line\": -2.5, \"t\": \"spread\", \"team\": \"Cleveland Cavaliers\"}",
+   "spec": {
+    "line": -2.5,
+    "t": "spread",
+    "team": "Cleveland Cavaliers"
+   },
+   "start": "2026-12-22T00:00Z",
+   "team": "Cleveland Cavaliers -2.5",
    "tip": "7:00 PM",
    "venue": "Kalshi"
   },
@@ -13168,6 +13193,30 @@
    "side": "home",
    "start": "2026-12-22T00:30Z",
    "team": "Miami Heat",
+   "tip": "7:30 PM",
+   "venue": "Kalshi"
+  },
+  "nba:401910163|{\"line\": -8.5, \"t\": \"spread\", \"team\": \"Miami Heat\"}|Kalshi": {
+   "dec": 2.0101,
+   "dk": "-111",
+   "ev": 0.0119,
+   "fair": 0.5034,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401910163",
+   "kind": "single",
+   "league": "nba",
+   "market": "spread",
+   "match": "CHI @ MIA",
+   "price": "+101",
+   "seen": "2026-12-21T03:28:22+00:00",
+   "side": "{\"line\": -8.5, \"t\": \"spread\", \"team\": \"Miami Heat\"}",
+   "spec": {
+    "line": -8.5,
+    "t": "spread",
+    "team": "Miami Heat"
+   },
+   "start": "2026-12-22T00:30Z",
+   "team": "Miami Heat -8.5",
    "tip": "7:30 PM",
    "venue": "Kalshi"
   },
@@ -14718,6 +14767,30 @@
    "tip": "11:00 PM",
    "venue": "Kalshi"
   },
+  "ncaab:401909692|{\"line\": -3.5, \"t\": \"spread\", \"team\": \"Duke Blue Devils\"}|Kalshi": {
+   "dec": 2.0947,
+   "dk": "-105",
+   "ev": 0.0213,
+   "fair": 0.4876,
+   "fair_source": "DraftKings (Shin)",
+   "id": "ncaab:401909692",
+   "kind": "single",
+   "league": "ncaab",
+   "market": "spread",
+   "match": "TTU @ DUKE",
+   "price": "+109",
+   "seen": "2026-12-21T03:28:22+00:00",
+   "side": "{\"line\": -3.5, \"t\": \"spread\", \"team\": \"Duke Blue Devils\"}",
+   "spec": {
+    "line": -3.5,
+    "t": "spread",
+    "team": "Duke Blue Devils"
+   },
+   "start": "2026-12-22T00:00Z",
+   "team": "Duke Blue Devils -3.5",
+   "tip": "7:00 PM",
+   "venue": "Kalshi"
+  },
   "ncaab:401909711|away|Kalshi": {
    "dec": 31.1526,
    "ev": 0.0296,
@@ -15717,6 +15790,7 @@
     "t": "over"
    },
    "start": "2026-12-21T00:30Z",
+   "status": "won",
    "team": "over 169.5",
    "tip": "7:30 PM",
    "venue": "Kalshi"
