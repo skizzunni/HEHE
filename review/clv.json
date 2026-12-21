@@ -3,14 +3,14 @@
  "enough": true,
  "last": {
   "beat_close_pct": 56.3,
-  "brier_close": 0.1853,
-  "brier_published": 0.1853,
+  "brier_close": 0.1851,
+  "brier_published": 0.1851,
   "dates": [
    "2026-12-14",
    "2026-12-21"
   ],
-  "logloss_close": 0.548,
-  "logloss_published": 0.5484,
+  "logloss_close": 0.5474,
+  "logloss_published": 0.5477,
   "mean_clv_pts": 0.08,
   "n": 300
  },
@@ -13124,6 +13124,15 @@
    "published": 0.741,
    "record_excluded": "unpriced_or_unverifiable",
    "won": 0
+  },
+  "ksa:401900900": {
+   "call": false,
+   "close": 0.8804,
+   "clv": 4.04,
+   "day": "2026-12-21",
+   "league": "ksa",
+   "published": 0.84,
+   "won": 1
   },
   "mex2:401886325": {
    "call": true,
@@ -43047,5 +43056,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-21T16:37+00:00"
+ "updated": "2026-12-21T16:41+00:00"
 }
