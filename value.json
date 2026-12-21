@@ -13091,6 +13091,29 @@
    "profit": 0.0174,
    "seen": "2026-12-20T23:20:14+00:00"
   },
+  "nba:401910159|{\"line\": 210.5, \"t\": \"under\"}|Kalshi": {
+   "dec": 2.0513,
+   "dk": "-110",
+   "ev": 0.0256,
+   "fair": 0.5,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401910159",
+   "kind": "single",
+   "league": "nba",
+   "market": "under",
+   "match": "PHI @ CHA",
+   "price": "+105",
+   "seen": "2026-12-21T02:39:27+00:00",
+   "side": "{\"line\": 210.5, \"t\": \"under\"}",
+   "spec": {
+    "line": 210.5,
+    "t": "under"
+   },
+   "start": "2026-12-22T00:00Z",
+   "team": "under 210.5",
+   "tip": "7:00 PM",
+   "venue": "Kalshi"
+  },
   "nba:401910160|{\"line\": 219.5, \"t\": \"over\"}|Kalshi": {
    "dec": 2.0947,
    "dk": "-113",
@@ -13112,6 +13135,40 @@
    "start": "2026-12-22T00:00Z",
    "team": "over 219.5",
    "tip": "7:00 PM",
+   "venue": "Kalshi"
+  },
+  "nba:401910163|away|FanDuel": {
+   "dec": 3.9,
+   "ev": 0.0107,
+   "fair": 0.2591,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910163",
+   "kind": "value",
+   "league": "nba",
+   "match": "CHI @ MIA",
+   "price": "+290",
+   "seen": "2026-12-21T02:39:27+00:00",
+   "side": "away",
+   "start": "2026-12-22T00:30Z",
+   "team": "Chicago Bulls",
+   "tip": "7:30 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401910163|home|Kalshi": {
+   "dec": 1.3444,
+   "ev": 0.0182,
+   "fair": 0.7574,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910163",
+   "kind": "value",
+   "league": "nba",
+   "match": "CHI @ MIA",
+   "price": "-290",
+   "seen": "2026-12-21T02:39:27+00:00",
+   "side": "home",
+   "start": "2026-12-22T00:30Z",
+   "team": "Miami Heat",
+   "tip": "7:30 PM",
    "venue": "Kalshi"
   },
   "nba:401937079|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Atlanta Hawks\"}|Kalshi": {
