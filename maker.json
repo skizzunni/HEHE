@@ -527,6 +527,48 @@
    "status": "open",
    "ticker": "KXNCAAFGAME-26DEC21WMUTXST-TXST"
   },
+  "KXNCAAFGAME-26DEC22DELMOH-DEL|YES": {
+   "ask": 0.56,
+   "bid": 0.54,
+   "cost": 0.5444,
+   "edge": 0.0399,
+   "fair": 0.5661,
+   "id": "ncaaf:401874409",
+   "label": "Delaware Blue Hens",
+   "league": "ncaaf",
+   "match": "DEL @ M-OH",
+   "posted": "2026-12-21T05:04:26+00:00",
+   "queue": 993.0,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Delaware Blue Hens"
+   },
+   "start": "2026-12-22T18:30Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-26DEC22DELMOH-DEL"
+  },
+  "KXNCAAFGAME-26DEC22TOLGASO-GASO|YES": {
+   "ask": 0.77,
+   "bid": 0.76,
+   "cost": 0.7632,
+   "edge": 0.0331,
+   "fair": 0.7885,
+   "id": "ncaaf:401874410",
+   "label": "Georgia Southern Eagles",
+   "league": "ncaaf",
+   "match": "TOL @ GASO",
+   "posted": "2026-12-21T05:04:26+00:00",
+   "queue": 7258.0,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Georgia Southern Eagles"
+   },
+   "start": "2026-12-22T22:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-26DEC22TOLGASO-GASO"
+  },
   "KXNCAAFGAME-26NOV03BUFFMOH-MOH|YES": {
    "ask": 0.68,
    "bid": 0.67,
@@ -6759,6 +6801,28 @@
    "start": "2026-12-21T19:30Z",
    "status": "open",
    "ticker": "KXNCAAFSPREAD-26DEC21WMUTXST-TXST14"
+  },
+  "KXNCAAFSPREAD-26DEC22DELMOH-DEL3|YES": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0003,
+   "fair": 0.5045,
+   "id": "ncaaf:401874409",
+   "label": "Delaware Blue Hens -2.5",
+   "league": "ncaaf",
+   "match": "DEL @ M-OH",
+   "posted": "2026-12-21T05:04:26+00:00",
+   "queue": 4.0,
+   "side": "YES",
+   "spec": {
+    "line": -2.5,
+    "t": "spread",
+    "team": "Delaware Blue Hens"
+   },
+   "start": "2026-12-22T18:30Z",
+   "status": "open",
+   "ticker": "KXNCAAFSPREAD-26DEC22DELMOH-DEL3"
   },
   "KXNCAAFSPREAD-26NOV03BUFFMOH-MOH7|NO": {
    "ask": 0.51,
@@ -16198,6 +16262,27 @@
    "start": "2026-12-21T19:30Z",
    "status": "open",
    "ticker": "KXNCAAFTOTAL-26DEC21WMUTXST-57"
+  },
+  "KXNCAAFTOTAL-26DEC22ASUWASH-50|YES": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0003,
+   "fair": 0.5045,
+   "id": "ncaaf:401874411",
+   "label": "over 49.5",
+   "league": "ncaaf",
+   "match": "ASU @ WASH",
+   "posted": "2026-12-21T05:04:26+00:00",
+   "queue": 436.0,
+   "side": "YES",
+   "spec": {
+    "line": 49.5,
+    "t": "over"
+   },
+   "start": "2026-12-23T01:30Z",
+   "status": "open",
+   "ticker": "KXNCAAFTOTAL-26DEC22ASUWASH-50"
   },
   "KXNCAAFTOTAL-26NOV03BUFFMOH-45|YES": {
    "ask": 0.51,
