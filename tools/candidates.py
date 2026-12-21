@@ -584,6 +584,10 @@ def rule48_tag(lg, p, home=None):
     if lg == "nfl" and -399 <= p <= -250:
         # Dec 13 hourly (ledger.json, split Oct 31): 3/4 -0.1u then 12/16 -0.1u -- level, and too few to call a group
         return " (NFL -250..-399: not a rule-48 group -- 15/20 board picks, level with the price; needs a game reason)"
+    if lg == "nba" and home and -399 <= p <= -200:
+        # README 2026-12-21: NBA home favourites -200..-399 20/32 vs 23.3 then 20/31 vs 22.8 -- short both halves
+        return (" (not a rule-48 group: NBA HOME favourites -200..-399 ran short both halves, 20/32 vs 23.3 then"
+                " 20/31 vs 22.8 -- needs tonight's game case)")
     if lg in ("nba", "ncaab"):
         return " (not a rule-48 group: these favourites did not beat their price -- needs a game reason)"
     # 2026-12-16 audit C: PHI -154 / Fresno State -192 carried no band tag at all, so a short favourite read like a

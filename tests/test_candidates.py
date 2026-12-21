@@ -792,5 +792,12 @@ class CfbSideTagTest(unittest.TestCase):
         self.assertIn("RULE 48: college football", C.rule48_tag("ncaaf", -120))
 
 
+class NbaHomeFavTagTest(unittest.TestCase):
+    def test_home_band_tagged(self):
+        self.assertIn("NBA HOME favourites -200..-399", C.rule48_tag("nba", -300, home=True))
+        self.assertNotIn("HOME", C.rule48_tag("nba", -300, home=False))
+        self.assertNotIn("HOME", C.rule48_tag("nba", -500, home=True))
+
+
 if __name__ == "__main__":
     unittest.main()
