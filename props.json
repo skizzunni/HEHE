@@ -86428,11 +86428,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Ausar Thompson",
   "p": 0.7442,
   "p_fair": 0.8076,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 27.0
  },
  "nba:401910156|n:daniss jenkins|Points|5+": {
   "aid": null,
@@ -86443,11 +86445,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Daniss Jenkins",
   "p": 0.8746,
   "price": "-9000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 23.0
  },
  "nba:401910156|n:daniss jenkins|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -86459,11 +86463,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Daniss Jenkins",
   "p": 0.8587,
   "p_fair": 0.938,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401910156|n:derrick white|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -86475,11 +86481,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Derrick White",
   "p": 0.8527,
   "p_fair": 0.9179,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401910156|n:derrick white|Threes Made|1+": {
   "aid": null,
@@ -86491,11 +86499,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Derrick White",
   "p": 0.8524,
   "p_fair": 0.889,
   "price": "-1400",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nba:401910156|n:duncan robinson|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -86507,11 +86517,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Duncan Robinson",
   "p": 0.8527,
   "p_fair": 0.9663,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nba:401910156|n:isaiah joe|Points|10+": {
   "aid": null,
@@ -86523,11 +86535,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Isaiah Joe",
   "p": 0.7519,
   "p_fair": 0.845,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 6.0
  },
  "nba:401910156|n:isaiah joe|Pts + Ast|10+": {
   "aid": null,
@@ -86539,11 +86553,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Isaiah Joe",
   "p": 0.8507,
   "p_fair": 0.9394,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 7.0
  },
  "nba:401910156|n:jalen duren|Points|5+": {
   "aid": null,
@@ -86559,7 +86575,9 @@
   "p": 0.7519,
   "p_fair": 0.9222,
   "price": "-400",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910156|n:jayson tatum|Assists|4+": {
   "aid": null,
@@ -86571,11 +86589,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Jayson Tatum",
   "p": 0.8509,
   "p_fair": 0.8491,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910156|n:jayson tatum|Pts + Ast|25+": {
   "aid": null,
@@ -86587,11 +86607,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Jayson Tatum",
   "p": 0.8515,
   "p_fair": 0.8175,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 39.0
  },
  "nba:401910156|n:jayson tatum|Reb + Ast|10+": {
   "aid": null,
@@ -86603,11 +86625,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Jayson Tatum",
   "p": 0.852,
   "p_fair": 0.8195,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401910156|n:john collins|Threes Made|1+": {
   "aid": null,
@@ -86619,11 +86643,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "John Collins",
   "p": 0.7306,
   "p_fair": 0.7764,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nba:401910156|n:kevin huerter|Points|5+": {
   "aid": null,
@@ -86635,11 +86661,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Kevin Huerter",
   "p": 0.8536,
   "p_fair": 0.96,
   "price": "-980",
-  "status": "open"
+  "status": "won",
+  "value": 15.0
  },
  "nba:401910156|n:kevin huerter|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -86651,11 +86679,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Kevin Huerter",
   "p": 0.8587,
   "p_fair": 0.9571,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 23.0
  },
  "nba:401910156|n:payton pritchard|Threes Made|1+": {
   "aid": null,
@@ -86667,11 +86697,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Payton Pritchard",
   "p": 0.843,
   "p_fair": 0.8881,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910157|n:aj green|Threes Made|1+": {
   "aid": null,
