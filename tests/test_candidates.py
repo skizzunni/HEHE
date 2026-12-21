@@ -601,7 +601,7 @@ class Rule48TagTest(unittest.TestCase):
         self.assertIn("ROAD favourites split", C.rule48_tag("nhl", -220, home=False))
         self.assertIn("home 46/58", C.rule48_tag("nhl", -220, home=True))
         # 2026-12-16 audit C: short favourites and college football past -149 are tagged, not blank
-        self.assertIn("NHL favourites -101..-185 went 84/154", C.rule48_tag("nhl", -154, home=True))
+        self.assertIn("NHL HOME favourites -101..-185 ran short", C.rule48_tag("nhl", -154, home=True))
         self.assertIn("NFL favourites -101..-185", C.rule48_tag("nfl", -130))
         self.assertIn("past -149", C.rule48_tag("ncaaf", -192))
         self.assertEqual(C.rule48_tag("nhl", -450), "")
@@ -776,6 +776,13 @@ class EarlyStartTest(unittest.TestCase):
         d = {"events": [{"name": "Boston Bruins at New Jersey Devils", "date": "2026-12-19T18:00Z"}]}
         self.assertEqual(C.game_starts("20261219", ["nhl"], get=lambda u: d),
                          {"Boston Bruins @ New Jersey Devils": "2026-12-19T18:00Z"})
+
+
+class NhlShortFavSideTagTest(unittest.TestCase):
+    def test_road_group_home_short(self):
+        self.assertIn("RULE 48 road group", C.rule48_tag("nhl", -150, home=False))
+        self.assertIn("HOME favourites -101..-185 ran short", C.rule48_tag("nhl", -150, home=True))
+        self.assertIn("(flips)", C.rule48_tag("nhl", -150))
 
 
 if __name__ == "__main__":

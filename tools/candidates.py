@@ -584,6 +584,13 @@ def rule48_tag(lg, p, home=None):
         return " (not a rule-48 group: these favourites did not beat their price -- needs a game reason)"
     # 2026-12-16 audit C: PHI -154 / Fresno State -192 carried no band tag at all, so a short favourite read like a
     # grouped one. README 2026-12-14 (ledger.json, median-date halves): -101..-185 flips or runs short in each league
+    if lg == "nhl" and -185 <= p <= -101 and home is not None:
+        # 2026-12-21 hourly (README): split by side the band is two groups (ledger, 405 favourites, split Nov 14)
+        if home is False:
+            return (" (RULE 48 road group: NHL ROAD favourites -101..-185 made money both halves, 41/67 +3.7u then"
+                    " 33/52 +4.7u)")
+        return (" (not a rule-48 group: NHL HOME favourites -101..-185 ran short both halves, 46/82 vs 47.7 then"
+                " 53/98 vs 57.5 -- needs a game reason)")
     if -185 <= p <= -101 and lg in SHORT_FAV:
         return f" (not a rule-48 group: {lg.upper()} favourites -101..-185 {SHORT_FAV[lg]} -- needs a game reason)"
     if lg == "ncaaf" and -399 <= p <= -150:
