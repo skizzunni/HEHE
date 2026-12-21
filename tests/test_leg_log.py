@@ -77,5 +77,15 @@ class SlipAnchorTest(unittest.TestCase):
         self.assertEqual(out[1], "props-only: 1 of 1 slips cashed")
 
 
+class SlipCDaysTest(unittest.TestCase):
+    def test_days(self):
+        rows = [{"file": "combo_c_v3.json", "day": "12-20", "result": "won"},
+                {"file": "combo_c.json", "day": "12-18", "result": "lost"},
+                {"file": "combo_c.json", "day": "12-18", "result": "won"}]
+        out = L.slip_c_days(rows)
+        self.assertEqual(out[0], "slip C: 1 of 2 days cashed, legs 2 of 3")
+        self.assertIn("  12-18: lost 1/2", out)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -113,6 +113,19 @@ def slip_b_anchors(rows):
              f"props-only: {sum(c for c, _ in plain)} of {len(plain)} slips cashed"] + out)
 
 
+def slip_c_days(rows):
+    """Slip C (combo_c*) by day: ['slip C: 4 of 6 days cashed, legs 40 of 44', '  12-20: cashed 5/5', ...]."""
+    by = {}
+    for r in rows:
+        if str(r.get("file") or "").startswith("combo_c") and r.get("result") in ("won", "lost"):
+            by.setdefault(r.get("day"), []).append(r)
+    out = [f"  {d}: {'cashed' if all(r['result'] == 'won' for r in ls) else 'lost'} "
+           f"{sum(r['result'] == 'won' for r in ls)}/{len(ls)}" for d, ls in sorted(by.items())]
+    cashed = sum(all(r["result"] == "won" for r in ls) for ls in by.values())
+    legs = [r for ls in by.values() for r in ls]
+    return [f"slip C: {cashed} of {len(by)} days cashed, legs {sum(r['result'] == 'won' for r in legs)} of {len(legs)}"] + out
+
+
 def main(argv, path=PATH):
     try:
         rows = json.load(open(path))
@@ -124,7 +137,7 @@ def main(argv, path=PATH):
         owed = no_postmortem(rows, open(os.path.join(here, "LESSONS.md")).read())
         return "\n".join(["post-mortem owed: " + x for x in owed] or ["every lost leg has its post-mortem"])
     if "--slips" in argv:                      # slip B: moneyline-anchored vs props-only
-        return "\n".join(slip_b_anchors(rows))
+        return "\n".join(slip_b_anchors(rows) + slip_c_days(rows))
     return "\n".join(summary(rows, since))
 
 
