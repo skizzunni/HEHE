@@ -1349,4 +1349,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 
 - 2026-12-21 04:55 ET hourly: study NHL/NFL favourites by side and band (ledger, date halves) -- NHL road -101..-185 ahead both halves (+3.7u, +4.7u), home short both (WSH -172, NJ -170 were home): adopted for tickets (nhl_flip_notes takes the leg's side from send_gate), README, test. NFL splits too small. Board sweep 0-0, 28 open; no post-mortems owed; no tickets open.
 
-- 2026-12-21 05:25 ET, E checklist: ran every lost leg since Dec 14 through send_gate.gate_notes one by one -- 12 of 16 now get a note; NY ML -350 passed rule 42 on 'both teams played last night'. Shipped ticket_rules._game_fact (shared 'both teams' clauses are not a game fact) + rule 62 + test; NJ -250 own-absence half of rule 55 left by hand.
+- 2026-12-21 05:25 ET, E checklist: ran every lost leg since Dec 14 through send_gate.gate_notes one by one -- 11 of 15 now get a note; NY ML -350 passed rule 42 on 'both teams played last night'. Shipped ticket_rules._game_fact (shared 'both teams' clauses are not a game fact) + rule 62 + test; NJ -250 own-absence half of rule 55 left by hand.
