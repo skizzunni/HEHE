@@ -82,5 +82,16 @@ class BoardNotesTest(unittest.TestCase):
         self.assertEqual(M.board_notes(legs[:1]), [])
 
 
+class DropFlaggedTest(unittest.TestCase):
+    def test_flagged_legs_dropped(self):
+        legs = [{"label": "Ty Jerome: 10+ Points"}, {"label": "Zion Williamson: 15+ Points"},
+                {"label": "Nikola Jokic: 15+ Points"}]
+        flags = ["status: Ty Jerome: 10+ Points -- Ty Jerome is Out: off the ticket",
+                 "blowout: Nikola Jokic: 15+ Points -- DEN is favoured by 11.5"]
+        kept, dropped = M.drop_flagged(legs, flags)
+        self.assertEqual([L["label"] for L in kept], ["Zion Williamson: 15+ Points"])
+        self.assertEqual(len(dropped), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

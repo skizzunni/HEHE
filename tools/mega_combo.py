@@ -143,6 +143,13 @@ def gate_saved(path, gate=None):
     return out + ([f"send_gate: {f}" for f in flags] or ["send_gate: clears every coded check"])
 
 
+def drop_flagged(legs, flags):
+    """(kept, dropped): legs whose label a send_gate flag names ('kind: <label> -- why'). Dec 21 build: 10 of 22
+    saved legs were flagged (one Out, nine blowout) and were taken off by hand into combo_c_v2."""
+    named = lambda L: any(f" {L.get('label')} -- " in f" {str(f).split(': ', 1)[-1]}" for f in flags)
+    return [L for L in legs if not named(L)], [L for L in legs if named(L)]
+
+
 def main(argv):
     # Dec 18 hourly: '--help' was read as the date and sent to ESPN (HTTP 400 traceback)
     import re
@@ -184,7 +191,22 @@ def main(argv):
         with open(path, "w") as f:
             json.dump([r[3] for r in best], f, indent=1)
         print(f"saved {len(best)} legs to {path}")
-        for x in gate_saved(path):
+        notes = gate_saved(path)
+        flags = [x.split("send_gate: ", 1)[1] for x in notes if x.startswith("send_gate: ")
+                 and "clears every coded check" not in x]
+        kept, dropped = drop_flagged([r[3] for r in best], flags)
+        if dropped:
+            with open(path, "w") as f:
+                json.dump(kept, f, indent=1)
+            for x in flags:
+                print("   off: " + x)
+            print(f"dropped {len(dropped)} gate-flagged legs -- {len(kept)} saved to {path}")
+            byleg = {id(r[3]): r for r in best}
+            print("Kalshi Combo list after the gate (tap in this order):")
+            for x in kalshi_lines([byleg[id(L)] for L in kept]):
+                print("   " + x)
+            notes = gate_saved(path)
+        for x in notes:
             print(x)
     return 0
 
