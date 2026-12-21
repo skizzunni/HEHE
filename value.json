@@ -21156,6 +21156,23 @@
    "tip": "11:00 AM",
    "venue": "Kalshi"
   },
+  "ncaaf:401874408|away|FanDuel": {
+   "dec": 5.7,
+   "ev": 0.0172,
+   "fair": 0.1784,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaaf:401874408",
+   "kind": "value",
+   "league": "ncaaf",
+   "match": "WMU @ TXST",
+   "price": "+470",
+   "seen": "2026-12-21T18:39:52+00:00",
+   "side": "away",
+   "start": "2026-12-21T19:30Z",
+   "team": "Western Michigan Broncos",
+   "tip": "2:30 PM",
+   "venue": "FanDuel"
+  },
   "ncaaf:401874410|home|Kalshi": {
    "dec": 1.2781,
    "ev": 0.0123,
@@ -35224,6 +35241,55 @@
    "seen": "2026-12-05T00:45:20+00:00",
    "status": "lost",
    "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|ncaaf:401874408:away": {
+   "ev": 0.0169,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0172,
+     "fair": 0.1784,
+     "id": "ncaaf:401874408",
+     "price": "+470",
+     "side": "away",
+     "spec": null,
+     "team": "Western Michigan Broncos"
+    }
+   ],
+   "payout": 5.7,
+   "prob": 0.1784,
+   "seen": "2026-12-21T18:39:52+00:00",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|ncaaf:401874408:away|nfl:401873139:away": {
+   "ev": 0.0667,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0172,
+     "fair": 0.1784,
+     "id": "ncaaf:401874408",
+     "price": "+470",
+     "side": "away",
+     "spec": null,
+     "team": "Western Michigan Broncos"
+    },
+    {
+     "ev": 0.049,
+     "fair": 0.1639,
+     "id": "nfl:401873139",
+     "price": "+540",
+     "side": "away",
+     "spec": null,
+     "team": "New England Patriots"
+    }
+   ],
+   "payout": 36.48,
+   "prob": 0.0292,
+   "seen": "2026-12-21T18:39:52+00:00",
+   "target": 10.0,
    "venue": "FanDuel"
   },
   "parlay|FanDuel|nfl:401873024:away": {
