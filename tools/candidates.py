@@ -397,7 +397,7 @@ def out_list(gid, summary=None, lg="nba", league=None, recent=None, qb_fetch=Non
         s = summary(lg, gid) or {}
     except Exception:
         return "injury list not read"
-    outs, dtd, seen, qbs = [], [], set(), []
+    outs, dtd, seen, qbs, qb_q = [], [], set(), [], []
     import datetime as _dt
     now = _dt.datetime.now(_dt.timezone.utc)
     for t in s.get("injuries") or []:
@@ -412,6 +412,8 @@ def out_list(gid, summary=None, lg="nba", league=None, recent=None, qb_fetch=Non
             (outs if gone else dtd).append(f"{ab} {nm}" + (nhl_since(i.get("date"), now) if lg == "nhl" and gone else ""))
             if gone and lg == "nfl" and ((a_.get("position") or {}).get("abbreviation") == "QB"):
                 qbs.append(f"{ab} {nm}")
+            elif lg == "nfl" and ((a_.get("position") or {}).get("abbreviation") == "QB"):
+                qb_q.append(f"{ab} {nm} ({st})")
     comps = (((s.get("header") or {}).get("competitions") or [{}])[0] or {}).get("competitors") or []
     qb_names = nfl_qbs(qb_fetch) if lg == "nfl" and league else set()
     for c in comps:
@@ -425,6 +427,8 @@ def out_list(gid, summary=None, lg="nba", league=None, recent=None, qb_fetch=Non
                 # no position -- the league feed's positions name him
                 if gone and nm in qb_names:
                     qbs.append(f"{tm.get('abbreviation', '?')} {nm}")
+                elif nm in qb_names:
+                    qb_q.append(f"{tm.get('abbreviation', '?')} {nm} ({st})")
     age = []
     if recent:                                    # Dec 10: is each absence news, or already priced?
         for c in comps:
@@ -443,6 +447,12 @@ def out_list(gid, summary=None, lg="nba", league=None, recent=None, qb_fetch=Non
           if lg == "nfl" and w.get("temperature") is not None else "")
     # Dec 13 audit C: NO's Tyler Shough (QB) sat in a list of 10 names -- a quarterback out is the first thing to read
     qb = ("; QB OUT: " + ", ".join(qbs)) if qbs else ""
+    # Dec 21 hourly: NE's Maye was OUT and his backup DeVito Questionable -- rule 59 needs the starter named, and a
+    # questionable backup means a third QB may start
+    if qbs:
+        same = [q for q in qb_q if q.split(" ", 1)[0] in {x.split(" ", 1)[0] for x in qbs}]
+        qb += ((" -- backup QB also listed: " + ", ".join(same) + "; confirm who starts (rule 59)") if same
+               else " -- name the starter (rule 59)")
     # Dec 14 PHI @ ORL (night slip, lost 101-133): the case read Orlando's NEW absence (Franz Wagner) and not
     # Philadelphia's own missing wing -- when BOTH teams lost a regular, neither absence is a reason on its own
     both = (" -- BOTH NEW: each team has a new absence tonight; neither side's absence is a reason alone"

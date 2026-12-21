@@ -814,5 +814,16 @@ class NbaB2bTest(unittest.TestCase):
                          {"San Antonio Spurs", "New Orleans Pelicans"})
 
 
+class BackupQbListedTest(unittest.TestCase):
+    def test_questionable_backup_named(self):
+        summ = {"injuries": [{"team": {"abbreviation": "NE"}, "injuries": [
+            {"athlete": {"displayName": "Drake Maye", "position": {"abbreviation": "QB"}}, "status": "Out"},
+            {"athlete": {"displayName": "Tommy DeVito", "position": {"abbreviation": "QB"}}, "status": "Questionable"}]}]}
+        got = C.out_list("1", lambda lg, gid: summ, lg="nfl")
+        self.assertIn("backup QB also listed: NE Tommy DeVito (Questionable)", got)
+        summ["injuries"][0]["injuries"].pop()
+        self.assertIn("name the starter (rule 59)", C.out_list("1", lambda lg, gid: summ, lg="nfl"))
+
+
 if __name__ == "__main__":
     unittest.main()
