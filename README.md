@@ -5421,6 +5421,14 @@ then 74/103 (72% vs 65%, z about +1.5); own side more Out 69% vs 64% then 59% vs
 63% both halves. The opponent-more-Out lean is back above stated in both halves, but under the z 2.8
 bar in each. Still not adopted; on watch, and a NEW opponent absence stays a stated reason only.
 
+## Not adopted: NHL favourites on the second night of a back-to-back (2026-12-21)
+
+After the NJ ML loss (Dec 20, outshot 28-21 on a back-to-back), the board's graded NHL favourites (ledger,
+unpriced/excluded rows out; back-to-back = the picked team in the ESPN results cache the day before) were
+split at 2026-11-07: on a back-to-back 12/24 (13.5 stated) then 23/37 (20.6 stated); rested 134/221 (127.4)
+then 141/221 (131.3). The back-to-back group flips between halves and is small -- no penalty adopted.
+Rule 60 stays a send_gate note (a shots case in the why), not a block.
+
 ## Strategy lab, overnight 2026-11-23: three families tested, nothing adopted
 
 The user asked for every strategy to be tried. Each one was tested only on information known
