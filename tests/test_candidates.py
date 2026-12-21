@@ -799,5 +799,20 @@ class NbaHomeFavTagTest(unittest.TestCase):
         self.assertNotIn("HOME", C.rule48_tag("nba", -500, home=True))
 
 
+class NbaB2bTest(unittest.TestCase):
+    def test_notes(self):
+        last = {"San Antonio Spurs": True, "Milwaukee Bucks": True}
+        self.assertIn("both", C.nba_b2b_note("San Antonio Spurs", "Milwaukee Bucks", last))
+        self.assertIn("Portland Trail Blazers played", C.nba_b2b_note("Portland Trail Blazers", "Brooklyn Nets",
+                                                                       {"Portland Trail Blazers": True}))
+        self.assertEqual(C.nba_b2b_note("Miami Heat", "Chicago Bulls", last), "")
+
+    def test_last_night_reads_board(self):
+        board = {"events": [{"competitions": [{"competitors": [{"team": {"displayName": "San Antonio Spurs"}},
+                                                               {"team": {"displayName": "New Orleans Pelicans"}}]}]}]}
+        self.assertEqual(set(C.nba_last_night("2026-12-21", get=lambda u: board)),
+                         {"San Antonio Spurs", "New Orleans Pelicans"})
+
+
 if __name__ == "__main__":
     unittest.main()

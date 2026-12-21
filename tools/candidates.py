@@ -545,6 +545,30 @@ def college_absences(lg, gid, get=None):
     return "; ".join(f"{t.get('displayName') or t.get('id')}: " + ", ".join(m) for t, m in zip(teams, found) if m)
 
 
+def nba_last_night(day, get=None):
+    """{team displayName: True} for NBA teams that played the ET day before `day` (ESPN scoreboard)."""
+    import datetime as dt
+    import prop_hits
+    get = get or prop_hits._get
+    d = dt.date.today() if day in (None, "today") else dt.date.fromisoformat(str(day))
+    prev = (d - dt.timedelta(days=1)).strftime("%Y%m%d")
+    board = get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={prev}") or {}
+    return {c["team"]["displayName"]: True for e in board.get("events") or []
+            for c in (e.get("competitions") or [{}])[0].get("competitors") or [] if c.get("team")}
+
+
+def nba_b2b_note(team, opp, last):
+    """' (BACK-TO-BACK: ...)' for NBA teams that played last night. Dec 21 midday: SA and MIL both played Dec 20 and
+    the list said nothing; when both did, it is shared and favours neither side (rule 62)."""
+    import fanduel as F_
+    hit = [t for t in (team, opp) if any(F_.same_team(k, t) for k in (last or {}))]
+    if not hit:
+        return ""
+    if len(hit) == 2:
+        return f" (BACK-TO-BACK: both {team} and {opp} played last night -- shared, not a reason (rule 62))"
+    return f" (BACK-TO-BACK: {hit[0]} played last night)"
+
+
 def b2b_note(team, opp, last):
     """' (BACK-TO-BACK: X played last night, goalie Y started)' for NHL teams in last ({team: goalie}).
     Dec 11 audit C: Calgary and the Islanders both played Dec 10 and nothing on the list said so."""
@@ -673,6 +697,13 @@ def ml_candidates(day, rows_fn=None, ids_fn=espn_ids, goalies=None, injuries=Non
                     except Exception:
                         ids["last"] = {}
                 note += b2b_note(team, away if team == home else home, ids["last"])
+            if r["lg"] == "nba":
+                if "nba_last" not in ids:
+                    try:
+                        ids["nba_last"] = nba_last_night(day)
+                    except Exception:
+                        ids["nba_last"] = {}
+                note += nba_b2b_note(team, away if team == home else home, ids["nba_last"])
             if r["lg"] == "nhl" and goalies:
                 if "nhl" not in ids:
                     try:
