@@ -19420,57 +19420,7 @@
     "nfl": "2026-12-20T17:42:23+00:00",
     "nhl": "2026-12-21T00:02:58+00:00"
    },
-   "candidate_observations": {
-    "nhl:401892977": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 77,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-21T00:59:27+00:00",
-      "conf": 77,
-      "dc": false,
-      "gate": {
-       "ok": false,
-       "what": "awaiting confirmed goalies (1 of 2)"
-      },
-      "id": "nhl:401892977",
-      "league": "nhl",
-      "match": "SEA @ COL",
-      "pick": "Colorado Avalanche",
-      "price": "-395",
-      "price_at": "2026-12-21T00:55:16+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35215234:0ML87735993_1",
-      "prob_at": "2026-12-21T00:55:16+00:00",
-      "rank": null,
-      "ready": false,
-      "reason": "awaiting confirmed goalies (1 of 2)",
-      "side": "home",
-      "start": "2026-12-21T01:00Z"
-     },
-     "dc": false,
-     "fp": "e57778d70296",
-     "gate": {
-      "ok": false,
-      "what": "awaiting confirmed goalies (1 of 2)"
-     },
-     "id": "nhl:401892977",
-     "league": "nhl",
-     "match": "SEA @ COL",
-     "news_at": "2026-12-21T00:02:58+00:00",
-     "pick": "Colorado Avalanche",
-     "price": "-395",
-     "price_at": "2026-12-21T00:55:16+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35215234:0ML87735993_1",
-     "side": "home",
-     "start": "2026-12-21T01:00Z",
-     "tip": "8:00 PM"
-    }
-   },
+   "candidate_observations": {},
    "frozen": [],
    "news": {
     "nba": "2026-12-20T23:57:56+00:00",
@@ -19479,8 +19429,8 @@
    "shadow_watch": {
     "best_at": "2026-12-20T19:24:01+00:00",
     "best_ceiling": 1.878,
-    "checks": 107,
-    "last": "2026-12-21T00:59:27+00:00",
+    "checks": 108,
+    "last": "2026-12-21T01:04:35+00:00",
     "max_ready": 6,
     "reasons": {
      "awaiting confirmed XIs": 293,
