@@ -352,7 +352,8 @@ def _slip_files(folder):
     read only ticket_script*, so the slip always printed '0 in, 0 out, 4 to go' whatever the game did."""
     try:
         import publish_scripts as P
-        return [os.path.join(folder, n) for n in P.current(folder) if n.startswith("sgp")]
+        # Dec 20 hourly: slip C (combo_c*) was counted in the summary lines but its legs were never listed
+        return [os.path.join(folder, n) for n in P.current(folder) if n.startswith(("sgp", "combo_c"))]
     except Exception:
         return []
 

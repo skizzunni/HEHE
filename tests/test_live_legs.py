@@ -326,5 +326,15 @@ class ListSlipTest(unittest.TestCase):
         self.assertEqual([x["label"] for x in got["user_slip_combo.json"]], ["JAX +6.5"])
 
 
+class ComboSlipListedTest(unittest.TestCase):
+    def test_combo_c_file_is_listed(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "combo_c_v3.json"), "w") as f:
+                json.dump([], f)
+            self.assertEqual([os.path.basename(p) for p in L._slip_files(d)], ["combo_c_v3.json"])
+
+
 if __name__ == "__main__":
     unittest.main()
