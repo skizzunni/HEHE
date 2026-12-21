@@ -566,15 +566,16 @@ def rule48_tag(lg, p, home=None):
         # Dec 13 hourly split by side: home 13/17 +1.8u then 33/41 +5.9u (both halves); road 5/10 -2.7u then
         # 14/17 +3.1u (one half) -- the home side carries the group
         if home is False:
-            return " (RULE 48 group, but NHL ROAD favourites split: 5/10 -2.7u then 14/17 +3.1u -- needs a game reason)"
-        return " (RULE 48: NHL favourites at -186..-399 made money both halves, 87/111 +13.2u; home 46/58 +7.7u)"
+            return " (RULE 48 group, but NHL ROAD favourites split: 8/14 -2.2u then 12/15 +1.9u (Dec 21) -- needs a game reason)"
+        # Dec 21 re-check (README): 49/64 +6.0u then 48/64 +4.2u
+        return " (RULE 48: NHL favourites at -186..-399 made money both halves, 49/64 +6.0u then 48/64 +4.2u; home 19/23 +4.0u then 36/49 +2.3u (Dec 21))"
     if lg == "nfl" and -249 <= p <= -186:
         # 2026-12-21 hourly re-check (ledger, 40 settled, split Nov 8): 15/20 vs 13.7 +1.85u then 12/20 vs 13.6
         # -2.51u -- no longer ahead in both halves, so it left the rule-48 groups (README 2026-12-21)
         return (" (no longer a rule-48 group: NFL favourites -186..-249 went 15/20 +1.9u then 12/20 -2.5u"
                 " -- needs a game reason)")
     if lg == "ncaaf" and -149 <= p <= -100:
-        return " (RULE 48: college football favourites at this price made money both halves, 67/109 +9.7u)"
+        return " (RULE 48: college football favourites at this price made money both halves, 33/56 +2.8u then 37/56 +9.5u (Dec 21))"
     if lg == "nfl" and -399 <= p <= -250:
         # Dec 13 hourly (ledger.json, split Oct 31): 3/4 -0.1u then 12/16 -0.1u -- level, and too few to call a group
         return " (NFL -250..-399: not a rule-48 group -- 15/20 board picks, level with the price; needs a game reason)"
