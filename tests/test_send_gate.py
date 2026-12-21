@@ -551,5 +551,20 @@ class OwnQbOutTest(unittest.TestCase):
         self.assertIn("CLE +3.5", out[0])
 
 
+class NhlBackToBackTest(unittest.TestCase):
+    def test_note_without_shots_case(self):
+        legs = [dict(lg="nhl", id="1", kind="ml", team="NJ", label="NJ ML", why="NSH starts backup Annunen"),
+                dict(lg="nhl", id="2", kind="ml", team="BOS", label="BOS ML", why="BOS outshot its last 5 opponents")]
+        out = G.nhl_b2b_notes(legs, played=lambda L: True)
+        self.assertEqual([o.split(" -- ")[0] for o in out], ["note: NJ ML"])
+        self.assertEqual(G.nhl_b2b_notes(legs, played=lambda L: False), [])
+
+    def test_played_day_before_reads_board(self):
+        sm = lambda lg, g: {"header": {"competitions": [{"date": "2026-12-21T00:00Z"}]}}
+        board = {"events": [{"competitions": [{"competitors": [{"team": {"abbreviation": "NJ"}}]}]}]}
+        self.assertTrue(G._played_day_before("nhl", "1", "NJ", summary=sm, board=board))
+        self.assertFalse(G._played_day_before("nhl", "1", "NSH", summary=sm, board=board))
+
+
 if __name__ == "__main__":
     unittest.main()

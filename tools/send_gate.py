@@ -713,7 +713,36 @@ def gate_notes(path):
     boards = opposing_boards_notes(legs)
     if os.path.basename(path).startswith("combo_c"):
         return boards
-    return ticket_rules.rule_notes(legs) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs)
+    return ticket_rules.rule_notes(legs) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs) + nhl_b2b_notes(legs)
+
+
+def _played_day_before(lg, gid, team, summary=None, board=None):
+    """True when `team` played the calendar day before this game (ESPN scoreboard)."""
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    summary = summary or _summary
+    try:
+        iso = ((summary(lg, gid) or {}).get("header") or {}).get("competitions", [{}])[0].get("date")
+        day = dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).date()
+        prev = (day - dt.timedelta(days=1)).strftime("%Y%m%d")
+        if board is None:
+            import prop_hits
+            board = prop_hits._get(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates={prev}")
+        return any(team == (c.get("team") or {}).get("abbreviation")
+                   for e in board.get("events") or [] for c in (e.get("competitions") or [{}])[0].get("competitors") or [])
+    except Exception:
+        return False
+
+
+def nhl_b2b_notes(legs, played=None):
+    """Dec 20 post-mortem: NJ ML -170 lost 2-3 outshot 28-21 on the second night of a back-to-back; Dec 15 NJ
+    lost 2-3 outshot 31-21 the same way. A note on an NHL side leg whose team played yesterday and whose why
+    has no shots case -- a rested goalie is not rested skaters."""
+    played = played or (lambda L: _played_day_before("nhl", str(L.get("id")).split(":")[-1], L.get("team")))
+    return [f"note: {L.get('label')} -- {L.get('team')} played last night: name a shots case (shot share, recent "
+            "shot totals), not only the goalie (Dec 15 and Dec 20 NJ lost outshot)"
+            for L in legs if L.get("lg") == "nhl" and L.get("kind") in ("ml", "spread") and L.get("team")
+            and "shot" not in str(L.get("why") or "").lower() and played(L)]
 
 
 def own_qb_out_notes(legs, summary=None):
