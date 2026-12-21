@@ -695,5 +695,18 @@ class NflStepPriceNoteTest(unittest.TestCase):
         self.assertTrue(any("83-86%" in x for x in R.rule_notes(legs)))
 
 
+class BackupOnlyTest(unittest.TestCase):
+    def test_backup_with_only_a_record_gets_a_note(self):
+        leg = {"lg": "nhl", "kind": "ml", "label": "New Jersey Devils ML -170",
+               "why": "NSH starts backup goalie Justus Annunen (8 starts, .868) instead of Saros; NJ 16-4-0 at home, its outs all OLD"}
+        self.assertEqual(len(R.backup_only_notes([leg])), 1)
+        self.assertTrue(any("rule 55" in n for n in R.rule_notes([leg])))
+
+    def test_second_fact_clears_it(self):
+        leg = {"lg": "nhl", "kind": "ml", "label": "X ML -200",
+               "why": "DET starts backup Postava and is on a back-to-back"}
+        self.assertEqual(R.backup_only_notes([leg]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

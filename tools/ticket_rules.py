@@ -434,7 +434,23 @@ def rule_notes(legs):
     """Every non-blocking note in one list (Dec 18 hourly: send_gate, the last step before a send,
     printed none of them -- they showed only when ticket_rules ran by hand)."""
     return (notes(legs) + under_prop_notes(legs) + near_even_notes(legs) + nhl_flip_notes(legs)
-            + nhl_deep_under_notes(legs) + nfl_step_price_notes(legs) + qb_out_backup_notes(legs))
+            + nhl_deep_under_notes(legs) + nfl_step_price_notes(legs) + qb_out_backup_notes(legs)
+            + backup_only_notes(legs))
+
+
+SECOND_REASON = re.compile(r"\bwithout\b|\bout\b|injur|back-to-back|\bb2b\b|\brest|last night|travel|shot|"
+                           r"\ballows? \d|goals? (?:a|per) game|power play|penalty kill", re.I)
+
+
+def backup_only_notes(legs):
+    """Dec 21 audit A: NHL moneylines on our tickets whose case led with the other team's backup goalie went
+    2 of 5 (SJ, MIN won; NJ Dec 15, WSH Dec 17, NJ Dec 20 lost). Rule 55 asks for a second reason; Dec 20's NJ
+    leg had only a home record beside the backup. A note, not a block: name a second game fact."""
+    return [f"note: {L.get('label')} -- rule 55: the case is the other team's backup goalie with no second game "
+            "fact (absence, rest, shots, a matchup number); backup-led NHL MLs went 2 of 5 on our tickets"
+            for L in legs or [] if L.get("lg") == "nhl" and L.get("kind") == "ml"
+            and re.search(r"backup", str(L.get("why") or ""), re.I)
+            and not SECOND_REASON.search(str(L.get("why") or ""))]
 
 
 QB_OUT = re.compile(r"\bQB\b|quarterback", re.I)
