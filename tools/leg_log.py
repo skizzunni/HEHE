@@ -92,6 +92,27 @@ def no_postmortem(rows, lessons):
     return out
 
 
+def slip_b_anchors(rows):
+    """Slip B (sgp_long*) by day, split into slips with a moneyline / spread anchor and props-only slips:
+    ['anchored: 1 of 5 slips cashed, anchors 3 of 5', 'props-only: 2 of 2 slips cashed', ...]. Dec 18
+    post-mortem asked for this count (the NY ML anchor lost while its four props cleared)."""
+    by = {}
+    for r in rows:
+        if str(r.get("file") or "").startswith("sgp_long") and r.get("result") in ("won", "lost"):
+            by.setdefault(r.get("day"), []).append(r)
+    anch, plain, out = [], [], []
+    for day, legs in sorted(by.items()):
+        a = [r for r in legs if r.get("kind") in ("ml", "spread")]
+        cashed = all(r["result"] == "won" for r in legs)
+        (anch if a else plain).append((cashed, a))
+        out.append(f"  {day}: {'anchored' if a else 'props-only'} {'cashed' if cashed else 'lost'}"
+                   + (" (" + ", ".join(f"{r.get('label')} {r['result']}" for r in a) + ")" if a else ""))
+    won_a = sum(r["result"] == "won" for _, a in anch for r in a)
+    n_a = sum(len(a) for _, a in anch)
+    return ([f"anchored: {sum(c for c, _ in anch)} of {len(anch)} slips cashed, anchors {won_a} of {n_a}",
+             f"props-only: {sum(c for c, _ in plain)} of {len(plain)} slips cashed"] + out)
+
+
 def main(argv, path=PATH):
     try:
         rows = json.load(open(path))
@@ -102,6 +123,8 @@ def main(argv, path=PATH):
         here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         owed = no_postmortem(rows, open(os.path.join(here, "LESSONS.md")).read())
         return "\n".join(["post-mortem owed: " + x for x in owed] or ["every lost leg has its post-mortem"])
+    if "--slips" in argv:                      # slip B: moneyline-anchored vs props-only
+        return "\n".join(slip_b_anchors(rows))
     return "\n".join(summary(rows, since))
 
 

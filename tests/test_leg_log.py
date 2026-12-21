@@ -66,5 +66,16 @@ class AbbrPostmortemTest(unittest.TestCase):
         self.assertEqual(len(L.no_postmortem(rows, other)), 1)
 
 
+class SlipAnchorTest(unittest.TestCase):
+    def test_anchored_vs_props_only(self):
+        rows = [{"file": "sgp_long.json", "day": "12-18", "kind": "ml", "label": "NY ML", "result": "lost"},
+                {"file": "sgp_long.json", "day": "12-18", "kind": "prop", "label": "a", "result": "won"},
+                {"file": "sgp_long.json", "day": "12-19", "kind": "prop", "label": "b", "result": "won"},
+                {"file": "ticket_script.json", "day": "12-19", "kind": "ml", "label": "c", "result": "lost"}]
+        out = L.slip_b_anchors(rows)
+        self.assertEqual(out[0], "anchored: 0 of 1 slips cashed, anchors 0 of 1")
+        self.assertEqual(out[1], "props-only: 1 of 1 slips cashed")
+
+
 if __name__ == "__main__":
     unittest.main()

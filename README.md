@@ -5421,6 +5421,13 @@ then 74/103 (72% vs 65%, z about +1.5); own side more Out 69% vs 64% then 59% vs
 63% both halves. The opponent-more-Out lean is back above stated in both halves, but under the z 2.8
 bar in each. Still not adopted; on watch, and a NEW opponent absence stays a stated reason only.
 
+## Watching: slip B with a moneyline anchor vs props-only (2026-12-21)
+
+data/script_legs.json, slip B by day (leg_log.py --slips): anchored by a moneyline / spread 1 of 5 slips cashed
+(anchors 3 of 5 -- MIA -122 and NY -350 lost with 4 of 5 and 4 of 4 props won); props-only 2 of 2 cashed
+(Dec 19, Dec 20). Seven slips, and props-only coincides with the switch to clean_steps -- no date halves to
+split, so nothing is adopted. Re-run at 20 slips.
+
 ## Adopted for tickets: NHL favourites -101 to -185 split by side (2026-12-21)
 
 The -101..-185 NHL favourite band flipped between halves as one group (84/154 vs 88.9 then 107/178 vs 103.9).
