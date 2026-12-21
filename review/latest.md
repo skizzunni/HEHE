@@ -15,8 +15,8 @@ Soccer draws on the board: 23% of 2232 games; most in EFL3 39% of 38, AUS 34% of
 Locks by bet type, by half: win 90% then 63% (vs 82%, 77%); spread 90% then 88% (vs 85%, 83%); total 88% then 87% (vs 83%, 85%); team total 89% then 87% (vs 86%, 85%); prop 79% then 75% (vs 83%, 78%). Short in both halves: prop.
 Locks by league, by half: NBA 85% then 85% (vs 82%, 85%); NHL 91% then 90% (vs 87%, 86%); NCAAF 84% then 78% (vs 81%, 78%); NFL 82% then 80% (vs 83%, 79%). No league short in both halves.
 Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 73% then 76% (vs 84%, 79%; 55 legs); NBA prop 83% then 71% (vs 83%, 77%; 63 legs) -- of 13 pairs; information only.
-Locks soccer vs US, by half: soccer 92% then 68% (vs 82%, 77%; z +1.6 / -1.3; 76 legs); US 87% then 85% (vs 84%, 84%; z +1.9 / +0.9; 1134 legs).
-Locks totals by league and side, short in both halves: NBA overs 82% then 84% (vs 83%, 86%; 207 legs) -- of 5; information only.
+Locks soccer vs US, by half: soccer 92% then 68% (vs 82%, 77%; z +1.6 / -1.3; 76 legs); US 87% then 85% (vs 84%, 84%; z +1.9 / +0.9; 1136 legs).
+Locks totals by league and side, short in both halves: NBA overs 82% then 84% (vs 83%, 86%; 209 legs) -- of 5; information only.
 Prop Locks by league and market, by half: NHL Shots on Goal 89/97 then 144/162 (92% / 89% vs 95% / 95%); NBA Points 116/120 then 131/135 (97% / 97% vs 99% / 99%); NBA Assists 26/27 then 7/8 (96% / 88% vs 98% / 99%); NBA Rebounds 13/14 then 7/8 (93% / 88% vs 98% / 99%); NBA Pts + Reb + Ast 8/8 then 12/12 (100% / 100% vs 99% / 99%). More than 5 points short of the price in both halves: NBA Rebounds.
 NFL saved prop lines by market and price, by half: Receiving Yards past -400 126/141 then 132/158 (vs 121.2 / 134.5); Receiving Yards -350..-400 107/138 then 83/120 (vs 109.1 / 93.9); Receptions past -400 91/104 then 83/100 (vs 88.6 / 85.1); Receptions -350..-400 35/45 then 81/92 (vs 34.7 / 72.0); Rushing Yards past -400 48/54 then 49/60 (vs 45.9 / 51.1); Passing Yards past -400 36/42 then 38/43 (vs 35.8 / 36.7).
 Locks props by market, by half: NBA Assists 21/27 then 18/23 (vs 86%, 78%); NFL Receiving Yards 14/19 then 11/16 (vs 86%, 79%). Short in both halves: NFL Receiving Yards.
@@ -94,8 +94,8 @@ Yesterday (2026-12-19): board 63-19, sweep broken by jpn Machida Zelvia or draw 
 - LOST nhl Los Angeles Kings at 50% (-112), Columbus Blue Jackets 6 - Los Angeles Kings 5: margin 1 · the book had my side favoured too · called at 50% · coin flip · close game; picks like it: 81 of 156 (52% vs 53% stated)
 - LOST nba Denver Nuggets at 69% (-249), Denver Nuggets 106 - Los Angeles Lakers 114: margin 8 · the book had my side favoured too · called at 69% · favourite lost; picks like it: 70 of 101 (69% vs 69% stated)
 - LOST ncaab BYU Cougars at 70% (-252), BYU Cougars 69 - San Diego State Aztecs 70: margin 1 · the book had my side favoured too · called at 70% · favourite lost · close game; picks like it: 18 of 28 (64% vs 69% stated)
-Locks 5/11 won, 3 open; Best play top 3 (51%) won; lost: Miles Bridges: 2+ Assists (PHX @ MEM) 1; Over 211.5 points (Washington Wizards at Brooklyn Nets) Washington Wizards 102 - Brooklyn Nets 105; Las Vegas Raiders under 25.5 points (Denver Broncos at Las Vegas Raiders) Denver Broncos 31 - Las Vegas Raiders 30.
-Safe Locks 4/11 won, 7 open; Winners parlay top 3 (80%) open; Best play top 9 (50%) open.
+Locks 6/11 won, 2 open; Best play top 3 (51%) won; lost: Miles Bridges: 2+ Assists (PHX @ MEM) 1; Over 211.5 points (Washington Wizards at Brooklyn Nets) Washington Wizards 102 - Brooklyn Nets 105; Las Vegas Raiders under 25.5 points (Denver Broncos at Las Vegas Raiders) Denver Broncos 31 - Las Vegas Raiders 30.
+Safe Locks 5/11 won, 6 open; Winners parlay top 3 (80%) open; Best play top 9 (50%) open.
 Ladder-consistency props (all time): 4423/5347 won (82.7%) vs 86.3% fair, 87.5% price, 83.4% stated on the board (heavy props capped).
 Props 117/150 vs 75.3% claimed.
 
