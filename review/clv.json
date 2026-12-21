@@ -3,14 +3,14 @@
  "enough": true,
  "last": {
   "beat_close_pct": 56.7,
-  "brier_close": 0.1837,
-  "brier_published": 0.1833,
+  "brier_close": 0.1828,
+  "brier_published": 0.1825,
   "dates": [
    "2026-12-14",
    "2026-12-21"
   ],
-  "logloss_close": 0.5442,
-  "logloss_published": 0.5439,
+  "logloss_close": 0.542,
+  "logloss_published": 0.5415,
   "mean_clv_pts": 0.1,
   "n": 300
  },
@@ -22764,6 +22764,15 @@
    "published": 0.99,
    "won": 1
   },
+  "ncaab:401920814": {
+   "call": true,
+   "close": 0.9873,
+   "clv": -0.27,
+   "day": "2026-12-21",
+   "league": "ncaab",
+   "published": 0.99,
+   "won": 1
+  },
   "ncaab:401920852": {
    "call": false,
    "close": 0.8555,
@@ -43074,5 +43083,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-21T21:11+00:00"
+ "updated": "2026-12-21T21:16+00:00"
 }
