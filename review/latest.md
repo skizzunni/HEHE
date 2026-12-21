@@ -77,6 +77,7 @@ Board sweep: 52-18, 1 open -- broken (first loss: ita Fiorentina or draw at 74%)
 - LOST nhl New Jersey Devils at 58% (-155), Nashville Predators 3 - New Jersey Devils 2: margin 1 · the book had my side favoured too · called at 58% · coin flip · close game; picks like it: 150 of 251 (60% vs 57% stated)
 - LOST nfl Minnesota Vikings at 63% (-194), Detroit Lions 27 - Minnesota Vikings 24: margin 3 · the book had my side favoured too · called at 63% · favourite lost · close game; picks like it: 36 of 53 (68% vs 63% stated)
 Why picks lost (14 days): favourite lost 115, close game 97, coin flip 64, blowout 42, upset 39, price moved against it 29, drawn 20.
+POST-MORTEM OWED: 12-20 New Jersey Devils ML -170; 12-20 Washington Commanders ML -290
 Yesterday (2026-12-19): board 63-19, sweep broken by jpn Machida Zelvia or draw at 72%; 23.6 losses expected, 19 came in (89.9% chance of that many or more); tickets: ladder cashed, 10-leg lost, 2x every-game lost.
 - LOST jpn Machida Zelvia or draw at 72% (-350), Gamba Osaka 1 - Machida Zelvia 0: margin 1 · the book had my side favoured too · called at 72% · favourite lost · close game; picks like it: 25 of 41 (61% vs 72% stated)
 - LOST jpn Kashiwa Reysol or draw at 66% (-250), Kashiwa Reysol 0 - Kawasaki Frontale 4: margin 4 · the book had my side favoured too · called at 66% · favourite lost · blowout; picks like it: 14 of 27 (52% vs 69% stated)
