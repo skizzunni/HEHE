@@ -5429,6 +5429,14 @@ data/script_legs.json, slip B by day (leg_log.py --slips): anchored by a moneyli
 (Dec 19, Dec 20). Seven slips, and props-only coincides with the switch to clean_steps -- no date halves to
 split, so nothing is adopted. Re-run at 20 slips.
 
+## Not adopted: NBA favourites by back-to-back (2026-12-21)
+
+403 graded NBA board favourites (ledger), each team's previous-day game from ESPN's scoreboard (63 dates), split at
+2026-11-11. Favourite on a back-to-back, opponent rested: 17/21 vs 14.6 (+3.84u) then 7/14 vs 8.9 (-3.20u). Favourite
+rested, opponent on one: 15/17 vs 12.4 (+3.38u) then 16/24 vs 18.3 (-2.55u). Both: 8/10 then 5/8. Every rest group
+flips between halves; only "neither on a back-to-back" is short in both (100/153 vs 104.4, 103/156 vs 107.6), which is
+the NBA favourites' general shortfall (rule 48). Rest stays a fact in the case (candidates now tags it), not a rule.
+
 ## Rule 48 re-check: NFL -186 to -249 leaves the groups (2026-12-21)
 
 The three rule-48 groups re-run on today's ledger (each split at its median date). NHL favourites -186..-399:
