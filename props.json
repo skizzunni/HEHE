@@ -86661,6 +86661,22 @@
   "price": "-900",
   "status": "open"
  },
+ "nba:401910157|n:gui santos|Pts + Reb + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": 5.3,
+  "gid": "nba:401910157",
+  "imp": 0.9091,
+  "label": "Gui Santos: 10+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Reb + Ast",
+  "name": "Gui Santos",
+  "p": 0.8457,
+  "p_fair": 0.9577,
+  "price": "-1000",
+  "status": "open"
+ },
  "nba:401910157|n:kelel ware|Points|5+": {
   "aid": null,
   "date": "2026-12-20",
@@ -86754,6 +86770,22 @@
   "p": 0.7715,
   "p_fair": 0.7749,
   "price": "-400",
+  "status": "open"
+ },
+ "nba:401910157|n:ryan rollins|Points|10+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": 1.2,
+  "gid": "nba:401910157",
+  "imp": 0.9,
+  "label": "Ryan Rollins: 10+ Points",
+  "league": "nba",
+  "line": "10+",
+  "market": "Points",
+  "name": "Ryan Rollins",
+  "p": 0.8467,
+  "p_fair": 0.911,
+  "price": "-900",
   "status": "open"
  },
  "nba:401910157|n:ryan rollins|Threes Made|1+": {
@@ -118565,11 +118597,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Ashton Jeanty",
   "p": 0.3297,
   "p_fair": null,
   "price": "+130",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873137|n:bo nix|Passing Touchdowns|1+": {
   "aid": null,
@@ -118581,11 +118615,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Passing Touchdowns",
+  "matched": "name",
   "name": "Bo Nix",
   "p": 0.8513,
   "p_fair": 0.8361,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nfl:401873137|n:evan engram|Receiving Yards|5+": {
   "aid": null,
@@ -118597,11 +118633,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Evan Engram",
   "p": 0.8537,
   "p_fair": 0.8641,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 30.0
  },
  "nfl:401873137|n:fernando mendoza|Rushing Yards|5+": {
   "aid": null,
@@ -118613,11 +118651,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Fernando Mendoza",
   "p": 0.8475,
   "p_fair": 0.9116,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 70.0
  },
  "nfl:401873137|n:jaylen waddle|Receiving Yards|20+": {
   "aid": null,
@@ -118629,11 +118669,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Jaylen Waddle",
   "p": 0.8489,
   "p_fair": 0.7928,
   "price": "-670",
-  "status": "open"
+  "status": "lost",
+  "value": 14.0
  },
  "nfl:401873137|n:jonah coleman|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -118645,11 +118687,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Jonah Coleman",
   "p": 0.474,
   "p_fair": null,
   "price": "-150",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873137|n:jonah coleman|Receptions|1+": {
   "aid": null,
@@ -118661,11 +118705,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Jonah Coleman",
   "p": 0.8,
   "p_fair": 0.7651,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nfl:401873137|n:michael mayer|Receptions|2+": {
   "aid": null,
@@ -118677,11 +118723,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Michael Mayer",
   "p": 0.7826,
   "p_fair": 0.7643,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nfl:401873137|n:rj harvey|Receiving Yards|10+": {
   "aid": null,
@@ -118693,11 +118741,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "RJ Harvey",
   "p": 0.8489,
   "p_fair": 0.8203,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 39.0
  },
  "nfl:401873138|n:amon ra st brown|Receptions|6+": {
   "aid": null,
