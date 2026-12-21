@@ -86661,6 +86661,22 @@
   "price": "-900",
   "status": "open"
  },
+ "nba:401910157|n:gui santos|Points|5+": {
+  "aid": null,
+  "date": "2026-12-20",
+  "edge": 5.2,
+  "gid": "nba:401910157",
+  "imp": 0.9074,
+  "label": "Gui Santos: 5+ Points",
+  "league": "nba",
+  "line": "5+",
+  "market": "Points",
+  "name": "Gui Santos",
+  "p": 0.8536,
+  "p_fair": 0.9544,
+  "price": "-980",
+  "status": "open"
+ },
  "nba:401910157|n:gui santos|Pts + Reb + Ast|10+": {
   "aid": null,
   "date": "2026-12-20",
@@ -168033,11 +168049,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Cole Perfetti",
   "p": 0.852,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892973|n:jason robertson|Shots on Goal|3+": {
   "aid": null,
@@ -168049,11 +168067,13 @@
   "league": "nhl",
   "line": "3+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Jason Robertson",
   "p": 0.6299,
   "p_fair": null,
   "price": "-205",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nhl:401892973|n:kyle connor|Shots on Goal|3+": {
   "aid": null,
@@ -168065,11 +168085,13 @@
   "league": "nhl",
   "line": "3+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kyle Connor",
   "p": 0.6227,
   "p_fair": null,
   "price": "-198",
-  "status": "open"
+  "status": "lost",
+  "value": 2.0
  },
  "nhl:401892973|n:roope hintz|Shots on Goal|1+": {
   "aid": null,
@@ -168081,11 +168103,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Roope Hintz",
   "p": 0.8472,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892973|n:roope hintz|Shots on Goal|2+": {
   "aid": null,
@@ -168097,11 +168121,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Roope Hintz",
   "p": 0.6157,
   "p_fair": null,
   "price": "-192",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892973|n:wyatt johnston|Shots on Goal|2+": {
   "aid": null,
@@ -168113,11 +168139,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Wyatt Johnston",
   "p": 0.7479,
   "p_fair": null,
   "price": "-395",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892974|n:connor brown|Shots on Goal|1+": {
   "aid": null,
