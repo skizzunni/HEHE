@@ -56,7 +56,6 @@ Props priced -2500 or shorter, by half: 232/250 (92.8% vs 87.4% stated, z +2.6) 
 TRAILING value bets: 40.9% hit vs 44.7% stated on 717 (by half 200/507 then 93/210, 39% / 44% vs 44% / 46% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/43 against 5.7 expected (README 2026-11-27, caution)
 Board sweep: 0-0, 27 open -- still clean; American games 0-0, 21 open (clean).
 Why picks lost (14 days): favourite lost 100, close game 83, coin flip 60, blowout 38, upset 33, price moved against it 26, drawn 18.
-POST-MORTEM OWED: 12-20 New Jersey Devils ML -170; 12-20 Washington Commanders ML -290
 Yesterday (2026-12-20): board 53-18, sweep broken by ita Fiorentina or draw at 74%; 20.9 losses expected, 18 came in (81.7% chance of that many or more); tickets: ladder cashed, 10-leg cashed, 2x every-game cashed.
 - LOST ita Fiorentina or draw at 74% (-370), Bologna 3 - Fiorentina 1: margin 2 · the book had my side favoured too · called at 74% · favourite lost; picks like it: 23 of 30 (77% vs 73% stated)
 - LOST rsa TS Galaxy FC or draw at 71% (-310), Milford FC 1 - TS Galaxy FC 0: margin 1 · the book had my side favoured too · called at 71% · favourite lost · close game; picks like it: 15 of 18 (83% vs 73% stated)
