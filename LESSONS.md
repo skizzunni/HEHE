@@ -381,6 +381,12 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-20 user's Kalshi combo: ARI +9.5 lost 14-35 (NYJ) -- our replacement leg
+- What we said: "NYJ 3-4 on the road, ARI 1-5 at home -- two weak teams play close", covering a 7-point NYJ win.
+- What happened: NYJ led 27-0 into the 3rd; ARI (without RBs Love and Conner, QB Carson Beck questionable and playing) ran for 75.
+- What broke: the case was two venue records -- rule 42 (a record is not a reason) applied to a points leg. ARI's run game was gone (OLD outs, priced) and nothing said ARI could score.
+- What changes: a replacement leg handed over under time pressure gets the same game case as a ticket leg; an underdog-points leg needs a fact that the dog can score or stop the favourite, never venue records alone.
+
 ### 2026-12-20 early ticket: WSH ML -290 lost 21-22 (ATL)
 - What we said: ATL without starting QB Penix (IR); ATL 3-10, 18.5 a game; WSH allows 100.9 rush yards.
 - What happened: backup Andy Dalton threw for 297 and ATL out-gained WSH 400-277. WSH led 21-14 at 8:44 of the 4th (one TD a 57-yard fumble return), then ATL scored with 0:25 left and went for two: 22-21.
@@ -1307,6 +1313,7 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-20 17:55 ET hourly: send_gate note when an NFL side/points leg backs a team whose leading passer is Out/Doubtful (from the CLE +3.5 post-mortem; +test). Live: DEN trails 17-20 at half; ARI +9.5 behind 0-17. Board sweep 37-11, 23 open.
 - 2026-12-20 18:55 ET hourly: ticket_rules note when a side leg's why names a QB out without the backup (WSH/Dalton post-mortem; +test). Live: DEN trails 24-30 in the 4th; MIA up 57-48. Board sweep 38-14, 19 open.
 - 2026-12-20 19:55 ET hourly: tools/pair_steps.py (same-player two-leg pairs, joint hits last 10 / season; +tests, README row) from the user's Castle-style request. Live: DEN won 31-30 (early ticket 1-1, dead on WSH); MIA up 99-85 4th; NJ up 1-0. Board sweep 42-15, 14 open.
+- 2026-12-20 20:55 ET hourly: post-mortem for ARI +9.5 (user combo replacement leg, lost 14-35: records-only case). Live: ticket A MIA won, NJ open; slip B 1 in, 5 open; DET +6.5 covering. Board sweep 45-15, 11 open.
 - 2026-12-20 01:25 ET audit C (slate pre-work): work/slate_dec20/hcap.md -- early window WSH -260 (ATL QB Penix NEW out) and DEN -300 @ LV (4:25, LV 1-5 home) lead; HOU (WEAK AT HOME), TB (WEAK AT HOME), NYJ (WEAK ON ROAD) off; COL/DAL/TB/LA NHL off by rule 21. Note: 4:25 games also miss the 4:30 cut, so they belong on the early ticket.
 - 2026-12-20 02:25 ET audit D (tool reliability): send_gate's early-start check failed every leg of today's early ticket (all 1:00-4:25 games); files named *early* now only flag a game that has already started; clean_steps --early for those games. Test.
 - 2026-12-20 02:25 ET audit B (ledger): favourites by start time (1,260, split Nov 11) -- NFL early kickoffs win at their price both halves (no edge, no penalty, so the early ticket needs its own game cases); NHL afternoon favourites ahead both halves on 38 (watch). README row.
