@@ -527,6 +527,14 @@ def main(argv):
         print(__doc__)
         return 2
     cmd = argv[1]
+    if cmd in ("ticket", "sgp") and os.path.isdir(argv[2]):
+        # Dec 21 audit D: `gambly_link.py ticket work/slate_dec21` died with IsADirectoryError inside send_gate.
+        # A link is one slip, so name the files instead of guessing which one to build.
+        import publish_scripts
+        names = [n for n in publish_scripts.current(argv[2]) if os.path.exists(os.path.join(argv[2], n))]
+        print(f"{argv[2]} is a folder -- give one ticket file: "
+              + (", ".join(os.path.join(argv[2], n) for n in names) or "no current tickets in it"))
+        return 2
     if cmd == "ticket":
         # Dec 10: a rushed 7-leg ticket got its link without send_gate ever running (it would
         # have flagged rule 13, four legs from one NFL game). The link now waits on the gate;

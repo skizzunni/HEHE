@@ -394,6 +394,14 @@ class RefreshCurrentTest(unittest.TestCase):
         self.assertEqual(sorted(seen), ["sgp_long_v14.json", "ticket_script_v3.json"])
 
 
+
+def test_ticket_on_a_folder_names_files_instead_of_crashing(capsys):
+    # Dec 21 audit D: `ticket <folder>` died with IsADirectoryError inside send_gate
+    d = tempfile.mkdtemp()
+    open(os.path.join(d, "ticket_script.json"), "w").write("[]")
+    assert G.main(["gambly_link.py", "ticket", d]) == 2
+    assert "ticket_script.json" in capsys.readouterr().out
+
+
 if __name__ == "__main__":
     unittest.main()
-
