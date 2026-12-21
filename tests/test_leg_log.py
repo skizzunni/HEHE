@@ -57,5 +57,14 @@ class EarlySlipLabelTest(unittest.TestCase):
         self.assertEqual(L._slip("ticket_script_v2.json"), "ticket A")
 
 
+class AbbrPostmortemTest(unittest.TestCase):
+    def test_block_headed_by_team_abbreviation_counts(self):
+        rows = [{"day": "12-20", "team": "NJ", "label": "New Jersey Devils ML -170", "result": "lost"}]
+        lessons = "## Post-mortems\n\n### 2026-12-20 ticket A: NJ ML -170 lost 2-3 (NSH)\n- x\n"
+        self.assertEqual(L.no_postmortem(rows, lessons), [])
+        other = "## Post-mortems\n\n### 2026-12-20 ticket A: NJD something else\n- x\n"
+        self.assertEqual(len(L.no_postmortem(rows, other)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

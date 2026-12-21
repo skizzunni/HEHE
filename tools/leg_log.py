@@ -85,7 +85,9 @@ def no_postmortem(rows, lessons):
         name = re.split(r":| ML\b| Under\b| Over\b| [+-]?\d", str(r.get("label") or ""))[0]
         words = [w.lower() for w in re.findall(r"[A-Za-z]{4,}", name)]
         day = [b for b in blocks if b.startswith(f"### 2026-{r.get('day')}")]
-        if not any(w in b.lower() for b in day for w in words):
+        team = str(r.get("team") or "")        # 2026-12-21 audit D: blocks headed 'NJ ML -170' were missed
+        abbr = team and any(re.search(rf"\b{re.escape(team)}\b", b.split("\n")[0]) for b in day)
+        if not abbr and not any(w in b.lower() for b in day for w in words):
             out.append(f"{r.get('day')} {r.get('label')}")
     return out
 
