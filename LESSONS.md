@@ -381,6 +381,12 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-20 ticket A: NJ ML -170 lost 2-3 (NSH)
+- What we said: NSH starts backup Justus Annunen (.868); NJ 16-4-0 at home; NJ outs all OLD.
+- What happened: NJ was outshot 28-21 on the second night of a back-to-back; Annunen stopped 19 of 21 (.905). NSH took 6 power plays to NJ's 2.
+- What broke: the case was the other goalie; it said nothing about NJ's legs on a back-to-back. Dec 15 NJ lost 2-3 outshot 31-21 in the same spot (rule 55's own example) -- the back-to-back flag was on the candidates line and read as "Hellebuyck is fresh", not "the skaters are not".
+- What changes: an NHL favourite on the second night of a back-to-back needs a shots case (shot share at home, recent shot totals) in the why, not only the opposing goalie. Two NJ back-to-back losses (Dec 15, Dec 20) both outshot.
+
 ### 2026-12-20 user's Kalshi combo: ARI +9.5 lost 14-35 (NYJ) -- our replacement leg
 - What we said: "NYJ 3-4 on the road, ARI 1-5 at home -- two weak teams play close", covering a 7-point NYJ win.
 - What happened: NYJ led 27-0 into the 3rd; ARI (without RBs Love and Conner, QB Carson Beck questionable and playing) ran for 75.
@@ -1314,6 +1320,7 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-20 18:55 ET hourly: ticket_rules note when a side leg's why names a QB out without the backup (WSH/Dalton post-mortem; +test). Live: DEN trails 24-30 in the 4th; MIA up 57-48. Board sweep 38-14, 19 open.
 - 2026-12-20 19:55 ET hourly: tools/pair_steps.py (same-player two-leg pairs, joint hits last 10 / season; +tests, README row) from the user's Castle-style request. Live: DEN won 31-30 (early ticket 1-1, dead on WSH); MIA up 99-85 4th; NJ up 1-0. Board sweep 42-15, 14 open.
 - 2026-12-20 20:55 ET hourly: post-mortem for ARI +9.5 (user combo replacement leg, lost 14-35: records-only case). Live: ticket A MIA won, NJ open; slip B 1 in, 5 open; DET +6.5 covering. Board sweep 45-15, 11 open.
+- 2026-12-20 21:55 ET hourly: post-mortem NJ ML (ticket A lost 2-3, outshot 28-21 on a back-to-back). Slip B 4 in, Joe and Jenkins close in the 4th. Board sweep 48-17, 6 open.
 - 2026-12-20 01:25 ET audit C (slate pre-work): work/slate_dec20/hcap.md -- early window WSH -260 (ATL QB Penix NEW out) and DEN -300 @ LV (4:25, LV 1-5 home) lead; HOU (WEAK AT HOME), TB (WEAK AT HOME), NYJ (WEAK ON ROAD) off; COL/DAL/TB/LA NHL off by rule 21. Note: 4:25 games also miss the 4:30 cut, so they belong on the early ticket.
 - 2026-12-20 02:25 ET audit D (tool reliability): send_gate's early-start check failed every leg of today's early ticket (all 1:00-4:25 games); files named *early* now only flag a game that has already started; clean_steps --early for those games. Test.
 - 2026-12-20 02:25 ET audit B (ledger): favourites by start time (1,260, split Nov 11) -- NFL early kickoffs win at their price both halves (no edge, no penalty, so the early ticket needs its own game cases); NHL afternoon favourites ahead both halves on 38 (watch). README row.
