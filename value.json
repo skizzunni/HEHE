@@ -13260,6 +13260,23 @@
    "tip": "7:30 PM",
    "venue": "Kalshi"
   },
+  "nba:401910166|away|FanDuel": {
+   "dec": 5.4,
+   "ev": 0.0179,
+   "fair": 0.1885,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910166",
+   "kind": "value",
+   "league": "nba",
+   "match": "MIL @ SA",
+   "price": "+440",
+   "seen": "2026-12-21T21:09:42+00:00",
+   "side": "away",
+   "start": "2026-12-22T01:00Z",
+   "team": "Milwaukee Bucks",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910166|away|Kalshi": {
    "dec": 4.5106,
    "ev": 0.0451,
@@ -34235,6 +34252,55 @@
    "seen": "2026-12-20T15:39:10+00:00",
    "status": "lost",
    "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910166:away": {
+   "ev": 0.0179,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0179,
+     "fair": 0.1885,
+     "id": "nba:401910166",
+     "price": "+440",
+     "side": "away",
+     "spec": null,
+     "team": "Milwaukee Bucks"
+    }
+   ],
+   "payout": 5.4,
+   "prob": 0.1885,
+   "seen": "2026-12-21T21:09:42+00:00",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910166:away|nfl:401873139:away": {
+   "ev": 0.0593,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0179,
+     "fair": 0.1885,
+     "id": "nba:401910166",
+     "price": "+440",
+     "side": "away",
+     "spec": null,
+     "team": "Milwaukee Bucks"
+    },
+    {
+     "ev": 0.041,
+     "fair": 0.1626,
+     "id": "nfl:401873139",
+     "price": "+540",
+     "side": "away",
+     "spec": null,
+     "team": "New England Patriots"
+    }
+   ],
+   "payout": 34.56,
+   "prob": 0.0307,
+   "seen": "2026-12-21T21:09:42+00:00",
+   "target": 10.0,
    "venue": "FanDuel"
   },
   "parlay|FanDuel|nba:401937098:away": {
