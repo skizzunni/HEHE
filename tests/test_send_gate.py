@@ -640,6 +640,14 @@ class SmallPointsTest(unittest.TestCase):
         self.assertIn("Diabate: 5+ Points", out[0])
 
 
+class CollegeMarginTest(unittest.TestCase):
+    def test_short_college_ml_needs_own_margin(self):
+        leg = {"lg": "ncaab", "kind": "ml", "price": "-900", "label": "Rice ML -900", "why": "TXSO 0-9 vs opponents rated -4.4+"}
+        self.assertEqual(len(G.college_margin_notes([leg])), 1)
+        self.assertEqual(G.college_margin_notes([dict(leg, why="Rice 7-5, avg margin +2.7")]), [])
+        self.assertEqual(G.college_margin_notes([dict(leg, price="-300")]), [])
+
+
 class PeerRecordWhyTest(unittest.TestCase):
     def test_peer_record_counts_as_matchup(self):
         self.assertTrue(G.MATCHUP.search("Coppin State is 0-9 vs opponents rated 0.7+ (peer_results)"))

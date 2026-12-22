@@ -755,6 +755,24 @@ def small_points_notes(legs):
     return out
 
 
+def college_margin_notes(legs):
+    """Dec 22 early-ticket post-mortem: Rice ML -900 lost 79-83 OT -- the why cited only the opponent's peer
+    record; Rice's own was 7-5, avg margin +2.7, 7 of 12 within 5. A note on a college moneyline at -500 or
+    shorter whose why gives no 'avg margin' (peer_results prints it for both sides)."""
+    out = []
+    for L in legs or []:
+        if L.get("lg") not in ("ncaab", "ncaaf") or L.get("kind") != "ml":
+            continue
+        try:
+            p = float(str(L.get("price")).replace("+", ""))
+        except (TypeError, ValueError):
+            continue
+        if p <= -500 and "avg margin" not in str(L.get("why") or "").lower():
+            out.append(f"note: {L.get('label')} -- name OUR side's peer avg margin and close games "
+                       "(peer_results.py <us> <them>); Dec 22 Rice -900 won its peer games by +2.7, 7 of 12 within 5, and lost")
+    return out
+
+
 def gate_notes(path):
     """ticket_rules' non-blocking notes (near-even, unders, NHL -150..-185) for one file; [] for slip C,
     whose legs are the 10-of-10 step by construction. Dec 18 hourly: the gate never printed them."""
@@ -768,7 +786,7 @@ def gate_notes(path):
         return boards + small_points_notes(legs)
     return (ticket_rules.rule_notes(legs, lambda L: _is_home(L.get("lg"), str(L.get("id")).split(":")[-1], L.get("team"))) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs) + nhl_b2b_notes(legs)
             + nba_home_fav_notes(legs) + placeholder_notes(legs) + nfl_market_notes(legs)
-            + small_points_notes(legs))
+            + small_points_notes(legs) + college_margin_notes(legs))
 
 
 def _played_day_before(lg, gid, team, summary=None, board=None):
