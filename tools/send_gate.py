@@ -720,6 +720,21 @@ def placeholder_notes(legs):
              f"{' ...' if len(bad) > 3 else ''}): write each game reason before sending (Dec 8 standard)"] if bad else [])
 
 
+SHORT_NFL_MARKETS = {
+    # Dec 22 hourly (props.json board props, median-date halves): lost units in both halves at their own price
+    "Rushing Yards": "108/129 -9.3u (-3.2u, -6.1u)",
+    "Anytime Touchdown Scorer": "138/273 -14.4u (-7.7u, -6.7u)",
+}
+
+
+def nfl_market_notes(legs):
+    """A note on NFL Rushing Yards / Anytime TD legs: both markets lost money on the board in both halves."""
+    return [f"note: {L.get('label')} -- NFL {L.get('market')} board props ran short both halves "
+            f"({SHORT_NFL_MARKETS[L.get('market')]}, Dec 22): use the step below or another market"
+            for L in legs or [] if L.get("lg") == "nfl" and L.get("market") in SHORT_NFL_MARKETS
+            and str(L.get("side") or "over") != "under"]
+
+
 def gate_notes(path):
     """ticket_rules' non-blocking notes (near-even, unders, NHL -150..-185) for one file; [] for slip C,
     whose legs are the 10-of-10 step by construction. Dec 18 hourly: the gate never printed them."""
@@ -732,7 +747,7 @@ def gate_notes(path):
     if os.path.basename(path).startswith("combo_c"):
         return boards
     return (ticket_rules.rule_notes(legs, lambda L: _is_home(L.get("lg"), str(L.get("id")).split(":")[-1], L.get("team"))) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs) + nhl_b2b_notes(legs)
-            + nba_home_fav_notes(legs) + placeholder_notes(legs))
+            + nba_home_fav_notes(legs) + placeholder_notes(legs) + nfl_market_notes(legs))
 
 
 def _played_day_before(lg, gid, team, summary=None, board=None):

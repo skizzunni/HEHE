@@ -5943,3 +5943,12 @@ Nov 13 rejection of fading NBA road favourites stands the other way round. `cand
 favourites -101..-399 as a rule-48 road group; rule 49 (one NBA leg on ticket A) still applies. Re-check when
 the second half of each band reaches 60 picks -- the later-half margins (+1.4u on 43, +0.9u on 31) are thin.
 NFL road -101..-185 (14/19 +4.3u, +2.6u / +1.6u) holds both halves too but on 19 picks: on watch, no tag.
+
+
+## Adopted as a ticket note: NFL Rushing Yards and Anytime TD board props (Dec 22)
+
+Board NFL props in props.json by market, split at each market's median date, units at the posted price:
+Rushing Yards 108 of 129, -9.3u (first half -3.2u, second -6.1u); Anytime Touchdown Scorer 138 of 273, -14.4u
+(-7.7u, -6.7u) -- short in both halves. Receiving Yards flipped (+1.3u then -23.1u), Receptions flipped
+(-2.5u then +5.4u), Passing Yards level (-0.6u, +0.4u), Passing TDs 19/24 -2.8u (too few). Board picks are
+unchanged; send_gate now notes an NFL Rushing Yards or Anytime TD leg on a ticket or slip B.

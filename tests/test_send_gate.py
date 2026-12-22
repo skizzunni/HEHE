@@ -607,5 +607,15 @@ class PlaceholderWhyTest(unittest.TestCase):
         self.assertEqual(G.placeholder_notes(legs[1:]), [])
 
 
+class NflMarketNoteTest(unittest.TestCase):
+    def test_notes(self):
+        legs = [{"lg": "nfl", "market": "Rushing Yards", "label": "Walker 40+ Rushing Yards"},
+                {"lg": "nfl", "market": "Receptions", "label": "Kelce 3+ Receptions"},
+                {"lg": "nfl", "market": "Anytime Touchdown Scorer", "label": "Walker TD"}]
+        out = G.nfl_market_notes(legs)
+        self.assertEqual(len(out), 2)
+        self.assertIn("Rushing Yards board props ran short", out[0])
+
+
 if __name__ == "__main__":
     unittest.main()
