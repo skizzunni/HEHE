@@ -423,6 +423,33 @@ def star_out_flags(legs, team_out_fn):
     return out
 
 
+def opp_out_flags(legs, rows, team_out_fn, min_out=3):
+    """[(leg label, note)] for an NBA over whose OPPONENT has `min_out`+ top-minutes players Out. Dec 21
+    post-mortem: Randle 15+ pts (35+ min in his last five) played 22 in a 112-95 win over a Portland side
+    missing five -- the favourite's star sat with the lead. Not a cut (no study yet): a note to check the
+    spread before keeping a star's over on slip C."""
+    import ticket_rules as T
+    teams = {str(r.get("id")): (r.get("away"), r.get("home")) for r in rows or [] if r.get("lg") == "nba"}
+    out, cache = [], {}
+    for L in legs:
+        g = teams.get(str(L.get("id")))
+        if L.get("lg") != "nba" or not g or not L.get("team") or T.is_under(L) or L.get("kind") == "ml":
+            continue
+        opp = g[1] if str(L["team"]).upper() == str(g[0] or "").upper() else g[0] if str(L["team"]).upper() == str(g[1] or "").upper() else None
+        if not opp:
+            continue
+        if opp not in cache:
+            try:
+                cache[opp] = [x for x in (team_out_fn(opp) or []) if x[2] == "Out"]
+            except Exception:
+                cache[opp] = []
+        if len(cache[opp]) >= min_out:
+            out.append((L.get("label"), f"opponent ({opp}) without {len(cache[opp])} rotation players "
+                                        f"({', '.join(n for n, _, _ in cache[opp][:4])}) -- blowout risk: a big lead "
+                                        f"sits the starters in the 4th; check the spread (Dec 21 Randle, 22 min)"))
+    return out
+
+
 def unsubmitted(rep, mmdd, legs, rows):
     """Teams in the ticket's NBA games that the report lists as NOT YET
     SUBMITTED for the day: their players' statuses are not in yet, so 'no
@@ -725,7 +752,7 @@ def main(path, day, final=False):
         return json.load(urllib.request.urlopen(
             f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={gid}", timeout=30))
     allf = flags + recheck_nhl(legs, lineups, inj) + prices + nfl_qb_flags(legs, nfl_summary) + nfl_inactive_flags(legs, nfl_summary)
-    allf += star_out_flags(legs, team_out)
+    allf += star_out_flags(legs, team_out) + opp_out_flags(legs, rows, team_out)
     pending = unsubmitted(rep, mmdd, legs, rows)
     news = game_news(legs, rows, team_out, rep.get("rows"), mmdd)
     if final:

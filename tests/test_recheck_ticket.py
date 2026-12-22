@@ -787,5 +787,17 @@ class FolderArgTest(unittest.TestCase):
         self.assertEqual(R.ticket_files(tempfile.mkdtemp()), [])
 
 
+class OppOutTest(unittest.TestCase):
+    def test_opponent_short_handed(self):
+        rows = [{"lg": "nba", "id": "9", "away": "POR", "home": "BKN"}]
+        legs = [{"lg": "nba", "id": "9", "team": "BKN", "kind": "prop", "side": "over", "label": "Randle 15+"},
+                {"lg": "nba", "id": "9", "team": "POR", "kind": "prop", "side": "over", "label": "Avdija 15+"}]
+        outs = {"POR": [("A", 30.0, "Out"), ("B", 28.0, "Out"), ("C", 25.0, "Out")], "BKN": [("D", 30.0, "Out")]}
+        f = dict(R.opp_out_flags(legs, rows, lambda t: outs.get(t)))
+        self.assertIn("Randle 15+", f)
+        self.assertIn("opponent (POR) without 3", f["Randle 15+"])
+        self.assertNotIn("Avdija 15+", f)
+
+
 if __name__ == "__main__":
     unittest.main()
