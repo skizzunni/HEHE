@@ -21324,6 +21324,23 @@
    "tip": "2:30 PM",
    "venue": "FanDuel"
   },
+  "ncaaf:401874410|away|FanDuel": {
+   "dec": 5.3,
+   "ev": 0.0332,
+   "fair": 0.1949,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaaf:401874410",
+   "kind": "value",
+   "league": "ncaaf",
+   "match": "TOL @ GASO",
+   "price": "+430",
+   "seen": "2026-12-22T21:38:47+00:00",
+   "side": "away",
+   "start": "2026-12-22T22:00Z",
+   "team": "Toledo Rockets",
+   "tip": "5:00 PM",
+   "venue": "FanDuel"
+  },
   "ncaaf:401874410|home|Kalshi": {
    "dec": 1.2781,
    "ev": 0.0123,
@@ -35546,6 +35563,26 @@
    "seen": "2026-12-21T18:39:52+00:00",
    "status": "lost",
    "target": 10.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|ncaaf:401874410:away": {
+   "ev": 0.033,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0332,
+     "fair": 0.1949,
+     "id": "ncaaf:401874410",
+     "price": "+430",
+     "side": "away",
+     "spec": null,
+     "team": "Toledo Rockets"
+    }
+   ],
+   "payout": 5.3,
+   "prob": 0.1949,
+   "seen": "2026-12-22T21:38:47+00:00",
+   "target": 2.0,
    "venue": "FanDuel"
   },
   "parlay|FanDuel|nfl:401873024:away": {
