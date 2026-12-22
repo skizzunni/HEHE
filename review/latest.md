@@ -52,7 +52,6 @@ Lessons from losses (short in both halves -- candidates to test, not rules): NCA
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/12 vs 64% stated (0.7% by luck; about 0.6 of 89 teams expected this far behind by chance); NHL Los Angeles Kings 4/13 vs 56% stated (6.3% by luck; about 5.6 of 89 teams expected this far behind by chance); NBA New York Knicks 12/23 vs 69% stated (6.7% by luck; about 6.0 of 89 teams expected this far behind by chance).
 High-chance sweep: 70%+ today 0-0, 4 open; swept 5 of 59 past days (last 2026-12-07) | 80%+ today 0-0, 2 open; swept 21 of 58 past days (last 2026-12-19).
 Back-to-backs, board record so far: NHL on the tired side 10/23 vs 56%, against it 37/51 vs 62%; NBA on the tired side 24/34 vs 64%, against it 32/44 vs 72%.
-STALE GRADER: no 'Grade the ledger' commit in the fetched history -- is the board workflow running?
 Props priced -2500 or shorter, by half: 237/255 (92.9% vs 87.4% stated, z +2.7) then 246/255 (96.5% vs 87.2% stated, z +4.4) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.8% hit vs 44.6% stated on 726 (by half 202/514 then 94/212, 39% / 44% vs 44% / 46% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 2/45 against 6.0 expected (README 2026-11-27, caution)
 Board sweep: 0-0, 20 open -- still clean; American games 0-0, 18 open (clean).
