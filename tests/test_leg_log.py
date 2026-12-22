@@ -75,6 +75,9 @@ class SlipAnchorTest(unittest.TestCase):
         out = L.slip_b_anchors(rows)
         self.assertEqual(out[0], "anchored: 0 of 1 slips cashed, anchors 0 of 1")
         self.assertEqual(out[1], "props-only: 1 of 1 slips cashed")
+        self.assertIn("  12-18: anchored lost 1/2 (NY ML lost)", out)
+        rows.append({"file": "sgp_long.json", "day": "12-19", "kind": "prop", "label": "d 5+ Points", "result": "lost"})
+        self.assertIn("  12-19: props-only lost 1/2 -- lost: d 5+ Points", L.slip_b_anchors(rows))
 
 
 class SlipCDaysTest(unittest.TestCase):

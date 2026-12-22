@@ -105,8 +105,12 @@ def slip_b_anchors(rows):
         a = [r for r in legs if r.get("kind") in ("ml", "spread")]
         cashed = all(r["result"] == "won" for r in legs)
         (anch if a else plain).append((cashed, a))
-        out.append(f"  {day}: {'anchored' if a else 'props-only'} {'cashed' if cashed else 'lost'}"
-                   + (" (" + ", ".join(f"{r.get('label')} {r['result']}" for r in a) + ")" if a else ""))
+        # Dec 22: the leg count and the legs that lost, so a props-only loss names its leg too (Dec 21 Diabate)
+        bad = [str(r.get("label")) for r in legs if r["result"] == "lost" and r not in a]
+        out.append(f"  {day}: {'anchored' if a else 'props-only'} {'cashed' if cashed else 'lost'} "
+                   f"{sum(r['result'] == 'won' for r in legs)}/{len(legs)}"
+                   + (" (" + ", ".join(f"{r.get('label')} {r['result']}" for r in a) + ")" if a else "")
+                   + (" -- lost: " + ", ".join(bad) if bad else ""))
     won_a = sum(r["result"] == "won" for _, a in anch for r in a)
     n_a = sum(len(a) for _, a in anch)
     return ([f"anchored: {sum(c for c, _ in anch)} of {len(anch)} slips cashed, anchors {won_a} of {n_a}",
