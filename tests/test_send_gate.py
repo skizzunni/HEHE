@@ -617,5 +617,18 @@ class NflMarketNoteTest(unittest.TestCase):
         self.assertIn("Rushing Yards board props ran short", out[0])
 
 
+class AllFinalTest(unittest.TestCase):
+    def test_final_and_not(self):
+        import tempfile
+        p = os.path.join(tempfile.mkdtemp(), "ticket_script.json")
+        with open(p, "w") as f:
+            json.dump([{"lg": "nba", "id": "1", "kind": "ml", "team": "LAL", "label": "LAL ML"}], f)
+        done = lambda lg, gid: {"header": {"competitions": [{"status": {"type": {"completed": True}}}]}}
+        live = lambda lg, gid: {"header": {"competitions": [{"status": {"type": {"completed": False}}}]}}
+        self.assertTrue(G.all_final(p, done))
+        self.assertFalse(G.all_final(p, live))
+        self.assertFalse(G.all_final(p, lambda lg, gid: None))
+
+
 if __name__ == "__main__":
     unittest.main()

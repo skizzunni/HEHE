@@ -882,13 +882,36 @@ def opposing_boards_notes(legs):
     return out
 
 
+def all_final(path, summary=_summary):
+    """True when every leg's game reads final on ESPN (False on any unreadable game)."""
+    try:
+        with open(path) as f:
+            legs = prop_hits.legs_of(json.load(f))
+        games = {(L.get("lg"), str(L.get("id")).split(":")[-1]) for L in legs if L.get("lg") and L.get("id")}
+        if not games:
+            return False
+        for lg, gid in games:
+            st = (((summary(lg, gid) or {}).get("header") or {}).get("competitions") or [{}])[0].get("status") or {}
+            if not (st.get("type") or {}).get("completed"):
+                return False
+        return True
+    except Exception:
+        return False
+
+
 def main(argv, logs=prop_hits.ticket, summary=_summary, goalies=None):
     files = targets(argv[1:])
     if not files:
         print(__doc__)
         return 2
-    bad = 0
+    bad = done = 0
     for p in files:
+        if all_final(p, summary):
+            done += 1
+            # Dec 22 audit D: gating Dec 21's folder the next morning flagged Ja Morant 'Out' from the new day's
+            # report and called both tickets flagged -- a played ticket has nothing left to gate
+            print(f"{os.path.basename(p)}: every game is final -- nothing to gate (grade it with live_legs.py)")
+            continue
         flags = gate(p, logs, summary, goalies)
         name = os.path.basename(p)
         if flags:
@@ -906,8 +929,11 @@ def main(argv, logs=prop_hits.ticket, summary=_summary, goalies=None):
                         print(f"{name}: {x}")
             except Exception:
                 pass
+    if done == len(files):
+        print(f"all {done} ticket(s) already played -- nothing gated")
+        return 0
     print(f"{bad} ticket(s) flagged -- fix them before anything is sent" if bad
-          else f"all {len(files)} ticket(s) clear -- now recheck_ticket.py for prices and injuries")
+          else f"all {len(files) - done} ticket(s) clear -- now recheck_ticket.py for prices and injuries")
     return 1 if bad else 0
 
 
