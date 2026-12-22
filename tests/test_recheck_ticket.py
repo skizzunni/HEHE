@@ -799,5 +799,14 @@ class OppOutTest(unittest.TestCase):
         self.assertNotIn("Avdija 15+", f)
 
 
+class SameTeamTest(unittest.TestCase):
+    def test_home_leg_reads_home_price(self):
+        rows = [{"id": "1", "home": "MIN", "away": "LA", "home_name": "Minnesota Wild",
+                 "away_name": "Los Angeles Kings", "home_ml": -215, "away_ml": 176}]
+        legs = [{"kind": "ml", "id": "1", "team": "Minnesota Wild", "price": "-215", "label": "MIN ML -215"}]
+        self.assertEqual(R.ml_check(legs, rows), [])
+        self.assertFalse(R._same_team("New York Rangers", "New York Islanders"))
+
+
 if __name__ == "__main__":
     unittest.main()

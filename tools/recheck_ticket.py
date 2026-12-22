@@ -186,6 +186,14 @@ def rule_breaks(label, kind, now, was=None):
     return ""
 
 
+def _same_team(a, b):
+    """'Minnesota Wild' ~ 'Minnesota' ~ 'MIN'-free names: equal, or one name holds the other word-wise."""
+    a, b = str(a or "").lower().strip(), str(b or "").lower().strip()
+    if not a or not b:
+        return False
+    return a == b or a.startswith(b + " ") or b.startswith(a + " ") or a.endswith(" " + b) or b.endswith(" " + a)
+
+
 def ml_check(legs, rows, now=None):
     """[(label, note)] for moneyline legs whose DraftKings price (ESPN) has
     moved since the ticket, with the no-vig chance now. rows: slate_sheet rows.
@@ -202,7 +210,13 @@ def ml_check(legs, rows, now=None):
         if r.get("start") and _hours_to({str(L.get("id")): r["start"]}, L.get("id"), now) < 0:
             out.append((L.get("label"), "game under way or final -- price moves no longer apply"))
             continue
-        home = L.get("team") == r.get("home")
+        # Dec 22: "Minnesota Wild" never equalled the sheet's home name, so every home leg read the
+        # road team's price (MIN -215 shown as "now +170")
+        tm = L.get("team")
+        home = _same_team(tm, r.get("home")) or _same_team(tm, r.get("home_name"))
+        away = _same_team(tm, r.get("away")) or _same_team(tm, r.get("away_name"))
+        if home == away:
+            continue                              # unknown or ambiguous team: no price claim
         # Dec 12: was `now = ...` -- the same clock-overwrite bug as price_check
         price_now = r["home_ml"] if home else r["away_ml"]
         try:
