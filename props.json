@@ -171663,11 +171663,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Aleksander Barkov",
   "p": 0.8487,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892979|n:mason mctavish|Shots on Goal|1+": {
   "aid": null,
@@ -171679,11 +171681,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mason McTavish",
   "p": 0.8711,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892979|n:matthew tkachuk|Shots on Goal|1+": {
   "aid": null,
@@ -171694,11 +171698,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matthew Tkachuk",
   "p": 0.8762,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nhl:401892979|n:robert thomas|Shots on Goal|1+": {
   "aid": null,
@@ -171710,11 +171716,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Robert Thomas",
   "p": 0.7486,
   "p_fair": null,
   "price": "-395",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892979|n:sam reinhart|Shots on Goal|2+": {
   "aid": null,
@@ -171726,11 +171734,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Sam Reinhart",
   "p": 0.7486,
   "p_fair": null,
   "price": "-395",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892979|n:seth jones|Shots on Goal|1+": {
   "aid": null,
@@ -171742,11 +171752,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Seth Jones",
   "p": 0.8565,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892980|n:adam fantilli|Shots on Goal|1+": {
   "aid": null,
@@ -171815,6 +171827,7 @@
   "p": 0.8443,
   "p_fair": null,
   "price": "-900",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
