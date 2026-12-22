@@ -735,5 +735,13 @@ class NeitherTeamFactTest(unittest.TestCase):
         self.assertIsNotNone(R._game_fact("neither team played last night; VAN without Jake DeBrusk (new)"))
 
 
+class NhlRoadBigFavTest(unittest.TestCase):
+    def test_road_big_fav_noted(self):
+        leg = {"lg": "nhl", "kind": "ml", "price": "-310", "label": "Utah Mammoth ML -310"}
+        self.assertEqual(len(R.nhl_flip_notes([leg], home=lambda L: False)), 1)
+        self.assertEqual(R.nhl_flip_notes([leg], home=lambda L: True), [])
+        self.assertEqual(R.nhl_flip_notes([leg]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

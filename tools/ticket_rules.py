@@ -397,7 +397,15 @@ def nhl_flip_notes(legs, home=None):
             p = int(str(L.get("price")).replace("+", ""))
         except (TypeError, ValueError):
             continue
-        side = home(L) if home and -185 <= p <= -101 else None
+        side = home(L) if home and -399 <= p <= -101 else None
+        if p <= -186:
+            if side is False:
+                # Dec 22 audit A: UTA ML -310 (Dec 21, road) lost 1-5; the rule-48 NHL group is the HOME side --
+                # road -186..-399 went 14/20 +0.2u, split by half (-1.3u then +1.6u), -250..-399 4/7 -1.6u
+                out.append(f"note: {L.get('label')} -- NHL ROAD favourites -186..-399 are not the rule-48 group "
+                           "(home is): 14/20 +0.2u split by half, -250..-399 4/7 -1.6u (UTA -310 lost Dec 21); "
+                           "name the game reason or use a home -186..-399 favourite")
+            continue
         # Dec 21 hourly: split by side (ledger, 405 NHL favourites, split Nov 14) the band is two groups --
         # HOME -101..-185 46/82 vs 47.7 then 53/98 vs 57.5 (short both halves; WSH -172 and NJ -170 lost),
         # ROAD -101..-185 41/67 vs 38.6 (+3.7u) then 33/52 vs 30.1 (+4.7u) (ahead both halves)
