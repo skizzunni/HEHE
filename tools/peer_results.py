@@ -71,7 +71,11 @@ def peers(R, games, opp_rating, slack=SLACK):
     if not got:
         return f"none vs opponents rated {cut:.1f}+"
     w = sum(1 for _, a, b in got if a > b)
-    return f"{w}-{len(got) - w} vs opponents rated {cut:.1f}+ (" + ", ".join(
+    # Dec 22: Rice (7-4 here, but 5 of the 11 within 3 points) lost 79-83 OT at -900 -- show how close
+    close = sum(1 for _, a, b in got if abs(a - b) <= 5)
+    tail = (f", avg margin {sum(a - b for _, a, b in got) / len(got):+.1f}, {close} within 5"
+            if len(got) >= 3 else "")
+    return f"{w}-{len(got) - w}{tail} vs opponents rated {cut:.1f}+ (" + ", ".join(
         f"{'W' if a > b else 'L'} {a:g}-{b:g} {n}" for n, a, b in got) + ")"
 
 

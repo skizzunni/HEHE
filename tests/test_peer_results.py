@@ -20,6 +20,8 @@ class PeerResultsTest(unittest.TestCase):
         games = [("3", "Kentucky Wildcats", 73, 71), ("4", "Florida A&M Rattlers", 113, 60), ("9", "Unrated", 50, 40)]
         self.assertEqual(P.peers(R, games, 2.7), "1-0 vs opponents rated -0.3+ (W 73-71 Kentucky Wildcats)")
         self.assertEqual(P.peers(R, games, 20.0), "none vs opponents rated 17.0+")
+        many = [("9", "A", 70, 68), ("9", "B", 60, 70), ("9", "C", 80, 79)]
+        self.assertTrue(P.peers({"9": ("x", 5.0)}, many, 5.0).startswith("2-1, avg margin -2.3, 2 within 5 vs"))
 
     def test_record_peers_for_unrated_teams(self):
         teams = {"sports": [{"leagues": [{"teams": [{"team": {"id": 1, "displayName": "South Carolina State Bulldogs"}},

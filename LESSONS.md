@@ -388,6 +388,12 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### Dec 22 early ticket -- Rice ML -900 lost 79-83 (OT) to Texas Southern
+- What we said: Texas Southern 0-9 vs opponents rated -4.4+, its defence allowed 93.7 a game in those; Rice 5-1 at home.
+- What happened: Rice shot 6-29 from three (21%) and 24-69 overall; Texas Southern lived at the line (31-39 FT), Karris Bilal 25 on 26 shots, Ben Vungo 17 and 12. Rice out-rebounded them 52-40 (18 offensive) and still lost in OT. JMU won 70-57, so the ticket died on this leg.
+- What broke: we read only the opponent's peer record. Rice's own record vs teams of Texas Southern's level was 7-5 with an average margin of +2.7 and 7 of 12 within 5 -- a team that wins close games against weak opponents, not one that pulls away. At -900 that is a coin-flip-ish team priced as a blowout.
+- What changes: peer_results now prints avg margin and games within 5 for both sides; a college moneyline of -500 or shorter needs our side's peer margin to be clearly positive (not a run of 1-4 point wins).
+
 ### 2026-12-21 ticket A: Kansas City Chiefs ML -770 lost 20-23 to NE
 - **What we said:** "NE without starting QB Drake Maye (Out), WR A.J. Brown and RB TreVeyon Henderson; NE lost its last two 27-45 and 10-35; KC 5-0 at home and allowed 13, 7, 10 and 10 in four of its last five." send_gate noted the why named a QB out but not who replaced him (rule 59); the ticket went with --force.
 - **What happened:** KC led 20-13 with under 3 minutes left. Tommy DeVito (the backup, listed Questionable all day) went 23/36 for 255 yards and 2 TDs; NE kicked a 56-yard field goal at 2:09 and Hunter Henry scored at 0:08. Mahomes was 13/27 for 109 yards, no TDs; KC's points were two short Walker runs and two Tucker field goals; NE outgained KC 336-265.
@@ -1423,3 +1429,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-22 14:55 ET hourly: live_legs resolves a ticket team saved by school name to ESPN's abbreviation (Rice -> RICE) -- college ML legs read '?' all game; test. Early ticket: Rice leads 30-27 late 1st half, JMU 3 PM.
 - 2026-12-22 15:35 ET build: ticket A MIN ML -215 / NJ ML -164 / TB ML -230 (all goalies confirmed; LA and NYR start backups); slip B DET@OKC 7 legs (both rotations thin); slip C 5 legs after Butler ruled Out. Gambly timed out again (no input box) -- sent as straights. recheck_ticket showed DK MIN +170 / TB +195: the opponent's price matched to our side (LA +176, STL +188 on FanDuel) -- fix next hourly.
 - 2026-12-22 15:55 ET hourly: recheck_ticket ml_check matched a ticket team to the sheet by abbreviation only, so every home leg read the road team's price (MIN -215 shown as +170, TB as +195); now matches home_name/away_name and skips a leg it cannot place; test. Real prices: MIN -205, NJ -162, TB -238.
+- 2026-12-22 16:55 ET hourly: early ticket lost (JMU won 70-57, Rice lost 79-83 OT: 6-29 from three, TXSO 31-39 FT); post-mortem written. peer_results prints avg margin and games within 5 (Rice was 7-5, +2.7, 7 within 5 vs that level -- read only the opponent side); test.
