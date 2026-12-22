@@ -640,5 +640,11 @@ class SmallPointsTest(unittest.TestCase):
         self.assertIn("Diabate: 5+ Points", out[0])
 
 
+class PeerRecordWhyTest(unittest.TestCase):
+    def test_peer_record_counts_as_matchup(self):
+        self.assertTrue(G.MATCHUP.search("Coppin State is 0-9 vs opponents rated 0.7+ (peer_results)"))
+        self.assertFalse(G.MATCHUP.search("JMU 9-4 and 5-2 at home"))
+
+
 if __name__ == "__main__":
     unittest.main()

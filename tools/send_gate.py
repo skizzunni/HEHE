@@ -44,7 +44,9 @@ MATCHUP = re.compile(
     r"\bout\b|injur|doubtful|questionable|without|missing|return|"
     r"pace|defen|offen|rebound|turnovers|shoot|3pt|three|paint|size|"
     r"power play|penalty kill|\bpp\b|\bpk\b|xg|expected goals|corsi|shots against|"
-    r"weather|wind|\bqb\b|quarterback|offensive line|o-line|matchup", re.I)
+    r"weather|wind|\bqb\b|quarterback|offensive line|o-line|matchup|"
+    # Dec 22: the college peer record the gate itself asks for (peer_results.py) is a matchup reason
+    r"vs (?:opponents|teams) rated", re.I)
 
 
 def _own_team_total(L, tm):
