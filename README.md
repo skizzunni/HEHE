@@ -5952,3 +5952,13 @@ Rushing Yards 108 of 129, -9.3u (first half -3.2u, second -6.1u); Anytime Touchd
 (-7.7u, -6.7u) -- short in both halves. Receiving Yards flipped (+1.3u then -23.1u), Receptions flipped
 (-2.5u then +5.4u), Passing Yards level (-0.6u, +0.4u), Passing TDs 19/24 -2.8u (too few). Board picks are
 unchanged; send_gate now notes an NFL Rushing Yards or Anytime TD leg on a ticket or slip B.
+
+
+## Checked, nothing adopted: NBA and NHL board props by market in units (Dec 22)
+
+props.json, every graded NBA / NHL board prop, units at the posted price, split at each market's median date:
+every market lost money in both halves -- NHL Shots on Goal 2,274/2,788 -176.0u (-101.9u, -74.1u); NBA Points
+974/1,107 -66.3u; PRA 753/893 -59.5u; Pts + Ast -36.7u; Threes -34.9u; Rebounds -31.8u; Assists -25.7u; Reb + Ast
+-25.3u. Heavy prop favourites hit near their price and the margin does the rest -- the same finding as the
+Dec 14 and Dec 18 rows above. No market is better than another in both halves, so nothing changes for slip B/C
+leg choice; the 10-of-10 step rule stays the filter.
