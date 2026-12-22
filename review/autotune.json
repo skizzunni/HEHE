@@ -1,7 +1,5 @@
 {
- "benched": [
-  "soccer"
- ],
+ "benched": [],
  "evidence": {
   "changed": false,
   "current": {
@@ -160,21 +158,21 @@
  "groups": {
   "nba": {
    "benched": false,
-   "hit": 63.2,
-   "implied": 68.0,
-   "n": 125,
-   "roi": -7.2,
-   "upper95": 71.1,
-   "won": 79
+   "hit": 62.6,
+   "implied": 67.4,
+   "n": 115,
+   "roi": -7.7,
+   "upper95": 70.9,
+   "won": 72
   },
   "ncaab": {
    "benched": false,
-   "hit": 71.1,
-   "implied": 77.4,
-   "n": 97,
-   "roi": -10.9,
-   "upper95": 79.2,
-   "won": 69
+   "hit": 70.5,
+   "implied": 77.1,
+   "n": 95,
+   "roi": -11.3,
+   "upper95": 78.8,
+   "won": 67
   },
   "ncaaf": {
    "benched": false,
@@ -187,30 +185,30 @@
   },
   "nfl": {
    "benched": false,
-   "hit": 60.0,
-   "implied": 71.4,
-   "n": 45,
-   "roi": -17.4,
-   "upper95": 73.0,
+   "hit": 61.4,
+   "implied": 71.3,
+   "n": 44,
+   "roi": -15.5,
+   "upper95": 74.3,
    "won": 27
   },
   "nhl": {
    "benched": false,
-   "hit": 64.4,
+   "hit": 64.8,
    "implied": 62.4,
-   "n": 149,
-   "roi": 3.1,
-   "upper95": 71.7,
-   "won": 96
+   "n": 142,
+   "roi": 3.8,
+   "upper95": 72.2,
+   "won": 92
   },
   "soccer": {
-   "benched": true,
-   "hit": 74.7,
+   "benched": false,
+   "hit": 75.2,
    "implied": 78.4,
-   "n": 562,
-   "roi": -4.7,
-   "upper95": 78.1,
-   "won": 420
+   "n": 549,
+   "roi": -4.1,
+   "upper95": 78.7,
+   "won": 413
   }
  },
  "log": [
@@ -353,13 +351,27 @@
    },
    "group": "nba",
    "what": "reinstated"
+  },
+  {
+   "day": "2026-12-22",
+   "evidence": {
+    "benched": false,
+    "hit": 75.2,
+    "implied": 78.4,
+    "n": 549,
+    "roi": -4.1,
+    "upper95": 78.7,
+    "won": 413
+   },
+   "group": "soccer",
+   "what": "reinstated"
   }
  ],
  "rule": {
   "min_dec": 1.0,
   "per_sport": 2
  },
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "value_benched": [
   "Kalshi middle, confirmed"
  ],
