@@ -41,6 +41,19 @@ def game(summ):
     return st.get("shortDetail") or st.get("detail") or "", bool(st.get("completed")), scores, st.get("state")
 
 
+def team_abbr(team, summ):
+    """ESPN abbreviation for a ticket's team name ('Rice' -> 'RICE', 'James Madison' -> 'JMU'); the name
+    itself when nothing matches. Dec 22: college legs saved by school name read '?' all game."""
+    t = str(team or "").lower()
+    comp = ((summ.get("header") or {}).get("competitions") or [{}])[0]
+    for c in comp.get("competitors") or []:
+        tm = c.get("team") or {}
+        names = [str(tm.get(k) or "").lower() for k in ("abbreviation", "location", "displayName", "shortDisplayName", "name")]
+        if t and (t in names or names[2].startswith(t + " ")):
+            return tm.get("abbreviation") or team
+    return team
+
+
 LENGTH = {"nba": (4, 12), "ncaab": (2, 20), "ncaaw": (4, 10), "nhl": (3, 20), "nfl": (4, 15), "ncaaf": (4, 15)}
 
 
@@ -207,6 +220,8 @@ def leg_state(leg, summ):
     share = None if final else elapsed(summ, leg.get("lg"))
     if state == "pre":
         return f"not started ({status})"
+    if leg.get("team") and leg["team"] not in scores:
+        leg = dict(leg, team=team_abbr(leg["team"], summ))
     kind = leg.get("kind")
     if kind == "total" and leg.get("side") in ("over", "under"):
         kind = leg["side"]          # a game total saved as kind "total" + side (Dec 5)

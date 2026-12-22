@@ -350,6 +350,15 @@ class BriefFlagTest(unittest.TestCase):
         self.assertIn("ticket_script.json:", out)
 
 
+class TeamAbbrTest(unittest.TestCase):
+    def test_school_name_resolves(self):
+        summ = {"header": {"competitions": [{"status": {"type": {"state": "in", "shortDetail": "3:05 - 1st"}},
+                "competitors": [{"team": {"abbreviation": "RICE", "location": "Rice", "displayName": "Rice Owls"}, "score": "30"},
+                                {"team": {"abbreviation": "TXSO", "location": "Texas Southern", "displayName": "Texas Southern Tigers"}, "score": "27"}]}]}}
+        self.assertEqual(L.team_abbr("Rice", summ), "RICE")
+        self.assertTrue(L.leg_state({"lg": "ncaab", "kind": "ml", "team": "Rice"}, summ).startswith("leading 30-27"))
+
+
 class FeedFailedTallyTest(unittest.TestCase):
     def test_dead_feed_not_counted_to_go(self):
         self.assertEqual(L.tally(["WON", "feed failed (URLError)", ""]),
