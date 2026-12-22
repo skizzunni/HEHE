@@ -5,7 +5,7 @@
 on my site ... U do not need an account for gambly ... As long as there r lines
 available. Gambly can build shareable links".
 
-    python3 tools/gambly_link.py ticket work/slate_dec04/ticket_script.json
+    python3 tools/gambly_link.py ticket work/slate_dec04/ticket_script.json   # [--force: past send_gate flags; --force-all: also past an unanswered backup-QB note]
         -> writes the link next to the ticket (ticket_script.json.gambly);
            publish_scripts puts it on the Scripts tab
     python3 tools/gambly_link.py sgp work/slate_dec12/sgp_long.json
