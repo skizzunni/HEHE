@@ -350,5 +350,13 @@ class BriefFlagTest(unittest.TestCase):
         self.assertIn("ticket_script.json:", out)
 
 
+class LostNamesTest(unittest.TestCase):
+    def test_names(self):
+        rows = [{"label": "Zion Williamson: 15+ Points"}, {"label": "Moussa Diabate: 5+ Points -820"}, {"label": "X"}]
+        self.assertEqual(L.lost_names(rows, ["LOST: 8 pts", "LOST: 3 pts", "HIT"]),
+                         " (lost: Zion Williamson: 15+ Points, Moussa Diabate: 5+ Points)")
+        self.assertEqual(L.lost_names(rows, ["HIT", "", ""]), "")
+
+
 if __name__ == "__main__":
     unittest.main()

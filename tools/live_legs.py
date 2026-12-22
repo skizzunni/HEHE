@@ -410,6 +410,13 @@ def tally(states):
             + (" -- ticket is dead" if lost else ""))
 
 
+def lost_names(rows, states):
+    """' (lost: A, B)' naming the legs that killed a ticket, '' when none lost (Dec 21: 'ticket is dead'
+    did not say which of 12 legs did it)."""
+    bad = [(L.get("label") or L.get("player") or "?").rsplit(" -", 1)[0] for L, s in zip(rows, states) if s.startswith("LOST")]
+    return f" (lost: {', '.join(bad)})" if bad else ""
+
+
 def ticket_lines(folder, state_of):
     """One line per saved script ticket: its name and tally(). The newest version of each ticket comes
     first; a ticket a later _vN replaced is marked "(replaced)" and listed after (Dec 6: seven files for
@@ -426,7 +433,7 @@ def ticket_lines(folder, state_of):
         except (OSError, ValueError):
             continue
         st = [state_of.get(leg_key(with_label_fields(L)), "") for L in rows]
-        out.append(f"{name}{'' if name in now else ' (replaced)'}: {tally(st)}")
+        out.append(f"{name}{'' if name in now else ' (replaced)'}: {tally(st)}{lost_names(rows, st)}")
     for name, rows in slips(folder).items():
         out.append(f"{name} (user's slip): {tally([state_of.get(leg_key(L), '') for L in rows])}")
     return out
