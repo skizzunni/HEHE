@@ -840,5 +840,12 @@ class NbaRoadFavTagTest(unittest.TestCase):
         self.assertNotIn("NBA ROAD", C.rule48_tag("nba", -150))
 
 
+class NbaUnderTagTest(unittest.TestCase):
+    def test_tag(self):
+        self.assertIn("NBA game unders made money", C.nba_under_tag("nba", True))
+        self.assertEqual(C.nba_under_tag("nba", False), "")
+        self.assertEqual(C.nba_under_tag("nhl", True), "")
+
+
 if __name__ == "__main__":
     unittest.main()

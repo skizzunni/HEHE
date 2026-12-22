@@ -932,9 +932,9 @@ def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None, note_fn=None)
         lg, game = r["lg"], r["game"]
         found = []
         for team, (line, price, _ref) in (r.get("spread") or {}).items():
-            found.append((price, f"{team} {line:+g} {price}", False))
+            found.append((price, f"{team} {line:+g} {price}", False, False))
         for side, (line, price, _ref) in (r.get("total") or {}).items():
-            found.append((price, f"{side.title()} {line:g} {price}", side == "over"))
+            found.append((price, f"{side.title()} {line:g} {price}", side == "over", side == "under"))
         g = by_game.get(("ncaab" if lg == "ncaaw" else lg, game)) or {}
         try:
             alts = alts_fn(g) if g else []
@@ -945,21 +945,30 @@ def line_candidates(day, rows_fn=None, book_fn=None, alts_fn=None, note_fn=None)
         for kind, _team, side, _line, _ref, price, where in alts:
             found.append((price, f"{where} {price}" + buy_down(lg, kind, _team, _line, main)
                           + (nfl_hist(kind, _team, side, _line, price, main, mtot) if lg == "nfl" else ""),
-                          kind == "total" and side == "over"))
+                          kind == "total" and side == "over", kind == "total" and side == "under"))
         keep = []
-        for price, text, game_over in found:
+        for price, text, game_over, game_under in found:
             p = _price(price)
             if p is None or not (WIN_LO <= p <= WIN_HI):
                 continue
             if lg == "nba" and game_over:
                 continue                                         # rule 34: no NBA game-total over
-            keep.append((p, text + near_edge(price)))
+            keep.append((p, text + near_edge(price) + nba_under_tag(lg, game_under)))
         keep.sort(key=lambda x: -x[0])
         if note_fn:
             # Dec 11: the totals' season counts were done by hand at midday (CAR 4+ goals 18 of 30 at -196)
             keep = [(p, t + note_fn(lg, game, t)) for p, t in keep]
         out.append((lg, game, len(alts), [t for _, t in keep]))
     return out
+
+
+def nba_under_tag(lg, game_under):
+    """Dec 22 audit B (locks.json, every saved Locks leg, median-date halves): NBA game-total UNDERS made money
+    in both halves, 36/43 +2.2u then 36/44 +1.3u (72/87 +3.5u) -- the mirror of rule 34 (NBA game overs
+    69/101 -14.3u, short both). A tag on the candidate, not a pick."""
+    if lg == "nba" and game_under:
+        return " (Locks: NBA game unders made money both halves, 72/87 +3.5u (Dec 22))"
+    return ""
 
 
 _ML_LINE = re.compile(r"^## (.+?) \((\w+)\): (?:OFF: )?(.+?) ML ([+-]\d+)")

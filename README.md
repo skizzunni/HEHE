@@ -5962,3 +5962,12 @@ every market lost money in both halves -- NHL Shots on Goal 2,274/2,788 -176.0u 
 -25.3u. Heavy prop favourites hit near their price and the margin does the rest -- the same finding as the
 Dec 14 and Dec 18 rows above. No market is better than another in both halves, so nothing changes for slip B/C
 leg choice; the 10-of-10 step rule stays the filter.
+
+
+## Adopted as a candidate tag: NBA game-total unders on the Locks (Dec 22)
+
+locks.json, every saved Locks leg by league x bet type, units at its own price, split at the median date:
+NBA game-total UNDERS 72 of 87, +3.5u (first half 36/43 +2.2u, second 36/44 +1.3u) -- both halves now (Dec 13
+they split +3.1u / -1.2u). NBA game overs 69/101 -14.3u (-6.1u, -8.2u) stay off tickets (rule 34). NHL game
+unders 25/30 +1.2u (-0.1u, +1.4u) and NBA props +1.4u / -1.2u split; NFL props 36/49 -3.9u short both halves
+(already a ticket note). `candidates.py --lines` tags NBA game unders; board picks are unchanged.
