@@ -50,11 +50,11 @@ Home and away picks, by half: NBA home 71% vs 68% then 62% vs 68%, away 76% vs 6
 Injuries at tip-off (631 games, 40 days, early read): my side more out: 1st 68/98 69% vs 64% | 2nd 69/117 59% vs 62%; even: 1st 56/91 62% vs 63% | 2nd 49/84 58% vs 62%; their side more out: 1st 91/124 73% vs 66% | 2nd 83/117 71% vs 65%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 88% then 86% vs 93%, 93% stated (16+21).
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/12 vs 64% stated (0.7% by luck; about 0.6 of 89 teams expected this far behind by chance); NHL Los Angeles Kings 4/13 vs 56% stated (6.3% by luck; about 5.6 of 89 teams expected this far behind by chance); NBA New York Knicks 12/23 vs 69% stated (6.7% by luck; about 6.0 of 89 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 0-0, 7 open; swept 5 of 60 past days (last 2026-12-07) | 80%+ today 0-0, 5 open; swept 21 of 58 past days (last 2026-12-19).
+High-chance sweep: 70%+ today 0-0, 8 open; swept 5 of 60 past days (last 2026-12-07) | 80%+ today 0-0, 6 open; swept 21 of 58 past days (last 2026-12-19).
 Back-to-backs, board record so far: NHL on the tired side 10/23 vs 56%, against it 37/51 vs 62%; NBA on the tired side 24/34 vs 64%, against it 33/45 vs 72%.
 Props priced -2500 or shorter, by half: 237/255 (92.9% vs 87.4% stated, z +2.7) then 246/255 (96.5% vs 87.2% stated, z +4.4) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.8% hit vs 44.6% stated on 726 (by half 202/514 then 94/212, 39% / 44% vs 44% / 46% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 2/45 against 6.0 expected (README 2026-11-27, caution)
-Board sweep: 0-0, 23 open -- still clean; American games 0-0, 21 open (clean).
+Board sweep: 0-0, 24 open -- still clean; American games 0-0, 22 open (clean).
 Why picks lost (14 days): favourite lost 104, close game 84, coin flip 59, blowout 39, upset 37, price moved against it 23, drawn 18.
 Yesterday (2026-12-21): board 18-10, sweep broken by aus Macarthur FC or draw at 77%; 7.4 losses expected, 10 came in (17.2% chance of that many or more); tickets: ladder lost, 10-leg cashed, 2x every-game cashed.
 - LOST aus Macarthur FC or draw at 77% (-450), Central Coast Mariners FC 3 - Macarthur FC 2: margin 1 · the book had my side favoured too · called at 77% · upset · close game; soccer picks like it: 452 of 575 (79% vs 77% stated)
