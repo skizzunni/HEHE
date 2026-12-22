@@ -596,5 +596,16 @@ class SummaryMemoTest(unittest.TestCase):
         self.assertEqual(calls, ["9", "8"])
 
 
+class PlaceholderWhyTest(unittest.TestCase):
+    def test_flags_placeholder(self):
+        legs = [{"label": "A: 5+ Points -820", "why": "clears send_gate (clean_steps); write the game reason before sending"},
+                {"label": "B: 10+ Points", "why": "averages 22 and the opponent allows the most points to guards"}]
+        out = G.placeholder_notes(legs)
+        self.assertEqual(len(out), 1)
+        self.assertIn("1 leg(s)", out[0])
+        self.assertIn("A: 5+ Points -820", out[0])
+        self.assertEqual(G.placeholder_notes(legs[1:]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

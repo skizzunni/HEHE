@@ -709,6 +709,17 @@ def teammate_notes(legs, summary=_summary, pos_fn=_positions, now=None):
     return out
 
 
+PLACEHOLDER = "write the game reason before sending"
+
+
+def placeholder_notes(legs):
+    """Legs still carrying clean_steps' placeholder why (Dec 21 slip B: all five went out with it and
+    Diabate 5+ pts lost on 2 shots -- no game case was ever written)."""
+    bad = [L.get("label") or L.get("player") or "?" for L in legs if PLACEHOLDER in str(L.get("why") or "")]
+    return ([f"note: {len(bad)} leg(s) still carry the clean_steps placeholder why ({', '.join(bad[:3])}"
+             f"{' ...' if len(bad) > 3 else ''}): write each game reason before sending (Dec 8 standard)"] if bad else [])
+
+
 def gate_notes(path):
     """ticket_rules' non-blocking notes (near-even, unders, NHL -150..-185) for one file; [] for slip C,
     whose legs are the 10-of-10 step by construction. Dec 18 hourly: the gate never printed them."""
@@ -721,7 +732,7 @@ def gate_notes(path):
     if os.path.basename(path).startswith("combo_c"):
         return boards
     return (ticket_rules.rule_notes(legs, lambda L: _is_home(L.get("lg"), str(L.get("id")).split(":")[-1], L.get("team"))) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs) + nhl_b2b_notes(legs)
-            + nba_home_fav_notes(legs))
+            + nba_home_fav_notes(legs) + placeholder_notes(legs))
 
 
 def _played_day_before(lg, gid, team, summary=None, board=None):

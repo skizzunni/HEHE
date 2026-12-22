@@ -387,6 +387,12 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### 2026-12-21 slip B (PHI@CHA): Moussa Diabaté 5+ points -820 lost
+- **What we said:** slip B, five same-game legs built by clean_steps at each player's 10-of-10 step; Diabaté 5+ pts was the smallest step on the slip. The why was never rewritten past the clean_steps placeholder ("write the game reason before sending").
+- **What happened:** CHA won 107-96. Diabaté started and played 21 minutes but took 2 shots (1-2), 3 points, 7 rebounds. Kalkbrenner (bench centre) played 26 minutes, 10 points on 5-7. Maxey, Edgecombe, LeBron and Allen all hit.
+- **What broke:** a points step on a big who rarely shoots. Before tonight his season log had 1 game under 5 in 24, but 3 more at exactly 5 and FGA of 2-5 in 9 of them -- the step sat one basket above his bad night, so one quiet half or a hot backup centre is enough. It is the same player whose line FanDuel pulled on Dec 18 (rule 56) and whose rebounds leg lost that night: his minutes swing with Kalkbrenner's. And the why was sent as the clean_steps placeholder, so no game case was written for any leg (Dec 8 standard).
+- **What changes:** for a centre who averages under ~6 shots, use his rebounds step instead of points (points depend on 2-3 makes; rebounds on minutes alone), or leave him off. Before slip B goes out, every leg's why must be a game reason, not the placeholder -- send_gate should flag the placeholder text (next pass). Watch: low-shot bigs' points steps vs rebounds steps on the leg log before making either a coded rule.
+
 ### 2026-12-20 ticket A: NJ ML -170 lost 2-3 (NSH)
 - What we said: NSH starts backup Justus Annunen (.868); NJ 16-4-0 at home; NJ outs all OLD.
 - What happened: NJ was outshot 28-21 on the second night of a back-to-back; Annunen stopped 19 of 21 (.905). NSH took 6 power plays to NJ's 2.
@@ -1370,3 +1376,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-21 18:55 ET hourly: tests/test_resample.py -- first tests for resample.roi_ci (empty input, by-game grouping with stake-weighted ROI, fixed-seed interval). Board sweep 8-2 (aus, epl soccer losses), American 4-0, 18 open; no post-mortems owed; pre-tip check clean, UTA goalie re-check 8:45.
 - 2026-12-21 19:55 ET hourly: live_legs --brief prints only the ticket tallies (40 leg lines hid the 3 that matter); test. Board sweep 8-2 (aus, epl soccer), American 4-0, 18 open; tickets live: A 0/3 settled, slip B 3 of 5 in, slip C 1 of 12 in, nothing lost; no post-mortems owed.
 - 2026-12-21 20:55 ET hourly: tests/test_paired.py -- first tests for paired.compare (promotes a better chooser, not an identical one, skips days with unequal pick counts) and split_dates. Board sweep 8-3 (aus, epl soccer; one ncaab board pick, not on a ticket), American 4-1, 17 open; tickets: A 3 to go, slip B 3/5 in, slip C 9/12 in, nothing lost; UTA goalie Vejmelka still expected at 8:45.
+- 2026-12-21 21:55 ET hourly: slip B lost on Diabaté 5+ pts (3 pts on 2 shots in 21 min; other 4 legs hit) -- post-mortem written; send_gate now notes legs still carrying clean_steps' placeholder why (all five slip B legs went out with it); test. Slip C 10/12 in, Zion (4 pts, 9 min left) and Randle (10, 3 min left) short of 15; ticket A: KC up 14-13 at half, UTA down 0-1 after 1, LAL not started. Board sweep 12-5, American 8-3, 11 open.
