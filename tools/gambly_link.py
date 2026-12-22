@@ -290,18 +290,33 @@ def share(ask, run=None):
         r = subprocess.run(["node", os.path.join(HERE, "gambly_share.js"), ask, out],
                            capture_output=True, text=True, timeout=180)
         if r.returncode or not os.path.exists(out):
-            print((r.stderr or r.stdout).strip()[-300:], file=sys.stderr)
+            err = (r.stderr or r.stdout).strip()
+            LAST_ERR[0] = err
+            print(err[-300:], file=sys.stderr)
             return None
         with open(out) as f:
             return json.load(f)
+
+
+LAST_ERR = [""]
+
+
+def no_slip_why(err):
+    """Plain reason for a failed share. Dec 22: three builds said only 'no slip' after Gambly's chat box
+    never appeared -- the site, not the legs, was the problem."""
+    if "Ask Gambly" in (err or "") and "Timeout" in (err or ""):
+        return "no slip: Gambly's page never showed its chat box (site down or changed) -- send the legs as straights"
+    return "no slip"
 
 
 def link(ask, legs, run=None, tries=2, within=WITHIN_H):
     """(url, '', saved) or (None, why, None)."""
     why = "no slip"
     for _ in range(tries):
+        LAST_ERR[0] = ""
         saved = share(ask, run)
         if not saved:
+            why = no_slip_why(LAST_ERR[0])
             continue
         why = check(saved, legs, within)
         if not why:

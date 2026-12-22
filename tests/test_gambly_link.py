@@ -418,3 +418,9 @@ def test_qb_note_is_not_covered_by_force(monkeypatch, capsys):
     assert G.main(["x", "ticket", p, "--force"]) == 1
     assert "--force does not cover it" in capsys.readouterr().out
     assert G.qb_unanswered(p)
+
+
+def test_no_slip_why_names_dead_site():
+    err = "TimeoutError: page.waitForSelector: Timeout 60000ms exceeded. waiting for locator('textarea[aria-label=\"Ask Gambly\"]')"
+    assert "never showed its chat box" in G.no_slip_why(err)
+    assert G.no_slip_why("other") == "no slip"
