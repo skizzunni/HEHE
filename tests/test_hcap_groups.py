@@ -20,5 +20,14 @@ class GroupsTest(unittest.TestCase):
         self.assertIn("Detroit Red Wings ML -152", out[2][1])
 
 
+class B2bSideTest(unittest.TestCase):
+    def test_side(self):
+        lines = ["## St. Louis Blues @ Tampa Bay Lightning (nhl): Tampa Bay Lightning ML -255 (RULE 48: x) (BACK-TO-BACK: St. Louis Blues played last night (Binnington started))",
+                 "## Vegas Golden Knights @ Anaheim Ducks (nhl): Vegas Golden Knights ML -122 (RULE 48 road group: x) (BACK-TO-BACK: Vegas Golden Knights played last night (Adin Hill started))"]
+        out = H.groups(lines)
+        self.assertIn("[B2B opponent: St. Louis Blues]", out[0][1])
+        self.assertIn("[B2B pick: Vegas Golden Knights]", out[1][1])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -26,7 +26,12 @@ def groups(lines):
         if "RULE 48" not in tags:
             continue
         kind = "split" if "split" in tags.split(")")[0] else "group"
-        extra = [t for t in ("BACK-TO-BACK", "WAITS for goalies", "WEAK ON THE ROAD", "WEAK AT HOME") if t in tags]
+        extra = [t for t in ("WAITS for goalies", "WEAK ON THE ROAD", "WEAK AT HOME") if t in tags]
+        b2b = re.search(r"BACK-TO-BACK: (.+?) played last night", tags)
+        if b2b:
+            # Dec 22: a bare 'BACK-TO-BACK' did not say whether the pick or its opponent played last night
+            side = "pick" if pick.startswith(b2b.group(1)) else "opponent"
+            extra.insert(0, f"B2B {side}: {b2b.group(1)}")
         out.append((kind, f"{m.group('lg')}: {pick} -- {m.group('game')}" + (f" [{', '.join(extra)}]" if extra else "")))
     return out
 
