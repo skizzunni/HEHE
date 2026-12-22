@@ -88242,11 +88242,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Ayo Dosunmu",
   "p": 0.7533,
   "p_fair": 0.7701,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 7.0
  },
  "nba:401910164|n:ayo dosunmu|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -88258,11 +88260,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Ayo Dosunmu",
   "p": 0.8488,
   "p_fair": 0.8828,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 10.0
  },
  "nba:401910164|n:ayo dosunmu|Threes Made|1+": {
   "aid": null,
@@ -88274,11 +88278,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Ayo Dosunmu",
   "p": 0.8524,
   "p_fair": 0.8942,
   "price": "-1400",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nba:401910164|n:bones hyland|Pts + Ast|10+": {
   "aid": null,
@@ -88294,7 +88300,9 @@
   "p": 0.8531,
   "p_fair": 0.9467,
   "price": "-900",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910164|n:dejounte murray|Points|10+": {
   "aid": null,
@@ -88306,11 +88314,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Dejounte Murray",
   "p": 0.7495,
   "p_fair": 0.8199,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 18.0
  },
  "nba:401910164|n:dejounte murray|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -88322,11 +88332,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Dejounte Murray",
   "p": 0.8488,
   "p_fair": 0.9269,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401910164|n:dejounte murray|Reb + Ast|5+": {
   "aid": null,
@@ -88338,11 +88350,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Dejounte Murray",
   "p": 0.8528,
   "p_fair": 0.9013,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910164|n:devin booker|Points|20+": {
   "aid": null,
@@ -88354,11 +88368,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Points",
+  "matched": "name",
   "name": "Devin Booker",
   "p": 0.8475,
   "p_fair": 0.8424,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 40.0
  },
  "nba:401910164|n:devin booker|Threes Made|1+": {
   "aid": null,
@@ -88370,11 +88386,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Devin Booker",
   "p": 0.8524,
   "p_fair": 0.9007,
   "price": "-1400",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nba:401910164|n:dillon brooks|Points|10+": {
   "aid": null,
@@ -88390,7 +88408,9 @@
   "p": 0.856,
   "p_fair": 0.9099,
   "price": "-1000",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910164|n:dillon brooks|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -88406,7 +88426,9 @@
   "p": 0.8448,
   "p_fair": 0.9225,
   "price": "-950",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910164|n:jonathan kuminga|Points|10+": {
   "aid": null,
@@ -88418,11 +88440,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Jonathan Kuminga",
   "p": 0.8519,
   "p_fair": 0.896,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 7.0
  },
  "nba:401910164|n:jonathan kuminga|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -88434,11 +88458,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Jonathan Kuminga",
   "p": 0.8559,
   "p_fair": 0.9225,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401910164|n:jonathan kuminga|Reb + Ast|5+": {
   "aid": null,
@@ -88450,11 +88476,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Jonathan Kuminga",
   "p": 0.8487,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 9.0
  },
  "nba:401910164|n:jordan goodwin|Points|5+": {
   "aid": null,
@@ -88466,11 +88494,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Jordan Goodwin",
   "p": 0.7495,
   "p_fair": 0.8982,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 9.0
  },
  "nba:401910164|n:lamelo ball|Assists|6+": {
   "aid": null,
@@ -88482,11 +88512,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Assists",
+  "matched": "name",
   "name": "LaMelo Ball",
   "p": 0.7722,
   "p_fair": 0.7679,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910164|n:lamelo ball|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -88498,11 +88530,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "LaMelo Ball",
   "p": 0.8448,
   "p_fair": 0.8684,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 50.0
  },
  "nba:401910164|n:lamelo ball|Threes Made|2+": {
   "aid": null,
@@ -88514,11 +88548,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "LaMelo Ball",
   "p": 0.843,
   "p_fair": 0.8916,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nba:401910164|n:miles bridges|Points|5+": {
   "aid": null,
@@ -88529,11 +88565,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Miles Bridges",
   "p": 0.8762,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 23.0
  },
  "nba:401910164|n:rudy gobert|Points|5+": {
   "aid": null,
@@ -88545,11 +88583,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Rudy Gobert",
   "p": 0.856,
   "p_fair": 0.9517,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401910165|n:cam spencer|Points|10+": {
   "aid": null,

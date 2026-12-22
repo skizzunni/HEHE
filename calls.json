@@ -19683,57 +19683,9 @@
     "nba": "2026-12-22T02:26:40+00:00",
     "nfl": "2026-12-22T00:34:26+00:00"
    },
-   "candidate_observations": {
-    "nba:401910168": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 78,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-22T03:29:17+00:00",
-      "conf": 78,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (5 listed)"
-      },
-      "id": "nba:401910168",
-      "league": "nba",
-      "match": "DEN @ LAC",
-      "pick": "Denver Nuggets",
-      "price": "-424",
-      "price_at": "2026-12-22T03:28:58+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35223368:0ML87754841_3",
-      "prob_at": "2026-12-22T03:28:58+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-22T03:30Z"
-     },
-     "dc": false,
-     "fp": "abc752ce1afc",
-     "gate": {
-      "ok": true,
-      "what": "injury report checked (5 listed)"
-     },
-     "id": "nba:401910168",
-     "league": "nba",
-     "match": "DEN @ LAC",
-     "news_at": "2026-12-21T22:09:53+00:00",
-     "pick": "Denver Nuggets",
-     "price": "-424",
-     "price_at": "2026-12-22T03:28:58+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35223368:0ML87754841_3",
-     "side": "away",
-     "start": "2026-12-22T03:30Z",
-     "tip": "10:30 PM"
-    }
-   },
+   "candidate_observations": {},
    "frozen": [
+    "nba",
     "nfl"
    ],
    "news": {

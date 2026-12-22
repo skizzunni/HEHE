@@ -8,16 +8,16 @@ Pre-registered test, college + NFL spreads getting 7-13.5 points: 205/250 (82% v
 Pre-registered tests also running: NFL spreads getting 14+ points (legs from 2026-11-14): 190/212 (90% vs 84% stated) -- by game, one line each: 27/30 (90% vs 83%); fine -- the caution on this band is off; college football team-total unders (legs from 2026-11-15): 105/127 (83% vs 82% stated) -- by game, one line each: 6/7 (86% vs 83%); waiting for 150 legs; NBA game overs (legs from 2026-11-24): 1079/1241 (87% vs 84% stated) -- by game, one line each: 74/87 (85% vs 83%); fine -- the caution on this band is off.
 Pre-registered test, home-side value bets (finds from 2026-11-15, needs 60): 55/112 (49% vs 53.1% fair); away finds the same days 42/114 (37% vs 39% fair); fine -- the concern is dropped.
 Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 20/45 covered vs 23.2 expected (z -0.95, ROI -16.0%); 105 more to decide (about Feb 22, 2027 at the current pace).
-Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 77% (76% / 78%); 80-85% 86%, 82% (83% / 83%); 85-90% 84%, 83% (88% / 85%); 90%+ 84%, 86% (93% / 85%).
+Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 77% (76% / 78%); 80-85% 86%, 83% (83% / 83%); 85-90% 84%, 83% (88% / 85%); 90%+ 84%, 86% (93% / 85%).
 Soccer or-draw picks by side: home 75% vs 74% stated on 782 (halves 77%, 73%); away 72% vs 73% stated on 388 (halves 73%, 72%). Short in both halves: 60-65% (59%, then 53%). Straight wins: 68% vs 68% stated on 406; 81 of 129 losses were draws. With full price history: 78% vs 73% stated on 251 (halves 82% vs 73%, 74% vs 73%); older picks without it: 52% vs 59% on 155.
 NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Philadelphia Flyers (home, played yesterday) v Columbus Blue Jackets (rested) -- the board has the rested side. Board record so far: picks on the tired side 10/23 vs 56% stated; against the tired side 37/51 vs 62% stated.
 Soccer draws on the board: 23% of 2238 games; most in EFL3 39% of 38, AUS 33% of 42, URU 31% of 45, DEN 30% of 33, EFL1 30% of 133 -- where a straight win most often loses to a draw.
 Locks by bet type, by half: win 89% then 62% (vs 82%, 76%); spread 90% then 87% (vs 85%, 84%); total 88% then 87% (vs 84%, 85%); team total 89% then 87% (vs 86%, 85%); prop 79% then 74% (vs 83%, 78%). Short in both halves: prop.
 Locks by league, by half: NBA 85% then 85% (vs 83%, 85%); NHL 91% then 89% (vs 87%, 86%); NCAAF 84% then 79% (vs 81%, 78%); NFL 82% then 80% (vs 83%, 79%). No league short in both halves.
 Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 73% then 76% (vs 84%, 79%; 55 legs); NBA prop 82% then 67% (vs 83%, 77%; 64 legs) -- of 13 pairs; information only.
-Locks soccer vs US, by half: soccer 92% then 67% (vs 82%, 76%; z +1.7 / -1.3; 76 legs); US 87% then 85% (vs 84%, 84%; z +1.9 / +0.7; 1162 legs).
+Locks soccer vs US, by half: soccer 92% then 67% (vs 82%, 76%; z +1.7 / -1.3; 76 legs); US 87% then 85% (vs 84%, 84%; z +1.9 / +0.8; 1163 legs).
 Locks totals by league and side, short in both halves: NBA overs 82% then 84% (vs 83%, 85%; 219 legs) -- of 5; information only.
-Prop Locks by league and market, by half: NHL Shots on Goal 91/99 then 148/167 (92% / 89% vs 95% / 95%); NBA Points 125/129 then 132/136 (97% / 97% vs 99% / 99%); NBA Rebounds 13/14 then 10/11 (93% / 91% vs 98% / 99%); NBA Pts + Reb + Ast 9/9 then 11/11 (100% / 100% vs 99% / 98%). More than 5 points short of the price in both halves: NBA Rebounds.
+Prop Locks by league and market, by half: NHL Shots on Goal 91/99 then 148/167 (92% / 89% vs 95% / 95%); NBA Points 125/129 then 133/137 (97% / 97% vs 99% / 99%); NBA Rebounds 13/14 then 10/11 (93% / 91% vs 98% / 99%); NBA Pts + Reb + Ast 9/9 then 11/11 (100% / 100% vs 99% / 98%). More than 5 points short of the price in both halves: NBA Rebounds.
 NFL saved prop lines by market and price, by half: Receiving Yards past -400 126/141 then 135/162 (vs 121.2 / 137.9); Receiving Yards -350..-400 107/138 then 84/122 (vs 109.1 / 95.4); Receptions past -400 91/104 then 83/100 (vs 88.6 / 85.1); Receptions -350..-400 35/45 then 82/93 (vs 34.7 / 72.8); Rushing Yards past -400 48/54 then 50/61 (vs 45.9 / 51.9); Passing Yards past -400 36/42 then 38/43 (vs 35.8 / 36.7).
 Locks props by market, by half: NBA Assists 21/27 then 18/23 (vs 86%, 78%); NFL Receiving Yards 14/19 then 11/16 (vs 86%, 79%). Short in both halves: NFL Receiving Yards.
 Every game's safest line by bet type, by half: win 84% then 94% (vs 84%, 85%); spread 75% then 87% (vs 91%, 91%); total 89% then 99% (vs 92%, 92%); team total 93% then 92% (vs 91%, 91%). Short in both halves: spread. Ahead in both halves: win, team total.
@@ -52,7 +52,7 @@ Lessons from losses (short in both halves -- candidates to test, not rules): NCA
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/12 vs 64% stated (0.7% by luck; about 0.6 of 89 teams expected this far behind by chance); NHL Los Angeles Kings 4/13 vs 56% stated (6.3% by luck; about 5.6 of 89 teams expected this far behind by chance); NBA New York Knicks 12/23 vs 69% stated (6.7% by luck; about 6.0 of 89 teams expected this far behind by chance).
 High-chance sweep: 70%+ today 10-4, 6 open; swept 5 of 59 past days (last 2026-12-07) | 80%+ today 6-1, 2 open; swept 21 of 57 past days (last 2026-12-19).
 Back-to-backs, board record so far: NHL on the tired side 10/23 vs 56%, against it 37/51 vs 62%; NBA on the tired side 24/34 vs 64%, against it 31/42 vs 72%.
-Props priced -2500 or shorter, by half: 236/254 (92.9% vs 87.4% stated, z +2.7) then 245/254 (96.5% vs 87.2% stated, z +4.4) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
+Props priced -2500 or shorter, by half: 236/254 (92.9% vs 87.4% stated, z +2.7) then 246/255 (96.5% vs 87.2% stated, z +4.4) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.7% hit vs 44.7% stated on 724 (by half 202/514 then 93/210, 39% / 44% vs 44% / 46% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/44 against 5.9 expected (README 2026-11-27, caution)
 Strong calls 4-2 (66.7% vs 78.3% claimed).
 Closing line value: +1.6 points on 21 picks; beat the close on 61.9%.
@@ -85,9 +85,9 @@ Yesterday (2026-12-20): board 53-18, sweep broken by ita Fiorentina or draw at 7
 - LOST nfl Minnesota Vikings at 63% (-194), Detroit Lions 27 - Minnesota Vikings 24: margin 3 · the book had my side favoured too · called at 63% · favourite lost · close game; picks like it: 36 of 53 (68% vs 63% stated)
 LEAK ita: 59.1% hit vs 71.8% claimed on 22 calls (14 days)
 Locks 4/11 won, 2 open; Best play top 2 (61%) open; lost: Over 209.5 points (Portland Trail Blazers at Brooklyn Nets) Portland Trail Blazers 95 - Brooklyn Nets 112; Zion Williamson: 20+ Pts + Ast (MEM @ NO) 8; Over 207.5 points (New York Knicks at Cleveland Cavaliers) New York Knicks 100 - Cleveland Cavaliers 107; Under 247.5 points (Chicago Bulls at Miami Heat) Chicago Bulls 122 - Miami Heat 128; Toronto Maple Leafs +2.5 (Washington Capitals at Toronto Maple Leafs) Washington Capitals 3 - Toronto Maple Leafs 0.
-Safe Locks 9/11 won, 2 open; Winners parlay top 3 (80%) open; Best play top 9 (51%) open.
-Ladder-consistency props (all time): 4569/5512 won (82.9%) vs 86.4% fair, 87.6% price, 83.4% stated on the board (heavy props capped).
-Props 106/120 vs 83.5% claimed.
+Safe Locks 10/11 won, 1 open; Winners parlay top 3 (80%) won; Best play top 9 (51%) open.
+Ladder-consistency props (all time): 4581/5527 won (82.9%) vs 86.4% fair, 87.6% price, 83.4% stated on the board (heavy props capped).
+Props 120/137 vs 83.5% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): soccer 70.0% -> 78.1% on 237 (Wilson 72.4-82.9, 2026-12-02..2026-12-15)
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=372), ncaab 0.00 (n=191), ncaaf 0.00 (n=386), nfl 0.00 (n=126), nhl 0.00 (n=408)
