@@ -825,5 +825,12 @@ class BackupQbListedTest(unittest.TestCase):
         self.assertIn("name the starter (rule 59)", C.out_list("1", lambda lg, gid: summ, lg="nfl"))
 
 
+class NcaabMidFavTagTest(unittest.TestCase):
+    def test_tag(self):
+        self.assertIn("college basketball favourites -200..-399 ran short", C.rule48_tag("ncaab", -250, home=True))
+        self.assertIn("college basketball favourites -200..-399 ran short", C.rule48_tag("ncaab", -399, home=False))
+        self.assertNotIn("-200..-399", C.rule48_tag("ncaab", -150, home=True))
+
+
 if __name__ == "__main__":
     unittest.main()

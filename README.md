@@ -5923,3 +5923,12 @@ UFC style study, two more rows (2026-12-13 night, `tools/ufc_style_study.py`): '
 NFL main totals, over vs under at the closing total (2026-12-14, data/nfl_lines_history.json, 1,268 decided games, halves 2021-23 / 2024-26): all games 250/561 over (45%) then 377/707 (53%) -- the side flips by era; total 50+: 45% / 52%; total 40 or lower: 45% / 49%; favourite 7+: 47% / 60%; spread 3 or less: 40% / 48% over (unders 60% / 52%, the second half under the 52.4% a -110 bet needs). By season: 2021 46%, 2022 44%, 2024 55%, 2025 52%, 2026 53% over (2023 has only 24 rows). Nothing holds in both halves at -110: **rejected** as a side rule. What it does say: since 2024 overs have won slightly more than unders, so an under is not the default -- each total needs its own game case (Dec 13: 10 of 13 games went over).
 
 NFL main spreads, favourite vs underdog by closing-spread band (2026-12-14 hourly, data/nfl_lines_history.json, pushes dropped, halves 2021-23 / 2024-26): favourites covered 1-3 pts 47% / 53%; 3.5-6.5 44% / 53%; 7-9.5 49% / 40%; 10+ 51% / 59%. No band clears the 52.4% a -110 side needs in both halves for either side (dogs 3.5-6.5: 56% then 47%; dogs 7-9.5: 51% then 60%) -- **rejected**: a spread side needs its own game case, the band says nothing.
+
+
+## Adopted as a candidate tag: college basketball favourites -200 to -399 (Dec 22)
+
+Board college-basketball moneyline favourites priced -200 to -399 lost money in both date halves on both sides:
+home 9 of 18, -5.5u (first half 5/9 -2.2u, second 4/9 -3.4u); road 12 of 19, -2.6u (6/9 -0.7u, 6/10 -1.9u).
+The -100..-199 band split (home +0.3u, road 7/12 +0.2u then 4/12 -4.8u) and -400 and shorter made a little
+(25 of 27, +2.4u) -- neither adopted. Board picks are unchanged; `candidates.py --ml` now tags the -200..-399
+band so a ticket needs a real game reason before using one.

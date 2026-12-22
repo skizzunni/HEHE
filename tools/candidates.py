@@ -622,6 +622,11 @@ def rule48_tag(lg, p, home=None):
         # README 2026-12-21: NBA home favourites -200..-399 20/32 vs 23.3 then 20/31 vs 22.8 -- short both halves
         return (" (not a rule-48 group: NBA HOME favourites -200..-399 ran short both halves, 20/32 vs 23.3 then"
                 " 20/31 vs 22.8 -- needs tonight's game case)")
+    if lg == "ncaab" and -399 <= p <= -200:
+        # Dec 22 audit B: board college-basketball favourites at -200..-399 lost money in both date halves on
+        # both sides -- home 9/18 -5.5u (5/9 -2.2u, 4/9 -3.4u), road 12/19 -2.6u (6/9 -0.7u, 6/10 -1.9u)
+        return (" (not a rule-48 group: college basketball favourites -200..-399 ran short both halves on both sides,"
+                " home 9/18 -5.5u, road 12/19 -2.6u (Dec 22) -- keep off tickets without a strong game reason)")
     if lg in ("nba", "ncaab"):
         return " (not a rule-48 group: these favourites did not beat their price -- needs a game reason)"
     # 2026-12-16 audit C: PHI -154 / Fresno State -192 carried no band tag at all, so a short favourite read like a
