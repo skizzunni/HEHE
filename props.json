@@ -171757,11 +171757,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Adam Fantilli",
   "p": 0.8762,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892980|n:adam fantilli|Shots on Goal|2+": {
   "aid": null,
@@ -171773,11 +171775,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Adam Fantilli",
   "p": 0.6845,
   "p_fair": null,
   "price": "-270",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892980|n:kent johnson|Shots on Goal|1+": {
   "aid": null,
@@ -171789,11 +171793,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kent Johnson",
   "p": 0.8599,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892980|n:matvei michkov|Shots on Goal|1+": {
   "aid": null,
@@ -171809,7 +171815,9 @@
   "p": 0.8443,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401892980|n:travis konecny|Shots on Goal|1+": {
   "aid": null,
@@ -171821,11 +171829,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Travis Konecny",
   "p": 0.8414,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892980|n:tyson foerster|Shots on Goal|1+": {
   "aid": null,
@@ -171837,11 +171847,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tyson Foerster",
   "p": 0.8414,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892981|n:anders lee|Shots on Goal|1+": {
   "aid": null,
