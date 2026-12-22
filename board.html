@@ -2639,7 +2639,10 @@ function todaysPlan(){
   const VB = ((D.value || {}).bets || []), VR = (D.value || {}).record || {};
   const v = VB.find(x => /Polymarket|proven|consensus/.test(x.fair_source || '')) || VB[0];
   if(v) items.push({what: 'Value bet', pick: v.team, price: v.price, dec: v.dec, p: v.fair, extra: esc(v.venue) + ' &middot; edge +' + (100 * v.ev).toFixed(1) + '%',
-                    rec: VR.n ? 'value bets ' + (VR.roi >= 0 ? '+' : '') + VR.roi + '% on ' + VR.n : '', line: legLine(v.team, v.price, v.venue, v.match)});
+                    // Dec 22: value bets trail their stated chance in both date halves (daily review TRAILING line) --
+                    // a losing record now says so in words, not only as a minus sign
+                    rec: VR.n ? 'value bets ' + (VR.roi >= 0 ? '+' : '') + VR.roi + '% on ' + VR.n
+                         + (VR.roi < 0 ? ' (losing so far: they win less often than their edge claims)' : '') : '', line: legLine(v.team, v.price, v.venue, v.match)});
   if(!items.length) return '';
   return '<div class="sweep"><h3>Today&rsquo;s plan</h3>'
     + '<ul class="betlegs">' + items.map(x => '<li><span><b>' + x.what + ':</b> ' + esc(x.pick)
