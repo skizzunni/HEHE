@@ -350,6 +350,12 @@ class BriefFlagTest(unittest.TestCase):
         self.assertIn("ticket_script.json:", out)
 
 
+class FeedFailedTallyTest(unittest.TestCase):
+    def test_dead_feed_not_counted_to_go(self):
+        self.assertEqual(L.tally(["WON", "feed failed (URLError)", ""]),
+                         "1 in, 0 out, 1 to go, 1 unknown (feed failed -- re-run)")
+
+
 class LostNamesTest(unittest.TestCase):
     def test_names(self):
         rows = [{"label": "Zion Williamson: 15+ Points"}, {"label": "Moussa Diabate: 5+ Points -820"}, {"label": "X"}]

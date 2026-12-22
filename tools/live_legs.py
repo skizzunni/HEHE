@@ -406,7 +406,9 @@ def tally(states):
     won = sum(s.startswith(("WON", "HIT")) for s in states)
     lost = sum(s.startswith("LOST") for s in states)
     chk = sum(s.startswith("CHECK") for s in states)
-    return (f"{won} in, {lost} out, {len(states) - won - lost - chk} to go" + (f", {chk} to check (no stat line)" if chk else "")
+    dead = sum(s.startswith("feed failed") for s in states)   # Dec 22: a dead feed read as "to go"
+    return (f"{won} in, {lost} out, {len(states) - won - lost - chk - dead} to go" + (f", {chk} to check (no stat line)" if chk else "")
+            + (f", {dead} unknown (feed failed -- re-run)" if dead else "")
             + (" -- ticket is dead" if lost else ""))
 
 
