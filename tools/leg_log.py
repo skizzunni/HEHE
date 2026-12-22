@@ -123,7 +123,16 @@ def slip_c_days(rows):
            f"{sum(r['result'] == 'won' for r in ls)}/{len(ls)}" for d, ls in sorted(by.items())]
     cashed = sum(all(r["result"] == "won" for r in ls) for ls in by.values())
     legs = [r for ls in by.values() for r in ls]
-    return [f"slip C: {cashed} of {len(by)} days cashed, legs {sum(r['result'] == 'won' for r in legs)} of {len(legs)}"] + out
+    # Dec 22: the Dec 21 post-mortem asked whether 8-10 legs cash more often than 12 -- count by size
+    sizes = {}
+    for ls in by.values():
+        k = "<=7" if len(ls) <= 7 else "8-10" if len(ls) <= 10 else "11+"
+        c = sizes.setdefault(k, [0, 0])
+        c[0] += all(r["result"] == "won" for r in ls)
+        c[1] += 1
+    size_line = "  by size: " + ", ".join(f"{k} legs {c[0]}/{c[1]}" for k, c in sorted(sizes.items()))
+    return ([f"slip C: {cashed} of {len(by)} days cashed, legs {sum(r['result'] == 'won' for r in legs)} of {len(legs)}"]
+            + ([size_line] if sizes else []) + out)
 
 
 def main(argv, path=PATH):

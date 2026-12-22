@@ -85,6 +85,7 @@ class SlipCDaysTest(unittest.TestCase):
         out = L.slip_c_days(rows)
         self.assertEqual(out[0], "slip C: 1 of 2 days cashed, legs 2 of 3")
         self.assertIn("  12-18: lost 1/2", out)
+        self.assertIn("  by size: <=7 legs 1/2", out)
 
 
 if __name__ == "__main__":
