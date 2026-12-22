@@ -728,5 +728,12 @@ class BothTeamsFactTest(unittest.TestCase):
         self.assertEqual(R.streak_notes([leg]), [])
 
 
+class NeitherTeamFactTest(unittest.TestCase):
+    def test_neither_team_is_shared(self):
+        self.assertIsNone(R._game_fact("neither team played last night"))
+        self.assertIsNone(R._game_fact("both sides rested two days"))
+        self.assertIsNotNone(R._game_fact("neither team played last night; VAN without Jake DeBrusk (new)"))
+
+
 if __name__ == "__main__":
     unittest.main()

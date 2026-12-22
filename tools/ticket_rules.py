@@ -259,7 +259,9 @@ STREAK = re.compile(r"\b\d+-\d+\b|\bwon \d+ of \d+|\blost \d+ of \d+|\b(?:won|lo
                     r"all season|this season", re.I)
 
 
-BOTH = re.compile(r"\bboth (?:teams|sides|clubs)\b[^;.]*", re.I)
+# Dec 22 audit E: UTA ML -310 (Dec 21) read "...; neither team played last night; ..." -- the same shared fact
+# in the negative passed rule 62
+BOTH = re.compile(r"\b(?:both|neither) (?:teams?|sides?|clubs?)\b[^;.]*", re.I)
 
 
 def _game_fact(why):
