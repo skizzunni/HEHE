@@ -5932,3 +5932,14 @@ home 9 of 18, -5.5u (first half 5/9 -2.2u, second 4/9 -3.4u); road 12 of 19, -2.
 The -100..-199 band split (home +0.3u, road 7/12 +0.2u then 4/12 -4.8u) and -400 and shorter made a little
 (25 of 27, +2.4u) -- neither adopted. Board picks are unchanged; `candidates.py --ml` now tags the -200..-399
 band so a ticket needs a real game reason before using one.
+
+
+## Adopted as a candidate tag: NBA road favourites -101 to -399 (Dec 22)
+
+Board NBA moneyline favourites by side and band, each split at its median date (ledger.json, units at the
+first price): ROAD -101..-185 54 of 86, +6.5u (first half +5.1u, second +1.4u); ROAD -186..-399 46 of 61, +3.0u
+(+2.0u, +0.9u). HOME -101..-185 47/82 -1.5u and HOME -186..-399 46/74 -9.9u ran short in both halves. The
+Nov 13 rejection of fading NBA road favourites stands the other way round. `candidates.py --ml` tags NBA road
+favourites -101..-399 as a rule-48 road group; rule 49 (one NBA leg on ticket A) still applies. Re-check when
+the second half of each band reaches 60 picks -- the later-half margins (+1.4u on 43, +0.9u on 31) are thin.
+NFL road -101..-185 (14/19 +4.3u, +2.6u / +1.6u) holds both halves too but on 19 picks: on watch, no tag.

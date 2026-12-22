@@ -622,6 +622,12 @@ def rule48_tag(lg, p, home=None):
         # README 2026-12-21: NBA home favourites -200..-399 20/32 vs 23.3 then 20/31 vs 22.8 -- short both halves
         return (" (not a rule-48 group: NBA HOME favourites -200..-399 ran short both halves, 20/32 vs 23.3 then"
                 " 20/31 vs 22.8 -- needs tonight's game case)")
+    if lg == "nba" and home is False and -399 <= p <= -101:
+        # Dec 22 hourly (ledger.json, median-date halves per band): NBA ROAD favourites made money in both halves,
+        # -101..-185 54/86 +6.5u (+5.1u, +1.4u) and -186..-399 46/61 +3.0u (+2.0u, +0.9u); home -186..-399 46/74
+        # -9.9u and home -101..-185 47/82 -1.5u ran short in both
+        return (" (RULE 48 road group: NBA ROAD favourites -101..-399 made money both halves, 100/147 +9.5u"
+                " (Dec 22); rule 49 still allows one NBA leg)")
     if lg == "ncaab" and -399 <= p <= -200:
         # Dec 22 audit B: board college-basketball favourites at -200..-399 lost money in both date halves on
         # both sides -- home 9/18 -5.5u (5/9 -2.2u, 4/9 -3.4u), road 12/19 -2.6u (6/9 -0.7u, 6/10 -1.9u)

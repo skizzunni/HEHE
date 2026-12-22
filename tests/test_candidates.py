@@ -832,5 +832,13 @@ class NcaabMidFavTagTest(unittest.TestCase):
         self.assertNotIn("-200..-399", C.rule48_tag("ncaab", -150, home=True))
 
 
+class NbaRoadFavTagTest(unittest.TestCase):
+    def test_road_group(self):
+        self.assertIn("NBA ROAD favourites -101..-399", C.rule48_tag("nba", -150, home=False))
+        self.assertIn("NBA ROAD favourites -101..-399", C.rule48_tag("nba", -300, home=False))
+        self.assertNotIn("NBA ROAD", C.rule48_tag("nba", -300, home=True))
+        self.assertNotIn("NBA ROAD", C.rule48_tag("nba", -150))
+
+
 if __name__ == "__main__":
     unittest.main()
