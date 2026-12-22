@@ -54,7 +54,6 @@ Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/12 vs 64% s
 High-chance sweep: 70%+ today 7-2, 11 open; swept 5 of 59 past days (last 2026-12-07) | 80%+ today 4-0, 5 open; swept 21 of 57 past days (last 2026-12-19).
 Back-to-backs, board record so far: NHL on the tired side 10/23 vs 56%, against it 36/50 vs 62%; NBA on the tired side 22/32 vs 64%, against it 30/40 vs 72%.
 Ladder games, players out or doubtful: NE @ KC: New England Patriots without Karon Prunty, Drake Maye, Channing Canada, Dametrious Crownover, Harold Landry III | IND @ LAL: Indiana Pacers without Braden Smith, Tyrese Haliburton, Quenton Jackson, Ben Sheppard; Los Angeles Lakers without Adou Thiero | Portland Trail Blazers at Brooklyn Nets: Portland Trail Blazers without Damian Lillard, Vit Krejci, Shaedon Sharpe; Brooklyn Nets without Day'Ron Sharpe, Mikel Brown Jr., Trey Murphy III, Nolan Traore.
-STALE GRADER: no 'Grade the ledger' commit in the fetched history -- is the board workflow running?
 Props priced -2500 or shorter, by half: 232/250 (92.8% vs 87.4% stated, z +2.6) then 242/251 (96.4% vs 87.2% stated, z +4.4) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.8% hit vs 44.7% stated on 718 (by half 200/507 then 93/211, 39% / 44% vs 44% / 46% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 1/43 against 5.7 expected (README 2026-11-27, caution)
 Strong calls 4-2 (66.7% vs 78.3% claimed).
