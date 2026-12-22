@@ -40,8 +40,22 @@ def main(argv):
     if len(argv) < 2:
         print(__doc__)
         return 2
-    with open(argv[1]) as f:
-        rows = groups(f)
+    import os
+    path = argv[1]
+    if os.path.isdir(path):
+        # a slate folder: read its newest ml_*.txt (the --ml runs are saved as ml_HHMM.txt)
+        runs = sorted(n for n in os.listdir(path) if n.startswith("ml_") and n.endswith(".txt"))
+        if not runs:
+            print(f"no ml_*.txt in {path} -- save a `candidates.py <date> --ml` run there first")
+            return 1
+        path = os.path.join(path, runs[-1])
+        print(f"({path})")
+    try:
+        with open(path) as f:
+            rows = groups(f)
+    except OSError as e:
+        print(f"cannot read {path}: {e.strerror}")
+        return 1
     for kind in ("group", "split", "off"):
         sel = [t for k, t in rows if k == kind]
         if sel:

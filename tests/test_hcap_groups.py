@@ -29,5 +29,20 @@ class B2bSideTest(unittest.TestCase):
         self.assertIn("[B2B pick: Vegas Golden Knights]", out[1][1])
 
 
+class FolderArgTest(unittest.TestCase):
+    def test_folder_and_missing(self):
+        import io, tempfile, contextlib
+        d = tempfile.mkdtemp()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(H.main(["x", d]), 1)
+            self.assertEqual(H.main(["x", os.path.join(d, "nope.txt")]), 1)
+        with open(os.path.join(d, "ml_0900.txt"), "w") as f:
+            f.write("## A @ B (nhl): B ML -250 (RULE 48: x)\n")
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(H.main(["x", d]), 0)
+        self.assertIn("B ML -250", buf.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
