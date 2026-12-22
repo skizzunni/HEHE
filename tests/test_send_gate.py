@@ -630,5 +630,15 @@ class AllFinalTest(unittest.TestCase):
         self.assertFalse(G.all_final(p, lambda lg, gid: None))
 
 
+class SmallPointsTest(unittest.TestCase):
+    def test_small_step(self):
+        legs = [{"lg": "nba", "market": "Points", "line": 4.5, "side": "over", "label": "Diabate: 5+ Points"},
+                {"lg": "nba", "market": "Points", "line": 9.5, "side": "over", "label": "Maxey: 10+ Points"},
+                {"lg": "nba", "market": "Rebounds", "line": 4.5, "side": "over", "label": "Diabate: 5+ Rebounds"}]
+        out = G.small_points_notes(legs)
+        self.assertEqual(len(out), 1)
+        self.assertIn("Diabate: 5+ Points", out[0])
+
+
 if __name__ == "__main__":
     unittest.main()

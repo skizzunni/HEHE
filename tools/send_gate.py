@@ -735,6 +735,24 @@ def nfl_market_notes(legs):
             and str(L.get("side") or "over") != "under"]
 
 
+def small_points_notes(legs):
+    """Dec 22 audit E (Dec 21 post-mortem): Diabate 5+ points -820 lost on 2 shots -- a 5-point step belongs to a
+    player who takes few shots, so one cold half ends it; his rebounds step depends on minutes alone. A note on an
+    NBA Points over at 5+ or lower (slip B and C): use the player's rebounds step, or leave him off."""
+    out = []
+    for L in legs or []:
+        if L.get("lg") != "nba" or L.get("market") != "Points" or ticket_rules.is_under(L):
+            continue
+        try:
+            line = float(L.get("line"))
+        except (TypeError, ValueError):
+            continue
+        if line <= 5.5:
+            out.append(f"note: {L.get('label')} -- a points step this small means few shots (Dec 21: Diabate 5+ lost "
+                       "on 2 shots); use his rebounds step or leave him off")
+    return out
+
+
 def gate_notes(path):
     """ticket_rules' non-blocking notes (near-even, unders, NHL -150..-185) for one file; [] for slip C,
     whose legs are the 10-of-10 step by construction. Dec 18 hourly: the gate never printed them."""
@@ -745,9 +763,10 @@ def gate_notes(path):
         return []
     boards = opposing_boards_notes(legs)
     if os.path.basename(path).startswith("combo_c"):
-        return boards
+        return boards + small_points_notes(legs)
     return (ticket_rules.rule_notes(legs, lambda L: _is_home(L.get("lg"), str(L.get("id")).split(":")[-1], L.get("team"))) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs) + nhl_b2b_notes(legs)
-            + nba_home_fav_notes(legs) + placeholder_notes(legs) + nfl_market_notes(legs))
+            + nba_home_fav_notes(legs) + placeholder_notes(legs) + nfl_market_notes(legs)
+            + small_points_notes(legs))
 
 
 def _played_day_before(lg, gid, team, summary=None, board=None):
