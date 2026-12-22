@@ -32451,6 +32451,23 @@
    },
    "status": "open"
   },
+  "nba:401910169|No \u00b7 Washington Wizards wins by over 17.5 points": {
+   "away": "Toronto Raptors",
+   "date": "2026-12-22",
+   "home": "Washington Wizards",
+   "label": "No \u00b7 Washington Wizards wins by over 17.5 points",
+   "league": "nba",
+   "logged": "2026-12-22T04:57",
+   "match": "Toronto Raptors at Washington Wizards",
+   "p": 0.8887,
+   "p_model": 0.9088,
+   "spec": {
+    "line": 17.5,
+    "t": "nomargin",
+    "team": "Washington Wizards"
+   },
+   "status": "open"
+  },
   "nba:401910170|No \u00b7 Oklahoma City Thunder wins by over 18.5 points": {
    "away": "Detroit Pistons",
    "date": "2026-12-22",
@@ -35313,6 +35330,23 @@
    },
    "status": "won"
   },
+  "ncaab:401921813|No \u00b7 LSU Tigers wins by over 43.5 points": {
+   "away": "Louisiana Ragin' Cajuns",
+   "date": "2026-12-22",
+   "home": "LSU Tigers",
+   "label": "No \u00b7 LSU Tigers wins by over 43.5 points",
+   "league": "ncaab",
+   "logged": "2026-12-22T04:57",
+   "match": "Louisiana Ragin' Cajuns at LSU Tigers",
+   "p": 0.9235,
+   "p_model": 0.9271,
+   "spec": {
+    "line": 43.5,
+    "t": "nomargin",
+    "team": "LSU Tigers"
+   },
+   "status": "open"
+  },
   "ncaab:401921879|USC Trojans to win": {
    "away": "Washington Huskies",
    "date": "2026-12-02",
@@ -35724,6 +35758,23 @@
    },
    "status": "won"
   },
+  "ncaab:401926139|No \u00b7 UCLA Bruins wins by over 45.5 points": {
+   "away": "UC Riverside Highlanders",
+   "date": "2026-12-22",
+   "home": "UCLA Bruins",
+   "label": "No \u00b7 UCLA Bruins wins by over 45.5 points",
+   "league": "ncaab",
+   "logged": "2026-12-22T04:57",
+   "match": "UC Riverside Highlanders at UCLA Bruins",
+   "p": 0.9235,
+   "p_model": 0.9271,
+   "spec": {
+    "line": 45.5,
+    "t": "nomargin",
+    "team": "UCLA Bruins"
+   },
+   "status": "open"
+  },
   "ncaab:401926771|No \u00b7 USC Trojans wins by over 42.5 points": {
    "away": "Milwaukee Panthers",
    "date": "2026-11-02",
@@ -35846,6 +35897,23 @@
     "team": "Northern Kentucky Norse"
    },
    "status": "won"
+  },
+  "ncaab:401929376|No \u00b7 Ole Miss Rebels wins by over 43.5 points": {
+   "away": "Southern Miss Golden Eagles",
+   "date": "2026-12-22",
+   "home": "Ole Miss Rebels",
+   "label": "No \u00b7 Ole Miss Rebels wins by over 43.5 points",
+   "league": "ncaab",
+   "logged": "2026-12-22T04:57",
+   "match": "Southern Miss Golden Eagles at Ole Miss Rebels",
+   "p": 0.9235,
+   "p_model": 0.9271,
+   "spec": {
+    "line": 43.5,
+    "t": "nomargin",
+    "team": "Ole Miss Rebels"
+   },
+   "status": "open"
   },
   "ncaaf:401856727|No \u00b7 Texas A&M Aggies wins by over 14.5 points": {
    "away": "Texas A&M Aggies",
@@ -40131,6 +40199,22 @@
    "p_model": 0.8816,
    "spec": {
     "line": 38.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874409|Over 39.5 points": {
+   "away": "Delaware Blue Hens",
+   "date": "2026-12-22",
+   "home": "Miami (OH) RedHawks",
+   "label": "Over 39.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-22T04:57",
+   "match": "Delaware Blue Hens at Miami (OH) RedHawks",
+   "p": 0.901,
+   "p_model": 0.8848,
+   "spec": {
+    "line": 39.5,
     "t": "over"
    },
    "status": "open"
@@ -87565,6 +87649,64 @@
    "logged": "2026-12-22T00:05",
    "n": 20,
    "prob": 0.3512,
+   "status": "open"
+  },
+  "20261222:20:1": {
+   "fair": 2.75,
+   "legs": [
+    "nba:401910169|No \u00b7 Washington Wizards wins by over 17.5 points",
+    "nba:401910170|No \u00b7 Oklahoma City Thunder wins by over 18.5 points",
+    "nhl:401892988|Over 2.5 goals",
+    "nhl:401892991|Over 2.5 goals",
+    "nhl:401892987|Over 2.5 goals",
+    "nhl:401892989|Over 2.5 goals",
+    "nhl:401892983|Over 2.5 goals",
+    "nhl:401892990|Over 2.5 goals",
+    "nhl:401892984|Over 2.5 goals",
+    "nhl:401892985|Over 2.5 goals",
+    "por:401885358|Over 0.5 goals",
+    "ncaaf:401874410|No \u00b7 Toledo Rockets wins by over 14.5 points",
+    "nhl:401892986|Over 2.5 goals",
+    "nhl:401892993|Over 2.5 goals",
+    "nhl:401892992|Over 2.5 goals",
+    "ncaab:401926775|USC Trojans to win",
+    "ncaaf:401874411|No \u00b7 Arizona State Sun Devils wins by over 14.5 points",
+    "ncaab:401926139|No \u00b7 UCLA Bruins wins by over 45.5 points",
+    "ncaab:401929376|No \u00b7 Ole Miss Rebels wins by over 43.5 points",
+    "ncaab:401921813|No \u00b7 LSU Tigers wins by over 43.5 points"
+   ],
+   "logged": "2026-12-22T04:57",
+   "n": 20,
+   "prob": 0.3633,
+   "status": "open"
+  },
+  "20261222:20:2": {
+   "fair": 2.93,
+   "legs": [
+    "ncaaf:401874409|Over 39.5 points",
+    "nba:401910171|No \u00b7 Golden State Warriors wins by over 19.5 points",
+    "nba:401910169|No \u00b7 Washington Wizards wins by over 17.5 points",
+    "nba:401910170|No \u00b7 Oklahoma City Thunder wins by over 18.5 points",
+    "nhl:401892988|Over 2.5 goals",
+    "nhl:401892991|Over 2.5 goals",
+    "nhl:401892987|Over 2.5 goals",
+    "nhl:401892989|Over 2.5 goals",
+    "nhl:401892983|Over 2.5 goals",
+    "nhl:401892990|Over 2.5 goals",
+    "nhl:401892984|Over 2.5 goals",
+    "nhl:401892985|Over 2.5 goals",
+    "por:401885358|Over 0.5 goals",
+    "ncaaf:401874410|No \u00b7 Toledo Rockets wins by over 14.5 points",
+    "nhl:401892986|Over 2.5 goals",
+    "nhl:401892993|Over 2.5 goals",
+    "nhl:401892992|Over 2.5 goals",
+    "ncaab:401926775|USC Trojans to win",
+    "ncaaf:401874411|No \u00b7 Arizona State Sun Devils wins by over 14.5 points",
+    "ncaab:401926139|No \u00b7 UCLA Bruins wins by over 45.5 points"
+   ],
+   "logged": "2026-12-22T04:57",
+   "n": 20,
+   "prob": 0.3411,
    "status": "open"
   },
   "20261222:2:0": {
