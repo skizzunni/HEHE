@@ -405,3 +405,16 @@ def test_ticket_on_a_folder_names_files_instead_of_crashing(capsys):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_qb_note_is_not_covered_by_force(monkeypatch, capsys):
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, "ticket_script.json")
+    with open(p, "w") as f:
+        json.dump([{"lg": "nfl", "id": "1", "kind": "ml", "label": "KC ML -770",
+                    "why": "NE without starting QB Drake Maye (Out)"}], f)
+    monkeypatch.setattr(G, "gate_flags", lambda path: [])
+    monkeypatch.setattr(G, "ticket", lambda path: (_ for _ in ()).throw(AssertionError("built a link")))
+    assert G.main(["x", "ticket", p, "--force"]) == 1
+    assert "--force does not cover it" in capsys.readouterr().out
+    assert G.qb_unanswered(p)

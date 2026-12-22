@@ -522,6 +522,16 @@ def reprice_hint(why):
     return ""
 
 
+def qb_unanswered(path):
+    """ticket_rules' backup-QB notes for a ticket file ([] when unreadable)."""
+    import ticket_rules
+    try:
+        with open(path) as f:
+            return ticket_rules.qb_out_backup_notes(json.load(f))
+    except (OSError, ValueError):
+        return []
+
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__)
@@ -546,6 +556,15 @@ def main(argv):
             if "--force" not in argv:
                 print("no link: send_gate flagged the ticket -- fix it, or --force when the user asked for it as is")
                 return 1
+        qb = qb_unanswered(argv[2])
+        if qb and "--force-all" not in argv:
+            # Dec 20 WSH -290 (Dalton) and Dec 21 KC -770 (DeVito, built with --force for the goalie wait) both
+            # lost to the backup QB the why never named: --force no longer covers that note
+            for x in qb:
+                print("gate: " + x)
+            print("no link: answer the backup-QB note in the why (who starts, his record as a starter) -- "
+                  "--force does not cover it; --force-all only when the user asked for this ticket as is")
+            return 1
         url, why = ticket(argv[2])
     elif cmd == "sgp":
         # rule 45: the big-payout same-game slip. Many legs from one game by design, so send_gate's
