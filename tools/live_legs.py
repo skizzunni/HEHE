@@ -436,6 +436,8 @@ def main(argv, get=fetch):
     if len(argv) < 2:
         print(__doc__)
         return 2
+    brief = "--brief" in argv                    # tallies only, no line per leg (Dec 21: 40 leg lines hid the 3 tallies)
+    argv = [a for a in argv if a != "--brief"]
     folder = argv[1]
     if os.path.isfile(folder):                   # Dec 9 audit D: a ticket file printed nothing at all
         folder = os.path.dirname(folder) or "."
@@ -453,8 +455,10 @@ def main(argv, get=fetch):
         except Exception as e:                    # one dead feed: say so, keep going
             s = f"feed failed ({type(e).__name__})"
         state_of[leg_key(L)] = s
-        print(f"{L['label']}: {s}")
-    print()
+        if not brief:
+            print(f"{L['label']}: {s}")
+    if not brief:
+        print()
     for line in ticket_lines(argv[1], state_of):
         print(line)
     return 0

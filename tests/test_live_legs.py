@@ -336,5 +336,19 @@ class ComboSlipListedTest(unittest.TestCase):
             self.assertEqual([os.path.basename(p) for p in L._slip_files(d)], ["combo_c_v3.json"])
 
 
+class BriefFlagTest(unittest.TestCase):
+    def test_brief_prints_only_tallies(self):
+        import io, json, tempfile, contextlib
+        d = tempfile.mkdtemp()
+        with open(os.path.join(d, "ticket_script.json"), "w") as f:
+            json.dump([{"lg": "nba", "id": "1", "label": "LAL ML -405", "team": "LAL", "market": "ml"}], f)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            L.main(["x", d, "--brief"], get=lambda lg, gid: {})
+        out = buf.getvalue()
+        self.assertNotIn("LAL ML -405:", out)
+        self.assertIn("ticket_script.json:", out)
+
+
 if __name__ == "__main__":
     unittest.main()
