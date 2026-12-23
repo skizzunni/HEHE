@@ -90180,6 +90180,22 @@
   "price": "-900",
   "status": "open"
  },
+ "nba:401910171|n:brandin podziemski|Pts + Ast|15+": {
+  "aid": null,
+  "date": "2026-12-22",
+  "edge": -0.7,
+  "gid": "nba:401910171",
+  "imp": 0.9,
+  "label": "Brandin Podziemski: 15+ Pts + Ast",
+  "league": "nba",
+  "line": "15+",
+  "market": "Pts + Ast",
+  "name": "Brandin Podziemski",
+  "p": 0.8531,
+  "p_fair": 0.8938,
+  "price": "-900",
+  "status": "open"
+ },
  "nba:401910171|n:brandon williams|Pts + Ast|10+": {
   "aid": null,
   "date": "2026-12-22",
@@ -173658,11 +173674,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Charlie Coyle",
   "p": 0.8393,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892987|n:cole caufield|Shots on Goal|2+": {
   "aid": null,
@@ -173674,11 +173692,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Cole Caufield",
   "p": 0.7486,
   "p_fair": null,
   "price": "-395",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892987|n:dylan larkin|Shots on Goal|2+": {
   "aid": null,
@@ -173690,11 +173710,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Dylan Larkin",
   "p": 0.7392,
   "p_fair": null,
   "price": "-370",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892987|n:juraj slafkovsky|Shots on Goal|1+": {
   "aid": null,
@@ -173705,11 +173727,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Juraj Slafkovsky",
   "p": 0.8765,
   "price": "-1800",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892987|n:kent johnson|Shots on Goal|1+": {
   "aid": null,
@@ -173721,11 +173745,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kent Johnson",
   "p": 0.8536,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892987|n:lane hutson|Shots on Goal|1+": {
   "aid": null,
@@ -173737,11 +173763,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Lane Hutson",
   "p": 0.8323,
   "p_fair": null,
   "price": "-780",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892988|n:alex debrincat|Shots on Goal|2+": {
   "aid": null,
@@ -174246,6 +174274,22 @@
   "p": 0.8414,
   "p_fair": null,
   "price": "-870",
+  "status": "open"
+ },
+ "nhl:401892992|n:macklin celebrini|Shots on Goal|3+": {
+  "aid": null,
+  "date": "2026-12-22",
+  "edge": null,
+  "gid": "nhl:401892992",
+  "imp": 0.7368,
+  "label": "Macklin Celebrini: 3+ Shots on Goal",
+  "league": "nhl",
+  "line": "3+",
+  "market": "Shots on Goal",
+  "name": "Macklin Celebrini",
+  "p": 0.6912,
+  "p_fair": null,
+  "price": "-280",
   "status": "open"
  },
  "nhl:401892992|n:matty beniers|Shots on Goal|1+": {
