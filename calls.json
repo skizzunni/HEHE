@@ -20170,7 +20170,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T23:43:47+00:00",
+      "checked_at": "2026-12-23T23:48:50+00:00",
       "conf": 80,
       "dc": false,
       "gate": {
@@ -20182,10 +20182,10 @@
       "match": "SA @ BKN",
       "pick": "San Antonio Spurs",
       "price": "-492",
-      "price_at": "2026-12-23T23:43:27+00:00",
+      "price_at": "2026-12-23T23:48:31+00:00",
       "price_market": "moneyline",
       "price_ref": "35229665:0ML87768839_3",
-      "prob_at": "2026-12-23T23:43:27+00:00",
+      "prob_at": "2026-12-23T23:48:31+00:00",
       "rank": 2,
       "ready": true,
       "side": "away",
@@ -20238,7 +20238,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T23:43:47+00:00",
+      "checked_at": "2026-12-23T23:48:50+00:00",
       "conf": 81,
       "dc": false,
       "gate": {
@@ -20250,10 +20250,10 @@
       "match": "MIN @ MIL",
       "pick": "Minnesota Timberwolves",
       "price": "-518",
-      "price_at": "2026-12-23T23:43:27+00:00",
+      "price_at": "2026-12-23T23:48:31+00:00",
       "price_market": "moneyline",
       "price_ref": "35229700:0ML87768874_3",
-      "prob_at": "2026-12-23T23:43:27+00:00",
+      "prob_at": "2026-12-23T23:48:31+00:00",
       "rank": 3,
       "ready": true,
       "side": "away",
@@ -20333,7 +20333,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T23:43:47+00:00",
+      "checked_at": "2026-12-23T23:48:50+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -20345,10 +20345,10 @@
       "match": "SJU @ HALL",
       "pick": "St. John's Red Storm",
       "price": "-349",
-      "price_at": "2026-12-23T23:43:27+00:00",
+      "price_at": "2026-12-23T23:48:31+00:00",
       "price_market": "moneyline",
       "price_ref": "35241330:0ML87793892_3",
-      "prob_at": "2026-12-23T23:43:27+00:00",
+      "prob_at": "2026-12-23T23:48:31+00:00",
       "rank": 5,
       "ready": true,
       "side": "away",
@@ -20376,7 +20376,7 @@
     }
    ],
    "candidate_news": {
-    "nba": "2026-12-23T23:33:11+00:00"
+    "nba": "2026-12-23T23:48:50+00:00"
    },
    "candidate_observations": {
     "nba:401910174": {
@@ -20387,7 +20387,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T23:43:47+00:00",
+      "checked_at": "2026-12-23T23:48:50+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
@@ -20399,10 +20399,10 @@
       "match": "CLE @ WSH",
       "pick": "Cleveland Cavaliers",
       "price": "-441",
-      "price_at": "2026-12-23T23:43:27+00:00",
+      "price_at": "2026-12-23T23:48:31+00:00",
       "price_market": "moneyline",
       "price_ref": "35229645:0ML87768802_3",
-      "prob_at": "2026-12-23T23:43:27+00:00",
+      "prob_at": "2026-12-23T23:48:31+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -20420,7 +20420,7 @@
      "news_at": "2026-12-23T23:33:11+00:00",
      "pick": "Cleveland Cavaliers",
      "price": "-441",
-     "price_at": "2026-12-23T23:43:27+00:00",
+     "price_at": "2026-12-23T23:48:31+00:00",
      "price_market": "moneyline",
      "price_ref": "35229645:0ML87768802_3",
      "side": "away",
@@ -20435,40 +20435,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T23:43:47+00:00",
+      "checked_at": "2026-12-23T23:48:50+00:00",
       "conf": 79,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (6 listed)"
+       "what": "injury report checked (5 listed)"
       },
       "id": "nba:401910175",
       "league": "nba",
       "match": "POR @ BOS",
       "pick": "Boston Celtics",
       "price": "-463",
-      "price_at": "2026-12-23T23:43:27+00:00",
+      "price_at": "2026-12-23T23:48:31+00:00",
       "price_market": "moneyline",
       "price_ref": "35229654:0ML87768823_1",
-      "prob_at": "2026-12-23T23:43:27+00:00",
+      "prob_at": "2026-12-23T23:48:31+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-24T00:30Z"
      },
      "dc": false,
-     "fp": "f2d3ed35d1bb",
+     "fp": "d1b3aad18e29",
      "gate": {
       "ok": true,
-      "what": "injury report checked (6 listed)"
+      "what": "injury report checked (5 listed)"
      },
      "id": "nba:401910175",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-23T23:48:50+00:00",
+       "what": "injury report checked (5 listed)"
+      }
+     ],
      "match": "POR @ BOS",
-     "news_at": "2026-12-23T23:28:02+00:00",
+     "news_at": "2026-12-23T23:48:50+00:00",
      "pick": "Boston Celtics",
      "price": "-463",
-     "price_at": "2026-12-23T23:43:27+00:00",
+     "price_at": "2026-12-23T23:48:31+00:00",
      "price_market": "moneyline",
      "price_ref": "35229654:0ML87768823_1",
      "side": "home",
@@ -20483,7 +20491,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T23:43:47+00:00",
+      "checked_at": "2026-12-23T23:48:50+00:00",
       "conf": 80,
       "dc": false,
       "gate": {
@@ -20495,10 +20503,10 @@
       "match": "SA @ BKN",
       "pick": "San Antonio Spurs",
       "price": "-492",
-      "price_at": "2026-12-23T23:43:27+00:00",
+      "price_at": "2026-12-23T23:48:31+00:00",
       "price_market": "moneyline",
       "price_ref": "35229665:0ML87768839_3",
-      "prob_at": "2026-12-23T23:43:27+00:00",
+      "prob_at": "2026-12-23T23:48:31+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -20516,7 +20524,7 @@
      "news_at": "2026-12-23T21:00:30+00:00",
      "pick": "San Antonio Spurs",
      "price": "-492",
-     "price_at": "2026-12-23T23:43:27+00:00",
+     "price_at": "2026-12-23T23:48:31+00:00",
      "price_market": "moneyline",
      "price_ref": "35229665:0ML87768839_3",
      "side": "away",
@@ -20531,7 +20539,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T23:43:47+00:00",
+      "checked_at": "2026-12-23T23:48:50+00:00",
       "conf": 81,
       "dc": false,
       "gate": {
@@ -20543,10 +20551,10 @@
       "match": "MIN @ MIL",
       "pick": "Minnesota Timberwolves",
       "price": "-518",
-      "price_at": "2026-12-23T23:43:27+00:00",
+      "price_at": "2026-12-23T23:48:31+00:00",
       "price_market": "moneyline",
       "price_ref": "35229700:0ML87768874_3",
-      "prob_at": "2026-12-23T23:43:27+00:00",
+      "prob_at": "2026-12-23T23:48:31+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -20564,7 +20572,7 @@
      "news_at": "2026-12-23T21:00:30+00:00",
      "pick": "Minnesota Timberwolves",
      "price": "-518",
-     "price_at": "2026-12-23T23:43:27+00:00",
+     "price_at": "2026-12-23T23:48:31+00:00",
      "price_market": "moneyline",
      "price_ref": "35229700:0ML87768874_3",
      "side": "away",
@@ -20579,7 +20587,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T23:43:47+00:00",
+      "checked_at": "2026-12-23T23:48:50+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -20591,10 +20599,10 @@
       "match": "SJU @ HALL",
       "pick": "St. John's Red Storm",
       "price": "-349",
-      "price_at": "2026-12-23T23:43:27+00:00",
+      "price_at": "2026-12-23T23:48:31+00:00",
       "price_market": "moneyline",
       "price_ref": "35241330:0ML87793892_3",
-      "prob_at": "2026-12-23T23:43:27+00:00",
+      "prob_at": "2026-12-23T23:48:31+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -20611,7 +20619,7 @@
      "match": "SJU @ HALL",
      "pick": "St. John's Red Storm",
      "price": "-349",
-     "price_at": "2026-12-23T23:43:27+00:00",
+     "price_at": "2026-12-23T23:48:31+00:00",
      "price_market": "moneyline",
      "price_ref": "35241330:0ML87793892_3",
      "side": "away",
