@@ -13497,6 +13497,23 @@
    "tip": "8:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910181|home|FanDuel": {
+   "dec": 5.0,
+   "ev": 0.0453,
+   "fair": 0.2091,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910181",
+   "kind": "value",
+   "league": "nba",
+   "match": "MIN @ MIL",
+   "price": "+400",
+   "seen": "2026-12-23T19:05:22+00:00",
+   "side": "home",
+   "start": "2026-12-24T01:00Z",
+   "team": "Milwaukee Bucks",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910182|away|FanDuel": {
    "dec": 1.9259,
    "ev": 0.0107,
@@ -34735,6 +34752,26 @@
    "seen": "2026-12-21T21:09:42+00:00",
    "status": "lost",
    "target": 10.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910181:home": {
+   "ev": 0.0455,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0453,
+     "fair": 0.2091,
+     "id": "nba:401910181",
+     "price": "+400",
+     "side": "home",
+     "spec": null,
+     "team": "Milwaukee Bucks"
+    }
+   ],
+   "payout": 5.0,
+   "prob": 0.2091,
+   "seen": "2026-12-23T19:05:22+00:00",
+   "target": 2.0,
    "venue": "FanDuel"
   },
   "parlay|FanDuel|nba:401937098:away": {
