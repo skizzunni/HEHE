@@ -359,6 +359,15 @@ class TeamAbbrTest(unittest.TestCase):
         self.assertTrue(L.leg_state({"lg": "ncaab", "kind": "ml", "team": "Rice"}, summ).startswith("leading 30-27"))
 
 
+class WholeNeedTest(unittest.TestCase):
+    def test_half_line_needs_whole_points(self):
+        from unittest import mock
+        summ = {"header": {"competitions": [{"status": {"type": {"state": "in", "shortDetail": "9:17 - 2nd"}}, "competitors": []}]}}
+        leg = {"lg": "nba", "kind": "prop", "player": "AD", "market": "Points", "line": 9.5, "label": "AD 10+"}
+        with mock.patch.object(L, "player_stat", return_value=(8, "9")), mock.patch.object(L, "pace", return_value=""):
+            self.assertTrue(L.leg_state(leg, summ).startswith("needs 2: 8 pts"))
+
+
 class FeedFailedTallyTest(unittest.TestCase):
     def test_dead_feed_not_counted_to_go(self):
         self.assertEqual(L.tally(["WON", "feed failed (URLError)", ""]),

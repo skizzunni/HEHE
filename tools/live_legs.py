@@ -299,6 +299,7 @@ def leg_state(leg, summ):
         if under:
             word = "LOST" if pts > need else "WON" if final else f"{need - pts:g} to spare"
             return f"{word}: {pts} {unit} in {mins} min{pace(pts, share) if not final else ''} ({status})"
+        need = need if need == int(need) else int(need) + 1     # Dec 22: 10+ saved as 9.5 read "needs 1.5" at 8
         word = "HIT" if pts >= need else "LOST" if final else f"needs {need - pts:g}"
         return f"{word}: {pts} {unit} in {mins} min{pace(pts, share) if word.startswith('needs') else ''} ({status})"
     return f"not tracked ({status})"
