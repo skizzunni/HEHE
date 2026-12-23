@@ -90226,11 +90226,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Brandin Podziemski",
   "p": 0.8467,
   "p_fair": 0.909,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 29.0
  },
  "nba:401910171|n:brandin podziemski|Pts + Ast|15+": {
   "aid": null,
@@ -90242,11 +90244,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Brandin Podziemski",
   "p": 0.8531,
   "p_fair": 0.8938,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 40.0
  },
  "nba:401910171|n:brandon williams|Pts + Ast|10+": {
   "aid": null,
@@ -90258,11 +90262,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Brandon Williams",
   "p": 0.8531,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 7.0
  },
  "nba:401910171|n:caleb martin|Assists|2+": {
   "aid": null,
@@ -90274,11 +90280,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Caleb Martin",
   "p": 0.7744,
   "p_fair": 0.777,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910171|n:cooper flagg|Assists|6+": {
   "aid": null,
@@ -90290,11 +90298,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Assists",
+  "matched": "name",
   "name": "Cooper Flagg",
   "p": 0.85,
   "p_fair": 0.8476,
   "price": "-720",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910171|n:cooper flagg|Points|20+": {
   "aid": null,
@@ -90306,11 +90316,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Points",
+  "matched": "name",
   "name": "Cooper Flagg",
   "p": 0.8467,
   "p_fair": 0.8364,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 29.0
  },
  "nba:401910171|n:daniel gafford|Pts + Ast|10+": {
   "aid": null,
@@ -90322,11 +90334,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Daniel Gafford",
   "p": 0.7544,
   "p_fair": null,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 19.0
  },
  "nba:401910171|n:daniel gafford|Rebounds|4+": {
   "aid": null,
@@ -90338,11 +90352,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Daniel Gafford",
   "p": 0.8535,
   "p_fair": 0.9138,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401910171|n:deanthony melton|Assists|2+": {
   "aid": null,
@@ -90354,11 +90370,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "De'Anthony Melton",
   "p": 0.85,
   "p_fair": 0.8596,
   "price": "-720",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401910171|n:deanthony melton|Threes Made|1+": {
   "aid": null,
@@ -90370,11 +90388,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "De'Anthony Melton",
   "p": 0.8476,
   "p_fair": 0.8927,
   "price": "-1200",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401910171|n:draymond green|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -90390,7 +90410,9 @@
   "p": 0.8488,
   "p_fair": 0.9518,
   "price": "-1000",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910171|n:gui santos|Points|5+": {
   "aid": null,
@@ -90402,11 +90424,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Gui Santos",
   "p": 0.8552,
   "p_fair": 0.9612,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 18.0
  },
  "nba:401910171|n:gui santos|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -90418,11 +90442,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Gui Santos",
   "p": 0.8559,
   "p_fair": 0.9652,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nba:401910171|n:morez johnson|Points|5+": {
   "aid": null,
@@ -90434,11 +90460,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Morez Johnson Jr.",
   "p": 0.8552,
   "p_fair": 0.9538,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401910171|n:morez johnson|Reb + Ast|5+": {
   "aid": null,
@@ -90450,11 +90478,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Morez Johnson Jr.",
   "p": 0.8615,
   "p_fair": 0.9044,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 15.0
  },
  "nba:401910171|n:naji marshall|Assists|2+": {
   "aid": null,
@@ -90466,11 +90496,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Naji Marshall",
   "p": 0.7621,
   "p_fair": 0.7643,
   "price": "-370",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nba:401910171|n:naji marshall|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -90482,11 +90514,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Naji Marshall",
   "p": 0.8575,
   "p_fair": 0.9643,
   "price": "-1100",
-  "status": "open"
+  "status": "lost",
+  "value": 4.0
  },
  "nba:401910171|n:santi aldama|Pts + Ast|10+": {
   "aid": null,
@@ -90498,11 +90532,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Santi Aldama",
   "p": 0.7544,
   "p_fair": null,
   "price": "-390",
-  "status": "open"
+  "status": "lost",
+  "value": 9.0
  },
  "nba:401910171|n:stephen curry|Points|10+": {
   "aid": null,
@@ -90517,7 +90553,9 @@
   "p": 0.8765,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910171|n:stephen curry|Pts + Ast|20+": {
   "aid": null,
@@ -90533,7 +90571,9 @@
   "p": 0.8531,
   "p_fair": 0.885,
   "price": "-900",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910171|n:yaxel lendeborg|Assists|4+": {
   "aid": null,
@@ -90545,11 +90585,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Yaxel Lendeborg",
   "p": 0.7529,
   "p_fair": 0.75,
   "price": "-350",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nba:401910172|n:corey kispert|Pts + Reb + Ast|10+": {
   "aid": null,
