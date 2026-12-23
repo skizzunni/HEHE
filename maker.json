@@ -535,6 +535,7 @@
    "cost": 0.7434,
    "edge": 0.0001,
    "fair": 0.7435,
+   "fill": "touch",
    "id": "ncaaf:401874411",
    "label": "Washington Huskies",
    "league": "ncaaf",
@@ -547,8 +548,9 @@
     "team": "Washington Huskies"
    },
    "start": "2026-12-23T01:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC22ASUWASH-WASH"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC22ASUWASH-WASH",
+   "won": 1
   },
   "KXNCAAFGAME-26DEC22DELMOH-DEL|YES": {
    "ask": 0.56,
@@ -6966,6 +6968,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "strict",
    "id": "ncaaf:401874411",
    "label": "Arizona State Sun Devils +9.5",
    "league": "ncaaf",
@@ -6979,8 +6982,9 @@
     "team": "Arizona State Sun Devils"
    },
    "start": "2026-12-23T01:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC22ASUWASH-WASH10"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC22ASUWASH-WASH10",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC22ASUWASH-WASH10|YES": {
    "ask": 0.51,
@@ -6988,6 +6992,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "strict",
    "id": "ncaaf:401874411",
    "label": "Washington Huskies -9.5",
    "league": "ncaaf",
@@ -7001,8 +7006,9 @@
     "team": "Washington Huskies"
    },
    "start": "2026-12-23T01:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC22ASUWASH-WASH10"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC22ASUWASH-WASH10",
+   "won": 1
   },
   "KXNCAAFSPREAD-26DEC22DELMOH-DEL3|NO": {
    "ask": 0.51,
@@ -16660,6 +16666,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "touch",
    "id": "ncaaf:401874411",
    "label": "under 49.5",
    "league": "ncaaf",
@@ -16672,8 +16679,9 @@
     "t": "under"
    },
    "start": "2026-12-23T01:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC22ASUWASH-50"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC22ASUWASH-50",
+   "won": 0
   },
   "KXNCAAFTOTAL-26DEC22ASUWASH-50|YES": {
    "ask": 0.51,
@@ -16681,6 +16689,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "strict",
    "id": "ncaaf:401874411",
    "label": "over 49.5",
    "league": "ncaaf",
@@ -16693,8 +16702,9 @@
     "t": "over"
    },
    "start": "2026-12-23T01:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC22ASUWASH-50"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC22ASUWASH-50",
+   "won": 1
   },
   "KXNCAAFTOTAL-26DEC22DELMOH-56|YES": {
    "ask": 0.51,
