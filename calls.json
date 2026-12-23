@@ -20170,12 +20170,12 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T20:48:52+00:00",
+      "checked_at": "2026-12-23T20:57:39+00:00",
       "conf": 81,
       "dc": false,
       "gate": {
-       "ok": true,
-       "what": "injury report checked (5 listed)"
+       "ok": false,
+       "what": "injury report not fetched or game summary unverifiable"
       },
       "id": "nba:401910176",
       "league": "nba",
@@ -20187,15 +20187,16 @@
       "price_ref": "35229665:0ML87768839_3",
       "prob_at": "2026-12-23T20:48:33+00:00",
       "rank": 2,
-      "ready": true,
+      "ready": false,
+      "reason": "injury report not fetched or game summary unverifiable",
       "side": "away",
       "start": "2026-12-24T00:30Z"
      },
      "dc": false,
-     "fp": "e3ba00c6c755",
+     "fp": "6acf459eb5a7",
      "gate": {
-      "ok": true,
-      "what": "injury report checked (5 listed)"
+      "ok": false,
+      "what": "injury report not fetched or game summary unverifiable"
      },
      "id": "nba:401910176",
      "league": "nba",
@@ -20204,10 +20205,15 @@
        "event": "news",
        "t": "2026-12-23T16:36:32+00:00",
        "what": "injury report checked (5 listed)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-23T20:57:39+00:00",
+       "what": "injury report not fetched or game summary unverifiable"
       }
      ],
      "match": "SA @ BKN",
-     "news_at": "2026-12-23T16:36:32+00:00",
+     "news_at": "2026-12-23T20:57:39+00:00",
      "pick": "San Antonio Spurs",
      "price": "-492",
      "price_at": "2026-12-23T13:00:07+00:00",
@@ -20228,12 +20234,12 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T20:48:52+00:00",
+      "checked_at": "2026-12-23T20:57:39+00:00",
       "conf": 79,
       "dc": false,
       "gate": {
-       "ok": true,
-       "what": "injury report checked (10 listed)"
+       "ok": false,
+       "what": "injury report not fetched or game summary unverifiable"
       },
       "id": "nba:401910181",
       "league": "nba",
@@ -20245,15 +20251,16 @@
       "price_ref": "35229700:0ML87768874_3",
       "prob_at": "2026-12-23T20:48:33+00:00",
       "rank": 3,
-      "ready": true,
+      "ready": false,
+      "reason": "injury report not fetched or game summary unverifiable",
       "side": "away",
       "start": "2026-12-24T01:00Z"
      },
      "dc": false,
-     "fp": "b64444302f52",
+     "fp": "6acf459eb5a7",
      "gate": {
-      "ok": true,
-      "what": "injury report checked (10 listed)"
+      "ok": false,
+      "what": "injury report not fetched or game summary unverifiable"
      },
      "id": "nba:401910181",
      "league": "nba",
@@ -20262,10 +20269,15 @@
        "event": "news",
        "t": "2026-12-23T17:29:53+00:00",
        "what": "injury report checked (10 listed)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-23T20:57:39+00:00",
+       "what": "injury report not fetched or game summary unverifiable"
       }
      ],
      "match": "MIN @ MIL",
-     "news_at": "2026-12-23T17:29:53+00:00",
+     "news_at": "2026-12-23T20:57:39+00:00",
      "pick": "Minnesota Timberwolves",
      "price": "-449",
      "price_at": "2026-12-23T13:00:07+00:00",
@@ -20286,7 +20298,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T20:48:52+00:00",
+      "checked_at": "2026-12-23T20:57:39+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -20336,7 +20348,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T20:48:52+00:00",
+      "checked_at": "2026-12-23T20:57:39+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -20379,7 +20391,7 @@
     }
    ],
    "candidate_news": {
-    "nba": "2026-12-23T18:32:59+00:00"
+    "nba": "2026-12-23T20:57:39+00:00"
    },
    "candidate_observations": {
     "nba:401910175": {
@@ -20390,12 +20402,12 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T20:48:52+00:00",
+      "checked_at": "2026-12-23T20:57:39+00:00",
       "conf": 79,
       "dc": false,
       "gate": {
-       "ok": true,
-       "what": "injury report checked (7 listed)"
+       "ok": false,
+       "what": "injury report not fetched or game summary unverifiable"
       },
       "id": "nba:401910175",
       "league": "nba",
@@ -20407,20 +20419,28 @@
       "price_ref": "35229654:0ML87768823_1",
       "prob_at": "2026-12-23T20:48:33+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "injury report not fetched or game summary unverifiable",
       "side": "home",
       "start": "2026-12-24T00:30Z"
      },
      "dc": false,
-     "fp": "e81ceb89d739",
+     "fp": "6acf459eb5a7",
      "gate": {
-      "ok": true,
-      "what": "injury report checked (7 listed)"
+      "ok": false,
+      "what": "injury report not fetched or game summary unverifiable"
      },
      "id": "nba:401910175",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-23T20:57:39+00:00",
+       "what": "injury report not fetched or game summary unverifiable"
+      }
+     ],
      "match": "POR @ BOS",
-     "news_at": "2026-12-23T18:32:59+00:00",
+     "news_at": "2026-12-23T20:57:39+00:00",
      "pick": "Boston Celtics",
      "price": "-463",
      "price_at": "2026-12-23T20:48:33+00:00",
@@ -20438,12 +20458,12 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T20:48:52+00:00",
+      "checked_at": "2026-12-23T20:57:39+00:00",
       "conf": 81,
       "dc": false,
       "gate": {
-       "ok": true,
-       "what": "injury report checked (5 listed)"
+       "ok": false,
+       "what": "injury report not fetched or game summary unverifiable"
       },
       "id": "nba:401910176",
       "league": "nba",
@@ -20455,20 +20475,28 @@
       "price_ref": "35229665:0ML87768839_3",
       "prob_at": "2026-12-23T20:48:33+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "injury report not fetched or game summary unverifiable",
       "side": "away",
       "start": "2026-12-24T00:30Z"
      },
      "dc": false,
-     "fp": "e3ba00c6c755",
+     "fp": "6acf459eb5a7",
      "gate": {
-      "ok": true,
-      "what": "injury report checked (5 listed)"
+      "ok": false,
+      "what": "injury report not fetched or game summary unverifiable"
      },
      "id": "nba:401910176",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-23T20:57:39+00:00",
+       "what": "injury report not fetched or game summary unverifiable"
+      }
+     ],
      "match": "SA @ BKN",
-     "news_at": "2026-12-23T16:36:32+00:00",
+     "news_at": "2026-12-23T20:57:39+00:00",
      "pick": "San Antonio Spurs",
      "price": "-534",
      "price_at": "2026-12-23T20:48:33+00:00",
@@ -20486,12 +20514,12 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T20:48:52+00:00",
+      "checked_at": "2026-12-23T20:57:39+00:00",
       "conf": 79,
       "dc": false,
       "gate": {
-       "ok": true,
-       "what": "injury report checked (10 listed)"
+       "ok": false,
+       "what": "injury report not fetched or game summary unverifiable"
       },
       "id": "nba:401910181",
       "league": "nba",
@@ -20503,20 +20531,28 @@
       "price_ref": "35229700:0ML87768874_3",
       "prob_at": "2026-12-23T20:48:33+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "injury report not fetched or game summary unverifiable",
       "side": "away",
       "start": "2026-12-24T01:00Z"
      },
      "dc": false,
-     "fp": "b64444302f52",
+     "fp": "6acf459eb5a7",
      "gate": {
-      "ok": true,
-      "what": "injury report checked (10 listed)"
+      "ok": false,
+      "what": "injury report not fetched or game summary unverifiable"
      },
      "id": "nba:401910181",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-23T20:57:39+00:00",
+       "what": "injury report not fetched or game summary unverifiable"
+      }
+     ],
      "match": "MIN @ MIL",
-     "news_at": "2026-12-23T17:29:53+00:00",
+     "news_at": "2026-12-23T20:57:39+00:00",
      "pick": "Minnesota Timberwolves",
      "price": "-465",
      "price_at": "2026-12-23T20:48:33+00:00",
@@ -20534,7 +20570,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T20:48:52+00:00",
+      "checked_at": "2026-12-23T20:57:39+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -20581,7 +20617,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-23T20:48:52+00:00",
+      "checked_at": "2026-12-23T20:57:39+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -20621,9 +20657,11 @@
      "tip": "5:30 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nba"
+   ],
    "news": {
-    "nba": "2026-12-23T17:29:53+00:00"
+    "nba": "2026-12-23T20:57:39+00:00"
    },
    "shadow": {
     "pool": [
