@@ -90679,6 +90679,22 @@
   "price": "-980",
   "status": "open"
  },
+ "nba:401910175|n:deni avdija|Reb + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-23",
+  "edge": -8.7,
+  "gid": "nba:401910175",
+  "imp": 0.9,
+  "label": "Deni Avdija: 10+ Reb + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Reb + Ast",
+  "name": "Deni Avdija",
+  "p": 0.8467,
+  "p_fair": 0.822,
+  "price": "-900",
+  "status": "open"
+ },
  "nba:401910175|n:derrick white|Threes Made|1+": {
   "aid": null,
   "date": "2026-12-23",
@@ -90693,6 +90709,22 @@
   "p": 0.8476,
   "p_fair": 0.8927,
   "price": "-1200",
+  "status": "open"
+ },
+ "nba:401910175|n:donovan clingan|Pts + Reb + Ast|15+": {
+  "aid": null,
+  "date": "2026-12-23",
+  "edge": 2.4,
+  "gid": "nba:401910175",
+  "imp": 0.9167,
+  "label": "Donovan Clingan: 15+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "15+",
+  "market": "Pts + Reb + Ast",
+  "name": "Donovan Clingan",
+  "p": 0.8551,
+  "p_fair": 0.9384,
+  "price": "-1100",
   "status": "open"
  },
  "nba:401910175|n:scoot henderson|Pts + Ast|10+": {
@@ -90741,6 +90773,22 @@
   "p": 0.8543,
   "p_fair": 0.9196,
   "price": "-1100",
+  "status": "open"
+ },
+ "nba:401910177|n:davion mitchell|Assists|6+": {
+  "aid": null,
+  "date": "2026-12-23",
+  "edge": -2.9,
+  "gid": "nba:401910177",
+  "imp": 0.878,
+  "label": "Davion Mitchell: 6+ Assists",
+  "league": "nba",
+  "line": "6+",
+  "market": "Assists",
+  "name": "Davion Mitchell",
+  "p": 0.85,
+  "p_fair": 0.8525,
+  "price": "-720",
   "status": "open"
  },
  "nba:401910177|n:giannis antetokounmpo|Points|20+": {
@@ -90853,6 +90901,38 @@
   "p": 0.73,
   "p_fair": 0.7963,
   "price": "-360",
+  "status": "open"
+ },
+ "nba:401910182|n:jalen green|Reb + Ast|5+": {
+  "aid": null,
+  "date": "2026-12-23",
+  "edge": -3.1,
+  "gid": "nba:401910182",
+  "imp": 0.9048,
+  "label": "Jalen Green: 5+ Reb + Ast",
+  "league": "nba",
+  "line": "5+",
+  "market": "Reb + Ast",
+  "name": "Jalen Green",
+  "p": 0.8511,
+  "p_fair": 0.8766,
+  "price": "-950",
+  "status": "open"
+ },
+ "nba:401910182|n:shai gilgeous alexander|Pts + Reb + Ast|30+": {
+  "aid": null,
+  "date": "2026-12-23",
+  "edge": -3.6,
+  "gid": "nba:401910182",
+  "imp": 0.9091,
+  "label": "Shai Gilgeous-Alexander: 30+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "30+",
+  "market": "Pts + Reb + Ast",
+  "name": "Shai Gilgeous-Alexander",
+  "p": 0.848,
+  "p_fair": 0.8763,
+  "price": "-1000",
   "status": "open"
  },
  "nba:401910183|n:devin booker|Points|20+": {
@@ -174919,11 +174999,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Beckett Sennecke",
   "p": 0.7348,
   "p_fair": null,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892993|n:cutter gauthier|Shots on Goal|2+": {
   "aid": null,
@@ -174935,11 +175017,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Cutter Gauthier",
   "p": 0.8711,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892993|n:cutter gauthier|Shots on Goal|3+": {
   "aid": null,
@@ -174951,11 +175035,13 @@
   "league": "nhl",
   "line": "3+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Cutter Gauthier",
   "p": 0.7224,
   "p_fair": null,
   "price": "-335",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892993|n:jack eichel|Shots on Goal|2+": {
   "aid": null,
@@ -174967,11 +175053,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Jack Eichel",
   "p": 0.7486,
   "p_fair": null,
   "price": "-395",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892993|n:leo carlsson|Shots on Goal|1+": {
   "aid": null,
@@ -174983,11 +175071,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Leo Carlsson",
   "p": 0.8711,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892993|n:mark stone|Shots on Goal|1+": {
   "aid": null,
@@ -174999,11 +175089,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mark Stone",
   "p": 0.8277,
   "p_fair": null,
   "price": "-750",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892993|n:mikael granlund|Shots on Goal|1+": {
   "aid": null,
@@ -175015,11 +175107,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mikael Granlund",
   "p": 0.8422,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892993|n:mitchell marner|Shots on Goal|1+": {
   "aid": null,
@@ -175030,11 +175124,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "fuzzy",
   "name": "Mitchell Marner",
   "p": 0.8765,
   "price": "-1800",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892993|n:tomas hertl|Shots on Goal|1+": {
   "aid": null,
@@ -175046,11 +175142,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tomas Hertl",
   "p": 0.8536,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "ucl:401915281|176948|Goalkeeper Saves|2+": {
   "aid": "176948",
