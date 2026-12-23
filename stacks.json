@@ -52076,11 +52076,12 @@
    "match": "Los Angeles Kings at Minnesota Wild",
    "p": 0.9627,
    "p_model": 0.959,
+   "score": "Los Angeles Kings 9 - Minnesota Wild 3",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401892991|Under 9.5 goals": {
    "away": "Los Angeles Kings",
@@ -52092,11 +52093,12 @@
    "match": "Los Angeles Kings at Minnesota Wild",
    "p": 0.9256,
    "p_model": 0.9182,
+   "score": "Los Angeles Kings 9 - Minnesota Wild 3",
    "spec": {
     "line": 9.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "lost"
   },
   "nhl:401892992|Over 2.5 goals": {
    "away": "San Jose Sharks",
@@ -87830,7 +87832,7 @@
    "logged": "2026-12-22T00:05",
    "n": 4,
    "prob": 0.7501,
-   "status": "open"
+   "status": "lost"
   },
   "20261222:4:2": {
    "fair": 1.32,
