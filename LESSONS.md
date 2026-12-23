@@ -388,6 +388,18 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### Dec 22 ticket A -- Minnesota ML -215 lost 3-9 to LA
+- What we said: LA backup Forsberg (.903) in net; MIN 24-7-7, 10-2-4 at home.
+- What happened: LA went 3 for 3 on the power play; Wallstedt allowed 4 on 16 (.750) and was pulled, Gustavsson allowed 5 on 9. Forsberg .900 on 30 -- his season number, not worse.
+- What broke: we read only the opponent's goalie. Our own goalie and our penalty kill lost it; MIN outshot LA 30-25. Same gap as NJ: the case was "their backup" with nothing on special teams or our goalie's recent form.
+- What changes: an NHL ML case names both goalies' last-5 save % and the PP vs PK matchup, not one side's backup.
+
+### Dec 22 ticket A -- Tampa Bay ML -230 lost 1-2 (shootout)
+- What we said: STL on a back-to-back, Hofer starts; Vasilevskiy at home.
+- What happened: Hofer stopped 29 of 30 (.967) and STL won the shootout; Vasilevskiy .969. A coin-flip finish after a 1-1 game.
+- What broke: TB was without Hagel and Gourde (named as the risk) and scored once in 65 minutes. A -230 price on a team missing two top-nine forwards against a hot goalie; the back-to-back did not show up.
+- What changes: when our side is missing two top-nine forwards, a moneyline at -200 or shorter needs more than an opponent back-to-back -- or take the -186..-399 home leg with no key absences.
+
 ### Dec 22 ticket A -- New Jersey ML -164 lost 2-3 at NYR
 - What we said: NYR without Shesterkin, Korpisalo (.888) in net; NJ 27-10-0, 11-5 on the road.
 - What happened: Korpisalo stopped 24 of 26 (.923); NJ went 0 for 4 on the power play while NYR scored on 1 of 2; NYR blocked 15 shots; Hellebuyck allowed 3 on 20 (.850).
@@ -1447,3 +1459,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-22 19:55 ET hourly: live_legs NBA X+ props round the need to whole points (AD 10+ saved as 9.5 read 'needs 1.5' at 8 pts); test. Live: NJ 0-0, TB 0-1 after 1st; slip C AD 6+ reb HIT.
 - 2026-12-22 20:55 ET hourly: live_legs tally counts legs currently behind ('3 to go (3 behind)'); test. Live: ticket A MIN 3-4, NJ 1-3, TB 0-1 (all behind); slip B 3 in; slip C 2 in.
 - 2026-12-22 21:55 ET hourly: post-mortems for NJ ML (lost 2-3: Korpisalo .923, NJ 0/4 PP) and Barrett 10+ (9 on 4-16, 0 FTA, 5 PF). Ticket A dead; slip B 6 of 7 in (SGA needs 2 reb+ast); slip C dead.
+- 2026-12-22 22:55 ET hourly: Dec 22 graded so far -- ticket A lost 0/3 (MIN 3-9: LA 3/3 PP, Wallstedt pulled; NJ 2-3; TB 1-2 SO, Hofer .967), slip B CASHED 7/7 (DET@OKC), slip C dead on Barrett (Flagg playing), early ticket 1/2. Post-mortems for MIN and TB written: NHL cases named only the opponent's goalie, never our goalie form or PP vs PK.
