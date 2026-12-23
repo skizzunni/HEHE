@@ -90375,6 +90375,7 @@
   "p": 0.85,
   "p_fair": 0.8596,
   "price": "-720",
+  "rechecked": "ungradable",
   "status": "ungradable",
   "void_why": "schema_error"
  },
@@ -90393,6 +90394,7 @@
   "p": 0.8476,
   "p_fair": 0.8927,
   "price": "-1200",
+  "rechecked": "ungradable",
   "status": "ungradable",
   "void_why": "schema_error"
  },
@@ -90410,6 +90412,7 @@
   "p": 0.8488,
   "p_fair": 0.9518,
   "price": "-1000",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -90553,6 +90556,7 @@
   "p": 0.8765,
   "price": "-10000",
   "prop_lock": true,
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -90571,6 +90575,7 @@
   "p": 0.8531,
   "p_fair": 0.885,
   "price": "-900",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -91025,6 +91030,22 @@
   "price": "-1000",
   "status": "open"
  },
+ "nba:401910177|n:matas buzelis|Pts + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-23",
+  "edge": 4.3,
+  "gid": "nba:401910177",
+  "imp": 0.9,
+  "label": "Matas Buzelis: 10+ Pts + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Ast",
+  "name": "Matas Buzelis",
+  "p": 0.8523,
+  "p_fair": 0.9386,
+  "price": "-900",
+  "status": "open"
+ },
  "nba:401910178|n:brice sensabaugh|Points|5+": {
   "aid": null,
   "date": "2026-12-23",
@@ -91071,6 +91092,22 @@
   "p": 0.848,
   "p_fair": 0.867,
   "price": "-1000",
+  "status": "open"
+ },
+ "nba:401910178|n:lauri markkanen|Reb + Ast|5+": {
+  "aid": null,
+  "date": "2026-12-23",
+  "edge": -2.2,
+  "gid": "nba:401910178",
+  "imp": 0.9048,
+  "label": "Lauri Markkanen: 5+ Reb + Ast",
+  "league": "nba",
+  "line": "5+",
+  "market": "Reb + Ast",
+  "name": "Lauri Markkanen",
+  "p": 0.8511,
+  "p_fair": 0.8849,
+  "price": "-950",
   "status": "open"
  },
  "nba:401910179|n:adem bona|Rebounds|4+": {
@@ -91265,6 +91302,22 @@
   "price": "-1000",
   "status": "open"
  },
+ "nba:401910183|n:aaron nesmith|Pts + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-23",
+  "edge": 3.7,
+  "gid": "nba:401910183",
+  "imp": 0.9,
+  "label": "Aaron Nesmith: 10+ Pts + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Ast",
+  "name": "Aaron Nesmith",
+  "p": 0.8523,
+  "p_fair": 0.9333,
+  "price": "-900",
+  "status": "open"
+ },
  "nba:401910183|n:devin booker|Points|20+": {
   "aid": null,
   "date": "2026-12-23",
@@ -91361,6 +91414,22 @@
   "price": "-1000",
   "status": "open"
  },
+ "nba:401910184|n:jamal murray|Pts + Reb + Ast|25+": {
+  "aid": null,
+  "date": "2026-12-23",
+  "edge": -3.3,
+  "gid": "nba:401910184",
+  "imp": 0.9091,
+  "label": "Jamal Murray: 25+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "25+",
+  "market": "Pts + Reb + Ast",
+  "name": "Jamal Murray",
+  "p": 0.8472,
+  "p_fair": 0.8791,
+  "price": "-1000",
+  "status": "open"
+ },
  "nba:401910184|n:luka doncic|Assists|6+": {
   "aid": null,
   "date": "2026-12-23",
@@ -91423,6 +91492,22 @@
   "p": 0.852,
   "p_fair": 0.9545,
   "price": "-970",
+  "status": "open"
+ },
+ "nba:401910185|n:deandre hunter|Pts + Ast|10+": {
+  "aid": null,
+  "date": "2026-12-23",
+  "edge": 3.2,
+  "gid": "nba:401910185",
+  "imp": 0.9,
+  "label": "De'Andre Hunter: 10+ Pts + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Ast",
+  "name": "De'Andre Hunter",
+  "p": 0.8523,
+  "p_fair": 0.929,
+  "price": "-900",
   "status": "open"
  },
  "nba:401910185|n:morez johnson|Rebounds|4+": {
