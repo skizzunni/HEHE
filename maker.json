@@ -680,6 +680,27 @@
    "status": "open",
    "ticker": "KXNCAAFGAME-26DEC23UTSAAFA-AFA"
   },
+  "KXNCAAFGAME-26DEC24WYOTULN-WYO|YES": {
+   "ask": 0.53,
+   "bid": 0.52,
+   "cost": 0.5244,
+   "edge": 0.0054,
+   "fair": 0.5273,
+   "id": "ncaaf:401874415",
+   "label": "Wyoming Cowboys",
+   "league": "ncaaf",
+   "match": "WYO @ TULN",
+   "posted": "2026-12-23T05:04:34+00:00",
+   "queue": 2598.0,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Wyoming Cowboys"
+   },
+   "start": "2026-12-24T19:30Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-26DEC24WYOTULN-WYO"
+  },
   "KXNCAAFGAME-26NOV03BUFFMOH-MOH|YES": {
    "ask": 0.68,
    "bid": 0.67,
@@ -16853,6 +16874,48 @@
    "status": "open",
    "ticker": "KXNCAAFTOTAL-26DEC23UTSAAFA-55"
   },
+  "KXNCAAFTOTAL-26DEC24SDSUUNLV-51|YES": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0273,
+   "fair": 0.5182,
+   "id": "ncaaf:401874416",
+   "label": "over 50.5",
+   "league": "ncaaf",
+   "match": "SDSU @ UNLV",
+   "posted": "2026-12-23T05:04:34+00:00",
+   "queue": 5254.33,
+   "side": "YES",
+   "spec": {
+    "line": 50.5,
+    "t": "over"
+   },
+   "start": "2026-12-25T00:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFTOTAL-26DEC24SDSUUNLV-51"
+  },
+  "KXNCAAFTOTAL-26DEC24WYOTULN-47|NO": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0003,
+   "fair": 0.5045,
+   "id": "ncaaf:401874415",
+   "label": "under 46.5",
+   "league": "ncaaf",
+   "match": "WYO @ TULN",
+   "posted": "2026-12-23T05:04:34+00:00",
+   "queue": 2878.0,
+   "side": "NO",
+   "spec": {
+    "line": 46.5,
+    "t": "under"
+   },
+   "start": "2026-12-24T19:30Z",
+   "status": "open",
+   "ticker": "KXNCAAFTOTAL-26DEC24WYOTULN-47"
+  },
   "KXNCAAFTOTAL-26NOV03BUFFMOH-45|YES": {
    "ask": 0.51,
    "bid": 0.5,
@@ -27682,6 +27745,27 @@
    "status": "graded",
    "ticker": "KXNFLGAME-26DEC21NEKC-KC",
    "won": 0
+  },
+  "KXNFLGAME-26DEC24HOUPHI-HOU|YES": {
+   "ask": 0.76,
+   "bid": 0.75,
+   "cost": 0.7533,
+   "edge": 0.0147,
+   "fair": 0.7644,
+   "id": "nfl:401873140",
+   "label": "Houston Texans",
+   "league": "nfl",
+   "match": "HOU @ PHI",
+   "posted": "2026-12-23T05:04:34+00:00",
+   "queue": 177286.7,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Houston Texans"
+   },
+   "start": "2026-12-25T01:15Z",
+   "status": "open",
+   "ticker": "KXNFLGAME-26DEC24HOUPHI-HOU"
   },
   "KXNFLGAME-26NOV01ARIDAL-DAL|YES": {
    "ask": 0.75,
