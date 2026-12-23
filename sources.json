@@ -23004,6 +23004,7 @@
    "at": "2026-12-22T23:59:24+00:00",
    "away": "Toronto Raptors",
    "home": "Washington Wizards",
+   "home_won": 1,
    "league": "nba",
    "p": {
     "blend": 0.4761,
@@ -23012,7 +23013,7 @@
     "kalshi": 0.4752
    },
    "start": "2026-12-23T00:00Z",
-   "status": "open"
+   "status": "graded"
   },
   "nba:401910170": {
    "at": "2026-12-23T00:56:55+00:00",
@@ -23029,21 +23030,21 @@
    "status": "open"
   },
   "nba:401910171": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Dallas Mavericks",
    "home": "Golden State Warriors",
    "league": "nba",
    "p": {
-    "blend": 0.4214,
+    "blend": 0.4165,
     "dk": 0.416,
-    "fd": 0.4265,
-    "kalshi": 0.4216
+    "fd": 0.4177,
+    "kalshi": 0.4158
    },
    "start": "2026-12-23T03:30Z",
    "status": "open"
   },
   "nba:401910173": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Charlotte Hornets",
    "home": "Orlando Magic",
    "league": "nba",
@@ -23057,35 +23058,35 @@
    "status": "open"
   },
   "nba:401910175": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Portland Trail Blazers",
    "home": "Boston Celtics",
    "league": "nba",
    "p": {
-    "blend": 0.7855,
+    "blend": 0.7863,
     "dk": 0.7846,
     "fd": 0.792,
-    "kalshi": 0.78
+    "kalshi": 0.7822
    },
    "start": "2026-12-24T00:30Z",
    "status": "open"
   },
   "nba:401910176": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "San Antonio Spurs",
    "home": "Brooklyn Nets",
    "league": "nba",
    "p": {
-    "blend": 0.1769,
+    "blend": 0.1796,
     "dk": 0.1805,
     "fd": 0.1719,
-    "kalshi": 0.1782
+    "kalshi": 0.1863
    },
    "start": "2026-12-24T00:30Z",
    "status": "open"
   },
   "nba:401910177": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Chicago Bulls",
    "home": "Miami Heat",
    "league": "nba",
@@ -23099,7 +23100,7 @@
    "status": "open"
   },
   "nba:401910178": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Utah Jazz",
    "home": "New York Knicks",
    "league": "nba",
@@ -23113,7 +23114,7 @@
    "status": "open"
   },
   "nba:401910179": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Houston Rockets",
    "home": "Philadelphia 76ers",
    "league": "nba",
@@ -23127,7 +23128,7 @@
    "status": "open"
   },
   "nba:401910181": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Minnesota Timberwolves",
    "home": "Milwaukee Bucks",
    "league": "nba",
@@ -23141,7 +23142,7 @@
    "status": "open"
   },
   "nba:401910183": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Indiana Pacers",
    "home": "Phoenix Suns",
    "league": "nba",
@@ -23155,7 +23156,7 @@
    "status": "open"
   },
   "nba:401910184": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Denver Nuggets",
    "home": "Los Angeles Lakers",
    "league": "nba",
@@ -25266,25 +25267,27 @@
    "status": "graded"
   },
   "ncaab:401920577": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "St. John's Red Storm",
    "home": "Seton Hall Pirates",
    "league": "ncaab",
    "p": {
-    "blend": 0.2487,
-    "dk": 0.2487
+    "blend": 0.253,
+    "dk": 0.2487,
+    "kalshi": 0.2574
    },
    "start": "2026-12-24T01:00Z",
    "status": "open"
   },
   "ncaab:401920578": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Georgetown Hoyas",
    "home": "UConn Huskies",
    "league": "ncaab",
    "p": {
-    "blend": 0.9186,
-    "dk": 0.9186
+    "blend": 0.9147,
+    "dk": 0.9186,
+    "kalshi": 0.9109
    },
    "start": "2026-12-23T20:00Z",
    "status": "open"
@@ -26407,14 +26410,15 @@
    "status": "graded"
   },
   "ncaab:401926775": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Western Michigan Broncos",
    "home": "USC Trojans",
    "league": "ncaab",
    "p": {
-    "blend": 0.9685,
+    "blend": 0.9691,
     "dk": 0.9678,
-    "fd": 0.9691
+    "fd": 0.9691,
+    "kalshi": 0.9703
    },
    "start": "2026-12-23T03:00Z",
    "status": "open"
@@ -31471,7 +31475,7 @@
    "status": "open"
   },
   "ncaaf:401874412": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Louisiana Ragin' Cajuns",
    "home": "Jacksonville State Gamecocks",
    "league": "ncaaf",
@@ -31485,7 +31489,7 @@
    "status": "open"
   },
   "ncaaf:401874413": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "UTSA Roadrunners",
    "home": "Air Force Falcons",
    "league": "ncaaf",
@@ -31499,7 +31503,7 @@
    "status": "open"
   },
   "ncaaf:401874414": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Liberty Flames",
    "home": "New Mexico Lobos",
    "league": "ncaaf",
@@ -31513,7 +31517,7 @@
    "status": "open"
   },
   "ncaaf:401915245": {
-   "at": "2026-12-23T02:39:38+00:00",
+   "at": "2026-12-23T02:45:01+00:00",
    "away": "Stanford Cardinal",
    "home": "Oregon State Beavers",
    "league": "ncaaf",
@@ -39461,6 +39465,7 @@
    "at": "2026-12-22T23:59:24+00:00",
    "away": "Boston Bruins",
    "home": "New York Islanders",
+   "home_won": 1,
    "league": "nhl",
    "p": {
     "blend": 0.4832,
@@ -39469,12 +39474,13 @@
     "kalshi": 0.495
    },
    "start": "2026-12-23T00:00Z",
-   "status": "open"
+   "status": "graded"
   },
   "nhl:401892985": {
    "at": "2026-12-22T23:59:24+00:00",
    "away": "New Jersey Devils",
    "home": "New York Rangers",
+   "home_won": 1,
    "league": "nhl",
    "p": {
     "blend": 0.4151,
@@ -39483,12 +39489,13 @@
     "kalshi": 0.4158
    },
    "start": "2026-12-23T00:00Z",
-   "status": "open"
+   "status": "graded"
   },
   "nhl:401892986": {
    "at": "2026-12-22T23:59:24+00:00",
    "away": "Buffalo Sabres",
    "home": "Pittsburgh Penguins",
+   "home_won": 0,
    "league": "nhl",
    "p": {
     "blend": 0.4815,
@@ -39497,7 +39504,7 @@
     "kalshi": 0.4752
    },
    "start": "2026-12-23T00:00Z",
-   "status": "open"
+   "status": "graded"
   },
   "nhl:401892987": {
    "at": "2026-12-22T23:59:24+00:00",

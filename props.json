@@ -89761,11 +89761,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Alex Sarr",
   "p": 0.8552,
   "p_fair": 0.9604,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 12.0
  },
  "nba:401910169|n:allen graves|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -89777,11 +89779,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Allen Graves",
   "p": 0.8488,
   "p_fair": 0.9525,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 6.0
  },
  "nba:401910169|n:collin murray boyles|Pts + Ast|10+": {
   "aid": null,
@@ -89793,11 +89797,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Collin Murray-Boyles",
   "p": 0.8531,
   "p_fair": 0.923,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 26.0
  },
  "nba:401910169|n:collin murray boyles|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -89809,11 +89815,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Collin Murray-Boyles",
   "p": 0.8488,
   "p_fair": 0.9352,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 37.0
  },
  "nba:401910169|n:collin murray boyles|Reb + Ast|5+": {
   "aid": null,
@@ -89825,11 +89833,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Collin Murray-Boyles",
   "p": 0.8544,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 15.0
  },
  "nba:401910169|n:jamal shead|Pts + Ast|10+": {
   "aid": null,
@@ -89841,11 +89851,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Jamal Shead",
   "p": 0.8539,
   "p_fair": 0.929,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 12.0
  },
  "nba:401910169|n:kyshawn george|Points|5+": {
   "aid": null,
@@ -89856,11 +89868,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Kyshawn George",
   "p": 0.8765,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 23.0
  },
  "nba:401910169|n:rj barrett|Points|10+": {
   "aid": null,
@@ -89871,11 +89885,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "RJ Barrett",
   "p": 0.8765,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "lost",
+  "value": 9.0
  },
  "nba:401910169|n:rj barrett|Points|15+": {
   "aid": null,
@@ -89887,11 +89903,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "RJ Barrett",
   "p": 0.8467,
   "p_fair": 0.8667,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 9.0
  },
  "nba:401910169|n:rj barrett|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -89903,11 +89921,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "RJ Barrett",
   "p": 0.8448,
   "p_fair": 0.873,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 17.0
  },
  "nba:401910169|n:rj barrett|Rebounds|4+": {
   "aid": null,
@@ -89919,11 +89939,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "RJ Barrett",
   "p": 0.8535,
   "p_fair": 0.8993,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910169|n:trae young|Threes Made|1+": {
   "aid": null,
@@ -89935,11 +89957,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8469,
   "p_fair": 0.8851,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nba:401910170|n:aday mara|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -173309,11 +173333,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "David Pastrnak",
   "p": 0.8277,
   "p_fair": null,
   "price": "-750",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892984|n:james hagens|Shots on Goal|1+": {
   "aid": null,
@@ -173325,11 +173351,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "James Hagens",
   "p": 0.8422,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892984|n:jj peterka|Shots on Goal|1+": {
   "aid": null,
@@ -173341,11 +173369,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "JJ Peterka",
   "p": 0.8659,
   "p_fair": null,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892984|n:mathew barzal|Shots on Goal|2+": {
   "aid": null,
@@ -173357,11 +173387,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mathew Barzal",
   "p": 0.7154,
   "p_fair": null,
   "price": "-320",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892984|n:matthew schaefer|Shots on Goal|2+": {
   "aid": null,
@@ -173373,11 +173405,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matthew Schaefer",
   "p": 0.8573,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nhl:401892984|n:morgan geekie|Shots on Goal|1+": {
   "aid": null,
@@ -173388,11 +173422,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Morgan Geekie",
   "p": 0.8711,
   "price": "-1300",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892984|n:simon holmstrom|Shots on Goal|1+": {
   "aid": null,
@@ -173404,11 +173440,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Simon Holmstrom",
   "p": 0.8443,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892985|n:arseny gritsyuk|Shots on Goal|1+": {
   "aid": null,
@@ -173420,11 +173458,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Arseny Gritsyuk",
   "p": 0.8607,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892985|n:jt miller|Shots on Goal|1+": {
   "aid": null,
@@ -173436,11 +173476,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "J.T. Miller",
   "p": 0.8536,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892985|n:luke hughes|Shots on Goal|1+": {
   "aid": null,
@@ -173451,11 +173493,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Luke Hughes",
   "p": 0.8765,
   "price": "-1800",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892985|n:luke hughes|Shots on Goal|2+": {
   "aid": null,
@@ -173467,11 +173511,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Luke Hughes",
   "p": 0.6845,
   "p_fair": null,
   "price": "-270",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892985|n:nico hischier|Shots on Goal|1+": {
   "aid": null,
@@ -173483,11 +173529,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Nico Hischier",
   "p": 0.8711,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892985|n:pavel dorofeyev|Shots on Goal|2+": {
   "aid": null,
@@ -173499,11 +173547,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Pavel Dorofeyev",
   "p": 0.7206,
   "p_fair": null,
   "price": "-330",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892985|n:will cuylle|Shots on Goal|1+": {
   "aid": null,
@@ -173515,11 +173565,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Will Cuylle",
   "p": 0.8315,
   "p_fair": null,
   "price": "-780",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892986|n:ben kindel|Shots on Goal|1+": {
   "aid": null,
@@ -173531,11 +173583,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Ben Kindel",
   "p": 0.8711,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nhl:401892986|n:bryan rust|Shots on Goal|1+": {
   "aid": null,
@@ -173547,11 +173601,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Bryan Rust",
   "p": 0.8711,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892986|n:evgeni malkin|Shots on Goal|1+": {
   "aid": null,
@@ -173567,7 +173623,9 @@
   "p": 0.8536,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401892986|n:josh doan|Shots on Goal|1+": {
   "aid": null,
@@ -173579,11 +173637,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Josh Doan",
   "p": 0.8711,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892986|n:rasmus dahlin|Shots on Goal|2+": {
   "aid": null,
@@ -173595,11 +173655,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Rasmus Dahlin",
   "p": 0.7326,
   "p_fair": null,
   "price": "-355",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892986|n:sidney crosby|Shots on Goal|1+": {
   "aid": null,
@@ -173611,11 +173673,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Sidney Crosby",
   "p": 0.8711,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892986|n:tage thompson|Shots on Goal|2+": {
   "aid": null,
@@ -173627,11 +173691,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tage Thompson",
   "p": 0.8315,
   "p_fair": null,
   "price": "-780",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nhl:401892986|n:tommy novak|Shots on Goal|1+": {
   "aid": null,
@@ -173643,11 +173709,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tommy Novak",
   "p": 0.8285,
   "p_fair": null,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401892986|n:zach benson|Shots on Goal|1+": {
   "aid": null,
@@ -173658,11 +173726,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Zach Benson",
   "p": 0.8765,
   "price": "-2000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892987|n:charlie coyle|Shots on Goal|1+": {
   "aid": null,
