@@ -1433,3 +1433,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-22 17:55 ET hourly: send_gate notes a college moneyline at -500 or shorter whose why gives no own-side peer avg margin (Rice -900 post-mortem); test. Tonight's A/B/C not started.
 - 2026-12-22 18:55 ET hourly: gambly_link says why a share failed -- 'Gambly's page never showed its chat box (site down or changed) -- send the legs as straights' instead of a bare 'no slip' (three Dec 22 builds); test. Pre-tip check clean (no Outs, goalies as planned).
 - 2026-12-22 19:55 ET hourly: live_legs NBA X+ props round the need to whole points (AD 10+ saved as 9.5 read 'needs 1.5' at 8 pts); test. Live: NJ 0-0, TB 0-1 after 1st; slip C AD 6+ reb HIT.
+- 2026-12-22 20:55 ET hourly: live_legs tally counts legs currently behind ('3 to go (3 behind)'); test. Live: ticket A MIN 3-4, NJ 1-3, TB 0-1 (all behind); slip B 3 in; slip C 2 in.

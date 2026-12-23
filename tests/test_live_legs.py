@@ -368,6 +368,11 @@ class WholeNeedTest(unittest.TestCase):
             self.assertTrue(L.leg_state(leg, summ).startswith("needs 2: 8 pts"))
 
 
+class BehindTallyTest(unittest.TestCase):
+    def test_behind_count(self):
+        self.assertEqual(L.tally(["trailing 1-3 (End of 2nd)", "leading 2-1", "WON"]), "1 in, 0 out, 2 to go (1 behind)")
+
+
 class FeedFailedTallyTest(unittest.TestCase):
     def test_dead_feed_not_counted_to_go(self):
         self.assertEqual(L.tally(["WON", "feed failed (URLError)", ""]),

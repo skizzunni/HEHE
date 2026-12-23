@@ -423,7 +423,9 @@ def tally(states):
     lost = sum(s.startswith("LOST") for s in states)
     chk = sum(s.startswith("CHECK") for s in states)
     dead = sum(s.startswith("feed failed") for s in states)   # Dec 22: a dead feed read as "to go"
-    return (f"{won} in, {lost} out, {len(states) - won - lost - chk - dead} to go" + (f", {chk} to check (no stat line)" if chk else "")
+    behind = sum(s.startswith(("trailing", "not covering")) for s in states)   # Dec 22: --brief hid 3 ML legs all behind
+    return (f"{won} in, {lost} out, {len(states) - won - lost - chk - dead} to go" + (f" ({behind} behind)" if behind else "")
+            + (f", {chk} to check (no stat line)" if chk else "")
             + (f", {dead} unknown (feed failed -- re-run)" if dead else "")
             + (" -- ticket is dead" if lost else ""))
 
