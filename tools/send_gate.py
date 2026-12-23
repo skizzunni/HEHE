@@ -773,6 +773,20 @@ def college_margin_notes(legs):
     return out
 
 
+def nhl_both_sides_notes(legs):
+    """Dec 22 post-mortems (MIN 3-9, NJ 2-3, TB 1-2 SO): all three NHL moneyline whys named only the
+    opponent's goalie. A note on an NHL ML whose why names no special-teams matchup (PP / PK)."""
+    out = []
+    for L in legs or []:
+        if L.get("lg") != "nhl" or L.get("kind") != "ml":
+            continue
+        w = str(L.get("why") or "").lower()
+        if not re.search(r"power play|penalty kill|\bpp\b|\bpk\b", w):
+            out.append(f"note: {L.get('label')} -- name both goalies' recent form and the PP vs PK matchup "
+                       "(Dec 22: MIN lost 3-9 to LA's 3/3 power play; the case named only LA's backup)")
+    return out
+
+
 def gate_notes(path):
     """ticket_rules' non-blocking notes (near-even, unders, NHL -150..-185) for one file; [] for slip C,
     whose legs are the 10-of-10 step by construction. Dec 18 hourly: the gate never printed them."""
@@ -786,7 +800,7 @@ def gate_notes(path):
         return boards + small_points_notes(legs)
     return (ticket_rules.rule_notes(legs, lambda L: _is_home(L.get("lg"), str(L.get("id")).split(":")[-1], L.get("team"))) + boards + near_even_under_notes(legs) + own_qb_out_notes(legs) + nhl_b2b_notes(legs)
             + nba_home_fav_notes(legs) + placeholder_notes(legs) + nfl_market_notes(legs)
-            + small_points_notes(legs) + college_margin_notes(legs))
+            + small_points_notes(legs) + college_margin_notes(legs) + nhl_both_sides_notes(legs))
 
 
 def _played_day_before(lg, gid, team, summary=None, board=None):

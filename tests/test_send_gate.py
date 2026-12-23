@@ -640,6 +640,13 @@ class SmallPointsTest(unittest.TestCase):
         self.assertIn("Diabate: 5+ Points", out[0])
 
 
+class NhlBothSidesTest(unittest.TestCase):
+    def test_needs_special_teams(self):
+        leg = {"lg": "nhl", "kind": "ml", "label": "MIN ML", "why": "LA backup Forsberg starts"}
+        self.assertEqual(len(G.nhl_both_sides_notes([leg])), 1)
+        self.assertEqual(G.nhl_both_sides_notes([dict(leg, why="MIN PK 85% vs LA PP 18%")]), [])
+
+
 class CollegeMarginTest(unittest.TestCase):
     def test_short_college_ml_needs_own_margin(self):
         leg = {"lg": "ncaab", "kind": "ml", "price": "-900", "label": "Rice ML -900", "why": "TXSO 0-9 vs opponents rated -4.4+"}

@@ -1,86 +1,7 @@
 {
  "day": "12-22",
- "built": "2026-12-22 20:38 UTC",
+ "built": "2026-12-23 04:55 UTC",
  "tickets": [
-  {
-   "name": "Script ticket",
-   "game": "STL @ TB, Tue 7:00 PM ET, NJ @ NYR, Tue 7:00 PM ET, LA @ MIN, Tue 8:00 PM ET",
-   "pays": "3.4",
-   "legs": [
-    {
-     "label": "Minnesota Wild ML",
-     "price": "-215",
-     "result": "",
-     "note": "",
-     "why": "LA without Darcy Kuemper (IR): backup Anton Forsberg starts (confirmed, .903); MIN 24-7-7 and 10-2-4 at home with Wallstedt confirmed; MIN missing only Trenin",
-     "watch": {
-      "where": "Disney+ \u00b7 ESPN+ \u00b7 Hulu",
-      "url": "https://www.espn.com/nhl/game/_/gameId/401892991/kings-wild"
-     }
-    },
-    {
-     "label": "New Jersey Devils ML",
-     "price": "-164",
-     "result": "",
-     "note": "",
-     "why": "NYR without Igor Shesterkin (IR): Joonas Korpisalo starts (confirmed, .888, not the usual starter); NJ 27-10-0 and 11-5-0 on the road with Hellebuyck confirmed",
-     "watch": {
-      "where": "ESPN+ \u00b7 MSG2 \u00b7 MSG",
-      "url": "https://www.espn.com/nhl/game/_/gameId/401892985/devils-rangers"
-     }
-    },
-    {
-     "label": "Tampa Bay Lightning ML",
-     "price": "-230",
-     "result": "",
-     "note": "",
-     "why": "STL played last night (back-to-back) and starts Hofer; Vasilevskiy confirmed for TB, 11-5-2 at home; TB without Hagel and Gourde",
-     "watch": {
-      "where": "TNT \u00b7 truTV",
-      "url": "https://www.espn.com/nhl/game/_/gameId/401892983/blues-lightning"
-     }
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-23T00:00Z",
-   "split": "Minnesota Wild 1, New Jersey Devils 1, Tampa Bay Lightning 1",
-   "src": [
-    {
-     "lg": "nhl",
-     "id": "401892991",
-     "kind": "ml",
-     "team": "Minnesota Wild",
-     "price": "-215",
-     "label": "Minnesota Wild ML -215",
-     "ref": "736.203481427:25604",
-     "why": "LA without Darcy Kuemper (IR): backup Anton Forsberg starts (confirmed, .903); MIN 24-7-7 and 10-2-4 at home with Wallstedt confirmed; MIN missing only Trenin"
-    },
-    {
-     "lg": "nhl",
-     "id": "401892985",
-     "kind": "ml",
-     "team": "New Jersey Devils",
-     "price": "-164",
-     "label": "New Jersey Devils ML -164",
-     "ref": "736.203481383:25586",
-     "why": "NYR without Igor Shesterkin (IR): Joonas Korpisalo starts (confirmed, .888, not the usual starter); NJ 27-10-0 and 11-5-0 on the road with Hellebuyck confirmed"
-    },
-    {
-     "lg": "nhl",
-     "id": "401892983",
-     "kind": "ml",
-     "team": "Tampa Bay Lightning",
-     "price": "-230",
-     "label": "Tampa Bay Lightning ML -230",
-     "ref": "736.203481403:25609",
-     "why": "STL played last night (back-to-back) and starts Hofer; Vasilevskiy confirmed for TB, 11-5-2 at home; TB without Hagel and Gourde"
-    }
-   ],
-   "gambly_off": {
-    "at": "2026-12-22 20:38 UTC",
-    "why": "no slip"
-   }
-  },
   {
    "name": "Big-payout same-game slip (long shot)",
    "game": "DET @ OKC, Tue 8:00 PM ET",
@@ -89,103 +10,54 @@
     {
      "label": "Aday Mara: 10+ Pts + Reb + Ast",
      "price": "-6000",
-     "result": "",
-     "note": "",
-     "why": "OKC without Chet Holmgren, Jalen Williams, Alex Caruso, Cason Wallace, Ajay Mitchell and Thomas Sorber (all Out): his minutes and touches go up in a thin rotation; step cleared in his recent log",
-     "now": "",
-     "cushion": "bad night 21, line needs 10",
-     "watch": {
-      "where": "NBC \u00b7 KSBI \u00b7 Thunder App",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910170/pistons-thunder",
-      "free": true
-     }
+     "result": "won",
+     "note": "had 29 in 30 min",
+     "why": "OKC without Chet Holmgren, Jalen Williams, Alex Caruso, Cason Wallace, Ajay Mitchell and Thomas Sorber (all Out): his minutes and touches go up in a thin rotation; step cleared in his recent log"
     },
     {
      "label": "Shai Gilgeous-Alexander: 5+ Reb + Ast",
      "price": "-4500",
-     "result": "",
-     "note": "",
-     "why": "OKC without Chet Holmgren, Jalen Williams, Alex Caruso, Cason Wallace, Ajay Mitchell and Thomas Sorber (all Out): SGA carries the ball even more with Jalen Williams and Holmgren out; 5+ reb+ast is far under his usual line",
-     "now": "",
-     "cushion": "bad night 6, line needs 5",
-     "watch": {
-      "where": "NBC \u00b7 KSBI \u00b7 Thunder App",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910170/pistons-thunder",
-      "free": true
-     }
+     "result": "won",
+     "note": "had 6 in 36 min",
+     "why": "OKC without Chet Holmgren, Jalen Williams, Alex Caruso, Cason Wallace, Ajay Mitchell and Thomas Sorber (all Out): SGA carries the ball even more with Jalen Williams and Holmgren out; 5+ reb+ast is far under his usual line"
     },
     {
      "label": "Isaiah Joe: 10+ Pts + Reb + Ast",
      "price": "-4000",
-     "result": "",
-     "note": "",
-     "why": "Detroit without Cade Cunningham, Jalen Duren, Taurean Prince, Isaac Jones and Ugonna Onyenso (all Out): his minutes and touches go up in a thin rotation; step cleared in his recent log",
-     "now": "",
-     "cushion": "bad night 12, line needs 10",
-     "watch": {
-      "where": "NBC \u00b7 KSBI \u00b7 Thunder App",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910170/pistons-thunder",
-      "free": true
-     }
+     "result": "won",
+     "note": "had 22 in 30 min",
+     "why": "Detroit without Cade Cunningham, Jalen Duren, Taurean Prince, Isaac Jones and Ugonna Onyenso (all Out): his minutes and touches go up in a thin rotation; step cleared in his recent log"
     },
     {
      "label": "Jared McCain: 10+ Pts + Reb",
      "price": "-2500",
-     "result": "",
-     "note": "",
-     "why": "OKC without Chet Holmgren, Jalen Williams, Alex Caruso, Cason Wallace, Ajay Mitchell and Thomas Sorber (all Out): his minutes and touches go up in a thin rotation; step cleared in his recent log",
-     "now": "",
-     "cushion": "bad night 12, line needs 10",
-     "watch": {
-      "where": "NBC \u00b7 KSBI \u00b7 Thunder App",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910170/pistons-thunder",
-      "free": true
-     }
+     "result": "won",
+     "note": "had 19 in 31 min",
+     "why": "OKC without Chet Holmgren, Jalen Williams, Alex Caruso, Cason Wallace, Ajay Mitchell and Thomas Sorber (all Out): his minutes and touches go up in a thin rotation; step cleared in his recent log"
     },
     {
      "label": "Ausar Thompson: 10+ Pts + Ast",
      "price": "-1500",
-     "result": "",
-     "note": "",
-     "why": "Detroit without Cade Cunningham, Jalen Duren, Taurean Prince, Isaac Jones and Ugonna Onyenso (all Out): his minutes and touches go up in a thin rotation; step cleared in his recent log",
-     "now": "",
-     "cushion": "bad night 16, line needs 10",
-     "watch": {
-      "where": "NBC \u00b7 KSBI \u00b7 Thunder App",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910170/pistons-thunder",
-      "free": true
-     }
+     "result": "won",
+     "note": "had 25 in 31 min",
+     "why": "Detroit without Cade Cunningham, Jalen Duren, Taurean Prince, Isaac Jones and Ugonna Onyenso (all Out): his minutes and touches go up in a thin rotation; step cleared in his recent log"
     },
     {
      "label": "Daniss Jenkins: 5+ Reb + Ast",
      "price": "-1100",
-     "result": "",
-     "note": "",
-     "why": "Detroit without Cade Cunningham, Jalen Duren, Taurean Prince, Isaac Jones and Ugonna Onyenso (all Out): his minutes and touches go up in a thin rotation; step cleared in his recent log",
-     "now": "",
-     "cushion": "bad night 5, line needs 5",
-     "watch": {
-      "where": "NBC \u00b7 KSBI \u00b7 Thunder App",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910170/pistons-thunder",
-      "free": true
-     }
+     "result": "won",
+     "note": "had 11 in 36 min",
+     "why": "Detroit without Cade Cunningham, Jalen Duren, Taurean Prince, Isaac Jones and Ugonna Onyenso (all Out): his minutes and touches go up in a thin rotation; step cleared in his recent log"
     },
     {
      "label": "Paul Reed: 4+ Rebounds",
      "price": "-900",
-     "result": "",
-     "note": "",
-     "why": "Detroit without Cade Cunningham, Jalen Duren, Taurean Prince, Isaac Jones and Ugonna Onyenso (all Out): with Duren, Jones and Onyenso out, Reed is the only big left for Detroit -- rebounds fall to him",
-     "now": "",
-     "cushion": "bad night 4, line needs 4",
-     "watch": {
-      "where": "NBC \u00b7 KSBI \u00b7 Thunder App",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910170/pistons-thunder",
-      "free": true
-     }
+     "result": "won",
+     "note": "had 8 in 21 min",
+     "why": "Detroit without Cade Cunningham, Jalen Duren, Taurean Prince, Isaac Jones and Ugonna Onyenso (all Out): with Duren, Jones and Onyenso out, Reed is the only big left for Detroit -- rebounds fall to him"
     }
    ],
-   "result": "open",
+   "result": "cashed",
    "starts": "2026-12-23T01:00Z",
    "split": "DET 4, OKC 3",
    "src": [
@@ -287,193 +159,15 @@
      "why": "Detroit without Cade Cunningham, Jalen Duren, Taurean Prince, Isaac Jones and Ugonna Onyenso (all Out): with Duren, Jones and Onyenso out, Reed is the only big left for Detroit -- rebounds fall to him",
      "team": "DET"
     }
-   ]
-  },
-  {
-   "name": "Slip C, many-leg combo (Kalshi)",
-   "game": "TOR @ WSH, Tue 7:00 PM ET, DET @ OKC, Tue 8:00 PM ET, DAL @ GS, Tue 10:30 PM ET",
-   "pays": "?",
-   "legs": [
-    {
-     "label": "Anthony Davis: 6+ Rebounds",
-     "price": "",
-     "result": "",
-     "note": "",
-     "watch": {
-      "where": "NBA League Pass \u00b7 MNMT",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910169/raptors-wizards"
-     }
-    },
-    {
-     "label": "Shai Gilgeous-Alexander: 20+ Points",
-     "price": "",
-     "result": "",
-     "note": "",
-     "watch": {
-      "where": "NBC \u00b7 KSBI \u00b7 Thunder App",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910170/pistons-thunder",
-      "free": true
-     }
-    },
-    {
-     "label": "Anthony Davis: 10+ Points",
-     "price": "",
-     "result": "",
-     "note": "",
-     "watch": {
-      "where": "NBA League Pass \u00b7 MNMT",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910169/raptors-wizards"
-     }
-    },
-    {
-     "label": "RJ Barrett: 10+ Points",
-     "price": "",
-     "result": "",
-     "note": "",
-     "watch": {
-      "where": "NBA League Pass \u00b7 MNMT",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910169/raptors-wizards"
-     }
-    },
-    {
-     "label": "Cooper Flagg: 15+ Points",
-     "price": "",
-     "result": "",
-     "note": "",
-     "watch": {
-      "where": "NBC \u00b7 KFAA-TV \u00b7 MavsTV",
-      "url": "https://www.espn.com/nba/game/_/gameId/401910171/mavericks-warriors",
-      "free": true
-     }
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-23T00:00Z",
-   "split": "WSH 2, OKC 1, TOR 1, DAL 1",
-   "src": [
-    {
-     "lg": "nba",
-     "id": "401910169",
-     "kind": "prop",
-     "player": "Anthony Davis",
-     "team": "WSH",
-     "market": "Rebounds",
-     "line": 5.5,
-     "side": "over",
-     "line_text": "6+",
-     "label": "Anthony Davis: 6+ Rebounds"
-    },
-    {
-     "lg": "nba",
-     "id": "401910170",
-     "kind": "prop",
-     "player": "Shai Gilgeous-Alexander",
-     "team": "OKC",
-     "market": "Points",
-     "line": 19.5,
-     "side": "over",
-     "line_text": "20+",
-     "label": "Shai Gilgeous-Alexander: 20+ Points"
-    },
-    {
-     "lg": "nba",
-     "id": "401910169",
-     "kind": "prop",
-     "player": "Anthony Davis",
-     "team": "WSH",
-     "market": "Points",
-     "line": 9.5,
-     "side": "over",
-     "line_text": "10+",
-     "label": "Anthony Davis: 10+ Points"
-    },
-    {
-     "lg": "nba",
-     "id": "401910169",
-     "kind": "prop",
-     "player": "RJ Barrett",
-     "team": "TOR",
-     "market": "Points",
-     "line": 9.5,
-     "side": "over",
-     "line_text": "10+",
-     "label": "RJ Barrett: 10+ Points"
-    },
-    {
-     "lg": "nba",
-     "id": "401910171",
-     "kind": "prop",
-     "player": "Cooper Flagg",
-     "team": "DAL",
-     "market": "Points",
-     "line": 14.5,
-     "side": "over",
-     "line_text": "15+",
-     "label": "Cooper Flagg: 15+ Points"
-    }
-   ]
-  },
-  {
-   "name": "Early ticket (games before 4:30 PM ET)",
-   "game": "TXSO @ RICE, Tue 2:00 PM ET, COPP @ JMU, Tue 3:00 PM ET",
-   "pays": "1.1",
-   "legs": [
-    {
-     "label": "James Madison Dukes ML",
-     "price": "-3500",
-     "result": "",
-     "note": "so far: JMU 38, COPP 20 (3:40 - 1st Half, JMU 38 - COPP 20)",
-     "why": "Coppin State is 0-9 vs opponents rated 0.7+ (peer_results) and its defence allowed 79.8 a game in those nine, losing by 10 to 42 -- JMU (3.7) is above that bar; JMU 5-2 at home; Coppin 0-10 on the road",
-     "watch": {
-      "where": "ESPN+",
-      "url": "https://www.espn.com/mens-college-basketball/game?gameId=401925635"
-     }
-    },
-    {
-     "label": "Rice Owls ML",
-     "price": "-900",
-     "result": "",
-     "note": "so far: RICE 52, TXSO 48 (11:56 - 2nd Half, RICE 52 - TXSO 48)",
-     "why": "Texas Southern is 0-9 vs opponents rated -4.4+ (peer_results) and its defence allowed 93.7 a game in those nine, losing by 5 to 51 -- Rice (-1.4) is above that bar; Rice 5-1 at home; Texas Southern 0-9 on the road",
-     "watch": {
-      "where": "ESPN+",
-      "url": "https://www.espn.com/mens-college-basketball/game?gameId=401921103"
-     }
-    }
-   ],
-   "result": "open",
-   "starts": "2026-12-22T19:00Z",
-   "split": "James Madison 1, Rice 1",
-   "src": [
-    {
-     "lg": "ncaab",
-     "id": "401925635",
-     "kind": "ml",
-     "team": "James Madison",
-     "price": "-3500",
-     "label": "James Madison Dukes ML -3500",
-     "ref": "736.203497620:3487268",
-     "why": "Coppin State is 0-9 vs opponents rated 0.7+ (peer_results) and its defence allowed 79.8 a game in those nine, losing by 10 to 42 -- JMU (3.7) is above that bar; JMU 5-2 at home; Coppin 0-10 on the road"
-    },
-    {
-     "lg": "ncaab",
-     "id": "401921103",
-     "kind": "ml",
-     "team": "Rice",
-     "price": "-900",
-     "label": "Rice Owls ML -900",
-     "ref": "736.203496840:675921",
-     "why": "Texas Southern is 0-9 vs opponents rated -4.4+ (peer_results) and its defence allowed 93.7 a game in those nine, losing by 5 to 51 -- Rice (-1.4) is above that bar; Rice 5-1 at home; Texas Southern 0-9 on the road"
-    }
    ],
    "gambly_off": {
-    "at": "2026-12-22 16:59 UTC",
+    "at": "2026-12-22 20:43 UTC",
     "why": "no slip"
    }
   }
  ],
  "record": [
-  "script tickets cashed: 4 of 33 settled; legs 82 of 102 won since 12-14 (early ticket 1/2, slip B 35/44, slip C 31/35, ticket A 15/21)",
+  "script tickets cashed: 5 of 35 settled; legs 93 of 118 won since 12-14 (early ticket 2/4, slip B 42/51, slip C 34/39, ticket A 15/24)",
   "12-01 script: 2/6 legs, would have paid about 34x, game went under by 3.5; missed: Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-01 script, big: 1/6 legs, would have paid about 55x, game went under by 3.5; missed: Mitchell 30+ Points, Toppin 10+ Points, Allen 15+ Points, Nembhard 15+ Points, Zubac 15+ Points",
   "12-02 script: 5/7 legs, would have paid about 36x, game went over by 21.5; missed: Reaves 20+ Points, Williamson 20+ Points",
@@ -506,12 +200,14 @@
   "12-18 script: 1/2 legs, would have paid about 2x; missed: Indiana ML -118",
   "12-20 long-shot slip: 6/6 legs, legs as separate bets about 1x (the same-game price is lower), game went over by 19.5 -- CASHED",
   "12-20 script: 1/2 legs, would have paid about 2x; missed: New Jersey Devils ML -170",
-  "12-21 long-shot slip: 4/5 legs, legs as separate bets about 1x (the same-game price is lower), game went under by 9.5; missed: Diabat\u00e9 5+ Points"
+  "12-21 long-shot slip: 4/5 legs, legs as separate bets about 1x (the same-game price is lower), game went under by 9.5; missed: Diabat\u00e9 5+ Points",
+  "12-22 long-shot slip: 7/7 legs, legs as separate bets about 1x (the same-game price is lower), game went over by 25.5 -- CASHED",
+  "12-22 script: 0/3 legs, would have paid about 3x; missed: Minnesota Wild ML -215, New Jersey Devils ML -164, Tampa Bay Lightning ML -230"
  ],
  "injuries": [],
  "misses": [
-  "36 lost legs:",
-  "by market: nba Assists 6, nba Pts + Ast 5, nba Points 3, nhl Shots on Goal 3, nhl moneyline 3, nba Pts + Reb + Ast 2, nba Rebounds 2, nba Threes Made 2, nba ml 2, nba moneyline 2, nba Pts + Reb 1, nba Reb + Ast 1, ncaaf moneyline 1, nfl Passing Yards 1, nfl Receptions 1, nfl ml 1",
-  "games those legs were in went: under 22, over 13, unknown 1"
+  "39 lost legs:",
+  "by market: nba Assists 6, nba Pts + Ast 5, nba Points 3, nhl Shots on Goal 3, nhl ml 3, nhl moneyline 3, nba Pts + Reb + Ast 2, nba Rebounds 2, nba Threes Made 2, nba ml 2, nba moneyline 2, nba Pts + Reb 1, nba Reb + Ast 1, ncaaf moneyline 1, nfl Passing Yards 1, nfl Receptions 1, nfl ml 1",
+  "games those legs were in went: under 24, over 14, unknown 1"
  ]
 }
