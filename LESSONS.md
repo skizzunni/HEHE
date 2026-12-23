@@ -388,6 +388,18 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
    32 window, a draw still loses it). Home "or draw" at -250 to -400 was level (76% then 73% vs 75-76%): no rule.
 ## Post-mortems
 
+### Dec 22 ticket A -- New Jersey ML -164 lost 2-3 at NYR
+- What we said: NYR without Shesterkin, Korpisalo (.888) in net; NJ 27-10-0, 11-5 on the road.
+- What happened: Korpisalo stopped 24 of 26 (.923); NJ went 0 for 4 on the power play while NYR scored on 1 of 2; NYR blocked 15 shots; Hellebuyck allowed 3 on 20 (.850).
+- What broke: the case was a backup goalie with a weak season number -- one save-percentage game swings it. NJ outshot them 26-20 and lost on special teams. NHL road favourites -101..-185 are a coin flip in the ledger (84/154 then 107/178) and the gate said so; we took it anyway because the backup read looked strong.
+- What changes: a backup-goalie case alone at -150 or shorter on the road is not enough; pair it with a special-teams edge (PP% vs PK%) or use the -186..-399 home group.
+
+### Dec 22 slip C -- RJ Barrett 10+ points lost (9)
+- What we said: 10 of his last 10 at 10+.
+- What happened: 9 points on 4-16 shooting, 0 free throws, 5 fouls in 33 minutes; TOR lost 102-109.
+- What broke: a 10+ step for a high-volume scorer still dies on one cold night with no free-throw attempts; foul trouble also cut his rhythm. The step was at his last-10 low, not below it.
+- What changes: for slip C points legs, use the step one below his last-10 minimum when the opponent was down 3+ rotation players (TOR missing 4 -- Barnes, Kawhi, Bradley, TJD) since his usage swings are wider; otherwise his rebounds step.
+
 ### Dec 22 early ticket -- Rice ML -900 lost 79-83 (OT) to Texas Southern
 - What we said: Texas Southern 0-9 vs opponents rated -4.4+, its defence allowed 93.7 a game in those; Rice 5-1 at home.
 - What happened: Rice shot 6-29 from three (21%) and 24-69 overall; Texas Southern lived at the line (31-39 FT), Karris Bilal 25 on 26 shots, Ben Vungo 17 and 12. Rice out-rebounded them 52-40 (18 offensive) and still lost in OT. JMU won 70-57, so the ticket died on this leg.
@@ -1434,3 +1446,4 @@ their slips AND on mine sat near the player's usual output (Maxey 25+, Okongwu 1
 - 2026-12-22 18:55 ET hourly: gambly_link says why a share failed -- 'Gambly's page never showed its chat box (site down or changed) -- send the legs as straights' instead of a bare 'no slip' (three Dec 22 builds); test. Pre-tip check clean (no Outs, goalies as planned).
 - 2026-12-22 19:55 ET hourly: live_legs NBA X+ props round the need to whole points (AD 10+ saved as 9.5 read 'needs 1.5' at 8 pts); test. Live: NJ 0-0, TB 0-1 after 1st; slip C AD 6+ reb HIT.
 - 2026-12-22 20:55 ET hourly: live_legs tally counts legs currently behind ('3 to go (3 behind)'); test. Live: ticket A MIN 3-4, NJ 1-3, TB 0-1 (all behind); slip B 3 in; slip C 2 in.
+- 2026-12-22 21:55 ET hourly: post-mortems for NJ ML (lost 2-3: Korpisalo .923, NJ 0/4 PP) and Barrett 10+ (9 on 4-16, 0 FTA, 5 PF). Ticket A dead; slip B 6 of 7 in (SGA needs 2 reb+ast); slip C dead.
