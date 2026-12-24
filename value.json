@@ -1916,6 +1916,62 @@
    "tip": "5:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401909100|away|Kalshi": {
+   "dec": 2.7322,
+   "ev": 0.0662,
+   "fair": 0.3902,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401909100",
+   "kind": "suspect",
+   "league": "nba",
+   "match": "OKC @ MIN",
+   "price": "+173",
+   "seen": "2026-12-24T07:45:56+00:00",
+   "side": "away",
+   "start": "2026-12-26T01:00Z",
+   "team": "Oklahoma City Thunder",
+   "tip": "8:00 PM",
+   "venue": "Kalshi"
+  },
+  "nba:401909100|home|FanDuel": {
+   "dec": 1.6024,
+   "ev": 0.0142,
+   "fair": 0.6329,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401909100",
+   "kind": "value",
+   "league": "nba",
+   "match": "OKC @ MIN",
+   "price": "-166",
+   "seen": "2026-12-24T07:45:56+00:00",
+   "side": "home",
+   "start": "2026-12-26T01:00Z",
+   "team": "Minnesota Timberwolves",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401909100|sure": {
+   "id": "nba:401909100",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "+173",
+     "stake_share": 0.3697,
+     "team": "Oklahoma City Thunder",
+     "venue": "Kalshi"
+    },
+    {
+     "price": "-166",
+     "stake_share": 0.6303,
+     "team": "Minnesota Timberwolves",
+     "venue": "FanDuel"
+    }
+   ],
+   "match": "OKC @ MIN",
+   "profit": 0.01,
+   "seen": "2026-12-24T07:45:56+00:00"
+  },
   "nba:401909101|{\"line\": 1.5, \"t\": \"spread\", \"team\": \"Golden State Warriors\"}|Kalshi": {
    "dec": 2.0101,
    "dk": "-116",
