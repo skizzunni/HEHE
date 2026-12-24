@@ -20496,7 +20496,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-24T15:53:17+00:00",
+      "checked_at": "2026-12-24T15:58:29+00:00",
       "conf": 74,
       "dc": false,
       "gate": {
@@ -20507,14 +20507,13 @@
       "league": "nfl",
       "match": "HOU @ PHI",
       "pick": "Houston Texans",
-      "price": "-325",
-      "price_at": "2026-12-24T15:52:58+00:00",
+      "price": "-326",
+      "price_at": "2026-12-24T15:58:11+00:00",
       "price_market": "moneyline",
       "price_ref": "34118084:0ML84695517_3",
-      "prob_at": "2026-12-24T15:52:58+00:00",
+      "prob_at": "2026-12-24T15:58:11+00:00",
       "rank": 1,
-      "ready": false,
-      "reason": "awaiting this game's price after its lineup/news change",
+      "ready": true,
       "side": "away",
       "start": "2026-12-25T01:15Z"
      },
@@ -20560,7 +20559,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-24T15:53:17+00:00",
+      "checked_at": "2026-12-24T15:58:29+00:00",
       "conf": 61,
       "dc": false,
       "gate": {
@@ -20572,10 +20571,10 @@
       "match": "SDSU @ UNLV",
       "pick": "UNLV Rebels",
       "price": "-166",
-      "price_at": "2026-12-24T15:52:58+00:00",
+      "price_at": "2026-12-24T15:58:11+00:00",
       "price_market": "moneyline",
       "price_ref": "35159066:0ML87597369_1",
-      "prob_at": "2026-12-24T15:52:58+00:00",
+      "prob_at": "2026-12-24T15:58:11+00:00",
       "rank": 2,
       "ready": true,
       "side": "home",
@@ -20610,7 +20609,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-24T15:53:17+00:00",
+      "checked_at": "2026-12-24T15:58:29+00:00",
       "conf": 50,
       "dc": false,
       "gate": {
@@ -20622,10 +20621,10 @@
       "match": "WYO @ TULN",
       "pick": "Wyoming Cowboys",
       "price": "-112",
-      "price_at": "2026-12-24T15:52:58+00:00",
+      "price_at": "2026-12-24T15:58:11+00:00",
       "price_market": "moneyline",
       "price_ref": "35159065:0ML87597363_3",
-      "prob_at": "2026-12-24T15:52:58+00:00",
+      "prob_at": "2026-12-24T15:58:11+00:00",
       "rank": 3,
       "ready": true,
       "side": "away",
@@ -20654,9 +20653,7 @@
    ],
    "candidate_news": {},
    "candidate_observations": {},
-   "frozen": [
-    "nfl"
-   ],
+   "frozen": [],
    "news": {
     "nfl": "2026-12-24T15:53:17+00:00"
    }
