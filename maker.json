@@ -7251,6 +7251,28 @@
    "ticker": "KXNCAAFSPREAD-26DEC23UTSAAFA-AFA10",
    "won": 1
   },
+  "KXNCAAFSPREAD-26DEC24WYOTULN-WYO2|NO": {
+   "ask": 0.52,
+   "bid": 0.51,
+   "cost": 0.5144,
+   "edge": 0.0162,
+   "fair": 0.5227,
+   "id": "ncaaf:401874415",
+   "label": "Tulane Green Wave +1.5",
+   "league": "ncaaf",
+   "match": "WYO @ TULN",
+   "posted": "2026-12-24T05:09:03+00:00",
+   "queue": 4072.64,
+   "side": "NO",
+   "spec": {
+    "line": 1.5,
+    "t": "spread",
+    "team": "Tulane Green Wave"
+   },
+   "start": "2026-12-24T19:30Z",
+   "status": "open",
+   "ticker": "KXNCAAFSPREAD-26DEC24WYOTULN-WYO2"
+  },
   "KXNCAAFSPREAD-26NOV03BUFFMOH-MOH7|NO": {
    "ask": 0.51,
    "bid": 0.5,
@@ -17122,6 +17144,27 @@
    "start": "2026-12-25T00:00Z",
    "status": "open",
    "ticker": "KXNCAAFTOTAL-26DEC24SDSUUNLV-51"
+  },
+  "KXNCAAFTOTAL-26DEC24WYOTULN-46|YES": {
+   "ask": 0.52,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0003,
+   "fair": 0.5045,
+   "id": "ncaaf:401874415",
+   "label": "over 45.5",
+   "league": "ncaaf",
+   "match": "WYO @ TULN",
+   "posted": "2026-12-24T05:09:03+00:00",
+   "queue": 4457.82,
+   "side": "YES",
+   "spec": {
+    "line": 45.5,
+    "t": "over"
+   },
+   "start": "2026-12-24T19:30Z",
+   "status": "open",
+   "ticker": "KXNCAAFTOTAL-26DEC24WYOTULN-46"
   },
   "KXNCAAFTOTAL-26DEC24WYOTULN-47|NO": {
    "ask": 0.51,
