@@ -40779,6 +40779,38 @@
    },
    "status": "open"
   },
+  "ncaaf:401874415|Under 63.5 points": {
+   "away": "Wyoming Cowboys",
+   "date": "2026-12-24",
+   "home": "Tulane Green Wave",
+   "label": "Under 63.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-24T00:04",
+   "match": "Wyoming Cowboys at Tulane Green Wave",
+   "p": 0.8935,
+   "p_model": 0.8816,
+   "spec": {
+    "line": 63.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874416|Under 68.5 points": {
+   "away": "San Diego State Aztecs",
+   "date": "2026-12-24",
+   "home": "UNLV Rebels",
+   "label": "Under 68.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-24T00:04",
+   "match": "San Diego State Aztecs at UNLV Rebels",
+   "p": 0.8961,
+   "p_model": 0.8845,
+   "spec": {
+    "line": 68.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
   "ncaaf:401915245|Over 47.5 points": {
    "away": "Stanford Cardinal",
    "date": "2026-12-23",
@@ -42212,6 +42244,23 @@
     "team": "New England Patriots"
    },
    "status": "won"
+  },
+  "nfl:401873140|No \u00b7 Philadelphia Eagles wins by over 10.5 points": {
+   "away": "Houston Texans",
+   "date": "2026-12-24",
+   "home": "Philadelphia Eagles",
+   "label": "No \u00b7 Philadelphia Eagles wins by over 10.5 points",
+   "league": "nfl",
+   "logged": "2026-12-24T00:04",
+   "match": "Houston Texans at Philadelphia Eagles",
+   "p": 0.9026,
+   "p_model": 0.9026,
+   "spec": {
+    "line": 10.5,
+    "t": "nomargin",
+    "team": "Philadelphia Eagles"
+   },
+   "status": "open"
   },
   "nhl:401891807|Over 2.5 goals": {
    "away": "Montreal Canadiens",
@@ -88869,6 +88918,51 @@
    "n": 8,
    "prob": 0.492,
    "status": "lost"
+  },
+  "20261224:2:0": {
+   "fair": 1.24,
+   "legs": [
+    "nfl:401873140|No \u00b7 Philadelphia Eagles wins by over 10.5 points",
+    "ncaaf:401874416|Under 68.5 points"
+   ],
+   "logged": "2026-12-24T00:04",
+   "n": 2,
+   "prob": 0.8088,
+   "status": "open"
+  },
+  "20261224:2:1": {
+   "fair": 1.24,
+   "legs": [
+    "ncaaf:401874415|Under 63.5 points",
+    "nfl:401873140|No \u00b7 Philadelphia Eagles wins by over 10.5 points"
+   ],
+   "logged": "2026-12-24T00:04",
+   "n": 2,
+   "prob": 0.8065,
+   "status": "open"
+  },
+  "20261224:2:2": {
+   "fair": 1.25,
+   "legs": [
+    "ncaaf:401874416|Under 68.5 points",
+    "ncaaf:401874415|Under 63.5 points"
+   ],
+   "logged": "2026-12-24T00:04",
+   "n": 2,
+   "prob": 0.8007,
+   "status": "open"
+  },
+  "20261224:3:0": {
+   "fair": 1.38,
+   "legs": [
+    "nfl:401873140|No \u00b7 Philadelphia Eagles wins by over 10.5 points",
+    "ncaaf:401874416|Under 68.5 points",
+    "ncaaf:401874415|Under 63.5 points"
+   ],
+   "logged": "2026-12-24T00:04",
+   "n": 3,
+   "prob": 0.7227,
+   "status": "open"
   }
  }
 }

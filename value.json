@@ -1761,6 +1761,99 @@
    "tip": "9:30 PM",
    "venue": "Kalshi"
   },
+  "nba:401909099|sure": {
+   "id": "nba:401909099",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "+174",
+     "stake_share": 0.3794,
+     "team": "Philadelphia 76ers",
+     "venue": "DraftKings"
+    },
+    {
+     "price": "-148",
+     "stake_share": 0.6206,
+     "team": "Los Angeles Lakers",
+     "venue": "Kalshi"
+    }
+   ],
+   "match": "PHI @ LAL",
+   "profit": 0.0394,
+   "seen": "2026-12-24T05:03:54+00:00"
+  },
+  "nba:401909099|{\"line\": -5.5, \"t\": \"spread\", \"team\": \"Los Angeles Lakers\"}|Kalshi": {
+   "dec": 2.0947,
+   "dk": "-106",
+   "ev": 0.0283,
+   "fair": 0.4909,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401909099",
+   "kind": "single",
+   "league": "nba",
+   "market": "spread",
+   "match": "PHI @ LAL",
+   "price": "+109",
+   "seen": "2026-12-24T05:03:54+00:00",
+   "side": "{\"line\": -5.5, \"t\": \"spread\", \"team\": \"Los Angeles Lakers\"}",
+   "spec": {
+    "line": -5.5,
+    "t": "spread",
+    "team": "Los Angeles Lakers"
+   },
+   "start": "2026-12-25T22:00Z",
+   "team": "Los Angeles Lakers -5.5",
+   "tip": "5:00 PM",
+   "venue": "Kalshi"
+  },
+  "nba:401909099|{\"line\": 225.5, \"t\": \"under\"}|Kalshi": {
+   "dec": 2.0101,
+   "dk": "-112",
+   "ev": 0.0142,
+   "fair": 0.5045,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401909099",
+   "kind": "single",
+   "league": "nba",
+   "market": "under",
+   "match": "PHI @ LAL",
+   "price": "+101",
+   "seen": "2026-12-24T05:03:54+00:00",
+   "side": "{\"line\": 225.5, \"t\": \"under\"}",
+   "spec": {
+    "line": 225.5,
+    "t": "under"
+   },
+   "start": "2026-12-25T22:00Z",
+   "team": "under 225.5",
+   "tip": "5:00 PM",
+   "venue": "Kalshi"
+  },
+  "nba:401909101|{\"line\": 1.5, \"t\": \"spread\", \"team\": \"Golden State Warriors\"}|Kalshi": {
+   "dec": 2.0101,
+   "dk": "-116",
+   "ev": 0.0324,
+   "fair": 0.5136,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401909101",
+   "kind": "single",
+   "league": "nba",
+   "market": "spread",
+   "match": "DEN @ GS",
+   "price": "+101",
+   "seen": "2026-12-24T05:03:54+00:00",
+   "side": "{\"line\": 1.5, \"t\": \"spread\", \"team\": \"Golden State Warriors\"}",
+   "spec": {
+    "line": 1.5,
+    "t": "spread",
+    "team": "Golden State Warriors"
+   },
+   "start": "2026-12-26T03:30Z",
+   "team": "Golden State Warriors +1.5",
+   "tip": "10:30 PM",
+   "venue": "Kalshi"
+  },
   "nba:401909277|away|FanDuel": {
    "dec": 2.06,
    "ev": 0.014,
