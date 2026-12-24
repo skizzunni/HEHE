@@ -20496,8 +20496,8 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-24T23:47:59+00:00",
-      "conf": 71,
+      "checked_at": "2026-12-24T23:53:08+00:00",
+      "conf": 72,
       "dc": false,
       "gate": {
        "ok": true,
@@ -20507,18 +20507,19 @@
       "league": "nfl",
       "match": "HOU @ PHI",
       "pick": "Houston Texans",
-      "price": "-291",
-      "price_at": "2026-12-24T23:47:40+00:00",
+      "price": "-294",
+      "price_at": "2026-12-24T23:52:50+00:00",
       "price_market": "moneyline",
       "price_ref": "34118084:0ML84695517_3",
-      "prob_at": "2026-12-24T23:47:40+00:00",
+      "prob_at": "2026-12-24T23:52:50+00:00",
       "rank": 1,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-25T01:15Z"
      },
      "dc": false,
-     "fp": "ed85f37926f5",
+     "fp": "fb321cdf6588",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
@@ -20545,10 +20546,15 @@
        "event": "news",
        "t": "2026-12-24T20:04:21+00:00",
        "what": "no lineup gate for this league"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-24T23:53:08+00:00",
+       "what": "no lineup gate for this league"
       }
      ],
      "match": "HOU @ PHI",
-     "news_at": "2026-12-24T20:04:21+00:00",
+     "news_at": "2026-12-24T23:53:08+00:00",
      "pick": "Houston Texans",
      "price": "-338",
      "price_at": "2026-12-24T13:02:03+00:00",
@@ -20569,8 +20575,8 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-24T23:47:59+00:00",
-      "conf": 71,
+      "checked_at": "2026-12-24T23:53:08+00:00",
+      "conf": 72,
       "dc": false,
       "gate": {
        "ok": true,
@@ -20580,11 +20586,11 @@
       "league": "ncaaf",
       "match": "SDSU @ UNLV",
       "pick": "UNLV Rebels",
-      "price": "-270",
-      "price_at": "2026-12-24T23:47:40+00:00",
+      "price": "-278",
+      "price_at": "2026-12-24T23:52:50+00:00",
       "price_market": "moneyline",
       "price_ref": "35159066:0ML87597369_1",
-      "prob_at": "2026-12-24T23:47:40+00:00",
+      "prob_at": "2026-12-24T23:52:50+00:00",
       "rank": 2,
       "ready": true,
       "side": "home",
@@ -20663,9 +20669,11 @@
    ],
    "candidate_news": {},
    "candidate_observations": {},
-   "frozen": [],
+   "frozen": [
+    "nfl"
+   ],
    "news": {
-    "nfl": "2026-12-24T20:04:21+00:00"
+    "nfl": "2026-12-24T23:53:08+00:00"
    }
   }
  }
