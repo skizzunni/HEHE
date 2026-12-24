@@ -20496,7 +20496,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-24T20:00:02+00:00",
+      "checked_at": "2026-12-24T20:04:21+00:00",
       "conf": 72,
       "dc": false,
       "gate": {
@@ -20507,11 +20507,11 @@
       "league": "nfl",
       "match": "HOU @ PHI",
       "pick": "Houston Texans",
-      "price": "-299",
-      "price_at": "2026-12-24T19:58:58+00:00",
+      "price": "-300",
+      "price_at": "2026-12-24T20:04:02+00:00",
       "price_market": "moneyline",
       "price_ref": "34118084:0ML84695517_3",
-      "prob_at": "2026-12-24T19:58:58+00:00",
+      "prob_at": "2026-12-24T20:04:02+00:00",
       "rank": 1,
       "ready": false,
       "reason": "awaiting this game's price after its lineup/news change",
@@ -20519,7 +20519,7 @@
       "start": "2026-12-25T01:15Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "ed85f37926f5",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
@@ -20541,10 +20541,15 @@
        "event": "news",
        "t": "2026-12-24T20:00:02+00:00",
        "what": "no lineup gate for this league"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-24T20:04:21+00:00",
+       "what": "no lineup gate for this league"
       }
      ],
      "match": "HOU @ PHI",
-     "news_at": "2026-12-24T20:00:02+00:00",
+     "news_at": "2026-12-24T20:04:21+00:00",
      "pick": "Houston Texans",
      "price": "-338",
      "price_at": "2026-12-24T13:02:03+00:00",
@@ -20565,7 +20570,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-24T20:00:02+00:00",
+      "checked_at": "2026-12-24T20:04:21+00:00",
       "conf": 67,
       "dc": false,
       "gate": {
@@ -20577,10 +20582,10 @@
       "match": "SDSU @ UNLV",
       "pick": "UNLV Rebels",
       "price": "-218",
-      "price_at": "2026-12-24T19:58:57+00:00",
+      "price_at": "2026-12-24T20:04:02+00:00",
       "price_market": "moneyline",
       "price_ref": "35159066:0ML87597369_1",
-      "prob_at": "2026-12-24T19:58:57+00:00",
+      "prob_at": "2026-12-24T20:04:02+00:00",
       "rank": 2,
       "ready": true,
       "side": "home",
@@ -20656,7 +20661,7 @@
     "nfl"
    ],
    "news": {
-    "nfl": "2026-12-24T20:00:02+00:00"
+    "nfl": "2026-12-24T20:04:21+00:00"
    }
   }
  }
