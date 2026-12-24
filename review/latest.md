@@ -49,7 +49,7 @@ Home and away picks, by half: NBA home 71% vs 68% then 60% vs 68%, away 76% vs 6
 Injuries at tip-off (660 games, 42 days, early read): my side more out: 1st 68/98 69% vs 64% | 2nd 75/128 59% vs 62%; even: 1st 56/91 62% vs 63% | 2nd 50/88 57% vs 62%; their side more out: 1st 91/124 73% vs 66% | 2nd 91/131 69% vs 65%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 88% then 85% vs 93%, 93% stated (17+20).
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 3/12 vs 64% stated (0.7% by luck; about 0.6 of 93 teams expected this far behind by chance); NBA New York Knicks 12/24 vs 69% stated (3.8% by luck; about 3.6 of 93 teams expected this far behind by chance); NHL Los Angeles Kings 4/13 vs 56% stated (6.3% by luck; about 5.8 of 93 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 0-0, 1 open; swept 6 of 62 past days (last 2026-12-22) | 80%+ today 0-0; swept 23 of 60 past days (last 2026-12-23).
+High-chance sweep: 70%+ today 0-0, 2 open; swept 6 of 62 past days (last 2026-12-22) | 80%+ today 0-0; swept 23 of 60 past days (last 2026-12-23).
 Back-to-backs, board record so far: NHL on the tired side 10/24 vs 56%, against it 38/54 vs 62%; NBA on the tired side 26/37 vs 64%, against it 36/48 vs 72%.
 Ladder games, players out or doubtful: HOU @ PHI: Houston Texans without Ed Ingram, Tommy Togiai, Henry To'oTo'o, Marlin Klein; Philadelphia Eagles without Riq Woolen, Darius Cooper, Will Shipley.
 Props priced -2500 or shorter, by half: 244/263 (92.8% vs 87.4% stated, z +2.7) then 253/264 (95.8% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
