@@ -90608,11 +90608,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Ausar Thompson",
   "p": 0.7621,
   "p_fair": 0.7604,
   "price": "-370",
-  "status": "open"
+  "status": "lost",
+  "value": 2.0
  },
  "nba:401910172|n:corey kispert|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -90624,11 +90626,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Corey Kispert",
   "p": 0.848,
   "p_fair": 0.9663,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 21.0
  },
  "nba:401910172|n:corey kispert|Threes Made|1+": {
   "aid": null,
@@ -90640,11 +90644,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Corey Kispert",
   "p": 0.8476,
   "p_fair": 0.8968,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910172|n:duncan robinson|Pts + Ast|10+": {
   "aid": null,
@@ -90656,11 +90662,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Duncan Robinson",
   "p": 0.8539,
   "p_fair": 0.934,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401910172|n:isaiah joe|Pts + Ast|10+": {
   "aid": null,
@@ -90672,11 +90680,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Isaiah Joe",
   "p": 0.8523,
   "p_fair": 0.9362,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 19.0
  },
  "nba:401910172|n:kevin huerter|Assists|2+": {
   "aid": null,
@@ -90688,11 +90698,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Kevin Huerter",
   "p": 0.8542,
   "p_fair": 0.8615,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910172|n:nickeil alexander walker|Assists|2+": {
   "aid": null,
@@ -90704,11 +90716,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Nickeil Alexander-Walker",
   "p": 0.8568,
   "p_fair": null,
   "price": "-770",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910172|n:nickeil alexander walker|Points|15+": {
   "aid": null,
@@ -90720,11 +90734,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Nickeil Alexander-Walker",
   "p": 0.8459,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 19.0
  },
  "nba:401910172|n:onyeka okongwu|Assists|2+": {
   "aid": null,
@@ -90736,11 +90752,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Onyeka Okongwu",
   "p": 0.7744,
   "p_fair": 0.7672,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910172|n:onyeka okongwu|Points|5+": {
   "aid": null,
@@ -90751,11 +90769,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Onyeka Okongwu",
   "p": 0.8772,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 21.0
  },
  "nba:401910172|n:paul reed|Points|5+": {
   "aid": null,
@@ -90767,11 +90787,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Paul Reed",
   "p": 0.8511,
   "p_fair": 0.9544,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910173|n:brandon miller|Pts + Ast|15+": {
   "aid": null,
@@ -93652,6 +93674,22 @@
   "name": "Morez Johnson Jr.",
   "p": 0.8472,
   "p_fair": 0.8934,
+  "price": "-1000",
+  "status": "open"
+ },
+ "nba:401910185|n:santi aldama|Points|5+": {
+  "aid": null,
+  "date": "2026-12-23",
+  "edge": 5.9,
+  "gid": "nba:401910185",
+  "imp": 0.9091,
+  "label": "Santi Aldama: 5+ Points",
+  "league": "nba",
+  "line": "5+",
+  "market": "Points",
+  "name": "Santi Aldama",
+  "p": 0.8552,
+  "p_fair": 0.9629,
   "price": "-1000",
   "status": "open"
  },
