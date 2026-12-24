@@ -20484,6 +20484,163 @@
     "t": "2026-12-23T13:00:25+00:00",
     "version": 2
    }
+  },
+  "2026-12-24": {
+   "calls": [
+    {
+     "book": "DraftKings",
+     "calib": "raw no-vig (calibration failed its untouched test)",
+     "close": true,
+     "conf": 74,
+     "conf_first": 74,
+     "current": {
+      "book": "DraftKings",
+      "calib": "raw no-vig (calibration failed its untouched test)",
+      "checked_at": "2026-12-24T13:02:24+00:00",
+      "conf": 74,
+      "dc": false,
+      "gate": {
+       "ok": true,
+       "what": "no lineup gate for this league"
+      },
+      "id": "nfl:401873140",
+      "league": "nfl",
+      "match": "HOU @ PHI",
+      "pick": "Houston Texans",
+      "price": "-338",
+      "price_at": "2026-12-24T13:02:03+00:00",
+      "price_market": "moneyline",
+      "price_ref": "34118084:0ML84695517_3",
+      "prob_at": "2026-12-24T13:02:03+00:00",
+      "rank": 1,
+      "ready": true,
+      "side": "away",
+      "start": "2026-12-25T01:15Z"
+     },
+     "dc": false,
+     "fp": "ed85f37926f5",
+     "gate": {
+      "ok": true,
+      "what": "no lineup gate for this league"
+     },
+     "id": "nfl:401873140",
+     "league": "nfl",
+     "match": "HOU @ PHI",
+     "pick": "Houston Texans",
+     "price": "-338",
+     "price_at": "2026-12-24T13:02:03+00:00",
+     "price_market": "moneyline",
+     "price_ref": "34118084:0ML84695517_3",
+     "rank": 1,
+     "set_at": "2026-12-24T13:02:24+00:00",
+     "side": "away",
+     "start": "2026-12-25T01:15Z",
+     "tip": "8:15 PM"
+    },
+    {
+     "book": "DraftKings",
+     "calib": "raw no-vig (calibration failed its untouched test)",
+     "close": true,
+     "conf": 59,
+     "conf_first": 59,
+     "current": {
+      "book": "DraftKings",
+      "calib": "raw no-vig (calibration failed its untouched test)",
+      "checked_at": "2026-12-24T13:02:24+00:00",
+      "conf": 59,
+      "dc": false,
+      "gate": {
+       "ok": true,
+       "what": "no lineup gate for this league"
+      },
+      "id": "ncaaf:401874416",
+      "league": "ncaaf",
+      "match": "SDSU @ UNLV",
+      "pick": "UNLV Rebels",
+      "price": "-155",
+      "price_at": "2026-12-24T13:02:03+00:00",
+      "price_market": "moneyline",
+      "price_ref": "35159066:0ML87597369_1",
+      "prob_at": "2026-12-24T13:02:03+00:00",
+      "rank": 2,
+      "ready": true,
+      "side": "home",
+      "start": "2026-12-25T00:00Z"
+     },
+     "dc": false,
+     "fp": "6acf459eb5a7",
+     "gate": {
+      "ok": true,
+      "what": "no lineup gate for this league"
+     },
+     "id": "ncaaf:401874416",
+     "league": "ncaaf",
+     "match": "SDSU @ UNLV",
+     "pick": "UNLV Rebels",
+     "price": "-155",
+     "price_at": "2026-12-24T13:02:03+00:00",
+     "price_market": "moneyline",
+     "price_ref": "35159066:0ML87597369_1",
+     "rank": 2,
+     "set_at": "2026-12-24T13:02:24+00:00",
+     "side": "home",
+     "start": "2026-12-25T00:00Z",
+     "tip": "7:00 PM"
+    },
+    {
+     "book": "DraftKings",
+     "calib": "raw no-vig (calibration failed its untouched test)",
+     "close": true,
+     "conf": 52,
+     "conf_first": 52,
+     "current": {
+      "book": "DraftKings",
+      "calib": "raw no-vig (calibration failed its untouched test)",
+      "checked_at": "2026-12-24T13:02:24+00:00",
+      "conf": 52,
+      "dc": false,
+      "gate": {
+       "ok": true,
+       "what": "no lineup gate for this league"
+      },
+      "id": "ncaaf:401874415",
+      "league": "ncaaf",
+      "match": "WYO @ TULN",
+      "pick": "Wyoming Cowboys",
+      "price": "-118",
+      "price_at": "2026-12-24T13:02:03+00:00",
+      "price_market": "moneyline",
+      "price_ref": "35159065:0ML87597363_3",
+      "prob_at": "2026-12-24T13:02:03+00:00",
+      "rank": 3,
+      "ready": true,
+      "side": "away",
+      "start": "2026-12-24T19:30Z"
+     },
+     "dc": false,
+     "fp": "6acf459eb5a7",
+     "gate": {
+      "ok": true,
+      "what": "no lineup gate for this league"
+     },
+     "id": "ncaaf:401874415",
+     "league": "ncaaf",
+     "match": "WYO @ TULN",
+     "pick": "Wyoming Cowboys",
+     "price": "-118",
+     "price_at": "2026-12-24T13:02:03+00:00",
+     "price_market": "moneyline",
+     "price_ref": "35159065:0ML87597363_3",
+     "rank": 3,
+     "set_at": "2026-12-24T13:02:24+00:00",
+     "side": "away",
+     "start": "2026-12-24T19:30Z",
+     "tip": "2:30 PM"
+    }
+   ],
+   "candidate_news": {},
+   "candidate_observations": {},
+   "frozen": []
   }
  }
 }
