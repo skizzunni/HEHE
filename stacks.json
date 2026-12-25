@@ -26584,6 +26584,23 @@
    },
    "status": "open"
   },
+  "nba:401909099|No \u00b7 Los Angeles Lakers wins by over 17.5 points": {
+   "away": "Philadelphia 76ers",
+   "date": "2026-12-25",
+   "home": "Los Angeles Lakers",
+   "label": "No \u00b7 Los Angeles Lakers wins by over 17.5 points",
+   "league": "nba",
+   "logged": "2026-12-25T12:05",
+   "match": "Philadelphia 76ers at Los Angeles Lakers",
+   "p": 0.8823,
+   "p_model": 0.9088,
+   "spec": {
+    "line": 17.5,
+    "t": "nomargin",
+    "team": "Los Angeles Lakers"
+   },
+   "status": "open"
+  },
   "nba:401909099|No \u00b7 Philadelphia 76ers wins by over 17.5 points": {
    "away": "Philadelphia 76ers",
    "date": "2026-12-25",
@@ -89214,6 +89231,19 @@
    "logged": "2026-12-25T00:01",
    "n": 4,
    "prob": 0.6039,
+   "status": "open"
+  },
+  "20261225:4:2": {
+   "fair": 1.59,
+   "legs": [
+    "nba:401909101|No \u00b7 Golden State Warriors wins by over 12.5 points",
+    "nba:401909100|No \u00b7 Oklahoma City Thunder wins by over 12.5 points",
+    "nfl:401873141|Over 33.5 points",
+    "nba:401909099|No \u00b7 Los Angeles Lakers wins by over 17.5 points"
+   ],
+   "logged": "2026-12-25T12:05",
+   "n": 4,
+   "prob": 0.6302,
    "status": "open"
   },
   "20261225:6:0": {
