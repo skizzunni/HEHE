@@ -28311,6 +28311,7 @@
    "cost": 0.6242,
    "edge": 0.0059,
    "fair": 0.6279,
+   "fill": "touch",
    "id": "nfl:401873141",
    "label": "Chicago Bears",
    "league": "nfl",
@@ -28323,8 +28324,9 @@
     "team": "Chicago Bears"
    },
    "start": "2026-12-25T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC25GBCHI-CHI"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC25GBCHI-CHI",
+   "won": 1
   },
   "KXNFLGAME-26DEC25LARSEA-SEA|YES": {
    "ask": 0.65,
@@ -33933,6 +33935,7 @@
    "cost": 0.5044,
    "edge": 0.0116,
    "fair": 0.5103,
+   "fill": "strict",
    "id": "nfl:401873141",
    "label": "over 47.5",
    "league": "nfl",
@@ -33945,8 +33948,9 @@
     "t": "over"
    },
    "start": "2026-12-25T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC25GBCHI-48"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC25GBCHI-48",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC25LARSEA-39|YES": {
    "ask": 0.51,
