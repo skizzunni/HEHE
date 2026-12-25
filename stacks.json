@@ -26533,6 +26533,108 @@
    },
    "status": "won"
   },
+  "nba:401909097|No \u00b7 New York Knicks wins by over 12.5 points": {
+   "away": "San Antonio Spurs",
+   "date": "2026-12-25",
+   "home": "New York Knicks",
+   "label": "No \u00b7 New York Knicks wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2026-12-25T00:01",
+   "match": "San Antonio Spurs at New York Knicks",
+   "p": 0.9138,
+   "p_model": 0.9332,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "New York Knicks"
+   },
+   "status": "open"
+  },
+  "nba:401909098|No \u00b7 Boston Celtics wins by over 22.5 points": {
+   "away": "Miami Heat",
+   "date": "2026-12-25",
+   "home": "Boston Celtics",
+   "label": "No \u00b7 Boston Celtics wins by over 22.5 points",
+   "league": "nba",
+   "logged": "2026-12-25T00:01",
+   "match": "Miami Heat at Boston Celtics",
+   "p": 0.8823,
+   "p_model": 0.9088,
+   "spec": {
+    "line": 22.5,
+    "t": "nomargin",
+    "team": "Boston Celtics"
+   },
+   "status": "open"
+  },
+  "nba:401909098|No \u00b7 Miami Heat wins by over 12.5 points": {
+   "away": "Miami Heat",
+   "date": "2026-12-25",
+   "home": "Boston Celtics",
+   "label": "No \u00b7 Miami Heat wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2026-12-25T00:01",
+   "match": "Miami Heat at Boston Celtics",
+   "p": 0.9269,
+   "p_model": 0.9433,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Miami Heat"
+   },
+   "status": "open"
+  },
+  "nba:401909099|No \u00b7 Philadelphia 76ers wins by over 17.5 points": {
+   "away": "Philadelphia 76ers",
+   "date": "2026-12-25",
+   "home": "Los Angeles Lakers",
+   "label": "No \u00b7 Philadelphia 76ers wins by over 17.5 points",
+   "league": "nba",
+   "logged": "2026-12-25T00:01",
+   "match": "Philadelphia 76ers at Los Angeles Lakers",
+   "p": 0.8823,
+   "p_model": 0.9088,
+   "spec": {
+    "line": 17.5,
+    "t": "nomargin",
+    "team": "Philadelphia 76ers"
+   },
+   "status": "open"
+  },
+  "nba:401909100|No \u00b7 Oklahoma City Thunder wins by over 12.5 points": {
+   "away": "Oklahoma City Thunder",
+   "date": "2026-12-25",
+   "home": "Minnesota Timberwolves",
+   "label": "No \u00b7 Oklahoma City Thunder wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2026-12-25T00:01",
+   "match": "Oklahoma City Thunder at Minnesota Timberwolves",
+   "p": 0.9138,
+   "p_model": 0.9332,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Oklahoma City Thunder"
+   },
+   "status": "open"
+  },
+  "nba:401909101|No \u00b7 Golden State Warriors wins by over 12.5 points": {
+   "away": "Denver Nuggets",
+   "date": "2026-12-25",
+   "home": "Golden State Warriors",
+   "label": "No \u00b7 Golden State Warriors wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2026-12-25T00:01",
+   "match": "Denver Nuggets at Golden State Warriors",
+   "p": 0.899,
+   "p_model": 0.9217,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Golden State Warriors"
+   },
+   "status": "open"
+  },
   "nba:401909277|No \u00b7 Washington Wizards wins by over 17.5 points": {
    "away": "Charlotte Hornets",
    "date": "2026-10-30",
@@ -42268,6 +42370,54 @@
     "team": "Philadelphia Eagles"
    },
    "status": "won"
+  },
+  "nfl:401873141|Over 33.5 points": {
+   "away": "Green Bay Packers",
+   "date": "2026-12-25",
+   "home": "Chicago Bears",
+   "label": "Over 33.5 points",
+   "league": "nfl",
+   "logged": "2026-12-25T00:01",
+   "match": "Green Bay Packers at Chicago Bears",
+   "p": 0.8837,
+   "p_model": 0.8837,
+   "spec": {
+    "line": 33.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nfl:401873142|Over 38.5 points": {
+   "away": "Buffalo Bills",
+   "date": "2026-12-25",
+   "home": "Denver Broncos",
+   "label": "Over 38.5 points",
+   "league": "nfl",
+   "logged": "2026-12-25T00:01",
+   "match": "Buffalo Bills at Denver Broncos",
+   "p": 0.8765,
+   "p_model": 0.8765,
+   "spec": {
+    "line": 38.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nfl:401873143|Over 24.5 points": {
+   "away": "Los Angeles Rams",
+   "date": "2026-12-25",
+   "home": "Seattle Seahawks",
+   "label": "Over 24.5 points",
+   "league": "nfl",
+   "logged": "2026-12-25T00:01",
+   "match": "Los Angeles Rams at Seattle Seahawks",
+   "p": 0.8837,
+   "p_model": 0.8837,
+   "spec": {
+    "line": 24.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "nhl:401891807|Over 2.5 goals": {
    "away": "Montreal Canadiens",
@@ -88970,6 +89120,163 @@
    "n": 3,
    "prob": 0.7227,
    "status": "lost"
+  },
+  "20261225:2:0": {
+   "fair": 1.22,
+   "legs": [
+    "nba:401909101|No \u00b7 Golden State Warriors wins by over 12.5 points",
+    "nba:401909097|No \u00b7 New York Knicks wins by over 12.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 2,
+   "prob": 0.8215,
+   "status": "open"
+  },
+  "20261225:2:1": {
+   "fair": 1.24,
+   "legs": [
+    "nba:401909100|No \u00b7 Oklahoma City Thunder wins by over 12.5 points",
+    "nfl:401873141|Over 33.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 2,
+   "prob": 0.8075,
+   "status": "open"
+  },
+  "20261225:2:2": {
+   "fair": 1.28,
+   "legs": [
+    "nfl:401873143|Over 24.5 points",
+    "nba:401909098|No \u00b7 Boston Celtics wins by over 22.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 2,
+   "prob": 0.7797,
+   "status": "open"
+  },
+  "20261225:3:0": {
+   "fair": 1.33,
+   "legs": [
+    "nba:401909101|No \u00b7 Golden State Warriors wins by over 12.5 points",
+    "nba:401909097|No \u00b7 New York Knicks wins by over 12.5 points",
+    "nba:401909100|No \u00b7 Oklahoma City Thunder wins by over 12.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 3,
+   "prob": 0.7507,
+   "status": "open"
+  },
+  "20261225:3:1": {
+   "fair": 1.45,
+   "legs": [
+    "nfl:401873141|Over 33.5 points",
+    "nfl:401873143|Over 24.5 points",
+    "nba:401909098|No \u00b7 Boston Celtics wins by over 22.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 3,
+   "prob": 0.689,
+   "status": "open"
+  },
+  "20261225:3:2": {
+   "fair": 1.44,
+   "legs": [
+    "nba:401909099|No \u00b7 Philadelphia 76ers wins by over 17.5 points",
+    "nfl:401873142|Over 38.5 points",
+    "nba:401909101|No \u00b7 Golden State Warriors wins by over 12.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 3,
+   "prob": 0.6952,
+   "status": "open"
+  },
+  "20261225:4:0": {
+   "fair": 1.44,
+   "legs": [
+    "nba:401909098|No \u00b7 Miami Heat wins by over 12.5 points",
+    "nba:401909097|No \u00b7 New York Knicks wins by over 12.5 points",
+    "nba:401909100|No \u00b7 Oklahoma City Thunder wins by over 12.5 points",
+    "nba:401909101|No \u00b7 Golden State Warriors wins by over 12.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 4,
+   "prob": 0.6958,
+   "status": "open"
+  },
+  "20261225:4:1": {
+   "fair": 1.66,
+   "legs": [
+    "nfl:401873141|Over 33.5 points",
+    "nfl:401873143|Over 24.5 points",
+    "nba:401909099|No \u00b7 Philadelphia 76ers wins by over 17.5 points",
+    "nfl:401873142|Over 38.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 4,
+   "prob": 0.6039,
+   "status": "open"
+  },
+  "20261225:6:0": {
+   "fair": 1.84,
+   "legs": [
+    "nba:401909098|No \u00b7 Miami Heat wins by over 12.5 points",
+    "nba:401909097|No \u00b7 New York Knicks wins by over 12.5 points",
+    "nba:401909100|No \u00b7 Oklahoma City Thunder wins by over 12.5 points",
+    "nba:401909101|No \u00b7 Golden State Warriors wins by over 12.5 points",
+    "nfl:401873141|Over 33.5 points",
+    "nfl:401873143|Over 24.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 6,
+   "prob": 0.5434,
+   "status": "open"
+  },
+  "20261225:6:1": {
+   "fair": 1.86,
+   "legs": [
+    "nba:401909099|No \u00b7 Philadelphia 76ers wins by over 17.5 points",
+    "nfl:401873142|Over 38.5 points",
+    "nba:401909098|No \u00b7 Miami Heat wins by over 12.5 points",
+    "nba:401909097|No \u00b7 New York Knicks wins by over 12.5 points",
+    "nba:401909100|No \u00b7 Oklahoma City Thunder wins by over 12.5 points",
+    "nba:401909101|No \u00b7 Golden State Warriors wins by over 12.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 6,
+   "prob": 0.5381,
+   "status": "open"
+  },
+  "20261225:6:2": {
+   "fair": 1.95,
+   "legs": [
+    "nfl:401873141|Over 33.5 points",
+    "nfl:401873143|Over 24.5 points",
+    "nba:401909099|No \u00b7 Philadelphia 76ers wins by over 17.5 points",
+    "nfl:401873142|Over 38.5 points",
+    "nba:401909098|No \u00b7 Miami Heat wins by over 12.5 points",
+    "nba:401909097|No \u00b7 New York Knicks wins by over 12.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 6,
+   "prob": 0.5115,
+   "status": "open"
+  },
+  "20261225:8:0": {
+   "fair": 2.38,
+   "legs": [
+    "nba:401909098|No \u00b7 Miami Heat wins by over 12.5 points",
+    "nba:401909097|No \u00b7 New York Knicks wins by over 12.5 points",
+    "nba:401909100|No \u00b7 Oklahoma City Thunder wins by over 12.5 points",
+    "nba:401909101|No \u00b7 Golden State Warriors wins by over 12.5 points",
+    "nfl:401873141|Over 33.5 points",
+    "nfl:401873143|Over 24.5 points",
+    "nba:401909099|No \u00b7 Philadelphia 76ers wins by over 17.5 points",
+    "nfl:401873142|Over 38.5 points"
+   ],
+   "logged": "2026-12-25T00:01",
+   "n": 8,
+   "prob": 0.4202,
+   "status": "open"
   }
  }
 }
