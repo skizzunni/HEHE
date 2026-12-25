@@ -20496,7 +20496,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-25T00:08:57+00:00",
+      "checked_at": "2026-12-25T00:14:02+00:00",
       "conf": 71,
       "dc": false,
       "gate": {
@@ -20507,18 +20507,19 @@
       "league": "nfl",
       "match": "HOU @ PHI",
       "pick": "Houston Texans",
-      "price": "-281",
-      "price_at": "2026-12-25T00:08:36+00:00",
+      "price": "-285",
+      "price_at": "2026-12-25T00:13:43+00:00",
       "price_market": "moneyline",
       "price_ref": "34118084:0ML84695517_3",
-      "prob_at": "2026-12-25T00:08:36+00:00",
+      "prob_at": "2026-12-25T00:13:43+00:00",
       "rank": 1,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-25T01:15Z"
      },
      "dc": false,
-     "fp": "fb321cdf6588",
+     "fp": "e407f2cd1cf7",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
@@ -20557,10 +20558,15 @@
        "t": "2026-12-25T00:03:37+00:00",
        "to": 71,
        "why": "moved -3.1 pts since published"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-25T00:14:02+00:00",
+       "what": "no lineup gate for this league"
       }
      ],
      "match": "HOU @ PHI",
-     "news_at": "2026-12-24T23:53:08+00:00",
+     "news_at": "2026-12-25T00:14:02+00:00",
      "pick": "Houston Texans",
      "price": "-338",
      "price_at": "2026-12-24T13:02:03+00:00",
@@ -20652,9 +20658,11 @@
    ],
    "candidate_news": {},
    "candidate_observations": {},
-   "frozen": [],
+   "frozen": [
+    "nfl"
+   ],
    "news": {
-    "nfl": "2026-12-24T23:53:08+00:00"
+    "nfl": "2026-12-25T00:14:02+00:00"
    }
   }
  }
