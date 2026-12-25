@@ -20657,7 +20657,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-25T15:08:12+00:00",
+      "checked_at": "2026-12-25T15:13:26+00:00",
       "conf": 67,
       "dc": false,
       "gate": {
@@ -20669,10 +20669,10 @@
       "match": "MIA @ BOS",
       "pick": "Boston Celtics",
       "price": "-230",
-      "price_at": "2026-12-25T15:07:53+00:00",
+      "price_at": "2026-12-25T15:13:04+00:00",
       "price_market": "moneyline",
       "price_ref": "34510096:0ML85841556_1",
-      "prob_at": "2026-12-25T15:07:53+00:00",
+      "prob_at": "2026-12-25T15:13:04+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -20707,36 +20707,45 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-25T15:08:12+00:00",
+      "checked_at": "2026-12-25T15:13:26+00:00",
       "conf": 64,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (8 listed)"
+       "what": "injury report checked (7 listed)"
       },
       "id": "nba:401909097",
       "league": "nba",
       "match": "SA @ NY",
       "pick": "San Antonio Spurs",
-      "price": "-204",
-      "price_at": "2026-12-25T15:07:53+00:00",
+      "price": "-197",
+      "price_at": "2026-12-25T15:13:04+00:00",
       "price_market": "moneyline",
       "price_ref": "34510094:0ML85841544_3",
-      "prob_at": "2026-12-25T15:07:53+00:00",
+      "prob_at": "2026-12-25T15:13:04+00:00",
       "rank": 2,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-25T17:00Z"
      },
      "dc": false,
-     "fp": "90f4b64a6e68",
+     "fp": "662590d7c65b",
      "gate": {
       "ok": true,
-      "what": "injury report checked (8 listed)"
+      "what": "injury report checked (7 listed)"
      },
      "id": "nba:401909097",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-25T15:13:26+00:00",
+       "what": "injury report checked (7 listed)"
+      }
+     ],
      "match": "SA @ NY",
+     "news_at": "2026-12-25T15:13:26+00:00",
      "pick": "San Antonio Spurs",
      "price": "-204",
      "price_at": "2026-12-25T13:02:19+00:00",
@@ -20757,7 +20766,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-25T15:08:12+00:00",
+      "checked_at": "2026-12-25T15:13:26+00:00",
       "conf": 64,
       "dc": false,
       "gate": {
@@ -20769,10 +20778,10 @@
       "match": "LAR @ SEA",
       "pick": "Seattle Seahawks",
       "price": "-202",
-      "price_at": "2026-12-25T15:07:53+00:00",
+      "price_at": "2026-12-25T15:13:04+00:00",
       "price_market": "moneyline",
       "price_ref": "34118010:0ML84695443_1",
-      "prob_at": "2026-12-25T15:07:53+00:00",
+      "prob_at": "2026-12-25T15:13:04+00:00",
       "rank": 3,
       "ready": true,
       "side": "home",
@@ -20807,7 +20816,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-25T15:08:12+00:00",
+      "checked_at": "2026-12-25T15:13:26+00:00",
       "conf": 62,
       "dc": false,
       "gate": {
@@ -20819,10 +20828,10 @@
       "match": "GB @ CHI",
       "pick": "Chicago Bears",
       "price": "-180",
-      "price_at": "2026-12-25T15:07:53+00:00",
+      "price_at": "2026-12-25T15:13:04+00:00",
       "price_market": "moneyline",
       "price_ref": "34118019:0ML84695452_1",
-      "prob_at": "2026-12-25T15:07:53+00:00",
+      "prob_at": "2026-12-25T15:13:04+00:00",
       "rank": 4,
       "ready": true,
       "side": "home",
@@ -20851,7 +20860,12 @@
    ],
    "candidate_news": {},
    "candidate_observations": {},
-   "frozen": []
+   "frozen": [
+    "nba"
+   ],
+   "news": {
+    "nba": "2026-12-25T15:13:26+00:00"
+   }
   }
  }
 }
