@@ -1824,6 +1824,23 @@
    "tip": "12:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401909099|away|FanDuel": {
+   "dec": 2.3,
+   "ev": 0.0371,
+   "fair": 0.4509,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401909099",
+   "kind": "value",
+   "league": "nba",
+   "match": "PHI @ LAL",
+   "price": "+130",
+   "seen": "2026-12-25T01:05:43+00:00",
+   "side": "away",
+   "start": "2026-12-25T22:00Z",
+   "team": "Philadelphia 76ers",
+   "tip": "5:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401909099|home|FanDuel": {
    "dec": 1.6944,
    "ev": 0.0421,
@@ -1840,6 +1857,23 @@
    "team": "Los Angeles Lakers",
    "tip": "5:00 PM",
    "venue": "FanDuel"
+  },
+  "nba:401909099|home|Kalshi": {
+   "dec": 1.8957,
+   "ev": 0.1223,
+   "fair": 0.592,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401909099",
+   "kind": "suspect",
+   "league": "nba",
+   "match": "PHI @ LAL",
+   "price": "-112",
+   "seen": "2026-12-25T01:05:43+00:00",
+   "side": "home",
+   "start": "2026-12-25T22:00Z",
+   "team": "Los Angeles Lakers",
+   "tip": "5:00 PM",
+   "venue": "Kalshi"
   },
   "nba:401909099|sure": {
    "id": "nba:401909099",
@@ -1862,6 +1896,30 @@
    "match": "PHI @ LAL",
    "profit": 0.0394,
    "seen": "2026-12-24T05:03:54+00:00"
+  },
+  "nba:401909099|{\"line\": -3.5, \"t\": \"spread\", \"team\": \"Los Angeles Lakers\"}|Kalshi": {
+   "dec": 2.1395,
+   "dk": "-113",
+   "ev": 0.0843,
+   "fair": 0.5068,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nba:401909099",
+   "kind": "suspect",
+   "league": "nba",
+   "market": "spread",
+   "match": "PHI @ LAL",
+   "price": "+114",
+   "seen": "2026-12-25T01:05:43+00:00",
+   "side": "{\"line\": -3.5, \"t\": \"spread\", \"team\": \"Los Angeles Lakers\"}",
+   "spec": {
+    "line": -3.5,
+    "t": "spread",
+    "team": "Los Angeles Lakers"
+   },
+   "start": "2026-12-25T22:00Z",
+   "team": "Los Angeles Lakers -3.5",
+   "tip": "5:00 PM",
+   "venue": "Kalshi"
   },
   "nba:401909099|{\"line\": -5.5, \"t\": \"spread\", \"team\": \"Los Angeles Lakers\"}|Kalshi": {
    "dec": 2.0947,
