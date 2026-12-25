@@ -20496,7 +20496,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-25T00:14:02+00:00",
+      "checked_at": "2026-12-25T00:19:28+00:00",
       "conf": 71,
       "dc": false,
       "gate": {
@@ -20508,13 +20508,12 @@
       "match": "HOU @ PHI",
       "pick": "Houston Texans",
       "price": "-285",
-      "price_at": "2026-12-25T00:13:43+00:00",
+      "price_at": "2026-12-25T00:19:09+00:00",
       "price_market": "moneyline",
       "price_ref": "34118084:0ML84695517_3",
-      "prob_at": "2026-12-25T00:13:43+00:00",
+      "prob_at": "2026-12-25T00:19:09+00:00",
       "rank": 1,
-      "ready": false,
-      "reason": "awaiting this game's price after its lineup/news change",
+      "ready": true,
       "side": "away",
       "start": "2026-12-25T01:15Z"
      },
@@ -20658,9 +20657,7 @@
    ],
    "candidate_news": {},
    "candidate_observations": {},
-   "frozen": [
-    "nfl"
-   ],
+   "frozen": [],
    "news": {
     "nfl": "2026-12-25T00:14:02+00:00"
    }
