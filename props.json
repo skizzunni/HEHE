@@ -8794,11 +8794,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Brandin Podziemski",
   "p": 0.8775,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401909101|n:brandon williams|Points|5+": {
   "aid": null,
@@ -8810,11 +8812,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Brandon Williams",
   "p": 0.8495,
   "p_fair": 0.9635,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 9.0
  },
  "nba:401909101|n:cam johnson|Pts + Ast|10+": {
   "aid": null,
@@ -8826,11 +8830,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "fuzzy",
   "name": "Cam Johnson",
   "p": 0.8515,
   "p_fair": 0.923,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 17.0
  },
  "nba:401909101|n:cam johnson|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -8842,11 +8848,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "fuzzy",
   "name": "Cam Johnson",
   "p": 0.8627,
   "p_fair": 0.9633,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 22.0
  },
  "nba:401909101|n:cam johnson|Threes Made|1+": {
   "aid": null,
@@ -8858,11 +8866,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "fuzzy",
   "name": "Cam Johnson",
   "p": 0.8508,
   "p_fair": 0.8867,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nba:401909101|n:christian braun|Pts + Ast|10+": {
   "aid": null,
@@ -8874,11 +8884,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Christian Braun",
   "p": 0.7569,
   "p_fair": 0.8483,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401909101|n:christian braun|Reb + Ast|5+": {
   "aid": null,
@@ -8890,11 +8902,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Christian Braun",
   "p": 0.7547,
   "p_fair": 0.8074,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 3.0
  },
  "nba:401909101|n:jamal murray|Points|15+": {
   "aid": null,
@@ -8906,11 +8920,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Jamal Murray",
   "p": 0.8536,
   "p_fair": 0.8733,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 27.0
  },
  "nba:401909101|n:jamal murray|Pts + Ast|25+": {
   "aid": null,
@@ -8922,11 +8938,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Jamal Murray",
   "p": 0.753,
   "p_fair": 0.7406,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 34.0
  },
  "nba:401909101|n:jamal murray|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -8938,11 +8956,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Jamal Murray",
   "p": 0.8496,
   "p_fair": 0.8716,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 37.0
  },
  "nba:401909101|n:nikola jokic|Pts + Ast|25+": {
   "aid": null,
@@ -8954,11 +8974,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Nikola Jokic",
   "p": 0.8601,
   "p_fair": 0.8341,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 36.0
  },
  "nba:401909101|n:nikola jokic|Reb + Ast|15+": {
   "aid": null,
@@ -8970,11 +8992,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Nikola Jokic",
   "p": 0.8441,
   "p_fair": 0.7841,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401909101|n:rui hachimura|Points|10+": {
   "aid": null,
@@ -8990,7 +9014,9 @@
   "p": 0.7512,
   "p_fair": 0.8273,
   "price": "-400",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401909101|n:rui hachimura|Points|5+": {
   "aid": null,
@@ -9005,7 +9031,9 @@
   "p": 0.8775,
   "price": "-9000",
   "prop_lock": true,
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401909101|n:stephen curry|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -9017,11 +9045,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Stephen Curry",
   "p": 0.8456,
   "p_fair": 0.8969,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401909277|n:aj dybantsa|Pts + Reb + Ast|15+": {
   "aid": null,
