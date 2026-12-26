@@ -95733,11 +95733,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Christian Anderson",
   "p": 0.8515,
   "p_fair": 0.8995,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910188|n:corey kispert|Threes Made|1+": {
   "aid": null,
@@ -95749,11 +95751,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Corey Kispert",
   "p": 0.8515,
   "p_fair": 0.8916,
   "price": "-1200",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nba:401910188|n:dennis schroder|Pts + Ast|10+": {
   "aid": null,
@@ -95765,11 +95769,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Dennis Schroder",
   "p": 0.8531,
   "p_fair": 0.918,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 25.0
  },
  "nba:401910188|n:dennis schroder|Reb + Ast|5+": {
   "aid": null,
@@ -95781,11 +95787,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Dennis Schroder",
   "p": 0.8483,
   "p_fair": 0.8772,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910188|n:dyson daniels|Points|5+": {
   "aid": null,
@@ -95797,11 +95805,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Dyson Daniels",
   "p": 0.8495,
   "p_fair": 0.9482,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 22.0
  },
  "nba:401910188|n:luguentz dort|Threes Made|1+": {
   "aid": null,
@@ -95813,11 +95823,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Luguentz Dort",
   "p": 0.8456,
   "p_fair": 0.8805,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910188|n:naz reid|Rebounds|6+": {
   "aid": null,
@@ -95829,11 +95841,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Naz Reid",
   "p": 0.8496,
   "p_fair": 0.9038,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910188|n:nickeil alexander walker|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -95845,11 +95859,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Nickeil Alexander-Walker",
   "p": 0.8472,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 19.0
  },
  "nba:401910188|n:onyeka okongwu|Assists|2+": {
   "aid": null,
@@ -95861,11 +95877,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Onyeka Okongwu",
   "p": 0.7551,
   "p_fair": 0.7497,
   "price": "-350",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nba:401910188|n:onyeka okongwu|Points|5+": {
   "aid": null,
@@ -95876,11 +95894,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Onyeka Okongwu",
   "p": 0.8776,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 29.0
  },
  "nba:401910188|n:onyeka okongwu|Threes Made|1+": {
   "aid": null,
@@ -95892,11 +95912,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Onyeka Okongwu",
   "p": 0.8515,
   "p_fair": 0.8851,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nba:401910189|n:aaron nesmith|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -130582,6 +130604,22 @@
   "p": 0.3769,
   "p_fair": null,
   "price": "+110",
+  "status": "open"
+ },
+ "nfl:401873147|n:jordan addison|Receiving Yards|20+": {
+  "aid": null,
+  "date": "2026-12-26",
+  "edge": -8.6,
+  "gid": "nfl:401873147",
+  "imp": 0.8824,
+  "label": "Jordan Addison: 20+ Receiving Yards",
+  "league": "nfl",
+  "line": "20+",
+  "market": "Receiving Yards",
+  "name": "Jordan Addison",
+  "p": 0.8542,
+  "p_fair": 0.8067,
+  "price": "-750",
   "status": "open"
  },
  "nfl:401873147|n:justin jefferson|Anytime Touchdown Scorer|1+": {
@@ -182420,6 +182458,22 @@
   "p": 0.7335,
   "p_fair": null,
   "price": "-360",
+  "status": "open"
+ },
+ "nhl:401892994|n:john carlson|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-26",
+  "edge": null,
+  "gid": "nhl:401892994",
+  "imp": 0.9167,
+  "label": "John Carlson: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "John Carlson",
+  "p": 0.8591,
+  "p_fair": null,
+  "price": "-1100",
   "status": "open"
  },
  "nhl:401892994|n:sam bennett|Shots on Goal|1+": {
