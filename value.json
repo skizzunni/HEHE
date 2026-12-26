@@ -23441,6 +23441,23 @@
    "tip": "8:15 PM",
    "venue": "FanDuel"
   },
+  "nfl:401873145|home|FanDuel": {
+   "dec": 4.9,
+   "ev": 0.0158,
+   "fair": 0.2073,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nfl:401873145",
+   "kind": "value",
+   "league": "nfl",
+   "match": "CIN @ IND",
+   "price": "+390",
+   "seen": "2026-12-26T12:46:30+00:00",
+   "side": "home",
+   "start": "2026-12-26T21:30Z",
+   "team": "Indianapolis Colts",
+   "tip": "4:30 PM",
+   "venue": "FanDuel"
+  },
   "nfl:401873145|{\"line\": 53.5, \"t\": \"over\"}|Kalshi": {
    "dec": 1.9324,
    "dk": "-120",
@@ -37135,6 +37152,26 @@
    "prob": 0.1646,
    "seen": "2026-12-21T16:40:44+00:00",
    "status": "won",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nfl:401873145:home": {
+   "ev": 0.0158,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0158,
+     "fair": 0.2073,
+     "id": "nfl:401873145",
+     "price": "+390",
+     "side": "home",
+     "spec": null,
+     "team": "Indianapolis Colts"
+    }
+   ],
+   "payout": 4.9,
+   "prob": 0.2073,
+   "seen": "2026-12-26T12:46:30+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
