@@ -8597,6 +8597,22 @@
   "price": "-1000",
   "status": "open"
  },
+ "nba:401909100|n:jaden mcdaniels|Pts + Reb + Ast|20+": {
+  "aid": null,
+  "date": "2026-12-25",
+  "edge": -2.1,
+  "gid": "nba:401909100",
+  "imp": 0.9231,
+  "label": "Jaden McDaniels: 20+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "20+",
+  "market": "Pts + Reb + Ast",
+  "name": "Jaden McDaniels",
+  "p": 0.8603,
+  "p_fair": 0.9039,
+  "price": "-1200",
+  "status": "open"
+ },
  "nba:401909100|n:jared mccain|Points|5+": {
   "aid": null,
   "date": "2026-12-25",
@@ -128086,6 +128102,7 @@
   "p": 0.7984,
   "p_fair": 0.7707,
   "price": "-400",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
