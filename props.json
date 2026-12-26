@@ -128086,7 +128086,9 @@
   "p": 0.7984,
   "p_fair": 0.7707,
   "price": "-400",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nfl:401873142|n:dj moore|Receiving Yards|25+": {
   "aid": null,
@@ -128098,11 +128100,13 @@
   "league": "nfl",
   "line": "25+",
   "market": "Receiving Yards",
+  "matched": "initials",
   "name": "D.J. Moore",
   "p": 0.847,
   "p_fair": 0.7875,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 70.0
  },
  "nfl:401873142|n:dj moore|Receptions|3+": {
   "aid": null,
@@ -128114,11 +128118,13 @@
   "league": "nfl",
   "line": "3+",
   "market": "Receptions",
+  "matched": "initials",
   "name": "D.J. Moore",
   "p": 0.8512,
   "p_fair": 0.8205,
   "price": "-580",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nfl:401873142|n:james cook|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -128130,11 +128136,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "James Cook",
   "p": 0.4905,
   "p_fair": null,
   "price": "-165",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873142|n:jaylen waddle|Receiving Yards|10+": {
   "aid": null,
@@ -128145,11 +128153,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Jaylen Waddle",
   "p": 0.8775,
   "price": "-1600",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 49.0
  },
  "nfl:401873142|n:jaylen waddle|Receiving Yards|15+": {
   "aid": null,
@@ -128161,11 +128171,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Jaylen Waddle",
   "p": 0.847,
   "p_fair": 0.8134,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 49.0
  },
  "nfl:401873142|n:jaylen waddle|Receptions|3+": {
   "aid": null,
@@ -128177,11 +128189,13 @@
   "league": "nfl",
   "line": "3+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Jaylen Waddle",
   "p": 0.7604,
   "p_fair": 0.7253,
   "price": "-320",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873142|n:jonah coleman|Receptions|1+": {
   "aid": null,
@@ -128193,11 +128207,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Jonah Coleman",
   "p": 0.8537,
   "p_fair": 0.8297,
   "price": "-600",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nfl:401873142|n:josh allen|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -128209,11 +128225,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Josh Allen",
   "p": 0.4621,
   "p_fair": null,
   "price": "-145",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873142|n:josh allen|Passing Touchdowns|1+": {
   "aid": null,
@@ -128225,11 +128243,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Passing Touchdowns",
+  "matched": "name",
   "name": "Josh Allen",
   "p": 0.852,
   "p_fair": 0.8408,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nfl:401873142|n:josh allen|Passing Yards|150+": {
   "aid": null,
@@ -128240,11 +128260,13 @@
   "league": "nfl",
   "line": "150+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Josh Allen",
   "p": 0.8775,
   "price": "-1600",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 291.0
  },
  "nfl:401873142|n:josh allen|Passing Yards|175+": {
   "aid": null,
@@ -128256,11 +128278,13 @@
   "league": "nfl",
   "line": "175+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Josh Allen",
   "p": 0.8478,
   "p_fair": 0.806,
   "price": "-600",
-  "status": "open"
+  "status": "won",
+  "value": 291.0
  },
  "nfl:401873142|n:khalil shakir|Receiving Yards|25+": {
   "aid": null,
@@ -128272,11 +128296,13 @@
   "league": "nfl",
   "line": "25+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Khalil Shakir",
   "p": 0.847,
   "p_fair": 0.7806,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 103.0
  },
  "nfl:401873142|n:rj harvey|Receptions|3+": {
   "aid": null,
@@ -128288,11 +128314,13 @@
   "league": "nfl",
   "line": "3+",
   "market": "Receptions",
+  "matched": "name",
   "name": "RJ Harvey",
   "p": 0.7984,
   "p_fair": 0.7741,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873142|n:rj harvey|Rushing Yards|5+": {
   "aid": null,
@@ -128304,11 +128332,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "RJ Harvey",
   "p": 0.8528,
   "p_fair": 0.919,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 33.0
  },
  "nfl:401873142|n:ty johnson|Receiving Yards|5+": {
   "aid": null,
@@ -128320,11 +128350,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Ty Johnson",
   "p": 0.7744,
   "p_fair": 0.8295,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 15.0
  },
  "nfl:401873143|n:aj barner|Receiving Yards|5+": {
   "aid": null,
