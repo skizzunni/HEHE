@@ -20877,7 +20877,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-26T17:37:24+00:00",
+      "checked_at": "2026-12-26T17:42:34+00:00",
       "conf": 79,
       "dc": false,
       "gate": {
@@ -20888,11 +20888,11 @@
       "league": "nfl",
       "match": "CIN @ IND",
       "pick": "Cincinnati Bengals",
-      "price": "-462",
-      "price_at": "2026-12-26T17:37:05+00:00",
+      "price": "-470",
+      "price_at": "2026-12-26T17:42:14+00:00",
       "price_market": "moneyline",
       "price_ref": "34118268:0ML84695711_3",
-      "prob_at": "2026-12-26T17:37:05+00:00",
+      "prob_at": "2026-12-26T17:42:14+00:00",
       "rank": 3,
       "ready": true,
       "side": "away",
@@ -20927,8 +20927,8 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-26T17:37:24+00:00",
-      "conf": 75,
+      "checked_at": "2026-12-26T17:42:34+00:00",
+      "conf": 74,
       "dc": false,
       "gate": {
        "ok": true,
@@ -20938,11 +20938,11 @@
       "league": "nfl",
       "match": "WSH @ MIN",
       "pick": "Minnesota Vikings",
-      "price": "-349",
-      "price_at": "2026-12-26T17:37:05+00:00",
+      "price": "-339",
+      "price_at": "2026-12-26T17:42:14+00:00",
       "price_market": "moneyline",
       "price_ref": "34118166:0ML84695599_1",
-      "prob_at": "2026-12-26T17:37:05+00:00",
+      "prob_at": "2026-12-26T17:42:14+00:00",
       "rank": 4,
       "ready": true,
       "side": "home",
@@ -20977,33 +20977,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-26T17:37:24+00:00",
+      "checked_at": "2026-12-26T17:42:34+00:00",
       "conf": 75,
       "dc": false,
       "gate": {
        "ok": false,
-       "what": "awaiting confirmed goalies (0 of 2)"
+       "what": "awaiting confirmed goalies (1 of 2)"
       },
       "id": "nhl:401892999",
       "league": "nhl",
       "match": "PIT @ CAR",
       "pick": "Carolina Hurricanes",
       "price": "-360",
-      "price_at": "2026-12-26T17:37:05+00:00",
+      "price_at": "2026-12-26T17:42:14+00:00",
       "price_market": "moneyline",
       "price_ref": "35244441:0ML87801455_1",
-      "prob_at": "2026-12-26T17:37:05+00:00",
+      "prob_at": "2026-12-26T17:42:14+00:00",
       "rank": 5,
       "ready": false,
-      "reason": "awaiting confirmed goalies (0 of 2)",
+      "reason": "awaiting confirmed goalies (1 of 2)",
       "side": "home",
       "start": "2026-12-27T00:00Z"
      },
      "dc": false,
-     "fp": "614399b848ba",
+     "fp": "66c29e5d3221",
      "gate": {
       "ok": false,
-      "what": "awaiting confirmed goalies (0 of 2)"
+      "what": "awaiting confirmed goalies (1 of 2)"
      },
      "id": "nhl:401892999",
      "league": "nhl",
@@ -21012,10 +21012,15 @@
        "event": "news",
        "t": "2026-12-26T15:41:29+00:00",
        "what": "awaiting confirmed goalies (0 of 2)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-26T17:42:34+00:00",
+       "what": "awaiting confirmed goalies (1 of 2)"
       }
      ],
      "match": "PIT @ CAR",
-     "news_at": "2026-12-26T15:41:29+00:00",
+     "news_at": "2026-12-26T17:42:34+00:00",
      "pick": "Carolina Hurricanes",
      "price": "-345",
      "price_at": "2026-12-26T13:01:32+00:00",
@@ -21029,7 +21034,8 @@
     }
    ],
    "candidate_news": {
-    "epl": "2026-12-26T16:34:16+00:00"
+    "epl": "2026-12-26T16:34:16+00:00",
+    "nhl": "2026-12-26T17:42:34+00:00"
    },
    "candidate_observations": {
     "nba:401910194": {
@@ -21040,7 +21046,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-26T17:37:24+00:00",
+      "checked_at": "2026-12-26T17:42:34+00:00",
       "conf": 75,
       "dc": false,
       "gate": {
@@ -21052,10 +21058,10 @@
       "match": "MEM @ LAC",
       "pick": "Memphis Grizzlies",
       "price": "-359",
-      "price_at": "2026-12-26T17:37:05+00:00",
+      "price_at": "2026-12-26T17:42:14+00:00",
       "price_market": "moneyline",
       "price_ref": "35243026:0ML87798338_3",
-      "prob_at": "2026-12-26T17:37:05+00:00",
+      "prob_at": "2026-12-26T17:42:14+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -21072,7 +21078,7 @@
      "match": "MEM @ LAC",
      "pick": "Memphis Grizzlies",
      "price": "-359",
-     "price_at": "2026-12-26T17:37:05+00:00",
+     "price_at": "2026-12-26T17:42:14+00:00",
      "price_market": "moneyline",
      "price_ref": "35243026:0ML87798338_3",
      "side": "away",
@@ -21087,7 +21093,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-26T17:37:24+00:00",
+      "checked_at": "2026-12-26T17:42:34+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -21099,10 +21105,10 @@
       "match": "JMU @ PITT",
       "pick": "James Madison Dukes",
       "price": "-360",
-      "price_at": "2026-12-26T17:37:05+00:00",
+      "price_at": "2026-12-26T17:42:14+00:00",
       "price_market": "moneyline",
       "price_ref": "35159067:0ML87597365_3",
-      "prob_at": "2026-12-26T17:37:05+00:00",
+      "prob_at": "2026-12-26T17:42:14+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -21119,7 +21125,7 @@
      "match": "JMU @ PITT",
      "pick": "James Madison Dukes",
      "price": "-360",
-     "price_at": "2026-12-26T17:37:05+00:00",
+     "price_at": "2026-12-26T17:42:14+00:00",
      "price_market": "moneyline",
      "price_ref": "35159067:0ML87597365_3",
      "side": "away",
@@ -21134,7 +21140,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-26T17:37:24+00:00",
+      "checked_at": "2026-12-26T17:42:34+00:00",
       "conf": 79,
       "dc": false,
       "gate": {
@@ -21145,11 +21151,11 @@
       "league": "nfl",
       "match": "CIN @ IND",
       "pick": "Cincinnati Bengals",
-      "price": "-462",
-      "price_at": "2026-12-26T17:37:05+00:00",
+      "price": "-470",
+      "price_at": "2026-12-26T17:42:14+00:00",
       "price_market": "moneyline",
       "price_ref": "34118268:0ML84695711_3",
-      "prob_at": "2026-12-26T17:37:05+00:00",
+      "prob_at": "2026-12-26T17:42:14+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -21165,60 +21171,13 @@
      "league": "nfl",
      "match": "CIN @ IND",
      "pick": "Cincinnati Bengals",
-     "price": "-462",
-     "price_at": "2026-12-26T17:37:05+00:00",
+     "price": "-470",
+     "price_at": "2026-12-26T17:42:14+00:00",
      "price_market": "moneyline",
      "price_ref": "34118268:0ML84695711_3",
      "side": "away",
      "start": "2026-12-26T21:30Z",
      "tip": "4:30 PM"
-    },
-    "nfl:401873147": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 75,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-26T17:37:24+00:00",
-      "conf": 75,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "nfl:401873147",
-      "league": "nfl",
-      "match": "WSH @ MIN",
-      "pick": "Minnesota Vikings",
-      "price": "-349",
-      "price_at": "2026-12-26T17:37:05+00:00",
-      "price_market": "moneyline",
-      "price_ref": "34118166:0ML84695599_1",
-      "prob_at": "2026-12-26T17:37:05+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "home",
-      "start": "2026-12-27T01:00Z"
-     },
-     "dc": false,
-     "fp": "853be9c2bd13",
-     "gate": {
-      "ok": true,
-      "what": "no lineup gate for this league"
-     },
-     "id": "nfl:401873147",
-     "league": "nfl",
-     "match": "WSH @ MIN",
-     "pick": "Minnesota Vikings",
-     "price": "-349",
-     "price_at": "2026-12-26T17:37:05+00:00",
-     "price_market": "moneyline",
-     "price_ref": "34118166:0ML84695599_1",
-     "side": "home",
-     "start": "2026-12-27T01:00Z",
-     "tip": "8:00 PM"
     },
     "nhl:401892999": {
      "book": "DraftKings",
@@ -21228,40 +21187,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-26T17:37:24+00:00",
+      "checked_at": "2026-12-26T17:42:34+00:00",
       "conf": 75,
       "dc": false,
       "gate": {
        "ok": false,
-       "what": "awaiting confirmed goalies (0 of 2)"
+       "what": "awaiting confirmed goalies (1 of 2)"
       },
       "id": "nhl:401892999",
       "league": "nhl",
       "match": "PIT @ CAR",
       "pick": "Carolina Hurricanes",
       "price": "-360",
-      "price_at": "2026-12-26T17:37:05+00:00",
+      "price_at": "2026-12-26T17:42:14+00:00",
       "price_market": "moneyline",
       "price_ref": "35244441:0ML87801455_1",
-      "prob_at": "2026-12-26T17:37:05+00:00",
+      "prob_at": "2026-12-26T17:42:14+00:00",
       "rank": null,
       "ready": false,
-      "reason": "awaiting confirmed goalies (0 of 2)",
+      "reason": "awaiting confirmed goalies (1 of 2)",
       "side": "home",
       "start": "2026-12-27T00:00Z"
      },
      "dc": false,
-     "fp": "614399b848ba",
+     "fp": "66c29e5d3221",
      "gate": {
       "ok": false,
-      "what": "awaiting confirmed goalies (0 of 2)"
+      "what": "awaiting confirmed goalies (1 of 2)"
      },
      "id": "nhl:401892999",
      "league": "nhl",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-26T17:42:34+00:00",
+       "what": "awaiting confirmed goalies (1 of 2)"
+      }
+     ],
      "match": "PIT @ CAR",
+     "news_at": "2026-12-26T17:42:34+00:00",
      "pick": "Carolina Hurricanes",
      "price": "-360",
-     "price_at": "2026-12-26T17:37:05+00:00",
+     "price_at": "2026-12-26T17:42:14+00:00",
      "price_market": "moneyline",
      "price_ref": "35244441:0ML87801455_1",
      "side": "home",
@@ -21269,10 +21236,12 @@
      "tip": "7:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nhl"
+   ],
    "news": {
     "epl": "2026-12-26T16:34:16+00:00",
-    "nhl": "2026-12-26T15:41:29+00:00"
+    "nhl": "2026-12-26T17:42:34+00:00"
    },
    "shadow": {
     "pool": [
