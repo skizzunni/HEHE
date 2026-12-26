@@ -32323,6 +32323,30 @@
    "tip": "5:00 PM",
    "venue": "FanDuel"
   },
+  "nhl:401893009|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"New Jersey Devils\"}|FanDuel": {
+   "dec": 2.34,
+   "dk": "+120",
+   "ev": 0.0153,
+   "fair": 0.4339,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893009",
+   "kind": "single",
+   "league": "nhl",
+   "market": "spread",
+   "match": "BOS @ NJ",
+   "price": "+134",
+   "seen": "2026-12-26T18:25:05+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"New Jersey Devils\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "New Jersey Devils"
+   },
+   "start": "2026-12-28T00:00Z",
+   "team": "New Jersey Devils -1.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
   "nhl:401893010|away|Kalshi": {
    "dec": 1.6748,
    "ev": 0.0186,
@@ -32339,6 +32363,69 @@
    "team": "Ottawa Senators",
    "tip": "7:00 PM",
    "venue": "Kalshi"
+  },
+  "nhl:401893010|home|FanDuel": {
+   "dec": 2.68,
+   "ev": 0.057,
+   "fair": 0.3944,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401893010",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "OTT @ NYI",
+   "price": "+168",
+   "seen": "2026-12-26T18:25:05+00:00",
+   "side": "home",
+   "start": "2026-12-28T00:00Z",
+   "team": "New York Islanders",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401893010|sure": {
+   "id": "nhl:401893010",
+   "kind": "sure",
+   "league": "nhl",
+   "legs": [
+    {
+     "price": "-162",
+     "stake_share": 0.6236,
+     "team": "Ottawa Senators",
+     "venue": "DraftKings"
+    },
+    {
+     "price": "+168",
+     "stake_share": 0.3764,
+     "team": "New York Islanders",
+     "venue": "FanDuel"
+    }
+   ],
+   "match": "OTT @ NYI",
+   "profit": 0.0086,
+   "seen": "2026-12-26T18:25:05+00:00"
+  },
+  "nhl:401893010|{\"line\": 1.5, \"t\": \"spread\", \"team\": \"New York Islanders\"}|FanDuel": {
+   "dec": 1.6329,
+   "dk": "-180",
+   "ev": 0.0147,
+   "fair": 0.6214,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893010",
+   "kind": "single",
+   "league": "nhl",
+   "market": "spread",
+   "match": "OTT @ NYI",
+   "price": "-158",
+   "seen": "2026-12-26T18:25:05+00:00",
+   "side": "{\"line\": 1.5, \"t\": \"spread\", \"team\": \"New York Islanders\"}",
+   "spec": {
+    "line": 1.5,
+    "t": "spread",
+    "team": "New York Islanders"
+   },
+   "start": "2026-12-28T00:00Z",
+   "team": "New York Islanders +1.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
   },
   "nhl:401893011|home|FanDuel": {
    "dec": 2.58,
