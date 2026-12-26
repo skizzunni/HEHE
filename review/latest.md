@@ -1,6 +1,6 @@
-# Review 2026-12-25
+# Review 2026-12-26
 
-Picks 5-2 (71.4% vs 61.6% claimed, ROI +8.6%).
+No picks settled yet.
 Ladder: run 27, bank $16.29, 4 win(s) in a row, best $16.29; 6 wins to $10,000.
 Ladder runs: 1) 2026-12-05, 1 day, peak $1.00, lost on Motherwell or draw; 2) 2026-12-06, 1 day, peak $1.00, lost on Trevor Lawrence: 175+ Passing Yards (149, missed by 26); 3) 2026-12-07, 1 day, peak $1.00, lost on Sam Darnold: 200+ Passing Yards (137, missed by 63); 4) 2026-12-08, 2 days, peak $2.02, lost on Under 7.5 goals (8, missed by 0.5), Over 4.5 goals (3, missed by 1.5); 5) 2026-12-10, 1 day, peak $1.00, lost on Minnesota Timberwolves to win, Over 220.5 points (211, missed by 9.5); 6) 2026-12-11, 2 days, peak $2.00, lost on Strasbourg or draw; 7) 2026-12-13, 2 days, peak $2.00, lost on Over 216.5 points (214, missed by 2.5); 8) 2026-12-15, 3 days, peak $4.03, lost on Ladd McConkey: 4+ Receptions (3, missed by 1), Over 214.5 points (208, missed by 6.5), Borac Banja Luka or draw; 9) 2026-12-18, 4 days, peak $10.03, lost on Over 209.5 points (207, missed by 2.5); 10) 2026-12-22, 4 days, peak $16.29, live. Replayed on every saved card: as ranked 26/58 cashed at 2.16x, without props 23/58 at 2.23x.
 Running ahead: NCAAF over on all saved lines 158/177 vs 82% (17 games); NCAAF teamover on all saved lines 193/217 vs 82% (15 games); NFL over on all saved lines 274/305 vs 81% (34 games); NFL teamover on all saved lines 394/429 vs 81% (34 games); NHL over on all saved lines 126/144 vs 84% (86 games); NHL teamunder on all saved lines 231/264 vs 83% (86 games); NHL under on all saved lines 190/215 vs 82% (86 games).
@@ -8,7 +8,7 @@ Running cold (last 7 days, all saved lines at 70-95%): NBA over 468/608 (77% vs 
 Pre-registered test, college + NFL spreads getting 7-13.5 points: 269/331 (81% vs 81% stated) -- by game, one line each: 33/39 (85% vs 84%); fine -- the caution on this band is off (locks.apply_prereg). History at the main closing spread: dogs getting 7.5-14 covered 53% then 61% in the NFL (2023, 2024; n 30, 51) and 49% then 56% in college (n 105, 208).
 Pre-registered tests also running: NFL spreads getting 14+ points (legs from 2026-11-14): 221/243 (91% vs 84% stated) -- by game, one line each: 31/34 (91% vs 83%); fine -- the caution on this band is off; college football team-total unders (legs from 2026-11-15): 216/275 (79% vs 81% stated) -- by game, one line each: 13/15 (87% vs 83%); fine -- the caution on this band is off; NBA game overs (legs from 2026-11-24): 1153/1348 (86% vs 84% stated) -- by game, one line each: 80/95 (84% vs 83%); fine -- the caution on this band is off.
 Pre-registered test, home-side value bets (finds from 2026-11-15, needs 60): 56/122 (46% vs 53.0% fair); away finds the same days 50/128 (39% vs 38% fair); SHORT by 5+ points -- propose dropping home value bets to the user.
-Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 23/49 covered vs 25.3 expected (z -0.67, ROI -11.9%); 101 more to decide (about Feb 27, 2027 at the current pace).
+Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 23/49 covered vs 25.3 expected (z -0.67, ROI -11.9%); 101 more to decide (about Mar 2, 2027 at the current pace).
 Props by the book's fair chance (won, by half; fair / our stated): 70-80% 77%, 77% (76% / 78%); 80-85% 86%, 82% (83% / 83%); 85-90% 84%, 83% (88% / 85%); 90%+ 84%, 87% (93% / 85%).
 Soccer or-draw picks by side: home 75% vs 74% stated on 782 (halves 77%, 73%); away 72% vs 73% stated on 388 (halves 73%, 72%). Short in both halves: 60-65% (59%, then 53%). Straight wins: 68% vs 68% stated on 406; 81 of 129 losses were draws. With full price history: 78% vs 73% stated on 251 (halves 82% vs 73%, 74% vs 73%); older picks without it: 52% vs 59% on 155.
 Soccer draws on the board: 23% of 2240 games; most in EFL3 39% of 38, AUS 33% of 42, URU 31% of 45, DEN 30% of 33, EFL1 30% of 133 -- where a straight win most often loses to a draw.
@@ -50,22 +50,17 @@ Home and away picks, by half: NBA home 71% vs 68% then 60% vs 68%, away 76% vs 6
 Injuries at tip-off (668 games, 44 days, early read): my side more out: 1st 72/106 68% vs 64% | 2nd 74/123 60% vs 62%; even: 1st 59/97 61% vs 63% | 2nd 49/84 58% vs 62%; their side more out: 1st 96/129 74% vs 66% | 2nd 87/129 67% vs 64%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 88% then 85% vs 93%, 93% stated (17+20).
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 4/13 vs 65% stated (1.3% by luck; about 1.2 of 94 teams expected this far behind by chance); NBA New York Knicks 12/24 vs 69% stated (3.8% by luck; about 3.6 of 94 teams expected this far behind by chance); NHL Los Angeles Kings 4/13 vs 56% stated (6.3% by luck; about 5.9 of 94 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 0-0; swept 7 of 63 past days (last 2026-12-24) | 80%+ today 0-0; swept 23 of 60 past days (last 2026-12-23).
+High-chance sweep: 70%+ today 0-0, 31 open; swept 7 of 63 past days (last 2026-12-24) | 80%+ today 0-0, 3 open; swept 23 of 60 past days (last 2026-12-23).
 Back-to-backs, board record so far: NHL on the tired side 10/24 vs 56%, against it 38/54 vs 62%; NBA on the tired side 26/37 vs 64%, against it 36/48 vs 72%.
 Props priced -2500 or shorter, by half: 247/266 (92.9% vs 87.4% stated, z +2.7) then 256/267 (95.9% vs 87.2% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.6% hit vs 44.5% stated on 748 (by half 212/536 then 92/212, 40% / 43% vs 44% / 45% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 2/48 against 6.5 expected (README 2026-11-27, caution)
-Closing line value: +0.79 points on 7 picks; beat the close on 42.9%.
-Board sweep: 5-2, 1 open -- broken (first loss: nba Los Angeles Lakers at 54%); 2.7 losses expected from the settled picks' chances, so 2 or more by now had a 82.1% chance; 1 of the 2 were near coin flips (called under 60%), 1 were real misses; losses by league: nba 2 (1.6 expected); American games 5-2, 1 open.
+Board sweep: 0-0, 56 open -- still clean; American games 0-0, 26 open (clean).
+Why picks lost (14 days): favourite lost 85, close game 67, coin flip 58, blowout 38, upset 30, price moved against it 21, drawn 13.
+POST-MORTEM OWED: 12-22 RJ Barrett: 10+ Points; 12-22 Minnesota Wild ML -215; 12-22 New Jersey Devils ML -164; 12-22 Tampa Bay Lightning ML -230; 12-22 Rice Owls ML -900
+Yesterday (2026-12-25): board 5-2 so far, 1 still ungraded, sweep broken by nba Los Angeles Lakers at 54%; 2.7 losses expected, 2 came in (82.1% chance of that many or more); tickets: ladder cashed.
 - LOST nba Los Angeles Lakers at 54% (-129), Los Angeles Lakers 104 - Philadelphia 76ers 126: margin 22 · the book had my side favoured too · called at 54% · coin flip · blowout; picks like it: 71 of 124 (57% vs 54% stated)
 - LOST nba Minnesota Timberwolves at 61% (-173), Minnesota Timberwolves 107 - Oklahoma City Thunder 114: margin 7 · the book had my side favoured too · called at 61% · favourite lost; picks like it: 93 of 135 (69% vs 61% stated)
-Why picks lost (14 days): favourite lost 91, close game 71, coin flip 61, blowout 40, upset 31, price moved against it 21, drawn 15.
-POST-MORTEM OWED: 12-22 RJ Barrett: 10+ Points; 12-22 Minnesota Wild ML -215; 12-22 New Jersey Devils ML -164; 12-22 Tampa Bay Lightning ML -230; 12-22 Rice Owls ML -900
-Yesterday (2026-12-24): board 3-0, clean sweep; tickets: ladder cashed, 10-leg cashed.
-LEAK ita: 55.0% hit vs 71.5% claimed on 20 calls (14 days)
-Locks 5/8 won, 1 open; Best play top 2 (64%) won; lost: Over 201.5 points (San Antonio Spurs at New York Knicks) San Antonio Spurs 93 - New York Knicks 91.
-Safe Locks 6/8 won, 1 open; Winners parlay top 2 (86%) open; Best play top 7 (55%) lost; lost: Over 188.5 points (San Antonio Spurs at New York Knicks) San Antonio Spurs 93 - New York Knicks 91.
 Ladder-consistency props (all time): 4850/5846 won (83.0%) vs 86.4% fair, 87.6% price, 83.4% stated on the board (heavy props capped).
-Props 81/97 vs 81.6% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): soccer 70.0% -> 78.1% on 237 (Wilson 72.4-82.9, 2026-12-02..2026-12-15)
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=397), ncaab 0.00 (n=199), ncaaf 0.00 (n=395), nfl 0.00 (n=131), nhl 0.00 (n=421)
