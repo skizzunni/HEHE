@@ -736,6 +736,27 @@
    "ticker": "KXNCAAFGAME-26DEC24WYOTULN-WYO",
    "won": 1
   },
+  "KXNCAAFGAME-26DEC26ILLUNC-UNC|YES": {
+   "ask": 0.73,
+   "bid": 0.72,
+   "cost": 0.7236,
+   "edge": 0.0111,
+   "fair": 0.7316,
+   "id": "ncaaf:401874419",
+   "label": "North Carolina Tar Heels",
+   "league": "ncaaf",
+   "match": "ILL @ UNC",
+   "posted": "2026-12-26T15:58:00+00:00",
+   "queue": 66108.75,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "North Carolina Tar Heels"
+   },
+   "start": "2026-12-26T20:30Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-26DEC26ILLUNC-UNC"
+  },
   "KXNCAAFGAME-26DEC26JMUPITT-JMU|YES": {
    "ask": 0.69,
    "bid": 0.68,
@@ -7480,6 +7501,28 @@
     "line": 7.5,
     "t": "spread",
     "team": "Illinois Fighting Illini"
+   },
+   "start": "2026-12-26T20:30Z",
+   "status": "open",
+   "ticker": "KXNCAAFSPREAD-26DEC26ILLUNC-UNC8"
+  },
+  "KXNCAAFSPREAD-26DEC26ILLUNC-UNC8|YES": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0003,
+   "fair": 0.5045,
+   "id": "ncaaf:401874419",
+   "label": "North Carolina Tar Heels -7.5",
+   "league": "ncaaf",
+   "match": "ILL @ UNC",
+   "posted": "2026-12-26T15:58:00+00:00",
+   "queue": 9557.96,
+   "side": "YES",
+   "spec": {
+    "line": -7.5,
+    "t": "spread",
+    "team": "North Carolina Tar Heels"
    },
    "start": "2026-12-26T20:30Z",
    "status": "open",
