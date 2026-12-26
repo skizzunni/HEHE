@@ -20719,7 +20719,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-26T00:10:55+00:00",
+      "checked_at": "2026-12-26T00:16:06+00:00",
       "conf": 64,
       "dc": false,
       "gate": {
@@ -20730,14 +20730,13 @@
       "league": "nfl",
       "match": "LAR @ SEA",
       "pick": "Seattle Seahawks",
-      "price": "-203",
-      "price_at": "2026-12-26T00:10:34+00:00",
+      "price": "-204",
+      "price_at": "2026-12-26T00:15:47+00:00",
       "price_market": "moneyline",
       "price_ref": "34118010:0ML84695443_1",
-      "prob_at": "2026-12-26T00:10:34+00:00",
+      "prob_at": "2026-12-26T00:15:47+00:00",
       "rank": 3,
-      "ready": false,
-      "reason": "awaiting this game's price after its lineup/news change",
+      "ready": true,
       "side": "home",
       "start": "2026-12-26T01:15Z"
      },
@@ -20812,9 +20811,7 @@
    ],
    "candidate_news": {},
    "candidate_observations": {},
-   "frozen": [
-    "nfl"
-   ],
+   "frozen": [],
    "news": {
     "nba": "2026-12-25T15:13:26+00:00",
     "nfl": "2026-12-26T00:10:55+00:00"
