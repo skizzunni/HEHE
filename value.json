@@ -22445,6 +22445,23 @@
    "tip": "2:00 PM",
    "venue": "FanDuel"
   },
+  "ncaaf:401874418|home|FanDuel": {
+   "dec": 4.1,
+   "ev": 0.0111,
+   "fair": 0.2466,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaaf:401874418",
+   "kind": "value",
+   "league": "ncaaf",
+   "match": "JMU @ PITT",
+   "price": "+310",
+   "seen": "2026-12-26T16:39:52+00:00",
+   "side": "home",
+   "start": "2026-12-26T19:00Z",
+   "team": "Pittsburgh Panthers",
+   "tip": "2:00 PM",
+   "venue": "FanDuel"
+  },
   "ncaaf:401874420|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Central Michigan Chippewas\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
@@ -36867,6 +36884,26 @@
    "prob": 0.248,
    "seen": "2026-12-23T15:01:34+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|ncaaf:401874418:home": {
+   "ev": 0.0111,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0111,
+     "fair": 0.2466,
+     "id": "ncaaf:401874418",
+     "price": "+310",
+     "side": "home",
+     "spec": null,
+     "team": "Pittsburgh Panthers"
+    }
+   ],
+   "payout": 4.1,
+   "prob": 0.2466,
+   "seen": "2026-12-26T16:39:52+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
