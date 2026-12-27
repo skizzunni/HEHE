@@ -182761,11 +182761,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "JJ Peterka",
   "p": 0.8591,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401892995|n:mathew barzal|Shots on Goal|2+": {
   "aid": null,
@@ -182777,11 +182779,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mathew Barzal",
   "p": 0.6694,
   "p_fair": null,
   "price": "-250",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892995|n:matthew schaefer|Shots on Goal|3+": {
   "aid": null,
@@ -182793,11 +182797,13 @@
   "league": "nhl",
   "line": "3+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matthew Schaefer",
   "p": 0.6656,
   "p_fair": null,
   "price": "-245",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892995|n:morgan geekie|Shots on Goal|2+": {
   "aid": null,
@@ -182809,11 +182815,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Morgan Geekie",
   "p": 0.6656,
   "p_fair": null,
   "price": "-245",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401892995|n:simon holmstrom|Shots on Goal|1+": {
   "aid": null,
@@ -182825,11 +182833,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Simon Holmstrom",
   "p": 0.8386,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892996|n:jack hughes|Shots on Goal|2+": {
   "aid": null,
@@ -183628,6 +183638,22 @@
   "price": "-345",
   "status": "open"
  },
+ "nhl:401893004|n:trevor connelly|Shots on Goal|2+": {
+  "aid": null,
+  "date": "2026-12-26",
+  "edge": null,
+  "gid": "nhl:401893004",
+  "imp": 0.7619,
+  "label": "Trevor Connelly: 2+ Shots on Goal",
+  "league": "nhl",
+  "line": "2+",
+  "market": "Shots on Goal",
+  "name": "Trevor Connelly",
+  "p": 0.7141,
+  "p_fair": null,
+  "price": "-320",
+  "status": "open"
+ },
  "nhl:401893004|n:tyler toffoli|Shots on Goal|1+": {
   "aid": null,
   "date": "2026-12-26",
@@ -183642,6 +183668,22 @@
   "p": 0.8331,
   "p_fair": null,
   "price": "-800",
+  "status": "open"
+ },
+ "nhl:401893004|n:will smith|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-26",
+  "edge": null,
+  "gid": "nhl:401893004",
+  "imp": 0.9355,
+  "label": "Will Smith: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Will Smith",
+  "p": 0.8767,
+  "p_fair": null,
+  "price": "-1450",
   "status": "open"
  },
  "nhl:401893004|n:will smith|Shots on Goal|2+": {
