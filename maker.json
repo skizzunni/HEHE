@@ -35415,6 +35415,7 @@
    "cost": 0.5144,
    "edge": 0.0118,
    "fair": 0.5204,
+   "fill": "strict",
    "id": "nfl:401873144",
    "label": "over 42.5",
    "league": "nfl",
@@ -35427,8 +35428,9 @@
     "t": "over"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC27CARPIT-43"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC27CARPIT-43",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC27CLEBAL-42|NO": {
    "ask": 0.51,
