@@ -29172,6 +29172,7 @@
    "cost": 0.7236,
    "edge": 0.0294,
    "fair": 0.7449,
+   "fill": "touch",
    "id": "nfl:401873148",
    "label": "New Orleans Saints",
    "league": "nfl",
@@ -29184,8 +29185,9 @@
     "team": "New Orleans Saints"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC27ARINO-NO"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC27ARINO-NO",
+   "won": 1
   },
   "KXNFLGAME-26DEC27CARPIT-CAR|YES": {
    "ask": 0.6,
@@ -29193,6 +29195,7 @@
    "cost": 0.5943,
    "edge": 0.0011,
    "fair": 0.5949,
+   "fill": "touch",
    "id": "nfl:401873144",
    "label": "Carolina Panthers",
    "league": "nfl",
@@ -29205,8 +29208,9 @@
     "team": "Carolina Panthers"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC27CARPIT-CAR"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC27CARPIT-CAR",
+   "won": 1
   },
   "KXNFLGAME-26DEC27CLEBAL-BAL|YES": {
    "ask": 0.6,
@@ -29256,6 +29260,7 @@
    "cost": 0.664,
    "edge": 0.0029,
    "fair": 0.666,
+   "fill": "touch",
    "id": "nfl:401873150",
    "label": "Los Angeles Chargers",
    "league": "nfl",
@@ -29268,8 +29273,9 @@
     "team": "Los Angeles Chargers"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC27LACMIA-LAC"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC27LACMIA-LAC",
+   "won": 1
   },
   "KXNFLGAME-26DEC27NENYJ-NYJ|YES": {
    "ask": 0.58,
@@ -29321,6 +29327,7 @@
    "cost": 0.6042,
    "edge": 0.0117,
    "fair": 0.6113,
+   "fill": "touch",
    "id": "nfl:401873146",
    "label": "Tampa Bay Buccaneers",
    "league": "nfl",
@@ -29333,8 +29340,9 @@
     "team": "Tampa Bay Buccaneers"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC27TBATL-TB"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC27TBATL-TB",
+   "won": 1
   },
   "KXNFLGAME-26DEC27TENLV-LV|YES": {
    "ask": 0.59,
@@ -31975,6 +31983,7 @@
    "cost": 0.5044,
    "edge": 0.0026,
    "fair": 0.5057,
+   "fill": "strict",
    "id": "nfl:401873148",
    "label": "Arizona Cardinals +6.5",
    "league": "nfl",
@@ -31988,8 +31997,9 @@
     "team": "Arizona Cardinals"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC27ARINO-NO7"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC27ARINO-NO7",
+   "won": 0
   },
   "KXNFLSPREAD-26DEC27ARINO-NO8|NO": {
    "ask": 0.51,
@@ -31997,6 +32007,7 @@
    "cost": 0.5044,
    "edge": 0.0116,
    "fair": 0.5103,
+   "fill": "strict",
    "id": "nfl:401873148",
    "label": "Arizona Cardinals +7.5",
    "league": "nfl",
@@ -32010,8 +32021,9 @@
     "team": "Arizona Cardinals"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC27ARINO-NO8"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC27ARINO-NO8",
+   "won": 0
   },
   "KXNFLSPREAD-26DEC27JACDAL-JAC4|NO": {
    "ask": 0.52,
@@ -32063,6 +32075,7 @@
    "cost": 0.5044,
    "edge": 0.0116,
    "fair": 0.5103,
+   "fill": "touch",
    "id": "nfl:401873150",
    "label": "Miami Dolphins +4.5",
    "league": "nfl",
@@ -32076,8 +32089,9 @@
     "team": "Miami Dolphins"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC27LACMIA-LAC5"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC27LACMIA-LAC5",
+   "won": 1
   },
   "KXNFLSPREAD-26DEC27NENYJ-NYJ3|YES": {
    "ask": 0.51,
@@ -35527,6 +35541,7 @@
    "cost": 0.5044,
    "edge": 0.0116,
    "fair": 0.5103,
+   "fill": "touch",
    "id": "nfl:401873150",
    "label": "under 42.5",
    "league": "nfl",
@@ -35539,8 +35554,9 @@
     "t": "under"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC27LACMIA-43"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC27LACMIA-43",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC27NENYJ-42|NO": {
    "ask": 0.53,
@@ -35592,6 +35608,7 @@
    "cost": 0.5144,
    "edge": 0.0008,
    "fair": 0.5148,
+   "fill": "strict",
    "id": "nfl:401873146",
    "label": "over 40.5",
    "league": "nfl",
@@ -35604,8 +35621,9 @@
     "t": "over"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC27TBATL-41"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC27TBATL-41",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC27TENLV-52|YES": {
    "ask": 0.52,
