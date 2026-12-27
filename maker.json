@@ -29218,6 +29218,7 @@
    "cost": 0.5943,
    "edge": 0.0011,
    "fair": 0.5949,
+   "fill": "strict",
    "id": "nfl:401873149",
    "label": "Baltimore Ravens",
    "league": "nfl",
@@ -29230,8 +29231,9 @@
     "team": "Baltimore Ravens"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLGAME-26DEC27CLEBAL-BAL"
+   "status": "graded",
+   "ticker": "KXNFLGAME-26DEC27CLEBAL-BAL",
+   "won": 1
   },
   "KXNFLGAME-26DEC27JACDAL-JAC|YES": {
    "ask": 0.66,
@@ -35438,6 +35440,7 @@
    "cost": 0.5044,
    "edge": 0.0207,
    "fair": 0.5148,
+   "fill": "strict",
    "id": "nfl:401873149",
    "label": "under 41.5",
    "league": "nfl",
@@ -35450,8 +35453,9 @@
     "t": "under"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC27CLEBAL-42"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC27CLEBAL-42",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC27CLEBAL-43|NO": {
    "ask": 0.51,
@@ -35459,6 +35463,7 @@
    "cost": 0.5044,
    "edge": 0.0116,
    "fair": 0.5103,
+   "fill": "strict",
    "id": "nfl:401873149",
    "label": "under 42.5",
    "league": "nfl",
@@ -35471,8 +35476,9 @@
     "t": "under"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC27CLEBAL-43"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC27CLEBAL-43",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC27JACDAL-55|YES": {
    "ask": 0.51,
