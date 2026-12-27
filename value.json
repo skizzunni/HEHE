@@ -14562,6 +14562,23 @@
    "profit": 0.0283,
    "seen": "2026-12-27T01:58:34+00:00"
   },
+  "nba:401910199|away|FanDuel": {
+   "dec": 3.95,
+   "ev": 0.0464,
+   "fair": 0.2649,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910199",
+   "kind": "value",
+   "league": "nba",
+   "match": "MIL @ ORL",
+   "price": "+295",
+   "seen": "2026-12-27T15:01:26+00:00",
+   "side": "away",
+   "start": "2026-12-27T23:00Z",
+   "team": "Milwaukee Bucks",
+   "tip": "6:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910199|{\"line\": 222.5, \"t\": \"over\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
@@ -36549,6 +36566,26 @@
    "prob": 0.2751,
    "seen": "2026-12-26T17:17:00+00:00",
    "status": "won",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910199:away": {
+   "ev": 0.0464,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0464,
+     "fair": 0.2649,
+     "id": "nba:401910199",
+     "price": "+295",
+     "side": "away",
+     "spec": null,
+     "team": "Milwaukee Bucks"
+    }
+   ],
+   "payout": 3.95,
+   "prob": 0.2649,
+   "seen": "2026-12-27T15:01:26+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
