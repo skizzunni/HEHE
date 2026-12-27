@@ -97297,6 +97297,22 @@
   "price": "-1000",
   "status": "open"
  },
+ "nba:401910206|n:jake laravia|Points|5+": {
+  "aid": null,
+  "date": "2026-12-27",
+  "edge": 11.9,
+  "gid": "nba:401910206",
+  "imp": 0.7959,
+  "label": "Jake Laravia: 5+ Points",
+  "league": "nba",
+  "line": "5+",
+  "market": "Points",
+  "name": "Jake Laravia",
+  "p": 0.7473,
+  "p_fair": 0.8904,
+  "price": "-390",
+  "status": "open"
+ },
  "nba:401910206|n:quentin grimes|Pts + Reb + Ast|20+": {
   "aid": null,
   "date": "2026-12-27",
@@ -97311,6 +97327,22 @@
   "p": 0.7456,
   "p_fair": 0.8036,
   "price": "-400",
+  "status": "open"
+ },
+ "nba:401910206|n:quentin grimes|Threes Made|1+": {
+  "aid": null,
+  "date": "2026-12-27",
+  "edge": -3.9,
+  "gid": "nba:401910206",
+  "imp": 0.9167,
+  "label": "Quentin Grimes: 1+ Threes Made",
+  "league": "nba",
+  "line": "1+",
+  "market": "Threes Made",
+  "name": "Quentin Grimes",
+  "p": 0.8456,
+  "p_fair": 0.8805,
+  "price": "-1100",
   "status": "open"
  },
  "nba:401937079|n:aaron wiggins|Pts + Ast|10+": {
@@ -184342,11 +184374,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brock Boeser",
   "p": 0.8703,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893002|n:joel farabee|Shots on Goal|1+": {
   "aid": null,
@@ -184357,11 +184391,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Joel Farabee",
   "p": 0.8776,
   "price": "-2000",
   "prop_lock": true,
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401893002|n:joel farabee|Shots on Goal|2+": {
   "aid": null,
@@ -184373,11 +184409,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Joel Farabee",
   "p": 0.7218,
   "p_fair": null,
   "price": "-335",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401893002|n:matt coronato|Shots on Goal|2+": {
   "aid": null,
@@ -184389,11 +184427,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matt Coronato",
   "p": 0.7193,
   "p_fair": null,
   "price": "-330",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893002|n:matvei gridin|Shots on Goal|1+": {
   "aid": null,
@@ -184405,11 +184445,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matvei Gridin",
   "p": 0.8703,
   "p_fair": null,
   "price": "-1300",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401893002|n:simon nemec|Shots on Goal|1+": {
   "aid": null,
@@ -184421,11 +184463,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Simon Nemec",
   "p": 0.8435,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401893003|n:brandt clarke|Shots on Goal|1+": {
   "aid": null,
@@ -184681,6 +184725,22 @@
   "price": "-1000",
   "status": "open"
  },
+ "nhl:401893005|n:matvei michkov|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-27",
+  "edge": null,
+  "gid": "nhl:401893005",
+  "imp": 0.9,
+  "label": "Matvei Michkov: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Matvei Michkov",
+  "p": 0.8419,
+  "p_fair": null,
+  "price": "-900",
+  "status": "open"
+ },
  "nhl:401893005|n:patrick kane|Shots on Goal|2+": {
   "aid": null,
   "date": "2026-12-27",
@@ -184743,6 +184803,22 @@
   "p": 0.8512,
   "p_fair": null,
   "price": "-1000",
+  "status": "open"
+ },
+ "nhl:401893007|n:gabe perreault|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-27",
+  "edge": null,
+  "gid": "nhl:401893007",
+  "imp": 0.9,
+  "label": "Gabe Perreault: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Gabe Perreault",
+  "p": 0.8419,
+  "p_fair": null,
+  "price": "-900",
   "status": "open"
  },
  "nhl:401893007|n:jimmy snuggerud|Shots on Goal|2+": {
@@ -184839,6 +184915,22 @@
   "p": 0.8323,
   "p_fair": null,
   "price": "-800",
+  "status": "open"
+ },
+ "nhl:401893010|n:jake sanderson|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-27",
+  "edge": null,
+  "gid": "nhl:401893010",
+  "imp": 0.9,
+  "label": "Jake Sanderson: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Jake Sanderson",
+  "p": 0.8419,
+  "p_fair": null,
+  "price": "-900",
   "status": "open"
  },
  "nhl:401893010|n:shane pinto|Shots on Goal|1+": {
