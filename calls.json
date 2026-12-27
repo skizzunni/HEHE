@@ -21350,7 +21350,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-27T21:38:50+00:00",
+      "checked_at": "2026-12-27T21:45:05+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
@@ -21362,10 +21362,10 @@
       "match": "BKN @ NY",
       "pick": "New York Knicks",
       "price": "-425",
-      "price_at": "2026-12-27T21:38:31+00:00",
+      "price_at": "2026-12-27T21:43:57+00:00",
       "price_market": "moneyline",
       "price_ref": "35250065:0ML87813456_1",
-      "prob_at": "2026-12-27T21:38:31+00:00",
+      "prob_at": "2026-12-27T21:43:57+00:00",
       "rank": 3,
       "ready": true,
       "side": "home",
@@ -21569,7 +21569,7 @@
    ],
    "candidate_news": {
     "epl": "2026-12-27T13:08:32+00:00",
-    "nba": "2026-12-27T21:38:50+00:00",
+    "nba": "2026-12-27T21:45:05+00:00",
     "nfl": "2026-12-27T16:57:10+00:00"
    },
    "candidate_observations": {
@@ -21581,40 +21581,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-27T21:38:50+00:00",
+      "checked_at": "2026-12-27T21:45:05+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
-       "ok": true,
-       "what": "injury report checked (7 listed)"
+       "ok": false,
+       "what": "injury report not fetched or game summary unverifiable"
       },
       "id": "nba:401910196",
       "league": "nba",
       "match": "WSH @ CLE",
       "pick": "Cleveland Cavaliers",
       "price": "-397",
-      "price_at": "2026-12-27T21:38:31+00:00",
+      "price_at": "2026-12-27T21:43:57+00:00",
       "price_market": "moneyline",
       "price_ref": "35250063:0ML87813454_1",
-      "prob_at": "2026-12-27T21:38:31+00:00",
+      "prob_at": "2026-12-27T21:43:57+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "injury report not fetched or game summary unverifiable",
       "side": "home",
       "start": "2026-12-27T23:00Z"
      },
      "dc": false,
-     "fp": "f56229cbe7a8",
+     "fp": "6acf459eb5a7",
      "gate": {
-      "ok": true,
-      "what": "injury report checked (7 listed)"
+      "ok": false,
+      "what": "injury report not fetched or game summary unverifiable"
      },
      "id": "nba:401910196",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-27T21:45:05+00:00",
+       "what": "injury report not fetched or game summary unverifiable"
+      }
+     ],
      "match": "WSH @ CLE",
-     "news_at": "2026-12-27T17:52:21+00:00",
+     "news_at": "2026-12-27T21:45:05+00:00",
      "pick": "Cleveland Cavaliers",
      "price": "-397",
-     "price_at": "2026-12-27T21:38:31+00:00",
+     "price_at": "2026-12-27T21:43:57+00:00",
      "price_market": "moneyline",
      "price_ref": "35250063:0ML87813454_1",
      "side": "home",
@@ -21629,7 +21637,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-27T21:38:50+00:00",
+      "checked_at": "2026-12-27T21:45:05+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -21641,10 +21649,10 @@
       "match": "CHA @ MIA",
       "pick": "Miami Heat",
       "price": "-408",
-      "price_at": "2026-12-27T21:38:31+00:00",
+      "price_at": "2026-12-27T21:43:57+00:00",
       "price_market": "moneyline",
       "price_ref": "35250064:0ML87813455_1",
-      "prob_at": "2026-12-27T21:38:31+00:00",
+      "prob_at": "2026-12-27T21:43:57+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -21661,7 +21669,7 @@
      "match": "CHA @ MIA",
      "pick": "Miami Heat",
      "price": "-408",
-     "price_at": "2026-12-27T21:38:31+00:00",
+     "price_at": "2026-12-27T21:43:57+00:00",
      "price_market": "moneyline",
      "price_ref": "35250064:0ML87813455_1",
      "side": "home",
@@ -21676,7 +21684,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-27T21:38:50+00:00",
+      "checked_at": "2026-12-27T21:45:05+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
@@ -21688,10 +21696,10 @@
       "match": "BKN @ NY",
       "pick": "New York Knicks",
       "price": "-425",
-      "price_at": "2026-12-27T21:38:31+00:00",
+      "price_at": "2026-12-27T21:43:57+00:00",
       "price_market": "moneyline",
       "price_ref": "35250065:0ML87813456_1",
-      "prob_at": "2026-12-27T21:38:31+00:00",
+      "prob_at": "2026-12-27T21:43:57+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -21709,7 +21717,7 @@
      "news_at": "2026-12-27T21:33:43+00:00",
      "pick": "New York Knicks",
      "price": "-425",
-     "price_at": "2026-12-27T21:38:31+00:00",
+     "price_at": "2026-12-27T21:43:57+00:00",
      "price_market": "moneyline",
      "price_ref": "35250065:0ML87813456_1",
      "side": "home",
@@ -21724,40 +21732,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-27T21:38:50+00:00",
+      "checked_at": "2026-12-27T21:45:05+00:00",
       "conf": 81,
       "dc": false,
       "gate": {
-       "ok": true,
-       "what": "injury report checked (9 listed)"
+       "ok": false,
+       "what": "injury report not fetched or game summary unverifiable"
       },
       "id": "nba:401910203",
       "league": "nba",
       "match": "IND @ DEN",
       "pick": "Denver Nuggets",
       "price": "-521",
-      "price_at": "2026-12-27T21:38:31+00:00",
+      "price_at": "2026-12-27T21:43:57+00:00",
       "price_market": "moneyline",
       "price_ref": "35250071:0ML87813472_1",
-      "prob_at": "2026-12-27T21:38:31+00:00",
+      "prob_at": "2026-12-27T21:43:57+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "injury report not fetched or game summary unverifiable",
       "side": "home",
       "start": "2026-12-28T01:00Z"
      },
      "dc": false,
-     "fp": "7c527b111c1c",
+     "fp": "6acf459eb5a7",
      "gate": {
-      "ok": true,
-      "what": "injury report checked (9 listed)"
+      "ok": false,
+      "what": "injury report not fetched or game summary unverifiable"
      },
      "id": "nba:401910203",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-27T21:45:05+00:00",
+       "what": "injury report not fetched or game summary unverifiable"
+      }
+     ],
      "match": "IND @ DEN",
-     "news_at": "2026-12-27T20:40:20+00:00",
+     "news_at": "2026-12-27T21:45:05+00:00",
      "pick": "Denver Nuggets",
      "price": "-521",
-     "price_at": "2026-12-27T21:38:31+00:00",
+     "price_at": "2026-12-27T21:43:57+00:00",
      "price_market": "moneyline",
      "price_ref": "35250071:0ML87813472_1",
      "side": "home",
@@ -21772,48 +21788,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-27T21:38:50+00:00",
+      "checked_at": "2026-12-27T21:45:05+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
-       "ok": true,
-       "what": "injury report checked (8 listed)"
+       "ok": false,
+       "what": "injury report not fetched or game summary unverifiable"
       },
       "id": "nba:401910205",
       "league": "nba",
       "match": "PHI @ LAC",
       "pick": "Philadelphia 76ers",
       "price": "-397",
-      "price_at": "2026-12-27T21:38:31+00:00",
+      "price_at": "2026-12-27T21:43:57+00:00",
       "price_market": "moneyline",
       "price_ref": "35250073:0ML87813474_3",
-      "prob_at": "2026-12-27T21:38:31+00:00",
+      "prob_at": "2026-12-27T21:43:57+00:00",
       "rank": null,
       "ready": false,
-      "reason": "awaiting this game's price after its lineup/news change",
+      "reason": "injury report not fetched or game summary unverifiable",
       "side": "away",
       "start": "2026-12-28T02:00Z"
      },
      "dc": false,
-     "fp": "e564c75367cd",
+     "fp": "6acf459eb5a7",
      "gate": {
-      "ok": true,
-      "what": "injury report checked (8 listed)"
+      "ok": false,
+      "what": "injury report not fetched or game summary unverifiable"
      },
      "id": "nba:401910205",
      "league": "nba",
      "log": [
       {
        "event": "news",
-       "t": "2026-12-27T21:38:50+00:00",
-       "what": "injury report checked (8 listed)"
+       "t": "2026-12-27T21:45:05+00:00",
+       "what": "injury report not fetched or game summary unverifiable"
       }
      ],
      "match": "PHI @ LAC",
-     "news_at": "2026-12-27T21:38:50+00:00",
+     "news_at": "2026-12-27T21:45:05+00:00",
      "pick": "Philadelphia 76ers",
      "price": "-397",
-     "price_at": "2026-12-27T21:38:31+00:00",
+     "price_at": "2026-12-27T21:43:57+00:00",
      "price_market": "moneyline",
      "price_ref": "35250073:0ML87813474_3",
      "side": "away",
