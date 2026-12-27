@@ -183126,11 +183126,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Alex Ovechkin",
   "p": 0.8435,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401892998|n:alex tuch|Shots on Goal|2+": {
   "aid": null,
@@ -183142,11 +183144,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Alex Tuch",
   "p": 0.7193,
   "p_fair": null,
   "price": "-330",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nhl:401892998|n:charlie coyle|Shots on Goal|1+": {
   "aid": null,
@@ -183158,11 +183162,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Charlie Coyle",
   "p": 0.8651,
   "p_fair": null,
   "price": "-1200",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892998|n:cole hutson|Shots on Goal|1+": {
   "aid": null,
@@ -183173,11 +183179,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Cole Hutson",
   "p": 0.8776,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401892998|n:jordan kyrou|Shots on Goal|1+": {
   "aid": null,
@@ -183193,7 +183201,9 @@
   "p": 0.8386,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401892998|n:kent johnson|Shots on Goal|1+": {
   "aid": null,
@@ -183205,11 +183215,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kent Johnson",
   "p": 0.8435,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401892999|n:andrei svechnikov|Shots on Goal|2+": {
   "aid": null,
