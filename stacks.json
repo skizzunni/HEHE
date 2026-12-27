@@ -1278,12 +1278,13 @@
    "match": "Auckland FC at Melbourne City FC",
    "p": 0.9669,
    "p_model": 0.9652,
+   "score": "Auckland FC 0 - Melbourne City FC 3",
    "spec": {
     "line": 2.5,
     "t": "nomargin",
     "team": "Auckland FC"
    },
-   "status": "open"
+   "status": "won"
   },
   "aus:401892115|No \u00b7 Melbourne City FC wins by over 2.5 goals": {
    "away": "Auckland FC",
@@ -1295,12 +1296,13 @@
    "match": "Auckland FC at Melbourne City FC",
    "p": 0.9069,
    "p_model": 0.902,
+   "score": "Auckland FC 0 - Melbourne City FC 3",
    "spec": {
     "line": 2.5,
     "t": "nomargin",
     "team": "Melbourne City FC"
    },
-   "status": "open"
+   "status": "lost"
   },
   "aus:401892115|Over 0.5 goals": {
    "away": "Auckland FC",
@@ -1312,11 +1314,12 @@
    "match": "Auckland FC at Melbourne City FC",
    "p": 0.9377,
    "p_model": 0.9345,
+   "score": "Auckland FC 0 - Melbourne City FC 3",
    "spec": {
     "line": 0.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "aus:401892116|No \u00b7 Newcastle Jets wins by over 2.5 goals": {
    "away": "Newcastle Jets",
@@ -92223,7 +92226,7 @@
    "logged": "2026-12-27T00:05",
    "n": 3,
    "prob": 0.7363,
-   "status": "open"
+   "status": "lost"
   },
   "20261227:4:0": {
    "fair": 1.29,

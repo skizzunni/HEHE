@@ -4,153 +4,153 @@
   "changed": false,
   "current": {
    "first": {
-    "hit": 71.2,
-    "n": 229,
-    "roi": -0.45
+    "hit": 71.4,
+    "n": 234,
+    "roi": -0.63
    },
    "rule": {
     "min_dec": 1.0,
     "per_sport": 2
    },
    "second": {
-    "hit": 92.3,
-    "n": 274,
-    "roi": 4.43
+    "hit": 92.6,
+    "n": 270,
+    "roi": 4.74
    }
   },
   "dates": [
    "2026-08-31",
-   "2026-12-26"
+   "2026-12-27"
   ],
-  "days": 111,
-  "split": "2026-10-25",
+  "days": 112,
+  "split": "2026-10-26",
   "table": [
    {
     "first": {
-     "hit": 71.9,
-     "n": 146,
-     "roi": -0.81
+     "hit": 71.3,
+     "n": 150,
+     "roi": -2.03
     },
     "rule": {
      "min_dec": 1.0,
      "per_sport": 1
     },
     "second": {
-     "hit": 84.4,
-     "n": 257,
-     "roi": 0.86
+     "hit": 85.0,
+     "n": 254,
+     "roi": 1.68
     }
    },
    {
     "first": {
-     "hit": 67.8,
-     "n": 146,
-     "roi": -3.06
+     "hit": 66.7,
+     "n": 150,
+     "roi": -4.88
     },
     "rule": {
      "min_dec": 1.15,
      "per_sport": 1
     },
     "second": {
-     "hit": 77.2,
-     "n": 246,
-     "roi": -0.67
+     "hit": 78.2,
+     "n": 243,
+     "roi": 0.57
     }
    },
    {
     "first": {
-     "hit": 71.2,
-     "n": 229,
+     "hit": 71.4,
+     "n": 234,
+     "roi": -0.63
+    },
+    "rule": {
+     "min_dec": 1.0,
+     "per_sport": 2
+    },
+    "second": {
+     "hit": 92.6,
+     "n": 270,
+     "roi": 4.74
+    }
+   },
+   {
+    "first": {
+     "hit": 66.8,
+     "n": 232,
+     "roi": -2.34
+    },
+    "rule": {
+     "min_dec": 1.15,
+     "per_sport": 2
+    },
+    "second": {
+     "hit": 81.4,
+     "n": 269,
+     "roi": 0.95
+    }
+   },
+   {
+    "first": {
+     "hit": 71.6,
+     "n": 261,
      "roi": -0.45
     },
     "rule": {
      "min_dec": 1.0,
-     "per_sport": 2
-    },
-    "second": {
-     "hit": 92.3,
-     "n": 274,
-     "roi": 4.43
-    }
-   },
-   {
-    "first": {
-     "hit": 67.0,
-     "n": 227,
-     "roi": -1.78
-    },
-    "rule": {
-     "min_dec": 1.15,
-     "per_sport": 2
-    },
-    "second": {
-     "hit": 81.0,
-     "n": 273,
-     "roi": 0.36
-    }
-   },
-   {
-    "first": {
-     "hit": 71.5,
-     "n": 256,
-     "roi": -0.21
-    },
-    "rule": {
-     "min_dec": 1.0,
      "per_sport": 3
     },
     "second": {
-     "hit": 93.1,
-     "n": 275,
-     "roi": 3.61
+     "hit": 93.4,
+     "n": 271,
+     "roi": 3.97
     }
    },
    {
     "first": {
-     "hit": 65.9,
-     "n": 255,
-     "roi": -2.97
+     "hit": 66.2,
+     "n": 260,
+     "roi": -3.0
     },
     "rule": {
      "min_dec": 1.15,
      "per_sport": 3
     },
     "second": {
-     "hit": 83.2,
-     "n": 274,
-     "roi": 1.57
+     "hit": 83.3,
+     "n": 270,
+     "roi": 1.75
     }
    },
    {
     "first": {
-     "hit": 70.3,
-     "n": 269,
-     "roi": -3.05
+     "hit": 70.8,
+     "n": 274,
+     "roi": -2.81
     },
     "rule": {
      "min_dec": 1.0,
      "per_sport": null
     },
     "second": {
-     "hit": 93.1,
-     "n": 275,
+     "hit": 93.0,
+     "n": 271,
+     "roi": 2.51
+    }
+   },
+   {
+    "first": {
+     "hit": 65.3,
+     "n": 274,
+     "roi": -4.6
+    },
+    "rule": {
+     "min_dec": 1.15,
+     "per_sport": null
+    },
+    "second": {
+     "hit": 84.8,
+     "n": 270,
      "roi": 2.58
-    }
-   },
-   {
-    "first": {
-     "hit": 64.7,
-     "n": 269,
-     "roi": -4.97
-    },
-    "rule": {
-     "min_dec": 1.15,
-     "per_sport": null
-    },
-    "second": {
-     "hit": 85.0,
-     "n": 274,
-     "roi": 2.75
     }
    }
   ]
@@ -203,12 +203,12 @@
   },
   "soccer": {
    "benched": false,
-   "hit": 75.1,
+   "hit": 75.2,
    "implied": 78.4,
-   "n": 555,
-   "roi": -4.3,
+   "n": 556,
+   "roi": -4.2,
    "upper95": 78.6,
-   "won": 417
+   "won": 418
   }
  },
  "log": [
