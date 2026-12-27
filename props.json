@@ -97377,6 +97377,22 @@
   "price": "-1100",
   "status": "open"
  },
+ "nba:401910196|n:aj dybantsa|Rebounds|4+": {
+  "aid": null,
+  "date": "2026-12-27",
+  "edge": -2.2,
+  "gid": "nba:401910196",
+  "imp": 0.9091,
+  "label": "AJ Dybantsa: 4+ Rebounds",
+  "league": "nba",
+  "line": "4+",
+  "market": "Rebounds",
+  "name": "AJ Dybantsa",
+  "p": 0.8496,
+  "p_fair": 0.8893,
+  "price": "-1000",
+  "status": "open"
+ },
  "nba:401910196|n:alex sarr|Rebounds|4+": {
   "aid": null,
   "date": "2026-12-27",
@@ -187405,11 +187421,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Anton Frondell",
   "p": 0.8512,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893005|n:frank nazar|Shots on Goal|1+": {
   "aid": null,
@@ -187421,11 +187439,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Frank Nazar",
   "p": 0.8512,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401893005|n:matvei michkov|Shots on Goal|1+": {
   "aid": null,
@@ -187437,11 +187457,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matvei Michkov",
   "p": 0.8419,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893005|n:patrick kane|Shots on Goal|2+": {
   "aid": null,
@@ -187453,11 +187475,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Patrick Kane",
   "p": 0.6688,
   "p_fair": null,
   "price": "-250",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893006|n:charlie coyle|Shots on Goal|1+": {
   "aid": null,
