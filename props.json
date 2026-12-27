@@ -133368,11 +133368,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Denzel Boston",
   "p": 0.8512,
   "p_fair": 0.8099,
   "price": "-580",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873149|n:derrick henry|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -133384,11 +133386,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Derrick Henry",
   "p": 0.4926,
   "p_fair": null,
   "price": "-150",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873149|n:derrick henry|Rushing Yards|30+": {
   "aid": null,
@@ -133400,11 +133404,13 @@
   "league": "nfl",
   "line": "30+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Derrick Henry",
   "p": 0.8481,
   "p_fair": 0.8204,
   "price": "-850",
-  "status": "open"
+  "status": "lost",
+  "value": 24.0
  },
  "nfl:401873149|n:dylan sampson|Receiving Yards|5+": {
   "aid": null,
@@ -133416,11 +133422,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Dylan Sampson",
   "p": 0.8487,
   "p_fair": 0.8641,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 18.0
  },
  "nfl:401873149|n:harold fannin|Receiving Yards|25+": {
   "aid": null,
@@ -133432,11 +133440,13 @@
   "league": "nfl",
   "line": "25+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Harold Fannin Jr.",
   "p": 0.8487,
   "p_fair": 0.7769,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 59.0
  },
  "nfl:401873149|n:jakobi lane|Receptions|2+": {
   "aid": null,
@@ -133448,11 +133458,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Ja'Kobi Lane",
   "p": 0.7943,
   "p_fair": 0.7702,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873149|n:justice hill|Receiving Yards|5+": {
   "aid": null,
@@ -133464,11 +133476,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Justice Hill",
   "p": 0.8487,
   "p_fair": 0.8557,
   "price": "-700",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nfl:401873149|n:mark andrews|Receptions|2+": {
   "aid": null,
@@ -133480,11 +133494,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Mark Andrews",
   "p": 0.7943,
   "p_fair": 0.777,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873149|n:quinshon judkins|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -133496,11 +133512,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Quinshon Judkins",
   "p": 0.3219,
   "p_fair": null,
   "price": "+145",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873149|n:zay flowers|Receptions|4+": {
   "aid": null,
@@ -133512,11 +133530,13 @@
   "league": "nfl",
   "line": "4+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Zay Flowers",
   "p": 0.8512,
   "p_fair": 0.8256,
   "price": "-580",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873150|n:chris bell|Receptions|2+": {
   "aid": null,
@@ -134225,6 +134245,22 @@
   "p": 0.5364,
   "p_fair": null,
   "price": "-210",
+  "status": "open"
+ },
+ "nfl:401873154|n:jk dobbins|Rushing Yards|10+": {
+  "aid": null,
+  "date": "2026-12-27",
+  "edge": -0.2,
+  "gid": "nfl:401873154",
+  "imp": 0.9,
+  "label": "J.K. Dobbins: 10+ Rushing Yards",
+  "league": "nfl",
+  "line": "10+",
+  "market": "Rushing Yards",
+  "name": "J.K. Dobbins",
+  "p": 0.8483,
+  "p_fair": 0.8979,
+  "price": "-900",
   "status": "open"
  },
  "nfl:401873154|n:josh cameron|Receptions|1+": {
