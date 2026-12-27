@@ -14,10 +14,10 @@ Soccer or-draw picks by side: home 75% vs 74% stated on 799 (halves 77%, 73%); a
 NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Columbus Blue Jackets (home, played yesterday) v Edmonton Oilers (rested) -- the board has the rested side; Montreal Canadiens (home, played yesterday) v Dallas Stars (rested) -- the board has the rested side; New York Islanders (home, played yesterday) v Ottawa Senators (rested) -- the board has the rested side. Board record so far: picks on the tired side 10/24 vs 56% stated; against the tired side 38/54 vs 62% stated.
 Soccer draws on the board: 23% of 2276 games; most in EFL3 39% of 38, EFL1 31% of 144, URU 31% of 45, AUS 31% of 45, DEN 30% of 33 -- where a straight win most often loses to a draw.
 Locks by bet type, by half: win 89% then 62% (vs 82%, 76%); spread 90% then 84% (vs 85%, 84%); total 88% then 86% (vs 84%, 85%); team total 89% then 89% (vs 86%, 85%); prop 80% then 75% (vs 82%, 78%). Short in both halves: prop.
-Locks by league, by half: NBA 85% then 84% (vs 83%, 85%); NHL 92% then 87% (vs 87%, 85%); NCAAF 83% then 84% (vs 80%, 79%); NFL 83% then 81% (vs 83%, 80%). No league short in both halves.
+Locks by league, by half: NBA 85% then 85% (vs 83%, 85%); NHL 92% then 87% (vs 87%, 85%); NCAAF 83% then 84% (vs 80%, 79%); NFL 83% then 81% (vs 83%, 80%). No league short in both halves.
 Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 76% then 76% (vs 84%, 79%; 62 legs); NBA prop 82% then 72% (vs 83%, 77%; 69 legs) -- of 14 pairs; information only.
-Locks soccer vs US, by half: soccer 92% then 67% (vs 82%, 76%; z +1.7 / -1.3; 76 legs); US 87% then 85% (vs 84%, 84%; z +2.0 / +0.6; 1254 legs).
-Locks totals by league and side, short in both halves: NBA overs 83% then 82% (vs 84%, 85%; 238 legs) -- of 5; information only.
+Locks soccer vs US, by half: soccer 92% then 67% (vs 82%, 76%; z +1.7 / -1.3; 76 legs); US 87% then 85% (vs 84%, 84%; z +2.0 / +0.6; 1255 legs).
+Locks totals by league and side, short in both halves: NBA overs 83% then 82% (vs 84%, 85%; 239 legs) -- of 5; information only.
 Prop Locks by league and market, by half: NBA Points 139/144 then 145/152 (97% / 95% vs 99% / 99%); NHL Shots on Goal 103/113 then 154/173 (91% / 89% vs 95% / 95%); NBA Assists 28/29 then 7/8 (97% / 88% vs 98% / 99%); NFL Receiving Yards 16/17 then 7/10 (94% / 70% vs 94% / 94%); NBA Rebounds 13/14 then 10/11 (93% / 91% vs 98% / 99%); NBA Pts + Reb + Ast 9/9 then 11/11 (100% / 100% vs 99% / 98%). More than 5 points short of the price in both halves: NBA Rebounds.
 NFL saved prop lines by market and price, by half: Receiving Yards past -400 150/170 then 138/165 (vs 146.0 / 140.5); Receiving Yards -350..-400 125/169 then 74/100 (vs 133.8 / 77.6); Receptions past -400 98/113 then 98/115 (vs 96.2 / 98.0); Receptions -350..-400 40/51 then 92/108 (vs 39.4 / 84.7); Rushing Yards past -400 58/67 then 58/69 (vs 57.0 / 58.7); Passing Yards past -400 44/51 then 36/41 (vs 43.4 / 35.1); Anytime Touchdown Scorer -186..-349 14/21 then 15/20 (vs 12.0 / 11.2).
 Locks props by market, by half: NBA Assists 26/33 then 17/21 (vs 85%, 77%); NFL Receiving Yards 14/19 then 11/16 (vs 86%, 79%). Short in both halves: NFL Receiving Yards.
@@ -84,7 +84,7 @@ Yesterday (2026-12-26): board 38-19, sweep broken by efl1 Middlesbrough or draw 
 - LOST nhl Utah Mammoth at 52% (-120), Los Angeles Kings 4 - Utah Mammoth 0: margin 4 · the book had my side favoured too · called at 52% · coin flip · blowout; picks like it: 121 of 221 (55% vs 54% stated)
 - LOST nhl Vegas Golden Knights at 60% (-166), San Jose Sharks 4 - Vegas Golden Knights 3: margin 1 · the book had my side favoured too · called at 60% · favourite lost · close game; picks like it: 143 of 223 (64% vs 59% stated)
 LEAK nhl: 50.0% hit vs 59.2% claimed on 86 calls (14 days)
-Locks 0/11 won, 10 open; Best play top 3 (51%) lost; lost: Trey McBride: 5+ Receptions (ARI @ NO) 2.
+Locks 1/11 won, 9 open; Best play top 3 (51%) lost; lost: Trey McBride: 5+ Receptions (ARI @ NO) 2.
 Safe Locks 0/11 won, 11 open; Winners parlay top 3 (80%) open; Best play top 9 (51%) open.
 Ladder-consistency props (all time): 4982/6004 won (83.0%) vs 86.4% fair, 87.6% price, 83.4% stated on the board (heavy props capped).
 Props 46/63 vs 74.1% claimed.
