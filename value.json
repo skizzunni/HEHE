@@ -24029,6 +24029,23 @@
    "tip": "1:00 PM",
    "venue": "Kalshi"
   },
+  "nfl:401873153|home|FanDuel": {
+   "dec": 2.36,
+   "ev": 0.0121,
+   "fair": 0.4289,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nfl:401873153",
+   "kind": "value",
+   "league": "nfl",
+   "match": "SF @ KC",
+   "price": "+136",
+   "seen": "2026-12-27T17:52:31+00:00",
+   "side": "home",
+   "start": "2026-12-27T21:25Z",
+   "team": "Kansas City Chiefs",
+   "tip": "4:25 PM",
+   "venue": "FanDuel"
+  },
   "nfl:401873153|{\"line\": 2.5, \"t\": \"spread\", \"team\": \"Kansas City Chiefs\"}|Kalshi": {
    "dec": 2.0947,
    "dk": "-103",
@@ -38215,6 +38232,26 @@
    "prob": 0.2579,
    "seen": "2026-12-27T00:23:57+00:00",
    "status": "won",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nfl:401873153:home": {
+   "ev": 0.0122,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0121,
+     "fair": 0.4289,
+     "id": "nfl:401873153",
+     "price": "+136",
+     "side": "home",
+     "spec": null,
+     "team": "Kansas City Chiefs"
+    }
+   ],
+   "payout": 2.36,
+   "prob": 0.4289,
+   "seen": "2026-12-27T17:52:31+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
