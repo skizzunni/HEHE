@@ -3,14 +3,14 @@
  "enough": true,
  "last": {
   "beat_close_pct": 60.3,
-  "brier_close": 0.1906,
-  "brier_published": 0.189,
+  "brier_close": 0.1908,
+  "brier_published": 0.1891,
   "dates": [
-   "2026-12-18",
+   "2026-12-19",
    "2026-12-27"
   ],
-  "logloss_close": 0.5593,
-  "logloss_published": 0.5558,
+  "logloss_close": 0.5597,
+  "logloss_published": 0.5561,
   "mean_clv_pts": 0.41,
   "n": 300
  },
@@ -1709,6 +1709,15 @@
    "league": "bel",
    "published": 0.65,
    "won": 1
+  },
+  "bel:401878905": {
+   "call": false,
+   "close": 0.7247,
+   "clv": 3.47,
+   "day": "2026-12-27",
+   "league": "bel",
+   "published": 0.69,
+   "won": 0
   },
   "bel:401878906": {
    "call": false,
@@ -44352,5 +44361,5 @@
    "won": 0
   }
  },
- "updated": "2026-12-27T16:59+00:00"
+ "updated": "2026-12-27T17:06+00:00"
 }
