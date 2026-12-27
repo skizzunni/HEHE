@@ -97392,6 +97392,22 @@
   "prop_lock": true,
   "status": "open"
  },
+ "nba:401910196|n:anthony davis|Points|15+": {
+  "aid": null,
+  "date": "2026-12-27",
+  "edge": -2.7,
+  "gid": "nba:401910196",
+  "imp": 0.9091,
+  "label": "Anthony Davis: 15+ Points",
+  "league": "nba",
+  "line": "15+",
+  "market": "Points",
+  "name": "Anthony Davis",
+  "p": 0.8536,
+  "p_fair": 0.8843,
+  "price": "-1000",
+  "status": "open"
+ },
  "nba:401910196|n:donovan mitchell|Assists|4+": {
   "aid": null,
   "date": "2026-12-27",
@@ -132689,11 +132705,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Brian Robinson Jr.",
   "p": 0.4071,
   "p_fair": null,
   "price": "-105",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873146|n:brian robinson|Receptions|1+": {
   "aid": null,
@@ -132705,11 +132723,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Brian Robinson Jr.",
   "p": 0.8512,
   "p_fair": 0.8297,
   "price": "-580",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nfl:401873146|n:brian robinson|Rushing Yards|30+": {
   "aid": null,
@@ -132721,11 +132741,13 @@
   "league": "nfl",
   "line": "30+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Brian Robinson Jr.",
   "p": 0.8481,
   "p_fair": 0.8412,
   "price": "-850",
-  "status": "open"
+  "status": "lost",
+  "value": 29.0
  },
  "nfl:401873146|n:cade otton|Receptions|2+": {
   "aid": null,
@@ -132737,11 +132759,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Cade Otton",
   "p": 0.8512,
   "p_fair": 0.8241,
   "price": "-580",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nfl:401873146|n:daniel jones|Passing Yards|150+": {
   "aid": null,
@@ -132753,11 +132777,13 @@
   "league": "nfl",
   "line": "150+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Daniel Jones",
   "p": 0.789,
   "p_fair": 0.8017,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 196.0
  },
  "nfl:401873146|n:jahan dotson|Receiving Yards|15+": {
   "aid": null,
@@ -132769,11 +132795,13 @@
   "league": "nfl",
   "line": "15+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Jahan Dotson",
   "p": 0.8487,
   "p_fair": 0.8267,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 77.0
  },
  "nfl:401873146|n:jalen mcmillan|Receptions|2+": {
   "aid": null,
@@ -132789,7 +132817,9 @@
   "p": 0.7762,
   "p_fair": 0.7466,
   "price": "-350",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nfl:401873146|n:khalil herbert|Receptions|1+": {
   "aid": null,
@@ -132801,11 +132831,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Khalil Herbert",
   "p": 0.8512,
   "p_fair": 0.8297,
   "price": "-580",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nfl:401873146|n:kyle pitts|Receiving Yards|20+": {
   "aid": null,
@@ -132817,11 +132849,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Kyle Pitts",
   "p": 0.8487,
   "p_fair": 0.7889,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 36.0
  },
  "nfl:401873146|n:kyle pitts|Receptions|3+": {
   "aid": null,
@@ -132833,11 +132867,13 @@
   "league": "nfl",
   "line": "3+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Kyle Pitts",
   "p": 0.8512,
   "p_fair": 0.8414,
   "price": "-580",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nfl:401873146|n:sean tucker|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -132849,11 +132885,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Sean Tucker",
   "p": 0.4714,
   "p_fair": null,
   "price": "-140",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873146|n:sean tucker|Rushing Yards|40+": {
   "aid": null,
@@ -132865,11 +132903,13 @@
   "league": "nfl",
   "line": "40+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Sean Tucker",
   "p": 0.8531,
   "p_fair": 0.807,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 125.0
  },
  "nfl:401873147|n:aaron jones|Rushing Yards|15+": {
   "aid": null,
@@ -133653,6 +133693,7 @@
   "p": 0.7759,
   "p_fair": 0.7954,
   "price": "-400",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -187243,6 +187284,22 @@
   "p": 0.7186,
   "p_fair": null,
   "price": "-330",
+  "status": "open"
+ },
+ "nhl:401893007|n:jt miller|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-27",
+  "edge": null,
+  "gid": "nhl:401893007",
+  "imp": 0.8947,
+  "label": "J.T. Miller: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "J.T. Miller",
+  "p": 0.8378,
+  "p_fair": null,
+  "price": "-850",
   "status": "open"
  },
  "nhl:401893007|n:mason mctavish|Shots on Goal|1+": {
