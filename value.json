@@ -19210,6 +19210,23 @@
    "profit": 0.0021,
    "seen": "2026-12-22T14:30:47+00:00"
   },
+  "ncaab:401921814|away|Kalshi": {
+   "dec": 31.1526,
+   "ev": 0.2679,
+   "fair": 0.0407,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaab:401921814",
+   "kind": "suspect",
+   "league": "ncaab",
+   "match": "WSU @ LSU",
+   "price": "+3015",
+   "seen": "2026-12-27T18:55:18+00:00",
+   "side": "away",
+   "start": "2026-12-29T01:00Z",
+   "team": "Washington State Cougars",
+   "tip": "8:00 PM",
+   "venue": "Kalshi"
+  },
   "ncaab:401921882|sure": {
    "id": "ncaab:401921882",
    "kind": "sure",
@@ -33182,6 +33199,30 @@
    "tip": "8:00 PM",
    "venue": "FanDuel"
   },
+  "nhl:401893013|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Buffalo Sabres\"}|FanDuel": {
+   "dec": 2.8,
+   "dk": "+160",
+   "ev": 0.0179,
+   "fair": 0.3635,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893013",
+   "kind": "single",
+   "league": "nhl",
+   "market": "spread",
+   "match": "DET @ BUF",
+   "price": "+180",
+   "seen": "2026-12-27T18:55:18+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Buffalo Sabres\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Buffalo Sabres"
+   },
+   "start": "2026-12-29T00:00Z",
+   "team": "Buffalo Sabres -1.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
   "nhl:401893013|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Buffalo Sabres\"}|Kalshi": {
    "dec": 2.8106,
    "dk": "+160",
@@ -33268,6 +33309,29 @@
    "team": "Tampa Bay Lightning",
    "tip": "7:00 PM",
    "venue": "Kalshi"
+  },
+  "nhl:401893017|{\"line\": 6.5, \"t\": \"over\"}|FanDuel": {
+   "dec": 1.9434,
+   "dk": "-122",
+   "ev": 0.0247,
+   "fair": 0.5273,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893017",
+   "kind": "single",
+   "league": "nhl",
+   "market": "over",
+   "match": "SJ @ WPG",
+   "price": "-106",
+   "seen": "2026-12-27T18:55:18+00:00",
+   "side": "{\"line\": 6.5, \"t\": \"over\"}",
+   "spec": {
+    "line": 6.5,
+    "t": "over"
+   },
+   "start": "2026-12-29T01:00Z",
+   "team": "over 6.5",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
   },
   "nor:401843366|away|FanDuel": {
    "dec": 3.0,
