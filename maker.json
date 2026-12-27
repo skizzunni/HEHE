@@ -34899,6 +34899,7 @@
    "cost": 0.5144,
    "edge": 0.0029,
    "fair": 0.5159,
+   "fill": "strict",
    "id": "nfl:401873147",
    "label": "over 42.5",
    "league": "nfl",
@@ -34911,8 +34912,9 @@
     "t": "over"
    },
    "start": "2026-12-27T01:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC26WASMIN-43"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC26WASMIN-43",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC27ARINO-45|YES": {
    "ask": 0.51,
