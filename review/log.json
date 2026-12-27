@@ -35319,6 +35319,603 @@
   }
  },
  "2026-12-26": {
+  "clv": {
+   "avg": 0.95,
+   "beat": 58.5,
+   "n": 53
+  },
+  "day": "2026-12-26",
+  "leaks_14d": [],
+  "locks": {
+   "lost": [
+    "New Jersey Devils +1.5 (New Jersey Devils at Buffalo Sabres) New Jersey Devils 1 - Buffalo Sabres 5"
+   ],
+   "n": 11,
+   "open": 0,
+   "plays": {
+    "best": [
+     2,
+     0.6367,
+     "won"
+    ]
+   },
+   "won": 10
+  },
+  "loss_reasons_14d": {
+   "blowout": 41,
+   "close game": 76,
+   "coin flip": 61,
+   "drawn": 16,
+   "favourite lost": 95,
+   "price moved against it": 21,
+   "upset": 34
+  },
+  "losses": [
+   {
+    "against_market": false,
+    "league": "efl1",
+    "like": {
+     "n": 57,
+     "said": 72,
+     "won": 42
+    },
+    "match": "MID @ SHU",
+    "pick": "Middlesbrough or draw",
+    "price": "-340",
+    "said": 72,
+    "score": {
+     "Middlesbrough": 0,
+     "Sheffield United": 1
+    },
+    "tags": [
+     "favourite lost",
+     "close game"
+    ],
+    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 72% \u00b7 favourite lost \u00b7 close game"
+   },
+   {
+    "against_market": false,
+    "league": "bel",
+    "like": {
+     "n": 11,
+     "said": 68,
+     "won": 11
+    },
+    "match": "CHA @ BRU",
+    "pick": "Club Brugge",
+    "price": "-295",
+    "said": 70,
+    "score": {
+     "Club Brugge": 2,
+     "Royal Charleroi SC": 2
+    },
+    "tags": [
+     "favourite lost",
+     "drawn"
+    ],
+    "why": "margin 0 \u00b7 drawn -- a draw loses a moneyline side \u00b7 the book had my side favoured too \u00b7 called at 70% \u00b7 favourite lost"
+   },
+   {
+    "against_market": false,
+    "league": "efl1",
+    "like": {
+     "n": 56,
+     "said": 73,
+     "won": 41
+    },
+    "match": "WXM @ STK",
+    "pick": "Stoke City or draw",
+    "price": "-350",
+    "said": 73,
+    "score": {
+     "Stoke City": 1,
+     "Wrexham": 2
+    },
+    "tags": [
+     "favourite lost",
+     "close game"
+    ],
+    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 73% \u00b7 favourite lost \u00b7 close game"
+   },
+   {
+    "against_market": false,
+    "league": "efl1",
+    "like": {
+     "n": 56,
+     "said": 73,
+     "won": 41
+    },
+    "match": "MIL @ CAR",
+    "pick": "Cardiff City or draw",
+    "price": "-340",
+    "said": 73,
+    "score": {
+     "Cardiff City": 0,
+     "Millwall": 1
+    },
+    "tags": [
+     "favourite lost",
+     "close game"
+    ],
+    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 73% \u00b7 favourite lost \u00b7 close game"
+   },
+   {
+    "against_market": false,
+    "league": "efl2",
+    "like": {
+     "n": 10,
+     "said": 70,
+     "won": 9
+    },
+    "match": "BLP @ HUD",
+    "pick": "Huddersfield Town",
+    "price": "-300",
+    "said": 71,
+    "score": {
+     "Blackpool": 1,
+     "Huddersfield Town": 1
+    },
+    "tags": [
+     "favourite lost",
+     "drawn"
+    ],
+    "why": "margin 0 \u00b7 drawn -- a draw loses a moneyline side \u00b7 the book had my side favoured too \u00b7 called at 71% \u00b7 favourite lost"
+   },
+   {
+    "against_market": false,
+    "league": "epl",
+    "like": {
+     "n": 31,
+     "said": 80,
+     "won": 23
+    },
+    "match": "SUN @ EVE",
+    "pick": "Everton or draw",
+    "price": "-550",
+    "said": 80,
+    "score": {
+     "Everton": 0,
+     "Sunderland": 2
+    },
+    "tags": [
+     "upset"
+    ],
+    "why": "margin 2 \u00b7 the book had my side favoured too \u00b7 called at 80% \u00b7 upset"
+   },
+   {
+    "against_market": false,
+    "league": "sco",
+    "like": {
+     "n": 21,
+     "said": 69,
+     "won": 16
+    },
+    "match": "ABE @ STJ",
+    "pick": "St Johnstone or draw",
+    "price": "-260",
+    "said": 68,
+    "score": {
+     "Aberdeen": 3,
+     "St Johnstone": 2
+    },
+    "tags": [
+     "favourite lost",
+     "close game"
+    ],
+    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 68% \u00b7 favourite lost \u00b7 close game"
+   },
+   {
+    "against_market": false,
+    "league": "sco",
+    "like": {
+     "n": 200,
+     "said": 79,
+     "scope": "soccer",
+     "won": 170
+    },
+    "match": "MOT @ CEL",
+    "pick": "Celtic",
+    "price": "-525",
+    "said": 79,
+    "score": {
+     "Celtic": 1,
+     "Motherwell": 1
+    },
+    "tags": [
+     "upset",
+     "drawn"
+    ],
+    "why": "margin 0 \u00b7 drawn -- a draw loses a moneyline side \u00b7 the book had my side favoured too \u00b7 called at 79% \u00b7 upset"
+   },
+   {
+    "against_market": false,
+    "league": "efl1",
+    "like": {
+     "n": 54,
+     "said": 74,
+     "won": 39
+    },
+    "match": "SOU @ CHA",
+    "pick": "Southampton or draw",
+    "price": "-380",
+    "said": 74,
+    "score": {
+     "Charlton Athletic": 2,
+     "Southampton": 1
+    },
+    "tags": [
+     "favourite lost",
+     "close game"
+    ],
+    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 74% \u00b7 favourite lost \u00b7 close game"
+   },
+   {
+    "against_market": false,
+    "league": "ncaaf",
+    "like": {
+     "n": 53,
+     "said": 53,
+     "won": 30
+    },
+    "match": "UVA @ NU",
+    "pick": "Virginia Cavaliers",
+    "price": "-115",
+    "said": 51,
+    "score": {
+     "Northwestern Wildcats": 20,
+     "Virginia Cavaliers": 14
+    },
+    "tags": [
+     "coin flip",
+     "close game"
+    ],
+    "why": "margin 6 \u00b7 the book had my side favoured too \u00b7 called at 51% \u00b7 coin flip \u00b7 close game"
+   },
+   {
+    "against_market": false,
+    "league": "nba",
+    "like": {
+     "n": 102,
+     "said": 72,
+     "won": 68
+    },
+    "match": "POR @ WSH",
+    "pick": "Portland Trail Blazers",
+    "price": "-308",
+    "said": 72,
+    "score": {
+     "Portland Trail Blazers": 113,
+     "Washington Wizards": 123
+    },
+    "tags": [
+     "favourite lost"
+    ],
+    "why": "margin 10 \u00b7 the book had my side favoured too \u00b7 called at 72% \u00b7 favourite lost"
+   },
+   {
+    "against_market": false,
+    "league": "nba",
+    "like": {
+     "n": 122,
+     "said": 66,
+     "won": 82
+    },
+    "match": "CHA @ ATL",
+    "pick": "Atlanta Hawks",
+    "price": "-216",
+    "said": 66,
+    "score": {
+     "Atlanta Hawks": 107,
+     "Charlotte Hornets": 111
+    },
+    "tags": [
+     "favourite lost",
+     "close game"
+    ],
+    "why": "margin 4 \u00b7 the book had my side favoured too \u00b7 called at 66% \u00b7 favourite lost \u00b7 close game"
+   },
+   {
+    "against_market": false,
+    "league": "ncaaf",
+    "like": {
+     "n": 100,
+     "said": 76,
+     "won": 74
+    },
+    "match": "ILL @ UNC",
+    "pick": "North Carolina Tar Heels",
+    "price": "-345",
+    "said": 76,
+    "score": {
+     "Illinois Fighting Illini": 35,
+     "North Carolina Tar Heels": 14
+    },
+    "tags": [
+     "upset",
+     "blowout"
+    ],
+    "why": "margin 21 \u00b7 the book had my side favoured too \u00b7 called at 76% \u00b7 upset \u00b7 blowout"
+   },
+   {
+    "against_market": false,
+    "league": "nhl",
+    "like": {
+     "n": 219,
+     "said": 54,
+     "won": 121
+    },
+    "match": "TB @ FLA",
+    "pick": "Tampa Bay Lightning",
+    "price": "-120",
+    "said": 52,
+    "score": {
+     "Florida Panthers": 4,
+     "Tampa Bay Lightning": 1
+    },
+    "tags": [
+     "coin flip",
+     "blowout"
+    ],
+    "why": "margin 3 \u00b7 the book had my side favoured too \u00b7 called at 52% \u00b7 coin flip \u00b7 blowout"
+   },
+   {
+    "against_market": false,
+    "league": "nhl",
+    "like": {
+     "n": 285,
+     "said": 56,
+     "won": 164
+    },
+    "match": "NJ @ BUF",
+    "pick": "New Jersey Devils",
+    "price": "-148",
+    "said": 57,
+    "score": {
+     "Buffalo Sabres": 5,
+     "New Jersey Devils": 1
+    },
+    "tags": [
+     "coin flip",
+     "blowout"
+    ],
+    "why": "margin 4 \u00b7 the book had my side favoured too \u00b7 called at 57% \u00b7 coin flip \u00b7 blowout"
+   },
+   {
+    "against_market": false,
+    "league": "nhl",
+    "like": {
+     "n": 119,
+     "said": 66,
+     "won": 87
+    },
+    "match": "WPG @ MIN",
+    "pick": "Minnesota Wild",
+    "price": "-230",
+    "said": 67,
+    "score": {
+     "Minnesota Wild": 2,
+     "Winnipeg Jets": 3
+    },
+    "tags": [
+     "favourite lost",
+     "close game"
+    ],
+    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 67% \u00b7 favourite lost \u00b7 close game"
+   },
+   {
+    "against_market": false,
+    "league": "nfl",
+    "like": {
+     "n": 38,
+     "said": 75,
+     "won": 28
+    },
+    "match": "WSH @ MIN",
+    "pick": "Minnesota Vikings",
+    "price": "-354",
+    "said": 75,
+    "score": {
+     "Minnesota Vikings": 10,
+     "Washington Commanders": 17
+    },
+    "tags": [
+     "upset",
+     "close game"
+    ],
+    "why": "margin 7 \u00b7 the book had my side favoured too \u00b7 called at 75% \u00b7 upset \u00b7 close game"
+   }
+  ],
+  "lottery": [],
+  "picks": {
+   "hit": 67.9,
+   "lost": 17,
+   "n": 53,
+   "roi": -5.5,
+   "said": 69.3,
+   "won": 36
+  },
+  "picks_by_league": {
+   "aus": {
+    "hit": 100.0,
+    "lost": 0,
+    "n": 1,
+    "roi": 25.6,
+    "said": 75.0,
+    "won": 1
+   },
+   "bel": {
+    "hit": 50.0,
+    "lost": 1,
+    "n": 2,
+    "roi": -27.8,
+    "said": 67.5,
+    "won": 1
+   },
+   "efl1": {
+    "hit": 63.6,
+    "lost": 4,
+    "n": 11,
+    "roi": -18.8,
+    "said": 73.3,
+    "won": 7
+   },
+   "efl2": {
+    "hit": 66.7,
+    "lost": 1,
+    "n": 3,
+    "roi": -15.2,
+    "said": 73.3,
+    "won": 2
+   },
+   "epl": {
+    "hit": 85.7,
+    "lost": 1,
+    "n": 7,
+    "roi": 6.1,
+    "said": 77.4,
+    "won": 6
+   },
+   "nba": {
+    "hit": 71.4,
+    "lost": 2,
+    "n": 7,
+    "roi": 17.7,
+    "said": 61.4,
+    "won": 5
+   },
+   "ncaaf": {
+    "hit": 60.0,
+    "lost": 2,
+    "n": 5,
+    "roi": -15.9,
+    "said": 67.6,
+    "won": 3
+   },
+   "nfl": {
+    "hit": 50.0,
+    "lost": 1,
+    "n": 2,
+    "roi": -39.4,
+    "said": 77.0,
+    "won": 1
+   },
+   "nhl": {
+    "hit": 62.5,
+    "lost": 3,
+    "n": 8,
+    "roi": 1.0,
+    "said": 59.6,
+    "won": 5
+   },
+   "sco": {
+    "hit": 60.0,
+    "lost": 2,
+    "n": 5,
+    "roi": -16.7,
+    "said": 70.0,
+    "won": 3
+   },
+   "sco2": {
+    "hit": 100.0,
+    "lost": 0,
+    "n": 2,
+    "roi": 28.4,
+    "said": 73.5,
+    "won": 2
+   }
+  },
+  "props": {
+   "fair": {
+    "n": 5959,
+    "said_fair": 86.4,
+    "said_price": 87.6,
+    "said_stated": 83.4,
+    "won": 4945
+   },
+   "n": 165,
+   "said": 80.5,
+   "won": 133
+  },
+  "safe_locks": {
+   "lost": [
+    "Over 190.5 points (Toronto Raptors at Orlando Magic) Toronto Raptors 84 - Orlando Magic 94"
+   ],
+   "n": 11,
+   "open": 2,
+   "plays": {
+    "best": [
+     9,
+     0.5019,
+     "lost"
+    ],
+    "winners": [
+     3,
+     0.8033,
+     "won"
+    ]
+   },
+   "won": 8
+  },
+  "strong": {
+   "hit": 68.0,
+   "lost": 8,
+   "n": 25,
+   "roi": -14.7,
+   "said": 75.0,
+   "won": 17
+  },
+  "sweep": {
+   "american": {
+    "lost": 8,
+    "open": 4,
+    "won": 14
+   },
+   "as_bad_pct": 46.4,
+   "as_good_pct": 65.2,
+   "broke_on": "efl1 Middlesbrough or draw at 72%",
+   "coin_flips": 3,
+   "expected_by_league": {
+    "bel": 0.7,
+    "efl1": 2.9,
+    "efl2": 0.8,
+    "epl": 1.6,
+    "nba": 2.7,
+    "ncaaf": 1.6,
+    "nfl": 0.5,
+    "nhl": 3.2,
+    "sco": 1.5
+   },
+   "expected_losses": 16.3,
+   "lost": 17,
+   "lost_by_league": {
+    "bel": 1,
+    "efl1": 4,
+    "efl2": 1,
+    "epl": 1,
+    "nba": 2,
+    "ncaaf": 2,
+    "nfl": 1,
+    "nhl": 3,
+    "sco": 2
+   },
+   "open": 4,
+   "won": 36
+  },
+  "vs_market_14d": {
+   "against": {
+    "n": 0
+   },
+   "agree": {
+    "hit": 69.3,
+    "lost": 190,
+    "n": 619,
+    "roi": -6.4,
+    "said": 70.1,
+    "won": 429
+   }
+  }
+ },
+ "2026-12-27": {
   "audit": [
    {
     "flag": false,
@@ -36288,13 +36885,13 @@
   "card_missing": null,
   "cautions": "Running ahead: NBA under on all saved lines 1372/1565 vs 84% (95 games); NCAAF over on all saved lines 198/226 vs 81% (22 games); NCAAF teamover on all saved lines 248/284 vs 82% (20 games); NFL over on all saved lines 285/324 vs 81% (36 games); NFL spread on all saved lines 544/640 vs 82% (36 games); NFL teamover on all saved lines 413/454 vs 81% (36 games); NHL over on all saved lines 122/136 vs 84% (81 games); NHL teamover on all saved lines 161/189 vs 82% (81 games); NHL teamunder on all saved lines 218/249 vs 84% (81 games); NHL under on all saved lines 176/201 vs 82% (81 games).",
   "clv": {
-   "avg": 0.95,
-   "beat": 58.5,
-   "n": 53
+   "avg": null,
+   "beat": null,
+   "n": 0
   },
   "coin_flips": "Coin flips (called under 60%), by half: all 164/279 (59% vs 55%) then 152/280 (54% vs 54%); price moved against 3+ 21/33 (64% vs 54%) then 22/47 (47% vs 54%); steady 119/197 (60% vs 54%) then 110/201 (55% vs 54%); moved toward 3+ 18/32 (56% vs 57%) then 20/32 (62% vs 56%).",
   "cold": "Running cold (last 7 days, all saved lines at 70-95%): NCAAF teamunder 192/254 (76% vs 81%). Walk-forward: legs of a type running cold won 88.1% the next day vs 85.8% for the rest (553 and 5430 legs), so a cold week is noise, not a signal.",
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "dc_bands": "Win-or-draw picks by stated chance, by half: under 70% 115/175 (z -0.3) then 116/175 (z -0.1); 70-80% 234/289 (z +2.6) then 203/290 (z -1.6); 80%+ 105/131 (z -0.6) then 108/132 (z -0.2).",
   "dc_moves": "Win-or-draw picks whose price moved 3+ points against, by half: 25/43 vs 30.6 expected (z -1.9) then 28/43 vs 30.5 expected (z -0.9) -- information only.",
   "dc_side": "Soccer or-draw picks by side: home 75% vs 74% stated on 795 (halves 77%, 73%); away 72% vs 73% stated on 397 (halves 73%, 72%). Short in both halves: 60-65% (59%, then 53%). Straight wins: 68% vs 68% stated on 408; 82 of 130 losses were draws. With full price history: 78% vs 73% stated on 253 (halves 82% vs 73%, 74% vs 73%); older picks without it: 52% vs 59% on 155.",
@@ -36304,7 +36901,7 @@
   "grader_preview": null,
   "grader_stale": null,
   "heavy_props": "Props priced -2500 or shorter, by half: 253/272 (93.0% vs 87.3% stated, z +2.8) then 260/272 (95.6% vs 87.2% stated, z +4.1) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.",
-  "hi_sweep": "High-chance sweep: 70%+ today 21-11, 1 open; swept 7 of 63 past days (last 2026-12-24) | 80%+ today 3-1; swept 23 of 60 past days (last 2026-12-23).",
+  "hi_sweep": "High-chance sweep: 70%+ today 0-0, 13 open; swept 7 of 63 past days (last 2026-12-24) | 80%+ today 0-0, 5 open; swept 23 of 61 past days (last 2026-12-23).",
   "home_away": "Home and away picks, by half: NBA home 68% vs 68% then 63% vs 68%, away 76% vs 66% then 66% vs 64%; NHL home 58% vs 59% then 62% vs 60%, away 62% vs 57% then 62% vs 58%; NCAAF home 74% vs 73% then 75% vs 75%, away 68% vs 69% then 66% vs 67%; NFL home 74% vs 68% then 64% vs 68%, away 85% vs 66% then 61% vs 69%.",
   "inj_study": "Injuries at tip-off (686 games, 45 days, early read): my side more out: 1st 72/106 68% vs 64% | 2nd 80/130 62% vs 62%; even: 1st 59/97 61% vs 63% | 2nd 52/89 58% vs 62%; their side more out: 1st 96/129 74% vs 66% | 2nd 90/135 67% vs 64%.",
   "injury": null,
@@ -36315,7 +36912,17 @@
   "ladder_misses": "Ladder runs lost: 6 of 9 died on a single leg; 3 on two or more.",
   "ladder_pool": null,
   "ladder_types": "Ladder legs so far: totals 55/69 (80% vs 76% stated); props 38/46 (83% vs 78% stated); winners 13/22 (59% vs 76% stated); team totals 8/10 (80% vs 75% stated); spreads 4/6 (67% vs 75% stated). Tickets cashed 19 of 45. Weak spot: winners -- too few legs to cut them yet.",
-  "leaks_14d": [],
+  "leaks_14d": [
+   {
+    "hit": 51.2,
+    "league": "nhl",
+    "lost": 40,
+    "n": 82,
+    "roi": -17.1,
+    "said": 59.3,
+    "won": 42
+   }
+  ],
   "lessons": "Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 88% then 85% vs 93%, 93% stated (17+20).",
   "lock_league_types": "Locks by league and bet type, short in both halves: UCL win 78% then 57% (vs 86%, 75%; 16 legs); NFL prop 76% then 78% (vs 84%, 79%; 61 legs); NBA prop 82% then 72% (vs 83%, 77%; 69 legs) -- of 14 pairs; information only.",
   "lock_leagues": "Locks by league, by half: NBA 85% then 84% (vs 83%, 85%); NHL 92% then 88% (vs 87%, 85%); NCAAF 83% then 84% (vs 80%, 79%); NFL 83% then 83% (vs 83%, 80%). No league short in both halves.",
@@ -36324,507 +36931,31 @@
   "lock_total_sides": "Locks totals by league and side, short in both halves: NBA overs 83% then 82% (vs 84%, 85%; 238 legs) -- of 5; information only.",
   "lock_types": "Locks by bet type, by half: win 89% then 62% (vs 82%, 76%); spread 90% then 85% (vs 85%, 83%); total 88% then 86% (vs 84%, 85%); team total 89% then 88% (vs 86%, 85%); prop 80% then 77% (vs 82%, 78%). Short in both halves: prop.",
   "locks": {
-   "lost": [
-    "New Jersey Devils +1.5 (New Jersey Devils at Buffalo Sabres) New Jersey Devils 1 - Buffalo Sabres 5"
-   ],
-   "n": 11,
+   "lost": [],
+   "n": 0,
    "open": 0,
-   "plays": {
-    "best": [
-     2,
-     0.6367,
-     "won"
-    ]
-   },
-   "won": 10
+   "plays": {},
+   "won": 0
   },
   "loss_reasons_14d": {
-   "blowout": 41,
-   "close game": 76,
-   "coin flip": 61,
-   "drawn": 16,
-   "favourite lost": 95,
-   "price moved against it": 21,
-   "upset": 34
+   "blowout": 36,
+   "close game": 63,
+   "coin flip": 52,
+   "drawn": 13,
+   "favourite lost": 81,
+   "price moved against it": 15,
+   "upset": 30
   },
-  "losses": [
-   {
-    "against_market": false,
-    "league": "efl1",
-    "like": {
-     "n": 57,
-     "said": 72,
-     "won": 42
-    },
-    "match": "MID @ SHU",
-    "pick": "Middlesbrough or draw",
-    "price": "-340",
-    "said": 72,
-    "score": {
-     "Middlesbrough": 0,
-     "Sheffield United": 1
-    },
-    "tags": [
-     "favourite lost",
-     "close game"
-    ],
-    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 72% \u00b7 favourite lost \u00b7 close game"
-   },
-   {
-    "against_market": false,
-    "league": "bel",
-    "like": {
-     "n": 11,
-     "said": 68,
-     "won": 11
-    },
-    "match": "CHA @ BRU",
-    "pick": "Club Brugge",
-    "price": "-295",
-    "said": 70,
-    "score": {
-     "Club Brugge": 2,
-     "Royal Charleroi SC": 2
-    },
-    "tags": [
-     "favourite lost",
-     "drawn"
-    ],
-    "why": "margin 0 \u00b7 drawn -- a draw loses a moneyline side \u00b7 the book had my side favoured too \u00b7 called at 70% \u00b7 favourite lost"
-   },
-   {
-    "against_market": false,
-    "league": "efl1",
-    "like": {
-     "n": 56,
-     "said": 73,
-     "won": 41
-    },
-    "match": "WXM @ STK",
-    "pick": "Stoke City or draw",
-    "price": "-350",
-    "said": 73,
-    "score": {
-     "Stoke City": 1,
-     "Wrexham": 2
-    },
-    "tags": [
-     "favourite lost",
-     "close game"
-    ],
-    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 73% \u00b7 favourite lost \u00b7 close game"
-   },
-   {
-    "against_market": false,
-    "league": "efl1",
-    "like": {
-     "n": 56,
-     "said": 73,
-     "won": 41
-    },
-    "match": "MIL @ CAR",
-    "pick": "Cardiff City or draw",
-    "price": "-340",
-    "said": 73,
-    "score": {
-     "Cardiff City": 0,
-     "Millwall": 1
-    },
-    "tags": [
-     "favourite lost",
-     "close game"
-    ],
-    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 73% \u00b7 favourite lost \u00b7 close game"
-   },
-   {
-    "against_market": false,
-    "league": "efl2",
-    "like": {
-     "n": 10,
-     "said": 70,
-     "won": 9
-    },
-    "match": "BLP @ HUD",
-    "pick": "Huddersfield Town",
-    "price": "-300",
-    "said": 71,
-    "score": {
-     "Blackpool": 1,
-     "Huddersfield Town": 1
-    },
-    "tags": [
-     "favourite lost",
-     "drawn"
-    ],
-    "why": "margin 0 \u00b7 drawn -- a draw loses a moneyline side \u00b7 the book had my side favoured too \u00b7 called at 71% \u00b7 favourite lost"
-   },
-   {
-    "against_market": false,
-    "league": "epl",
-    "like": {
-     "n": 31,
-     "said": 80,
-     "won": 23
-    },
-    "match": "SUN @ EVE",
-    "pick": "Everton or draw",
-    "price": "-550",
-    "said": 80,
-    "score": {
-     "Everton": 0,
-     "Sunderland": 2
-    },
-    "tags": [
-     "upset"
-    ],
-    "why": "margin 2 \u00b7 the book had my side favoured too \u00b7 called at 80% \u00b7 upset"
-   },
-   {
-    "against_market": false,
-    "league": "sco",
-    "like": {
-     "n": 21,
-     "said": 69,
-     "won": 16
-    },
-    "match": "ABE @ STJ",
-    "pick": "St Johnstone or draw",
-    "price": "-260",
-    "said": 68,
-    "score": {
-     "Aberdeen": 3,
-     "St Johnstone": 2
-    },
-    "tags": [
-     "favourite lost",
-     "close game"
-    ],
-    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 68% \u00b7 favourite lost \u00b7 close game"
-   },
-   {
-    "against_market": false,
-    "league": "sco",
-    "like": {
-     "n": 200,
-     "said": 79,
-     "scope": "soccer",
-     "won": 170
-    },
-    "match": "MOT @ CEL",
-    "pick": "Celtic",
-    "price": "-525",
-    "said": 79,
-    "score": {
-     "Celtic": 1,
-     "Motherwell": 1
-    },
-    "tags": [
-     "upset",
-     "drawn"
-    ],
-    "why": "margin 0 \u00b7 drawn -- a draw loses a moneyline side \u00b7 the book had my side favoured too \u00b7 called at 79% \u00b7 upset"
-   },
-   {
-    "against_market": false,
-    "league": "efl1",
-    "like": {
-     "n": 54,
-     "said": 74,
-     "won": 39
-    },
-    "match": "SOU @ CHA",
-    "pick": "Southampton or draw",
-    "price": "-380",
-    "said": 74,
-    "score": {
-     "Charlton Athletic": 2,
-     "Southampton": 1
-    },
-    "tags": [
-     "favourite lost",
-     "close game"
-    ],
-    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 74% \u00b7 favourite lost \u00b7 close game"
-   },
-   {
-    "against_market": false,
-    "league": "ncaaf",
-    "like": {
-     "n": 53,
-     "said": 53,
-     "won": 30
-    },
-    "match": "UVA @ NU",
-    "pick": "Virginia Cavaliers",
-    "price": "-115",
-    "said": 51,
-    "score": {
-     "Northwestern Wildcats": 20,
-     "Virginia Cavaliers": 14
-    },
-    "tags": [
-     "coin flip",
-     "close game"
-    ],
-    "why": "margin 6 \u00b7 the book had my side favoured too \u00b7 called at 51% \u00b7 coin flip \u00b7 close game"
-   },
-   {
-    "against_market": false,
-    "league": "nba",
-    "like": {
-     "n": 102,
-     "said": 72,
-     "won": 68
-    },
-    "match": "POR @ WSH",
-    "pick": "Portland Trail Blazers",
-    "price": "-308",
-    "said": 72,
-    "score": {
-     "Portland Trail Blazers": 113,
-     "Washington Wizards": 123
-    },
-    "tags": [
-     "favourite lost"
-    ],
-    "why": "margin 10 \u00b7 the book had my side favoured too \u00b7 called at 72% \u00b7 favourite lost"
-   },
-   {
-    "against_market": false,
-    "league": "nba",
-    "like": {
-     "n": 122,
-     "said": 66,
-     "won": 82
-    },
-    "match": "CHA @ ATL",
-    "pick": "Atlanta Hawks",
-    "price": "-216",
-    "said": 66,
-    "score": {
-     "Atlanta Hawks": 107,
-     "Charlotte Hornets": 111
-    },
-    "tags": [
-     "favourite lost",
-     "close game"
-    ],
-    "why": "margin 4 \u00b7 the book had my side favoured too \u00b7 called at 66% \u00b7 favourite lost \u00b7 close game"
-   },
-   {
-    "against_market": false,
-    "league": "ncaaf",
-    "like": {
-     "n": 100,
-     "said": 76,
-     "won": 74
-    },
-    "match": "ILL @ UNC",
-    "pick": "North Carolina Tar Heels",
-    "price": "-345",
-    "said": 76,
-    "score": {
-     "Illinois Fighting Illini": 35,
-     "North Carolina Tar Heels": 14
-    },
-    "tags": [
-     "upset",
-     "blowout"
-    ],
-    "why": "margin 21 \u00b7 the book had my side favoured too \u00b7 called at 76% \u00b7 upset \u00b7 blowout"
-   },
-   {
-    "against_market": false,
-    "league": "nhl",
-    "like": {
-     "n": 219,
-     "said": 54,
-     "won": 121
-    },
-    "match": "TB @ FLA",
-    "pick": "Tampa Bay Lightning",
-    "price": "-120",
-    "said": 52,
-    "score": {
-     "Florida Panthers": 4,
-     "Tampa Bay Lightning": 1
-    },
-    "tags": [
-     "coin flip",
-     "blowout"
-    ],
-    "why": "margin 3 \u00b7 the book had my side favoured too \u00b7 called at 52% \u00b7 coin flip \u00b7 blowout"
-   },
-   {
-    "against_market": false,
-    "league": "nhl",
-    "like": {
-     "n": 285,
-     "said": 56,
-     "won": 164
-    },
-    "match": "NJ @ BUF",
-    "pick": "New Jersey Devils",
-    "price": "-148",
-    "said": 57,
-    "score": {
-     "Buffalo Sabres": 5,
-     "New Jersey Devils": 1
-    },
-    "tags": [
-     "coin flip",
-     "blowout"
-    ],
-    "why": "margin 4 \u00b7 the book had my side favoured too \u00b7 called at 57% \u00b7 coin flip \u00b7 blowout"
-   },
-   {
-    "against_market": false,
-    "league": "nhl",
-    "like": {
-     "n": 119,
-     "said": 66,
-     "won": 87
-    },
-    "match": "WPG @ MIN",
-    "pick": "Minnesota Wild",
-    "price": "-230",
-    "said": 67,
-    "score": {
-     "Minnesota Wild": 2,
-     "Winnipeg Jets": 3
-    },
-    "tags": [
-     "favourite lost",
-     "close game"
-    ],
-    "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 67% \u00b7 favourite lost \u00b7 close game"
-   },
-   {
-    "against_market": false,
-    "league": "nfl",
-    "like": {
-     "n": 38,
-     "said": 75,
-     "won": 28
-    },
-    "match": "WSH @ MIN",
-    "pick": "Minnesota Vikings",
-    "price": "-354",
-    "said": 75,
-    "score": {
-     "Minnesota Vikings": 10,
-     "Washington Commanders": 17
-    },
-    "tags": [
-     "upset",
-     "close game"
-    ],
-    "why": "margin 7 \u00b7 the book had my side favoured too \u00b7 called at 75% \u00b7 upset \u00b7 close game"
-   }
-  ],
+  "losses": [],
   "lottery": [],
   "national": "National-team soccer: 57/65 (88% vs 76% stated), 2 of 8 losses draws (straight win 30/32 (94% vs 77% stated); or draw 27/33 (82% vs 75% stated)); club soccer 1337/1849 (72% vs 72% stated).",
   "nfl_pool_bands": "NFL saved prop lines by market and price, by half: Receiving Yards past -400 126/141 then 153/183 (vs 121.2 / 155.9); Receiving Yards -350..-400 107/138 then 90/128 (vs 109.1 / 100.1); Receptions past -400 91/104 then 94/113 (vs 88.6 / 96.3); Receptions -350..-400 35/45 then 92/107 (vs 34.7 / 83.9); Rushing Yards past -400 48/54 then 62/74 (vs 45.9 / 62.9); Passing Yards past -400 36/42 then 43/48 (vs 35.8 / 41.0).",
-  "nhl_b2b": null,
-  "nhl_dog_prereg": "Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 24/51 covered vs 26.3 expected (z -0.65, ROI -11.9%); 99 more to decide (about Feb 27, 2027 at the current pace).",
+  "nhl_b2b": "NHL back-to-backs today (watch, not a rule: tired teams ran under their price in each of the last 3 seasons, betting against them lost in one): Columbus Blue Jackets (home, played yesterday) v Edmonton Oilers (rested) -- the board has the rested side; Montreal Canadiens (home, played yesterday) v Dallas Stars (rested) -- the board has the rested side; New York Islanders (home, played yesterday) v Ottawa Senators (rested) -- the board has the rested side. Board record so far: picks on the tired side 10/24 vs 56% stated; against the tired side 38/54 vs 62% stated.",
+  "nhl_dog_prereg": "Pre-registered test, NHL dog +1.5 vs a -200 favourite (games from 2026-11-24): 24/51 covered vs 26.3 expected (z -0.65, ROI -11.9%); 99 more to decide (about Mar 2, 2027 at the current pace).",
   "picks": {
-   "hit": 67.9,
-   "lost": 17,
-   "n": 53,
-   "roi": -5.5,
-   "said": 69.3,
-   "won": 36
+   "n": 0
   },
-  "picks_by_league": {
-   "aus": {
-    "hit": 100.0,
-    "lost": 0,
-    "n": 1,
-    "roi": 25.6,
-    "said": 75.0,
-    "won": 1
-   },
-   "bel": {
-    "hit": 50.0,
-    "lost": 1,
-    "n": 2,
-    "roi": -27.8,
-    "said": 67.5,
-    "won": 1
-   },
-   "efl1": {
-    "hit": 63.6,
-    "lost": 4,
-    "n": 11,
-    "roi": -18.8,
-    "said": 73.3,
-    "won": 7
-   },
-   "efl2": {
-    "hit": 66.7,
-    "lost": 1,
-    "n": 3,
-    "roi": -15.2,
-    "said": 73.3,
-    "won": 2
-   },
-   "epl": {
-    "hit": 85.7,
-    "lost": 1,
-    "n": 7,
-    "roi": 6.1,
-    "said": 77.4,
-    "won": 6
-   },
-   "nba": {
-    "hit": 71.4,
-    "lost": 2,
-    "n": 7,
-    "roi": 17.7,
-    "said": 61.4,
-    "won": 5
-   },
-   "ncaaf": {
-    "hit": 60.0,
-    "lost": 2,
-    "n": 5,
-    "roi": -15.9,
-    "said": 67.6,
-    "won": 3
-   },
-   "nfl": {
-    "hit": 50.0,
-    "lost": 1,
-    "n": 2,
-    "roi": -39.4,
-    "said": 77.0,
-    "won": 1
-   },
-   "nhl": {
-    "hit": 62.5,
-    "lost": 3,
-    "n": 8,
-    "roi": 1.0,
-    "said": 59.6,
-    "won": 5
-   },
-   "sco": {
-    "hit": 60.0,
-    "lost": 2,
-    "n": 5,
-    "roi": -16.7,
-    "said": 70.0,
-    "won": 3
-   },
-   "sco2": {
-    "hit": 100.0,
-    "lost": 0,
-    "n": 2,
-    "roi": 28.4,
-    "said": 73.5,
-    "won": 2
-   }
-  },
+  "picks_by_league": {},
   "pool_overall": "Pool game lines (one per game and bet type), every league, by half: 87.4% vs 82.5% (z +2.8) to 2026-12-19, then 84.3% vs 82.3% (z +1.2) on 920 game lines.",
   "prereg": "Pre-registered test, college + NFL spreads getting 7-13.5 points: 299/372 (80% vs 81% stated) -- by game, one line each: 37/44 (84% vs 84%); fine -- the caution on this band is off (locks.apply_prereg). History at the main closing spread: dogs getting 7.5-14 covered 53% then 61% in the NFL (2023, 2024; n 30, 51) and 49% then 56% in college (n 105, 208).",
   "prereg_more": "Pre-registered tests also running: NFL spreads getting 14+ points (legs from 2026-11-14): 240/263 (91% vs 84% stated) -- by game, one line each: 33/36 (92% vs 83%); fine -- the caution on this band is off; college football team-total unders (legs from 2026-11-15): 288/362 (80% vs 81% stated) -- by game, one line each: 17/20 (85% vs 83%); fine -- the caution on this band is off; NBA game overs (legs from 2026-11-24): 1156/1337 (86% vs 84% stated) -- by game, one line each: 81/95 (85% vs 83%); fine -- the caution on this band is off.",
@@ -36840,80 +36971,37 @@
     "said_stated": 83.4,
     "won": 4945
    },
-   "n": 165,
-   "said": 80.5,
-   "won": 133
+   "n": 0,
+   "said": null,
+   "won": 0
   },
   "research_picks": null,
   "roster": null,
   "runs": "Ladder runs: 1) 2026-12-05, 1 day, peak $1.00, lost on Motherwell or draw; 2) 2026-12-06, 1 day, peak $1.00, lost on Trevor Lawrence: 175+ Passing Yards (149, missed by 26); 3) 2026-12-07, 1 day, peak $1.00, lost on Sam Darnold: 200+ Passing Yards (137, missed by 63); 4) 2026-12-08, 2 days, peak $2.02, lost on Under 7.5 goals (8, missed by 0.5), Over 4.5 goals (3, missed by 1.5); 5) 2026-12-10, 1 day, peak $1.00, lost on Minnesota Timberwolves to win, Over 220.5 points (211, missed by 9.5); 6) 2026-12-11, 2 days, peak $2.00, lost on Strasbourg or draw; 7) 2026-12-13, 2 days, peak $2.00, lost on Over 216.5 points (214, missed by 2.5); 8) 2026-12-15, 3 days, peak $4.03, lost on Ladd McConkey: 4+ Receptions (3, missed by 1), Over 214.5 points (208, missed by 6.5), Borac Banja Luka or draw; 9) 2026-12-18, 4 days, peak $10.03, lost on Over 209.5 points (207, missed by 2.5); 10) 2026-12-22, 5 days, peak $40.39, live. Replayed on every saved card: as ranked 27/59 cashed at 2.17x, without props 24/60 at 2.23x.",
   "safe_locks": {
-   "lost": [
-    "Over 190.5 points (Toronto Raptors at Orlando Magic) Toronto Raptors 84 - Orlando Magic 94"
-   ],
-   "n": 11,
-   "open": 2,
-   "plays": {
-    "best": [
-     9,
-     0.5019,
-     "lost"
-    ],
-    "winners": [
-     3,
-     0.8033,
-     "won"
-    ]
-   },
-   "won": 8
+   "lost": [],
+   "n": 0,
+   "open": 0,
+   "plays": {},
+   "won": 0
   },
   "soccer_sides": "Soccer picks by kind, by half: to win 250/296 (z +4.4, 29 lost to draws) then 235/297 (z +2.0, 46 to draws); win or draw 455/596 (z +1.5) then 426/596 (z -1.4).",
   "soccer_weekdays": "Soccer board picks by weekday, by half: Mon 36/42 (z +2.0) then 34/46 (z -0.1); Tue 42/49 (z +1.9) then 62/77 (z +1.2); Wed 51/68 (z -0.0) then 23/32 (z -0.2); Thu 70/90 (z +0.7) then 64/82 (z +0.7); Fri 65/84 (z +1.1) then 64/90 (z -0.7); Sat 243/317 (z +1.4) then 240/336 (z -0.8); Sun 140/174 (z +2.1) then 232/298 (z +1.4) -- short in both halves: Wed.",
   "strong": {
-   "hit": 68.0,
-   "lost": 8,
-   "n": 25,
-   "roi": -14.7,
-   "said": 75.0,
-   "won": 17
+   "n": 0
   },
   "stuck": [],
   "sweep": {
    "american": {
-    "lost": 8,
-    "open": 4,
-    "won": 14
+    "lost": 0,
+    "open": 28,
+    "won": 0
    },
-   "as_bad_pct": 46.4,
-   "as_good_pct": 65.2,
-   "broke_on": "efl1 Middlesbrough or draw at 72%",
-   "coin_flips": 3,
-   "expected_by_league": {
-    "bel": 0.7,
-    "efl1": 2.9,
-    "efl2": 0.8,
-    "epl": 1.6,
-    "nba": 2.7,
-    "ncaaf": 1.6,
-    "nfl": 0.5,
-    "nhl": 3.2,
-    "sco": 1.5
-   },
-   "expected_losses": 16.3,
-   "lost": 17,
-   "lost_by_league": {
-    "bel": 1,
-    "efl1": 4,
-    "efl2": 1,
-    "epl": 1,
-    "nba": 2,
-    "ncaaf": 2,
-    "nfl": 1,
-    "nhl": 3,
-    "sco": 2
-   },
-   "open": 4,
-   "won": 36
+   "broke_on": null,
+   "coin_flips": 0,
+   "lost": 0,
+   "open": 35,
+   "won": 0
   },
   "switched": "Picks that switched side before kick-off, by half: 75/111 vs 68.8 expected (z +1.2) then 69/111 vs 70.0 expected (z -0.2) -- information only.",
   "td_calibration": "Anytime touchdown chances, by half: 289/2079 scored vs 243.4 stated (z +3.4) to 2026-11-15, then 280/2079 scored vs 231.1 stated (z +3.7); 2+ touchdowns graded so far: 36 of 2035 players.",
@@ -36933,11 +37021,11 @@
    },
    "agree": {
     "hit": 69.3,
-    "lost": 190,
-    "n": 619,
-    "roi": -6.4,
+    "lost": 163,
+    "n": 531,
+    "roi": -6.2,
     "said": 70.1,
-    "won": 429
+    "won": 368
    }
   },
   "weights": {
@@ -36988,72 +37076,418 @@
    }
   },
   "yesterday": {
-   "day": "2026-12-25",
+   "day": "2026-12-26",
    "losses": [
+    {
+     "against_market": false,
+     "league": "efl1",
+     "like": {
+      "n": 57,
+      "said": 72,
+      "won": 42
+     },
+     "match": "MID @ SHU",
+     "pick": "Middlesbrough or draw",
+     "price": "-340",
+     "said": 72,
+     "score": {
+      "Middlesbrough": 0,
+      "Sheffield United": 1
+     },
+     "tags": [
+      "favourite lost",
+      "close game"
+     ],
+     "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 72% \u00b7 favourite lost \u00b7 close game"
+    },
+    {
+     "against_market": false,
+     "league": "bel",
+     "like": {
+      "n": 11,
+      "said": 68,
+      "won": 11
+     },
+     "match": "CHA @ BRU",
+     "pick": "Club Brugge",
+     "price": "-295",
+     "said": 70,
+     "score": {
+      "Club Brugge": 2,
+      "Royal Charleroi SC": 2
+     },
+     "tags": [
+      "favourite lost",
+      "drawn"
+     ],
+     "why": "margin 0 \u00b7 drawn -- a draw loses a moneyline side \u00b7 the book had my side favoured too \u00b7 called at 70% \u00b7 favourite lost"
+    },
+    {
+     "against_market": false,
+     "league": "efl1",
+     "like": {
+      "n": 56,
+      "said": 73,
+      "won": 41
+     },
+     "match": "WXM @ STK",
+     "pick": "Stoke City or draw",
+     "price": "-350",
+     "said": 73,
+     "score": {
+      "Stoke City": 1,
+      "Wrexham": 2
+     },
+     "tags": [
+      "favourite lost",
+      "close game"
+     ],
+     "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 73% \u00b7 favourite lost \u00b7 close game"
+    },
+    {
+     "against_market": false,
+     "league": "efl1",
+     "like": {
+      "n": 56,
+      "said": 73,
+      "won": 41
+     },
+     "match": "MIL @ CAR",
+     "pick": "Cardiff City or draw",
+     "price": "-340",
+     "said": 73,
+     "score": {
+      "Cardiff City": 0,
+      "Millwall": 1
+     },
+     "tags": [
+      "favourite lost",
+      "close game"
+     ],
+     "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 73% \u00b7 favourite lost \u00b7 close game"
+    },
+    {
+     "against_market": false,
+     "league": "efl2",
+     "like": {
+      "n": 10,
+      "said": 70,
+      "won": 9
+     },
+     "match": "BLP @ HUD",
+     "pick": "Huddersfield Town",
+     "price": "-300",
+     "said": 71,
+     "score": {
+      "Blackpool": 1,
+      "Huddersfield Town": 1
+     },
+     "tags": [
+      "favourite lost",
+      "drawn"
+     ],
+     "why": "margin 0 \u00b7 drawn -- a draw loses a moneyline side \u00b7 the book had my side favoured too \u00b7 called at 71% \u00b7 favourite lost"
+    },
+    {
+     "against_market": false,
+     "league": "epl",
+     "like": {
+      "n": 31,
+      "said": 80,
+      "won": 23
+     },
+     "match": "SUN @ EVE",
+     "pick": "Everton or draw",
+     "price": "-550",
+     "said": 80,
+     "score": {
+      "Everton": 0,
+      "Sunderland": 2
+     },
+     "tags": [
+      "upset"
+     ],
+     "why": "margin 2 \u00b7 the book had my side favoured too \u00b7 called at 80% \u00b7 upset"
+    },
+    {
+     "against_market": false,
+     "league": "sco",
+     "like": {
+      "n": 21,
+      "said": 69,
+      "won": 16
+     },
+     "match": "ABE @ STJ",
+     "pick": "St Johnstone or draw",
+     "price": "-260",
+     "said": 68,
+     "score": {
+      "Aberdeen": 3,
+      "St Johnstone": 2
+     },
+     "tags": [
+      "favourite lost",
+      "close game"
+     ],
+     "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 68% \u00b7 favourite lost \u00b7 close game"
+    },
+    {
+     "against_market": false,
+     "league": "sco",
+     "like": {
+      "n": 200,
+      "said": 79,
+      "scope": "soccer",
+      "won": 170
+     },
+     "match": "MOT @ CEL",
+     "pick": "Celtic",
+     "price": "-525",
+     "said": 79,
+     "score": {
+      "Celtic": 1,
+      "Motherwell": 1
+     },
+     "tags": [
+      "upset",
+      "drawn"
+     ],
+     "why": "margin 0 \u00b7 drawn -- a draw loses a moneyline side \u00b7 the book had my side favoured too \u00b7 called at 79% \u00b7 upset"
+    },
+    {
+     "against_market": false,
+     "league": "efl1",
+     "like": {
+      "n": 54,
+      "said": 74,
+      "won": 39
+     },
+     "match": "SOU @ CHA",
+     "pick": "Southampton or draw",
+     "price": "-380",
+     "said": 74,
+     "score": {
+      "Charlton Athletic": 2,
+      "Southampton": 1
+     },
+     "tags": [
+      "favourite lost",
+      "close game"
+     ],
+     "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 74% \u00b7 favourite lost \u00b7 close game"
+    },
+    {
+     "against_market": false,
+     "league": "ncaaf",
+     "like": {
+      "n": 53,
+      "said": 53,
+      "won": 30
+     },
+     "match": "UVA @ NU",
+     "pick": "Virginia Cavaliers",
+     "price": "-115",
+     "said": 51,
+     "score": {
+      "Northwestern Wildcats": 20,
+      "Virginia Cavaliers": 14
+     },
+     "tags": [
+      "coin flip",
+      "close game"
+     ],
+     "why": "margin 6 \u00b7 the book had my side favoured too \u00b7 called at 51% \u00b7 coin flip \u00b7 close game"
+    },
     {
      "against_market": false,
      "league": "nba",
      "like": {
-      "n": 128,
-      "said": 54,
-      "won": 75
+      "n": 102,
+      "said": 72,
+      "won": 68
      },
-     "match": "PHI @ LAL",
-     "pick": "Los Angeles Lakers",
-     "price": "-129",
-     "said": 54,
+     "match": "POR @ WSH",
+     "pick": "Portland Trail Blazers",
+     "price": "-308",
+     "said": 72,
      "score": {
-      "Los Angeles Lakers": 104,
-      "Philadelphia 76ers": 126
+      "Portland Trail Blazers": 113,
+      "Washington Wizards": 123
+     },
+     "tags": [
+      "favourite lost"
+     ],
+     "why": "margin 10 \u00b7 the book had my side favoured too \u00b7 called at 72% \u00b7 favourite lost"
+    },
+    {
+     "against_market": false,
+     "league": "nba",
+     "like": {
+      "n": 122,
+      "said": 66,
+      "won": 82
+     },
+     "match": "CHA @ ATL",
+     "pick": "Atlanta Hawks",
+     "price": "-216",
+     "said": 66,
+     "score": {
+      "Atlanta Hawks": 107,
+      "Charlotte Hornets": 111
+     },
+     "tags": [
+      "favourite lost",
+      "close game"
+     ],
+     "why": "margin 4 \u00b7 the book had my side favoured too \u00b7 called at 66% \u00b7 favourite lost \u00b7 close game"
+    },
+    {
+     "against_market": false,
+     "league": "ncaaf",
+     "like": {
+      "n": 100,
+      "said": 76,
+      "won": 74
+     },
+     "match": "ILL @ UNC",
+     "pick": "North Carolina Tar Heels",
+     "price": "-345",
+     "said": 76,
+     "score": {
+      "Illinois Fighting Illini": 35,
+      "North Carolina Tar Heels": 14
+     },
+     "tags": [
+      "upset",
+      "blowout"
+     ],
+     "why": "margin 21 \u00b7 the book had my side favoured too \u00b7 called at 76% \u00b7 upset \u00b7 blowout"
+    },
+    {
+     "against_market": false,
+     "league": "nhl",
+     "like": {
+      "n": 219,
+      "said": 54,
+      "won": 121
+     },
+     "match": "TB @ FLA",
+     "pick": "Tampa Bay Lightning",
+     "price": "-120",
+     "said": 52,
+     "score": {
+      "Florida Panthers": 4,
+      "Tampa Bay Lightning": 1
      },
      "tags": [
       "coin flip",
       "blowout"
      ],
-     "why": "margin 22 \u00b7 the book had my side favoured too \u00b7 called at 54% \u00b7 coin flip \u00b7 blowout"
+     "why": "margin 3 \u00b7 the book had my side favoured too \u00b7 called at 52% \u00b7 coin flip \u00b7 blowout"
     },
     {
      "against_market": false,
-     "league": "nba",
+     "league": "nhl",
      "like": {
-      "n": 141,
-      "said": 61,
-      "won": 98
+      "n": 285,
+      "said": 56,
+      "won": 164
      },
-     "match": "OKC @ MIN",
-     "pick": "Minnesota Timberwolves",
-     "price": "-173",
-     "said": 61,
+     "match": "NJ @ BUF",
+     "pick": "New Jersey Devils",
+     "price": "-148",
+     "said": 57,
      "score": {
-      "Minnesota Timberwolves": 107,
-      "Oklahoma City Thunder": 114
+      "Buffalo Sabres": 5,
+      "New Jersey Devils": 1
      },
      "tags": [
-      "favourite lost"
+      "coin flip",
+      "blowout"
      ],
-     "why": "margin 7 \u00b7 the book had my side favoured too \u00b7 called at 61% \u00b7 favourite lost"
+     "why": "margin 4 \u00b7 the book had my side favoured too \u00b7 called at 57% \u00b7 coin flip \u00b7 blowout"
+    },
+    {
+     "against_market": false,
+     "league": "nhl",
+     "like": {
+      "n": 119,
+      "said": 66,
+      "won": 87
+     },
+     "match": "WPG @ MIN",
+     "pick": "Minnesota Wild",
+     "price": "-230",
+     "said": 67,
+     "score": {
+      "Minnesota Wild": 2,
+      "Winnipeg Jets": 3
+     },
+     "tags": [
+      "favourite lost",
+      "close game"
+     ],
+     "why": "margin 1 \u00b7 the book had my side favoured too \u00b7 called at 67% \u00b7 favourite lost \u00b7 close game"
+    },
+    {
+     "against_market": false,
+     "league": "nfl",
+     "like": {
+      "n": 38,
+      "said": 75,
+      "won": 28
+     },
+     "match": "WSH @ MIN",
+     "pick": "Minnesota Vikings",
+     "price": "-354",
+     "said": 75,
+     "score": {
+      "Minnesota Vikings": 10,
+      "Washington Commanders": 17
+     },
+     "tags": [
+      "upset",
+      "close game"
+     ],
+     "why": "margin 7 \u00b7 the book had my side favoured too \u00b7 called at 75% \u00b7 upset \u00b7 close game"
     }
    ],
    "sweep": {
     "american": {
-     "lost": 2,
-     "open": 0,
-     "won": 6
+     "lost": 8,
+     "open": 4,
+     "won": 14
     },
-    "as_bad_pct": 88.2,
-    "as_good_pct": 33.9,
-    "broke_on": "nba Los Angeles Lakers at 54%",
-    "coin_flips": 1,
+    "as_bad_pct": 46.4,
+    "as_good_pct": 65.2,
+    "broke_on": "efl1 Middlesbrough or draw at 72%",
+    "coin_flips": 3,
     "expected_by_league": {
-     "nba": 2.0
+     "bel": 0.7,
+     "efl1": 2.9,
+     "efl2": 0.8,
+     "epl": 1.6,
+     "nba": 2.7,
+     "ncaaf": 1.6,
+     "nfl": 0.5,
+     "nhl": 3.2,
+     "sco": 1.5
     },
-    "expected_losses": 3.1,
-    "lost": 2,
+    "expected_losses": 16.3,
+    "lost": 17,
     "lost_by_league": {
-     "nba": 2
+     "bel": 1,
+     "efl1": 4,
+     "efl2": 1,
+     "epl": 1,
+     "nba": 2,
+     "ncaaf": 2,
+     "nfl": 1,
+     "nhl": 3,
+     "sco": 2
     },
-    "open": 0,
-    "won": 6
+    "open": 4,
+    "won": 36
    }
   }
  }
