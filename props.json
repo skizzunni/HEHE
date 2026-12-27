@@ -183293,6 +183293,7 @@
   "p": 0.8776,
   "price": "-2200",
   "prop_lock": true,
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -183311,6 +183312,7 @@
   "p": 0.7193,
   "p_fair": null,
   "price": "-330",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -183656,6 +183658,22 @@
   "p": 0.7266,
   "p_fair": null,
   "price": "-345",
+  "status": "open"
+ },
+ "nhl:401893004|n:tomas hertl|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-26",
+  "edge": null,
+  "gid": "nhl:401893004",
+  "imp": 0.9524,
+  "label": "Tomas Hertl: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Tomas Hertl",
+  "p": 0.8775,
+  "p_fair": null,
+  "price": "-2000",
   "status": "open"
  },
  "nhl:401893004|n:trevor connelly|Shots on Goal|2+": {
