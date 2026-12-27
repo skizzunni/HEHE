@@ -183236,11 +183236,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Jonathan Marchessault",
   "p": 0.8386,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401893000|n:moritz seider|Shots on Goal|1+": {
   "aid": null,
@@ -183252,11 +183254,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Moritz Seider",
   "p": 0.8557,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401893000|n:roman josi|Shots on Goal|2+": {
   "aid": null,
@@ -183268,11 +183272,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Roman Josi",
   "p": 0.7218,
   "p_fair": null,
   "price": "-335",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nhl:401893000|n:viktor arvidsson|Shots on Goal|1+": {
   "aid": null,
@@ -183287,7 +183293,9 @@
   "p": 0.8776,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401893000|n:viktor arvidsson|Shots on Goal|2+": {
   "aid": null,
@@ -183303,7 +183311,9 @@
   "p": 0.7193,
   "p_fair": null,
   "price": "-330",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401893001|n:brock faber|Shots on Goal|1+": {
   "aid": null,
@@ -183315,11 +183325,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brock Faber",
   "p": 0.8591,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893001|n:josh morrissey|Shots on Goal|1+": {
   "aid": null,
@@ -183331,11 +183343,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Josh Morrissey",
   "p": 0.8479,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401893001|n:matt boldy|Shots on Goal|2+": {
   "aid": null,
@@ -183347,11 +183361,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matt Boldy",
   "p": 0.8386,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nhl:401893001|n:quinn hughes|Shots on Goal|2+": {
   "aid": null,
@@ -183363,11 +183379,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Quinn Hughes",
   "p": 0.7335,
   "p_fair": null,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nhl:401893001|n:ryan hartman|Shots on Goal|1+": {
   "aid": null,
@@ -183379,11 +183397,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Ryan Hartman",
   "p": 0.8557,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893002|n:brock boeser|Shots on Goal|1+": {
   "aid": null,
