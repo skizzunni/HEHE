@@ -57,7 +57,7 @@ Props priced -2500 or shorter, by half: 253/272 (93.0% vs 87.3% stated, z +2.8) 
 TRAILING value bets: 40.7% hit vs 44.5% stated on 754 (by half 212/536 then 95/218, 40% / 44% vs 44% / 45% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 2/48 against 6.5 expected (README 2026-11-27, caution)
 Strong calls 1-0 (100.0% vs 80.0% claimed).
 Closing line value: +5.56 points on 1 picks; beat the close on 100.0%.
-Board sweep: 1-0, 34 open -- still clean; American games 0-0, 28 open (clean).
+Board sweep: 1-0, 35 open -- still clean; American games 0-0, 28 open (clean).
 Why picks lost (14 days): favourite lost 82, close game 64, coin flip 53, blowout 37, upset 30, price moved against it 15, drawn 13.
 POST-MORTEM OWED: 12-22 RJ Barrett: 10+ Points; 12-22 Minnesota Wild ML -215; 12-22 New Jersey Devils ML -164; 12-22 Tampa Bay Lightning ML -230; 12-22 Rice Owls ML -900
 Yesterday (2026-12-26): board 38-19, sweep broken by efl1 Middlesbrough or draw at 72%; 17.8 losses expected, 19 came in (40.7% chance of that many or more); tickets: ladder cashed, 10-leg lost, 2x every-game lost.
