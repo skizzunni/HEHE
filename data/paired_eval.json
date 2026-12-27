@@ -7,13 +7,13 @@
    "baseline": "the pick as published (hand-set model weights in NFL/WNBA/MLB/tennis)",
    "proposal": "the same-time market favourite (tested weight 0)",
    "same": "one pick per game, same game, same price",
-   "untouched_from": "2026-10-25",
+   "untouched_from": "2026-10-26",
    "result": {
     "all": {
      "days": 56,
-     "picks": 1353,
-     "old_won": 938,
-     "new_won": 938,
+     "picks": 1330,
+     "old_won": 921,
+     "new_won": 921,
      "diff": 0,
      "ci95_diff": [
       0,
@@ -26,10 +26,10 @@
      "examples_old": []
     },
     "nba": {
-     "days": 53,
-     "picks": 370,
-     "old_won": 252,
-     "new_won": 252,
+     "days": 52,
+     "picks": 363,
+     "old_won": 246,
+     "new_won": 246,
      "diff": 0,
      "ci95_diff": [
       0,
@@ -69,9 +69,9 @@
     },
     "nfl": {
      "days": 27,
-     "picks": 119,
-     "old_won": 85,
-     "new_won": 85,
+     "picks": 108,
+     "old_won": 78,
+     "new_won": 78,
      "diff": 0,
      "ci95_diff": [
       0,
@@ -82,10 +82,10 @@
      "promote": false
     },
     "nhl": {
-     "days": 51,
-     "picks": 370,
-     "old_won": 226,
-     "new_won": 226,
+     "days": 50,
+     "picks": 365,
+     "old_won": 222,
+     "new_won": 222,
      "diff": 0,
      "ci95_diff": [
       0,
