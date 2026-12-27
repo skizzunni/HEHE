@@ -14489,6 +14489,23 @@
    "tip": "6:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910198|away|FanDuel": {
+   "dec": 6.2,
+   "ev": 0.249,
+   "fair": 0.2014,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910198",
+   "kind": "suspect",
+   "league": "nba",
+   "match": "BKN @ NY",
+   "price": "+520",
+   "seen": "2026-12-27T01:58:34+00:00",
+   "side": "away",
+   "start": "2026-12-27T23:00Z",
+   "team": "Brooklyn Nets",
+   "tip": "6:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910198|home|Kalshi": {
    "dec": 1.2625,
    "ev": 0.018,
@@ -14505,6 +14522,28 @@
    "team": "New York Knicks",
    "tip": "6:00 PM",
    "venue": "Kalshi"
+  },
+  "nba:401910198|sure": {
+   "id": "nba:401910198",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "+520",
+     "stake_share": 0.1658,
+     "team": "Brooklyn Nets",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "-430",
+     "stake_share": 0.8342,
+     "team": "New York Knicks",
+     "venue": "Kalshi"
+    }
+   ],
+   "match": "BKN @ NY",
+   "profit": 0.0283,
+   "seen": "2026-12-27T01:58:34+00:00"
   },
   "nba:401937079|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Atlanta Hawks\"}|Kalshi": {
    "dec": 2.0513,
@@ -22669,6 +22708,7 @@
     "team": "Central Michigan Chippewas"
    },
    "start": "2026-12-26T22:30Z",
+   "status": "lost",
    "team": "Central Michigan Chippewas +3.5",
    "tip": "5:30 PM",
    "venue": "Kalshi"
@@ -22692,6 +22732,7 @@
     "t": "over"
    },
    "start": "2026-12-26T22:30Z",
+   "status": "won",
    "team": "over 45.5",
    "tip": "5:30 PM",
    "venue": "Kalshi"
