@@ -22995,6 +22995,45 @@
    "tip": "2:00 PM",
    "venue": "Kalshi"
   },
+  "ncaaf:401915453|away|Kalshi": {
+   "dec": 3.5236,
+   "ev": 0.0507,
+   "fair": 0.2982,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaaf:401915453",
+   "kind": "suspect",
+   "league": "ncaaf",
+   "match": "DUKE @ ARIZ",
+   "price": "+252",
+   "seen": "2026-12-27T18:39:43+00:00",
+   "side": "away",
+   "start": "2026-12-28T22:00Z",
+   "team": "Duke Blue Devils",
+   "tip": "5:00 PM",
+   "venue": "Kalshi"
+  },
+  "ncaaf:401915453|sure": {
+   "id": "ncaaf:401915453",
+   "kind": "sure",
+   "league": "ncaaf",
+   "legs": [
+    {
+     "price": "+252",
+     "stake_share": 0.2843,
+     "team": "Duke Blue Devils",
+     "venue": "Kalshi"
+    },
+    {
+     "price": "-250",
+     "stake_share": 0.7157,
+     "team": "Arizona Wildcats",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "DUKE @ ARIZ",
+   "profit": 0.0019,
+   "seen": "2026-12-27T18:39:43+00:00"
+  },
   "nfl:401873009|home|Kalshi": {
    "dec": 2.9824,
    "ev": 0.0202,
