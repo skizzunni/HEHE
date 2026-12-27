@@ -32121,6 +32121,28 @@
    "status": "open",
    "ticker": "KXNFLSPREAD-26DEC27SFKC-SF3"
   },
+  "KXNFLSPREAD-26DEC27TENLV-LV3|YES": {
+   "ask": 0.52,
+   "bid": 0.51,
+   "cost": 0.5144,
+   "edge": 0.0162,
+   "fair": 0.5227,
+   "id": "nfl:401873152",
+   "label": "Las Vegas Raiders -2.5",
+   "league": "nfl",
+   "match": "TEN @ LV",
+   "posted": "2026-12-27T20:29:58+00:00",
+   "queue": 26696.97,
+   "side": "YES",
+   "spec": {
+    "line": -2.5,
+    "t": "spread",
+    "team": "Las Vegas Raiders"
+   },
+   "start": "2026-12-27T21:05Z",
+   "status": "open",
+   "ticker": "KXNFLSPREAD-26DEC27TENLV-LV3"
+  },
   "KXNFLSPREAD-26NOV01ATLTB-TB3|NO": {
    "ask": 0.51,
    "bid": 0.5,
@@ -35307,6 +35329,7 @@
    "cost": 0.5144,
    "edge": 0.0008,
    "fair": 0.5148,
+   "fill": "strict",
    "id": "nfl:401873148",
    "label": "under 44.5",
    "league": "nfl",
@@ -35319,8 +35342,9 @@
     "t": "under"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC27ARINO-45"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC27ARINO-45",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC27ARINO-45|YES": {
    "ask": 0.51,
@@ -35328,6 +35352,7 @@
    "cost": 0.5044,
    "edge": 0.0071,
    "fair": 0.508,
+   "fill": "strict",
    "id": "nfl:401873148",
    "label": "over 44.5",
    "league": "nfl",
@@ -35340,8 +35365,9 @@
     "t": "over"
    },
    "start": "2026-12-27T18:00Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC27ARINO-45"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC27ARINO-45",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC27CARPIT-43|YES": {
    "ask": 0.52,
