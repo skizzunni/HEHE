@@ -36518,6 +36518,55 @@
    "target": 2.0,
    "venue": "FanDuel"
   },
+  "parlay|FanDuel|nba:401910203:away": {
+   "ev": 0.0221,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0219,
+     "fair": 0.2222,
+     "id": "nba:401910203",
+     "price": "+360",
+     "side": "away",
+     "spec": null,
+     "team": "Indiana Pacers"
+    }
+   ],
+   "payout": 4.6,
+   "prob": 0.2222,
+   "seen": "2026-12-27T05:10:16+00:00",
+   "target": 3.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910203:away|nfl:401873154:home": {
+   "ev": 0.0455,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0219,
+     "fair": 0.2222,
+     "id": "nba:401910203",
+     "price": "+360",
+     "side": "away",
+     "spec": null,
+     "team": "Indiana Pacers"
+    },
+    {
+     "ev": 0.0229,
+     "fair": 0.3706,
+     "id": "nfl:401873154",
+     "price": "+176",
+     "side": "home",
+     "spec": null,
+     "team": "Dallas Cowboys"
+    }
+   ],
+   "payout": 12.696,
+   "prob": 0.0823,
+   "seen": "2026-12-27T05:10:16+00:00",
+   "target": 5.0,
+   "venue": "FanDuel"
+  },
   "parlay|FanDuel|nba:401937098:away": {
    "ev": 0.0116,
    "kind": "parlay",
