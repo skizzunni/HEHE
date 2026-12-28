@@ -880,6 +880,7 @@
    "cost": 0.5644,
    "edge": 0.003,
    "fair": 0.5661,
+   "fill": "strict",
    "id": "ncaaf:401874423",
    "label": "Army Black Knights",
    "league": "ncaaf",
@@ -892,8 +893,9 @@
     "team": "Army Black Knights"
    },
    "start": "2026-12-28T19:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC28ARMYVT-ARMY"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC28ARMYVT-ARMY",
+   "won": 1
   },
   "KXNCAAFGAME-26DEC28ARMYVT-VT|YES": {
    "ask": 0.51,
@@ -901,6 +903,7 @@
    "cost": 0.5044,
    "edge": 0.0363,
    "fair": 0.5227,
+   "fill": "strict",
    "id": "ncaaf:401874423",
    "label": "Virginia Tech Hokies",
    "league": "ncaaf",
@@ -913,8 +916,9 @@
     "team": "Virginia Tech Hokies"
    },
    "start": "2026-12-28T19:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC28ARMYVT-VT"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC28ARMYVT-VT",
+   "won": 0
   },
   "KXNCAAFGAME-26DEC28DUKEARIZ-ARIZ|YES": {
    "ask": 0.74,
@@ -7961,6 +7965,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "strict",
    "id": "ncaaf:401874423",
    "label": "Virginia Tech Hokies +1.5",
    "league": "ncaaf",
@@ -7974,8 +7979,9 @@
     "team": "Virginia Tech Hokies"
    },
    "start": "2026-12-28T19:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY2"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY2",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY3|NO": {
    "ask": 0.51,
@@ -7983,6 +7989,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "strict",
    "id": "ncaaf:401874423",
    "label": "Virginia Tech Hokies +2.5",
    "league": "ncaaf",
@@ -7996,8 +8003,9 @@
     "team": "Virginia Tech Hokies"
    },
    "start": "2026-12-28T19:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY3"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY3",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY3|YES": {
    "ask": 0.51,
@@ -8005,6 +8013,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": null,
    "id": "ncaaf:401874423",
    "label": "Army Black Knights -2.5",
    "league": "ncaaf",
@@ -8018,8 +8027,9 @@
     "team": "Army Black Knights"
    },
    "start": "2026-12-28T19:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY3"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY3",
+   "won": 1
   },
   "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY4|NO": {
    "ask": 0.51,
@@ -8027,6 +8037,7 @@
    "cost": 0.5044,
    "edge": 0.0273,
    "fair": 0.5182,
+   "fill": "strict",
    "id": "ncaaf:401874423",
    "label": "Virginia Tech Hokies +3.5",
    "league": "ncaaf",
@@ -8040,8 +8051,9 @@
     "team": "Virginia Tech Hokies"
    },
    "start": "2026-12-28T19:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY4"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY4",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY7|NO": {
    "ask": 0.51,
@@ -8049,6 +8061,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "strict",
    "id": "ncaaf:401874423",
    "label": "Virginia Tech Hokies +6.5",
    "league": "ncaaf",
@@ -8062,8 +8075,9 @@
     "team": "Virginia Tech Hokies"
    },
    "start": "2026-12-28T19:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY7"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY7",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC28DUKEARIZ-ARIZ11|YES": {
    "ask": 0.51,
@@ -18358,6 +18372,7 @@
    "cost": 0.5044,
    "edge": 0.0363,
    "fair": 0.5227,
+   "fill": "strict",
    "id": "ncaaf:401874423",
    "label": "over 44.5",
    "league": "ncaaf",
@@ -18370,8 +18385,9 @@
     "t": "over"
    },
    "start": "2026-12-28T19:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC28ARMYVT-45"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC28ARMYVT-45",
+   "won": 1
   },
   "KXNCAAFTOTAL-26DEC28DUKEARIZ-51|YES": {
    "ask": 0.53,
