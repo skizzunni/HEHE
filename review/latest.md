@@ -54,8 +54,7 @@ Lessons from losses (short in both halves -- candidates to test, not rules): NCA
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 4/13 vs 65% stated (1.3% by luck; about 1.3 of 98 teams expected this far behind by chance); EFL1 West Ham United 4/10 vs 75% stated (1.9% by luck; about 1.8 of 98 teams expected this far behind by chance); NBA New York Knicks 13/25 vs 70% stated (4.9% by luck; about 4.8 of 98 teams expected this far behind by chance).
 High-chance sweep: 70%+ today 1-0, 6 open; swept 7 of 65 past days (last 2026-12-24) | 80%+ today 0-0, 3 open; swept 23 of 62 past days (last 2026-12-23).
 Back-to-backs, board record so far: NHL on the tired side 10/24 vs 56%, against it 39/57 vs 62%; NBA on the tired side 28/39 vs 64%, against it 42/55 vs 72%.
-ROSTER CHECK: not on either team's current roster -- check before betting: Tyrone Tracy Jr (NYG @ DET).
-Ladder games, players out or doubtful: NYG @ DET: New York Giants without Jon Runyan, Deonte Banks, Paulson Adebo, Darnell Mooney; Detroit Lions without Giovanni Manu, Blake Miller | MIN @ DEN: Minnesota Timberwolves without Jonathan Kuminga, Joan Beringer, Jaylen Clark, Terrence Shannon Jr., Bones Hyland, Anthony Edwards; Denver Nuggets without Trevon Brazile, Spencer Jones | New Orleans Pelicans at Toronto Raptors: Toronto Raptors without Scottie Barnes, Trayce Jackson-Davis, Kawhi Leonard.
+Ladder games, players out or doubtful: NYG @ DET: New York Giants without Jon Runyan, Deonte Banks, Paulson Adebo, Darnell Mooney; Detroit Lions without Giovanni Manu, Blake Miller.
 Props priced -2500 or shorter, by half: 258/277 (93.1% vs 87.3% stated, z +2.9) then 265/277 (95.7% vs 87.3% stated, z +4.2) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 Strong calls 1-0 (100.0% vs 76.0% claimed).
 Closing line value: +1.96 points on 2 picks; beat the close on 100.0%.
