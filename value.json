@@ -33645,6 +33645,23 @@
    "tip": "7:00 PM",
    "venue": "Kalshi"
   },
+  "nhl:401893020|away|FanDuel": {
+   "dec": 2.32,
+   "ev": 0.0201,
+   "fair": 0.4397,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401893020",
+   "kind": "value",
+   "league": "nhl",
+   "match": "DAL @ OTT",
+   "price": "+132",
+   "seen": "2026-12-28T20:20:42+00:00",
+   "side": "away",
+   "start": "2026-12-30T00:00Z",
+   "team": "Dallas Stars",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
   "nhl:401893020|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Ottawa Senators\"}|Kalshi": {
    "dec": 2.8944,
    "dk": "+170",
@@ -33668,6 +33685,98 @@
    "team": "Ottawa Senators -1.5",
    "tip": "7:00 PM",
    "venue": "Kalshi"
+  },
+  "nhl:401893020|{\"line\": 5.5, \"t\": \"over\"}|FanDuel": {
+   "dec": 2.1,
+   "dk": "-108",
+   "ev": 0.0405,
+   "fair": 0.4955,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893020",
+   "kind": "single",
+   "league": "nhl",
+   "market": "over",
+   "match": "DAL @ OTT",
+   "price": "+110",
+   "seen": "2026-12-28T20:20:42+00:00",
+   "side": "{\"line\": 5.5, \"t\": \"over\"}",
+   "spec": {
+    "line": 5.5,
+    "t": "over"
+   },
+   "start": "2026-12-30T00:00Z",
+   "team": "over 5.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401893023|{\"line\": 6.5, \"t\": \"under\"}|FanDuel": {
+   "dec": 1.9804,
+   "dk": "-115",
+   "ev": 0.0127,
+   "fair": 0.5113,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893023",
+   "kind": "single",
+   "league": "nhl",
+   "market": "under",
+   "match": "CAR @ PIT",
+   "price": "-102",
+   "seen": "2026-12-28T20:20:42+00:00",
+   "side": "{\"line\": 6.5, \"t\": \"under\"}",
+   "spec": {
+    "line": 6.5,
+    "t": "under"
+   },
+   "start": "2026-12-30T00:00Z",
+   "team": "under 6.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401893026|{\"line\": 6.5, \"t\": \"over\"}|FanDuel": {
+   "dec": 1.9434,
+   "dk": "-120",
+   "ev": 0.0159,
+   "fair": 0.5227,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893026",
+   "kind": "single",
+   "league": "nhl",
+   "market": "over",
+   "match": "STL @ COL",
+   "price": "-106",
+   "seen": "2026-12-28T20:20:42+00:00",
+   "side": "{\"line\": 6.5, \"t\": \"over\"}",
+   "spec": {
+    "line": 6.5,
+    "t": "over"
+   },
+   "start": "2026-12-30T02:00Z",
+   "team": "over 6.5",
+   "tip": "9:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401893028|{\"line\": 6.5, \"t\": \"over\"}|FanDuel": {
+   "dec": 2.04,
+   "dk": "-110",
+   "ev": 0.02,
+   "fair": 0.5,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893028",
+   "kind": "single",
+   "league": "nhl",
+   "market": "over",
+   "match": "PHI @ SEA",
+   "price": "+104",
+   "seen": "2026-12-28T20:20:42+00:00",
+   "side": "{\"line\": 6.5, \"t\": \"over\"}",
+   "spec": {
+    "line": 6.5,
+    "t": "over"
+   },
+   "start": "2026-12-30T02:40Z",
+   "team": "over 6.5",
+   "tip": "9:40 PM",
+   "venue": "FanDuel"
   },
   "nor:401843366|away|FanDuel": {
    "dec": 3.0,
