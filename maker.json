@@ -937,6 +937,48 @@
    "status": "open",
    "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-ARIZ"
   },
+  "KXNCAAFGAME-26DEC29ECUSCAR-SCAR|YES": {
+   "ask": 0.84,
+   "bid": 0.83,
+   "cost": 0.8325,
+   "edge": 0.0219,
+   "fair": 0.8507,
+   "id": "ncaaf:401874424",
+   "label": "South Carolina Gamecocks",
+   "league": "ncaaf",
+   "match": "ECU @ SC",
+   "posted": "2026-12-28T05:04:07+00:00",
+   "queue": 12.64,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "South Carolina Gamecocks"
+   },
+   "start": "2026-12-29T19:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-26DEC29ECUSCAR-SCAR"
+  },
+  "KXNCAAFGAME-26DEC29HOUORE-ORE|YES": {
+   "ask": 0.62,
+   "bid": 0.61,
+   "cost": 0.6142,
+   "edge": 0.022,
+   "fair": 0.6277,
+   "id": "ncaaf:401874426",
+   "label": "Oregon Ducks",
+   "league": "ncaaf",
+   "match": "HOU @ ORE",
+   "posted": "2026-12-28T05:04:07+00:00",
+   "queue": 16945.19,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Oregon Ducks"
+   },
+   "start": "2026-12-30T02:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-26DEC29HOUORE-ORE"
+  },
   "KXNCAAFGAME-26NOV03BUFFMOH-MOH|YES": {
    "ask": 0.68,
    "bid": 0.67,
@@ -7979,6 +8021,28 @@
    "start": "2026-12-28T19:00Z",
    "status": "open",
    "ticker": "KXNCAAFSPREAD-26DEC28ARMYVT-ARMY4"
+  },
+  "KXNCAAFSPREAD-26DEC29HOUORE-ORE4|YES": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0003,
+   "fair": 0.5045,
+   "id": "ncaaf:401874426",
+   "label": "Oregon Ducks -3.5",
+   "league": "ncaaf",
+   "match": "HOU @ ORE",
+   "posted": "2026-12-28T05:04:07+00:00",
+   "queue": 9277.91,
+   "side": "YES",
+   "spec": {
+    "line": -3.5,
+    "t": "spread",
+    "team": "Oregon Ducks"
+   },
+   "start": "2026-12-30T02:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFSPREAD-26DEC29HOUORE-ORE4"
   },
   "KXNCAAFSPREAD-26NOV03BUFFMOH-MOH7|NO": {
    "ask": 0.51,
