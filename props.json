@@ -97578,11 +97578,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Bam Adebayo",
   "p": 0.7473,
   "p_fair": 0.7734,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 26.0
  },
  "nba:401910197|n:brandon miller|Points|10+": {
   "aid": null,
@@ -97593,11 +97595,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Brandon Miller",
   "p": 0.876,
   "price": "-7000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 33.0
  },
  "nba:401910197|n:davion mitchell|Assists|6+": {
   "aid": null,
@@ -97609,11 +97613,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Assists",
+  "matched": "name",
   "name": "Davion Mitchell",
   "p": 0.7752,
   "p_fair": 0.7693,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nba:401910197|n:dennis schroder|Assists|4+": {
   "aid": null,
@@ -97625,11 +97631,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Dennis Schroder",
   "p": 0.7712,
   "p_fair": 0.7746,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910197|n:giannis antetokounmpo|Assists|4+": {
   "aid": null,
@@ -97641,11 +97649,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Giannis Antetokounmpo",
   "p": 0.7488,
   "p_fair": 0.7409,
   "price": "-340",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910197|n:grayson allen|Assists|2+": {
   "aid": null,
@@ -97657,11 +97667,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Grayson Allen",
   "p": 0.7752,
   "p_fair": null,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910197|n:klay thompson|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -97673,11 +97685,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Klay Thompson",
   "p": 0.8472,
   "p_fair": 0.9577,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 17.0
  },
  "nba:401910197|n:naz reid|Rebounds|6+": {
   "aid": null,
@@ -97693,7 +97707,9 @@
   "p": 0.8496,
   "p_fair": 0.8929,
   "price": "-1000",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910197|n:pelle larsson|Points|5+": {
   "aid": null,
@@ -97705,11 +97721,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Pelle Larsson",
   "p": 0.8512,
   "p_fair": 0.9517,
   "price": "-970",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401910197|n:ryan kalkbrenner|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -97721,11 +97739,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Ryan Kalkbrenner",
   "p": 0.8543,
   "p_fair": 0.9543,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 11.0
  },
  "nba:401910198|n:jalen brunson|Pts + Ast|25+": {
   "aid": null,
