@@ -21735,7 +21735,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-28T23:05:09+00:00",
+      "checked_at": "2026-12-28T23:08:58+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -21747,10 +21747,10 @@
       "match": "WSU @ LSU",
       "pick": "LSU Tigers",
       "price": "-3900",
-      "price_at": "2026-12-28T22:56:04+00:00",
+      "price_at": "2026-12-28T23:08:39+00:00",
       "price_market": "moneyline",
       "price_ref": "35247060:0ML87806832_1",
-      "prob_at": "2026-12-28T22:56:04+00:00",
+      "prob_at": "2026-12-28T23:08:39+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -21812,33 +21812,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-28T23:05:09+00:00",
+      "checked_at": "2026-12-28T23:08:58+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (2 listed)"
       },
       "id": "nba:401910208",
       "league": "nba",
       "match": "CLE @ BOS",
       "pick": "Boston Celtics",
       "price": "-405",
-      "price_at": "2026-12-28T22:56:04+00:00",
+      "price_at": "2026-12-28T23:08:39+00:00",
       "price_market": "moneyline",
       "price_ref": "35253448:0ML87820715_1",
-      "prob_at": "2026-12-28T22:56:04+00:00",
+      "prob_at": "2026-12-28T23:08:39+00:00",
       "rank": 3,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-29T01:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "33995d614eb9",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (2 listed)"
      },
      "id": "nba:401910208",
      "league": "nba",
@@ -21857,10 +21857,15 @@
        "event": "news",
        "t": "2026-12-28T23:05:09+00:00",
        "what": "injury report not fetched or game summary unverifiable"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-28T23:08:58+00:00",
+       "what": "injury report checked (2 listed)"
       }
      ],
      "match": "CLE @ BOS",
-     "news_at": "2026-12-28T23:05:09+00:00",
+     "news_at": "2026-12-28T23:08:58+00:00",
      "pick": "Boston Celtics",
      "price": "-405",
      "price_at": "2026-12-28T13:00:46+00:00",
@@ -21917,33 +21922,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-28T23:05:09+00:00",
+      "checked_at": "2026-12-28T23:08:58+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (8 listed)"
       },
       "id": "nba:401910209",
       "league": "nba",
       "match": "GS @ PHX",
       "pick": "Phoenix Suns",
       "price": "-372",
-      "price_at": "2026-12-28T22:56:04+00:00",
+      "price_at": "2026-12-28T23:08:39+00:00",
       "price_market": "moneyline",
       "price_ref": "35253449:0ML87820716_1",
-      "prob_at": "2026-12-28T22:56:04+00:00",
+      "prob_at": "2026-12-28T23:08:39+00:00",
       "rank": 5,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-29T02:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "2e4f4bf904c8",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (8 listed)"
      },
      "id": "nba:401910209",
      "league": "nba",
@@ -21952,10 +21957,15 @@
        "event": "news",
        "t": "2026-12-28T23:05:09+00:00",
        "what": "injury report not fetched or game summary unverifiable"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-28T23:08:58+00:00",
+       "what": "injury report checked (8 listed)"
       }
      ],
      "match": "GS @ PHX",
-     "news_at": "2026-12-28T23:05:09+00:00",
+     "news_at": "2026-12-28T23:08:58+00:00",
      "pick": "Phoenix Suns",
      "price": "-372",
      "price_at": "2026-12-28T13:00:46+00:00",
@@ -21969,7 +21979,7 @@
     }
    ],
    "candidate_news": {
-    "nba": "2026-12-28T23:05:09+00:00"
+    "nba": "2026-12-28T23:08:58+00:00"
    },
    "candidate_observations": {
     "nba:401910208": {
@@ -21980,48 +21990,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-28T23:05:09+00:00",
+      "checked_at": "2026-12-28T23:08:58+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (2 listed)"
       },
       "id": "nba:401910208",
       "league": "nba",
       "match": "CLE @ BOS",
       "pick": "Boston Celtics",
       "price": "-405",
-      "price_at": "2026-12-28T22:56:04+00:00",
+      "price_at": "2026-12-28T23:08:39+00:00",
       "price_market": "moneyline",
       "price_ref": "35253448:0ML87820715_1",
-      "prob_at": "2026-12-28T22:56:04+00:00",
+      "prob_at": "2026-12-28T23:08:39+00:00",
       "rank": null,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-29T01:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "33995d614eb9",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (2 listed)"
      },
      "id": "nba:401910208",
      "league": "nba",
      "log": [
       {
        "event": "news",
-       "t": "2026-12-28T23:05:09+00:00",
-       "what": "injury report not fetched or game summary unverifiable"
+       "t": "2026-12-28T23:08:58+00:00",
+       "what": "injury report checked (2 listed)"
       }
      ],
      "match": "CLE @ BOS",
-     "news_at": "2026-12-28T23:05:09+00:00",
+     "news_at": "2026-12-28T23:08:58+00:00",
      "pick": "Boston Celtics",
      "price": "-405",
-     "price_at": "2026-12-28T22:56:04+00:00",
+     "price_at": "2026-12-28T23:08:39+00:00",
      "price_market": "moneyline",
      "price_ref": "35253448:0ML87820715_1",
      "side": "home",
@@ -22036,48 +22046,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-28T23:05:09+00:00",
+      "checked_at": "2026-12-28T23:08:58+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (8 listed)"
       },
       "id": "nba:401910209",
       "league": "nba",
       "match": "GS @ PHX",
       "pick": "Phoenix Suns",
       "price": "-372",
-      "price_at": "2026-12-28T22:56:04+00:00",
+      "price_at": "2026-12-28T23:08:39+00:00",
       "price_market": "moneyline",
       "price_ref": "35253449:0ML87820716_1",
-      "prob_at": "2026-12-28T22:56:04+00:00",
+      "prob_at": "2026-12-28T23:08:39+00:00",
       "rank": null,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-29T02:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "2e4f4bf904c8",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (8 listed)"
      },
      "id": "nba:401910209",
      "league": "nba",
      "log": [
       {
        "event": "news",
-       "t": "2026-12-28T23:05:09+00:00",
-       "what": "injury report not fetched or game summary unverifiable"
+       "t": "2026-12-28T23:08:58+00:00",
+       "what": "injury report checked (8 listed)"
       }
      ],
      "match": "GS @ PHX",
-     "news_at": "2026-12-28T23:05:09+00:00",
+     "news_at": "2026-12-28T23:08:58+00:00",
      "pick": "Phoenix Suns",
      "price": "-372",
-     "price_at": "2026-12-28T22:56:04+00:00",
+     "price_at": "2026-12-28T23:08:39+00:00",
      "price_market": "moneyline",
      "price_ref": "35253449:0ML87820716_1",
      "side": "home",
@@ -22092,7 +22102,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-28T23:05:09+00:00",
+      "checked_at": "2026-12-28T23:08:58+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -22104,10 +22114,10 @@
       "match": "WSU @ LSU",
       "pick": "LSU Tigers",
       "price": "-3900",
-      "price_at": "2026-12-28T22:56:04+00:00",
+      "price_at": "2026-12-28T23:08:39+00:00",
       "price_market": "moneyline",
       "price_ref": "35247060:0ML87806832_1",
-      "prob_at": "2026-12-28T22:56:04+00:00",
+      "prob_at": "2026-12-28T23:08:39+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -22124,7 +22134,7 @@
      "match": "WSU @ LSU",
      "pick": "LSU Tigers",
      "price": "-3900",
-     "price_at": "2026-12-28T22:56:04+00:00",
+     "price_at": "2026-12-28T23:08:39+00:00",
      "price_market": "moneyline",
      "price_ref": "35247060:0ML87806832_1",
      "side": "home",
@@ -22136,7 +22146,7 @@
     "nba"
    ],
    "news": {
-    "nba": "2026-12-28T23:05:09+00:00"
+    "nba": "2026-12-28T23:08:58+00:00"
    },
    "shadow": {
     "pool": [
