@@ -32061,6 +32061,7 @@
    "cost": 0.5144,
    "edge": 0.0097,
    "fair": 0.5194,
+   "fill": "touch",
    "id": "nfl:401873154",
    "label": "Dallas Cowboys +3.5",
    "league": "nfl",
@@ -32074,8 +32075,9 @@
     "team": "Dallas Cowboys"
    },
    "start": "2026-12-28T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC27JACDAL-JAC4"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC27JACDAL-JAC4",
+   "won": 0
   },
   "KXNFLSPREAD-26DEC27JACDAL-JAC4|YES": {
    "ask": 0.51,
@@ -32083,6 +32085,7 @@
    "cost": 0.5044,
    "edge": 0.0116,
    "fair": 0.5103,
+   "fill": "strict",
    "id": "nfl:401873154",
    "label": "Jacksonville Jaguars -3.5",
    "league": "nfl",
@@ -32096,8 +32099,9 @@
     "team": "Jacksonville Jaguars"
    },
    "start": "2026-12-28T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC27JACDAL-JAC4"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC27JACDAL-JAC4",
+   "won": 1
   },
   "KXNFLSPREAD-26DEC27LACMIA-LAC5|NO": {
    "ask": 0.52,
@@ -35520,6 +35524,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "touch",
    "id": "nfl:401873154",
    "label": "over 54.5",
    "league": "nfl",
@@ -35532,8 +35537,9 @@
     "t": "over"
    },
    "start": "2026-12-28T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC27JACDAL-55"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC27JACDAL-55",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC27JACDAL-56|NO": {
    "ask": 0.52,
@@ -35541,6 +35547,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "strict",
    "id": "nfl:401873154",
    "label": "under 55.5",
    "league": "nfl",
@@ -35553,8 +35560,9 @@
     "t": "under"
    },
    "start": "2026-12-28T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC27JACDAL-56"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC27JACDAL-56",
+   "won": 1
   },
   "KXNFLTOTAL-26DEC27JACDAL-57|YES": {
    "ask": 0.51,
@@ -35562,6 +35570,7 @@
    "cost": 0.5044,
    "edge": 0.0116,
    "fair": 0.5103,
+   "fill": "queue",
    "id": "nfl:401873154",
    "label": "over 56.5",
    "league": "nfl",
@@ -35574,8 +35583,9 @@
     "t": "over"
    },
    "start": "2026-12-28T01:20Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC27JACDAL-57"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC27JACDAL-57",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC27LACMIA-43|NO": {
    "ask": 0.51,
