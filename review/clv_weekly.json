@@ -408,19 +408,29 @@
  "2026-W53": {
   "all": {
    "beat_close_pct": 100.0,
-   "brier_close": 0.1221,
-   "brier_published": 0.1605,
+   "brier_close": 0.0968,
+   "brier_published": 0.126,
    "dates": [
     "2026-12-28",
     "2026-12-28"
    ],
-   "logloss_close": 0.4235,
-   "logloss_published": 0.5027,
-   "mean_clv_pts": 4.57,
-   "n": 3
+   "logloss_close": 0.3568,
+   "logloss_published": 0.4177,
+   "mean_clv_pts": 3.55,
+   "n": 4
   },
   "calls": {
-   "n": 0
+   "beat_close_pct": 100.0,
+   "brier_close": 0.021,
+   "brier_published": 0.0225,
+   "dates": [
+    "2026-12-28",
+    "2026-12-28"
+   ],
+   "logloss_close": 0.1567,
+   "logloss_published": 0.1625,
+   "mean_clv_pts": 0.5,
+   "n": 1
   }
  }
 }
