@@ -32171,6 +32171,7 @@
    "cost": 0.5144,
    "edge": 0.0162,
    "fair": 0.5227,
+   "fill": "queue",
    "id": "nfl:401873152",
    "label": "Las Vegas Raiders -2.5",
    "league": "nfl",
@@ -32184,8 +32185,9 @@
     "team": "Las Vegas Raiders"
    },
    "start": "2026-12-27T21:05Z",
-   "status": "open",
-   "ticker": "KXNFLSPREAD-26DEC27TENLV-LV3"
+   "status": "graded",
+   "ticker": "KXNFLSPREAD-26DEC27TENLV-LV3",
+   "won": 1
   },
   "KXNFLSPREAD-26NOV01ATLTB-TB3|NO": {
    "ask": 0.51,
@@ -35641,6 +35643,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "strict",
    "id": "nfl:401873152",
    "label": "over 51.5",
    "league": "nfl",
@@ -35653,8 +35656,9 @@
     "t": "over"
    },
    "start": "2026-12-27T21:05Z",
-   "status": "open",
-   "ticker": "KXNFLTOTAL-26DEC27TENLV-52"
+   "status": "graded",
+   "ticker": "KXNFLTOTAL-26DEC27TENLV-52",
+   "won": 0
   },
   "KXNFLTOTAL-26DEC28NYGDET-51|NO": {
    "ask": 0.52,
