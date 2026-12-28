@@ -23180,6 +23180,23 @@
    "tip": "2:00 PM",
    "venue": "Kalshi"
   },
+  "ncaaf:401915453|away|FanDuel": {
+   "dec": 4.85,
+   "ev": 0.0282,
+   "fair": 0.212,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaaf:401915453",
+   "kind": "value",
+   "league": "ncaaf",
+   "match": "DUKE @ ARIZ",
+   "price": "+385",
+   "seen": "2026-12-28T18:04:17+00:00",
+   "side": "away",
+   "start": "2026-12-28T22:00Z",
+   "team": "Duke Blue Devils",
+   "tip": "5:00 PM",
+   "venue": "FanDuel"
+  },
   "ncaaf:401915453|away|Kalshi": {
    "dec": 3.5236,
    "ev": 0.0507,
@@ -38354,6 +38371,26 @@
    "prob": 0.2466,
    "seen": "2026-12-26T16:39:52+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|ncaaf:401915453:away": {
+   "ev": 0.0282,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0282,
+     "fair": 0.212,
+     "id": "ncaaf:401915453",
+     "price": "+385",
+     "side": "away",
+     "spec": null,
+     "team": "Duke Blue Devils"
+    }
+   ],
+   "payout": 4.85,
+   "prob": 0.212,
+   "seen": "2026-12-28T18:04:17+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
