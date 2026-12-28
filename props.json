@@ -98800,7 +98800,9 @@
   "p": 0.876,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910203|n:aaron nesmith|Threes Made|1+": {
   "aid": null,
@@ -98816,7 +98818,9 @@
   "p": 0.8515,
   "p_fair": 0.8916,
   "price": "-1200",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910203|n:andrew nembhard|Assists|6+": {
   "aid": null,
@@ -98828,11 +98832,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Assists",
+  "matched": "name",
   "name": "Andrew Nembhard",
   "p": 0.7712,
   "p_fair": 0.7809,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910203|n:andrew nembhard|Points|10+": {
   "aid": null,
@@ -98844,11 +98850,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Andrew Nembhard",
   "p": 0.8536,
   "p_fair": 0.911,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 2.0
  },
  "nba:401910203|n:andrew nembhard|Pts + Ast|20+": {
   "aid": null,
@@ -98860,11 +98868,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Andrew Nembhard",
   "p": 0.759,
   "p_fair": 0.7919,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 9.0
  },
  "nba:401910203|n:cam johnson|Threes Made|1+": {
   "aid": null,
@@ -98876,11 +98886,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "fuzzy",
   "name": "Cam Johnson",
   "p": 0.8515,
   "p_fair": 0.8927,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nba:401910203|n:christian braun|Reb + Ast|5+": {
   "aid": null,
@@ -98892,11 +98904,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Christian Braun",
   "p": 0.7547,
   "p_fair": null,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nba:401910203|n:kelly oubre|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -98908,11 +98922,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Kelly Oubre Jr.",
   "p": 0.8551,
   "p_fair": 0.9364,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401910203|n:kris dunn|Assists|2+": {
   "aid": null,
@@ -98924,11 +98940,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Kris Dunn",
   "p": 0.8508,
   "p_fair": 0.8725,
   "price": "-720",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910203|n:nikola jokic|Points|20+": {
   "aid": null,
@@ -98940,11 +98958,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Points",
+  "matched": "name",
   "name": "Nikola Jokic",
   "p": 0.7392,
   "p_fair": 0.7521,
   "price": "-370",
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nba:401910203|n:nikola jokic|Pts + Ast|25+": {
   "aid": null,
@@ -98956,11 +98976,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Nikola Jokic",
   "p": 0.8625,
   "p_fair": 0.8455,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 36.0
  },
  "nba:401910203|n:nikola jokic|Pts + Ast|30+": {
   "aid": null,
@@ -98972,11 +98994,13 @@
   "league": "nba",
   "line": "30+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Nikola Jokic",
   "p": 0.7425,
   "p_fair": 0.7051,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 36.0
  },
  "nba:401910203|n:nikola jokic|Pts + Reb + Ast|35+": {
   "aid": null,
@@ -98988,11 +99012,13 @@
   "league": "nba",
   "line": "35+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Nikola Jokic",
   "p": 0.8472,
   "p_fair": 0.8332,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 43.0
  },
  "nba:401910203|n:nikola jokic|Reb + Ast|15+": {
   "aid": null,
@@ -99004,11 +99030,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Nikola Jokic",
   "p": 0.8491,
   "p_fair": 0.7888,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 19.0
  },
  "nba:401910203|n:obi toppin|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -99020,11 +99048,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Obi Toppin",
   "p": 0.8472,
   "p_fair": 0.9372,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 19.0
  },
  "nba:401910203|n:obi toppin|Threes Made|1+": {
   "aid": null,
@@ -99036,11 +99066,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Obi Toppin",
   "p": 0.8515,
   "p_fair": 0.8941,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nba:401910203|n:pascal siakam|Pts + Ast|20+": {
   "aid": null,
@@ -99056,7 +99088,9 @@
   "p": 0.759,
   "p_fair": 0.7996,
   "price": "-400",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910204|n:ayo dosunmu|Threes Made|1+": {
   "aid": null,
