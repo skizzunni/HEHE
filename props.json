@@ -97737,11 +97737,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Jalen Brunson",
   "p": 0.759,
   "p_fair": 0.7467,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 34.0
  },
  "nba:401910198|n:jalen brunson|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -97753,11 +97755,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Jalen Brunson",
   "p": 0.8543,
   "p_fair": 0.8645,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 37.0
  },
  "nba:401910198|n:julius randle|Rebounds|4+": {
   "aid": null,
@@ -97769,11 +97773,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Julius Randle",
   "p": 0.8496,
   "p_fair": 0.8934,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910198|n:karl anthony towns|Pts + Ast|20+": {
   "aid": null,
@@ -97785,11 +97791,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Karl-Anthony Towns",
   "p": 0.7511,
   "p_fair": 0.7551,
   "price": "-380",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401910198|n:mikal bridges|Assists|2+": {
   "aid": null,
@@ -97801,11 +97809,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Mikal Bridges",
   "p": 0.8508,
   "p_fair": 0.8425,
   "price": "-720",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910198|n:mikal bridges|Points|10+": {
   "aid": null,
@@ -97817,11 +97827,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Mikal Bridges",
   "p": 0.7512,
   "p_fair": 0.8199,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 27.0
  },
  "nba:401910198|n:mikal bridges|Points|5+": {
   "aid": null,
@@ -97832,11 +97844,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Mikal Bridges",
   "p": 0.876,
   "price": "-8000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 27.0
  },
  "nba:401910198|n:mikel brown|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -97848,11 +97862,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Mikel Brown Jr.",
   "p": 0.8472,
   "p_fair": 0.928,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 17.0
  },
  "nba:401910198|n:og anunoby|Points|10+": {
   "aid": null,
@@ -97864,11 +97880,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "OG Anunoby",
   "p": 0.8536,
   "p_fair": 0.9006,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 14.0
  },
  "nba:401910198|n:trey murphy|Points|10+": {
   "aid": null,
@@ -97880,11 +97898,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Trey Murphy III",
   "p": 0.8495,
   "p_fair": 0.9149,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 9.0
  },
  "nba:401910198|n:trey murphy|Reb + Ast|5+": {
   "aid": null,
@@ -97896,11 +97916,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Trey Murphy III",
   "p": 0.8491,
   "p_fair": 0.8778,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 3.0
  },
  "nba:401910199|n:brayden burries|Assists|2+": {
   "aid": null,
@@ -187829,11 +187851,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Charlie Coyle",
   "p": 0.8643,
   "p_fair": null,
   "price": "-1200",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401893006|n:evan bouchard|Shots on Goal|1+": {
   "aid": null,
@@ -187844,11 +187868,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Evan Bouchard",
   "p": 0.876,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nhl:401893006|n:evan bouchard|Shots on Goal|2+": {
   "aid": null,
@@ -187860,11 +187886,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Evan Bouchard",
   "p": 0.6993,
   "p_fair": null,
   "price": "-295",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nhl:401893006|n:kent johnson|Shots on Goal|1+": {
   "aid": null,
@@ -187876,11 +187904,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kent Johnson",
   "p": 0.8398,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893006|n:vasily podkolzin|Shots on Goal|1+": {
   "aid": null,
@@ -187892,11 +187922,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Vasily Podkolzin",
   "p": 0.8323,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893007|n:dylan holloway|Shots on Goal|1+": {
   "aid": null,
