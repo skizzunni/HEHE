@@ -55169,12 +55169,13 @@
    "match": "Detroit Red Wings at Buffalo Sabres",
    "p": 0.8934,
    "p_model": 0.8816,
+   "score": "Detroit Red Wings 6 - Buffalo Sabres 2",
    "spec": {
     "line": 2.5,
     "t": "nomargin",
     "team": "Detroit Red Wings"
    },
-   "status": "open"
+   "status": "lost"
   },
   "nhl:401893013|Over 2.5 goals": {
    "away": "Detroit Red Wings",
@@ -55186,11 +55187,12 @@
    "match": "Detroit Red Wings at Buffalo Sabres",
    "p": 0.9704,
    "p_model": 0.9671,
+   "score": "Detroit Red Wings 6 - Buffalo Sabres 2",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401893014|No \u00b7 Nashville Predators wins by over 2.5 goals": {
    "away": "Nashville Predators",
@@ -55338,11 +55340,12 @@
    "match": "San Jose Sharks at Winnipeg Jets",
    "p": 0.973,
    "p_model": 0.9701,
+   "score": "San Jose Sharks 5 - Winnipeg Jets 0",
    "spec": {
     "line": 2.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401893017|Under 9.5 goals": {
    "away": "San Jose Sharks",
@@ -55354,11 +55357,12 @@
    "match": "San Jose Sharks at Winnipeg Jets",
    "p": 0.8991,
    "p_model": 0.8879,
+   "score": "San Jose Sharks 5 - Winnipeg Jets 0",
    "spec": {
     "line": 9.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "won"
   },
   "nhl:401893018|No \u00b7 Vancouver Canucks wins by over 2.5 goals": {
    "away": "Los Angeles Kings",
@@ -93132,7 +93136,7 @@
    "logged": "2026-12-28T00:04",
    "n": 2,
    "prob": 0.7986,
-   "status": "open"
+   "status": "lost"
   },
   "20261228:3:0": {
    "fair": 1.37,
@@ -93156,7 +93160,7 @@
    "logged": "2026-12-28T00:04",
    "n": 3,
    "prob": 0.7142,
-   "status": "open"
+   "status": "lost"
   },
   "20261228:3:2": {
    "fair": 1.36,
