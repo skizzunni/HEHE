@@ -23587,6 +23587,45 @@
    "tip": "11:30 AM",
    "venue": "Kalshi"
   },
+  "ncaaf:401874428|home|FanDuel": {
+   "dec": 1.7937,
+   "ev": 0.0419,
+   "fair": 0.5809,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaaf:401874428",
+   "kind": "value",
+   "league": "ncaaf",
+   "match": "PSU @ UK",
+   "price": "-126",
+   "seen": "2026-12-29T22:29:08+00:00",
+   "side": "home",
+   "start": "2026-12-30T20:00Z",
+   "team": "Kentucky Wildcats",
+   "tip": "3:00 PM",
+   "venue": "FanDuel"
+  },
+  "ncaaf:401874428|sure": {
+   "id": "ncaaf:401874428",
+   "kind": "sure",
+   "league": "ncaaf",
+   "legs": [
+    {
+     "price": "+136",
+     "stake_share": 0.4318,
+     "team": "Penn State Nittany Lions",
+     "venue": "DraftKings"
+    },
+    {
+     "price": "-126",
+     "stake_share": 0.5682,
+     "team": "Kentucky Wildcats",
+     "venue": "FanDuel"
+    }
+   ],
+   "match": "PSU @ UK",
+   "profit": 0.0191,
+   "seen": "2026-12-29T22:29:08+00:00"
+  },
   "ncaaf:401915453|away|FanDuel": {
    "dec": 4.85,
    "ev": 0.0282,
