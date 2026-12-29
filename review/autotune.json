@@ -1,5 +1,7 @@
 {
- "benched": [],
+ "benched": [
+  "soccer"
+ ],
  "evidence": {
   "changed": false,
   "current": {
@@ -13,9 +15,9 @@
     "per_sport": 2
    },
    "second": {
-    "hit": 92.0,
-    "n": 276,
-    "roi": 4.03
+    "hit": 91.7,
+    "n": 277,
+    "roi": 3.65
    }
   },
   "dates": [
@@ -68,9 +70,9 @@
      "per_sport": 2
     },
     "second": {
-     "hit": 92.0,
-     "n": 276,
-     "roi": 4.03
+     "hit": 91.7,
+     "n": 277,
+     "roi": 3.65
     }
    },
    {
@@ -84,9 +86,9 @@
      "per_sport": 2
     },
     "second": {
-     "hit": 81.8,
-     "n": 275,
-     "roi": 1.39
+     "hit": 81.5,
+     "n": 276,
+     "roi": 1.02
     }
    },
    {
@@ -100,9 +102,9 @@
      "per_sport": 3
     },
     "second": {
-     "hit": 92.8,
-     "n": 277,
-     "roi": 3.34
+     "hit": 92.4,
+     "n": 278,
+     "roi": 2.97
     }
    },
    {
@@ -116,9 +118,9 @@
      "per_sport": 3
     },
     "second": {
-     "hit": 83.7,
-     "n": 276,
-     "roi": 2.23
+     "hit": 83.4,
+     "n": 277,
+     "roi": 1.87
     }
    },
    {
@@ -132,9 +134,9 @@
      "per_sport": null
     },
     "second": {
-     "hit": 92.4,
-     "n": 277,
-     "roi": 1.93
+     "hit": 92.1,
+     "n": 278,
+     "roi": 1.57
     }
    },
    {
@@ -148,9 +150,9 @@
      "per_sport": null
     },
     "second": {
-     "hit": 84.4,
-     "n": 276,
-     "roi": 2.18
+     "hit": 84.1,
+     "n": 277,
+     "roi": 1.81
     }
    }
   ]
@@ -202,12 +204,12 @@
    "won": 107
   },
   "soccer": {
-   "benched": false,
-   "hit": 75.1,
-   "implied": 78.4,
-   "n": 566,
-   "roi": -4.4,
-   "upper95": 78.5,
+   "benched": true,
+   "hit": 75.0,
+   "implied": 78.5,
+   "n": 567,
+   "roi": -4.6,
+   "upper95": 78.3,
    "won": 425
   }
  },
@@ -393,6 +395,20 @@
    },
    "group": "soccer",
    "what": "reinstated"
+  },
+  {
+   "day": "2026-12-29",
+   "evidence": {
+    "benched": true,
+    "hit": 75.0,
+    "implied": 78.5,
+    "n": 567,
+    "roi": -4.6,
+    "upper95": 78.3,
+    "won": 425
+   },
+   "group": "soccer",
+   "what": "benched"
   }
  ],
  "rule": {
