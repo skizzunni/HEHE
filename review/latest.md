@@ -51,7 +51,7 @@ Home and away picks, by half: NBA home 68% vs 68% then 64% vs 68%, away 76% vs 6
 Injuries at tip-off (730 games, 47 days, early read): my side more out: 1st 80/116 69% vs 64% | 2nd 83/133 62% vs 62%; even: 1st 64/103 62% vs 63% | 2nd 53/94 56% vs 62%; their side more out: 1st 99/135 73% vs 66% | 2nd 100/149 67% vs 65%.
 Lessons from losses (short in both halves -- candidates to test, not rules): NCAAF win 90-100%: 88% then 85% vs 93%, 93% stated (17+20).
 Teams backed most, furthest behind (10+ picks): NFL Houston Texans 4/13 vs 65% stated (1.3% by luck; about 1.3 of 98 teams expected this far behind by chance); EFL1 West Ham United 4/10 vs 75% stated (1.9% by luck; about 1.8 of 98 teams expected this far behind by chance); NBA New York Knicks 13/25 vs 70% stated (4.9% by luck; about 4.8 of 98 teams expected this far behind by chance).
-High-chance sweep: 70%+ today 0-0, 21 open; swept 8 of 66 past days (last 2026-12-28) | 80%+ today 0-0, 12 open; swept 24 of 63 past days (last 2026-12-28).
+High-chance sweep: 70%+ today 0-0, 20 open; swept 8 of 66 past days (last 2026-12-28) | 80%+ today 0-0, 12 open; swept 24 of 63 past days (last 2026-12-28).
 Back-to-backs, board record so far: NHL on the tired side 10/24 vs 56%, against it 40/58 vs 62%; NBA on the tired side 28/39 vs 64%, against it 44/57 vs 72%.
 Props priced -2500 or shorter, by half: 261/280 (93.2% vs 87.3% stated, z +3.0) then 269/281 (95.7% vs 87.3% stated, z +4.3) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 Closing line value: +0.71 points on 1 picks; beat the close on 100.0%.
