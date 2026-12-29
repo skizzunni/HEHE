@@ -926,6 +926,7 @@
    "cost": 0.7335,
    "edge": 0.0136,
    "fair": 0.7435,
+   "fill": "touch",
    "id": "ncaaf:401915453",
    "label": "Arizona Wildcats",
    "league": "ncaaf",
@@ -938,8 +939,9 @@
     "team": "Arizona Wildcats"
    },
    "start": "2026-12-28T22:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-ARIZ"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-ARIZ",
+   "won": 1
   },
   "KXNCAAFGAME-26DEC29ECUSCAR-SCAR|YES": {
    "ask": 0.84,
@@ -8085,6 +8087,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "touch",
    "id": "ncaaf:401915453",
    "label": "Arizona Wildcats -10.5",
    "league": "ncaaf",
@@ -8098,8 +8101,9 @@
     "team": "Arizona Wildcats"
    },
    "start": "2026-12-28T22:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC28DUKEARIZ-ARIZ11"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC28DUKEARIZ-ARIZ11",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC28DUKEARIZ-ARIZ14|NO": {
    "ask": 0.51,
@@ -8107,6 +8111,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "strict",
    "id": "ncaaf:401915453",
    "label": "Duke Blue Devils +13.5",
    "league": "ncaaf",
@@ -8120,8 +8125,9 @@
     "team": "Duke Blue Devils"
    },
    "start": "2026-12-28T22:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC28DUKEARIZ-ARIZ14"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC28DUKEARIZ-ARIZ14",
+   "won": 1
   },
   "KXNCAAFSPREAD-26DEC29HOUORE-ORE4|NO": {
    "ask": 0.51,
@@ -18395,6 +18401,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "strict",
    "id": "ncaaf:401915453",
    "label": "over 50.5",
    "league": "ncaaf",
@@ -18407,8 +18414,9 @@
     "t": "over"
    },
    "start": "2026-12-28T22:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC28DUKEARIZ-51"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC28DUKEARIZ-51",
+   "won": 0
   },
   "KXNCAAFTOTAL-26DEC28DUKEARIZ-52|NO": {
    "ask": 0.51,
@@ -18416,6 +18424,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "touch",
    "id": "ncaaf:401915453",
    "label": "under 51.5",
    "league": "ncaaf",
@@ -18428,8 +18437,9 @@
     "t": "under"
    },
    "start": "2026-12-28T22:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC28DUKEARIZ-52"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC28DUKEARIZ-52",
+   "won": 1
   },
   "KXNCAAFTOTAL-26DEC29ECUSCAR-47|YES": {
    "ask": 0.52,
