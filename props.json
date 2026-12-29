@@ -191077,11 +191077,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Alex Laferriere",
   "p": 0.7465,
   "p_fair": null,
   "price": "-395",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893018|n:artemi panarin|Shots on Goal|2+": {
   "aid": null,
@@ -191093,11 +191095,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Artemi Panarin",
   "p": 0.7426,
   "p_fair": null,
   "price": "-385",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401893018|n:brandt clarke|Shots on Goal|1+": {
   "aid": null,
@@ -191109,11 +191113,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brandt Clarke",
   "p": 0.8464,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401893018|n:brock boeser|Shots on Goal|1+": {
   "aid": null,
@@ -191125,11 +191131,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brock Boeser",
   "p": 0.8541,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401893018|n:kevin fiala|Shots on Goal|1+": {
   "aid": null,
@@ -191140,11 +191148,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kevin Fiala",
   "p": 0.8754,
   "price": "-2000",
   "prop_lock": true,
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401893018|n:liam ohgren|Shots on Goal|1+": {
   "aid": null,
@@ -191156,11 +191166,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Liam Ohgren",
   "p": 0.8541,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893019|n:charlie coyle|Shots on Goal|1+": {
   "aid": null,
@@ -191400,6 +191412,54 @@
   "p": 0.7045,
   "p_fair": null,
   "price": "-305",
+  "status": "open"
+ },
+ "nhl:401893024|n:frank nazar|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-29",
+  "edge": null,
+  "gid": "nhl:401893024",
+  "imp": 0.9091,
+  "label": "Frank Nazar: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "Frank Nazar",
+  "p": 0.8504,
+  "p_fair": null,
+  "price": "-1000",
+  "status": "open"
+ },
+ "nhl:401893024|n:mitchell marner|Shots on Goal|2+": {
+  "aid": null,
+  "date": "2026-12-29",
+  "edge": null,
+  "gid": "nhl:401893024",
+  "imp": 0.7917,
+  "label": "Mitchell Marner: 2+ Shots on Goal",
+  "league": "nhl",
+  "line": "2+",
+  "market": "Shots on Goal",
+  "name": "Mitchell Marner",
+  "p": 0.7406,
+  "p_fair": null,
+  "price": "-380",
+  "status": "open"
+ },
+ "nhl:401893024|n:william karlsson|Shots on Goal|1+": {
+  "aid": null,
+  "date": "2026-12-29",
+  "edge": null,
+  "gid": "nhl:401893024",
+  "imp": 0.9167,
+  "label": "William Karlsson: 1+ Shots on Goal",
+  "league": "nhl",
+  "line": "1+",
+  "market": "Shots on Goal",
+  "name": "William Karlsson",
+  "p": 0.8575,
+  "p_fair": null,
+  "price": "-1100",
   "status": "open"
  },
  "nhl:401893025|n:matt coronato|Shots on Goal|2+": {
