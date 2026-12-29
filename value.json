@@ -15062,6 +15062,45 @@
    "profit": 0.0044,
    "seen": "2026-12-29T18:03:30+00:00"
   },
+  "nba:401910219|away|FanDuel": {
+   "dec": 1.9091,
+   "ev": 0.0207,
+   "fair": 0.5346,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910219",
+   "kind": "value",
+   "league": "nba",
+   "match": "HOU @ LAL",
+   "price": "-110",
+   "seen": "2026-12-29T18:36:08+00:00",
+   "side": "away",
+   "start": "2026-12-30T03:30Z",
+   "team": "Houston Rockets",
+   "tip": "10:30 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401910219|sure": {
+   "id": "nba:401910219",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "-110",
+     "stake_share": 0.5238,
+     "team": "Houston Rockets",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "+110",
+     "stake_share": 0.4762,
+     "team": "Los Angeles Lakers",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "HOU @ LAL",
+   "profit": 0.0,
+   "seen": "2026-12-29T18:36:08+00:00"
+  },
   "nba:401937079|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Atlanta Hawks\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
