@@ -14967,6 +14967,23 @@
    "tip": "8:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910216|away|FanDuel": {
+   "dec": 6.4,
+   "ev": 0.0445,
+   "fair": 0.1632,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910216",
+   "kind": "value",
+   "league": "nba",
+   "match": "MIL @ OKC",
+   "price": "+540",
+   "seen": "2026-12-29T18:14:30+00:00",
+   "side": "away",
+   "start": "2026-12-30T01:00Z",
+   "team": "Milwaukee Bucks",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910217|away|FanDuel": {
    "dec": 3.8,
    "ev": 0.0169,
@@ -37785,6 +37802,26 @@
    "prob": 0.4891,
    "seen": "2026-12-28T00:01:33+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910216:away": {
+   "ev": 0.0445,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0445,
+     "fair": 0.1632,
+     "id": "nba:401910216",
+     "price": "+540",
+     "side": "away",
+     "spec": null,
+     "team": "Milwaukee Bucks"
+    }
+   ],
+   "payout": 6.4,
+   "prob": 0.1632,
+   "seen": "2026-12-29T18:14:30+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
