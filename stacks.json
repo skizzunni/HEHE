@@ -8356,12 +8356,13 @@
    "match": "West Ham United at Southampton",
    "p": 0.9334,
    "p_model": 0.9299,
+   "score": "West Ham United 3 - Southampton 0",
    "spec": {
     "line": 2.5,
     "t": "nomargin",
     "team": "Southampton"
    },
-   "status": "open"
+   "status": "won"
   },
   "efl1:401879670|Over 0.5 goals": {
    "away": "West Ham United",
@@ -8373,11 +8374,12 @@
    "match": "West Ham United at Southampton",
    "p": 0.9613,
    "p_model": 0.9592,
+   "score": "West Ham United 3 - Southampton 0",
    "spec": {
     "line": 0.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "efl1:401879670|Under 5.5 goals": {
    "away": "West Ham United",
@@ -8389,11 +8391,12 @@
    "match": "West Ham United at Southampton",
    "p": 0.8999,
    "p_model": 0.8946,
+   "score": "West Ham United 3 - Southampton 0",
    "spec": {
     "line": 5.5,
     "t": "under"
    },
-   "status": "open"
+   "status": "won"
   },
   "efl1:401879671|Over 0.5 goals": {
    "away": "Charlton Athletic",
@@ -12803,11 +12806,12 @@
    "match": "Manchester City at Everton",
    "p": 0.9556,
    "p_model": 0.9532,
+   "score": "Manchester City 0 - Everton 0",
    "spec": {
     "line": 0.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "lost"
   },
   "epl:401879195|No \u00b7 Manchester United wins by over 2.5 goals": {
    "away": "Nottingham Forest",
@@ -94695,7 +94699,7 @@
    "logged": "2026-12-29T00:03",
    "n": 6,
    "prob": 0.7764,
-   "status": "open"
+   "status": "lost"
   },
   "20261229:8:0": {
    "fair": 1.39,
