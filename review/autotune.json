@@ -1,5 +1,7 @@
 {
- "benched": [],
+ "benched": [
+  "soccer"
+ ],
  "evidence": {
   "changed": false,
   "current": {
@@ -100,9 +102,9 @@
      "per_sport": 3
     },
     "second": {
-     "hit": 92.5,
+     "hit": 92.8,
      "n": 279,
-     "roi": 3.01
+     "roi": 3.42
     }
    },
    {
@@ -134,7 +136,7 @@
     "second": {
      "hit": 92.1,
      "n": 280,
-     "roi": 1.67
+     "roi": 1.65
     }
    },
    {
@@ -202,13 +204,13 @@
    "won": 107
   },
   "soccer": {
-   "benched": false,
-   "hit": 75.1,
+   "benched": true,
+   "hit": 75.0,
    "implied": 78.5,
-   "n": 579,
-   "roi": -4.4,
-   "upper95": 78.5,
-   "won": 435
+   "n": 581,
+   "roi": -4.5,
+   "upper95": 78.4,
+   "won": 436
   }
  },
  "log": [
@@ -421,6 +423,20 @@
    },
    "group": "soccer",
    "what": "reinstated"
+  },
+  {
+   "day": "2026-12-29",
+   "evidence": {
+    "benched": true,
+    "hit": 75.0,
+    "implied": 78.5,
+    "n": 581,
+    "roi": -4.5,
+    "upper95": 78.4,
+    "won": 436
+   },
+   "group": "soccer",
+   "what": "benched"
   }
  ],
  "rule": {
