@@ -71,6 +71,7 @@ LEAK nhl: 48.9% hit vs 59.4% claimed on 90 calls (14 days)
 Locks 0/11 won, 11 open; Best play top 2 (58%) open.
 Safe Locks 0/11 won, 11 open; Winners parlay top 3 (80%) open; Best play top 9 (51%) open.
 Ladder-consistency props (all time): 5145/6207 won (82.9%) vs 86.4% fair, 87.6% price, 83.4% stated on the board (heavy props capped).
+Props 1/1 vs 75.2% claimed.
 
 Strong-call cut-offs (frozen; under them a call is a close call): soccer 70.0% -> 78.1% on 237 (Wilson 72.4-82.9, 2026-12-02..2026-12-15)
 Weights for tomorrow (model's share vs the price): nba 0.00 (n=422), ncaab 0.00 (n=201), ncaaf 0.00 (n=402), nfl 0.00 (n=143), nhl 0.00 (n=446)
