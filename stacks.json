@@ -1234,6 +1234,39 @@
    },
    "status": "void"
   },
+  "aus:401892111|No \u00b7 Brisbane Roar FC wins by over 3.5 goals": {
+   "away": "Perth Glory FC",
+   "date": "2026-12-30",
+   "home": "Brisbane Roar FC",
+   "label": "No \u00b7 Brisbane Roar FC wins by over 3.5 goals",
+   "league": "aus",
+   "logged": "2026-12-30T00:04",
+   "match": "Perth Glory FC at Brisbane Roar FC",
+   "p": 0.9573,
+   "p_model": 0.956,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Brisbane Roar FC"
+   },
+   "status": "open"
+  },
+  "aus:401892111|Over 0.5 goals": {
+   "away": "Perth Glory FC",
+   "date": "2026-12-30",
+   "home": "Brisbane Roar FC",
+   "label": "Over 0.5 goals",
+   "league": "aus",
+   "logged": "2026-12-30T00:04",
+   "match": "Perth Glory FC at Brisbane Roar FC",
+   "p": 0.9432,
+   "p_model": 0.9414,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "aus:401892112|No \u00b7 Wellington Phoenix wins by over 2.5 goals": {
    "away": "Wellington Phoenix",
    "date": "2026-12-29",
@@ -11872,6 +11905,39 @@
    },
    "status": "won"
   },
+  "epl:401878730|No \u00b7 Brentford wins by over 3.5 goals": {
+   "away": "Brentford",
+   "date": "2026-12-30",
+   "home": "Coventry City",
+   "label": "No \u00b7 Brentford wins by over 3.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "Brentford at Coventry City",
+   "p": 0.9405,
+   "p_model": 0.9386,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Brentford"
+   },
+   "status": "open"
+  },
+  "epl:401878730|Over 0.5 goals": {
+   "away": "Brentford",
+   "date": "2026-12-30",
+   "home": "Coventry City",
+   "label": "Over 0.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "Brentford at Coventry City",
+   "p": 0.9546,
+   "p_model": 0.9532,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "epl:401878731|No \u00b7 AFC Bournemouth wins by over 2.5 goals": {
    "away": "AFC Bournemouth",
    "date": "2026-12-26",
@@ -12762,6 +12828,88 @@
    },
    "status": "won"
   },
+  "epl:401879187|No \u00b7 Nottingham Forest wins by over 2.5 goals": {
+   "away": "Nottingham Forest",
+   "date": "2026-12-30",
+   "home": "Newcastle United",
+   "label": "No \u00b7 Nottingham Forest wins by over 2.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "Nottingham Forest at Newcastle United",
+   "p": 0.961,
+   "p_model": 0.9598,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Nottingham Forest"
+   },
+   "status": "open"
+  },
+  "epl:401879187|Under 5.5 goals": {
+   "away": "Nottingham Forest",
+   "date": "2026-12-30",
+   "home": "Newcastle United",
+   "label": "Under 5.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "Nottingham Forest at Newcastle United",
+   "p": 0.94,
+   "p_model": 0.9381,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "epl:401879188|Over 0.5 goals": {
+   "away": "Sunderland",
+   "date": "2026-12-30",
+   "home": "Manchester United",
+   "label": "Over 0.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "Sunderland at Manchester United",
+   "p": 0.9511,
+   "p_model": 0.9496,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "epl:401879189|No \u00b7 Chelsea wins by over 3.5 goals": {
+   "away": "Chelsea",
+   "date": "2026-12-30",
+   "home": "Ipswich Town",
+   "label": "No \u00b7 Chelsea wins by over 3.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "Chelsea at Ipswich Town",
+   "p": 0.9403,
+   "p_model": 0.9385,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Chelsea"
+   },
+   "status": "open"
+  },
+  "epl:401879189|Over 0.5 goals": {
+   "away": "Chelsea",
+   "date": "2026-12-30",
+   "home": "Ipswich Town",
+   "label": "Over 0.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "Chelsea at Ipswich Town",
+   "p": 0.9442,
+   "p_model": 0.9425,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "epl:401879190|Under 4.5 goals": {
    "away": "Leeds United",
    "date": "2026-12-29",
@@ -12796,6 +12944,22 @@
    },
    "status": "won"
   },
+  "epl:401879191|Under 5.5 goals": {
+   "away": "Arsenal",
+   "date": "2026-12-30",
+   "home": "Fulham",
+   "label": "Under 5.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "Arsenal at Fulham",
+   "p": 0.9445,
+   "p_model": 0.9428,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
   "epl:401879192|Over 0.5 goals": {
    "away": "Manchester City",
    "date": "2026-12-29",
@@ -12812,6 +12976,72 @@
     "t": "over"
    },
    "status": "lost"
+  },
+  "epl:401879193|No \u00b7 AFC Bournemouth wins by over 2.5 goals": {
+   "away": "AFC Bournemouth",
+   "date": "2026-12-30",
+   "home": "Crystal Palace",
+   "label": "No \u00b7 AFC Bournemouth wins by over 2.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "AFC Bournemouth at Crystal Palace",
+   "p": 0.8908,
+   "p_model": 0.8874,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "AFC Bournemouth"
+   },
+   "status": "open"
+  },
+  "epl:401879193|No \u00b7 AFC Bournemouth wins by over 3.5 goals": {
+   "away": "AFC Bournemouth",
+   "date": "2026-12-30",
+   "home": "Crystal Palace",
+   "label": "No \u00b7 AFC Bournemouth wins by over 3.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "AFC Bournemouth at Crystal Palace",
+   "p": 0.9614,
+   "p_model": 0.9602,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "AFC Bournemouth"
+   },
+   "status": "open"
+  },
+  "epl:401879193|Over 0.5 goals": {
+   "away": "AFC Bournemouth",
+   "date": "2026-12-30",
+   "home": "Crystal Palace",
+   "label": "Over 0.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "AFC Bournemouth at Crystal Palace",
+   "p": 0.9442,
+   "p_model": 0.9425,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "epl:401879194|Over 0.5 goals": {
+   "away": "Liverpool",
+   "date": "2026-12-30",
+   "home": "Aston Villa",
+   "label": "Over 0.5 goals",
+   "league": "epl",
+   "logged": "2026-12-30T00:04",
+   "match": "Liverpool at Aston Villa",
+   "p": 0.969,
+   "p_model": 0.9681,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "epl:401879195|No \u00b7 Manchester United wins by over 2.5 goals": {
    "away": "Nottingham Forest",
@@ -34945,6 +35175,108 @@
    },
    "status": "open"
   },
+  "nba:401910220|No \u00b7 New Orleans Pelicans wins by over 12.5 points": {
+   "away": "New Orleans Pelicans",
+   "date": "2026-12-30",
+   "home": "Detroit Pistons",
+   "label": "No \u00b7 New Orleans Pelicans wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2026-12-30T00:04",
+   "match": "New Orleans Pelicans at Detroit Pistons",
+   "p": 0.9563,
+   "p_model": 0.9666,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "New Orleans Pelicans"
+   },
+   "status": "open"
+  },
+  "nba:401910221|No \u00b7 Washington Wizards wins by over 12.5 points": {
+   "away": "Washington Wizards",
+   "date": "2026-12-30",
+   "home": "Toronto Raptors",
+   "label": "No \u00b7 Washington Wizards wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2026-12-30T00:04",
+   "match": "Washington Wizards at Toronto Raptors",
+   "p": 0.9475,
+   "p_model": 0.9599,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Washington Wizards"
+   },
+   "status": "open"
+  },
+  "nba:401910221|No \u00b7 Washington Wizards wins by over 8.5 points": {
+   "away": "Washington Wizards",
+   "date": "2026-12-30",
+   "home": "Toronto Raptors",
+   "label": "No \u00b7 Washington Wizards wins by over 8.5 points",
+   "league": "nba",
+   "logged": "2026-12-30T00:04",
+   "match": "Washington Wizards at Toronto Raptors",
+   "p": 0.8974,
+   "p_model": 0.9217,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "Washington Wizards"
+   },
+   "status": "open"
+  },
+  "nba:401910222|No \u00b7 Chicago Bulls wins by over 12.5 points": {
+   "away": "Boston Celtics",
+   "date": "2026-12-30",
+   "home": "Chicago Bulls",
+   "label": "No \u00b7 Chicago Bulls wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2026-12-30T00:04",
+   "match": "Boston Celtics at Chicago Bulls",
+   "p": 0.9702,
+   "p_model": 0.9772,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Chicago Bulls"
+   },
+   "status": "open"
+  },
+  "nba:401910222|No \u00b7 Chicago Bulls wins by over 8.5 points": {
+   "away": "Boston Celtics",
+   "date": "2026-12-30",
+   "home": "Chicago Bulls",
+   "label": "No \u00b7 Chicago Bulls wins by over 8.5 points",
+   "league": "nba",
+   "logged": "2026-12-30T00:04",
+   "match": "Boston Celtics at Chicago Bulls",
+   "p": 0.9374,
+   "p_model": 0.9522,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "Chicago Bulls"
+   },
+   "status": "open"
+  },
+  "nba:401910224|No \u00b7 Utah Jazz wins by over 12.5 points": {
+   "away": "New York Knicks",
+   "date": "2026-12-30",
+   "home": "Utah Jazz",
+   "label": "No \u00b7 Utah Jazz wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2026-12-30T00:04",
+   "match": "New York Knicks at Utah Jazz",
+   "p": 0.8974,
+   "p_model": 0.9217,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Utah Jazz"
+   },
+   "status": "open"
+  },
   "nba:401937079|No \u00b7 Atlanta Hawks wins by over 12.5 points": {
    "away": "Boston Celtics",
    "date": "2026-12-08",
@@ -36861,6 +37193,22 @@
    },
    "status": "won"
   },
+  "ncaab:401918098|Duke Blue Devils to win": {
+   "away": "Duke Blue Devils",
+   "date": "2026-12-30",
+   "home": "Georgia Tech Yellow Jackets",
+   "label": "Duke Blue Devils to win",
+   "league": "ncaab",
+   "logged": "2026-12-30T00:04",
+   "match": "Duke Blue Devils at Georgia Tech Yellow Jackets",
+   "p": 0.9673,
+   "p_model": 0.9688,
+   "spec": {
+    "t": "win",
+    "team": "Duke Blue Devils"
+   },
+   "status": "open"
+  },
   "ncaab:401918453|No \u00b7 Michigan Wolverines wins by over 44.5 points": {
    "away": "William & Mary Tribe",
    "date": "2026-11-15",
@@ -37413,6 +37761,23 @@
     "team": "UConn Huskies"
    },
    "status": "won"
+  },
+  "ncaab:401920581|No \u00b7 St. John's Red Storm wins by over 19.5 points": {
+   "away": "St. John's Red Storm",
+   "date": "2026-12-30",
+   "home": "Providence Friars",
+   "label": "No \u00b7 St. John's Red Storm wins by over 19.5 points",
+   "league": "ncaab",
+   "logged": "2026-12-30T00:04",
+   "match": "St. John's Red Storm at Providence Friars",
+   "p": 0.9235,
+   "p_model": 0.9271,
+   "spec": {
+    "line": 19.5,
+    "t": "nomargin",
+    "team": "St. John's Red Storm"
+   },
+   "status": "open"
   },
   "ncaab:401920679|No \u00b7 St. John's Red Storm wins by over 43.5 points": {
    "away": "Monmouth Hawks",
@@ -38128,6 +38493,23 @@
     "team": "Washington Huskies"
    },
    "status": "won"
+  },
+  "ncaab:401921892|No \u00b7 Purdue Boilermakers wins by over 18.5 points": {
+   "away": "USC Trojans",
+   "date": "2026-12-30",
+   "home": "Purdue Boilermakers",
+   "label": "No \u00b7 Purdue Boilermakers wins by over 18.5 points",
+   "league": "ncaab",
+   "logged": "2026-12-30T00:04",
+   "match": "USC Trojans at Purdue Boilermakers",
+   "p": 0.9235,
+   "p_model": 0.9271,
+   "spec": {
+    "line": 18.5,
+    "t": "nomargin",
+    "team": "Purdue Boilermakers"
+   },
+   "status": "open"
   },
   "ncaab:401922235|No \u00b7 Sacred Heart Pioneers wins by over 12.5 points": {
    "away": "Queens University Royals",
@@ -42618,6 +43000,22 @@
    },
    "status": "won"
   },
+  "ncaaf:401874299|Under 80.5 points": {
+   "away": "Miami Hurricanes",
+   "date": "2026-12-30",
+   "home": "Utah Utes",
+   "label": "Under 80.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-30T00:04",
+   "match": "Miami Hurricanes at Utah Utes",
+   "p": 0.8899,
+   "p_model": 0.8816,
+   "spec": {
+    "line": 80.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
   "ncaaf:401874403|Over 36.5 points": {
    "away": "Kennesaw State Owls",
    "date": "2026-12-15",
@@ -43224,6 +43622,72 @@
    "p_model": 0.8795,
    "spec": {
     "line": 43.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 10.5 points": {
+   "away": "Louisville Cardinals",
+   "date": "2026-12-30",
+   "home": "Auburn Tigers",
+   "label": "No \u00b7 Louisville Cardinals wins by over 10.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-30T00:04",
+   "match": "Louisville Cardinals at Auburn Tigers",
+   "p": 0.936,
+   "p_model": 0.9312,
+   "spec": {
+    "line": 10.5,
+    "t": "nomargin",
+    "team": "Louisville Cardinals"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 14.5 points": {
+   "away": "Louisville Cardinals",
+   "date": "2026-12-30",
+   "home": "Auburn Tigers",
+   "label": "No \u00b7 Louisville Cardinals wins by over 14.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-30T00:04",
+   "match": "Louisville Cardinals at Auburn Tigers",
+   "p": 0.9609,
+   "p_model": 0.9579,
+   "spec": {
+    "line": 14.5,
+    "t": "nomargin",
+    "team": "Louisville Cardinals"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874427|Over 33.5 points": {
+   "away": "Louisville Cardinals",
+   "date": "2026-12-30",
+   "home": "Auburn Tigers",
+   "label": "Over 33.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-30T00:04",
+   "match": "Louisville Cardinals at Auburn Tigers",
+   "p": 0.8929,
+   "p_model": 0.8848,
+   "spec": {
+    "line": 33.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874428|Over 25.5 points": {
+   "away": "Penn State Nittany Lions",
+   "date": "2026-12-30",
+   "home": "Kentucky Wildcats",
+   "label": "Over 25.5 points",
+   "league": "ncaaf",
+   "logged": "2026-12-30T00:04",
+   "match": "Penn State Nittany Lions at Kentucky Wildcats",
+   "p": 0.8929,
+   "p_model": 0.8848,
+   "spec": {
+    "line": 25.5,
     "t": "over"
    },
    "status": "open"
@@ -56463,6 +56927,135 @@
    },
    "status": "open"
   },
+  "nhl:401893030|No \u00b7 New York Islanders wins by over 2.5 goals": {
+   "away": "Washington Capitals",
+   "date": "2026-12-30",
+   "home": "New York Islanders",
+   "label": "No \u00b7 New York Islanders wins by over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-30T00:04",
+   "match": "Washington Capitals at New York Islanders",
+   "p": 0.8982,
+   "p_model": 0.8856,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "New York Islanders"
+   },
+   "status": "open"
+  },
+  "nhl:401893030|Over 2.5 goals": {
+   "away": "Washington Capitals",
+   "date": "2026-12-30",
+   "home": "New York Islanders",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-30T00:04",
+   "match": "Washington Capitals at New York Islanders",
+   "p": 0.9638,
+   "p_model": 0.9593,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893031|Over 2.5 goals": {
+   "away": "Buffalo Sabres",
+   "date": "2026-12-30",
+   "home": "Florida Panthers",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-30T00:04",
+   "match": "Buffalo Sabres at Florida Panthers",
+   "p": 0.9733,
+   "p_model": 0.97,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893031|Under 9.5 goals": {
+   "away": "Buffalo Sabres",
+   "date": "2026-12-30",
+   "home": "Florida Panthers",
+   "label": "Under 9.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-30T00:04",
+   "match": "Buffalo Sabres at Florida Panthers",
+   "p": 0.9002,
+   "p_model": 0.8879,
+   "spec": {
+    "line": 9.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "nhl:401893032|Over 2.5 goals": {
+   "away": "Edmonton Oilers",
+   "date": "2026-12-30",
+   "home": "Boston Bruins",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-30T00:04",
+   "match": "Edmonton Oilers at Boston Bruins",
+   "p": 0.97,
+   "p_model": 0.9663,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893033|Over 2.5 goals": {
+   "away": "Seattle Kraken",
+   "date": "2026-12-30",
+   "home": "Vancouver Canucks",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-30T00:04",
+   "match": "Seattle Kraken at Vancouver Canucks",
+   "p": 0.9728,
+   "p_model": 0.9694,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893033|Under 9.5 goals": {
+   "away": "Seattle Kraken",
+   "date": "2026-12-30",
+   "home": "Vancouver Canucks",
+   "label": "Under 9.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-30T00:04",
+   "match": "Seattle Kraken at Vancouver Canucks",
+   "p": 0.9024,
+   "p_model": 0.8904,
+   "spec": {
+    "line": 9.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "nhl:401893034|Over 2.5 goals": {
+   "away": "Toronto Maple Leafs",
+   "date": "2026-12-30",
+   "home": "Los Angeles Kings",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2026-12-30T00:04",
+   "match": "Toronto Maple Leafs at Los Angeles Kings",
+   "p": 0.9669,
+   "p_model": 0.9628,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "nor:401843366|No \u00b7 IK Start wins by over 3.5 goals": {
    "away": "Sandefjord",
    "date": "2026-10-25",
@@ -58985,6 +59578,170 @@
     "team": "Dunfermline Athletic"
    },
    "status": "won"
+  },
+  "sco:401878291|Over 0.5 goals": {
+   "away": "Heart of Midlothian",
+   "date": "2026-12-30",
+   "home": "St Johnstone",
+   "label": "Over 0.5 goals",
+   "league": "sco",
+   "logged": "2026-12-30T00:04",
+   "match": "Heart of Midlothian at St Johnstone",
+   "p": 0.9633,
+   "p_model": 0.9622,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "sco:401878292|Over 0.5 goals": {
+   "away": "Dundee",
+   "date": "2026-12-30",
+   "home": "Rangers",
+   "label": "Over 0.5 goals",
+   "league": "sco",
+   "logged": "2026-12-30T00:04",
+   "match": "Dundee at Rangers",
+   "p": 0.9753,
+   "p_model": 0.9745,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "sco:401878293|No \u00b7 Falkirk wins by over 2.5 goals": {
+   "away": "Falkirk",
+   "date": "2026-12-30",
+   "home": "Kilmarnock",
+   "label": "No \u00b7 Falkirk wins by over 2.5 goals",
+   "league": "sco",
+   "logged": "2026-12-30T00:04",
+   "match": "Falkirk at Kilmarnock",
+   "p": 0.9517,
+   "p_model": 0.9502,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Falkirk"
+   },
+   "status": "open"
+  },
+  "sco:401878293|Over 0.5 goals": {
+   "away": "Falkirk",
+   "date": "2026-12-30",
+   "home": "Kilmarnock",
+   "label": "Over 0.5 goals",
+   "league": "sco",
+   "logged": "2026-12-30T00:04",
+   "match": "Falkirk at Kilmarnock",
+   "p": 0.9492,
+   "p_model": 0.9477,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "sco:401878294|No \u00b7 Hibernian wins by over 3.5 goals": {
+   "away": "St Mirren",
+   "date": "2026-12-30",
+   "home": "Hibernian",
+   "label": "No \u00b7 Hibernian wins by over 3.5 goals",
+   "league": "sco",
+   "logged": "2026-12-30T00:04",
+   "match": "St Mirren at Hibernian",
+   "p": 0.9502,
+   "p_model": 0.9487,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Hibernian"
+   },
+   "status": "open"
+  },
+  "sco:401878294|Over 0.5 goals": {
+   "away": "St Mirren",
+   "date": "2026-12-30",
+   "home": "Hibernian",
+   "label": "Over 0.5 goals",
+   "league": "sco",
+   "logged": "2026-12-30T00:04",
+   "match": "St Mirren at Hibernian",
+   "p": 0.9463,
+   "p_model": 0.9446,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "sco:401878295|No \u00b7 Celtic wins by over 3.5 goals": {
+   "away": "Celtic",
+   "date": "2026-12-30",
+   "home": "Dundee United",
+   "label": "No \u00b7 Celtic wins by over 3.5 goals",
+   "league": "sco",
+   "logged": "2026-12-30T00:04",
+   "match": "Celtic at Dundee United",
+   "p": 0.8938,
+   "p_model": 0.8905,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Celtic"
+   },
+   "status": "open"
+  },
+  "sco:401878295|Over 0.5 goals": {
+   "away": "Celtic",
+   "date": "2026-12-30",
+   "home": "Dundee United",
+   "label": "Over 0.5 goals",
+   "league": "sco",
+   "logged": "2026-12-30T00:04",
+   "match": "Celtic at Dundee United",
+   "p": 0.9728,
+   "p_model": 0.972,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "sco:401878296|No \u00b7 Motherwell wins by over 2.5 goals": {
+   "away": "Motherwell",
+   "date": "2026-12-30",
+   "home": "Aberdeen",
+   "label": "No \u00b7 Motherwell wins by over 2.5 goals",
+   "league": "sco",
+   "logged": "2026-12-30T00:04",
+   "match": "Motherwell at Aberdeen",
+   "p": 0.952,
+   "p_model": 0.9505,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Motherwell"
+   },
+   "status": "open"
+  },
+  "sco:401878296|Over 0.5 goals": {
+   "away": "Motherwell",
+   "date": "2026-12-30",
+   "home": "Aberdeen",
+   "label": "Over 0.5 goals",
+   "league": "sco",
+   "logged": "2026-12-30T00:04",
+   "match": "Motherwell at Aberdeen",
+   "p": 0.9453,
+   "p_model": 0.9436,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "sco:401878297|No \u00b7 Aberdeen wins by over 2.5 goals": {
    "away": "Aberdeen",
@@ -94778,6 +95535,426 @@
    "n": 8,
    "prob": 0.7363,
    "status": "lost"
+  },
+  "20261230:10:0": {
+   "fair": 1.48,
+   "legs": [
+    "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 14.5 points",
+    "epl:401879187|No \u00b7 Nottingham Forest wins by over 2.5 goals",
+    "epl:401879193|No \u00b7 AFC Bournemouth wins by over 3.5 goals",
+    "aus:401892111|No \u00b7 Brisbane Roar FC wins by over 3.5 goals",
+    "sco:401878291|Over 0.5 goals",
+    "nba:401910220|No \u00b7 New Orleans Pelicans wins by over 12.5 points",
+    "nhl:401893030|Over 2.5 goals",
+    "epl:401878730|Over 0.5 goals",
+    "nhl:401893034|Over 2.5 goals",
+    "ncaab:401918098|Duke Blue Devils to win"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 10,
+   "prob": 0.6737,
+   "status": "open"
+  },
+  "20261230:10:1": {
+   "fair": 1.49,
+   "legs": [
+    "sco:401878296|No \u00b7 Motherwell wins by over 2.5 goals",
+    "sco:401878293|No \u00b7 Falkirk wins by over 2.5 goals",
+    "epl:401879188|Over 0.5 goals",
+    "epl:401879194|Over 0.5 goals",
+    "sco:401878294|No \u00b7 Hibernian wins by over 3.5 goals",
+    "nhl:401893032|Over 2.5 goals",
+    "nba:401910222|No \u00b7 Chicago Bulls wins by over 12.5 points",
+    "nba:401910221|No \u00b7 Washington Wizards wins by over 12.5 points",
+    "nhl:401893033|Over 2.5 goals",
+    "sco:401878295|Over 0.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 10,
+   "prob": 0.6695,
+   "status": "open"
+  },
+  "20261230:10:2": {
+   "fair": 2.02,
+   "legs": [
+    "nhl:401893031|Over 2.5 goals",
+    "sco:401878292|Over 0.5 goals",
+    "epl:401879191|Under 5.5 goals",
+    "epl:401879189|Over 0.5 goals",
+    "ncaab:401920581|No \u00b7 St. John's Red Storm wins by over 19.5 points",
+    "ncaab:401921892|No \u00b7 Purdue Boilermakers wins by over 18.5 points",
+    "nba:401910224|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "ncaaf:401874428|Over 25.5 points",
+    "ncaaf:401874299|Under 80.5 points",
+    "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 14.5 points"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 10,
+   "prob": 0.4947,
+   "status": "open"
+  },
+  "20261230:15:0": {
+   "fair": 1.87,
+   "legs": [
+    "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 14.5 points",
+    "epl:401879187|No \u00b7 Nottingham Forest wins by over 2.5 goals",
+    "epl:401879193|No \u00b7 AFC Bournemouth wins by over 3.5 goals",
+    "aus:401892111|No \u00b7 Brisbane Roar FC wins by over 3.5 goals",
+    "sco:401878291|Over 0.5 goals",
+    "nba:401910220|No \u00b7 New Orleans Pelicans wins by over 12.5 points",
+    "nhl:401893030|Over 2.5 goals",
+    "epl:401878730|Over 0.5 goals",
+    "nhl:401893034|Over 2.5 goals",
+    "ncaab:401918098|Duke Blue Devils to win",
+    "sco:401878296|No \u00b7 Motherwell wins by over 2.5 goals",
+    "sco:401878293|No \u00b7 Falkirk wins by over 2.5 goals",
+    "epl:401879188|Over 0.5 goals",
+    "epl:401879194|Over 0.5 goals",
+    "sco:401878294|No \u00b7 Hibernian wins by over 3.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 15,
+   "prob": 0.5345,
+   "status": "open"
+  },
+  "20261230:15:1": {
+   "fair": 2.4,
+   "legs": [
+    "nhl:401893032|Over 2.5 goals",
+    "nba:401910222|No \u00b7 Chicago Bulls wins by over 12.5 points",
+    "nba:401910221|No \u00b7 Washington Wizards wins by over 12.5 points",
+    "nhl:401893033|Over 2.5 goals",
+    "sco:401878295|Over 0.5 goals",
+    "nhl:401893031|Over 2.5 goals",
+    "sco:401878292|Over 0.5 goals",
+    "epl:401879191|Under 5.5 goals",
+    "epl:401879189|Over 0.5 goals",
+    "ncaab:401920581|No \u00b7 St. John's Red Storm wins by over 19.5 points",
+    "ncaab:401921892|No \u00b7 Purdue Boilermakers wins by over 18.5 points",
+    "nba:401910224|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "ncaaf:401874428|Over 25.5 points",
+    "ncaaf:401874299|Under 80.5 points",
+    "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 14.5 points"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 15,
+   "prob": 0.4175,
+   "status": "open"
+  },
+  "20261230:15:2": {
+   "fair": 1.85,
+   "legs": [
+    "epl:401879187|No \u00b7 Nottingham Forest wins by over 2.5 goals",
+    "epl:401879193|No \u00b7 AFC Bournemouth wins by over 3.5 goals",
+    "aus:401892111|No \u00b7 Brisbane Roar FC wins by over 3.5 goals",
+    "sco:401878291|Over 0.5 goals",
+    "nba:401910220|No \u00b7 New Orleans Pelicans wins by over 12.5 points",
+    "nhl:401893030|Over 2.5 goals",
+    "epl:401878730|Over 0.5 goals",
+    "nhl:401893034|Over 2.5 goals",
+    "ncaab:401918098|Duke Blue Devils to win",
+    "sco:401878296|No \u00b7 Motherwell wins by over 2.5 goals",
+    "sco:401878293|No \u00b7 Falkirk wins by over 2.5 goals",
+    "epl:401879188|Over 0.5 goals",
+    "epl:401879194|Over 0.5 goals",
+    "sco:401878294|No \u00b7 Hibernian wins by over 3.5 goals",
+    "nhl:401893032|Over 2.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 15,
+   "prob": 0.5395,
+   "status": "open"
+  },
+  "20261230:20:0": {
+   "fair": 2.22,
+   "legs": [
+    "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 14.5 points",
+    "epl:401879187|No \u00b7 Nottingham Forest wins by over 2.5 goals",
+    "epl:401879193|No \u00b7 AFC Bournemouth wins by over 3.5 goals",
+    "aus:401892111|No \u00b7 Brisbane Roar FC wins by over 3.5 goals",
+    "sco:401878291|Over 0.5 goals",
+    "nba:401910220|No \u00b7 New Orleans Pelicans wins by over 12.5 points",
+    "nhl:401893030|Over 2.5 goals",
+    "epl:401878730|Over 0.5 goals",
+    "nhl:401893034|Over 2.5 goals",
+    "ncaab:401918098|Duke Blue Devils to win",
+    "sco:401878296|No \u00b7 Motherwell wins by over 2.5 goals",
+    "sco:401878293|No \u00b7 Falkirk wins by over 2.5 goals",
+    "epl:401879188|Over 0.5 goals",
+    "epl:401879194|Over 0.5 goals",
+    "sco:401878294|No \u00b7 Hibernian wins by over 3.5 goals",
+    "nhl:401893032|Over 2.5 goals",
+    "nba:401910222|No \u00b7 Chicago Bulls wins by over 12.5 points",
+    "nba:401910221|No \u00b7 Washington Wizards wins by over 12.5 points",
+    "nhl:401893033|Over 2.5 goals",
+    "sco:401878295|Over 0.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 20,
+   "prob": 0.4511,
+   "status": "open"
+  },
+  "20261230:20:1": {
+   "fair": 3.03,
+   "legs": [
+    "nhl:401893031|Over 2.5 goals",
+    "sco:401878292|Over 0.5 goals",
+    "epl:401879191|Under 5.5 goals",
+    "epl:401879189|Over 0.5 goals",
+    "ncaab:401920581|No \u00b7 St. John's Red Storm wins by over 19.5 points",
+    "ncaab:401921892|No \u00b7 Purdue Boilermakers wins by over 18.5 points",
+    "nba:401910224|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "ncaaf:401874428|Over 25.5 points",
+    "ncaaf:401874299|Under 80.5 points",
+    "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 14.5 points",
+    "epl:401879187|No \u00b7 Nottingham Forest wins by over 2.5 goals",
+    "epl:401879193|No \u00b7 AFC Bournemouth wins by over 3.5 goals",
+    "aus:401892111|No \u00b7 Brisbane Roar FC wins by over 3.5 goals",
+    "sco:401878291|Over 0.5 goals",
+    "nba:401910220|No \u00b7 New Orleans Pelicans wins by over 12.5 points",
+    "nhl:401893030|Over 2.5 goals",
+    "epl:401878730|Over 0.5 goals",
+    "nhl:401893034|Over 2.5 goals",
+    "ncaab:401918098|Duke Blue Devils to win",
+    "sco:401878296|No \u00b7 Motherwell wins by over 2.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 20,
+   "prob": 0.3302,
+   "status": "open"
+  },
+  "20261230:20:2": {
+   "fair": 2.99,
+   "legs": [
+    "sco:401878293|No \u00b7 Falkirk wins by over 2.5 goals",
+    "epl:401879188|Over 0.5 goals",
+    "epl:401879194|Over 0.5 goals",
+    "sco:401878294|No \u00b7 Hibernian wins by over 3.5 goals",
+    "nhl:401893032|Over 2.5 goals",
+    "nba:401910222|No \u00b7 Chicago Bulls wins by over 12.5 points",
+    "nba:401910221|No \u00b7 Washington Wizards wins by over 12.5 points",
+    "nhl:401893033|Over 2.5 goals",
+    "sco:401878295|Over 0.5 goals",
+    "nhl:401893031|Over 2.5 goals",
+    "sco:401878292|Over 0.5 goals",
+    "epl:401879191|Under 5.5 goals",
+    "epl:401879189|Over 0.5 goals",
+    "ncaab:401920581|No \u00b7 St. John's Red Storm wins by over 19.5 points",
+    "ncaab:401921892|No \u00b7 Purdue Boilermakers wins by over 18.5 points",
+    "nba:401910224|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "ncaaf:401874428|Over 25.5 points",
+    "ncaaf:401874299|Under 80.5 points",
+    "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 14.5 points",
+    "epl:401879187|No \u00b7 Nottingham Forest wins by over 2.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 20,
+   "prob": 0.3344,
+   "status": "open"
+  },
+  "20261230:2:0": {
+   "fair": 1.24,
+   "legs": [
+    "nhl:401893031|Under 9.5 goals",
+    "nhl:401893030|No \u00b7 New York Islanders wins by over 2.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 2,
+   "prob": 0.8085,
+   "status": "open"
+  },
+  "20261230:2:1": {
+   "fair": 1.23,
+   "legs": [
+    "nhl:401893033|Under 9.5 goals",
+    "nba:401910221|No \u00b7 Washington Wizards wins by over 8.5 points"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 2,
+   "prob": 0.8098,
+   "status": "open"
+  },
+  "20261230:2:2": {
+   "fair": 1.25,
+   "legs": [
+    "nba:401910224|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "sco:401878295|No \u00b7 Celtic wins by over 3.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 2,
+   "prob": 0.8021,
+   "status": "open"
+  },
+  "20261230:3:0": {
+   "fair": 1.37,
+   "legs": [
+    "nhl:401893031|Under 9.5 goals",
+    "nhl:401893030|No \u00b7 New York Islanders wins by over 2.5 goals",
+    "nhl:401893033|Under 9.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 3,
+   "prob": 0.7296,
+   "status": "open"
+  },
+  "20261230:3:1": {
+   "fair": 1.39,
+   "legs": [
+    "nba:401910221|No \u00b7 Washington Wizards wins by over 8.5 points",
+    "nba:401910224|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "sco:401878295|No \u00b7 Celtic wins by over 3.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 3,
+   "prob": 0.7198,
+   "status": "open"
+  },
+  "20261230:3:2": {
+   "fair": 1.41,
+   "legs": [
+    "ncaaf:401874427|Over 33.5 points",
+    "ncaaf:401874428|Over 25.5 points",
+    "epl:401879193|No \u00b7 AFC Bournemouth wins by over 2.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 3,
+   "prob": 0.7103,
+   "status": "open"
+  },
+  "20261230:4:0": {
+   "fair": 1.28,
+   "legs": [
+    "epl:401879187|Under 5.5 goals",
+    "epl:401879189|No \u00b7 Chelsea wins by over 3.5 goals",
+    "epl:401878730|No \u00b7 Brentford wins by over 3.5 goals",
+    "nba:401910222|No \u00b7 Chicago Bulls wins by over 8.5 points"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 4,
+   "prob": 0.7793,
+   "status": "open"
+  },
+  "20261230:4:1": {
+   "fair": 1.27,
+   "legs": [
+    "aus:401892111|Over 0.5 goals",
+    "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 10.5 points",
+    "epl:401879193|Over 0.5 goals",
+    "epl:401879191|Under 5.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 4,
+   "prob": 0.7873,
+   "status": "open"
+  },
+  "20261230:4:2": {
+   "fair": 1.24,
+   "legs": [
+    "sco:401878296|Over 0.5 goals",
+    "sco:401878294|Over 0.5 goals",
+    "nba:401910221|No \u00b7 Washington Wizards wins by over 12.5 points",
+    "sco:401878293|Over 0.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 4,
+   "prob": 0.8045,
+   "status": "open"
+  },
+  "20261230:6:0": {
+   "fair": 1.28,
+   "legs": [
+    "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 14.5 points",
+    "epl:401879187|No \u00b7 Nottingham Forest wins by over 2.5 goals",
+    "epl:401879193|No \u00b7 AFC Bournemouth wins by over 3.5 goals",
+    "aus:401892111|No \u00b7 Brisbane Roar FC wins by over 3.5 goals",
+    "sco:401878291|Over 0.5 goals",
+    "nba:401910220|No \u00b7 New Orleans Pelicans wins by over 12.5 points"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 6,
+   "prob": 0.7829,
+   "status": "open"
+  },
+  "20261230:6:1": {
+   "fair": 1.28,
+   "legs": [
+    "nhl:401893030|Over 2.5 goals",
+    "epl:401878730|Over 0.5 goals",
+    "nhl:401893034|Over 2.5 goals",
+    "ncaab:401918098|Duke Blue Devils to win",
+    "sco:401878296|No \u00b7 Motherwell wins by over 2.5 goals",
+    "sco:401878293|No \u00b7 Falkirk wins by over 2.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 6,
+   "prob": 0.7797,
+   "status": "open"
+  },
+  "20261230:6:2": {
+   "fair": 1.28,
+   "legs": [
+    "epl:401879188|Over 0.5 goals",
+    "epl:401879194|Over 0.5 goals",
+    "sco:401878294|No \u00b7 Hibernian wins by over 3.5 goals",
+    "nhl:401893032|Over 2.5 goals",
+    "nba:401910222|No \u00b7 Chicago Bulls wins by over 12.5 points",
+    "nba:401910221|No \u00b7 Washington Wizards wins by over 12.5 points"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 6,
+   "prob": 0.7809,
+   "status": "open"
+  },
+  "20261230:8:0": {
+   "fair": 1.39,
+   "legs": [
+    "ncaaf:401874427|No \u00b7 Louisville Cardinals wins by over 14.5 points",
+    "epl:401879187|No \u00b7 Nottingham Forest wins by over 2.5 goals",
+    "epl:401879193|No \u00b7 AFC Bournemouth wins by over 3.5 goals",
+    "aus:401892111|No \u00b7 Brisbane Roar FC wins by over 3.5 goals",
+    "sco:401878291|Over 0.5 goals",
+    "nba:401910220|No \u00b7 New Orleans Pelicans wins by over 12.5 points",
+    "nhl:401893030|Over 2.5 goals",
+    "epl:401878730|Over 0.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 8,
+   "prob": 0.7203,
+   "status": "open"
+  },
+  "20261230:8:1": {
+   "fair": 1.39,
+   "legs": [
+    "nhl:401893034|Over 2.5 goals",
+    "ncaab:401918098|Duke Blue Devils to win",
+    "sco:401878296|No \u00b7 Motherwell wins by over 2.5 goals",
+    "sco:401878293|No \u00b7 Falkirk wins by over 2.5 goals",
+    "epl:401879188|Over 0.5 goals",
+    "epl:401879194|Over 0.5 goals",
+    "sco:401878294|No \u00b7 Hibernian wins by over 3.5 goals",
+    "nhl:401893032|Over 2.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 8,
+   "prob": 0.7198,
+   "status": "open"
+  },
+  "20261230:8:2": {
+   "fair": 1.36,
+   "legs": [
+    "nba:401910222|No \u00b7 Chicago Bulls wins by over 12.5 points",
+    "nba:401910221|No \u00b7 Washington Wizards wins by over 12.5 points",
+    "nhl:401893033|Over 2.5 goals",
+    "sco:401878295|Over 0.5 goals",
+    "nhl:401893031|Over 2.5 goals",
+    "sco:401878292|Over 0.5 goals",
+    "epl:401879191|Under 5.5 goals",
+    "epl:401879189|Over 0.5 goals"
+   ],
+   "logged": "2026-12-30T00:04",
+   "n": 8,
+   "prob": 0.7365,
+   "status": "open"
   }
  }
 }
