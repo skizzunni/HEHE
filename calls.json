@@ -22521,7 +22521,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T23:23:12+00:00",
+      "checked_at": "2026-12-30T23:28:26+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -22533,10 +22533,10 @@
       "match": "DUKE @ GT",
       "pick": "Duke Blue Devils",
       "price": "-4400",
-      "price_at": "2026-12-30T23:22:53+00:00",
+      "price_at": "2026-12-30T23:28:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35269578:0ML87855063_3",
-      "prob_at": "2026-12-30T23:22:53+00:00",
+      "prob_at": "2026-12-30T23:28:05+00:00",
       "rank": 1,
       "ready": true,
       "side": "away",
@@ -22598,32 +22598,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T23:23:12+00:00",
+      "checked_at": "2026-12-30T23:28:26+00:00",
       "conf": 82,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (3 listed)"
+       "what": "injury report checked (2 listed)"
       },
       "id": "nba:401910222",
       "league": "nba",
       "match": "BOS @ CHI",
       "pick": "Boston Celtics",
       "price": "-600",
-      "price_at": "2026-12-30T23:22:53+00:00",
+      "price_at": "2026-12-30T23:28:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35262244:0ML87839593_3",
-      "prob_at": "2026-12-30T23:22:53+00:00",
+      "prob_at": "2026-12-30T23:28:05+00:00",
       "rank": 3,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-31T01:00Z"
      },
      "dc": false,
-     "fp": "1e3859ff0ed3",
+     "fp": "1b2e4e008406",
      "gate": {
       "ok": true,
-      "what": "injury report checked (3 listed)"
+      "what": "injury report checked (2 listed)"
      },
      "id": "nba:401910222",
      "league": "nba",
@@ -22657,10 +22658,15 @@
        "event": "news",
        "t": "2026-12-30T23:07:29+00:00",
        "what": "injury report checked (3 listed)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-30T23:28:26+00:00",
+       "what": "injury report checked (2 listed)"
       }
      ],
      "match": "BOS @ CHI",
-     "news_at": "2026-12-30T23:07:29+00:00",
+     "news_at": "2026-12-30T23:28:26+00:00",
      "pick": "Boston Celtics",
      "price": "-567",
      "price_at": "2026-12-30T12:59:41+00:00",
@@ -22681,8 +22687,8 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T23:23:12+00:00",
-      "conf": 79,
+      "checked_at": "2026-12-30T23:28:26+00:00",
+      "conf": 78,
       "dc": false,
       "gate": {
        "ok": true,
@@ -22692,11 +22698,11 @@
       "league": "nba",
       "match": "NO @ DET",
       "pick": "Detroit Pistons",
-      "price": "-469",
-      "price_at": "2026-12-30T23:22:53+00:00",
+      "price": "-440",
+      "price_at": "2026-12-30T23:28:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35262242:0ML87839591_1",
-      "prob_at": "2026-12-30T23:22:53+00:00",
+      "prob_at": "2026-12-30T23:28:05+00:00",
       "rank": 4,
       "ready": true,
       "side": "home",
@@ -22801,19 +22807,19 @@
    ],
    "candidate_news": {
     "epl": "2026-12-30T19:50:40+00:00",
-    "nba": "2026-12-30T23:07:29+00:00"
+    "nba": "2026-12-30T23:28:26+00:00"
    },
    "candidate_observations": {
     "nba:401910220": {
      "book": "DraftKings",
      "calib": "raw no-vig (calibration failed its untouched test)",
      "close": true,
-     "conf": 79,
+     "conf": 78,
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T23:23:12+00:00",
-      "conf": 79,
+      "checked_at": "2026-12-30T23:28:26+00:00",
+      "conf": 78,
       "dc": false,
       "gate": {
        "ok": true,
@@ -22823,11 +22829,11 @@
       "league": "nba",
       "match": "NO @ DET",
       "pick": "Detroit Pistons",
-      "price": "-469",
-      "price_at": "2026-12-30T23:22:53+00:00",
+      "price": "-440",
+      "price_at": "2026-12-30T23:28:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35262242:0ML87839591_1",
-      "prob_at": "2026-12-30T23:22:53+00:00",
+      "prob_at": "2026-12-30T23:28:05+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -22844,8 +22850,8 @@
      "match": "NO @ DET",
      "news_at": "2026-12-30T22:46:32+00:00",
      "pick": "Detroit Pistons",
-     "price": "-469",
-     "price_at": "2026-12-30T23:22:53+00:00",
+     "price": "-440",
+     "price_at": "2026-12-30T23:28:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35262242:0ML87839591_1",
      "side": "home",
@@ -22860,40 +22866,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T23:23:12+00:00",
+      "checked_at": "2026-12-30T23:28:26+00:00",
       "conf": 82,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (3 listed)"
+       "what": "injury report checked (2 listed)"
       },
       "id": "nba:401910222",
       "league": "nba",
       "match": "BOS @ CHI",
       "pick": "Boston Celtics",
       "price": "-600",
-      "price_at": "2026-12-30T23:22:53+00:00",
+      "price_at": "2026-12-30T23:28:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35262244:0ML87839593_3",
-      "prob_at": "2026-12-30T23:22:53+00:00",
+      "prob_at": "2026-12-30T23:28:05+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-31T01:00Z"
      },
      "dc": false,
-     "fp": "1e3859ff0ed3",
+     "fp": "1b2e4e008406",
      "gate": {
       "ok": true,
-      "what": "injury report checked (3 listed)"
+      "what": "injury report checked (2 listed)"
      },
      "id": "nba:401910222",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-30T23:28:26+00:00",
+       "what": "injury report checked (2 listed)"
+      }
+     ],
      "match": "BOS @ CHI",
-     "news_at": "2026-12-30T23:07:29+00:00",
+     "news_at": "2026-12-30T23:28:26+00:00",
      "pick": "Boston Celtics",
      "price": "-600",
-     "price_at": "2026-12-30T23:22:53+00:00",
+     "price_at": "2026-12-30T23:28:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35262244:0ML87839593_3",
      "side": "away",
@@ -22908,7 +22922,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T23:23:12+00:00",
+      "checked_at": "2026-12-30T23:28:26+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -22920,10 +22934,10 @@
       "match": "DUKE @ GT",
       "pick": "Duke Blue Devils",
       "price": "-4400",
-      "price_at": "2026-12-30T23:22:53+00:00",
+      "price_at": "2026-12-30T23:28:05+00:00",
       "price_market": "moneyline",
       "price_ref": "35269578:0ML87855063_3",
-      "prob_at": "2026-12-30T23:22:53+00:00",
+      "prob_at": "2026-12-30T23:28:05+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -22940,7 +22954,7 @@
      "match": "DUKE @ GT",
      "pick": "Duke Blue Devils",
      "price": "-4400",
-     "price_at": "2026-12-30T23:22:53+00:00",
+     "price_at": "2026-12-30T23:28:05+00:00",
      "price_market": "moneyline",
      "price_ref": "35269578:0ML87855063_3",
      "side": "away",
@@ -22948,19 +22962,21 @@
      "tip": "7:30 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nba"
+   ],
    "news": {
-    "nba": "2026-12-30T23:07:29+00:00"
+    "nba": "2026-12-30T23:28:26+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-30T13:47:01+00:00",
     "best_ceiling": 1.793,
-    "checks": 119,
-    "last": "2026-12-30T23:23:12+00:00",
+    "checks": 120,
+    "last": "2026-12-30T23:28:26+00:00",
     "max_ready": 7,
     "reasons": {
      "awaiting confirmed XIs": 574,
-     "awaiting this game's price after its lineup/news change": 22,
+     "awaiting this game's price after its lineup/news change": 23,
      "injury report not fetched or game summary unverifiable": 2
     }
    }
