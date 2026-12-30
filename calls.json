@@ -22521,7 +22521,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -22533,10 +22533,10 @@
       "match": "DUKE @ GT",
       "pick": "Duke Blue Devils",
       "price": "-4400",
-      "price_at": "2026-12-30T17:17:54+00:00",
+      "price_at": "2026-12-30T17:23:09+00:00",
       "price_market": "moneyline",
       "price_ref": "35269578:0ML87855063_3",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": 1,
       "ready": true,
       "side": "away",
@@ -22598,7 +22598,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 82,
       "dc": false,
       "gate": {
@@ -22610,10 +22610,10 @@
       "match": "BOS @ CHI",
       "pick": "Boston Celtics",
       "price": "-600",
-      "price_at": "2026-12-30T17:17:54+00:00",
+      "price_at": "2026-12-30T17:23:09+00:00",
       "price_market": "moneyline",
       "price_ref": "35262244:0ML87839593_3",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": 3,
       "ready": true,
       "side": "away",
@@ -22661,32 +22661,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (6 listed)"
+       "what": "injury report checked (7 listed)"
       },
       "id": "nba:401910220",
       "league": "nba",
       "match": "NO @ DET",
       "pick": "Detroit Pistons",
       "price": "-422",
-      "price_at": "2026-12-30T17:17:54+00:00",
+      "price_at": "2026-12-30T17:23:09+00:00",
       "price_market": "moneyline",
       "price_ref": "35262242:0ML87839591_1",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": 4,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-31T00:00Z"
      },
      "dc": false,
-     "fp": "6c911392c917",
+     "fp": "f2cd5f97c958",
      "gate": {
       "ok": true,
-      "what": "injury report checked (6 listed)"
+      "what": "injury report checked (7 listed)"
      },
      "id": "nba:401910220",
      "league": "nba",
@@ -22705,10 +22706,15 @@
        "event": "news",
        "t": "2026-12-30T17:13:03+00:00",
        "what": "injury report checked (6 listed)"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-30T17:23:29+00:00",
+       "what": "injury report checked (7 listed)"
       }
      ],
      "match": "NO @ DET",
-     "news_at": "2026-12-30T17:13:03+00:00",
+     "news_at": "2026-12-30T17:23:29+00:00",
      "pick": "Detroit Pistons",
      "price": "-371",
      "price_at": "2026-12-30T12:59:41+00:00",
@@ -22729,7 +22735,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 62,
       "dc": false,
       "gate": {
@@ -22741,10 +22747,10 @@
       "match": "SJU @ PROV",
       "pick": "St. John's Red Storm",
       "price": "-175",
-      "price_at": "2026-12-30T17:17:54+00:00",
+      "price_at": "2026-12-30T17:23:09+00:00",
       "price_market": "moneyline",
       "price_ref": "35269563:0ML87855048_3",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": 5,
       "ready": true,
       "side": "away",
@@ -22773,7 +22779,7 @@
    ],
    "candidate_news": {
     "epl": "2026-12-30T17:13:03+00:00",
-    "nba": "2026-12-30T17:13:03+00:00"
+    "nba": "2026-12-30T17:23:29+00:00"
    },
    "candidate_observations": {
     "epl:401878730": {
@@ -22784,7 +22790,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 79,
       "dc": true,
       "gate": {
@@ -22799,7 +22805,7 @@
       "price_at": "2026-12-30T17:18:14+00:00",
       "price_market": "double_chance",
       "price_ref": "736.203392503:13460082",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -22833,7 +22839,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 84,
       "dc": true,
       "gate": {
@@ -22848,7 +22854,7 @@
       "price_at": "2026-12-30T17:18:14+00:00",
       "price_market": "double_chance",
       "price_ref": "736.203387781:13473375",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -22882,7 +22888,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 81,
       "dc": true,
       "gate": {
@@ -22897,7 +22903,7 @@
       "price_at": "2026-12-30T17:18:14+00:00",
       "price_market": "double_chance",
       "price_ref": "736.203392340:13472864",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -22931,7 +22937,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 86,
       "dc": true,
       "gate": {
@@ -22946,7 +22952,7 @@
       "price_at": "2026-12-30T17:18:14+00:00",
       "price_market": "double_chance",
       "price_ref": "736.203387716:13472626",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -22980,40 +22986,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 78,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (6 listed)"
+       "what": "injury report checked (7 listed)"
       },
       "id": "nba:401910220",
       "league": "nba",
       "match": "NO @ DET",
       "pick": "Detroit Pistons",
       "price": "-422",
-      "price_at": "2026-12-30T17:17:54+00:00",
+      "price_at": "2026-12-30T17:23:09+00:00",
       "price_market": "moneyline",
       "price_ref": "35262242:0ML87839591_1",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-31T00:00Z"
      },
      "dc": false,
-     "fp": "6c911392c917",
+     "fp": "f2cd5f97c958",
      "gate": {
       "ok": true,
-      "what": "injury report checked (6 listed)"
+      "what": "injury report checked (7 listed)"
      },
      "id": "nba:401910220",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-30T17:23:29+00:00",
+       "what": "injury report checked (7 listed)"
+      }
+     ],
      "match": "NO @ DET",
-     "news_at": "2026-12-30T17:13:03+00:00",
+     "news_at": "2026-12-30T17:23:29+00:00",
      "pick": "Detroit Pistons",
      "price": "-422",
-     "price_at": "2026-12-30T17:17:54+00:00",
+     "price_at": "2026-12-30T17:23:09+00:00",
      "price_market": "moneyline",
      "price_ref": "35262242:0ML87839591_1",
      "side": "home",
@@ -23028,7 +23042,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 82,
       "dc": false,
       "gate": {
@@ -23040,10 +23054,10 @@
       "match": "BOS @ CHI",
       "pick": "Boston Celtics",
       "price": "-600",
-      "price_at": "2026-12-30T17:17:54+00:00",
+      "price_at": "2026-12-30T17:23:09+00:00",
       "price_market": "moneyline",
       "price_ref": "35262244:0ML87839593_3",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -23061,7 +23075,7 @@
      "news_at": "2026-12-30T17:13:03+00:00",
      "pick": "Boston Celtics",
      "price": "-600",
-     "price_at": "2026-12-30T17:17:54+00:00",
+     "price_at": "2026-12-30T17:23:09+00:00",
      "price_market": "moneyline",
      "price_ref": "35262244:0ML87839593_3",
      "side": "away",
@@ -23076,7 +23090,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -23088,10 +23102,10 @@
       "match": "DUKE @ GT",
       "pick": "Duke Blue Devils",
       "price": "-4400",
-      "price_at": "2026-12-30T17:17:54+00:00",
+      "price_at": "2026-12-30T17:23:09+00:00",
       "price_market": "moneyline",
       "price_ref": "35269578:0ML87855063_3",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -23108,7 +23122,7 @@
      "match": "DUKE @ GT",
      "pick": "Duke Blue Devils",
      "price": "-4400",
-     "price_at": "2026-12-30T17:17:54+00:00",
+     "price_at": "2026-12-30T17:23:09+00:00",
      "price_market": "moneyline",
      "price_ref": "35269578:0ML87855063_3",
      "side": "away",
@@ -23123,7 +23137,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 80,
       "dc": true,
       "gate": {
@@ -23138,7 +23152,7 @@
       "price_at": "2026-12-30T17:18:14+00:00",
       "price_market": "double_chance",
       "price_ref": "736.203608575:13441360",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -23171,7 +23185,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 85,
       "dc": false,
       "gate": {
@@ -23183,10 +23197,10 @@
       "match": "DUN @ RAN",
       "pick": "Rangers",
       "price": "-900",
-      "price_at": "2026-12-30T17:17:54+00:00",
+      "price_at": "2026-12-30T17:23:09+00:00",
       "price_market": "moneyline",
       "price_ref": "35257313:0ML87828929_1",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -23204,7 +23218,7 @@
      "match": "DUN @ RAN",
      "pick": "Rangers",
      "price": "-900",
-     "price_at": "2026-12-30T17:17:54+00:00",
+     "price_at": "2026-12-30T17:23:09+00:00",
      "price_market": "moneyline",
      "price_ref": "35257313:0ML87828929_1",
      "side": "home",
@@ -23219,7 +23233,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 78,
       "dc": true,
       "gate": {
@@ -23234,7 +23248,7 @@
       "price_at": "2026-12-30T17:18:14+00:00",
       "price_market": "double_chance",
       "price_ref": "736.203608862:13441778",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -23267,7 +23281,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T17:18:15+00:00",
+      "checked_at": "2026-12-30T17:23:29+00:00",
       "conf": 83,
       "dc": true,
       "gate": {
@@ -23282,7 +23296,7 @@
       "price_at": "2026-12-30T17:18:14+00:00",
       "price_market": "double_chance",
       "price_ref": "736.203608317:13370665",
-      "prob_at": "2026-12-30T17:17:54+00:00",
+      "prob_at": "2026-12-30T17:23:09+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -23308,19 +23322,21 @@
      "tip": "2:45 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nba"
+   ],
    "news": {
-    "nba": "2026-12-30T17:13:03+00:00"
+    "nba": "2026-12-30T17:23:29+00:00"
    },
    "shadow_watch": {
     "best_at": "2026-12-30T13:47:01+00:00",
     "best_ceiling": 1.793,
-    "checks": 49,
-    "last": "2026-12-30T17:18:15+00:00",
+    "checks": 50,
+    "last": "2026-12-30T17:23:29+00:00",
     "max_ready": 4,
     "reasons": {
-     "awaiting confirmed XIs": 392,
-     "awaiting this game's price after its lineup/news change": 3,
+     "awaiting confirmed XIs": 400,
+     "awaiting this game's price after its lineup/news change": 4,
      "injury report not fetched or game summary unverifiable": 2
     }
    }
