@@ -12894,12 +12894,13 @@
    "match": "Chelsea at Ipswich Town",
    "p": 0.9403,
    "p_model": 0.9385,
+   "score": "Chelsea 4 - Ipswich Town 0",
    "spec": {
     "line": 3.5,
     "t": "nomargin",
     "team": "Chelsea"
    },
-   "status": "open"
+   "status": "lost"
   },
   "epl:401879189|Over 0.5 goals": {
    "away": "Chelsea",
@@ -12911,11 +12912,12 @@
    "match": "Chelsea at Ipswich Town",
    "p": 0.9442,
    "p_model": 0.9425,
+   "score": "Chelsea 4 - Ipswich Town 0",
    "spec": {
     "line": 0.5,
     "t": "over"
    },
-   "status": "open"
+   "status": "won"
   },
   "epl:401879190|Under 4.5 goals": {
    "away": "Leeds United",
@@ -95865,7 +95867,7 @@
    "logged": "2026-12-30T00:04",
    "n": 4,
    "prob": 0.7793,
-   "status": "open"
+   "status": "lost"
   },
   "20261230:4:1": {
    "fair": 1.27,
