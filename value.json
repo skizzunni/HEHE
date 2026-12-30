@@ -15189,6 +15189,23 @@
    "profit": 0.0078,
    "seen": "2026-12-30T06:38:17+00:00"
   },
+  "nba:401910225|home|FanDuel": {
+   "dec": 3.6,
+   "ev": 0.0138,
+   "fair": 0.2816,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910225",
+   "kind": "value",
+   "league": "nba",
+   "match": "HOU @ GS",
+   "price": "+260",
+   "seen": "2026-12-30T14:29:38+00:00",
+   "side": "home",
+   "start": "2026-12-31T03:00Z",
+   "team": "Golden State Warriors",
+   "tip": "10:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401937079|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Atlanta Hawks\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
@@ -38270,6 +38287,26 @@
    "prob": 0.2676,
    "seen": "2026-12-29T13:56:55+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910225:home": {
+   "ev": 0.0138,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0138,
+     "fair": 0.2816,
+     "id": "nba:401910225",
+     "price": "+260",
+     "side": "home",
+     "spec": null,
+     "team": "Golden State Warriors"
+    }
+   ],
+   "payout": 3.6,
+   "prob": 0.2816,
+   "seen": "2026-12-30T14:29:38+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
