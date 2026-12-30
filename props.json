@@ -102347,6 +102347,38 @@
   "price": "-900",
   "status": "open"
  },
+ "nba:401910222|n:neemias queta|Pts + Reb + Ast|15+": {
+  "aid": null,
+  "date": "2026-12-30",
+  "edge": 2.6,
+  "gid": "nba:401910222",
+  "imp": 0.9091,
+  "label": "Neemias Queta: 15+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "15+",
+  "market": "Pts + Reb + Ast",
+  "name": "Neemias Queta",
+  "p": 0.8457,
+  "p_fair": 0.9325,
+  "price": "-1000",
+  "status": "open"
+ },
+ "nba:401910222|n:paul george|Pts + Ast|15+": {
+  "aid": null,
+  "date": "2026-12-30",
+  "edge": -0.6,
+  "gid": "nba:401910222",
+  "imp": 0.8889,
+  "label": "Paul George: 15+ Pts + Ast",
+  "league": "nba",
+  "line": "15+",
+  "market": "Pts + Ast",
+  "name": "Paul George",
+  "p": 0.849,
+  "p_fair": 0.884,
+  "price": "-800",
+  "status": "open"
+ },
  "nba:401910222|n:payton pritchard|Pts + Reb + Ast|15+": {
   "aid": null,
   "date": "2026-12-30",
@@ -193856,11 +193888,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Bobby McMann",
   "p": 0.652,
   "p_fair": null,
   "price": "-230",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nhl:401893028|n:jared mccann|Shots on Goal|1+": {
   "aid": null,
@@ -193872,11 +193906,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Jared McCann",
   "p": 0.8464,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401893028|n:matvei michkov|Shots on Goal|1+": {
   "aid": null,
@@ -193888,11 +193924,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matvei Michkov",
   "p": 0.8464,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401893028|n:travis konecny|Shots on Goal|1+": {
   "aid": null,
@@ -193904,11 +193942,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Travis Konecny",
   "p": 0.8575,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893028|n:tyson foerster|Shots on Goal|1+": {
   "aid": null,
@@ -193920,11 +193960,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tyson Foerster",
   "p": 0.839,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893028|n:vince dunn|Shots on Goal|1+": {
   "aid": null,
@@ -193936,11 +193978,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Vince Dunn",
   "p": 0.8575,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893029|n:jack roslovic|Shots on Goal|1+": {
   "aid": null,
