@@ -421,7 +421,8 @@
   "p": 0.7599,
   "p_fair": null,
   "price": "-575",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "epl:401879187|319267|Goalkeeper Saves|1+": {
   "aid": "319267",
@@ -437,7 +438,8 @@
   "p": 0.8496,
   "p_fair": null,
   "price": "-2000",
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "epl:401879188|301425|Goalkeeper Saves|1+": {
   "aid": "301425",
@@ -537,7 +539,8 @@
   "p": 0.8451,
   "p_fair": null,
   "price": "-1800",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "epl:401879194|265958|Goalkeeper Saves|2+": {
   "aid": "265958",
@@ -103759,6 +103762,22 @@
   "price": "-900",
   "status": "open"
  },
+ "nba:401910225|n:alperen sengun|Pts + Ast|25+": {
+  "aid": null,
+  "date": "2026-12-30",
+  "edge": -5.6,
+  "gid": "nba:401910225",
+  "imp": 0.8,
+  "label": "Alperen Sengun: 25+ Pts + Ast",
+  "league": "nba",
+  "line": "25+",
+  "market": "Pts + Ast",
+  "name": "Alperen Sengun",
+  "p": 0.7641,
+  "p_fair": 0.755,
+  "price": "-400",
+  "status": "open"
+ },
  "nba:401910225|n:alperen sengun|Rebounds|6+": {
   "aid": null,
   "date": "2026-12-30",
@@ -103996,6 +104015,22 @@
   "p": 0.8519,
   "p_fair": 0.9643,
   "price": "-1100",
+  "status": "open"
+ },
+ "nba:401910225|n:reed sheppard|Points|5+": {
+  "aid": null,
+  "date": "2026-12-30",
+  "edge": 6.3,
+  "gid": "nba:401910225",
+  "imp": 0.9074,
+  "label": "Reed Sheppard: 5+ Points",
+  "league": "nba",
+  "line": "5+",
+  "market": "Points",
+  "name": "Reed Sheppard",
+  "p": 0.852,
+  "p_fair": 0.9641,
+  "price": "-980",
   "status": "open"
  },
  "nba:401910225|n:tari eason|Points|5+": {
