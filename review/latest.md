@@ -54,7 +54,7 @@ Teams backed most, furthest behind (10+ picks): NFL Houston Texans 4/13 vs 65% s
 High-chance sweep: 70%+ today 0-0, 18 open; swept 8 of 66 past days (last 2026-12-28) | 80%+ today 0-0, 9 open; swept 24 of 63 past days (last 2026-12-28).
 Back-to-backs, board record so far: NHL on the tired side 12/26 vs 57%, against it 42/60 vs 62%; NBA on the tired side 28/39 vs 64%, against it 44/57 vs 72%.
 Props priced -2500 or shorter, by half: 265/284 (93.3% vs 87.3% stated, z +3.0) then 272/284 (95.8% vs 87.3% stated, z +4.3) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
-Board sweep: 0-0, 30 open -- still clean; American games 0-0, 16 open (clean).
+Board sweep: 0-0, 31 open -- still clean; American games 0-0, 17 open (clean).
 Why picks lost (14 days): favourite lost 76, close game 54, coin flip 42, blowout 37, upset 22, price moved against it 11, drawn 10.
 POST-MORTEM OWED: 12-22 RJ Barrett: 10+ Points; 12-22 Minnesota Wild ML -215; 12-22 New Jersey Devils ML -164; 12-22 Tampa Bay Lightning ML -230; 12-22 Rice Owls ML -900
 Yesterday (2026-12-29): board 31-10 so far, 4 still ungraded, sweep broken by aus Melbourne Victory or draw at 69%; 11.7 losses expected, 10 came in (78.8% chance of that many or more); tickets: ladder cashed.
