@@ -193292,11 +193292,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brock Nelson",
   "p": 0.8575,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401893026|n:dylan holloway|Shots on Goal|1+": {
   "aid": null,
@@ -193308,11 +193310,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Dylan Holloway",
   "p": 0.8464,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893026|n:gabriel landeskog|Shots on Goal|1+": {
   "aid": null,
@@ -193324,11 +193328,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Gabriel Landeskog",
   "p": 0.8504,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nhl:401893026|n:martin necas|Shots on Goal|1+": {
   "aid": null,
@@ -193339,11 +193345,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Martin Necas",
   "p": 0.8759,
   "price": "-2200",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893026|n:martin necas|Shots on Goal|2+": {
   "aid": null,
@@ -193355,11 +193363,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Martin Necas",
   "p": 0.7073,
   "p_fair": null,
   "price": "-310",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401893026|n:nathan mackinnon|Shots on Goal|2+": {
   "aid": null,
@@ -193371,11 +193381,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Nathan MacKinnon",
   "p": 0.8504,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401893026|n:nazem kadri|Shots on Goal|2+": {
   "aid": null,
@@ -193387,11 +193399,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Nazem Kadri",
   "p": 0.7127,
   "p_fair": null,
   "price": "-320",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893026|n:tj hughes|Shots on Goal|1+": {
   "aid": null,
@@ -193403,11 +193417,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "T.J. Hughes",
   "p": 0.8504,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893027|n:arseny gritsyuk|Shots on Goal|1+": {
   "aid": null,
@@ -193513,6 +193529,7 @@
   "p": 0.6893,
   "p_fair": null,
   "price": "-280",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
