@@ -101768,11 +101768,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Darius Acuff Jr.",
   "p": 0.8759,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 14.0
  },
  "nba:401910218|n:darius acuff|Points|15+": {
   "aid": null,
@@ -101784,11 +101786,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Darius Acuff Jr.",
   "p": 0.8487,
   "p_fair": 0.88,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 14.0
  },
  "nba:401910218|n:domantas sabonis|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -101800,11 +101804,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Domantas Sabonis",
   "p": 0.8465,
   "p_fair": 0.9074,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 18.0
  },
  "nba:401910218|n:domantas sabonis|Rebounds|8+": {
   "aid": null,
@@ -101816,11 +101822,13 @@
   "league": "nba",
   "line": "8+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Domantas Sabonis",
   "p": 0.8504,
   "p_fair": 0.9273,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 11.0
  },
  "nba:401910218|n:jaylen brown|Assists|2+": {
   "aid": null,
@@ -101836,7 +101844,9 @@
   "p": 0.8508,
   "p_fair": 0.8357,
   "price": "-720",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910218|n:joel embiid|Points|15+": {
   "aid": null,
@@ -101848,11 +101858,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Joel Embiid",
   "p": 0.8528,
   "p_fair": 0.8843,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 18.0
  },
  "nba:401910218|n:joel embiid|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -101864,11 +101876,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Joel Embiid",
   "p": 0.8465,
   "p_fair": 0.8871,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 30.0
  },
  "nba:401910218|n:lebron james|Assists|4+": {
   "aid": null,
@@ -101880,11 +101894,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "LeBron James",
   "p": 0.8479,
   "p_fair": 0.8418,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 11.0
  },
  "nba:401910218|n:lebron james|Points|10+": {
   "aid": null,
@@ -101896,11 +101912,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "LeBron James",
   "p": 0.8487,
   "p_fair": 0.9061,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401910218|n:lebron james|Rebounds|4+": {
   "aid": null,
@@ -101912,11 +101930,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "LeBron James",
   "p": 0.8504,
   "p_fair": 0.8795,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910218|n:precious achiuwa|Pts + Ast|10+": {
   "aid": null,
@@ -101928,11 +101948,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Precious Achiuwa",
   "p": 0.758,
   "p_fair": 0.8492,
   "price": "-390",
-  "status": "open"
+  "status": "lost",
+  "value": 5.0
  },
  "nba:401910218|n:tyrese maxey|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -101944,11 +101966,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Tyrese Maxey",
   "p": 0.8465,
   "p_fair": 0.8924,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 29.0
  },
  "nba:401910218|n:zach lavine|Points|10+": {
   "aid": null,
@@ -101960,11 +101984,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Zach LaVine",
   "p": 0.8528,
   "p_fair": 0.9222,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 7.0
  },
  "nba:401910218|n:zach lavine|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -101976,11 +102002,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Zach LaVine",
   "p": 0.8465,
   "p_fair": 0.9372,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 12.0
  },
  "nba:401910219|n:alperen sengun|Rebounds|6+": {
   "aid": null,
