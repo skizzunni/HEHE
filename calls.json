@@ -22071,7 +22071,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T00:14:37+00:00",
+      "checked_at": "2026-12-30T00:19:32+00:00",
       "conf": 98,
       "dc": false,
       "gate": {
@@ -22083,10 +22083,10 @@
       "match": "PENN @ MSU",
       "pick": "Michigan State Spartans",
       "price": "-6200",
-      "price_at": "2026-12-30T00:14:08+00:00",
+      "price_at": "2026-12-30T00:19:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35247102:0ML87806874_1",
-      "prob_at": "2026-12-30T00:14:08+00:00",
+      "prob_at": "2026-12-30T00:19:12+00:00",
       "rank": 2,
       "ready": true,
       "side": "home",
@@ -22175,33 +22175,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T00:14:37+00:00",
+      "checked_at": "2026-12-30T00:19:32+00:00",
       "conf": 83,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (9 listed)"
       },
       "id": "nba:401910216",
       "league": "nba",
       "match": "MIL @ OKC",
       "pick": "Oklahoma City Thunder",
       "price": "-640",
-      "price_at": "2026-12-30T00:14:06+00:00",
+      "price_at": "2026-12-30T00:19:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35258675:0ML87832120_1",
-      "prob_at": "2026-12-30T00:14:06+00:00",
+      "prob_at": "2026-12-30T00:19:12+00:00",
       "rank": 5,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-30T01:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "b6a91977571d",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (9 listed)"
      },
      "id": "nba:401910216",
      "league": "nba",
@@ -22255,10 +22255,15 @@
        "event": "news",
        "t": "2026-12-30T00:14:37+00:00",
        "what": "injury report not fetched or game summary unverifiable"
+      },
+      {
+       "event": "news",
+       "t": "2026-12-30T00:19:32+00:00",
+       "what": "injury report checked (9 listed)"
       }
      ],
      "match": "MIL @ OKC",
-     "news_at": "2026-12-30T00:14:37+00:00",
+     "news_at": "2026-12-30T00:19:32+00:00",
      "pick": "Oklahoma City Thunder",
      "price": "-640",
      "price_at": "2026-12-29T13:03:12+00:00",
@@ -22273,7 +22278,7 @@
    ],
    "candidate_news": {
     "epl": "2026-12-29T20:05:13+00:00",
-    "nba": "2026-12-30T00:14:37+00:00"
+    "nba": "2026-12-30T00:19:32+00:00"
    },
    "candidate_observations": {
     "nba:401910216": {
@@ -22284,48 +22289,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T00:14:37+00:00",
+      "checked_at": "2026-12-30T00:19:32+00:00",
       "conf": 83,
       "dc": false,
       "gate": {
-       "ok": false,
-       "what": "injury report not fetched or game summary unverifiable"
+       "ok": true,
+       "what": "injury report checked (9 listed)"
       },
       "id": "nba:401910216",
       "league": "nba",
       "match": "MIL @ OKC",
       "pick": "Oklahoma City Thunder",
       "price": "-640",
-      "price_at": "2026-12-30T00:14:06+00:00",
+      "price_at": "2026-12-30T00:19:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35258675:0ML87832120_1",
-      "prob_at": "2026-12-30T00:14:06+00:00",
+      "prob_at": "2026-12-30T00:19:12+00:00",
       "rank": null,
       "ready": false,
-      "reason": "injury report not fetched or game summary unverifiable",
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2026-12-30T01:00Z"
      },
      "dc": false,
-     "fp": "6acf459eb5a7",
+     "fp": "b6a91977571d",
      "gate": {
-      "ok": false,
-      "what": "injury report not fetched or game summary unverifiable"
+      "ok": true,
+      "what": "injury report checked (9 listed)"
      },
      "id": "nba:401910216",
      "league": "nba",
      "log": [
       {
        "event": "news",
-       "t": "2026-12-30T00:14:37+00:00",
-       "what": "injury report not fetched or game summary unverifiable"
+       "t": "2026-12-30T00:19:32+00:00",
+       "what": "injury report checked (9 listed)"
       }
      ],
      "match": "MIL @ OKC",
-     "news_at": "2026-12-30T00:14:37+00:00",
+     "news_at": "2026-12-30T00:19:32+00:00",
      "pick": "Oklahoma City Thunder",
      "price": "-640",
-     "price_at": "2026-12-30T00:14:06+00:00",
+     "price_at": "2026-12-30T00:19:12+00:00",
      "price_market": "moneyline",
      "price_ref": "35258675:0ML87832120_1",
      "side": "home",
@@ -22340,7 +22345,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T00:14:37+00:00",
+      "checked_at": "2026-12-30T00:19:32+00:00",
       "conf": 75,
       "dc": false,
       "gate": {
@@ -22352,10 +22357,10 @@
       "match": "BKN @ POR",
       "pick": "Portland Trail Blazers",
       "price": "-360",
-      "price_at": "2026-12-30T00:14:06+00:00",
+      "price_at": "2026-12-30T00:19:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35258676:0ML87832121_1",
-      "prob_at": "2026-12-30T00:14:06+00:00",
+      "prob_at": "2026-12-30T00:19:12+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -22373,7 +22378,7 @@
      "news_at": "2026-12-29T21:20:18+00:00",
      "pick": "Portland Trail Blazers",
      "price": "-360",
-     "price_at": "2026-12-30T00:14:06+00:00",
+     "price_at": "2026-12-30T00:19:12+00:00",
      "price_market": "moneyline",
      "price_ref": "35258676:0ML87832121_1",
      "side": "home",
@@ -22388,7 +22393,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T00:14:37+00:00",
+      "checked_at": "2026-12-30T00:19:32+00:00",
       "conf": 75,
       "dc": false,
       "gate": {
@@ -22400,10 +22405,10 @@
       "match": "PHI @ SAC",
       "pick": "Philadelphia 76ers",
       "price": "-358",
-      "price_at": "2026-12-30T00:14:06+00:00",
+      "price_at": "2026-12-30T00:19:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35258677:0ML87832122_3",
-      "prob_at": "2026-12-30T00:14:06+00:00",
+      "prob_at": "2026-12-30T00:19:12+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -22421,7 +22426,7 @@
      "news_at": "2026-12-29T21:20:18+00:00",
      "pick": "Philadelphia 76ers",
      "price": "-358",
-     "price_at": "2026-12-30T00:14:06+00:00",
+     "price_at": "2026-12-30T00:19:12+00:00",
      "price_market": "moneyline",
      "price_ref": "35258677:0ML87832122_3",
      "side": "away",
@@ -22436,7 +22441,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T00:14:37+00:00",
+      "checked_at": "2026-12-30T00:19:32+00:00",
       "conf": 97,
       "dc": false,
       "gate": {
@@ -22448,10 +22453,10 @@
       "match": "PAC @ USU",
       "pick": "Utah State Aggies",
       "price": "-4500",
-      "price_at": "2026-12-30T00:14:08+00:00",
+      "price_at": "2026-12-30T00:19:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35247110:0ML87806882_1",
-      "prob_at": "2026-12-30T00:14:08+00:00",
+      "prob_at": "2026-12-30T00:19:12+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -22468,7 +22473,7 @@
      "match": "PAC @ USU",
      "pick": "Utah State Aggies",
      "price": "-4500",
-     "price_at": "2026-12-30T00:14:08+00:00",
+     "price_at": "2026-12-30T00:19:12+00:00",
      "price_market": "moneyline",
      "price_ref": "35247110:0ML87806882_1",
      "side": "home",
@@ -22483,7 +22488,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T00:14:37+00:00",
+      "checked_at": "2026-12-30T00:19:32+00:00",
       "conf": 79,
       "dc": false,
       "gate": {
@@ -22495,10 +22500,10 @@
       "match": "NCSU @ MIA",
       "pick": "Miami Hurricanes",
       "price": "-423",
-      "price_at": "2026-12-30T00:14:08+00:00",
+      "price_at": "2026-12-30T00:19:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35247097:0ML87806869_1",
-      "prob_at": "2026-12-30T00:14:08+00:00",
+      "prob_at": "2026-12-30T00:19:12+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -22515,7 +22520,7 @@
      "match": "NCSU @ MIA",
      "pick": "Miami Hurricanes",
      "price": "-423",
-     "price_at": "2026-12-30T00:14:08+00:00",
+     "price_at": "2026-12-30T00:19:12+00:00",
      "price_market": "moneyline",
      "price_ref": "35247097:0ML87806869_1",
      "side": "home",
@@ -22530,7 +22535,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T00:14:37+00:00",
+      "checked_at": "2026-12-30T00:19:32+00:00",
       "conf": 98,
       "dc": false,
       "gate": {
@@ -22542,10 +22547,10 @@
       "match": "PENN @ MSU",
       "pick": "Michigan State Spartans",
       "price": "-6200",
-      "price_at": "2026-12-30T00:14:08+00:00",
+      "price_at": "2026-12-30T00:19:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35247102:0ML87806874_1",
-      "prob_at": "2026-12-30T00:14:08+00:00",
+      "prob_at": "2026-12-30T00:19:12+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -22562,7 +22567,7 @@
      "match": "PENN @ MSU",
      "pick": "Michigan State Spartans",
      "price": "-6200",
-     "price_at": "2026-12-30T00:14:08+00:00",
+     "price_at": "2026-12-30T00:19:12+00:00",
      "price_market": "moneyline",
      "price_ref": "35247102:0ML87806874_1",
      "side": "home",
@@ -22577,7 +22582,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T00:14:37+00:00",
+      "checked_at": "2026-12-30T00:19:32+00:00",
       "conf": 81,
       "dc": false,
       "gate": {
@@ -22588,11 +22593,11 @@
       "league": "ncaab",
       "match": "SDSU @ UCLA",
       "pick": "UCLA Bruins",
-      "price": "-481",
-      "price_at": "2026-12-30T00:14:08+00:00",
+      "price": "-457",
+      "price_at": "2026-12-30T00:19:12+00:00",
       "price_market": "moneyline",
       "price_ref": "35247117:0ML87806889_1",
-      "prob_at": "2026-12-30T00:14:08+00:00",
+      "prob_at": "2026-12-30T00:19:12+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -22608,8 +22613,8 @@
      "league": "ncaab",
      "match": "SDSU @ UCLA",
      "pick": "UCLA Bruins",
-     "price": "-481",
-     "price_at": "2026-12-30T00:14:08+00:00",
+     "price": "-457",
+     "price_at": "2026-12-30T00:19:12+00:00",
      "price_market": "moneyline",
      "price_ref": "35247117:0ML87806889_1",
      "side": "home",
@@ -22621,7 +22626,7 @@
     "nba"
    ],
    "news": {
-    "nba": "2026-12-30T00:14:37+00:00"
+    "nba": "2026-12-30T00:19:32+00:00"
    },
    "shadow": {
     "pool": [
