@@ -557,7 +557,8 @@
   "p": 0.811,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "epl:401879196|249527|Goalkeeper Saves|1+": {
   "aid": "249527",
@@ -103252,6 +103253,22 @@
   "p": 0.8414,
   "p_fair": 0.8399,
   "price": "-650",
+  "status": "open"
+ },
+ "nba:401910223|n:jaylen brown|Points|15+": {
+  "aid": null,
+  "date": "2026-12-30",
+  "edge": -3.7,
+  "gid": "nba:401910223",
+  "imp": 0.9091,
+  "label": "Jaylen Brown: 15+ Points",
+  "league": "nba",
+  "line": "15+",
+  "market": "Points",
+  "name": "Jaylen Brown",
+  "p": 0.8536,
+  "p_fair": 0.8754,
+  "price": "-1000",
   "status": "open"
  },
  "nba:401910223|n:jaylen brown|Pts + Ast|15+": {
