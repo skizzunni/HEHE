@@ -993,6 +993,7 @@
    "cost": 0.5444,
    "edge": 0.0169,
    "fair": 0.5536,
+   "fill": null,
    "id": "ncaaf:401874425",
    "label": "Clemson Tigers",
    "league": "ncaaf",
@@ -1005,8 +1006,9 @@
     "team": "Clemson Tigers"
    },
    "start": "2026-12-29T22:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC29OKSTCLEM-CLEM"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC29OKSTCLEM-CLEM",
+   "won": 0
   },
   "KXNCAAFGAME-26DEC30LOUAUB-AUB|YES": {
    "ask": 0.8,
@@ -8315,6 +8317,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "touch",
    "id": "ncaaf:401874425",
    "label": "Clemson Tigers -2.5",
    "league": "ncaaf",
@@ -8328,8 +8331,9 @@
     "team": "Clemson Tigers"
    },
    "start": "2026-12-29T22:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC29OKSTCLEM-CLEM3"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC29OKSTCLEM-CLEM3",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC29OKSTCLEM-CLEM6|NO": {
    "ask": 0.51,
@@ -8337,6 +8341,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "strict",
    "id": "ncaaf:401874425",
    "label": "Oklahoma State Cowboys +5.5",
    "league": "ncaaf",
@@ -8350,8 +8355,9 @@
     "team": "Oklahoma State Cowboys"
    },
    "start": "2026-12-29T22:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC29OKSTCLEM-CLEM6"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC29OKSTCLEM-CLEM6",
+   "won": 1
   },
   "KXNCAAFSPREAD-26DEC30MIAUTAH-MIA2|NO": {
    "ask": 0.53,
@@ -18803,6 +18809,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "touch",
    "id": "ncaaf:401874425",
    "label": "under 49.5",
    "league": "ncaaf",
@@ -18815,8 +18822,9 @@
     "t": "under"
    },
    "start": "2026-12-29T22:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC29OKSTCLEM-50"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC29OKSTCLEM-50",
+   "won": 0
   },
   "KXNCAAFTOTAL-26DEC29OKSTCLEM-50|YES": {
    "ask": 0.51,
@@ -18824,6 +18832,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "strict",
    "id": "ncaaf:401874425",
    "label": "over 49.5",
    "league": "ncaaf",
@@ -18836,8 +18845,9 @@
     "t": "over"
    },
    "start": "2026-12-29T22:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC29OKSTCLEM-50"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC29OKSTCLEM-50",
+   "won": 1
   },
   "KXNCAAFTOTAL-26DEC29OKSTCLEM-51|NO": {
    "ask": 0.51,
@@ -18845,6 +18855,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "queue",
    "id": "ncaaf:401874425",
    "label": "under 50.5",
    "league": "ncaaf",
@@ -18857,8 +18868,9 @@
     "t": "under"
    },
    "start": "2026-12-29T22:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC29OKSTCLEM-51"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC29OKSTCLEM-51",
+   "won": 0
   },
   "KXNCAAFTOTAL-26DEC29OKSTCLEM-51|YES": {
    "ask": 0.52,
@@ -18866,6 +18878,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "strict",
    "id": "ncaaf:401874425",
    "label": "over 50.5",
    "league": "ncaaf",
@@ -18878,8 +18891,9 @@
     "t": "over"
    },
    "start": "2026-12-29T22:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC29OKSTCLEM-51"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC29OKSTCLEM-51",
+   "won": 1
   },
   "KXNCAAFTOTAL-26DEC30LOUAUB-50|NO": {
    "ask": 0.51,
