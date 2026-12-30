@@ -34692,6 +34692,47 @@
    "tip": "10:00 PM",
    "venue": "Kalshi"
   },
+  "nhl:401893035|away|FanDuel": {
+   "dec": 2.84,
+   "ev": 0.0223,
+   "fair": 0.3599,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401893035",
+   "kind": "value",
+   "league": "nhl",
+   "match": "PIT @ OTT",
+   "price": "+184",
+   "seen": "2026-12-30T18:21:19+00:00",
+   "side": "away",
+   "start": "2026-12-31T19:00Z",
+   "team": "Pittsburgh Penguins",
+   "tip": "2:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401893041|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Dallas Stars\"}|FanDuel": {
+   "dec": 2.68,
+   "dk": "+142",
+   "ev": 0.05,
+   "fair": 0.3918,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893041",
+   "kind": "single",
+   "league": "nhl",
+   "market": "spread",
+   "match": "NYR @ DAL",
+   "price": "+168",
+   "seen": "2026-12-30T18:21:19+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Dallas Stars\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Dallas Stars"
+   },
+   "start": "2027-01-01T02:00Z",
+   "team": "Dallas Stars -1.5",
+   "tip": "9:00 PM",
+   "venue": "FanDuel"
+  },
   "nor:401843366|away|FanDuel": {
    "dec": 3.0,
    "ev": 0.0126,
