@@ -15150,6 +15150,23 @@
    "profit": 0.0,
    "seen": "2026-12-29T18:36:08+00:00"
   },
+  "nba:401910221|away|FanDuel": {
+   "dec": 3.6,
+   "ev": 0.0121,
+   "fair": 0.2812,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910221",
+   "kind": "value",
+   "league": "nba",
+   "match": "WSH @ TOR",
+   "price": "+260",
+   "seen": "2026-12-30T16:29:33+00:00",
+   "side": "away",
+   "start": "2026-12-31T00:30Z",
+   "team": "Washington Wizards",
+   "tip": "7:30 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910221|home|Kalshi": {
    "dec": 1.362,
    "ev": 0.0184,
@@ -38287,6 +38304,26 @@
    "prob": 0.2676,
    "seen": "2026-12-29T13:56:55+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910221:away": {
+   "ev": 0.0123,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0121,
+     "fair": 0.2812,
+     "id": "nba:401910221",
+     "price": "+260",
+     "side": "away",
+     "spec": null,
+     "team": "Washington Wizards"
+    }
+   ],
+   "payout": 3.6,
+   "prob": 0.2812,
+   "seen": "2026-12-30T16:29:33+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
