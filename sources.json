@@ -910,7 +910,7 @@
    "status": "void"
   },
   "aus:401892111": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Perth Glory FC",
    "home": "Brisbane Roar FC",
    "league": "aus",
@@ -7919,7 +7919,7 @@
    "status": "graded"
   },
   "epl:401878730": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Brentford",
    "home": "Coventry City",
    "league": "epl",
@@ -8468,7 +8468,7 @@
    "status": "graded"
   },
   "epl:401879187": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Nottingham Forest",
    "home": "Newcastle United",
    "league": "epl",
@@ -8483,7 +8483,7 @@
    "status": "open"
   },
   "epl:401879188": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Sunderland",
    "home": "Manchester United",
    "league": "epl",
@@ -8498,7 +8498,7 @@
    "status": "open"
   },
   "epl:401879189": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Chelsea",
    "home": "Ipswich Town",
    "league": "epl",
@@ -8529,7 +8529,7 @@
    "status": "graded"
   },
   "epl:401879191": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Arsenal",
    "home": "Fulham",
    "league": "epl",
@@ -8560,7 +8560,7 @@
    "status": "graded"
   },
   "epl:401879193": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "AFC Bournemouth",
    "home": "Crystal Palace",
    "league": "epl",
@@ -8575,7 +8575,7 @@
    "status": "open"
   },
   "epl:401879194": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Liverpool",
    "home": "Aston Villa",
    "league": "epl",
@@ -24676,63 +24676,91 @@
    "status": "open"
   },
   "nba:401910217": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Brooklyn Nets",
    "home": "Portland Trail Blazers",
    "league": "nba",
    "p": {
-    "blend": 0.7657,
+    "blend": 0.7644,
     "dk": 0.7678,
-    "fd": 0.767,
+    "fd": 0.7631,
     "kalshi": 0.7624
    },
    "start": "2026-12-30T03:00Z",
    "status": "open"
   },
   "nba:401910218": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Philadelphia 76ers",
    "home": "Sacramento Kings",
    "league": "nba",
    "p": {
-    "blend": 0.1916,
+    "blend": 0.1959,
     "dk": 0.1937,
-    "fd": 0.1851,
+    "fd": 0.198,
     "kalshi": 0.1961
    },
    "start": "2026-12-30T03:00Z",
    "status": "open"
   },
   "nba:401910219": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Houston Rockets",
    "home": "Los Angeles Lakers",
    "league": "nba",
    "p": {
-    "blend": 0.4946,
-    "dk": 0.4988,
-    "fd": 0.5,
+    "blend": 0.4889,
+    "dk": 0.4908,
+    "fd": 0.4908,
     "kalshi": 0.4851
    },
    "start": "2026-12-30T03:30Z",
    "status": "open"
   },
   "nba:401910220": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "New Orleans Pelicans",
    "home": "Detroit Pistons",
    "league": "nba",
    "p": {
-    "blend": 0.764,
+    "blend": 0.7648,
     "dk": 0.7665,
     "fd": 0.7631,
-    "kalshi": 0.7624
+    "kalshi": 0.7647
    },
    "start": "2026-12-31T00:00Z",
    "status": "open"
   },
+  "nba:401910221": {
+   "at": "2026-12-30T02:52:30+00:00",
+   "away": "Washington Wizards",
+   "home": "Toronto Raptors",
+   "league": "nba",
+   "p": {
+    "blend": 0.7443,
+    "dk": 0.7544,
+    "fd": 0.753,
+    "kalshi": 0.7255
+   },
+   "start": "2026-12-31T00:30Z",
+   "status": "open"
+  },
+  "nba:401910222": {
+   "at": "2026-12-30T02:52:30+00:00",
+   "away": "Boston Celtics",
+   "home": "Chicago Bulls",
+   "league": "nba",
+   "p": {
+    "blend": 0.1729,
+    "dk": 0.1672,
+    "fd": 0.1651,
+    "kalshi": 0.1863
+   },
+   "start": "2026-12-31T01:00Z",
+   "status": "open"
+  },
   "nba:401910224": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "New York Knicks",
    "home": "Utah Jazz",
    "league": "nba",
@@ -26474,7 +26502,7 @@
    "status": "graded"
   },
   "ncaab:401918098": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Duke Blue Devils",
    "home": "Georgia Tech Yellow Jackets",
    "league": "ncaab",
@@ -26941,7 +26969,7 @@
    "status": "graded"
   },
   "ncaab:401920581": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "St. John's Red Storm",
    "home": "Providence Friars",
    "league": "ncaab",
@@ -27746,7 +27774,7 @@
    "status": "graded"
   },
   "ncaab:401921892": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "USC Trojans",
    "home": "Purdue Boilermakers",
    "league": "ncaab",
@@ -28056,14 +28084,14 @@
    "status": "graded"
   },
   "ncaab:401926140": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "San Diego State Aztecs",
    "home": "UCLA Bruins",
    "league": "ncaab",
    "p": {
-    "blend": 0.7907,
-    "dk": 0.7952,
-    "fd": 0.7829,
+    "blend": 0.7861,
+    "dk": 0.7891,
+    "fd": 0.775,
     "kalshi": 0.7941
    },
    "start": "2026-12-30T03:00Z",
@@ -33065,7 +33093,7 @@
    "status": "graded"
   },
   "ncaaf:401874299": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Miami Hurricanes",
    "home": "Utah Utes",
    "league": "ncaaf",
@@ -33415,7 +33443,7 @@
    "status": "open"
   },
   "ncaaf:401874427": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Louisville Cardinals",
    "home": "Auburn Tigers",
    "league": "ncaaf",
@@ -33429,7 +33457,7 @@
    "status": "open"
   },
   "ncaaf:401874428": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Penn State Nittany Lions",
    "home": "Kentucky Wildcats",
    "league": "ncaaf",
@@ -42312,7 +42340,7 @@
    "status": "open"
   },
   "nhl:401893029": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Toronto Maple Leafs",
    "home": "Anaheim Ducks",
    "league": "nhl",
@@ -42326,7 +42354,7 @@
    "status": "open"
   },
   "nhl:401893030": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Washington Capitals",
    "home": "New York Islanders",
    "league": "nhl",
@@ -42340,7 +42368,7 @@
    "status": "open"
   },
   "nhl:401893031": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Buffalo Sabres",
    "home": "Florida Panthers",
    "league": "nhl",
@@ -42354,7 +42382,7 @@
    "status": "open"
   },
   "nhl:401893032": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Edmonton Oilers",
    "home": "Boston Bruins",
    "league": "nhl",
@@ -42368,7 +42396,7 @@
    "status": "open"
   },
   "nhl:401893033": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Seattle Kraken",
    "home": "Vancouver Canucks",
    "league": "nhl",
@@ -42382,7 +42410,7 @@
    "status": "open"
   },
   "nhl:401893034": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Toronto Maple Leafs",
    "home": "Los Angeles Kings",
    "league": "nhl",
@@ -44312,7 +44340,7 @@
    "status": "graded"
   },
   "sco:401878291": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Heart of Midlothian",
    "home": "St Johnstone",
    "league": "sco",
@@ -44327,7 +44355,7 @@
    "status": "open"
   },
   "sco:401878292": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Dundee",
    "home": "Rangers",
    "league": "sco",
@@ -44342,7 +44370,7 @@
    "status": "open"
   },
   "sco:401878293": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Falkirk",
    "home": "Kilmarnock",
    "league": "sco",
@@ -44357,7 +44385,7 @@
    "status": "open"
   },
   "sco:401878294": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "St Mirren",
    "home": "Hibernian",
    "league": "sco",
@@ -44372,7 +44400,7 @@
    "status": "open"
   },
   "sco:401878295": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Celtic",
    "home": "Dundee United",
    "league": "sco",
@@ -44387,7 +44415,7 @@
    "status": "open"
   },
   "sco:401878296": {
-   "at": "2026-12-30T02:47:05+00:00",
+   "at": "2026-12-30T02:52:30+00:00",
    "away": "Motherwell",
    "home": "Aberdeen",
    "league": "sco",
