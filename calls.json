@@ -22231,7 +22231,7 @@
    ],
    "candidate_news": {
     "epl": "2026-12-29T20:05:13+00:00",
-    "nba": "2026-12-30T01:33:49+00:00"
+    "nba": "2026-12-30T02:36:24+00:00"
    },
    "candidate_observations": {
     "nba:401910217": {
@@ -22242,7 +22242,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T02:31:10+00:00",
+      "checked_at": "2026-12-30T02:36:24+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -22254,10 +22254,10 @@
       "match": "BKN @ POR",
       "pick": "Portland Trail Blazers",
       "price": "-372",
-      "price_at": "2026-12-30T02:30:48+00:00",
+      "price_at": "2026-12-30T02:36:03+00:00",
       "price_market": "moneyline",
       "price_ref": "35258676:0ML87832121_1",
-      "prob_at": "2026-12-30T02:30:48+00:00",
+      "prob_at": "2026-12-30T02:36:03+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -22275,7 +22275,7 @@
      "news_at": "2026-12-30T01:33:49+00:00",
      "pick": "Portland Trail Blazers",
      "price": "-372",
-     "price_at": "2026-12-30T02:30:48+00:00",
+     "price_at": "2026-12-30T02:36:03+00:00",
      "price_market": "moneyline",
      "price_ref": "35258676:0ML87832121_1",
      "side": "home",
@@ -22286,44 +22286,52 @@
      "book": "DraftKings",
      "calib": "raw no-vig (calibration failed its untouched test)",
      "close": true,
-     "conf": 75,
+     "conf": 79,
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T02:31:10+00:00",
-      "conf": 75,
+      "checked_at": "2026-12-30T02:36:24+00:00",
+      "conf": 79,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (7 listed)"
+       "what": "injury report checked (6 listed)"
       },
       "id": "nba:401910218",
       "league": "nba",
       "match": "PHI @ SAC",
       "pick": "Philadelphia 76ers",
-      "price": "-358",
-      "price_at": "2026-12-30T02:30:48+00:00",
+      "price": "-477",
+      "price_at": "2026-12-30T02:36:03+00:00",
       "price_market": "moneyline",
       "price_ref": "35258677:0ML87832122_3",
-      "prob_at": "2026-12-30T02:30:48+00:00",
+      "prob_at": "2026-12-30T02:36:03+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2026-12-30T03:00Z"
      },
      "dc": false,
-     "fp": "b488a769fcd3",
+     "fp": "7693adc6729d",
      "gate": {
       "ok": true,
-      "what": "injury report checked (7 listed)"
+      "what": "injury report checked (6 listed)"
      },
      "id": "nba:401910218",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2026-12-30T02:36:24+00:00",
+       "what": "injury report checked (6 listed)"
+      }
+     ],
      "match": "PHI @ SAC",
-     "news_at": "2026-12-29T21:20:18+00:00",
+     "news_at": "2026-12-30T02:36:24+00:00",
      "pick": "Philadelphia 76ers",
-     "price": "-358",
-     "price_at": "2026-12-30T02:30:48+00:00",
+     "price": "-477",
+     "price_at": "2026-12-30T02:36:03+00:00",
      "price_market": "moneyline",
      "price_ref": "35258677:0ML87832122_3",
      "side": "away",
@@ -22338,7 +22346,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-30T02:31:10+00:00",
+      "checked_at": "2026-12-30T02:36:24+00:00",
       "conf": 80,
       "dc": false,
       "gate": {
@@ -22350,10 +22358,10 @@
       "match": "SDSU @ UCLA",
       "pick": "UCLA Bruins",
       "price": "-441",
-      "price_at": "2026-12-30T02:30:48+00:00",
+      "price_at": "2026-12-30T02:36:03+00:00",
       "price_market": "moneyline",
       "price_ref": "35247117:0ML87806889_1",
-      "prob_at": "2026-12-30T02:30:48+00:00",
+      "prob_at": "2026-12-30T02:36:03+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -22370,7 +22378,7 @@
      "match": "SDSU @ UCLA",
      "pick": "UCLA Bruins",
      "price": "-441",
-     "price_at": "2026-12-30T02:30:48+00:00",
+     "price_at": "2026-12-30T02:36:03+00:00",
      "price_market": "moneyline",
      "price_ref": "35247117:0ML87806889_1",
      "side": "home",
