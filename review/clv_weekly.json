@@ -407,30 +407,30 @@
  },
  "2026-W53": {
   "all": {
-   "beat_close_pct": 61.9,
-   "brier_close": 0.1682,
-   "brier_published": 0.1707,
+   "beat_close_pct": 62.5,
+   "brier_close": 0.166,
+   "brier_published": 0.1688,
    "dates": [
     "2026-12-28",
     "2026-12-30"
    ],
-   "logloss_close": 0.5093,
-   "logloss_published": 0.5123,
-   "mean_clv_pts": 1.4,
-   "n": 63
+   "logloss_close": 0.5041,
+   "logloss_published": 0.5082,
+   "mean_clv_pts": 1.47,
+   "n": 64
   },
   "calls": {
-   "beat_close_pct": 40.0,
+   "beat_close_pct": 45.5,
    "brier_close": 0.0258,
-   "brier_published": 0.0303,
+   "brier_published": 0.032,
    "dates": [
     "2026-12-28",
-    "2026-12-29"
+    "2026-12-30"
    ],
-   "logloss_close": 0.1519,
-   "logloss_published": 0.164,
-   "mean_clv_pts": 0.91,
-   "n": 10
+   "logloss_close": 0.1541,
+   "logloss_published": 0.1717,
+   "mean_clv_pts": 1.36,
+   "n": 11
   }
  }
 }
