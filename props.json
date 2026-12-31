@@ -102697,11 +102697,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.8448,
   "p_fair": 0.8461,
   "price": "-670",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910221|n:aj dybantsa|Points|15+": {
   "aid": null,
@@ -102713,11 +102715,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.7512,
   "p_fair": 0.7885,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 19.0
  },
  "nba:401910221|n:aj dybantsa|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -102729,11 +102733,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.8579,
   "p_fair": 0.9161,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 28.0
  },
  "nba:401910221|n:alex sarr|Points|10+": {
   "aid": null,
@@ -102745,11 +102751,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Alex Sarr",
   "p": 0.7512,
   "p_fair": 0.8273,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nba:401910221|n:alex sarr|Pts + Ast|10+": {
   "aid": null,
@@ -102761,11 +102769,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Alex Sarr",
   "p": 0.849,
   "p_fair": 0.9221,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 25.0
  },
  "nba:401910221|n:alex sarr|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -102777,11 +102787,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Alex Sarr",
   "p": 0.8449,
   "p_fair": 0.9249,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 29.0
  },
  "nba:401910221|n:bub carrington|Assists|2+": {
   "aid": null,
@@ -102793,11 +102805,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Bub Carrington",
   "p": 0.7598,
   "p_fair": 0.7643,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nba:401910221|n:collin murray boyles|Points|10+": {
   "aid": null,
@@ -102809,11 +102823,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Collin Murray-Boyles",
   "p": 0.8459,
   "p_fair": 0.8924,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401910221|n:collin murray boyles|Pts + Ast|15+": {
   "aid": null,
@@ -102825,11 +102841,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Collin Murray-Boyles",
   "p": 0.7641,
   "p_fair": 0.7961,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 21.0
  },
  "nba:401910221|n:immanuel quickley|Assists|6+": {
   "aid": null,
@@ -102845,7 +102863,9 @@
   "p": 0.7551,
   "p_fair": 0.7455,
   "price": "-350",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910221|n:immanuel quickley|Pts + Ast|20+": {
   "aid": null,
@@ -102861,7 +102881,9 @@
   "p": 0.849,
   "p_fair": 0.8531,
   "price": "-800",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910221|n:jakob poeltl|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -102873,11 +102895,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Jakob Poeltl",
   "p": 0.8449,
   "p_fair": 0.9344,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 30.0
  },
  "nba:401910221|n:jakobe walter|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -102889,11 +102913,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Ja'Kobe Walter",
   "p": 0.8527,
   "p_fair": 0.9577,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 14.0
  },
  "nba:401910221|n:jakobe walter|Threes Made|1+": {
   "aid": null,
@@ -102905,11 +102931,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Ja'Kobe Walter",
   "p": 0.8464,
   "p_fair": 0.8867,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nba:401910221|n:jamal shead|Pts + Ast|15+": {
   "aid": null,
@@ -102921,11 +102949,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Jamal Shead",
   "p": 0.849,
   "p_fair": 0.8545,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 27.0
  },
  "nba:401910221|n:jamison battle|Points|5+": {
   "aid": null,
@@ -102937,11 +102967,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Jamison Battle",
   "p": 0.8451,
   "p_fair": 0.9534,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "nba:401910221|n:kyshawn george|Pts + Ast|15+": {
   "aid": null,
@@ -102953,11 +102985,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Kyshawn George",
   "p": 0.849,
   "p_fair": 0.887,
   "price": "-800",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401910221|n:rj barrett|Assists|4+": {
   "aid": null,
@@ -102969,11 +103003,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "RJ Barrett",
   "p": 0.7598,
   "p_fair": 0.7474,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nba:401910221|n:rj barrett|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -102984,11 +103020,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "RJ Barrett",
   "p": 0.8756,
   "price": "-6000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 46.0
  },
  "nba:401910221|n:rj barrett|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -103000,11 +103038,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "RJ Barrett",
   "p": 0.8457,
   "p_fair": 0.8716,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 46.0
  },
  "nba:401910221|n:rj barrett|Rebounds|4+": {
   "aid": null,
@@ -103016,11 +103056,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "RJ Barrett",
   "p": 0.8487,
   "p_fair": 0.8755,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910221|n:trae young|Assists|6+": {
   "aid": null,
@@ -103032,11 +103074,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Assists",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8525,
   "p_fair": 0.8595,
   "price": "-720",
-  "status": "open"
+  "status": "won",
+  "value": 9.0
  },
  "nba:401910221|n:trae young|Points|15+": {
   "aid": null,
@@ -103048,11 +103092,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.7473,
   "p_fair": 0.7961,
   "price": "-390",
-  "status": "open"
+  "status": "won",
+  "value": 17.0
  },
  "nba:401910221|n:trae young|Pts + Ast|20+": {
   "aid": null,
@@ -103064,11 +103110,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.849,
   "p_fair": 0.8651,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 26.0
  },
  "nba:401910221|n:trae young|Threes Made|1+": {
   "aid": null,
@@ -103080,11 +103128,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8523,
   "p_fair": 0.898,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nba:401910222|n:caleb wilson|Points|5+": {
   "aid": null,
