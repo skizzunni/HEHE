@@ -22572,30 +22572,7 @@
      "close": true,
      "conf": 82,
      "conf_first": 82,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-31T00:57:40+00:00",
-      "conf": 82,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (2 listed)"
-      },
-      "id": "nba:401910222",
-      "league": "nba",
-      "match": "BOS @ CHI",
-      "pick": "Boston Celtics",
-      "price": "-600",
-      "price_at": "2026-12-31T00:57:20+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35262244:0ML87839593_3",
-      "prob_at": "2026-12-31T00:57:20+00:00",
-      "rank": 3,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-31T01:00Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "1b2e4e008406",
      "gate": {
@@ -22767,56 +22744,7 @@
     "epl": "2026-12-30T19:50:40+00:00",
     "nba": "2026-12-30T23:49:19+00:00"
    },
-   "candidate_observations": {
-    "nba:401910222": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 82,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2026-12-31T00:57:40+00:00",
-      "conf": 82,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (2 listed)"
-      },
-      "id": "nba:401910222",
-      "league": "nba",
-      "match": "BOS @ CHI",
-      "pick": "Boston Celtics",
-      "price": "-600",
-      "price_at": "2026-12-31T00:57:20+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35262244:0ML87839593_3",
-      "prob_at": "2026-12-31T00:57:20+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "away",
-      "start": "2026-12-31T01:00Z"
-     },
-     "dc": false,
-     "fp": "1b2e4e008406",
-     "gate": {
-      "ok": true,
-      "what": "injury report checked (2 listed)"
-     },
-     "id": "nba:401910222",
-     "league": "nba",
-     "match": "BOS @ CHI",
-     "news_at": "2026-12-30T23:28:26+00:00",
-     "pick": "Boston Celtics",
-     "price": "-600",
-     "price_at": "2026-12-31T00:57:20+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35262244:0ML87839593_3",
-     "side": "away",
-     "start": "2026-12-31T01:00Z",
-     "tip": "8:00 PM"
-    }
-   },
+   "candidate_observations": {},
    "frozen": [],
    "news": {
     "nba": "2026-12-30T23:49:19+00:00"
@@ -22824,8 +22752,8 @@
    "shadow_watch": {
     "best_at": "2026-12-30T13:47:01+00:00",
     "best_ceiling": 1.793,
-    "checks": 137,
-    "last": "2026-12-31T00:57:40+00:00",
+    "checks": 138,
+    "last": "2026-12-31T01:02:55+00:00",
     "max_ready": 7,
     "reasons": {
      "awaiting confirmed XIs": 574,
