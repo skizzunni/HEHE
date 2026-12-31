@@ -6823,6 +6823,69 @@
    "ticker": "KXNCAAFGAME-26OCT31WSUSDSU-SDSU",
    "won": 1
   },
+  "KXNCAAFGAME-27JAN01BYUUGA-UGA|YES": {
+   "ask": 0.88,
+   "bid": 0.87,
+   "cost": 0.872,
+   "edge": 0.0075,
+   "fair": 0.8786,
+   "id": "ncaaf:401874342",
+   "label": "Georgia Bulldogs",
+   "league": "ncaaf",
+   "match": "BYU @ UGA",
+   "posted": "2026-12-31T05:04:42+00:00",
+   "queue": 126767.87,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Georgia Bulldogs"
+   },
+   "start": "2027-01-01T21:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-27JAN01BYUUGA-UGA"
+  },
+  "KXNCAAFGAME-27JAN01IOWAND-ND|YES": {
+   "ask": 0.78,
+   "bid": 0.77,
+   "cost": 0.7731,
+   "edge": 0.0051,
+   "fair": 0.777,
+   "id": "ncaaf:401874320",
+   "label": "Notre Dame Fighting Irish",
+   "league": "ncaaf",
+   "match": "IOWA @ ND",
+   "posted": "2026-12-31T05:04:42+00:00",
+   "queue": 59075.76,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Notre Dame Fighting Irish"
+   },
+   "start": "2027-01-01T17:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-27JAN01IOWAND-ND"
+  },
+  "KXNCAAFGAME-27JAN01TEXWAKE-TEX|YES": {
+   "ask": 0.61,
+   "bid": 0.6,
+   "cost": 0.6042,
+   "edge": 0.0164,
+   "fair": 0.6141,
+   "id": "ncaaf:401874321",
+   "label": "Texas Longhorns",
+   "league": "ncaaf",
+   "match": "TEX @ WAKE",
+   "posted": "2026-12-31T05:04:42+00:00",
+   "queue": 43773.82,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Texas Longhorns"
+   },
+   "start": "2027-01-02T01:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-TEX"
+  },
   "KXNCAAFSPREAD-26DEC04JVSTLIB-LIB12|YES": {
    "ask": 0.51,
    "bid": 0.5,
@@ -29207,6 +29270,27 @@
    "status": "graded",
    "ticker": "KXNCAAFTOTAL-26OCT31WASHNEB-51",
    "won": 1
+  },
+  "KXNCAAFTOTAL-27JAN01IOWAND-44|YES": {
+   "ask": 0.52,
+   "bid": 0.51,
+   "cost": 0.5144,
+   "edge": 0.0073,
+   "fair": 0.5182,
+   "id": "ncaaf:401874320",
+   "label": "over 43.5",
+   "league": "ncaaf",
+   "match": "IOWA @ ND",
+   "posted": "2026-12-31T05:04:42+00:00",
+   "queue": 10620.89,
+   "side": "YES",
+   "spec": {
+    "line": 43.5,
+    "t": "over"
+   },
+   "start": "2027-01-01T17:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFTOTAL-27JAN01IOWAND-44"
   },
   "KXNFLGAME-26DEC03KCLAR-KC|YES": {
    "ask": 0.53,
