@@ -23662,6 +23662,23 @@
    "tip": "7:30 PM",
    "venue": "Kalshi"
   },
+  "ncaaf:401874396|away|FanDuel": {
+   "dec": 4.3,
+   "ev": 0.0301,
+   "fair": 0.2396,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaaf:401874396",
+   "kind": "value",
+   "league": "ncaaf",
+   "match": "SMU @ UCLA",
+   "price": "+330",
+   "seen": "2026-12-31T10:45:32+00:00",
+   "side": "away",
+   "start": "2026-12-31T19:00Z",
+   "team": "SMU Mustangs",
+   "tip": "2:00 PM",
+   "venue": "FanDuel"
+  },
   "ncaaf:401874396|{\"line\": 9.5, \"t\": \"spread\", \"team\": \"SMU Mustangs\"}|Kalshi": {
    "dec": 2.0101,
    "dk": "-112",
@@ -39843,6 +39860,26 @@
    "prob": 0.2482,
    "seen": "2026-12-05T00:45:20+00:00",
    "status": "lost",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|ncaaf:401874396:away": {
+   "ev": 0.0303,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0301,
+     "fair": 0.2396,
+     "id": "ncaaf:401874396",
+     "price": "+330",
+     "side": "away",
+     "spec": null,
+     "team": "SMU Mustangs"
+    }
+   ],
+   "payout": 4.3,
+   "prob": 0.2396,
+   "seen": "2026-12-31T10:45:32+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
