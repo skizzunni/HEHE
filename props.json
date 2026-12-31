@@ -197153,11 +197153,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Brandt Clarke",
   "p": 0.8427,
   "p_fair": null,
   "price": "-900",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893034|n:darren raddysh|Shots on Goal|2+": {
   "aid": null,
@@ -197169,11 +197171,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Darren Raddysh",
   "p": 0.6616,
   "p_fair": null,
   "price": "-240",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401893034|n:gavin mckenna|Shots on Goal|1+": {
   "aid": null,
@@ -197185,11 +197189,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Gavin McKenna",
   "p": 0.7472,
   "p_fair": null,
   "price": "-395",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401893034|n:kevin fiala|Shots on Goal|1+": {
   "aid": null,
@@ -197200,11 +197206,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kevin Fiala",
   "p": 0.8756,
   "price": "-1600",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893034|n:kevin fiala|Shots on Goal|2+": {
   "aid": null,
@@ -197216,11 +197224,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kevin Fiala",
   "p": 0.6688,
   "p_fair": null,
   "price": "-250",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401893034|n:kirill marchenko|Shots on Goal|1+": {
   "aid": null,
@@ -197232,11 +197242,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Kirill Marchenko",
   "p": 0.8549,
   "p_fair": null,
   "price": "-1050",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893034|n:quinton byfield|Shots on Goal|2+": {
   "aid": null,
@@ -197252,7 +197264,9 @@
   "p": 0.6688,
   "p_fair": null,
   "price": "-250",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401893034|n:william nylander|Shots on Goal|1+": {
   "aid": null,
@@ -197264,11 +197278,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "William Nylander",
   "p": 0.8512,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893035|n:bryan rust|Shots on Goal|1+": {
   "aid": null,
