@@ -1041,6 +1041,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "touch",
    "id": "ncaaf:401874299",
    "label": "Miami Hurricanes",
    "league": "ncaaf",
@@ -1053,8 +1054,9 @@
     "team": "Miami Hurricanes"
    },
    "start": "2026-12-31T00:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-MIA"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-MIA",
+   "won": 0
   },
   "KXNCAAFGAME-26DEC30MIAUTAH-UTAH|YES": {
    "ask": 0.51,
@@ -1062,6 +1064,7 @@
    "cost": 0.5044,
    "edge": 0.0003,
    "fair": 0.5045,
+   "fill": "strict",
    "id": "ncaaf:401874299",
    "label": "Utah Utes",
    "league": "ncaaf",
@@ -1074,8 +1077,9 @@
     "team": "Utah Utes"
    },
    "start": "2026-12-31T00:30Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-UTAH"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-UTAH",
+   "won": 1
   },
   "KXNCAAFGAME-26DEC30PSUUK-UK|YES": {
    "ask": 0.65,
