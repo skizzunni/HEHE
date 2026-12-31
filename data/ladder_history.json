@@ -299147,6 +299147,9 @@
 "away": "Baltimore Ravens",
 "home": "Cincinnati Bengals",
 "ladder": {
+"26.5": {
+"under": "+2000"
+},
 "27.5": {
 "under": "+1700"
 },
@@ -299154,189 +299157,188 @@
 "under": "+1700"
 },
 "29.5": {
-"under": "+1500"
+"under": "+1400"
 },
 "30.5": {
-"under": "+1300"
-},
-"31.5": {
 "under": "+1200"
 },
-"32.5": {
+"31.5": {
 "under": "+1100"
 },
+"32.5": {
+"under": "+1060"
+},
 "33.5": {
-"under": "+900"
+"under": "+870"
 },
 "34.5": {
-"over": "-1800",
+"over": "-1600",
 "under": "+800"
 },
 "35.5": {
-"over": "-1600",
-"under": "+750"
+"over": "-1450",
+"under": "+700"
 },
 "36.5": {
-"over": "-1200",
-"under": "+630"
+"over": "-1100",
+"under": "+600"
 },
 "37.5": {
-"over": "-900",
-"under": "+520"
+"over": "-850",
+"under": "+500"
 },
 "38.5": {
-"over": "-770",
-"under": "+470"
+"over": "-720",
+"under": "+450"
 },
 "39.5": {
-"over": "-670",
-"under": "+430"
+"over": "-650",
+"under": "+420"
 },
 "40.5": {
-"over": "-560",
-"under": "+370"
+"over": "-520",
+"under": "+350"
 },
 "41.5": {
-"over": "-460",
-"under": "+320"
-},
-"42.5": {
 "over": "-430",
 "under": "+300"
 },
+"42.5": {
+"over": "-400",
+"under": "+285"
+},
 "43.5": {
-"over": "-350",
-"under": "+255"
+"over": "-340",
+"under": "+250"
 },
 "44.5": {
-"over": "-295",
-"under": "+220"
+"over": "-280",
+"under": "+210"
 },
 "45.5": {
-"over": "-265",
-"under": "+200"
+"over": "-250",
+"under": "+190"
 },
 "46.5": {
-"over": "-235",
-"under": "+180"
+"over": "-225",
+"under": "+172"
 },
 "47.5": {
-"over": "-200",
-"under": "+154"
+"over": "-188",
+"under": "+146"
 },
 "48.5": {
-"over": "-172",
-"under": "+134"
+"over": "-166",
+"under": "+128"
 },
 "49.5": {
-"over": "-156",
-"under": "+122"
+"over": "-150",
+"under": "+118"
 },
 "50.5": {
-"over": "-136",
-"under": "+106"
+"over": "-132",
+"under": "+104"
 },
 "51.5": {
-"over": "-113",
-"under": "-113"
+"over": "-111",
+"under": "-115"
 },
 "52.5": {
-"over": "-104",
-"under": "-122"
+"over": "+100",
+"under": "-128"
 },
 "53.5": {
-"over": "+106",
-"under": "-136"
+"over": "+112",
+"under": "-142"
 },
 "54.5": {
-"over": "+124",
-"under": "-158"
+"over": "+126",
+"under": "-162"
 },
 "55.5": {
-"over": "+142",
-"under": "-184"
+"over": "+146",
+"under": "-188"
 },
 "56.5": {
-"over": "+154",
-"under": "-200"
+"over": "+158",
+"under": "-205"
 },
 "57.5": {
-"over": "+176",
-"under": "-230"
+"over": "+180",
+"under": "-235"
 },
 "58.5": {
-"over": "+200",
-"under": "-265"
+"over": "+210",
+"under": "-280"
 },
 "59.5": {
-"over": "+220",
-"under": "-295"
+"over": "+230",
+"under": "-310"
 },
 "60.5": {
-"over": "+240",
-"under": "-330"
+"over": "+250",
+"under": "-340"
 },
 "61.5": {
 "over": "+285",
 "under": "-400"
 },
 "62.5": {
-"over": "+310",
-"under": "-440"
+"over": "+330",
+"under": "-480"
 },
 "63.5": {
-"over": "+340",
-"under": "-500"
+"over": "+350",
+"under": "-520"
 },
 "64.5": {
-"over": "+390",
-"under": "-590"
+"over": "+400",
+"under": "-620"
 },
 "65.5": {
-"over": "+440",
-"under": "-700"
+"over": "+450",
+"under": "-720"
 },
 "66.5": {
-"over": "+470",
-"under": "-770"
+"over": "+500",
+"under": "-850"
 },
 "67.5": {
-"over": "+520",
-"under": "-900"
+"over": "+560",
+"under": "-1000"
 },
 "68.5": {
 "over": "+600",
 "under": "-1100"
 },
 "69.5": {
-"over": "+680",
-"under": "-1400"
+"over": "+700",
+"under": "-1450"
 },
 "70.5": {
-"over": "+750",
-"under": "-1600"
+"over": "+800",
+"under": "-1800"
 },
 "71.5": {
-"over": "+830",
-"under": "-2000"
+"over": "+870"
 },
 "72.5": {
 "over": "+900"
 },
 "73.5": {
-"over": "+1000"
-},
-"74.5": {
 "over": "+1060"
 },
-"75.5": {
-"over": "+1200"
+"74.5": {
+"over": "+1100"
 },
-"76.5": {
+"75.5": {
 "over": "+1300"
 },
-"77.5": {
+"76.5": {
 "over": "+1400"
+},
+"77.5": {
+"over": "+1500"
 },
 "78.5": {
 "over": "+1500"
@@ -299345,26 +299347,21 @@
 "over": "+1700"
 },
 "80.5": {
-"over": "+1700"
+"over": "+1800"
 }
 },
 "league": "nfl",
-"logged": "2026-12-31T22:41+00:00",
+"logged": "2026-12-31T23:22+00:00",
 "spreads": [
 [
 "Baltimore Ravens",
--12.5,
+-11.5,
 "+2000"
 ],
 [
 "Baltimore Ravens",
--11.5,
-"+1800"
-],
-[
-"Baltimore Ravens",
 -10.5,
-"+1700"
+"+1800"
 ],
 [
 "Baltimore Ravens",
@@ -299379,7 +299376,7 @@
 [
 "Baltimore Ravens",
 -7.5,
-"+1300"
+"+1400"
 ],
 [
 "Baltimore Ravens",
@@ -299414,42 +299411,42 @@
 [
 "Baltimore Ravens",
 1.5,
-"+420"
+"+430"
 ],
 [
 "Baltimore Ravens",
 2.5,
-"+360"
+"+370"
 ],
 [
 "Baltimore Ravens",
 3.5,
-"+260"
+"+280"
 ],
 [
 "Baltimore Ravens",
 4.5,
-"+235"
+"+240"
 ],
 [
 "Baltimore Ravens",
 5.5,
-"+215"
+"+220"
 ],
 [
 "Baltimore Ravens",
 6.5,
-"+180"
+"+186"
 ],
 [
 "Baltimore Ravens",
 7.5,
-"+136"
+"+140"
 ],
 [
 "Baltimore Ravens",
 8.5,
-"+120"
+"+122"
 ],
 [
 "Baltimore Ravens",
@@ -299474,42 +299471,42 @@
 [
 "Baltimore Ravens",
 13.5,
-"-138"
+"-136"
 ],
 [
 "Baltimore Ravens",
 14.5,
-"-166"
+"-162"
 ],
 [
 "Baltimore Ravens",
 15.5,
-"-184"
+"-180"
 ],
 [
 "Baltimore Ravens",
 16.5,
-"-200"
+"-194"
 ],
 [
 "Baltimore Ravens",
 17.5,
-"-240"
+"-230"
 ],
 [
 "Baltimore Ravens",
 18.5,
-"-280"
+"-265"
 ],
 [
 "Baltimore Ravens",
 19.5,
-"-310"
+"-295"
 ],
 [
 "Baltimore Ravens",
 20.5,
-"-350"
+"-340"
 ],
 [
 "Baltimore Ravens",
@@ -299524,7 +299521,7 @@
 [
 "Baltimore Ravens",
 23.5,
-"-530"
+"-520"
 ],
 [
 "Baltimore Ravens",
@@ -299539,17 +299536,17 @@
 [
 "Baltimore Ravens",
 26.5,
-"-950"
+"-900"
 ],
 [
 "Baltimore Ravens",
 27.5,
-"-1200"
+"-1100"
 ],
 [
 "Baltimore Ravens",
 28.5,
-"-1800"
+"-1600"
 ],
 [
 "Baltimore Ravens",
@@ -299584,17 +299581,17 @@
 [
 "Cincinnati Bengals",
 -28.5,
-"+800"
+"+750"
 ],
 [
 "Cincinnati Bengals",
 -27.5,
-"+630"
+"+600"
 ],
 [
 "Cincinnati Bengals",
 -26.5,
-"+540"
+"+520"
 ],
 [
 "Cincinnati Bengals",
@@ -299609,7 +299606,7 @@
 [
 "Cincinnati Bengals",
 -23.5,
-"+360"
+"+350"
 ],
 [
 "Cincinnati Bengals",
@@ -299624,42 +299621,42 @@
 [
 "Cincinnati Bengals",
 -20.5,
-"+255"
+"+250"
 ],
 [
 "Cincinnati Bengals",
 -19.5,
-"+230"
+"+220"
 ],
 [
 "Cincinnati Bengals",
 -18.5,
-"+210"
+"+200"
 ],
 [
 "Cincinnati Bengals",
 -17.5,
-"+182"
+"+176"
 ],
 [
 "Cincinnati Bengals",
 -16.5,
-"+154"
+"+150"
 ],
 [
 "Cincinnati Bengals",
 -15.5,
-"+142"
+"+140"
 ],
 [
 "Cincinnati Bengals",
 -14.5,
-"+130"
+"+126"
 ],
 [
 "Cincinnati Bengals",
 -13.5,
-"+108"
+"+106"
 ],
 [
 "Cincinnati Bengals",
@@ -299684,42 +299681,42 @@
 [
 "Cincinnati Bengals",
 -8.5,
-"-154"
+"-156"
 ],
 [
 "Cincinnati Bengals",
 -7.5,
-"-174"
+"-180"
 ],
 [
 "Cincinnati Bengals",
 -6.5,
-"-235"
+"-245"
 ],
 [
 "Cincinnati Bengals",
 -5.5,
-"-290"
+"-295"
 ],
 [
 "Cincinnati Bengals",
 -4.5,
-"-320"
+"-330"
 ],
 [
 "Cincinnati Bengals",
 -3.5,
-"-360"
+"-390"
 ],
 [
 "Cincinnati Bengals",
 -2.5,
-"-530"
+"-560"
 ],
 [
 "Cincinnati Bengals",
 -1.5,
-"-650"
+"-670"
 ],
 [
 "Cincinnati Bengals",
