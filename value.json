@@ -35135,6 +35135,23 @@
    "tip": "2:00 PM",
    "venue": "Kalshi"
   },
+  "nhl:401893046|home|FanDuel": {
+   "dec": 2.8,
+   "ev": 0.034,
+   "fair": 0.3693,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401893046",
+   "kind": "value",
+   "league": "nhl",
+   "match": "MIN @ PIT",
+   "price": "+180",
+   "seen": "2026-12-31T17:40:25+00:00",
+   "side": "home",
+   "start": "2027-01-01T23:00Z",
+   "team": "Pittsburgh Penguins",
+   "tip": "6:00 PM",
+   "venue": "FanDuel"
+  },
   "nhl:401893046|home|Kalshi": {
    "dec": 2.6582,
    "ev": 0.0258,
@@ -35151,6 +35168,28 @@
    "team": "Pittsburgh Penguins",
    "tip": "6:00 PM",
    "venue": "Kalshi"
+  },
+  "nhl:401893046|sure": {
+   "id": "nhl:401893046",
+   "kind": "sure",
+   "league": "nhl",
+   "legs": [
+    {
+     "price": "-180",
+     "stake_share": 0.6429,
+     "team": "Minnesota Wild",
+     "venue": "DraftKings"
+    },
+    {
+     "price": "+180",
+     "stake_share": 0.3571,
+     "team": "Pittsburgh Penguins",
+     "venue": "FanDuel"
+    }
+   ],
+   "match": "MIN @ PIT",
+   "profit": 0.0,
+   "seen": "2026-12-31T17:40:25+00:00"
   },
   "nhl:401893046|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Minnesota Wild\"}|FanDuel": {
    "dec": 2.38,
