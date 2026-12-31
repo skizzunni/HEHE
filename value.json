@@ -40422,6 +40422,26 @@
    "target": 2.0,
    "venue": "FanDuel"
   },
+  "parlay|FanDuel|nfl:401873156:away": {
+   "ev": 0.0464,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0461,
+     "fair": 0.1661,
+     "id": "nfl:401873156",
+     "price": "+530",
+     "side": "away",
+     "spec": null,
+     "team": "Baltimore Ravens"
+    }
+   ],
+   "payout": 6.3,
+   "prob": 0.1661,
+   "seen": "2026-12-31T12:47:46+00:00",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
   "parlay|FanDuel|nhl:401892558:{\"line\": 1.5, \"t\": \"spread\", \"team\": \"St. Louis Blues\"}|nhl:401892559:{\"line\": 1.5, \"t\": \"spread\", \"team\": \"Winnipeg Jets\"}": {
    "ev": 0.0284,
    "kind": "parlay",
