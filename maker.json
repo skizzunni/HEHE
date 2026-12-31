@@ -1083,6 +1083,7 @@
    "cost": 0.6441,
    "edge": 0.0105,
    "fair": 0.6509,
+   "fill": "strict",
    "id": "ncaaf:401874428",
    "label": "Kentucky Wildcats",
    "league": "ncaaf",
@@ -1095,8 +1096,9 @@
     "team": "Kentucky Wildcats"
    },
    "start": "2026-12-30T20:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFGAME-26DEC30PSUUK-UK"
+   "status": "graded",
+   "ticker": "KXNCAAFGAME-26DEC30PSUUK-UK",
+   "won": 0
   },
   "KXNCAAFGAME-26DEC31BAYMIZZ-MIZZ|YES": {
    "ask": 0.57,
@@ -8528,6 +8530,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "queue",
    "id": "ncaaf:401874428",
    "label": "Kentucky Wildcats -1.5",
    "league": "ncaaf",
@@ -8541,8 +8544,9 @@
     "team": "Kentucky Wildcats"
    },
    "start": "2026-12-30T20:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC30PSUUK-UK2"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC30PSUUK-UK2",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC30PSUUK-UK5|YES": {
    "ask": 0.51,
@@ -8550,6 +8554,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "strict",
    "id": "ncaaf:401874428",
    "label": "Kentucky Wildcats -4.5",
    "league": "ncaaf",
@@ -8563,8 +8568,9 @@
     "team": "Kentucky Wildcats"
    },
    "start": "2026-12-30T20:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC30PSUUK-UK5"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC30PSUUK-UK5",
+   "won": 0
   },
   "KXNCAAFSPREAD-26DEC30PSUUK-UK6|NO": {
    "ask": 0.52,
@@ -8572,6 +8578,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "strict",
    "id": "ncaaf:401874428",
    "label": "Penn State Nittany Lions +5.5",
    "league": "ncaaf",
@@ -8585,8 +8592,9 @@
     "team": "Penn State Nittany Lions"
    },
    "start": "2026-12-30T20:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFSPREAD-26DEC30PSUUK-UK6"
+   "status": "graded",
+   "ticker": "KXNCAAFSPREAD-26DEC30PSUUK-UK6",
+   "won": 1
   },
   "KXNCAAFSPREAD-26DEC31USCMISS-MISS4|NO": {
    "ask": 0.51,
@@ -19245,6 +19253,7 @@
    "cost": 0.5044,
    "edge": 0.0138,
    "fair": 0.5113,
+   "fill": "strict",
    "id": "ncaaf:401874428",
    "label": "under 44.5",
    "league": "ncaaf",
@@ -19257,8 +19266,9 @@
     "t": "under"
    },
    "start": "2026-12-30T20:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC30PSUUK-45"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC30PSUUK-45",
+   "won": 0
   },
   "KXNCAAFTOTAL-26DEC30PSUUK-46|NO": {
    "ask": 0.53,
@@ -19266,6 +19276,7 @@
    "cost": 0.5144,
    "edge": 0.0073,
    "fair": 0.5182,
+   "fill": "touch",
    "id": "ncaaf:401874428",
    "label": "under 45.5",
    "league": "ncaaf",
@@ -19278,8 +19289,9 @@
     "t": "under"
    },
    "start": "2026-12-30T20:00Z",
-   "status": "open",
-   "ticker": "KXNCAAFTOTAL-26DEC30PSUUK-46"
+   "status": "graded",
+   "ticker": "KXNCAAFTOTAL-26DEC30PSUUK-46",
+   "won": 0
   },
   "KXNCAAFTOTAL-26DEC31BAYMIZZ-43|YES": {
    "ask": 0.51,
