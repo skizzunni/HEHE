@@ -22847,30 +22847,7 @@
      "close": true,
      "conf": 83,
      "conf_first": 83,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T01:14:57+00:00",
-      "conf": 82,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "nfl:401873156",
-      "league": "nfl",
-      "match": "BAL @ CIN",
-      "pick": "Cincinnati Bengals",
-      "price": "-591",
-      "price_at": "2027-01-01T01:14:37+00:00",
-      "price_market": "moneyline",
-      "price_ref": "34118117:0ML84695550_1",
-      "prob_at": "2027-01-01T01:14:37+00:00",
-      "rank": 2,
-      "ready": true,
-      "side": "home",
-      "start": "2027-01-01T01:15Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "3fea9b329035",
      "gate": {
@@ -22998,57 +22975,10 @@
     "nba": "2027-01-01T00:59:31+00:00",
     "nfl": "2027-01-01T00:06:55+00:00"
    },
-   "candidate_observations": {
-    "nfl:401873156": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 82,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T01:14:57+00:00",
-      "conf": 82,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "no lineup gate for this league"
-      },
-      "id": "nfl:401873156",
-      "league": "nfl",
-      "match": "BAL @ CIN",
-      "pick": "Cincinnati Bengals",
-      "price": "-591",
-      "price_at": "2027-01-01T01:14:37+00:00",
-      "price_market": "moneyline",
-      "price_ref": "34118117:0ML84695550_1",
-      "prob_at": "2027-01-01T01:14:37+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "home",
-      "start": "2027-01-01T01:15Z"
-     },
-     "dc": false,
-     "fp": "3fea9b329035",
-     "gate": {
-      "ok": true,
-      "what": "no lineup gate for this league"
-     },
-     "id": "nfl:401873156",
-     "league": "nfl",
-     "match": "BAL @ CIN",
-     "news_at": "2027-01-01T00:06:55+00:00",
-     "pick": "Cincinnati Bengals",
-     "price": "-591",
-     "price_at": "2027-01-01T01:14:37+00:00",
-     "price_market": "moneyline",
-     "price_ref": "34118117:0ML84695550_1",
-     "side": "home",
-     "start": "2027-01-01T01:15Z",
-     "tip": "8:15 PM"
-    }
-   },
-   "frozen": [],
+   "candidate_observations": {},
+   "frozen": [
+    "nfl"
+   ],
    "news": {
     "nba": "2027-01-01T00:59:31+00:00",
     "nfl": "2027-01-01T00:06:55+00:00"
