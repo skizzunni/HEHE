@@ -20721,6 +20721,45 @@
    "tip": "12:00 PM",
    "venue": "FanDuel"
   },
+  "ncaab:401922769|away|Kalshi": {
+   "dec": 2.3419,
+   "ev": 0.0604,
+   "fair": 0.4528,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaab:401922769",
+   "kind": "suspect",
+   "league": "ncaab",
+   "match": "ARIZ @ ISU",
+   "price": "+134",
+   "seen": "2027-01-01T21:28:31+00:00",
+   "side": "away",
+   "start": "2027-01-02T17:00Z",
+   "team": "Arizona Wildcats",
+   "tip": "12:00 PM",
+   "venue": "Kalshi"
+  },
+  "ncaab:401922769|sure": {
+   "id": "ncaab:401922769",
+   "kind": "sure",
+   "league": "ncaab",
+   "legs": [
+    {
+     "price": "+134",
+     "stake_share": 0.4364,
+     "team": "Arizona Wildcats",
+     "venue": "Kalshi"
+    },
+    {
+     "price": "-123",
+     "stake_share": 0.5636,
+     "team": "Iowa State Cyclones",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "ARIZ @ ISU",
+   "profit": 0.0219,
+   "seen": "2027-01-01T21:28:31+00:00"
+  },
   "ncaab:401922769|{\"line\": 1.5, \"t\": \"spread\", \"team\": \"Arizona Wildcats\"}|Kalshi": {
    "dec": 2.0101,
    "dk": "-114",
