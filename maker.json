@@ -6915,6 +6915,27 @@
    "status": "open",
    "ticker": "KXNCAAFGAME-27JAN02ISULSU-LSU"
   },
+  "KXNCAAFGAME-27JAN02MEMLT-MEM|YES": {
+   "ask": 0.81,
+   "bid": 0.79,
+   "cost": 0.793,
+   "edge": 0.001,
+   "fair": 0.7938,
+   "id": "ncaaf:401874433",
+   "label": "Memphis Tigers",
+   "league": "ncaaf",
+   "match": "MEM @ LT",
+   "posted": "2027-01-01T16:39:28+00:00",
+   "queue": 20433.41,
+   "side": "YES",
+   "spec": {
+    "t": "win",
+    "team": "Memphis Tigers"
+   },
+   "start": "2027-01-02T20:30Z",
+   "status": "open",
+   "ticker": "KXNCAAFGAME-27JAN02MEMLT-MEM"
+  },
   "KXNCAAFGAME-27JAN02OHIONDSU-NDSU|YES": {
    "ask": 0.78,
    "bid": 0.76,
@@ -17417,6 +17438,28 @@
     "line": 10.5,
     "t": "spread",
     "team": "Iowa Hawkeyes"
+   },
+   "start": "2027-01-01T17:00Z",
+   "status": "open",
+   "ticker": "KXNCAAFSPREAD-27JAN01IOWAND-ND11"
+  },
+  "KXNCAAFSPREAD-27JAN01IOWAND-ND11|YES": {
+   "ask": 0.51,
+   "bid": 0.5,
+   "cost": 0.5044,
+   "edge": 0.0003,
+   "fair": 0.5045,
+   "id": "ncaaf:401874320",
+   "label": "Notre Dame Fighting Irish -10.5",
+   "league": "ncaaf",
+   "match": "IOWA @ ND",
+   "posted": "2027-01-01T16:39:28+00:00",
+   "queue": 553585.86,
+   "side": "YES",
+   "spec": {
+    "line": -10.5,
+    "t": "spread",
+    "team": "Notre Dame Fighting Irish"
    },
    "start": "2027-01-01T17:00Z",
    "status": "open",
