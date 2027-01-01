@@ -106226,6 +106226,7 @@
   "p": 0.8381,
   "p_fair": 0.912,
   "price": "-700",
+  "rechecked": "ungradable",
   "status": "ungradable",
   "void_why": "schema_error"
  },
@@ -106440,6 +106441,7 @@
   "p": 0.8519,
   "p_fair": 0.9289,
   "price": "-1100",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -199825,11 +199827,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Alexis Lafreniere",
   "p": 0.8315,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401893041|n:mika zibanejad|Shots on Goal|1+": {
   "aid": null,
@@ -199841,11 +199845,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Mika Zibanejad",
   "p": 0.8479,
   "p_fair": null,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401893041|n:miro heiskanen|Shots on Goal|1+": {
   "aid": null,
@@ -199857,11 +199863,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Miro Heiskanen",
   "p": 0.8315,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nhl:401893041|n:pavel dorofeyev|Shots on Goal|2+": {
   "aid": null,
@@ -199873,11 +199881,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Pavel Dorofeyev",
   "p": 0.6616,
   "p_fair": null,
   "price": "-240",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401893041|n:roope hintz|Shots on Goal|1+": {
   "aid": null,
@@ -199889,11 +199899,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Roope Hintz",
   "p": 0.8575,
   "p_fair": null,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "ucl:401915281|176948|Goalkeeper Saves|2+": {
   "aid": "176948",
