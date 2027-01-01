@@ -1234,6 +1234,56 @@
    },
    "status": "void"
   },
+  "aus:401892107|No \u00b7 Newcastle Jets wins by over 2.5 goals": {
+   "away": "Newcastle Jets",
+   "date": "2027-01-01",
+   "home": "Wellington Phoenix",
+   "label": "No \u00b7 Newcastle Jets wins by over 2.5 goals",
+   "league": "aus",
+   "logged": "2027-01-01T00:02",
+   "match": "Newcastle Jets at Wellington Phoenix",
+   "p": 0.9477,
+   "p_model": 0.9466,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Newcastle Jets"
+   },
+   "status": "open"
+  },
+  "aus:401892107|No \u00b7 Wellington Phoenix wins by over 3.5 goals": {
+   "away": "Newcastle Jets",
+   "date": "2027-01-01",
+   "home": "Wellington Phoenix",
+   "label": "No \u00b7 Wellington Phoenix wins by over 3.5 goals",
+   "league": "aus",
+   "logged": "2027-01-01T00:02",
+   "match": "Newcastle Jets at Wellington Phoenix",
+   "p": 0.9528,
+   "p_model": 0.9518,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Wellington Phoenix"
+   },
+   "status": "open"
+  },
+  "aus:401892108|Over 0.5 goals": {
+   "away": "Macarthur FC",
+   "date": "2027-01-01",
+   "home": "Western Sydney Wanderers FC",
+   "label": "Over 0.5 goals",
+   "league": "aus",
+   "logged": "2027-01-01T00:02",
+   "match": "Macarthur FC at Western Sydney Wanderers FC",
+   "p": 0.9687,
+   "p_model": 0.9681,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "aus:401892109|No \u00b7 Adelaide United FC wins by over 2.5 goals": {
    "away": "Adelaide United FC",
    "date": "2026-12-31",
@@ -8364,6 +8414,221 @@
    },
    "status": "won"
   },
+  "efl1:401879657|Over 0.5 goals": {
+   "away": "Charlton Athletic",
+   "date": "2027-01-01",
+   "home": "Swansea City",
+   "label": "Over 0.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Charlton Athletic at Swansea City",
+   "p": 0.9487,
+   "p_model": 0.9477,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "efl1:401879658|No \u00b7 Cardiff City wins by over 2.5 goals": {
+   "away": "Cardiff City",
+   "date": "2027-01-01",
+   "home": "Southampton",
+   "label": "No \u00b7 Cardiff City wins by over 2.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Cardiff City at Southampton",
+   "p": 0.9399,
+   "p_model": 0.9386,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Cardiff City"
+   },
+   "status": "open"
+  },
+  "efl1:401879658|No \u00b7 Southampton wins by over 3.5 goals": {
+   "away": "Cardiff City",
+   "date": "2027-01-01",
+   "home": "Southampton",
+   "label": "No \u00b7 Southampton wins by over 3.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Cardiff City at Southampton",
+   "p": 0.945,
+   "p_model": 0.9439,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Southampton"
+   },
+   "status": "open"
+  },
+  "efl1:401879659|No \u00b7 Norwich City wins by over 3.5 goals": {
+   "away": "Lincoln City",
+   "date": "2027-01-01",
+   "home": "Norwich City",
+   "label": "No \u00b7 Norwich City wins by over 3.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Lincoln City at Norwich City",
+   "p": 0.9436,
+   "p_model": 0.9424,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Norwich City"
+   },
+   "status": "open"
+  },
+  "efl1:401879659|Over 0.5 goals": {
+   "away": "Lincoln City",
+   "date": "2027-01-01",
+   "home": "Norwich City",
+   "label": "Over 0.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Lincoln City at Norwich City",
+   "p": 0.9426,
+   "p_model": 0.9414,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "efl1:401879660|No \u00b7 Millwall wins by over 2.5 goals": {
+   "away": "Wolverhampton Wanderers",
+   "date": "2027-01-01",
+   "home": "Millwall",
+   "label": "No \u00b7 Millwall wins by over 2.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Wolverhampton Wanderers at Millwall",
+   "p": 0.9669,
+   "p_model": 0.9662,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Millwall"
+   },
+   "status": "open"
+  },
+  "efl1:401879660|Under 5.5 goals": {
+   "away": "Wolverhampton Wanderers",
+   "date": "2027-01-01",
+   "home": "Millwall",
+   "label": "Under 5.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Wolverhampton Wanderers at Millwall",
+   "p": 0.9468,
+   "p_model": 0.9457,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "efl1:401879661|Over 0.5 goals": {
+   "away": "Preston North End",
+   "date": "2027-01-01",
+   "home": "Middlesbrough",
+   "label": "Over 0.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Preston North End at Middlesbrough",
+   "p": 0.9636,
+   "p_model": 0.9629,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "efl1:401879662|No \u00b7 Blackburn Rovers wins by over 2.5 goals": {
+   "away": "Blackburn Rovers",
+   "date": "2027-01-01",
+   "home": "Derby County",
+   "label": "No \u00b7 Blackburn Rovers wins by over 2.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Blackburn Rovers at Derby County",
+   "p": 0.9533,
+   "p_model": 0.9523,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Blackburn Rovers"
+   },
+   "status": "open"
+  },
+  "efl1:401879663|No \u00b7 Burnley wins by over 2.5 goals": {
+   "away": "Sheffield United",
+   "date": "2027-01-01",
+   "home": "Burnley",
+   "label": "No \u00b7 Burnley wins by over 2.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Sheffield United at Burnley",
+   "p": 0.9612,
+   "p_model": 0.9605,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Burnley"
+   },
+   "status": "open"
+  },
+  "efl1:401879663|Under 5.5 goals": {
+   "away": "Sheffield United",
+   "date": "2027-01-01",
+   "home": "Burnley",
+   "label": "Under 5.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Sheffield United at Burnley",
+   "p": 0.9468,
+   "p_model": 0.9457,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "efl1:401879664|Under 5.5 goals": {
+   "away": "West Ham United",
+   "date": "2027-01-01",
+   "home": "Bristol City",
+   "label": "Under 5.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "West Ham United at Bristol City",
+   "p": 0.9439,
+   "p_model": 0.9428,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "efl1:401879665|No \u00b7 Birmingham City wins by over 3.5 goals": {
+   "away": "Portsmouth",
+   "date": "2027-01-01",
+   "home": "Birmingham City",
+   "label": "No \u00b7 Birmingham City wins by over 3.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Portsmouth at Birmingham City",
+   "p": 0.9579,
+   "p_model": 0.9571,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Birmingham City"
+   },
+   "status": "open"
+  },
   "efl1:401879666|Under 4.5 goals": {
    "away": "Blackburn Rovers",
    "date": "2026-12-29",
@@ -10998,6 +11263,71 @@
    },
    "status": "won"
   },
+  "efl1:401880563|Under 4.5 goals": {
+   "away": "Stoke City",
+   "date": "2027-01-01",
+   "home": "West Bromwich Albion",
+   "label": "Under 4.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Stoke City at West Bromwich Albion",
+   "p": 0.9006,
+   "p_model": 0.8986,
+   "spec": {
+    "line": 4.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "efl1:401880563|Under 5.5 goals": {
+   "away": "Stoke City",
+   "date": "2027-01-01",
+   "home": "West Bromwich Albion",
+   "label": "Under 5.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Stoke City at West Bromwich Albion",
+   "p": 0.9624,
+   "p_model": 0.9616,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "efl1:401880564|No \u00b7 Wrexham wins by over 2.5 goals": {
+   "away": "Bolton Wanderers",
+   "date": "2027-01-01",
+   "home": "Wrexham",
+   "label": "No \u00b7 Wrexham wins by over 2.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Bolton Wanderers at Wrexham",
+   "p": 0.9025,
+   "p_model": 0.9005,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Wrexham"
+   },
+   "status": "open"
+  },
+  "efl1:401880564|Under 5.5 goals": {
+   "away": "Bolton Wanderers",
+   "date": "2027-01-01",
+   "home": "Wrexham",
+   "label": "Under 5.5 goals",
+   "league": "efl1",
+   "logged": "2027-01-01T00:02",
+   "match": "Bolton Wanderers at Wrexham",
+   "p": 0.955,
+   "p_model": 0.9541,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
   "efl2:401880044|Over 0.5 goals": {
    "away": "Bromley",
    "date": "2026-12-26",
@@ -12864,6 +13194,22 @@
     "team": "Tottenham Hotspur"
    },
    "status": "won"
+  },
+  "epl:401879182|Under 5.5 goals": {
+   "away": "Everton",
+   "date": "2027-01-01",
+   "home": "Leeds United",
+   "label": "Under 5.5 goals",
+   "league": "epl",
+   "logged": "2027-01-01T00:02",
+   "match": "Everton at Leeds United",
+   "p": 0.9588,
+   "p_model": 0.958,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
   },
   "epl:401879186|No \u00b7 Tottenham Hotspur wins by over 2.5 goals": {
    "away": "Brighton & Hove Albion",
@@ -35585,6 +35931,176 @@
    },
    "status": "won"
   },
+  "nba:401910235|No \u00b7 Washington Wizards wins by over 4.5 points": {
+   "away": "San Antonio Spurs",
+   "date": "2027-01-01",
+   "home": "Washington Wizards",
+   "label": "No \u00b7 Washington Wizards wins by over 4.5 points",
+   "league": "nba",
+   "logged": "2027-01-01T00:02",
+   "match": "San Antonio Spurs at Washington Wizards",
+   "p": 0.8998,
+   "p_model": 0.9217,
+   "spec": {
+    "line": 4.5,
+    "t": "nomargin",
+    "team": "Washington Wizards"
+   },
+   "status": "open"
+  },
+  "nba:401910235|No \u00b7 Washington Wizards wins by over 8.5 points": {
+   "away": "San Antonio Spurs",
+   "date": "2027-01-01",
+   "home": "Washington Wizards",
+   "label": "No \u00b7 Washington Wizards wins by over 8.5 points",
+   "league": "nba",
+   "logged": "2027-01-01T00:02",
+   "match": "San Antonio Spurs at Washington Wizards",
+   "p": 0.9487,
+   "p_model": 0.9599,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "Washington Wizards"
+   },
+   "status": "open"
+  },
+  "nba:401910236|No \u00b7 Orlando Magic wins by over 12.5 points": {
+   "away": "Orlando Magic",
+   "date": "2027-01-01",
+   "home": "Detroit Pistons",
+   "label": "No \u00b7 Orlando Magic wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2027-01-01T00:02",
+   "match": "Orlando Magic at Detroit Pistons",
+   "p": 0.9388,
+   "p_model": 0.9522,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Orlando Magic"
+   },
+   "status": "open"
+  },
+  "nba:401910237|No \u00b7 LA Clippers wins by over 12.5 points": {
+   "away": "LA Clippers",
+   "date": "2027-01-01",
+   "home": "Toronto Raptors",
+   "label": "No \u00b7 LA Clippers wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2027-01-01T00:02",
+   "match": "LA Clippers at Toronto Raptors",
+   "p": 0.9487,
+   "p_model": 0.9599,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "LA Clippers"
+   },
+   "status": "open"
+  },
+  "nba:401910237|No \u00b7 LA Clippers wins by over 8.5 points": {
+   "away": "LA Clippers",
+   "date": "2027-01-01",
+   "home": "Toronto Raptors",
+   "label": "No \u00b7 LA Clippers wins by over 8.5 points",
+   "league": "nba",
+   "logged": "2027-01-01T00:02",
+   "match": "LA Clippers at Toronto Raptors",
+   "p": 0.8998,
+   "p_model": 0.9217,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "LA Clippers"
+   },
+   "status": "open"
+  },
+  "nba:401910238|No \u00b7 Milwaukee Bucks wins by over 12.5 points": {
+   "away": "Philadelphia 76ers",
+   "date": "2027-01-01",
+   "home": "Milwaukee Bucks",
+   "label": "No \u00b7 Milwaukee Bucks wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2027-01-01T00:02",
+   "match": "Philadelphia 76ers at Milwaukee Bucks",
+   "p": 0.9709,
+   "p_model": 0.9772,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Milwaukee Bucks"
+   },
+   "status": "open"
+  },
+  "nba:401910238|No \u00b7 Milwaukee Bucks wins by over 8.5 points": {
+   "away": "Philadelphia 76ers",
+   "date": "2027-01-01",
+   "home": "Milwaukee Bucks",
+   "label": "No \u00b7 Milwaukee Bucks wins by over 8.5 points",
+   "league": "nba",
+   "logged": "2027-01-01T00:02",
+   "match": "Philadelphia 76ers at Milwaukee Bucks",
+   "p": 0.9388,
+   "p_model": 0.9522,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "Milwaukee Bucks"
+   },
+   "status": "open"
+  },
+  "nba:401910239|No \u00b7 Dallas Mavericks wins by over 4.5 points": {
+   "away": "Dallas Mavericks",
+   "date": "2027-01-01",
+   "home": "Houston Rockets",
+   "label": "No \u00b7 Dallas Mavericks wins by over 4.5 points",
+   "league": "nba",
+   "logged": "2027-01-01T00:02",
+   "match": "Dallas Mavericks at Houston Rockets",
+   "p": 0.9388,
+   "p_model": 0.9522,
+   "spec": {
+    "line": 4.5,
+    "t": "nomargin",
+    "team": "Dallas Mavericks"
+   },
+   "status": "open"
+  },
+  "nba:401910239|No \u00b7 Dallas Mavericks wins by over 8.5 points": {
+   "away": "Dallas Mavericks",
+   "date": "2027-01-01",
+   "home": "Houston Rockets",
+   "label": "No \u00b7 Dallas Mavericks wins by over 8.5 points",
+   "league": "nba",
+   "logged": "2027-01-01T00:02",
+   "match": "Dallas Mavericks at Houston Rockets",
+   "p": 0.9709,
+   "p_model": 0.9772,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "Dallas Mavericks"
+   },
+   "status": "open"
+  },
+  "nba:401910240|No \u00b7 Utah Jazz wins by over 12.5 points": {
+   "away": "Boston Celtics",
+   "date": "2027-01-01",
+   "home": "Utah Jazz",
+   "label": "No \u00b7 Utah Jazz wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2027-01-01T00:02",
+   "match": "Boston Celtics at Utah Jazz",
+   "p": 0.9388,
+   "p_model": 0.9522,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Utah Jazz"
+   },
+   "status": "open"
+  },
   "nba:401937079|No \u00b7 Atlanta Hawks wins by over 12.5 points": {
    "away": "Boston Celtics",
    "date": "2026-12-08",
@@ -43364,6 +43880,105 @@
     "t": "under"
    },
    "status": "won"
+  },
+  "ncaaf:401874320|No \u00b7 Iowa Hawkeyes wins by over 14.5 points": {
+   "away": "Iowa Hawkeyes",
+   "date": "2027-01-01",
+   "home": "Notre Dame Fighting Irish",
+   "label": "No \u00b7 Iowa Hawkeyes wins by over 14.5 points",
+   "league": "ncaaf",
+   "logged": "2027-01-01T00:02",
+   "match": "Iowa Hawkeyes at Notre Dame Fighting Irish",
+   "p": 0.941,
+   "p_model": 0.9351,
+   "spec": {
+    "line": 14.5,
+    "t": "nomargin",
+    "team": "Iowa Hawkeyes"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874320|Under 61.5 points": {
+   "away": "Iowa Hawkeyes",
+   "date": "2027-01-01",
+   "home": "Notre Dame Fighting Irish",
+   "label": "Under 61.5 points",
+   "league": "ncaaf",
+   "logged": "2027-01-01T00:02",
+   "match": "Iowa Hawkeyes at Notre Dame Fighting Irish",
+   "p": 0.8949,
+   "p_model": 0.8845,
+   "spec": {
+    "line": 61.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874321|Over 26.5 points": {
+   "away": "Texas Longhorns",
+   "date": "2027-01-01",
+   "home": "Wake Forest Demon Deacons",
+   "label": "Over 26.5 points",
+   "league": "ncaaf",
+   "logged": "2027-01-01T00:02",
+   "match": "Texas Longhorns at Wake Forest Demon Deacons",
+   "p": 0.8952,
+   "p_model": 0.8848,
+   "spec": {
+    "line": 26.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 10.5 points": {
+   "away": "BYU Cougars",
+   "date": "2027-01-01",
+   "home": "Georgia Bulldogs",
+   "label": "No \u00b7 BYU Cougars wins by over 10.5 points",
+   "league": "ncaaf",
+   "logged": "2027-01-01T00:02",
+   "match": "BYU Cougars at Georgia Bulldogs",
+   "p": 0.9592,
+   "p_model": 0.9551,
+   "spec": {
+    "line": 10.5,
+    "t": "nomargin",
+    "team": "BYU Cougars"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 7.5 points": {
+   "away": "BYU Cougars",
+   "date": "2027-01-01",
+   "home": "Georgia Bulldogs",
+   "label": "No \u00b7 BYU Cougars wins by over 7.5 points",
+   "league": "ncaaf",
+   "logged": "2027-01-01T00:02",
+   "match": "BYU Cougars at Georgia Bulldogs",
+   "p": 0.941,
+   "p_model": 0.9351,
+   "spec": {
+    "line": 7.5,
+    "t": "nomargin",
+    "team": "BYU Cougars"
+   },
+   "status": "open"
+  },
+  "ncaaf:401874342|Over 32.5 points": {
+   "away": "BYU Cougars",
+   "date": "2027-01-01",
+   "home": "Georgia Bulldogs",
+   "label": "Over 32.5 points",
+   "league": "ncaaf",
+   "logged": "2027-01-01T00:02",
+   "match": "BYU Cougars at Georgia Bulldogs",
+   "p": 0.8952,
+   "p_model": 0.8848,
+   "spec": {
+    "line": 32.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "ncaaf:401874396|No \u00b7 SMU Mustangs wins by over 10.5 points": {
    "away": "SMU Mustangs",
@@ -57766,6 +58381,119 @@
     "t": "under"
    },
    "status": "won"
+  },
+  "nhl:401893042|Over 2.5 goals": {
+   "away": "Florida Panthers",
+   "date": "2027-01-01",
+   "home": "Nashville Predators",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-01T00:02",
+   "match": "Florida Panthers at Nashville Predators",
+   "p": 0.9678,
+   "p_model": 0.963,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893043|No \u00b7 Chicago Blackhawks wins by over 2.5 goals": {
+   "away": "Boston Bruins",
+   "date": "2027-01-01",
+   "home": "Chicago Blackhawks",
+   "label": "No \u00b7 Chicago Blackhawks wins by over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-01T00:02",
+   "match": "Boston Bruins at Chicago Blackhawks",
+   "p": 0.9049,
+   "p_model": 0.8907,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Chicago Blackhawks"
+   },
+   "status": "open"
+  },
+  "nhl:401893043|Over 2.5 goals": {
+   "away": "Boston Bruins",
+   "date": "2027-01-01",
+   "home": "Chicago Blackhawks",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-01T00:02",
+   "match": "Boston Bruins at Chicago Blackhawks",
+   "p": 0.9692,
+   "p_model": 0.9646,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893044|Over 2.5 goals": {
+   "away": "New Jersey Devils",
+   "date": "2027-01-01",
+   "home": "Anaheim Ducks",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-01T00:02",
+   "match": "New Jersey Devils at Anaheim Ducks",
+   "p": 0.9785,
+   "p_model": 0.9753,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893045|Over 2.5 goals": {
+   "away": "Philadelphia Flyers",
+   "date": "2027-01-01",
+   "home": "San Jose Sharks",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-01T00:02",
+   "match": "Philadelphia Flyers at San Jose Sharks",
+   "p": 0.9693,
+   "p_model": 0.9647,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893046|Over 2.5 goals": {
+   "away": "Minnesota Wild",
+   "date": "2027-01-01",
+   "home": "Pittsburgh Penguins",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-01T00:02",
+   "match": "Minnesota Wild at Pittsburgh Penguins",
+   "p": 0.9731,
+   "p_model": 0.9691,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893046|Under 9.5 goals": {
+   "away": "Minnesota Wild",
+   "date": "2027-01-01",
+   "home": "Pittsburgh Penguins",
+   "label": "Under 9.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-01T00:02",
+   "match": "Minnesota Wild at Pittsburgh Penguins",
+   "p": 0.9046,
+   "p_model": 0.8904,
+   "spec": {
+    "line": 9.5,
+    "t": "under"
+   },
+   "status": "open"
   },
   "nor:401843366|No \u00b7 IK Start wins by over 3.5 goals": {
    "away": "Sandefjord",
@@ -97096,6 +97824,426 @@
    "n": 8,
    "prob": 0.4104,
    "status": "won"
+  },
+  "20270101:10:0": {
+   "fair": 1.52,
+   "legs": [
+    "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 10.5 points",
+    "epl:401879182|Under 5.5 goals",
+    "efl1:401879663|No \u00b7 Burnley wins by over 2.5 goals",
+    "efl1:401879665|No \u00b7 Birmingham City wins by over 3.5 goals",
+    "efl1:401880563|Under 5.5 goals",
+    "efl1:401879661|Over 0.5 goals",
+    "efl1:401880564|Under 5.5 goals",
+    "efl1:401879662|No \u00b7 Blackburn Rovers wins by over 2.5 goals",
+    "efl1:401879660|No \u00b7 Millwall wins by over 2.5 goals",
+    "aus:401892107|No \u00b7 Wellington Phoenix wins by over 3.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 10,
+   "prob": 0.6587,
+   "status": "open"
+  },
+  "20270101:10:1": {
+   "fair": 1.45,
+   "legs": [
+    "nhl:401893042|Over 2.5 goals",
+    "aus:401892108|Over 0.5 goals",
+    "nhl:401893043|Over 2.5 goals",
+    "nhl:401893045|Over 2.5 goals",
+    "nba:401910238|No \u00b7 Milwaukee Bucks wins by over 12.5 points",
+    "nba:401910239|No \u00b7 Dallas Mavericks wins by over 8.5 points",
+    "nba:401910235|No \u00b7 Washington Wizards wins by over 8.5 points",
+    "nba:401910237|No \u00b7 LA Clippers wins by over 12.5 points",
+    "efl1:401879657|Over 0.5 goals",
+    "nhl:401893046|Over 2.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 10,
+   "prob": 0.69,
+   "status": "open"
+  },
+  "20270101:10:2": {
+   "fair": 1.78,
+   "legs": [
+    "efl1:401879658|No \u00b7 Southampton wins by over 3.5 goals",
+    "efl1:401879664|Under 5.5 goals",
+    "efl1:401879659|No \u00b7 Norwich City wins by over 3.5 goals",
+    "nhl:401893044|Over 2.5 goals",
+    "ncaaf:401874320|No \u00b7 Iowa Hawkeyes wins by over 14.5 points",
+    "nba:401910236|No \u00b7 Orlando Magic wins by over 12.5 points",
+    "nba:401910240|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "ncaaf:401874321|Over 26.5 points",
+    "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 10.5 points",
+    "epl:401879182|Under 5.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 10,
+   "prob": 0.5624,
+   "status": "open"
+  },
+  "20270101:15:0": {
+   "fair": 1.78,
+   "legs": [
+    "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 10.5 points",
+    "epl:401879182|Under 5.5 goals",
+    "efl1:401879663|No \u00b7 Burnley wins by over 2.5 goals",
+    "efl1:401879665|No \u00b7 Birmingham City wins by over 3.5 goals",
+    "efl1:401880563|Under 5.5 goals",
+    "efl1:401879661|Over 0.5 goals",
+    "efl1:401880564|Under 5.5 goals",
+    "efl1:401879662|No \u00b7 Blackburn Rovers wins by over 2.5 goals",
+    "efl1:401879660|No \u00b7 Millwall wins by over 2.5 goals",
+    "aus:401892107|No \u00b7 Wellington Phoenix wins by over 3.5 goals",
+    "nhl:401893042|Over 2.5 goals",
+    "aus:401892108|Over 0.5 goals",
+    "nhl:401893043|Over 2.5 goals",
+    "nhl:401893045|Over 2.5 goals",
+    "nba:401910238|No \u00b7 Milwaukee Bucks wins by over 12.5 points"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 15,
+   "prob": 0.5633,
+   "status": "open"
+  },
+  "20270101:15:1": {
+   "fair": 2.2,
+   "legs": [
+    "nba:401910239|No \u00b7 Dallas Mavericks wins by over 8.5 points",
+    "nba:401910235|No \u00b7 Washington Wizards wins by over 8.5 points",
+    "nba:401910237|No \u00b7 LA Clippers wins by over 12.5 points",
+    "efl1:401879657|Over 0.5 goals",
+    "nhl:401893046|Over 2.5 goals",
+    "efl1:401879658|No \u00b7 Southampton wins by over 3.5 goals",
+    "efl1:401879664|Under 5.5 goals",
+    "efl1:401879659|No \u00b7 Norwich City wins by over 3.5 goals",
+    "nhl:401893044|Over 2.5 goals",
+    "ncaaf:401874320|No \u00b7 Iowa Hawkeyes wins by over 14.5 points",
+    "nba:401910236|No \u00b7 Orlando Magic wins by over 12.5 points",
+    "nba:401910240|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "ncaaf:401874321|Over 26.5 points",
+    "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 10.5 points",
+    "epl:401879182|Under 5.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 15,
+   "prob": 0.4537,
+   "status": "open"
+  },
+  "20270101:15:2": {
+   "fair": 1.77,
+   "legs": [
+    "efl1:401879663|No \u00b7 Burnley wins by over 2.5 goals",
+    "efl1:401879665|No \u00b7 Birmingham City wins by over 3.5 goals",
+    "efl1:401880563|Under 5.5 goals",
+    "efl1:401879661|Over 0.5 goals",
+    "efl1:401880564|Under 5.5 goals",
+    "efl1:401879662|No \u00b7 Blackburn Rovers wins by over 2.5 goals",
+    "efl1:401879660|No \u00b7 Millwall wins by over 2.5 goals",
+    "aus:401892107|No \u00b7 Wellington Phoenix wins by over 3.5 goals",
+    "nhl:401893042|Over 2.5 goals",
+    "aus:401892108|Over 0.5 goals",
+    "nhl:401893043|Over 2.5 goals",
+    "nhl:401893045|Over 2.5 goals",
+    "nba:401910238|No \u00b7 Milwaukee Bucks wins by over 12.5 points",
+    "nba:401910239|No \u00b7 Dallas Mavericks wins by over 8.5 points",
+    "nba:401910235|No \u00b7 Washington Wizards wins by over 8.5 points"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 15,
+   "prob": 0.5642,
+   "status": "open"
+  },
+  "20270101:20:0": {
+   "fair": 2.2,
+   "legs": [
+    "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 10.5 points",
+    "epl:401879182|Under 5.5 goals",
+    "efl1:401879663|No \u00b7 Burnley wins by over 2.5 goals",
+    "efl1:401879665|No \u00b7 Birmingham City wins by over 3.5 goals",
+    "efl1:401880563|Under 5.5 goals",
+    "efl1:401879661|Over 0.5 goals",
+    "efl1:401880564|Under 5.5 goals",
+    "efl1:401879662|No \u00b7 Blackburn Rovers wins by over 2.5 goals",
+    "efl1:401879660|No \u00b7 Millwall wins by over 2.5 goals",
+    "aus:401892107|No \u00b7 Wellington Phoenix wins by over 3.5 goals",
+    "nhl:401893042|Over 2.5 goals",
+    "aus:401892108|Over 0.5 goals",
+    "nhl:401893043|Over 2.5 goals",
+    "nhl:401893045|Over 2.5 goals",
+    "nba:401910238|No \u00b7 Milwaukee Bucks wins by over 12.5 points",
+    "nba:401910239|No \u00b7 Dallas Mavericks wins by over 8.5 points",
+    "nba:401910235|No \u00b7 Washington Wizards wins by over 8.5 points",
+    "nba:401910237|No \u00b7 LA Clippers wins by over 12.5 points",
+    "efl1:401879657|Over 0.5 goals",
+    "nhl:401893046|Over 2.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 20,
+   "prob": 0.4545,
+   "status": "open"
+  },
+  "20270101:20:1": {
+   "fair": 2.65,
+   "legs": [
+    "efl1:401879658|No \u00b7 Southampton wins by over 3.5 goals",
+    "efl1:401879664|Under 5.5 goals",
+    "efl1:401879659|No \u00b7 Norwich City wins by over 3.5 goals",
+    "nhl:401893044|Over 2.5 goals",
+    "ncaaf:401874320|No \u00b7 Iowa Hawkeyes wins by over 14.5 points",
+    "nba:401910236|No \u00b7 Orlando Magic wins by over 12.5 points",
+    "nba:401910240|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "ncaaf:401874321|Over 26.5 points",
+    "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 10.5 points",
+    "epl:401879182|Under 5.5 goals",
+    "efl1:401879663|No \u00b7 Burnley wins by over 2.5 goals",
+    "efl1:401879665|No \u00b7 Birmingham City wins by over 3.5 goals",
+    "efl1:401880563|Under 5.5 goals",
+    "efl1:401879661|Over 0.5 goals",
+    "efl1:401880564|Under 5.5 goals",
+    "efl1:401879662|No \u00b7 Blackburn Rovers wins by over 2.5 goals",
+    "efl1:401879660|No \u00b7 Millwall wins by over 2.5 goals",
+    "aus:401892107|No \u00b7 Wellington Phoenix wins by over 3.5 goals",
+    "nhl:401893042|Over 2.5 goals",
+    "aus:401892108|Over 0.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 20,
+   "prob": 0.3776,
+   "status": "open"
+  },
+  "20270101:20:2": {
+   "fair": 2.62,
+   "legs": [
+    "nhl:401893043|Over 2.5 goals",
+    "nhl:401893045|Over 2.5 goals",
+    "nba:401910238|No \u00b7 Milwaukee Bucks wins by over 12.5 points",
+    "nba:401910239|No \u00b7 Dallas Mavericks wins by over 8.5 points",
+    "nba:401910235|No \u00b7 Washington Wizards wins by over 8.5 points",
+    "nba:401910237|No \u00b7 LA Clippers wins by over 12.5 points",
+    "efl1:401879657|Over 0.5 goals",
+    "nhl:401893046|Over 2.5 goals",
+    "efl1:401879658|No \u00b7 Southampton wins by over 3.5 goals",
+    "efl1:401879664|Under 5.5 goals",
+    "efl1:401879659|No \u00b7 Norwich City wins by over 3.5 goals",
+    "nhl:401893044|Over 2.5 goals",
+    "ncaaf:401874320|No \u00b7 Iowa Hawkeyes wins by over 14.5 points",
+    "nba:401910236|No \u00b7 Orlando Magic wins by over 12.5 points",
+    "nba:401910240|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "ncaaf:401874321|Over 26.5 points",
+    "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 10.5 points",
+    "epl:401879182|Under 5.5 goals",
+    "efl1:401879663|No \u00b7 Burnley wins by over 2.5 goals",
+    "efl1:401879665|No \u00b7 Birmingham City wins by over 3.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 20,
+   "prob": 0.3811,
+   "status": "open"
+  },
+  "20270101:2:0": {
+   "fair": 1.24,
+   "legs": [
+    "nba:401910235|No \u00b7 Washington Wizards wins by over 4.5 points",
+    "nba:401910237|No \u00b7 LA Clippers wins by over 8.5 points"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 2,
+   "prob": 0.8097,
+   "status": "open"
+  },
+  "20270101:2:1": {
+   "fair": 1.23,
+   "legs": [
+    "efl1:401880563|Under 4.5 goals",
+    "efl1:401880564|No \u00b7 Wrexham wins by over 2.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 2,
+   "prob": 0.8128,
+   "status": "open"
+  },
+  "20270101:2:2": {
+   "fair": 1.23,
+   "legs": [
+    "nhl:401893046|Under 9.5 goals",
+    "ncaaf:401874342|Over 32.5 points"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 2,
+   "prob": 0.8098,
+   "status": "open"
+  },
+  "20270101:3:0": {
+   "fair": 1.37,
+   "legs": [
+    "nba:401910235|No \u00b7 Washington Wizards wins by over 4.5 points",
+    "nba:401910237|No \u00b7 LA Clippers wins by over 8.5 points",
+    "efl1:401880563|Under 4.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 3,
+   "prob": 0.7291,
+   "status": "open"
+  },
+  "20270101:3:1": {
+   "fair": 1.37,
+   "legs": [
+    "efl1:401880564|No \u00b7 Wrexham wins by over 2.5 goals",
+    "nhl:401893046|Under 9.5 goals",
+    "ncaaf:401874342|Over 32.5 points"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 3,
+   "prob": 0.7309,
+   "status": "open"
+  },
+  "20270101:3:2": {
+   "fair": 1.38,
+   "legs": [
+    "ncaaf:401874321|Over 26.5 points",
+    "nhl:401893043|No \u00b7 Chicago Blackhawks wins by over 2.5 goals",
+    "ncaaf:401874320|Under 61.5 points"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 3,
+   "prob": 0.725,
+   "status": "open"
+  },
+  "20270101:4:0": {
+   "fair": 1.28,
+   "legs": [
+    "efl1:401879658|No \u00b7 Cardiff City wins by over 2.5 goals",
+    "ncaaf:401874320|No \u00b7 Iowa Hawkeyes wins by over 14.5 points",
+    "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 7.5 points",
+    "nba:401910236|No \u00b7 Orlando Magic wins by over 12.5 points"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 4,
+   "prob": 0.7814,
+   "status": "open"
+  },
+  "20270101:4:1": {
+   "fair": 1.28,
+   "legs": [
+    "nba:401910238|No \u00b7 Milwaukee Bucks wins by over 8.5 points",
+    "nba:401910239|No \u00b7 Dallas Mavericks wins by over 4.5 points",
+    "nba:401910240|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "efl1:401879659|Over 0.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 4,
+   "prob": 0.78,
+   "status": "open"
+  },
+  "20270101:4:2": {
+   "fair": 1.25,
+   "legs": [
+    "efl1:401879664|Under 5.5 goals",
+    "efl1:401879663|Under 5.5 goals",
+    "efl1:401879660|Under 5.5 goals",
+    "aus:401892107|No \u00b7 Newcastle Jets wins by over 2.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 4,
+   "prob": 0.8019,
+   "status": "open"
+  },
+  "20270101:6:0": {
+   "fair": 1.27,
+   "legs": [
+    "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 10.5 points",
+    "epl:401879182|Under 5.5 goals",
+    "efl1:401879663|No \u00b7 Burnley wins by over 2.5 goals",
+    "efl1:401879665|No \u00b7 Birmingham City wins by over 3.5 goals",
+    "efl1:401880563|Under 5.5 goals",
+    "efl1:401879661|Over 0.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 6,
+   "prob": 0.7853,
+   "status": "open"
+  },
+  "20270101:6:1": {
+   "fair": 1.27,
+   "legs": [
+    "efl1:401880564|Under 5.5 goals",
+    "efl1:401879662|No \u00b7 Blackburn Rovers wins by over 2.5 goals",
+    "efl1:401879660|No \u00b7 Millwall wins by over 2.5 goals",
+    "aus:401892107|No \u00b7 Wellington Phoenix wins by over 3.5 goals",
+    "nhl:401893042|Over 2.5 goals",
+    "aus:401892108|Over 0.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 6,
+   "prob": 0.7864,
+   "status": "open"
+  },
+  "20270101:6:2": {
+   "fair": 1.25,
+   "legs": [
+    "nhl:401893043|Over 2.5 goals",
+    "nhl:401893045|Over 2.5 goals",
+    "nba:401910238|No \u00b7 Milwaukee Bucks wins by over 12.5 points",
+    "nba:401910239|No \u00b7 Dallas Mavericks wins by over 8.5 points",
+    "nba:401910235|No \u00b7 Washington Wizards wins by over 8.5 points",
+    "nba:401910237|No \u00b7 LA Clippers wins by over 12.5 points"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 6,
+   "prob": 0.7972,
+   "status": "open"
+  },
+  "20270101:8:0": {
+   "fair": 1.4,
+   "legs": [
+    "ncaaf:401874342|No \u00b7 BYU Cougars wins by over 10.5 points",
+    "epl:401879182|Under 5.5 goals",
+    "efl1:401879663|No \u00b7 Burnley wins by over 2.5 goals",
+    "efl1:401879665|No \u00b7 Birmingham City wins by over 3.5 goals",
+    "efl1:401880563|Under 5.5 goals",
+    "efl1:401879661|Over 0.5 goals",
+    "efl1:401880564|Under 5.5 goals",
+    "efl1:401879662|No \u00b7 Blackburn Rovers wins by over 2.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 8,
+   "prob": 0.7149,
+   "status": "open"
+  },
+  "20270101:8:1": {
+   "fair": 1.31,
+   "legs": [
+    "efl1:401879660|No \u00b7 Millwall wins by over 2.5 goals",
+    "aus:401892107|No \u00b7 Wellington Phoenix wins by over 3.5 goals",
+    "nhl:401893042|Over 2.5 goals",
+    "aus:401892108|Over 0.5 goals",
+    "nhl:401893043|Over 2.5 goals",
+    "nhl:401893045|Over 2.5 goals",
+    "nba:401910238|No \u00b7 Milwaukee Bucks wins by over 12.5 points",
+    "nba:401910239|No \u00b7 Dallas Mavericks wins by over 8.5 points"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 8,
+   "prob": 0.765,
+   "status": "open"
+  },
+  "20270101:8:2": {
+   "fair": 1.46,
+   "legs": [
+    "nba:401910235|No \u00b7 Washington Wizards wins by over 8.5 points",
+    "nba:401910237|No \u00b7 LA Clippers wins by over 12.5 points",
+    "efl1:401879657|Over 0.5 goals",
+    "nhl:401893046|Over 2.5 goals",
+    "efl1:401879658|No \u00b7 Southampton wins by over 3.5 goals",
+    "efl1:401879664|Under 5.5 goals",
+    "efl1:401879659|No \u00b7 Norwich City wins by over 3.5 goals",
+    "nhl:401893044|Over 2.5 goals"
+   ],
+   "logged": "2027-01-01T00:02",
+   "n": 8,
+   "prob": 0.6843,
+   "status": "open"
   }
  }
 }

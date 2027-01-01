@@ -39172,6 +39172,26 @@
    "target": 2.0,
    "venue": "FanDuel"
   },
+  "parlay|FanDuel|nba:401910239:away": {
+   "ev": 0.0392,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0388,
+     "fair": 0.1299,
+     "id": "nba:401910239",
+     "price": "+700",
+     "side": "away",
+     "spec": null,
+     "team": "Dallas Mavericks"
+    }
+   ],
+   "payout": 8.0,
+   "prob": 0.1299,
+   "seen": "2027-01-01T05:01:49+00:00",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
   "parlay|FanDuel|nba:401937098:away": {
    "ev": 0.0116,
    "kind": "parlay",
@@ -41349,6 +41369,23 @@
    "status": "lost",
    "team": "Kaizer Chiefs",
    "tip": "8:30 AM",
+   "venue": "FanDuel"
+  },
+  "sco:401878290|away|FanDuel": {
+   "dec": 2.9,
+   "ev": 0.2218,
+   "fair": 0.4213,
+   "fair_source": "DraftKings (Shin)",
+   "id": "sco:401878290",
+   "kind": "suspect",
+   "league": "sco",
+   "match": "DUN @ DUN",
+   "price": "+190",
+   "seen": "2027-01-01T05:01:49+00:00",
+   "side": "away",
+   "start": "2027-01-02T12:30Z",
+   "team": "Dundee United",
+   "tip": "7:30 AM",
    "venue": "FanDuel"
   },
   "sco:401878292|away|FanDuel": {
