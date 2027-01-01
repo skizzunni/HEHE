@@ -15674,6 +15674,62 @@
    "tip": "8:30 PM",
    "venue": "Kalshi"
   },
+  "nba:401910240|away|Kalshi": {
+   "dec": 1.3444,
+   "ev": 0.0324,
+   "fair": 0.768,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910240",
+   "kind": "value",
+   "league": "nba",
+   "match": "BOS @ UTAH",
+   "price": "-290",
+   "seen": "2027-01-01T19:10:12+00:00",
+   "side": "away",
+   "start": "2027-01-02T02:30Z",
+   "team": "Boston Celtics",
+   "tip": "9:30 PM",
+   "venue": "Kalshi"
+  },
+  "nba:401910240|home|FanDuel": {
+   "dec": 4.0,
+   "ev": 0.022,
+   "fair": 0.2555,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910240",
+   "kind": "value",
+   "league": "nba",
+   "match": "BOS @ UTAH",
+   "price": "+300",
+   "seen": "2027-01-01T19:10:12+00:00",
+   "side": "home",
+   "start": "2027-01-02T02:30Z",
+   "team": "Utah Jazz",
+   "tip": "9:30 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401910240|sure": {
+   "id": "nba:401910240",
+   "kind": "sure",
+   "league": "nba",
+   "legs": [
+    {
+     "price": "-290",
+     "stake_share": 0.7484,
+     "team": "Boston Celtics",
+     "venue": "Kalshi"
+    },
+    {
+     "price": "+300",
+     "stake_share": 0.2516,
+     "team": "Utah Jazz",
+     "venue": "FanDuel"
+    }
+   ],
+   "match": "BOS @ UTAH",
+   "profit": 0.0062,
+   "seen": "2027-01-01T19:10:12+00:00"
+  },
   "nba:401937079|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Atlanta Hawks\"}|Kalshi": {
    "dec": 2.0513,
    "dk": "-110",
@@ -39798,6 +39854,55 @@
    "prob": 0.1299,
    "seen": "2027-01-01T05:01:49+00:00",
    "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910240:home": {
+   "ev": 0.022,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.022,
+     "fair": 0.2555,
+     "id": "nba:401910240",
+     "price": "+300",
+     "side": "home",
+     "spec": null,
+     "team": "Utah Jazz"
+    }
+   ],
+   "payout": 4.0,
+   "prob": 0.2555,
+   "seen": "2027-01-01T19:10:12+00:00",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910240:home|ncaaf:401874342:away": {
+   "ev": 0.0624,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.022,
+     "fair": 0.2555,
+     "id": "nba:401910240",
+     "price": "+300",
+     "side": "home",
+     "spec": null,
+     "team": "Utah Jazz"
+    },
+    {
+     "ev": 0.0391,
+     "fair": 0.1155,
+     "id": "ncaaf:401874342",
+     "price": "+800",
+     "side": "away",
+     "spec": null,
+     "team": "BYU Cougars"
+    }
+   ],
+   "payout": 36.0,
+   "prob": 0.0295,
+   "seen": "2027-01-01T19:10:12+00:00",
+   "target": 10.0,
    "venue": "FanDuel"
   },
   "parlay|FanDuel|nba:401937098:away": {
