@@ -22775,32 +22775,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T00:54:09+00:00",
+      "checked_at": "2027-01-01T00:59:31+00:00",
       "conf": 83,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (6 listed)"
+       "what": "injury report checked (5 listed)"
       },
       "id": "nba:401910232",
       "league": "nba",
       "match": "LAL @ NO",
       "pick": "Los Angeles Lakers",
-      "price": "-610",
-      "price_at": "2027-01-01T00:53:49+00:00",
+      "price": "-640",
+      "price_at": "2027-01-01T00:59:10+00:00",
       "price_market": "moneyline",
       "price_ref": "35262254:0ML87839603_3",
-      "prob_at": "2027-01-01T00:53:49+00:00",
+      "prob_at": "2027-01-01T00:59:10+00:00",
       "rank": 1,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2027-01-01T01:00Z"
      },
      "dc": false,
-     "fp": "137e8ed1c951",
+     "fp": "b4fe7aa50d47",
      "gate": {
       "ok": true,
-      "what": "injury report checked (6 listed)"
+      "what": "injury report checked (5 listed)"
      },
      "id": "nba:401910232",
      "league": "nba",
@@ -22844,10 +22845,15 @@
        "event": "news",
        "t": "2027-01-01T00:28:38+00:00",
        "what": "injury report checked (6 listed)"
+      },
+      {
+       "event": "news",
+       "t": "2027-01-01T00:59:31+00:00",
+       "what": "injury report checked (5 listed)"
       }
      ],
      "match": "LAL @ NO",
-     "news_at": "2027-01-01T00:28:38+00:00",
+     "news_at": "2027-01-01T00:59:31+00:00",
      "pick": "Los Angeles Lakers",
      "price": "-660",
      "price_at": "2026-12-31T13:02:49+00:00",
@@ -22868,7 +22874,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T00:54:09+00:00",
+      "checked_at": "2027-01-01T00:59:31+00:00",
       "conf": 82,
       "dc": false,
       "gate": {
@@ -22879,11 +22885,11 @@
       "league": "nfl",
       "match": "BAL @ CIN",
       "pick": "Cincinnati Bengals",
-      "price": "-596",
-      "price_at": "2027-01-01T00:53:49+00:00",
+      "price": "-598",
+      "price_at": "2027-01-01T00:59:10+00:00",
       "price_market": "moneyline",
       "price_ref": "34118117:0ML84695550_1",
-      "prob_at": "2027-01-01T00:53:49+00:00",
+      "prob_at": "2027-01-01T00:59:10+00:00",
       "rank": 2,
       "ready": true,
       "side": "home",
@@ -23013,7 +23019,7 @@
     }
    ],
    "candidate_news": {
-    "nba": "2027-01-01T00:28:38+00:00",
+    "nba": "2027-01-01T00:59:31+00:00",
     "nfl": "2027-01-01T00:06:55+00:00"
    },
    "candidate_observations": {
@@ -23025,40 +23031,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T00:54:09+00:00",
+      "checked_at": "2027-01-01T00:59:31+00:00",
       "conf": 83,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (6 listed)"
+       "what": "injury report checked (5 listed)"
       },
       "id": "nba:401910232",
       "league": "nba",
       "match": "LAL @ NO",
       "pick": "Los Angeles Lakers",
-      "price": "-610",
-      "price_at": "2027-01-01T00:53:49+00:00",
+      "price": "-640",
+      "price_at": "2027-01-01T00:59:10+00:00",
       "price_market": "moneyline",
       "price_ref": "35262254:0ML87839603_3",
-      "prob_at": "2027-01-01T00:53:49+00:00",
+      "prob_at": "2027-01-01T00:59:10+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2027-01-01T01:00Z"
      },
      "dc": false,
-     "fp": "137e8ed1c951",
+     "fp": "b4fe7aa50d47",
      "gate": {
       "ok": true,
-      "what": "injury report checked (6 listed)"
+      "what": "injury report checked (5 listed)"
      },
      "id": "nba:401910232",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2027-01-01T00:59:31+00:00",
+       "what": "injury report checked (5 listed)"
+      }
+     ],
      "match": "LAL @ NO",
-     "news_at": "2027-01-01T00:28:38+00:00",
+     "news_at": "2027-01-01T00:59:31+00:00",
      "pick": "Los Angeles Lakers",
-     "price": "-610",
-     "price_at": "2027-01-01T00:53:49+00:00",
+     "price": "-640",
+     "price_at": "2027-01-01T00:59:10+00:00",
      "price_market": "moneyline",
      "price_ref": "35262254:0ML87839603_3",
      "side": "away",
@@ -23073,7 +23087,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T00:54:09+00:00",
+      "checked_at": "2027-01-01T00:59:31+00:00",
       "conf": 82,
       "dc": false,
       "gate": {
@@ -23084,11 +23098,11 @@
       "league": "nfl",
       "match": "BAL @ CIN",
       "pick": "Cincinnati Bengals",
-      "price": "-596",
-      "price_at": "2027-01-01T00:53:49+00:00",
+      "price": "-598",
+      "price_at": "2027-01-01T00:59:10+00:00",
       "price_market": "moneyline",
       "price_ref": "34118117:0ML84695550_1",
-      "prob_at": "2027-01-01T00:53:49+00:00",
+      "prob_at": "2027-01-01T00:59:10+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -23105,8 +23119,8 @@
      "match": "BAL @ CIN",
      "news_at": "2027-01-01T00:06:55+00:00",
      "pick": "Cincinnati Bengals",
-     "price": "-596",
-     "price_at": "2027-01-01T00:53:49+00:00",
+     "price": "-598",
+     "price_at": "2027-01-01T00:59:10+00:00",
      "price_market": "moneyline",
      "price_ref": "34118117:0ML84695550_1",
      "side": "home",
@@ -23114,9 +23128,11 @@
      "tip": "8:15 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nba"
+   ],
    "news": {
-    "nba": "2027-01-01T00:28:38+00:00",
+    "nba": "2027-01-01T00:59:31+00:00",
     "nfl": "2027-01-01T00:06:55+00:00"
    },
    "shadow": {
