@@ -107624,6 +107624,22 @@
   "price": "-1000",
   "status": "open"
  },
+ "nba:401910240|n:jaren jackson|Pts + Reb + Ast|10+": {
+  "aid": null,
+  "date": "2027-01-01",
+  "edge": 4.9,
+  "gid": "nba:401910240",
+  "imp": 0.9231,
+  "label": "Jaren Jackson Jr.: 10+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Reb + Ast",
+  "name": "Jaren Jackson Jr.",
+  "p": 0.8571,
+  "p_fair": 0.9682,
+  "price": "-1200",
+  "status": "open"
+ },
  "nba:401910240|n:keyonte george|Assists|6+": {
   "aid": null,
   "date": "2027-01-01",
@@ -201269,11 +201285,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Aleksander Barkov",
   "p": 0.8504,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nhl:401893042|n:filip forsberg|Shots on Goal|2+": {
   "aid": null,
@@ -201285,11 +201303,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Filip Forsberg",
   "p": 0.837,
   "p_fair": null,
   "price": "-850",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401893042|n:ryan oreilly|Shots on Goal|1+": {
   "aid": null,
@@ -201305,7 +201325,9 @@
   "p": 0.839,
   "p_fair": null,
   "price": "-870",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nhl:401893042|n:sam bennett|Shots on Goal|1+": {
   "aid": null,
@@ -201317,11 +201339,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Sam Bennett",
   "p": 0.8635,
   "p_fair": null,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893042|n:sam reinhart|Shots on Goal|2+": {
   "aid": null,
@@ -201333,11 +201357,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Sam Reinhart",
   "p": 0.7204,
   "p_fair": null,
   "price": "-335",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401893042|n:steven stamkos|Shots on Goal|1+": {
   "aid": null,
@@ -201348,11 +201374,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Steven Stamkos",
   "p": 0.8751,
   "price": "-2000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893043|n:anton frondell|Shots on Goal|1+": {
   "aid": null,
