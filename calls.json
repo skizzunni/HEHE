@@ -22775,7 +22775,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T00:01:43+00:00",
+      "checked_at": "2027-01-01T00:06:55+00:00",
       "conf": 81,
       "dc": false,
       "gate": {
@@ -22787,10 +22787,10 @@
       "match": "LAL @ NO",
       "pick": "Los Angeles Lakers",
       "price": "-524",
-      "price_at": "2027-01-01T00:01:23+00:00",
+      "price_at": "2027-01-01T00:06:33+00:00",
       "price_market": "moneyline",
       "price_ref": "35262254:0ML87839603_3",
-      "prob_at": "2027-01-01T00:01:23+00:00",
+      "prob_at": "2027-01-01T00:06:33+00:00",
       "rank": 1,
       "ready": true,
       "side": "away",
@@ -22863,7 +22863,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T00:01:43+00:00",
+      "checked_at": "2027-01-01T00:06:55+00:00",
       "conf": 82,
       "dc": false,
       "gate": {
@@ -22875,24 +22875,33 @@
       "match": "BAL @ CIN",
       "pick": "Cincinnati Bengals",
       "price": "-589",
-      "price_at": "2027-01-01T00:01:23+00:00",
+      "price_at": "2027-01-01T00:06:33+00:00",
       "price_market": "moneyline",
       "price_ref": "34118117:0ML84695550_1",
-      "prob_at": "2027-01-01T00:01:23+00:00",
+      "prob_at": "2027-01-01T00:06:33+00:00",
       "rank": 2,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2027-01-01T01:15Z"
      },
      "dc": false,
-     "fp": "1ecc9f9b0e56",
+     "fp": "3fea9b329035",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
      },
      "id": "nfl:401873156",
      "league": "nfl",
+     "log": [
+      {
+       "event": "news",
+       "t": "2027-01-01T00:06:55+00:00",
+       "what": "no lineup gate for this league"
+      }
+     ],
      "match": "BAL @ CIN",
+     "news_at": "2027-01-01T00:06:55+00:00",
      "pick": "Cincinnati Bengals",
      "price": "-630",
      "price_at": "2026-12-31T13:02:49+00:00",
@@ -23000,7 +23009,8 @@
     }
    ],
    "candidate_news": {
-    "nba": "2026-12-31T23:25:35+00:00"
+    "nba": "2026-12-31T23:25:35+00:00",
+    "nfl": "2027-01-01T00:06:55+00:00"
    },
    "candidate_observations": {
     "nba:401910232": {
@@ -23011,7 +23021,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T00:01:43+00:00",
+      "checked_at": "2027-01-01T00:06:55+00:00",
       "conf": 81,
       "dc": false,
       "gate": {
@@ -23023,10 +23033,10 @@
       "match": "LAL @ NO",
       "pick": "Los Angeles Lakers",
       "price": "-524",
-      "price_at": "2027-01-01T00:01:23+00:00",
+      "price_at": "2027-01-01T00:06:33+00:00",
       "price_market": "moneyline",
       "price_ref": "35262254:0ML87839603_3",
-      "prob_at": "2027-01-01T00:01:23+00:00",
+      "prob_at": "2027-01-01T00:06:33+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -23044,7 +23054,7 @@
      "news_at": "2026-12-31T23:25:35+00:00",
      "pick": "Los Angeles Lakers",
      "price": "-524",
-     "price_at": "2027-01-01T00:01:23+00:00",
+     "price_at": "2027-01-01T00:06:33+00:00",
      "price_market": "moneyline",
      "price_ref": "35262254:0ML87839603_3",
      "side": "away",
@@ -23059,7 +23069,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T00:01:43+00:00",
+      "checked_at": "2027-01-01T00:06:55+00:00",
       "conf": 82,
       "dc": false,
       "gate": {
@@ -23071,27 +23081,36 @@
       "match": "BAL @ CIN",
       "pick": "Cincinnati Bengals",
       "price": "-589",
-      "price_at": "2027-01-01T00:01:23+00:00",
+      "price_at": "2027-01-01T00:06:33+00:00",
       "price_market": "moneyline",
       "price_ref": "34118117:0ML84695550_1",
-      "prob_at": "2027-01-01T00:01:23+00:00",
+      "prob_at": "2027-01-01T00:06:33+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "home",
       "start": "2027-01-01T01:15Z"
      },
      "dc": false,
-     "fp": "1ecc9f9b0e56",
+     "fp": "3fea9b329035",
      "gate": {
       "ok": true,
       "what": "no lineup gate for this league"
      },
      "id": "nfl:401873156",
      "league": "nfl",
+     "log": [
+      {
+       "event": "news",
+       "t": "2027-01-01T00:06:55+00:00",
+       "what": "no lineup gate for this league"
+      }
+     ],
      "match": "BAL @ CIN",
+     "news_at": "2027-01-01T00:06:55+00:00",
      "pick": "Cincinnati Bengals",
      "price": "-589",
-     "price_at": "2027-01-01T00:01:23+00:00",
+     "price_at": "2027-01-01T00:06:33+00:00",
      "price_market": "moneyline",
      "price_ref": "34118117:0ML84695550_1",
      "side": "home",
@@ -23099,9 +23118,12 @@
      "tip": "8:15 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nfl"
+   ],
    "news": {
-    "nba": "2026-12-31T23:25:35+00:00"
+    "nba": "2026-12-31T23:25:35+00:00",
+    "nfl": "2027-01-01T00:06:55+00:00"
    },
    "shadow": {
     "pool": [
