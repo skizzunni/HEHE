@@ -35744,6 +35744,45 @@
    "tip": "3:30 PM",
    "venue": "Kalshi"
   },
+  "nhl:401893051|away|FanDuel": {
+   "dec": 4.1,
+   "ev": 0.0779,
+   "fair": 0.2629,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401893051",
+   "kind": "suspect",
+   "league": "nhl",
+   "match": "NSH @ CAR",
+   "price": "+310",
+   "seen": "2027-01-01T18:54:24+00:00",
+   "side": "away",
+   "start": "2027-01-03T00:00Z",
+   "team": "Nashville Predators",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401893051|sure": {
+   "id": "nhl:401893051",
+   "kind": "sure",
+   "league": "nhl",
+   "legs": [
+    {
+     "price": "+310",
+     "stake_share": 0.2446,
+     "team": "Nashville Predators",
+     "venue": "FanDuel"
+    },
+    {
+     "price": "-305",
+     "stake_share": 0.7554,
+     "team": "Carolina Hurricanes",
+     "venue": "DraftKings"
+    }
+   ],
+   "match": "NSH @ CAR",
+   "profit": 0.003,
+   "seen": "2027-01-01T18:54:24+00:00"
+  },
   "nhl:401893051|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Carolina Hurricanes\"}|Kalshi": {
    "dec": 1.8265,
    "dk": "-135",
@@ -35784,6 +35823,139 @@
    "team": "Columbus Blue Jackets",
    "tip": "7:00 PM",
    "venue": "Kalshi"
+  },
+  "nhl:401893052|{\"line\": 6.5, \"t\": \"over\"}|FanDuel": {
+   "dec": 2.06,
+   "dk": "-110",
+   "ev": 0.03,
+   "fair": 0.5,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893052",
+   "kind": "single",
+   "league": "nhl",
+   "market": "over",
+   "match": "BOS @ CBJ",
+   "price": "+106",
+   "seen": "2027-01-01T18:54:24+00:00",
+   "side": "{\"line\": 6.5, \"t\": \"over\"}",
+   "spec": {
+    "line": 6.5,
+    "t": "over"
+   },
+   "start": "2027-01-03T00:00Z",
+   "team": "over 6.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401893053|{\"line\": 6.5, \"t\": \"over\"}|FanDuel": {
+   "dec": 2.1,
+   "dk": "-110",
+   "ev": 0.05,
+   "fair": 0.5,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893053",
+   "kind": "single",
+   "league": "nhl",
+   "market": "over",
+   "match": "STL @ MIN",
+   "price": "+110",
+   "seen": "2027-01-01T18:54:24+00:00",
+   "side": "{\"line\": 6.5, \"t\": \"over\"}",
+   "spec": {
+    "line": 6.5,
+    "t": "over"
+   },
+   "start": "2027-01-03T00:00Z",
+   "team": "over 6.5",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401893055|home|FanDuel": {
+   "dec": 2.26,
+   "ev": 0.0119,
+   "fair": 0.4477,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nhl:401893055",
+   "kind": "value",
+   "league": "nhl",
+   "match": "TOR @ SJ",
+   "price": "+126",
+   "seen": "2027-01-01T18:54:24+00:00",
+   "side": "home",
+   "start": "2027-01-03T00:00Z",
+   "team": "San Jose Sharks",
+   "tip": "7:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401893056|{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Dallas Stars\"}|FanDuel": {
+   "dec": 1.9091,
+   "dk": "-125",
+   "ev": 0.0192,
+   "fair": 0.5339,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893056",
+   "kind": "single",
+   "league": "nhl",
+   "market": "spread",
+   "match": "CHI @ DAL",
+   "price": "-110",
+   "seen": "2027-01-01T18:54:24+00:00",
+   "side": "{\"line\": -1.5, \"t\": \"spread\", \"team\": \"Dallas Stars\"}",
+   "spec": {
+    "line": -1.5,
+    "t": "spread",
+    "team": "Dallas Stars"
+   },
+   "start": "2027-01-03T01:00Z",
+   "team": "Dallas Stars -1.5",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401893056|{\"line\": 5.5, \"t\": \"over\"}|FanDuel": {
+   "dec": 1.9524,
+   "dk": "-130",
+   "ev": 0.0631,
+   "fair": 0.5445,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893056",
+   "kind": "suspect",
+   "league": "nhl",
+   "market": "over",
+   "match": "CHI @ DAL",
+   "price": "-105",
+   "seen": "2027-01-01T18:54:24+00:00",
+   "side": "{\"line\": 5.5, \"t\": \"over\"}",
+   "spec": {
+    "line": 5.5,
+    "t": "over"
+   },
+   "start": "2027-01-03T01:00Z",
+   "team": "over 5.5",
+   "tip": "8:00 PM",
+   "venue": "FanDuel"
+  },
+  "nhl:401893058|{\"line\": 6.5, \"t\": \"under\"}|FanDuel": {
+   "dec": 1.9615,
+   "dk": "-118",
+   "ev": 0.0164,
+   "fair": 0.5182,
+   "fair_source": "DraftKings (Shin)",
+   "id": "nhl:401893058",
+   "kind": "single",
+   "league": "nhl",
+   "market": "under",
+   "match": "VAN @ UTA",
+   "price": "-104",
+   "seen": "2027-01-01T18:54:24+00:00",
+   "side": "{\"line\": 6.5, \"t\": \"under\"}",
+   "spec": {
+    "line": 6.5,
+    "t": "under"
+   },
+   "start": "2027-01-03T03:00Z",
+   "team": "under 6.5",
+   "tip": "10:00 PM",
+   "venue": "FanDuel"
   },
   "nor:401843366|away|FanDuel": {
    "dec": 3.0,
