@@ -15517,6 +15517,23 @@
    "profit": 0.004,
    "seen": "2027-01-01T04:01:36+00:00"
   },
+  "nba:401910236|away|FanDuel": {
+   "dec": 3.4,
+   "ev": 0.0265,
+   "fair": 0.3019,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910236",
+   "kind": "value",
+   "league": "nba",
+   "match": "ORL @ DET",
+   "price": "+240",
+   "seen": "2027-01-01T12:59:16+00:00",
+   "side": "away",
+   "start": "2027-01-02T00:30Z",
+   "team": "Orlando Magic",
+   "tip": "7:30 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910239|away|FanDuel": {
    "dec": 8.0,
    "ev": 0.0388,
@@ -39189,6 +39206,26 @@
    "payout": 7.1,
    "prob": 0.1442,
    "seen": "2027-01-01T05:22:20+00:00",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910236:away": {
+   "ev": 0.0265,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0265,
+     "fair": 0.3019,
+     "id": "nba:401910236",
+     "price": "+240",
+     "side": "away",
+     "spec": null,
+     "team": "Orlando Magic"
+    }
+   ],
+   "payout": 3.4,
+   "prob": 0.3019,
+   "seen": "2027-01-01T12:59:16+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
