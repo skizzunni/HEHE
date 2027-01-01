@@ -1559,6 +1559,23 @@
    "tip": "7:30 AM",
    "venue": "Kalshi"
   },
+  "ita:401875076|away|FanDuel": {
+   "dec": 5.9,
+   "ev": 0.028,
+   "fair": 0.1742,
+   "fair_source": "DraftKings (Shin)",
+   "id": "ita:401875076",
+   "kind": "single",
+   "league": "ita",
+   "match": "FRO @ ROMA",
+   "price": "+490",
+   "seen": "2027-01-01T14:53:40+00:00",
+   "side": "away",
+   "start": "2027-01-02T17:00Z",
+   "team": "Frosinone",
+   "tip": "12:00 PM",
+   "venue": "FanDuel"
+  },
   "jpn:401877522|away|FanDuel": {
    "dec": 5.4,
    "ev": 0.1295,
@@ -15532,6 +15549,23 @@
    "start": "2027-01-02T00:30Z",
    "team": "Orlando Magic",
    "tip": "7:30 PM",
+   "venue": "FanDuel"
+  },
+  "nba:401910238|home|FanDuel": {
+   "dec": 6.6,
+   "ev": 0.0237,
+   "fair": 0.1551,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910238",
+   "kind": "value",
+   "league": "nba",
+   "match": "PHI @ MIL",
+   "price": "+560",
+   "seen": "2027-01-01T14:53:40+00:00",
+   "side": "home",
+   "start": "2027-01-02T01:00Z",
+   "team": "Milwaukee Bucks",
+   "tip": "8:00 PM",
    "venue": "FanDuel"
   },
   "nba:401910239|away|FanDuel": {
@@ -39294,6 +39328,26 @@
    "payout": 3.4,
    "prob": 0.3019,
    "seen": "2027-01-01T12:59:16+00:00",
+   "target": 2.0,
+   "venue": "FanDuel"
+  },
+  "parlay|FanDuel|nba:401910238:home": {
+   "ev": 0.0237,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0237,
+     "fair": 0.1551,
+     "id": "nba:401910238",
+     "price": "+560",
+     "side": "home",
+     "spec": null,
+     "team": "Milwaukee Bucks"
+    }
+   ],
+   "payout": 6.6,
+   "prob": 0.1551,
+   "seen": "2027-01-01T14:53:40+00:00",
    "target": 2.0,
    "venue": "FanDuel"
   },
