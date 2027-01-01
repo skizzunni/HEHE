@@ -107211,6 +107211,22 @@
   "price": "-380",
   "status": "open"
  },
+ "nba:401910238|n:joel embiid|Pts + Reb + Ast|25+": {
+  "aid": null,
+  "date": "2027-01-01",
+  "edge": -3.3,
+  "gid": "nba:401910238",
+  "imp": 0.9167,
+  "label": "Joel Embiid: 25+ Pts + Reb + Ast",
+  "league": "nba",
+  "line": "25+",
+  "market": "Pts + Reb + Ast",
+  "name": "Joel Embiid",
+  "p": 0.8511,
+  "p_fair": 0.8863,
+  "price": "-1100",
+  "status": "open"
+ },
  "nba:401910238|n:joel embiid|Rebounds|6+": {
   "aid": null,
   "date": "2027-01-01",
@@ -201645,11 +201661,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Ivar Stenberg",
   "p": 0.8292,
   "p_fair": null,
   "price": "-780",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893045|n:matvei michkov|Shots on Goal|1+": {
   "aid": null,
@@ -201661,11 +201679,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Matvei Michkov",
   "p": 0.8315,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nhl:401893045|n:travis konecny|Shots on Goal|1+": {
   "aid": null,
@@ -201677,11 +201697,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Travis Konecny",
   "p": 0.8504,
   "p_fair": null,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893045|n:tyson foerster|Shots on Goal|1+": {
   "aid": null,
@@ -201693,11 +201715,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Tyson Foerster",
   "p": 0.8315,
   "p_fair": null,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nhl:401893045|n:will smith|Shots on Goal|1+": {
   "aid": null,
@@ -201708,11 +201732,13 @@
   "league": "nhl",
   "line": "1+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Will Smith",
   "p": 0.8751,
   "price": "-1500",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nhl:401893045|n:will smith|Shots on Goal|2+": {
   "aid": null,
@@ -201724,11 +201750,13 @@
   "league": "nhl",
   "line": "2+",
   "market": "Shots on Goal",
+  "matched": "name",
   "name": "Will Smith",
   "p": 0.6643,
   "p_fair": null,
   "price": "-245",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nhl:401893046|n:ben kindel|Shots on Goal|1+": {
   "aid": null,
