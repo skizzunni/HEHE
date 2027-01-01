@@ -23183,7 +23183,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T17:25:31+00:00",
+      "checked_at": "2027-01-01T17:30:41+00:00",
       "conf": 89,
       "dc": false,
       "gate": {
@@ -23195,10 +23195,10 @@
       "match": "BYU @ UGA",
       "pick": "Georgia Bulldogs",
       "price": "-950",
-      "price_at": "2027-01-01T17:25:12+00:00",
+      "price_at": "2027-01-01T17:30:18+00:00",
       "price_market": "moneyline",
       "price_ref": "35153455:0ML87583328_1",
-      "prob_at": "2027-01-01T17:25:12+00:00",
+      "prob_at": "2027-01-01T17:30:18+00:00",
       "rank": 1,
       "ready": true,
       "side": "home",
@@ -23233,7 +23233,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T17:25:31+00:00",
+      "checked_at": "2027-01-01T17:30:41+00:00",
       "conf": 85,
       "dc": false,
       "gate": {
@@ -23245,10 +23245,10 @@
       "match": "DAL @ HOU",
       "pick": "Houston Rockets",
       "price": "-750",
-      "price_at": "2027-01-01T17:25:12+00:00",
+      "price_at": "2027-01-01T17:30:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35271289:0ML87859494_1",
-      "prob_at": "2027-01-01T17:25:12+00:00",
+      "prob_at": "2027-01-01T17:30:19+00:00",
       "rank": 2,
       "ready": true,
       "side": "home",
@@ -23283,32 +23283,33 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T17:25:31+00:00",
+      "checked_at": "2027-01-01T17:30:41+00:00",
       "conf": 81,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (9 listed)"
+       "what": "injury report checked (10 listed)"
       },
       "id": "nba:401910235",
       "league": "nba",
       "match": "SA @ WSH",
       "pick": "San Antonio Spurs",
       "price": "-544",
-      "price_at": "2027-01-01T17:25:12+00:00",
+      "price_at": "2027-01-01T17:30:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35271285:0ML87859490_3",
-      "prob_at": "2027-01-01T17:25:12+00:00",
+      "prob_at": "2027-01-01T17:30:19+00:00",
       "rank": 3,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2027-01-01T22:00Z"
      },
      "dc": false,
-     "fp": "85c79eb42c7a",
+     "fp": "5809b055ee4a",
      "gate": {
       "ok": true,
-      "what": "injury report checked (9 listed)"
+      "what": "injury report checked (10 listed)"
      },
      "id": "nba:401910235",
      "league": "nba",
@@ -23319,9 +23320,15 @@
        "t": "2027-01-01T17:25:31+00:00",
        "to": 81,
        "why": "moved -3.8 pts since published"
+      },
+      {
+       "event": "news",
+       "t": "2027-01-01T17:30:41+00:00",
+       "what": "injury report checked (10 listed)"
       }
      ],
      "match": "SA @ WSH",
+     "news_at": "2027-01-01T17:30:41+00:00",
      "pick": "San Antonio Spurs",
      "price": "-740",
      "price_at": "2027-01-01T13:04:00+00:00",
@@ -23369,7 +23376,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T17:25:31+00:00",
+      "checked_at": "2027-01-01T17:30:41+00:00",
       "conf": 66,
       "dc": false,
       "gate": {
@@ -23381,10 +23388,10 @@
       "match": "MIN @ PIT",
       "pick": "Minnesota Wild",
       "price": "-218",
-      "price_at": "2027-01-01T17:25:11+00:00",
+      "price_at": "2027-01-01T17:30:18+00:00",
       "price_market": "moneyline",
       "price_ref": "35269762:0ML87856108_3",
-      "prob_at": "2027-01-01T17:25:11+00:00",
+      "prob_at": "2027-01-01T17:30:18+00:00",
       "rank": 5,
       "ready": false,
       "reason": "awaiting confirmed goalies (1 of 2)",
@@ -23392,7 +23399,7 @@
       "start": "2027-01-01T23:00Z"
      },
      "dc": false,
-     "fp": "d8049f6bb4d7",
+     "fp": "406c43b6dd95",
      "gate": {
       "ok": false,
       "what": "awaiting confirmed goalies (1 of 2)"
@@ -23439,10 +23446,15 @@
        "event": "news",
        "t": "2027-01-01T16:49:02+00:00",
        "what": "awaiting confirmed goalies (1 of 2)"
+      },
+      {
+       "event": "news",
+       "t": "2027-01-01T17:30:41+00:00",
+       "what": "awaiting confirmed goalies (1 of 2)"
       }
      ],
      "match": "MIN @ PIT",
-     "news_at": "2027-01-01T16:49:02+00:00",
+     "news_at": "2027-01-01T17:30:41+00:00",
      "pick": "Minnesota Wild",
      "price": "-218",
      "price_at": "2027-01-01T13:04:00+00:00",
@@ -23455,7 +23467,9 @@
      "tip": "6:00 PM"
     }
    ],
-   "candidate_news": {},
+   "candidate_news": {
+    "nba": "2027-01-01T17:30:41+00:00"
+   },
    "candidate_observations": {
     "epl:401879182": {
      "book": "FanDuel",
@@ -23465,7 +23479,7 @@
      "current": {
       "book": "FanDuel",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T17:25:31+00:00",
+      "checked_at": "2027-01-01T17:30:41+00:00",
       "conf": 79,
       "dc": true,
       "gate": {
@@ -23477,10 +23491,10 @@
       "match": "EVE @ LEE",
       "pick": "Leeds United or draw",
       "price": "-550",
-      "price_at": "2027-01-01T17:20:25+00:00",
+      "price_at": "2027-01-01T17:30:40+00:00",
       "price_market": "double_chance",
       "price_ref": "736.203975249:13469799",
-      "prob_at": "2027-01-01T17:25:12+00:00",
+      "prob_at": "2027-01-01T17:30:19+00:00",
       "rank": null,
       "ready": false,
       "reason": "awaiting confirmed XIs",
@@ -23498,7 +23512,7 @@
      "match": "EVE @ LEE",
      "pick": "Leeds United or draw",
      "price": "-550",
-     "price_at": "2027-01-01T17:20:25+00:00",
+     "price_at": "2027-01-01T17:30:40+00:00",
      "price_market": "double_chance",
      "price_ref": "736.203975249:13469799",
      "side": "home",
@@ -23513,39 +23527,48 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T17:25:31+00:00",
+      "checked_at": "2027-01-01T17:30:41+00:00",
       "conf": 81,
       "dc": false,
       "gate": {
        "ok": true,
-       "what": "injury report checked (9 listed)"
+       "what": "injury report checked (10 listed)"
       },
       "id": "nba:401910235",
       "league": "nba",
       "match": "SA @ WSH",
       "pick": "San Antonio Spurs",
       "price": "-544",
-      "price_at": "2027-01-01T17:25:12+00:00",
+      "price_at": "2027-01-01T17:30:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35271285:0ML87859490_3",
-      "prob_at": "2027-01-01T17:25:12+00:00",
+      "prob_at": "2027-01-01T17:30:19+00:00",
       "rank": null,
-      "ready": true,
+      "ready": false,
+      "reason": "awaiting this game's price after its lineup/news change",
       "side": "away",
       "start": "2027-01-01T22:00Z"
      },
      "dc": false,
-     "fp": "85c79eb42c7a",
+     "fp": "5809b055ee4a",
      "gate": {
       "ok": true,
-      "what": "injury report checked (9 listed)"
+      "what": "injury report checked (10 listed)"
      },
      "id": "nba:401910235",
      "league": "nba",
+     "log": [
+      {
+       "event": "news",
+       "t": "2027-01-01T17:30:41+00:00",
+       "what": "injury report checked (10 listed)"
+      }
+     ],
      "match": "SA @ WSH",
+     "news_at": "2027-01-01T17:30:41+00:00",
      "pick": "San Antonio Spurs",
      "price": "-544",
-     "price_at": "2027-01-01T17:25:12+00:00",
+     "price_at": "2027-01-01T17:30:19+00:00",
      "price_market": "moneyline",
      "price_ref": "35271285:0ML87859490_3",
      "side": "away",
@@ -23560,7 +23583,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T17:25:31+00:00",
+      "checked_at": "2027-01-01T17:30:41+00:00",
       "conf": 77,
       "dc": false,
       "gate": {
@@ -23572,10 +23595,10 @@
       "match": "LAC @ TOR",
       "pick": "Toronto Raptors",
       "price": "-405",
-      "price_at": "2027-01-01T17:25:12+00:00",
+      "price_at": "2027-01-01T17:30:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35271287:0ML87859492_1",
-      "prob_at": "2027-01-01T17:25:12+00:00",
+      "prob_at": "2027-01-01T17:30:19+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -23592,7 +23615,7 @@
      "match": "LAC @ TOR",
      "pick": "Toronto Raptors",
      "price": "-405",
-     "price_at": "2027-01-01T17:25:12+00:00",
+     "price_at": "2027-01-01T17:30:19+00:00",
      "price_market": "moneyline",
      "price_ref": "35271287:0ML87859492_1",
      "side": "home",
@@ -23607,7 +23630,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T17:25:31+00:00",
+      "checked_at": "2027-01-01T17:30:41+00:00",
       "conf": 84,
       "dc": false,
       "gate": {
@@ -23619,10 +23642,10 @@
       "match": "PHI @ MIL",
       "pick": "Philadelphia 76ers",
       "price": "-700",
-      "price_at": "2027-01-01T17:25:12+00:00",
+      "price_at": "2027-01-01T17:30:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35271288:0ML87859493_3",
-      "prob_at": "2027-01-01T17:25:12+00:00",
+      "prob_at": "2027-01-01T17:30:19+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -23639,7 +23662,7 @@
      "match": "PHI @ MIL",
      "pick": "Philadelphia 76ers",
      "price": "-700",
-     "price_at": "2027-01-01T17:25:12+00:00",
+     "price_at": "2027-01-01T17:30:19+00:00",
      "price_market": "moneyline",
      "price_ref": "35271288:0ML87859493_3",
      "side": "away",
@@ -23654,7 +23677,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T17:25:31+00:00",
+      "checked_at": "2027-01-01T17:30:41+00:00",
       "conf": 85,
       "dc": false,
       "gate": {
@@ -23666,10 +23689,10 @@
       "match": "DAL @ HOU",
       "pick": "Houston Rockets",
       "price": "-750",
-      "price_at": "2027-01-01T17:25:12+00:00",
+      "price_at": "2027-01-01T17:30:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35271289:0ML87859494_1",
-      "prob_at": "2027-01-01T17:25:12+00:00",
+      "prob_at": "2027-01-01T17:30:19+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -23686,7 +23709,7 @@
      "match": "DAL @ HOU",
      "pick": "Houston Rockets",
      "price": "-750",
-     "price_at": "2027-01-01T17:25:12+00:00",
+     "price_at": "2027-01-01T17:30:19+00:00",
      "price_market": "moneyline",
      "price_ref": "35271289:0ML87859494_1",
      "side": "home",
@@ -23701,7 +23724,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T17:25:31+00:00",
+      "checked_at": "2027-01-01T17:30:41+00:00",
       "conf": 76,
       "dc": false,
       "gate": {
@@ -23713,10 +23736,10 @@
       "match": "BOS @ UTAH",
       "pick": "Boston Celtics",
       "price": "-369",
-      "price_at": "2027-01-01T17:25:12+00:00",
+      "price_at": "2027-01-01T17:30:19+00:00",
       "price_market": "moneyline",
       "price_ref": "35271290:0ML87859495_3",
-      "prob_at": "2027-01-01T17:25:12+00:00",
+      "prob_at": "2027-01-01T17:30:19+00:00",
       "rank": null,
       "ready": true,
       "side": "away",
@@ -23733,7 +23756,7 @@
      "match": "BOS @ UTAH",
      "pick": "Boston Celtics",
      "price": "-369",
-     "price_at": "2027-01-01T17:25:12+00:00",
+     "price_at": "2027-01-01T17:30:19+00:00",
      "price_market": "moneyline",
      "price_ref": "35271290:0ML87859495_3",
      "side": "away",
@@ -23748,7 +23771,7 @@
      "current": {
       "book": "DraftKings",
       "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-01T17:25:31+00:00",
+      "checked_at": "2027-01-01T17:30:41+00:00",
       "conf": 89,
       "dc": false,
       "gate": {
@@ -23760,10 +23783,10 @@
       "match": "BYU @ UGA",
       "pick": "Georgia Bulldogs",
       "price": "-950",
-      "price_at": "2027-01-01T17:25:12+00:00",
+      "price_at": "2027-01-01T17:30:18+00:00",
       "price_market": "moneyline",
       "price_ref": "35153455:0ML87583328_1",
-      "prob_at": "2027-01-01T17:25:12+00:00",
+      "prob_at": "2027-01-01T17:30:18+00:00",
       "rank": null,
       "ready": true,
       "side": "home",
@@ -23780,7 +23803,7 @@
      "match": "BYU @ UGA",
      "pick": "Georgia Bulldogs",
      "price": "-950",
-     "price_at": "2027-01-01T17:25:12+00:00",
+     "price_at": "2027-01-01T17:30:18+00:00",
      "price_market": "moneyline",
      "price_ref": "35153455:0ML87583328_1",
      "side": "home",
@@ -23788,9 +23811,13 @@
      "tip": "4:00 PM"
     }
    },
-   "frozen": [],
+   "frozen": [
+    "nba",
+    "nhl"
+   ],
    "news": {
-    "nhl": "2027-01-01T16:49:02+00:00"
+    "nba": "2027-01-01T17:30:41+00:00",
+    "nhl": "2027-01-01T17:30:41+00:00"
    },
    "shadow": {
     "pool": [
