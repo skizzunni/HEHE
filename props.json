@@ -106203,11 +106203,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Collin Gillespie",
   "p": 0.8579,
   "p_fair": 0.9669,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 15.0
  },
  "nba:401910234|n:dejounte murray|Pts + Ast|10+": {
   "aid": null,
@@ -106219,11 +106221,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Dejounte Murray",
   "p": 0.8381,
   "p_fair": 0.912,
   "price": "-700",
-  "status": "open"
+  "status": "ungradable",
+  "void_why": "schema_error"
  },
  "nba:401910234|n:devin booker|Pts + Ast|25+": {
   "aid": null,
@@ -106235,11 +106239,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Devin Booker",
   "p": 0.8452,
   "p_fair": 0.8266,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 46.0
  },
  "nba:401910234|n:jalen brunson|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -106251,11 +106257,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Jalen Brunson",
   "p": 0.8449,
   "p_fair": 0.8821,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 32.0
  },
  "nba:401910234|n:jalen brunson|Threes Made|1+": {
   "aid": null,
@@ -106267,11 +106275,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Jalen Brunson",
   "p": 0.8523,
   "p_fair": 0.8867,
   "price": "-1200",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nba:401910234|n:josh hart|Assists|4+": {
   "aid": null,
@@ -106283,11 +106293,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Josh Hart",
   "p": 0.7797,
   "p_fair": 0.7807,
   "price": "-400",
-  "status": "open"
+  "status": "lost",
+  "value": 3.0
  },
  "nba:401910234|n:josh hart|Points|5+": {
   "aid": null,
@@ -106299,11 +106311,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Josh Hart",
   "p": 0.852,
   "p_fair": 0.9512,
   "price": "-970",
-  "status": "open"
+  "status": "won",
+  "value": 9.0
  },
  "nba:401910234|n:josh hart|Pts + Ast|10+": {
   "aid": null,
@@ -106315,11 +106329,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Josh Hart",
   "p": 0.8514,
   "p_fair": 0.9087,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 12.0
  },
  "nba:401910234|n:josh hart|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -106331,11 +106347,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Josh Hart",
   "p": 0.8579,
   "p_fair": 0.9353,
   "price": "-1200",
-  "status": "open"
+  "status": "lost",
+  "value": 14.0
  },
  "nba:401910234|n:mikal bridges|Points|5+": {
   "aid": null,
@@ -106346,11 +106364,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Mikal Bridges",
   "p": 0.8755,
   "price": "-8000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 15.0
  },
  "nba:401910234|n:miles bridges|Assists|2+": {
   "aid": null,
@@ -106362,11 +106382,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Miles Bridges",
   "p": 0.762,
   "p_fair": 0.7511,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910234|n:miles bridges|Points|10+": {
   "aid": null,
@@ -106378,11 +106400,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Miles Bridges",
   "p": 0.8511,
   "p_fair": 0.9029,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 12.0
  },
  "nba:401910234|n:miles bridges|Rebounds|4+": {
   "aid": null,
@@ -106394,11 +106418,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Miles Bridges",
   "p": 0.8536,
   "p_fair": 0.8856,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nba:401910234|n:og anunoby|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -106414,7 +106440,9 @@
   "p": 0.8519,
   "p_fair": 0.9289,
   "price": "-1100",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401937079|n:aaron wiggins|Pts + Ast|10+": {
   "aid": null,
@@ -142211,11 +142239,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Chase Brown",
   "p": 0.4154,
   "p_fair": null,
   "price": "-120",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873156|n:chase brown|Receptions|2+": {
   "aid": null,
@@ -142227,11 +142257,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Chase Brown",
   "p": 0.8478,
   "p_fair": 0.8486,
   "price": "-600",
-  "status": "open"
+  "status": "won",
+  "value": 5.0
  },
  "nfl:401873156|n:chase brown|Rushing Yards|20+": {
   "aid": null,
@@ -142243,11 +142275,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Chase Brown",
   "p": 0.8488,
   "p_fair": 0.8421,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 12.0
  },
  "nfl:401873156|n:derrick henry|Receptions|1+": {
   "aid": null,
@@ -142259,11 +142293,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Derrick Henry",
   "p": 0.7741,
   "p_fair": 0.7597,
   "price": "-360",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873156|n:derrick henry|Rushing Yards|20+": {
   "aid": null,
@@ -142275,11 +142311,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Derrick Henry",
   "p": 0.8488,
   "p_fair": 0.8465,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 109.0
  },
  "nfl:401873156|n:drew sample|Receptions|1+": {
   "aid": null,
@@ -142291,11 +142329,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Drew Sample",
   "p": 0.7831,
   "p_fair": 0.7848,
   "price": "-380",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nfl:401873156|n:jacoby brissett|Passing Yards|175+": {
   "aid": null,
@@ -142307,11 +142347,13 @@
   "league": "nfl",
   "line": "175+",
   "market": "Passing Yards",
+  "matched": "name",
   "name": "Jacoby Brissett",
   "p": 0.853,
   "p_fair": 0.8117,
   "price": "-650",
-  "status": "open"
+  "status": "won",
+  "value": 328.0
  },
  "nfl:401873156|n:jakobi lane|Receiving Yards|20+": {
   "aid": null,
@@ -142323,11 +142365,13 @@
   "league": "nfl",
   "line": "20+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Ja'Kobi Lane",
   "p": 0.8533,
   "p_fair": 0.8097,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 26.0
  },
  "nfl:401873156|n:jamarr chase|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -142339,11 +142383,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Ja'Marr Chase",
   "p": 0.4783,
   "p_fair": null,
   "price": "-160",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nfl:401873156|n:justice hill|Receiving Yards|5+": {
   "aid": null,
@@ -142355,11 +142401,13 @@
   "league": "nfl",
   "line": "5+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Justice Hill",
   "p": 0.8533,
   "p_fair": 0.8602,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 53.0
  },
  "nfl:401873156|n:mark andrews|Receiving Yards|10+": {
   "aid": null,
@@ -142371,11 +142419,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Mark Andrews",
   "p": 0.8462,
   "p_fair": 0.8251,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 12.0
  },
  "nfl:401873156|n:mark andrews|Receptions|2+": {
   "aid": null,
@@ -142387,11 +142437,13 @@
   "league": "nfl",
   "line": "2+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Mark Andrews",
   "p": 0.8478,
   "p_fair": 0.8399,
   "price": "-600",
-  "status": "open"
+  "status": "won",
+  "value": 2.0
  },
  "nfl:401873156|n:samaje perine|Receptions|1+": {
   "aid": null,
@@ -142403,11 +142455,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Receptions",
+  "matched": "name",
   "name": "Samaje Perine",
   "p": 0.7913,
   "p_fair": 0.7707,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 3.0
  },
  "nfl:401873156|n:samaje perine|Rushing Yards|10+": {
   "aid": null,
@@ -142419,11 +142473,13 @@
   "league": "nfl",
   "line": "10+",
   "market": "Rushing Yards",
+  "matched": "name",
   "name": "Samaje Perine",
   "p": 0.8488,
   "p_fair": 0.8873,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 22.0
  },
  "nfl:401873156|n:tee higgins|Anytime Touchdown Scorer|1+": {
   "aid": null,
@@ -142435,11 +142491,13 @@
   "league": "nfl",
   "line": "1+",
   "market": "Anytime Touchdown Scorer",
+  "matched": "name",
   "name": "Tee Higgins",
   "p": 0.4172,
   "p_fair": null,
   "price": "-115",
-  "status": "open"
+  "status": "lost",
+  "value": 0
  },
  "nfl:401873156|n:tee higgins|Receiving Yards|25+": {
   "aid": null,
@@ -142450,11 +142508,13 @@
   "league": "nfl",
   "line": "25+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Tee Higgins",
   "p": 0.8755,
   "price": "-1800",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 106.0
  },
  "nfl:401873156|n:zay flowers|Receiving Yards|40+": {
   "aid": null,
@@ -142466,11 +142526,13 @@
   "league": "nfl",
   "line": "40+",
   "market": "Receiving Yards",
+  "matched": "name",
   "name": "Zay Flowers",
   "p": 0.8462,
   "p_fair": 0.7552,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 120.0
  },
  "nhl:401891807|n:chris kreider|Shots on Goal|1+": {
   "aid": null,

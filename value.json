@@ -15478,6 +15478,23 @@
    "tip": "5:00 PM",
    "venue": "Kalshi"
   },
+  "nba:401910235|home|FanDuel": {
+   "dec": 7.1,
+   "ev": 0.016,
+   "fair": 0.1431,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910235",
+   "kind": "value",
+   "league": "nba",
+   "match": "SA @ WSH",
+   "price": "+610",
+   "seen": "2027-01-01T04:40:35+00:00",
+   "side": "home",
+   "start": "2027-01-01T22:00Z",
+   "team": "Washington Wizards",
+   "tip": "5:00 PM",
+   "venue": "FanDuel"
+  },
   "nba:401910235|sure": {
    "id": "nba:401910235",
    "kind": "sure",
@@ -25619,6 +25636,7 @@
    "seen": "2026-12-30T13:26:16+00:00",
    "side": "away",
    "start": "2027-01-01T01:15Z",
+   "status": "lost",
    "team": "Baltimore Ravens",
    "tip": "8:15 PM",
    "venue": "FanDuel"
@@ -25643,6 +25661,7 @@
     "team": "Baltimore Ravens"
    },
    "start": "2027-01-01T01:15Z",
+   "status": "won",
    "team": "Baltimore Ravens +10.5",
    "tip": "8:15 PM",
    "venue": "Kalshi"
@@ -40782,6 +40801,7 @@
    "payout": 6.3,
    "prob": 0.1661,
    "seen": "2026-12-31T12:47:46+00:00",
+   "status": "lost",
    "target": 2.0,
    "venue": "FanDuel"
   },
