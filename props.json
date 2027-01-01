@@ -105789,6 +105789,7 @@
   "p": 0.8417,
   "p_fair": 0.909,
   "price": "-850",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -105807,6 +105808,7 @@
   "p": 0.8579,
   "p_fair": 0.9478,
   "price": "-1200",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -105825,6 +105827,7 @@
   "p": 0.8507,
   "p_fair": 0.8849,
   "price": "-900",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -105933,6 +105936,7 @@
   "p": 0.8495,
   "p_fair": null,
   "price": "-950",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -105951,6 +105955,7 @@
   "p": 0.8593,
   "p_fair": 0.9022,
   "price": "-1000",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -105965,11 +105970,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Aday Mara",
   "p": 0.8498,
   "p_fair": 0.9227,
   "price": "-800",
-  "status": "open"
+  "status": "lost",
+  "value": 7.0
  },
  "nba:401910233|n:aday mara|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -105981,11 +105988,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Aday Mara",
   "p": 0.8519,
   "p_fair": 0.9399,
   "price": "-1100",
-  "status": "open"
+  "status": "lost",
+  "value": 14.0
  },
  "nba:401910233|n:bam adebayo|Pts + Ast|15+": {
   "aid": null,
@@ -105997,11 +106006,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Bam Adebayo",
   "p": 0.8514,
   "p_fair": 0.884,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 21.0
  },
  "nba:401910233|n:bam adebayo|Rebounds|6+": {
   "aid": null,
@@ -106013,11 +106024,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Bam Adebayo",
   "p": 0.8495,
   "p_fair": 0.885,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 6.0
  },
  "nba:401910233|n:giannis antetokounmpo|Assists|2+": {
   "aid": null,
@@ -106028,11 +106041,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Giannis Antetokounmpo",
   "p": 0.8755,
   "price": "-7000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "nba:401910233|n:giannis antetokounmpo|Rebounds|8+": {
   "aid": null,
@@ -106044,11 +106059,13 @@
   "league": "nba",
   "line": "8+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Giannis Antetokounmpo",
   "p": 0.8495,
   "p_fair": 0.9103,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 13.0
  },
  "nba:401910233|n:isaiah hartenstein|Points|5+": {
   "aid": null,
@@ -106060,11 +106077,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Isaiah Hartenstein",
   "p": 0.8503,
   "p_fair": 0.9507,
   "price": "-950",
-  "status": "open"
+  "status": "lost",
+  "value": 0.0
  },
  "nba:401910233|n:isaiah hartenstein|Reb + Ast|10+": {
   "aid": null,
@@ -106076,11 +106095,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Isaiah Hartenstein",
   "p": 0.8465,
   "p_fair": 0.836,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910233|n:jared mccain|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -106092,11 +106113,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Jared McCain",
   "p": 0.8519,
   "p_fair": 0.9345,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 33.0
  },
  "nba:401910233|n:klay thompson|Pts + Reb + Ast|10+": {
   "aid": null,
@@ -106108,11 +106131,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Klay Thompson",
   "p": 0.8449,
   "p_fair": 0.9632,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 11.0
  },
  "nba:401910233|n:pelle larsson|Points|5+": {
   "aid": null,
@@ -106124,11 +106149,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Pelle Larsson",
   "p": 0.8511,
   "p_fair": 0.9534,
   "price": "-950",
-  "status": "open"
+  "status": "won",
+  "value": 11.0
  },
  "nba:401910233|n:shai gilgeous alexander|Assists|4+": {
   "aid": null,
@@ -106140,11 +106167,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Shai Gilgeous-Alexander",
   "p": 0.852,
   "p_fair": 0.8418,
   "price": "-700",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910233|n:shai gilgeous alexander|Pts + Reb + Ast|30+": {
   "aid": null,
@@ -106156,11 +106185,13 @@
   "league": "nba",
   "line": "30+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Shai Gilgeous-Alexander",
   "p": 0.8519,
   "p_fair": 0.8726,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 49.0
  },
  "nba:401910234|n:collin gillespie|Pts + Reb + Ast|10+": {
   "aid": null,
