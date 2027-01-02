@@ -1234,6 +1234,39 @@
    },
    "status": "void"
   },
+  "aus:401892106|No \u00b7 Sydney FC wins by over 3.5 goals": {
+   "away": "Brisbane Roar FC",
+   "date": "2027-01-02",
+   "home": "Sydney FC",
+   "label": "No \u00b7 Sydney FC wins by over 3.5 goals",
+   "league": "aus",
+   "logged": "2027-01-02T00:05",
+   "match": "Brisbane Roar FC at Sydney FC",
+   "p": 0.9515,
+   "p_model": 0.9505,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Sydney FC"
+   },
+   "status": "open"
+  },
+  "aus:401892106|Over 0.5 goals": {
+   "away": "Brisbane Roar FC",
+   "date": "2027-01-02",
+   "home": "Sydney FC",
+   "label": "Over 0.5 goals",
+   "league": "aus",
+   "logged": "2027-01-02T00:05",
+   "match": "Brisbane Roar FC at Sydney FC",
+   "p": 0.9393,
+   "p_model": 0.938,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "aus:401892107|No \u00b7 Newcastle Jets wins by over 2.5 goals": {
    "away": "Newcastle Jets",
    "date": "2027-01-01",
@@ -11348,6 +11381,38 @@
    },
    "status": "won"
   },
+  "efl2:401880016|Over 0.5 goals": {
+   "away": "Burton Albion",
+   "date": "2027-01-02",
+   "home": "Stockport County",
+   "label": "Over 0.5 goals",
+   "league": "efl2",
+   "logged": "2027-01-02T00:05",
+   "match": "Burton Albion at Stockport County",
+   "p": 0.9583,
+   "p_model": 0.9574,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "efl2:401880016|Under 5.5 goals": {
+   "away": "Burton Albion",
+   "date": "2027-01-02",
+   "home": "Stockport County",
+   "label": "Under 5.5 goals",
+   "league": "efl2",
+   "logged": "2027-01-02T00:05",
+   "match": "Burton Albion at Stockport County",
+   "p": 0.9015,
+   "p_model": 0.8995,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
   "efl2:401880044|Over 0.5 goals": {
    "away": "Bromley",
    "date": "2026-12-26",
@@ -12325,6 +12390,55 @@
    },
    "status": "won"
   },
+  "epl:401878728|No \u00b7 Brighton & Hove Albion wins by over 3.5 goals": {
+   "away": "Manchester United",
+   "date": "2027-01-02",
+   "home": "Brighton & Hove Albion",
+   "label": "No \u00b7 Brighton & Hove Albion wins by over 3.5 goals",
+   "league": "epl",
+   "logged": "2027-01-02T00:05",
+   "match": "Manchester United at Brighton & Hove Albion",
+   "p": 0.9404,
+   "p_model": 0.9392,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Brighton & Hove Albion"
+   },
+   "status": "open"
+  },
+  "epl:401878728|Over 0.5 goals": {
+   "away": "Manchester United",
+   "date": "2027-01-02",
+   "home": "Brighton & Hove Albion",
+   "label": "Over 0.5 goals",
+   "league": "epl",
+   "logged": "2027-01-02T00:05",
+   "match": "Manchester United at Brighton & Hove Albion",
+   "p": 0.9636,
+   "p_model": 0.9629,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "epl:401878729|Over 0.5 goals": {
+   "away": "Aston Villa",
+   "date": "2027-01-02",
+   "home": "AFC Bournemouth",
+   "label": "Over 0.5 goals",
+   "league": "epl",
+   "logged": "2027-01-02T00:05",
+   "match": "Aston Villa at AFC Bournemouth",
+   "p": 0.955,
+   "p_model": 0.9541,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "epl:401878730|No \u00b7 Brentford wins by over 3.5 goals": {
    "away": "Brentford",
    "date": "2026-12-30",
@@ -13215,6 +13329,71 @@
    },
    "status": "won"
   },
+  "epl:401879178|No \u00b7 Sunderland wins by over 3.5 goals": {
+   "away": "Hull City",
+   "date": "2027-01-02",
+   "home": "Sunderland",
+   "label": "No \u00b7 Sunderland wins by over 3.5 goals",
+   "league": "epl",
+   "logged": "2027-01-02T00:05",
+   "match": "Hull City at Sunderland",
+   "p": 0.978,
+   "p_model": 0.9776,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Sunderland"
+   },
+   "status": "open"
+  },
+  "epl:401879178|Under 4.5 goals": {
+   "away": "Hull City",
+   "date": "2027-01-02",
+   "home": "Sunderland",
+   "label": "Under 4.5 goals",
+   "league": "epl",
+   "logged": "2027-01-02T00:05",
+   "match": "Hull City at Sunderland",
+   "p": 0.9391,
+   "p_model": 0.9379,
+   "spec": {
+    "line": 4.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "epl:401879179|Under 5.5 goals": {
+   "away": "Fulham",
+   "date": "2027-01-02",
+   "home": "Nottingham Forest",
+   "label": "Under 5.5 goals",
+   "league": "epl",
+   "logged": "2027-01-02T00:05",
+   "match": "Fulham at Nottingham Forest",
+   "p": 0.9563,
+   "p_model": 0.9554,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "epl:401879181|Over 0.5 goals": {
+   "away": "Coventry City",
+   "date": "2027-01-02",
+   "home": "Liverpool",
+   "label": "Over 0.5 goals",
+   "league": "epl",
+   "logged": "2027-01-02T00:05",
+   "match": "Coventry City at Liverpool",
+   "p": 0.9759,
+   "p_model": 0.9754,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "epl:401879182|Under 5.5 goals": {
    "away": "Everton",
    "date": "2027-01-01",
@@ -13231,6 +13410,38 @@
     "t": "under"
    },
    "status": "won"
+  },
+  "epl:401879184|Over 0.5 goals": {
+   "away": "Crystal Palace",
+   "date": "2027-01-02",
+   "home": "Brentford",
+   "label": "Over 0.5 goals",
+   "league": "epl",
+   "logged": "2027-01-02T00:05",
+   "match": "Crystal Palace at Brentford",
+   "p": 0.955,
+   "p_model": 0.9541,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "epl:401879185|Over 0.5 goals": {
+   "away": "Ipswich Town",
+   "date": "2027-01-02",
+   "home": "Arsenal",
+   "label": "Over 0.5 goals",
+   "league": "epl",
+   "logged": "2027-01-02T00:05",
+   "match": "Ipswich Town at Arsenal",
+   "p": 0.9687,
+   "p_model": 0.9681,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "epl:401879186|No \u00b7 Tottenham Hotspur wins by over 2.5 goals": {
    "away": "Brighton & Hove Albion",
@@ -14863,6 +15074,87 @@
     "team": "Burgos"
    },
    "status": "won"
+  },
+  "esp:401882748|Over 0.5 goals": {
+   "away": "Osasuna",
+   "date": "2027-01-02",
+   "home": "Real Sociedad",
+   "label": "Over 0.5 goals",
+   "league": "esp",
+   "logged": "2027-01-02T00:05",
+   "match": "Osasuna at Real Sociedad",
+   "p": 0.9559,
+   "p_model": 0.955,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "esp:401882750|No \u00b7 Atl\u00e9tico Madrid wins by over 3.5 goals": {
+   "away": "Atl\u00e9tico Madrid",
+   "date": "2027-01-02",
+   "home": "Rayo Vallecano",
+   "label": "No \u00b7 Atl\u00e9tico Madrid wins by over 3.5 goals",
+   "league": "esp",
+   "logged": "2027-01-02T00:05",
+   "match": "Atl\u00e9tico Madrid at Rayo Vallecano",
+   "p": 0.9391,
+   "p_model": 0.9378,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "Atl\u00e9tico Madrid"
+   },
+   "status": "open"
+  },
+  "esp:401882750|Over 0.5 goals": {
+   "away": "Atl\u00e9tico Madrid",
+   "date": "2027-01-02",
+   "home": "Rayo Vallecano",
+   "label": "Over 0.5 goals",
+   "league": "esp",
+   "logged": "2027-01-02T00:05",
+   "match": "Atl\u00e9tico Madrid at Rayo Vallecano",
+   "p": 0.9426,
+   "p_model": 0.9414,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "esp:401882753|Under 5.5 goals": {
+   "away": "Valencia",
+   "date": "2027-01-02",
+   "home": "Levante",
+   "label": "Under 5.5 goals",
+   "league": "esp",
+   "logged": "2027-01-02T00:05",
+   "match": "Valencia at Levante",
+   "p": 0.96,
+   "p_model": 0.9592,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "esp:401882754|Over 0.5 goals": {
+   "away": "Barcelona",
+   "date": "2027-01-02",
+   "home": "Espanyol",
+   "label": "Over 0.5 goals",
+   "league": "esp",
+   "logged": "2027-01-02T00:05",
+   "match": "Barcelona at Espanyol",
+   "p": 0.9818,
+   "p_model": 0.9815,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "esp:401882757|Under 5.5 goals": {
    "away": "Espanyol",
@@ -16741,6 +17033,121 @@
     "t": "over"
    },
    "status": "won"
+  },
+  "fra:401876360|No \u00b7 Troyes wins by over 2.5 goals": {
+   "away": "Stade Rennais",
+   "date": "2027-01-02",
+   "home": "Troyes",
+   "label": "No \u00b7 Troyes wins by over 2.5 goals",
+   "league": "fra",
+   "logged": "2027-01-02T00:05",
+   "match": "Stade Rennais at Troyes",
+   "p": 0.9612,
+   "p_model": 0.9604,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Troyes"
+   },
+   "status": "open"
+  },
+  "fra:401876360|Under 5.5 goals": {
+   "away": "Stade Rennais",
+   "date": "2027-01-02",
+   "home": "Troyes",
+   "label": "Under 5.5 goals",
+   "league": "fra",
+   "logged": "2027-01-02T00:05",
+   "match": "Stade Rennais at Troyes",
+   "p": 0.9008,
+   "p_model": 0.8988,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "fra:401876361|Over 0.5 goals": {
+   "away": "Angers",
+   "date": "2027-01-02",
+   "home": "Toulouse",
+   "label": "Over 0.5 goals",
+   "league": "fra",
+   "logged": "2027-01-02T00:05",
+   "match": "Angers at Toulouse",
+   "p": 0.9506,
+   "p_model": 0.9496,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "fra:401876363|No \u00b7 AS Monaco wins by over 3.5 goals": {
+   "away": "Nice",
+   "date": "2027-01-02",
+   "home": "AS Monaco",
+   "label": "No \u00b7 AS Monaco wins by over 3.5 goals",
+   "league": "fra",
+   "logged": "2027-01-02T00:05",
+   "match": "Nice at AS Monaco",
+   "p": 0.9593,
+   "p_model": 0.9585,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "AS Monaco"
+   },
+   "status": "open"
+  },
+  "fra:401876364|Under 5.5 goals": {
+   "away": "AJ Auxerre",
+   "date": "2027-01-02",
+   "home": "Lorient",
+   "label": "Under 5.5 goals",
+   "league": "fra",
+   "logged": "2027-01-02T00:05",
+   "match": "AJ Auxerre at Lorient",
+   "p": 0.9576,
+   "p_model": 0.9567,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
+  "fra:401876367|No \u00b7 Brest wins by over 2.5 goals": {
+   "away": "Marseille",
+   "date": "2027-01-02",
+   "home": "Brest",
+   "label": "No \u00b7 Brest wins by over 2.5 goals",
+   "league": "fra",
+   "logged": "2027-01-02T00:05",
+   "match": "Marseille at Brest",
+   "p": 0.944,
+   "p_model": 0.9428,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Brest"
+   },
+   "status": "open"
+  },
+  "fra:401876367|Over 0.5 goals": {
+   "away": "Marseille",
+   "date": "2027-01-02",
+   "home": "Brest",
+   "label": "Over 0.5 goals",
+   "league": "fra",
+   "logged": "2027-01-02T00:05",
+   "match": "Marseille at Brest",
+   "p": 0.9477,
+   "p_model": 0.9467,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "fra:401876368|No \u00b7 Marseille wins by over 2.5 goals": {
    "away": "Marseille",
@@ -22934,6 +23341,39 @@
    },
    "status": "won"
   },
+  "ita:401874986|No \u00b7 AC Milan wins by over 3.5 goals": {
+   "away": "AC Milan",
+   "date": "2027-01-02",
+   "home": "Monza",
+   "label": "No \u00b7 AC Milan wins by over 3.5 goals",
+   "league": "ita",
+   "logged": "2027-01-02T00:05",
+   "match": "AC Milan at Monza",
+   "p": 0.9571,
+   "p_model": 0.9563,
+   "spec": {
+    "line": 3.5,
+    "t": "nomargin",
+    "team": "AC Milan"
+   },
+   "status": "open"
+  },
+  "ita:401874986|Under 5.5 goals": {
+   "away": "AC Milan",
+   "date": "2027-01-02",
+   "home": "Monza",
+   "label": "Under 5.5 goals",
+   "league": "ita",
+   "logged": "2027-01-02T00:05",
+   "match": "AC Milan at Monza",
+   "p": 0.9393,
+   "p_model": 0.9381,
+   "spec": {
+    "line": 5.5,
+    "t": "under"
+   },
+   "status": "open"
+  },
   "ita:401874988|Under 5.5 goals": {
    "away": "Juventus",
    "date": "2026-10-28",
@@ -23264,6 +23704,23 @@
    },
    "status": "won"
   },
+  "ita:401875014|No \u00b7 Fiorentina wins by over 2.5 goals": {
+   "away": "Lazio",
+   "date": "2027-01-02",
+   "home": "Fiorentina",
+   "label": "No \u00b7 Fiorentina wins by over 2.5 goals",
+   "league": "ita",
+   "logged": "2027-01-02T00:05",
+   "match": "Lazio at Fiorentina",
+   "p": 0.9618,
+   "p_model": 0.961,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Fiorentina"
+   },
+   "status": "open"
+  },
   "ita:401875016|No \u00b7 Frosinone wins by over 2.5 goals": {
    "away": "Lazio",
    "date": "2026-12-18",
@@ -23475,6 +23932,23 @@
    },
    "status": "won"
   },
+  "ita:401875042|No \u00b7 Venezia wins by over 2.5 goals": {
+   "away": "Venezia",
+   "date": "2027-01-02",
+   "home": "Torino",
+   "label": "No \u00b7 Venezia wins by over 2.5 goals",
+   "league": "ita",
+   "logged": "2027-01-02T00:05",
+   "match": "Venezia at Torino",
+   "p": 0.961,
+   "p_model": 0.9602,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Venezia"
+   },
+   "status": "open"
+  },
   "ita:401875044|No \u00b7 AC Milan wins by over 2.5 goals": {
    "away": "Como",
    "date": "2026-12-19",
@@ -23598,6 +24072,23 @@
    },
    "status": "won"
   },
+  "ita:401875057|No \u00b7 Genoa wins by over 2.5 goals": {
+   "away": "Genoa",
+   "date": "2027-01-02",
+   "home": "Cagliari",
+   "label": "No \u00b7 Genoa wins by over 2.5 goals",
+   "league": "ita",
+   "logged": "2027-01-02T00:05",
+   "match": "Genoa at Cagliari",
+   "p": 0.9571,
+   "p_model": 0.9563,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Genoa"
+   },
+   "status": "open"
+  },
   "ita:401875067|Over 0.5 goals": {
    "away": "Torino",
    "date": "2026-11-21",
@@ -23614,6 +24105,39 @@
     "t": "over"
    },
    "status": "won"
+  },
+  "ita:401875076|No \u00b7 Frosinone wins by over 2.5 goals": {
+   "away": "Frosinone",
+   "date": "2027-01-02",
+   "home": "AS Roma",
+   "label": "No \u00b7 Frosinone wins by over 2.5 goals",
+   "league": "ita",
+   "logged": "2027-01-02T00:05",
+   "match": "Frosinone at AS Roma",
+   "p": 0.9729,
+   "p_model": 0.9723,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Frosinone"
+   },
+   "status": "open"
+  },
+  "ita:401875076|Over 1.5 goals": {
+   "away": "Frosinone",
+   "date": "2027-01-02",
+   "home": "AS Roma",
+   "label": "Over 1.5 goals",
+   "league": "ita",
+   "logged": "2027-01-02T00:05",
+   "match": "Frosinone at AS Roma",
+   "p": 0.9383,
+   "p_model": 0.937,
+   "spec": {
+    "line": 1.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "ita:401875107|No \u00b7 Fiorentina wins by over 3.5 goals": {
    "away": "Cagliari",
@@ -25354,6 +25878,22 @@
     "team": "Al Taawoun"
    },
    "status": "won"
+  },
+  "ksa:401900839|Over 0.5 goals": {
+   "away": "Al Khaleej",
+   "date": "2027-01-02",
+   "home": "Al Qadsiah",
+   "label": "Over 0.5 goals",
+   "league": "ksa",
+   "logged": "2027-01-02T00:05",
+   "match": "Al Khaleej at Al Qadsiah",
+   "p": 0.9772,
+   "p_model": 0.9768,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "ksa:401900850|Over 0.5 goals": {
    "away": "Abha",
@@ -36132,6 +36672,125 @@
    },
    "status": "won"
   },
+  "nba:401910242|No \u00b7 New York Knicks wins by over 12.5 points": {
+   "away": "New York Knicks",
+   "date": "2027-01-02",
+   "home": "Denver Nuggets",
+   "label": "No \u00b7 New York Knicks wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2027-01-02T00:05",
+   "match": "New York Knicks at Denver Nuggets",
+   "p": 0.8982,
+   "p_model": 0.9217,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "New York Knicks"
+   },
+   "status": "open"
+  },
+  "nba:401910246|No \u00b7 Chicago Bulls wins by over 12.5 points": {
+   "away": "Los Angeles Lakers",
+   "date": "2027-01-02",
+   "home": "Chicago Bulls",
+   "label": "No \u00b7 Chicago Bulls wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2027-01-02T00:05",
+   "match": "Los Angeles Lakers at Chicago Bulls",
+   "p": 0.9379,
+   "p_model": 0.9522,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Chicago Bulls"
+   },
+   "status": "open"
+  },
+  "nba:401910247|No \u00b7 Utah Jazz wins by over 12.5 points": {
+   "away": "Utah Jazz",
+   "date": "2027-01-02",
+   "home": "Oklahoma City Thunder",
+   "label": "No \u00b7 Utah Jazz wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2027-01-02T00:05",
+   "match": "Utah Jazz at Oklahoma City Thunder",
+   "p": 0.9704,
+   "p_model": 0.9772,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Utah Jazz"
+   },
+   "status": "open"
+  },
+  "nba:401910247|No \u00b7 Utah Jazz wins by over 8.5 points": {
+   "away": "Utah Jazz",
+   "date": "2027-01-02",
+   "home": "Oklahoma City Thunder",
+   "label": "No \u00b7 Utah Jazz wins by over 8.5 points",
+   "league": "nba",
+   "logged": "2027-01-02T00:05",
+   "match": "Utah Jazz at Oklahoma City Thunder",
+   "p": 0.9379,
+   "p_model": 0.9522,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "Utah Jazz"
+   },
+   "status": "open"
+  },
+  "nba:401910248|No \u00b7 Brooklyn Nets wins by over 12.5 points": {
+   "away": "Brooklyn Nets",
+   "date": "2027-01-02",
+   "home": "Golden State Warriors",
+   "label": "No \u00b7 Brooklyn Nets wins by over 12.5 points",
+   "league": "nba",
+   "logged": "2027-01-02T00:05",
+   "match": "Brooklyn Nets at Golden State Warriors",
+   "p": 0.9479,
+   "p_model": 0.9599,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Brooklyn Nets"
+   },
+   "status": "open"
+  },
+  "nba:401910248|No \u00b7 Brooklyn Nets wins by over 8.5 points": {
+   "away": "Brooklyn Nets",
+   "date": "2027-01-02",
+   "home": "Golden State Warriors",
+   "label": "No \u00b7 Brooklyn Nets wins by over 8.5 points",
+   "league": "nba",
+   "logged": "2027-01-02T00:05",
+   "match": "Brooklyn Nets at Golden State Warriors",
+   "p": 0.8982,
+   "p_model": 0.9217,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "Brooklyn Nets"
+   },
+   "status": "open"
+  },
+  "nba:401910249|No \u00b7 Sacramento Kings wins by over 8.5 points": {
+   "away": "Sacramento Kings",
+   "date": "2027-01-02",
+   "home": "Phoenix Suns",
+   "label": "No \u00b7 Sacramento Kings wins by over 8.5 points",
+   "league": "nba",
+   "logged": "2027-01-02T00:05",
+   "match": "Sacramento Kings at Phoenix Suns",
+   "p": 0.9566,
+   "p_model": 0.9666,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "Sacramento Kings"
+   },
+   "status": "open"
+  },
   "nba:401937079|No \u00b7 Atlanta Hawks wins by over 12.5 points": {
    "away": "Boston Celtics",
    "date": "2026-12-08",
@@ -36437,6 +37096,57 @@
     "team": "Butler Bulldogs"
    },
    "status": "won"
+  },
+  "ncaab:401902304|No \u00b7 South Carolina Gamecocks wins by over 8.5 points": {
+   "away": "South Carolina Gamecocks",
+   "date": "2027-01-02",
+   "home": "LSU Tigers",
+   "label": "No \u00b7 South Carolina Gamecocks wins by over 8.5 points",
+   "league": "ncaab",
+   "logged": "2027-01-02T00:05",
+   "match": "South Carolina Gamecocks at LSU Tigers",
+   "p": 0.9705,
+   "p_model": 0.9719,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "South Carolina Gamecocks"
+   },
+   "status": "open"
+  },
+  "ncaab:401902307|No \u00b7 Auburn Tigers wins by over 12.5 points": {
+   "away": "Auburn Tigers",
+   "date": "2027-01-02",
+   "home": "Texas A&M Aggies",
+   "label": "No \u00b7 Auburn Tigers wins by over 12.5 points",
+   "league": "ncaab",
+   "logged": "2027-01-02T00:05",
+   "match": "Auburn Tigers at Texas A&M Aggies",
+   "p": 0.9358,
+   "p_model": 0.9389,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Auburn Tigers"
+   },
+   "status": "open"
+  },
+  "ncaab:401902308|No \u00b7 Georgia Bulldogs wins by over 8.5 points": {
+   "away": "Georgia Bulldogs",
+   "date": "2027-01-02",
+   "home": "Ole Miss Rebels",
+   "label": "No \u00b7 Georgia Bulldogs wins by over 8.5 points",
+   "league": "ncaab",
+   "logged": "2027-01-02T00:05",
+   "match": "Georgia Bulldogs at Ole Miss Rebels",
+   "p": 0.9466,
+   "p_model": 0.9491,
+   "spec": {
+    "line": 8.5,
+    "t": "nomargin",
+    "team": "Georgia Bulldogs"
+   },
+   "status": "open"
   },
   "ncaab:401906757|No \u00b7 Alabama Crimson Tide wins by over 42.5 points": {
    "away": "Sam Houston Bearkats",
@@ -38065,6 +38775,57 @@
    },
    "status": "won"
   },
+  "ncaab:401918100|No \u00b7 California Golden Bears wins by over 4.5 points": {
+   "away": "California Golden Bears",
+   "date": "2027-01-02",
+   "home": "Duke Blue Devils",
+   "label": "No \u00b7 California Golden Bears wins by over 4.5 points",
+   "league": "ncaab",
+   "logged": "2027-01-02T00:05",
+   "match": "California Golden Bears at Duke Blue Devils",
+   "p": 0.9705,
+   "p_model": 0.9719,
+   "spec": {
+    "line": 4.5,
+    "t": "nomargin",
+    "team": "California Golden Bears"
+   },
+   "status": "open"
+  },
+  "ncaab:401918102|No \u00b7 SMU Mustangs wins by over 4.5 points": {
+   "away": "SMU Mustangs",
+   "date": "2027-01-02",
+   "home": "Virginia Cavaliers",
+   "label": "No \u00b7 SMU Mustangs wins by over 4.5 points",
+   "league": "ncaab",
+   "logged": "2027-01-02T00:05",
+   "match": "SMU Mustangs at Virginia Cavaliers",
+   "p": 0.9466,
+   "p_model": 0.9491,
+   "spec": {
+    "line": 4.5,
+    "t": "nomargin",
+    "team": "SMU Mustangs"
+   },
+   "status": "open"
+  },
+  "ncaab:401918103|No \u00b7 Pittsburgh Panthers wins by over 12.5 points": {
+   "away": "Miami Hurricanes",
+   "date": "2027-01-02",
+   "home": "Pittsburgh Panthers",
+   "label": "No \u00b7 Pittsburgh Panthers wins by over 12.5 points",
+   "league": "ncaab",
+   "logged": "2027-01-02T00:05",
+   "match": "Miami Hurricanes at Pittsburgh Panthers",
+   "p": 0.9466,
+   "p_model": 0.9491,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Pittsburgh Panthers"
+   },
+   "status": "open"
+  },
   "ncaab:401918453|No \u00b7 Michigan Wolverines wins by over 44.5 points": {
    "away": "William & Mary Tribe",
    "date": "2026-11-15",
@@ -39173,6 +39934,23 @@
    },
    "status": "won"
   },
+  "ncaab:401921782|No \u00b7 USC Trojans wins by over 12.5 points": {
+   "away": "USC Trojans",
+   "date": "2027-01-02",
+   "home": "Indiana Hoosiers",
+   "label": "No \u00b7 USC Trojans wins by over 12.5 points",
+   "league": "ncaab",
+   "logged": "2027-01-02T00:05",
+   "match": "USC Trojans at Indiana Hoosiers",
+   "p": 0.9558,
+   "p_model": 0.9579,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "USC Trojans"
+   },
+   "status": "open"
+  },
   "ncaab:401921802|No \u00b7 Kentucky Wildcats wins by over 41.5 points": {
    "away": "James Madison Dukes",
    "date": "2026-11-06",
@@ -39243,6 +40021,23 @@
     "team": "LSU Tigers"
    },
    "status": "won"
+  },
+  "ncaab:401921836|No \u00b7 Wisconsin Badgers wins by over 4.5 points": {
+   "away": "Illinois Fighting Illini",
+   "date": "2027-01-02",
+   "home": "Wisconsin Badgers",
+   "label": "No \u00b7 Wisconsin Badgers wins by over 4.5 points",
+   "league": "ncaab",
+   "logged": "2027-01-02T00:05",
+   "match": "Illinois Fighting Illini at Wisconsin Badgers",
+   "p": 0.9466,
+   "p_model": 0.9491,
+   "spec": {
+    "line": 4.5,
+    "t": "nomargin",
+    "team": "Wisconsin Badgers"
+   },
+   "status": "open"
   },
   "ncaab:401921879|USC Trojans to win": {
    "away": "Washington Huskies",
@@ -39405,6 +40200,23 @@
    },
    "status": "won"
   },
+  "ncaab:401921894|No \u00b7 Maryland Terrapins wins by over 12.5 points": {
+   "away": "UCLA Bruins",
+   "date": "2027-01-02",
+   "home": "Maryland Terrapins",
+   "label": "No \u00b7 Maryland Terrapins wins by over 12.5 points",
+   "league": "ncaab",
+   "logged": "2027-01-02T00:05",
+   "match": "UCLA Bruins at Maryland Terrapins",
+   "p": 0.9466,
+   "p_model": 0.9491,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "Maryland Terrapins"
+   },
+   "status": "open"
+  },
   "ncaab:401922235|No \u00b7 Sacred Heart Pioneers wins by over 12.5 points": {
    "away": "Queens University Royals",
    "date": "2026-12-14",
@@ -39440,6 +40252,40 @@
     "team": "Sacred Heart Pioneers"
    },
    "status": "won"
+  },
+  "ncaab:401922773|No \u00b7 TCU Horned Frogs wins by over 4.5 points": {
+   "away": "TCU Horned Frogs",
+   "date": "2027-01-02",
+   "home": "Houston Cougars",
+   "label": "No \u00b7 TCU Horned Frogs wins by over 4.5 points",
+   "league": "ncaab",
+   "logged": "2027-01-02T00:05",
+   "match": "TCU Horned Frogs at Houston Cougars",
+   "p": 0.9466,
+   "p_model": 0.9491,
+   "spec": {
+    "line": 4.5,
+    "t": "nomargin",
+    "team": "TCU Horned Frogs"
+   },
+   "status": "open"
+  },
+  "ncaab:401922776|No \u00b7 West Virginia Mountaineers wins by over 12.5 points": {
+   "away": "West Virginia Mountaineers",
+   "date": "2027-01-02",
+   "home": "Kansas Jayhawks",
+   "label": "No \u00b7 West Virginia Mountaineers wins by over 12.5 points",
+   "league": "ncaab",
+   "logged": "2027-01-02T00:05",
+   "match": "West Virginia Mountaineers at Kansas Jayhawks",
+   "p": 0.9705,
+   "p_model": 0.9719,
+   "spec": {
+    "line": 12.5,
+    "t": "nomargin",
+    "team": "West Virginia Mountaineers"
+   },
+   "status": "open"
   },
   "ncaab:401924269|No \u00b7 Long Beach State Beach wins by over 4.5 points": {
    "away": "Long Beach State Beach",
@@ -44784,6 +45630,23 @@
    },
    "status": "won"
   },
+  "ncaaf:401874433|No \u00b7 Louisiana Tech Bulldogs wins by over 14.5 points": {
+   "away": "Memphis Tigers",
+   "date": "2027-01-02",
+   "home": "Louisiana Tech Bulldogs",
+   "label": "No \u00b7 Louisiana Tech Bulldogs wins by over 14.5 points",
+   "league": "ncaaf",
+   "logged": "2027-01-02T00:05",
+   "match": "Memphis Tigers at Louisiana Tech Bulldogs",
+   "p": 0.9596,
+   "p_model": 0.9551,
+   "spec": {
+    "line": 14.5,
+    "t": "nomargin",
+    "team": "Louisiana Tech Bulldogs"
+   },
+   "status": "open"
+  },
   "ncaaf:401915245|Over 47.5 points": {
    "away": "Stanford Cardinal",
    "date": "2026-12-23",
@@ -44836,6 +45699,23 @@
     "team": "Duke Blue Devils"
    },
    "status": "won"
+  },
+  "ncaaf:401923399|No \u00b7 Ohio Bobcats wins by over 14.5 points": {
+   "away": "Ohio Bobcats",
+   "date": "2027-01-02",
+   "home": "North Dakota State Bison",
+   "label": "No \u00b7 Ohio Bobcats wins by over 14.5 points",
+   "league": "ncaaf",
+   "logged": "2027-01-02T00:05",
+   "match": "Ohio Bobcats at North Dakota State Bison",
+   "p": 0.9381,
+   "p_model": 0.9312,
+   "spec": {
+    "line": 14.5,
+    "t": "nomargin",
+    "team": "Ohio Bobcats"
+   },
+   "status": "open"
   },
   "ncaaf:401932016|Over 38.5 points": {
    "away": "South Alabama Jaguars",
@@ -46548,6 +47428,23 @@
     "team": "Baltimore Ravens"
    },
    "status": "won"
+  },
+  "nfl:401873160|No \u00b7 Washington Commanders wins by over 10.5 points": {
+   "away": "Washington Commanders",
+   "date": "2027-01-02",
+   "home": "Jacksonville Jaguars",
+   "label": "No \u00b7 Washington Commanders wins by over 10.5 points",
+   "league": "nfl",
+   "logged": "2027-01-02T00:05",
+   "match": "Washington Commanders at Jacksonville Jaguars",
+   "p": 0.8981,
+   "p_model": 0.896,
+   "spec": {
+    "line": 10.5,
+    "t": "nomargin",
+    "team": "Washington Commanders"
+   },
+   "status": "open"
   },
   "nhl:401891807|Over 2.5 goals": {
    "away": "Montreal Canadiens",
@@ -58538,6 +59435,298 @@
    },
    "status": "won"
   },
+  "nhl:401893047|No \u00b7 Detroit Red Wings wins by over 2.5 goals": {
+   "away": "Edmonton Oilers",
+   "date": "2027-01-02",
+   "home": "Detroit Red Wings",
+   "label": "No \u00b7 Detroit Red Wings wins by over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Edmonton Oilers at Detroit Red Wings",
+   "p": 0.9005,
+   "p_model": 0.8856,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Detroit Red Wings"
+   },
+   "status": "open"
+  },
+  "nhl:401893047|Over 2.5 goals": {
+   "away": "Edmonton Oilers",
+   "date": "2027-01-02",
+   "home": "Detroit Red Wings",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Edmonton Oilers at Detroit Red Wings",
+   "p": 0.9646,
+   "p_model": 0.9593,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893048|Over 2.5 goals": {
+   "away": "Montreal Canadiens",
+   "date": "2027-01-02",
+   "home": "Florida Panthers",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Montreal Canadiens at Florida Panthers",
+   "p": 0.9678,
+   "p_model": 0.963,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893049|Over 2.5 goals": {
+   "away": "Buffalo Sabres",
+   "date": "2027-01-02",
+   "home": "Tampa Bay Lightning",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Buffalo Sabres at Tampa Bay Lightning",
+   "p": 0.9678,
+   "p_model": 0.963,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893050|Over 2.5 goals": {
+   "away": "Ottawa Senators",
+   "date": "2027-01-02",
+   "home": "Washington Capitals",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Ottawa Senators at Washington Capitals",
+   "p": 0.9646,
+   "p_model": 0.9593,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893051|No \u00b7 Nashville Predators wins by over 2.5 goals": {
+   "away": "Nashville Predators",
+   "date": "2027-01-02",
+   "home": "Carolina Hurricanes",
+   "label": "No \u00b7 Nashville Predators wins by over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Nashville Predators at Carolina Hurricanes",
+   "p": 0.9577,
+   "p_model": 0.9513,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Nashville Predators"
+   },
+   "status": "open"
+  },
+  "nhl:401893051|Over 3.5 goals": {
+   "away": "Nashville Predators",
+   "date": "2027-01-02",
+   "home": "Carolina Hurricanes",
+   "label": "Over 3.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Nashville Predators at Carolina Hurricanes",
+   "p": 0.8989,
+   "p_model": 0.8838,
+   "spec": {
+    "line": 3.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893052|Over 2.5 goals": {
+   "away": "Boston Bruins",
+   "date": "2027-01-02",
+   "home": "Columbus Blue Jackets",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Boston Bruins at Columbus Blue Jackets",
+   "p": 0.9733,
+   "p_model": 0.9694,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893053|Over 2.5 goals": {
+   "away": "St. Louis Blues",
+   "date": "2027-01-02",
+   "home": "Minnesota Wild",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "St. Louis Blues at Minnesota Wild",
+   "p": 0.9699,
+   "p_model": 0.9654,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893054|Over 2.5 goals": {
+   "away": "Calgary Flames",
+   "date": "2027-01-02",
+   "home": "Winnipeg Jets",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Calgary Flames at Winnipeg Jets",
+   "p": 0.9691,
+   "p_model": 0.9645,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893055|No \u00b7 San Jose Sharks wins by over 2.5 goals": {
+   "away": "Toronto Maple Leafs",
+   "date": "2027-01-02",
+   "home": "San Jose Sharks",
+   "label": "No \u00b7 San Jose Sharks wins by over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Toronto Maple Leafs at San Jose Sharks",
+   "p": 0.897,
+   "p_model": 0.8816,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "San Jose Sharks"
+   },
+   "status": "open"
+  },
+  "nhl:401893055|Over 2.5 goals": {
+   "away": "Toronto Maple Leafs",
+   "date": "2027-01-02",
+   "home": "San Jose Sharks",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Toronto Maple Leafs at San Jose Sharks",
+   "p": 0.9714,
+   "p_model": 0.9671,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893056|Over 2.5 goals": {
+   "away": "Chicago Blackhawks",
+   "date": "2027-01-02",
+   "home": "Dallas Stars",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Chicago Blackhawks at Dallas Stars",
+   "p": 0.9611,
+   "p_model": 0.9552,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893057|Over 2.5 goals": {
+   "away": "New Jersey Devils",
+   "date": "2027-01-02",
+   "home": "Los Angeles Kings",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "New Jersey Devils at Los Angeles Kings",
+   "p": 0.9752,
+   "p_model": 0.9715,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893057|Over 3.5 goals": {
+   "away": "New Jersey Devils",
+   "date": "2027-01-02",
+   "home": "Los Angeles Kings",
+   "label": "Over 3.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "New Jersey Devils at Los Angeles Kings",
+   "p": 0.8989,
+   "p_model": 0.8838,
+   "spec": {
+    "line": 3.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893058|No \u00b7 Vancouver Canucks wins by over 2.5 goals": {
+   "away": "Vancouver Canucks",
+   "date": "2027-01-02",
+   "home": "Utah Mammoth",
+   "label": "No \u00b7 Vancouver Canucks wins by over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Vancouver Canucks at Utah Mammoth",
+   "p": 0.9548,
+   "p_model": 0.9481,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Vancouver Canucks"
+   },
+   "status": "open"
+  },
+  "nhl:401893059|Over 2.5 goals": {
+   "away": "Colorado Avalanche",
+   "date": "2027-01-02",
+   "home": "Vegas Golden Knights",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "Colorado Avalanche at Vegas Golden Knights",
+   "p": 0.9714,
+   "p_model": 0.9671,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "nhl:401893060|Over 2.5 goals": {
+   "away": "New York Islanders",
+   "date": "2027-01-02",
+   "home": "Seattle Kraken",
+   "label": "Over 2.5 goals",
+   "league": "nhl",
+   "logged": "2027-01-02T00:05",
+   "match": "New York Islanders at Seattle Kraken",
+   "p": 0.9678,
+   "p_model": 0.963,
+   "spec": {
+    "line": 2.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "nor:401843366|No \u00b7 IK Start wins by over 3.5 goals": {
    "away": "Sandefjord",
    "date": "2026-10-25",
@@ -59974,6 +61163,22 @@
    },
    "status": "won"
   },
+  "por:401885340|Over 0.5 goals": {
+   "away": "Santa Clara",
+   "date": "2027-01-02",
+   "home": "Sporting CP",
+   "label": "Over 0.5 goals",
+   "league": "por",
+   "logged": "2027-01-02T00:05",
+   "match": "Santa Clara at Sporting CP",
+   "p": 0.9608,
+   "p_model": 0.96,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
   "por:401885352|Over 0.5 goals": {
    "away": "C.D. Nacional",
    "date": "2026-12-28",
@@ -61060,6 +62265,105 @@
     "team": "Dunfermline Athletic"
    },
    "status": "won"
+  },
+  "sco:401878287|No \u00b7 St Johnstone wins by over 2.5 goals": {
+   "away": "St Johnstone",
+   "date": "2027-01-02",
+   "home": "Motherwell",
+   "label": "No \u00b7 St Johnstone wins by over 2.5 goals",
+   "league": "sco",
+   "logged": "2027-01-02T00:05",
+   "match": "St Johnstone at Motherwell",
+   "p": 0.9676,
+   "p_model": 0.967,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "St Johnstone"
+   },
+   "status": "open"
+  },
+  "sco:401878288|Over 0.5 goals": {
+   "away": "Kilmarnock",
+   "date": "2027-01-02",
+   "home": "Heart of Midlothian",
+   "label": "Over 0.5 goals",
+   "league": "sco",
+   "logged": "2027-01-02T00:05",
+   "match": "Kilmarnock at Heart of Midlothian",
+   "p": 0.9704,
+   "p_model": 0.9698,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "sco:401878289|No \u00b7 Falkirk wins by over 2.5 goals": {
+   "away": "Hibernian",
+   "date": "2027-01-02",
+   "home": "Falkirk",
+   "label": "No \u00b7 Falkirk wins by over 2.5 goals",
+   "league": "sco",
+   "logged": "2027-01-02T00:05",
+   "match": "Hibernian at Falkirk",
+   "p": 0.955,
+   "p_model": 0.9541,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Falkirk"
+   },
+   "status": "open"
+  },
+  "sco:401878289|Over 0.5 goals": {
+   "away": "Hibernian",
+   "date": "2027-01-02",
+   "home": "Falkirk",
+   "label": "Over 0.5 goals",
+   "league": "sco",
+   "logged": "2027-01-02T00:05",
+   "match": "Hibernian at Falkirk",
+   "p": 0.9393,
+   "p_model": 0.938,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
+  },
+  "sco:401878290|No \u00b7 Dundee wins by over 2.5 goals": {
+   "away": "Dundee United",
+   "date": "2027-01-02",
+   "home": "Dundee",
+   "label": "No \u00b7 Dundee wins by over 2.5 goals",
+   "league": "sco",
+   "logged": "2027-01-02T00:05",
+   "match": "Dundee United at Dundee",
+   "p": 0.9533,
+   "p_model": 0.9524,
+   "spec": {
+    "line": 2.5,
+    "t": "nomargin",
+    "team": "Dundee"
+   },
+   "status": "open"
+  },
+  "sco:401878290|Over 0.5 goals": {
+   "away": "Dundee United",
+   "date": "2027-01-02",
+   "home": "Dundee",
+   "label": "Over 0.5 goals",
+   "league": "sco",
+   "logged": "2027-01-02T00:05",
+   "match": "Dundee United at Dundee",
+   "p": 0.9437,
+   "p_model": 0.9425,
+   "spec": {
+    "line": 0.5,
+    "t": "over"
+   },
+   "status": "open"
   },
   "sco:401878291|Over 0.5 goals": {
    "away": "Heart of Midlothian",
@@ -98287,6 +99591,426 @@
    "n": 8,
    "prob": 0.6843,
    "status": "won"
+  },
+  "20270102:10:0": {
+   "fair": 1.5,
+   "legs": [
+    "esp:401882753|Under 5.5 goals",
+    "ncaaf:401874433|No \u00b7 Louisiana Tech Bulldogs wins by over 14.5 points",
+    "fra:401876363|No \u00b7 AS Monaco wins by over 3.5 goals",
+    "por:401885340|Over 0.5 goals",
+    "ita:401875042|No \u00b7 Venezia wins by over 2.5 goals",
+    "nhl:401893056|Over 2.5 goals",
+    "fra:401876360|No \u00b7 Troyes wins by over 2.5 goals",
+    "efl2:401880016|Over 0.5 goals",
+    "ita:401875014|No \u00b7 Fiorentina wins by over 2.5 goals",
+    "nhl:401893051|No \u00b7 Nashville Predators wins by over 2.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 10,
+   "prob": 0.6655,
+   "status": "open"
+  },
+  "20270102:10:1": {
+   "fair": 1.52,
+   "legs": [
+    "fra:401876364|Under 5.5 goals",
+    "ita:401874986|No \u00b7 AC Milan wins by over 3.5 goals",
+    "ita:401875057|No \u00b7 Genoa wins by over 2.5 goals",
+    "nba:401910249|No \u00b7 Sacramento Kings wins by over 8.5 points",
+    "epl:401878728|Over 0.5 goals",
+    "epl:401879179|Under 5.5 goals",
+    "esp:401882748|Over 0.5 goals",
+    "ncaab:401921782|No \u00b7 USC Trojans wins by over 12.5 points",
+    "nhl:401893047|Over 2.5 goals",
+    "nhl:401893050|Over 2.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 10,
+   "prob": 0.6573,
+   "status": "open"
+  },
+  "20270102:10:2": {
+   "fair": 1.51,
+   "legs": [
+    "epl:401879184|Over 0.5 goals",
+    "epl:401878729|Over 0.5 goals",
+    "sco:401878289|No \u00b7 Falkirk wins by over 2.5 goals",
+    "nhl:401893058|No \u00b7 Vancouver Canucks wins by over 2.5 goals",
+    "sco:401878290|No \u00b7 Dundee wins by over 2.5 goals",
+    "sco:401878287|No \u00b7 St Johnstone wins by over 2.5 goals",
+    "nhl:401893060|Over 2.5 goals",
+    "nhl:401893048|Over 2.5 goals",
+    "nhl:401893049|Over 2.5 goals",
+    "aus:401892106|No \u00b7 Sydney FC wins by over 3.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 10,
+   "prob": 0.6615,
+   "status": "open"
+  },
+  "20270102:15:0": {
+   "fair": 1.86,
+   "legs": [
+    "esp:401882753|Under 5.5 goals",
+    "ncaaf:401874433|No \u00b7 Louisiana Tech Bulldogs wins by over 14.5 points",
+    "fra:401876363|No \u00b7 AS Monaco wins by over 3.5 goals",
+    "por:401885340|Over 0.5 goals",
+    "ita:401875042|No \u00b7 Venezia wins by over 2.5 goals",
+    "nhl:401893056|Over 2.5 goals",
+    "fra:401876360|No \u00b7 Troyes wins by over 2.5 goals",
+    "efl2:401880016|Over 0.5 goals",
+    "ita:401875014|No \u00b7 Fiorentina wins by over 2.5 goals",
+    "nhl:401893051|No \u00b7 Nashville Predators wins by over 2.5 goals",
+    "fra:401876364|Under 5.5 goals",
+    "ita:401874986|No \u00b7 AC Milan wins by over 3.5 goals",
+    "ita:401875057|No \u00b7 Genoa wins by over 2.5 goals",
+    "nba:401910249|No \u00b7 Sacramento Kings wins by over 8.5 points",
+    "epl:401878728|Over 0.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 15,
+   "prob": 0.5381,
+   "status": "open"
+  },
+  "20270102:15:1": {
+   "fair": 1.86,
+   "legs": [
+    "epl:401879179|Under 5.5 goals",
+    "esp:401882748|Over 0.5 goals",
+    "ncaab:401921782|No \u00b7 USC Trojans wins by over 12.5 points",
+    "nhl:401893047|Over 2.5 goals",
+    "nhl:401893050|Over 2.5 goals",
+    "epl:401879184|Over 0.5 goals",
+    "epl:401878729|Over 0.5 goals",
+    "sco:401878289|No \u00b7 Falkirk wins by over 2.5 goals",
+    "nhl:401893058|No \u00b7 Vancouver Canucks wins by over 2.5 goals",
+    "sco:401878290|No \u00b7 Dundee wins by over 2.5 goals",
+    "sco:401878287|No \u00b7 St Johnstone wins by over 2.5 goals",
+    "nhl:401893060|Over 2.5 goals",
+    "nhl:401893048|Over 2.5 goals",
+    "nhl:401893049|Over 2.5 goals",
+    "aus:401892106|No \u00b7 Sydney FC wins by over 3.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 15,
+   "prob": 0.5378,
+   "status": "open"
+  },
+  "20270102:15:2": {
+   "fair": 1.67,
+   "legs": [
+    "epl:401879185|Over 0.5 goals",
+    "nhl:401893054|Over 2.5 goals",
+    "fra:401876361|Over 0.5 goals",
+    "nhl:401893053|Over 2.5 goals",
+    "nba:401910247|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "sco:401878288|Over 0.5 goals",
+    "ncaab:401922776|No \u00b7 West Virginia Mountaineers wins by over 12.5 points",
+    "ncaab:401918100|No \u00b7 California Golden Bears wins by over 4.5 points",
+    "ncaab:401902304|No \u00b7 South Carolina Gamecocks wins by over 8.5 points",
+    "nhl:401893059|Over 2.5 goals",
+    "nhl:401893055|Over 2.5 goals",
+    "nba:401910248|No \u00b7 Brooklyn Nets wins by over 12.5 points",
+    "fra:401876367|Over 0.5 goals",
+    "ita:401875076|No \u00b7 Frosinone wins by over 2.5 goals",
+    "nhl:401893052|Over 2.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 15,
+   "prob": 0.598,
+   "status": "open"
+  },
+  "20270102:20:0": {
+   "fair": 2.29,
+   "legs": [
+    "esp:401882753|Under 5.5 goals",
+    "ncaaf:401874433|No \u00b7 Louisiana Tech Bulldogs wins by over 14.5 points",
+    "fra:401876363|No \u00b7 AS Monaco wins by over 3.5 goals",
+    "por:401885340|Over 0.5 goals",
+    "ita:401875042|No \u00b7 Venezia wins by over 2.5 goals",
+    "nhl:401893056|Over 2.5 goals",
+    "fra:401876360|No \u00b7 Troyes wins by over 2.5 goals",
+    "efl2:401880016|Over 0.5 goals",
+    "ita:401875014|No \u00b7 Fiorentina wins by over 2.5 goals",
+    "nhl:401893051|No \u00b7 Nashville Predators wins by over 2.5 goals",
+    "fra:401876364|Under 5.5 goals",
+    "ita:401874986|No \u00b7 AC Milan wins by over 3.5 goals",
+    "ita:401875057|No \u00b7 Genoa wins by over 2.5 goals",
+    "nba:401910249|No \u00b7 Sacramento Kings wins by over 8.5 points",
+    "epl:401878728|Over 0.5 goals",
+    "epl:401879179|Under 5.5 goals",
+    "esp:401882748|Over 0.5 goals",
+    "ncaab:401921782|No \u00b7 USC Trojans wins by over 12.5 points",
+    "nhl:401893047|Over 2.5 goals",
+    "nhl:401893050|Over 2.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 20,
+   "prob": 0.4375,
+   "status": "open"
+  },
+  "20270102:20:1": {
+   "fair": 2.09,
+   "legs": [
+    "epl:401879184|Over 0.5 goals",
+    "epl:401878729|Over 0.5 goals",
+    "sco:401878289|No \u00b7 Falkirk wins by over 2.5 goals",
+    "nhl:401893058|No \u00b7 Vancouver Canucks wins by over 2.5 goals",
+    "sco:401878290|No \u00b7 Dundee wins by over 2.5 goals",
+    "sco:401878287|No \u00b7 St Johnstone wins by over 2.5 goals",
+    "nhl:401893060|Over 2.5 goals",
+    "nhl:401893048|Over 2.5 goals",
+    "nhl:401893049|Over 2.5 goals",
+    "aus:401892106|No \u00b7 Sydney FC wins by over 3.5 goals",
+    "epl:401879185|Over 0.5 goals",
+    "nhl:401893054|Over 2.5 goals",
+    "fra:401876361|Over 0.5 goals",
+    "nhl:401893053|Over 2.5 goals",
+    "nba:401910247|No \u00b7 Utah Jazz wins by over 12.5 points",
+    "sco:401878288|Over 0.5 goals",
+    "ncaab:401922776|No \u00b7 West Virginia Mountaineers wins by over 12.5 points",
+    "ncaab:401918100|No \u00b7 California Golden Bears wins by over 4.5 points",
+    "ncaab:401902304|No \u00b7 South Carolina Gamecocks wins by over 8.5 points",
+    "nhl:401893059|Over 2.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 20,
+   "prob": 0.4788,
+   "status": "open"
+  },
+  "20270102:20:2": {
+   "fair": 2.43,
+   "legs": [
+    "nhl:401893055|Over 2.5 goals",
+    "nba:401910248|No \u00b7 Brooklyn Nets wins by over 12.5 points",
+    "fra:401876367|Over 0.5 goals",
+    "ita:401875076|No \u00b7 Frosinone wins by over 2.5 goals",
+    "nhl:401893052|Over 2.5 goals",
+    "ncaab:401902308|No \u00b7 Georgia Bulldogs wins by over 8.5 points",
+    "ncaab:401918103|No \u00b7 Pittsburgh Panthers wins by over 12.5 points",
+    "ncaab:401918102|No \u00b7 SMU Mustangs wins by over 4.5 points",
+    "ncaab:401921894|No \u00b7 Maryland Terrapins wins by over 12.5 points",
+    "ncaab:401921836|No \u00b7 Wisconsin Badgers wins by over 4.5 points",
+    "ncaab:401922773|No \u00b7 TCU Horned Frogs wins by over 4.5 points",
+    "nhl:401893057|Over 2.5 goals",
+    "epl:401879181|Over 0.5 goals",
+    "ksa:401900839|Over 0.5 goals",
+    "esp:401882750|Over 0.5 goals",
+    "epl:401879178|No \u00b7 Sunderland wins by over 3.5 goals",
+    "esp:401882754|Over 0.5 goals",
+    "ncaaf:401923399|No \u00b7 Ohio Bobcats wins by over 14.5 points",
+    "nba:401910246|No \u00b7 Chicago Bulls wins by over 12.5 points",
+    "ncaab:401902307|No \u00b7 Auburn Tigers wins by over 12.5 points"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 20,
+   "prob": 0.412,
+   "status": "open"
+  },
+  "20270102:2:0": {
+   "fair": 1.23,
+   "legs": [
+    "nhl:401893047|No \u00b7 Detroit Red Wings wins by over 2.5 goals",
+    "fra:401876360|Under 5.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 2,
+   "prob": 0.8112,
+   "status": "open"
+  },
+  "20270102:2:1": {
+   "fair": 1.24,
+   "legs": [
+    "nhl:401893051|Over 3.5 goals",
+    "nhl:401893057|Over 3.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 2,
+   "prob": 0.808,
+   "status": "open"
+  },
+  "20270102:2:2": {
+   "fair": 1.23,
+   "legs": [
+    "efl2:401880016|Under 5.5 goals",
+    "nba:401910242|No \u00b7 New York Knicks wins by over 12.5 points"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 2,
+   "prob": 0.8098,
+   "status": "open"
+  },
+  "20270102:3:0": {
+   "fair": 1.37,
+   "legs": [
+    "nhl:401893047|No \u00b7 Detroit Red Wings wins by over 2.5 goals",
+    "fra:401876360|Under 5.5 goals",
+    "nhl:401893051|Over 3.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 3,
+   "prob": 0.7292,
+   "status": "open"
+  },
+  "20270102:3:1": {
+   "fair": 1.37,
+   "legs": [
+    "nhl:401893057|Over 3.5 goals",
+    "efl2:401880016|Under 5.5 goals",
+    "nba:401910242|No \u00b7 New York Knicks wins by over 12.5 points"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 3,
+   "prob": 0.7279,
+   "status": "open"
+  },
+  "20270102:3:2": {
+   "fair": 1.38,
+   "legs": [
+    "nba:401910248|No \u00b7 Brooklyn Nets wins by over 8.5 points",
+    "nfl:401873160|No \u00b7 Washington Commanders wins by over 10.5 points",
+    "nhl:401893055|No \u00b7 San Jose Sharks wins by over 2.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 3,
+   "prob": 0.7236,
+   "status": "open"
+  },
+  "20270102:4:0": {
+   "fair": 1.28,
+   "legs": [
+    "epl:401878728|No \u00b7 Brighton & Hove Albion wins by over 3.5 goals",
+    "ita:401874986|Under 5.5 goals",
+    "sco:401878289|Over 0.5 goals",
+    "aus:401892106|Over 0.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 4,
+   "prob": 0.7794,
+   "status": "open"
+  },
+  "20270102:4:1": {
+   "fair": 1.29,
+   "legs": [
+    "epl:401879178|Under 4.5 goals",
+    "esp:401882750|No \u00b7 Atl\u00e9tico Madrid wins by over 3.5 goals",
+    "ita:401875076|Over 1.5 goals",
+    "ncaaf:401923399|No \u00b7 Ohio Bobcats wins by over 14.5 points"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 4,
+   "prob": 0.7763,
+   "status": "open"
+  },
+  "20270102:4:2": {
+   "fair": 1.28,
+   "legs": [
+    "nba:401910246|No \u00b7 Chicago Bulls wins by over 12.5 points",
+    "nba:401910247|No \u00b7 Utah Jazz wins by over 8.5 points",
+    "sco:401878290|Over 0.5 goals",
+    "fra:401876367|No \u00b7 Brest wins by over 2.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 4,
+   "prob": 0.7837,
+   "status": "open"
+  },
+  "20270102:6:0": {
+   "fair": 1.28,
+   "legs": [
+    "esp:401882753|Under 5.5 goals",
+    "ncaaf:401874433|No \u00b7 Louisiana Tech Bulldogs wins by over 14.5 points",
+    "fra:401876363|No \u00b7 AS Monaco wins by over 3.5 goals",
+    "por:401885340|Over 0.5 goals",
+    "ita:401875042|No \u00b7 Venezia wins by over 2.5 goals",
+    "nhl:401893056|Over 2.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 6,
+   "prob": 0.7843,
+   "status": "open"
+  },
+  "20270102:6:1": {
+   "fair": 1.29,
+   "legs": [
+    "fra:401876360|No \u00b7 Troyes wins by over 2.5 goals",
+    "efl2:401880016|Over 0.5 goals",
+    "ita:401875014|No \u00b7 Fiorentina wins by over 2.5 goals",
+    "nhl:401893051|No \u00b7 Nashville Predators wins by over 2.5 goals",
+    "fra:401876364|Under 5.5 goals",
+    "ita:401874986|No \u00b7 AC Milan wins by over 3.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 6,
+   "prob": 0.7777,
+   "status": "open"
+  },
+  "20270102:6:2": {
+   "fair": 1.3,
+   "legs": [
+    "ita:401875057|No \u00b7 Genoa wins by over 2.5 goals",
+    "nba:401910249|No \u00b7 Sacramento Kings wins by over 8.5 points",
+    "epl:401878728|Over 0.5 goals",
+    "epl:401879179|Under 5.5 goals",
+    "esp:401882748|Over 0.5 goals",
+    "ncaab:401921782|No \u00b7 USC Trojans wins by over 12.5 points"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 6,
+   "prob": 0.7708,
+   "status": "open"
+  },
+  "20270102:8:0": {
+   "fair": 1.38,
+   "legs": [
+    "esp:401882753|Under 5.5 goals",
+    "ncaaf:401874433|No \u00b7 Louisiana Tech Bulldogs wins by over 14.5 points",
+    "fra:401876363|No \u00b7 AS Monaco wins by over 3.5 goals",
+    "por:401885340|Over 0.5 goals",
+    "ita:401875042|No \u00b7 Venezia wins by over 2.5 goals",
+    "nhl:401893056|Over 2.5 goals",
+    "fra:401876360|No \u00b7 Troyes wins by over 2.5 goals",
+    "efl2:401880016|Over 0.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 8,
+   "prob": 0.7225,
+   "status": "open"
+  },
+  "20270102:8:1": {
+   "fair": 1.4,
+   "legs": [
+    "ita:401875014|No \u00b7 Fiorentina wins by over 2.5 goals",
+    "nhl:401893051|No \u00b7 Nashville Predators wins by over 2.5 goals",
+    "fra:401876364|Under 5.5 goals",
+    "ita:401874986|No \u00b7 AC Milan wins by over 3.5 goals",
+    "ita:401875057|No \u00b7 Genoa wins by over 2.5 goals",
+    "nba:401910249|No \u00b7 Sacramento Kings wins by over 8.5 points",
+    "epl:401878728|Over 0.5 goals",
+    "epl:401879179|Under 5.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 8,
+   "prob": 0.7122,
+   "status": "open"
+  },
+  "20270102:8:2": {
+   "fair": 1.41,
+   "legs": [
+    "esp:401882748|Over 0.5 goals",
+    "ncaab:401921782|No \u00b7 USC Trojans wins by over 12.5 points",
+    "nhl:401893047|Over 2.5 goals",
+    "nhl:401893050|Over 2.5 goals",
+    "epl:401879184|Over 0.5 goals",
+    "epl:401878729|Over 0.5 goals",
+    "sco:401878289|No \u00b7 Falkirk wins by over 2.5 goals",
+    "nhl:401893058|No \u00b7 Vancouver Canucks wins by over 2.5 goals"
+   ],
+   "logged": "2027-01-02T00:05",
+   "n": 8,
+   "prob": 0.707,
+   "status": "open"
   }
  }
 }
