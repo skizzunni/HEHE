@@ -56,10 +56,10 @@ Back-to-backs, board record so far: NHL on the tired side 13/28 vs 56%, against 
 Props priced -2500 or shorter, by half: 280/299 (93.6% vs 87.4% stated, z +3.3) then 287/300 (95.7% vs 87.3% stated, z +4.4) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.3% hit vs 44.2% stated on 808 (by half 228/570 then 98/238, 40% / 41% vs 45% / 43% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 3/51 against 7.0 expected (README 2026-11-27, caution)
 Closing line value: +4.89 points on 1 picks; beat the close on 100.0%.
-Board sweep: 1-0, 75 open -- still clean; American games 0-0, 47 open (clean).
+Board sweep: 1-0, 76 open -- still clean; American games 0-0, 48 open (clean).
 Why picks lost (14 days): favourite lost 68, close game 52, coin flip 49, blowout 36, price moved against it 16, upset 16, drawn 7.
 POST-MORTEM OWED: 12-22 RJ Barrett: 10+ Points; 12-22 Minnesota Wild ML -215; 12-22 New Jersey Devils ML -164; 12-22 Tampa Bay Lightning ML -230; 12-22 Rice Owls ML -900
-Yesterday (2027-01-01): board 18-9 so far, 1 still ungraded, sweep broken by efl1 Wolverhampton Wanderers or draw at 73%; 7.2 losses expected, 9 came in (26.6% chance of that many or more); tickets: ladder cashed, 10-leg cashed.
+Yesterday (2027-01-01): board 18-9, sweep broken by efl1 Wolverhampton Wanderers or draw at 73%; 7.2 losses expected, 9 came in (26.6% chance of that many or more); tickets: ladder cashed, 10-leg cashed.
 - LOST efl1 Wolverhampton Wanderers or draw at 73% (-330), Millwall 2 - Wolverhampton Wanderers 0: margin 2 · the book had my side favoured too · called at 73% · favourite lost; picks like it: 46 of 65 (71% vs 73% stated)
 - LOST efl1 Wrexham or draw at 72% (-350), Bolton Wanderers 2 - Wrexham 1: margin 1 · the book had my side favoured too · called at 72% · favourite lost · close game · price moved against it (3 pts); picks like it: 48 of 67 (72% vs 72% stated)
 - LOST efl1 Sheffield United or draw at 69% (-290), Burnley 4 - Sheffield United 2: margin 2 · the book had my side favoured too · called at 69% · favourite lost; picks like it: 49 of 71 (69% vs 69% stated)
