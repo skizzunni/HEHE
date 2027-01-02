@@ -55,7 +55,7 @@ High-chance sweep: 70%+ today 0-0, 43 open; swept 9 of 69 past days (last 2026-1
 Back-to-backs, board record so far: NHL on the tired side 13/28 vs 56%, against it 44/62 vs 62%; NBA on the tired side 29/41 vs 64%, against it 50/63 vs 72%.
 Props priced -2500 or shorter, by half: 280/299 (93.6% vs 87.4% stated, z +3.3) then 287/300 (95.7% vs 87.3% stated, z +4.4) -- the board's ~87% cap understates them; on watch, cap unchanged until both halves pass z 2.8.
 TRAILING value bets: 40.3% hit vs 44.2% stated on 808 (by half 228/570 then 98/238, 40% / 41% vs 45% / 43% stated; short in both halves); longshots claiming a 3%+ edge (fair under 25%): 3/51 against 7.0 expected (README 2026-11-27, caution)
-Board sweep: 0-0, 75 open -- still clean; American games 0-0, 46 open (clean).
+Board sweep: 0-0, 76 open -- still clean; American games 0-0, 47 open (clean).
 Why picks lost (14 days): favourite lost 67, close game 51, coin flip 49, blowout 36, price moved against it 16, upset 16, drawn 7.
 POST-MORTEM OWED: 12-22 RJ Barrett: 10+ Points; 12-22 Minnesota Wild ML -215; 12-22 New Jersey Devils ML -164; 12-22 Tampa Bay Lightning ML -230; 12-22 Rice Owls ML -900
 Yesterday (2027-01-01): board 18-8 so far, 2 still ungraded, sweep broken by efl1 Wolverhampton Wanderers or draw at 73%; 6.9 losses expected, 8 came in (37.6% chance of that many or more); tickets: ladder cashed, 10-leg cashed.
