@@ -16765,6 +16765,45 @@
    "tip": "1:00 PM",
    "venue": "FanDuel"
   },
+  "ncaab:401902308|home|FanDuel": {
+   "dec": 1.2778,
+   "ev": 0.0204,
+   "fair": 0.7985,
+   "fair_source": "consensus of 2 other venues",
+   "id": "ncaab:401902308",
+   "kind": "value",
+   "league": "ncaab",
+   "match": "UGA @ MISS",
+   "price": "-360",
+   "seen": "2027-01-02T14:03:55+00:00",
+   "side": "home",
+   "start": "2027-01-02T18:00Z",
+   "team": "Ole Miss Rebels",
+   "tip": "1:00 PM",
+   "venue": "FanDuel"
+  },
+  "ncaab:401902308|sure": {
+   "id": "ncaab:401902308",
+   "kind": "sure",
+   "league": "ncaab",
+   "legs": [
+    {
+     "price": "+373",
+     "stake_share": 0.2125,
+     "team": "Georgia Bulldogs",
+     "venue": "Kalshi"
+    },
+    {
+     "price": "-360",
+     "stake_share": 0.7875,
+     "team": "Ole Miss Rebels",
+     "venue": "FanDuel"
+    }
+   ],
+   "match": "UGA @ MISS",
+   "profit": 0.0062,
+   "seen": "2027-01-02T14:03:55+00:00"
+  },
   "ncaab:401902308|{\"line\": 9.5, \"t\": \"spread\", \"team\": \"Georgia Bulldogs\"}|FanDuel": {
    "dec": 1.9804,
    "dk": "-117",
