@@ -23207,30 +23207,7 @@
      "close": true,
      "conf": 86,
      "conf_first": 86,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-02T01:27:11+00:00",
-      "conf": 85,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (7 listed)"
-      },
-      "id": "nba:401910239",
-      "league": "nba",
-      "match": "DAL @ HOU",
-      "pick": "Houston Rockets",
-      "price": "-750",
-      "price_at": "2027-01-02T01:26:51+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35271289:0ML87859494_1",
-      "prob_at": "2027-01-02T01:26:51+00:00",
-      "rank": 2,
-      "ready": true,
-      "side": "home",
-      "start": "2027-01-02T01:30Z"
-     },
+     "current": null,
      "dc": false,
      "fp": "2ed3205b3054",
      "gate": {
@@ -23483,56 +23460,7 @@
     "epl": "2027-01-01T19:04:00+00:00",
     "nba": "2027-01-02T00:19:45+00:00"
    },
-   "candidate_observations": {
-    "nba:401910239": {
-     "book": "DraftKings",
-     "calib": "raw no-vig (calibration failed its untouched test)",
-     "close": true,
-     "conf": 85,
-     "current": {
-      "book": "DraftKings",
-      "calib": "raw no-vig (calibration failed its untouched test)",
-      "checked_at": "2027-01-02T01:27:11+00:00",
-      "conf": 85,
-      "dc": false,
-      "gate": {
-       "ok": true,
-       "what": "injury report checked (7 listed)"
-      },
-      "id": "nba:401910239",
-      "league": "nba",
-      "match": "DAL @ HOU",
-      "pick": "Houston Rockets",
-      "price": "-750",
-      "price_at": "2027-01-02T01:26:51+00:00",
-      "price_market": "moneyline",
-      "price_ref": "35271289:0ML87859494_1",
-      "prob_at": "2027-01-02T01:26:51+00:00",
-      "rank": null,
-      "ready": true,
-      "side": "home",
-      "start": "2027-01-02T01:30Z"
-     },
-     "dc": false,
-     "fp": "2ed3205b3054",
-     "gate": {
-      "ok": true,
-      "what": "injury report checked (7 listed)"
-     },
-     "id": "nba:401910239",
-     "league": "nba",
-     "match": "DAL @ HOU",
-     "news_at": "2027-01-02T00:19:45+00:00",
-     "pick": "Houston Rockets",
-     "price": "-750",
-     "price_at": "2027-01-02T01:26:51+00:00",
-     "price_market": "moneyline",
-     "price_ref": "35271289:0ML87859494_1",
-     "side": "home",
-     "start": "2027-01-02T01:30Z",
-     "tip": "8:30 PM"
-    }
-   },
+   "candidate_observations": {},
    "frozen": [
     "nhl"
    ],
