@@ -40635,6 +40635,35 @@
    "target": 2.0,
    "venue": "FanDuel"
   },
+  "parlay|FanDuel|nba:401910242:away|ncaaf:401874433:home": {
+   "ev": 0.0364,
+   "kind": "parlay",
+   "legs": [
+    {
+     "ev": 0.0118,
+     "fair": 0.372,
+     "id": "nba:401910242",
+     "price": "+172",
+     "side": "away",
+     "spec": null,
+     "team": "New York Knicks"
+    },
+    {
+     "ev": 0.024,
+     "fair": 0.1829,
+     "id": "ncaaf:401874433",
+     "price": "+460",
+     "side": "home",
+     "spec": null,
+     "team": "Louisiana Tech Bulldogs"
+    }
+   ],
+   "payout": 15.232,
+   "prob": 0.068,
+   "seen": "2027-01-02T12:27:17+00:00",
+   "target": 10.0,
+   "venue": "FanDuel"
+  },
   "parlay|FanDuel|nba:401937098:away": {
    "ev": 0.0116,
    "kind": "parlay",
