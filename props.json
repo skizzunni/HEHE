@@ -106674,6 +106674,7 @@
   "p": 0.8503,
   "p_fair": 0.95,
   "price": "-950",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -106692,6 +106693,7 @@
   "p": 0.7782,
   "p_fair": 0.7626,
   "price": "-400",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -106906,6 +106908,7 @@
   "p": 0.8409,
   "p_fair": 0.9604,
   "price": "-850",
+  "rechecked": "void",
   "state": "dnp",
   "status": "void",
   "void_why": "not in box score"
@@ -107002,6 +107005,22 @@
   "name": "Desmond Bane",
   "p": 0.846,
   "p_fair": 0.8823,
+  "price": "-750",
+  "status": "open"
+ },
+ "nba:401910236|n:duncan robinson|Pts + Ast|10+": {
+  "aid": null,
+  "date": "2027-01-01",
+  "edge": null,
+  "gid": "nba:401910236",
+  "imp": 0.8824,
+  "label": "Duncan Robinson: 10+ Pts + Ast",
+  "league": "nba",
+  "line": "10+",
+  "market": "Pts + Ast",
+  "name": "Duncan Robinson",
+  "p": 0.8468,
+  "p_fair": null,
   "price": "-750",
   "status": "open"
  },
