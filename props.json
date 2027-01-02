@@ -106490,11 +106490,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.8431,
   "p_fair": 0.8227,
   "price": "-650",
-  "status": "open"
+  "status": "won",
+  "value": 4.0
  },
  "nba:401910235|n:aj dybantsa|Rebounds|4+": {
   "aid": null,
@@ -106506,11 +106508,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "AJ Dybantsa",
   "p": 0.8599,
   "p_fair": 0.9049,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 8.0
  },
  "nba:401910235|n:alex sarr|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -106522,11 +106526,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Alex Sarr",
   "p": 0.8441,
   "p_fair": 0.9239,
   "price": "-1000",
-  "status": "open"
+  "status": "lost",
+  "value": 7.0
  },
  "nba:401910235|n:bilal coulibaly|Points|5+": {
   "aid": null,
@@ -106538,11 +106544,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Bilal Coulibaly",
   "p": 0.742,
   "p_fair": 0.8982,
   "price": "-375",
-  "status": "open"
+  "status": "won",
+  "value": 16.0
  },
  "nba:401910235|n:carter bryant|Points|5+": {
   "aid": null,
@@ -106554,11 +106562,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Points",
+  "matched": "name",
   "name": "Carter Bryant",
   "p": 0.8409,
   "p_fair": 0.9495,
   "price": "-850",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910235|n:devin vassell|Assists|2+": {
   "aid": null,
@@ -106570,11 +106580,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Devin Vassell",
   "p": 0.7742,
   "p_fair": 0.7643,
   "price": "-390",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nba:401910235|n:devin vassell|Reb + Ast|5+": {
   "aid": null,
@@ -106586,11 +106598,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Devin Vassell",
   "p": 0.841,
   "p_fair": 0.8666,
   "price": "-800",
-  "status": "open"
+  "status": "lost",
+  "value": 2.0
  },
  "nba:401910235|n:dylan harper|Assists|4+": {
   "aid": null,
@@ -106602,11 +106616,13 @@
   "league": "nba",
   "line": "4+",
   "market": "Assists",
+  "matched": "name",
   "name": "Dylan Harper",
   "p": 0.8583,
   "p_fair": 0.8636,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 12.0
  },
  "nba:401910235|n:dylan harper|Pts + Ast|20+": {
   "aid": null,
@@ -106618,11 +106634,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Dylan Harper",
   "p": 0.846,
   "p_fair": 0.8446,
   "price": "-750",
-  "status": "open"
+  "status": "won",
+  "value": 33.0
  },
  "nba:401910235|n:dylan harper|Pts + Reb + Ast|25+": {
   "aid": null,
@@ -106634,11 +106652,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Dylan Harper",
   "p": 0.8511,
   "p_fair": 0.8821,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 42.0
  },
  "nba:401910235|n:julian champagnie|Points|5+": {
   "aid": null,
@@ -106654,7 +106674,9 @@
   "p": 0.8503,
   "p_fair": 0.95,
   "price": "-950",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910235|n:stephon castle|Assists|6+": {
   "aid": null,
@@ -106670,7 +106692,9 @@
   "p": 0.7782,
   "p_fair": 0.7626,
   "price": "-400",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910235|n:tobias harris|Reb + Ast|5+": {
   "aid": null,
@@ -106682,11 +106706,13 @@
   "league": "nba",
   "line": "5+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Tobias Harris",
   "p": 0.8515,
   "p_fair": 0.8886,
   "price": "-900",
-  "status": "open"
+  "status": "lost",
+  "value": 4.0
  },
  "nba:401910235|n:trae young|Assists|6+": {
   "aid": null,
@@ -106698,11 +106724,13 @@
   "league": "nba",
   "line": "6+",
   "market": "Assists",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.7782,
   "p_fair": 0.7837,
   "price": "-400",
-  "status": "open"
+  "status": "won",
+  "value": 7.0
  },
  "nba:401910235|n:trae young|Points|10+": {
   "aid": null,
@@ -106714,11 +106742,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Points",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8544,
   "p_fair": 0.9205,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 14.0
  },
  "nba:401910235|n:trae young|Pts + Reb + Ast|15+": {
   "aid": null,
@@ -106729,11 +106759,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8751,
   "price": "-7000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nba:401910235|n:trae young|Pts + Reb + Ast|20+": {
   "aid": null,
@@ -106745,11 +106777,13 @@
   "league": "nba",
   "line": "20+",
   "market": "Pts + Reb + Ast",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8441,
   "p_fair": 0.9025,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nba:401910235|n:trae young|Threes Made|1+": {
   "aid": null,
@@ -106761,11 +106795,13 @@
   "league": "nba",
   "line": "1+",
   "market": "Threes Made",
+  "matched": "name",
   "name": "Trae Young",
   "p": 0.8464,
   "p_fair": 0.8788,
   "price": "-1100",
-  "status": "open"
+  "status": "won",
+  "value": 1.0
  },
  "nba:401910235|n:victor wembanyama|Assists|2+": {
   "aid": null,
@@ -106777,11 +106813,13 @@
   "league": "nba",
   "line": "2+",
   "market": "Assists",
+  "matched": "name",
   "name": "Victor Wembanyama",
   "p": 0.7566,
   "p_fair": 0.7466,
   "price": "-350",
-  "status": "open"
+  "status": "lost",
+  "value": 1.0
  },
  "nba:401910235|n:victor wembanyama|Points|15+": {
   "aid": null,
@@ -106792,11 +106830,13 @@
   "league": "nba",
   "line": "15+",
   "market": "Points",
+  "matched": "name",
   "name": "Victor Wembanyama",
   "p": 0.8751,
   "price": "-10000",
   "prop_lock": true,
-  "status": "open"
+  "status": "won",
+  "value": 24.0
  },
  "nba:401910235|n:victor wembanyama|Pts + Ast|25+": {
   "aid": null,
@@ -106808,11 +106848,13 @@
   "league": "nba",
   "line": "25+",
   "market": "Pts + Ast",
+  "matched": "name",
   "name": "Victor Wembanyama",
   "p": 0.8522,
   "p_fair": 0.8247,
   "price": "-800",
-  "status": "open"
+  "status": "won",
+  "value": 25.0
  },
  "nba:401910235|n:victor wembanyama|Reb + Ast|10+": {
   "aid": null,
@@ -106824,11 +106866,13 @@
   "league": "nba",
   "line": "10+",
   "market": "Reb + Ast",
+  "matched": "name",
   "name": "Victor Wembanyama",
   "p": 0.8601,
   "p_fair": 0.8377,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 11.0
  },
  "nba:401910235|n:victor wembanyama|Rebounds|8+": {
   "aid": null,
@@ -106840,11 +106884,13 @@
   "league": "nba",
   "line": "8+",
   "market": "Rebounds",
+  "matched": "name",
   "name": "Victor Wembanyama",
   "p": 0.8528,
   "p_fair": 0.9103,
   "price": "-1000",
-  "status": "open"
+  "status": "won",
+  "value": 10.0
  },
  "nba:401910235|n:will riley|Points|5+": {
   "aid": null,
@@ -106860,7 +106906,9 @@
   "p": 0.8409,
   "p_fair": 0.9604,
   "price": "-850",
-  "status": "open"
+  "state": "dnp",
+  "status": "void",
+  "void_why": "not in box score"
  },
  "nba:401910236|n:ausar thompson|Assists|2+": {
   "aid": null,

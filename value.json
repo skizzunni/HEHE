@@ -15510,6 +15510,7 @@
    "seen": "2027-01-01T03:56:43+00:00",
    "side": "away",
    "start": "2027-01-01T22:00Z",
+   "status": "won",
    "team": "San Antonio Spurs",
    "tip": "5:00 PM",
    "venue": "Kalshi"
@@ -15527,6 +15528,7 @@
    "seen": "2027-01-01T04:40:35+00:00",
    "side": "home",
    "start": "2027-01-01T22:00Z",
+   "status": "lost",
    "team": "Washington Wizards",
    "tip": "5:00 PM",
    "venue": "FanDuel"
@@ -15763,6 +15765,23 @@
    "match": "BOS @ UTAH",
    "profit": 0.0062,
    "seen": "2027-01-01T19:10:12+00:00"
+  },
+  "nba:401910244|away|Kalshi": {
+   "dec": 1.5015,
+   "ev": 0.0152,
+   "fair": 0.6761,
+   "fair_source": "consensus of 2 other venues",
+   "id": "nba:401910244",
+   "kind": "value",
+   "league": "nba",
+   "match": "MIA @ NO",
+   "price": "-199",
+   "seen": "2027-01-02T00:25:33+00:00",
+   "side": "away",
+   "start": "2027-01-03T00:00Z",
+   "team": "Miami Heat",
+   "tip": "7:00 PM",
+   "venue": "Kalshi"
   },
   "nba:401937079|{\"line\": 3.5, \"t\": \"spread\", \"team\": \"Atlanta Hawks\"}|Kalshi": {
    "dec": 2.0513,
@@ -24437,6 +24456,7 @@
    "seen": "2027-01-01T14:12:05+00:00",
    "side": "away",
    "start": "2027-01-01T21:00Z",
+   "status": "lost",
    "team": "BYU Cougars",
    "tip": "4:00 PM",
    "venue": "FanDuel"
@@ -40116,6 +40136,7 @@
    "payout": 7.1,
    "prob": 0.1442,
    "seen": "2027-01-01T05:22:20+00:00",
+   "status": "lost",
    "target": 2.0,
    "venue": "FanDuel"
   },
@@ -40205,6 +40226,7 @@
    "payout": 12.461,
    "prob": 0.0854,
    "seen": "2027-01-01T19:15:25+00:00",
+   "status": "lost",
    "target": 10.0,
    "venue": "FanDuel"
   },
@@ -40254,6 +40276,7 @@
    "payout": 36.0,
    "prob": 0.0295,
    "seen": "2027-01-01T19:10:12+00:00",
+   "status": "lost",
    "target": 10.0,
    "venue": "FanDuel"
   },
@@ -41335,6 +41358,7 @@
    "payout": 8.2,
    "prob": 0.1244,
    "seen": "2027-01-01T14:12:05+00:00",
+   "status": "lost",
    "target": 2.0,
    "venue": "FanDuel"
   },
